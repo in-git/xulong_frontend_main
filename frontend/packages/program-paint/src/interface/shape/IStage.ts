@@ -3,42 +3,46 @@
  *
  * */
 /* 设备属性颜色 */
+// eslint-disable-next-line no-shadow
 export enum IDeviceColor {
-  BW = "黑白",
-  BWR = "黑白红",
-  WR = "白红",
+  BW = '黑白',
+  BWR = '黑白红',
+  WR = '白红',
 }
 /* 颜色合集 */
+// eslint-disable-next-line no-shadow
 export enum IColor {
-  WHITE = "white",
-  BLACK = "black",
-  RED = "red",
-  TRASNPARENT = "transparent",
+  WHITE = 'white',
+  BLACK = 'black',
+  RED = 'red',
+  TRASNPARENT = 'transparent',
 }
 /* 所有能创建的类型的集合 */
+// eslint-disable-next-line no-shadow
 export enum IType {
-  RECT = "rect",
-  TEXT = "text",
-  SVG = "svg",
-  CANVAS = "canvas",
-  QRCODE = "qrcode",
-  BARCODE = "barcode",
-  DTEXT = "d-text",
-  DQRCODE = "d-qrcode",
-  DBARCODE = "d-barcode",
-  DIMAGE = "d-image",
-  NULL = "",
-  IMAGE = "image",
-  VIDEO = "video",
+  RECT = 'rect',
+  TEXT = 'text',
+  SVG = 'svg',
+  CANVAS = 'canvas',
+  QRCODE = 'qrcode',
+  BARCODE = 'barcode',
+  DTEXT = 'd-text',
+  DQRCODE = 'd-qrcode',
+  DBARCODE = 'd-barcode',
+  DIMAGE = 'd-image',
+  NULL = '',
+  IMAGE = 'image',
+  VIDEO = 'video',
 }
 
+// eslint-disable-next-line no-shadow
 export enum IBorderStyle {
-  DASHED = "dashed",
-  DOTTED = "dotted",
-  DOUBLE = "double",
-  GROOVE = "groove",
-  OUTSET = "outset",
-  SOLID = "solid",
+  DASHED = 'dashed',
+  DOTTED = 'dotted',
+  DOUBLE = 'double',
+  GROOVE = 'groove',
+  OUTSET = 'outset',
+  SOLID = 'solid',
 }
 export interface IStage {
   /* 价签的宽度 */

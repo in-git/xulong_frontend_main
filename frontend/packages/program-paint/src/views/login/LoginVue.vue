@@ -12,8 +12,8 @@
         <a-form
           :model="formState"
           autocomplete="off"
-          @submit="onFinish"
           layout="vertical"
+          @submit="onFinish"
         >
           <a-form-item
             field="username"
@@ -48,160 +48,161 @@
 </template>
 
 <script setup lang="ts">
-import { buildMode } from '@/api/config/build';
-import { getUserProfile, login } from "@/api/service/user";
-import { setLang } from "@/i18n";
-import {
-  clearToken,
-  getToken,
-  setToken,
-  setUserInfo,
-} from "@/store/modules/user/utils";
-import { ref } from "vue";
-import { onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
+  import { getUserProfile, login } from '@/api/service/user';
+  import { setLang } from '@/i18n';
+  import {
+    clearToken,
+    getToken,
+    setToken,
+    setUserInfo,
+  } from '@/store/modules/user/utils';
+  import { Message } from '@arco-design/web-vue';
+  import { ref, onMounted } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
-interface FormState {
-  username: string;
-  password: string;
-  remember: boolean;
-}
+  interface FormState {
+    username: string;
+    password: string;
+    remember: boolean;
+  }
 
-const mode = buildMode.mode;
+  const mode = import.meta.env.MODE;
 
-const lang = ref({
-  logo: "ESL管理系统",
-  login: "登陆",
-  username: "用户名",
-  password: "密码",
-});
-
-const zh = {
-  logo: "ESL管理系统",
-  login: "登陆",
-  username: "用户名",
-  password: "密码",
-};
-
-const eng = {
-  logo: "ESL Management System",
-  login: "Login",
-  username: "Username",
-  password: "Password",
-};
-
-if (mode === "eng") {
-  lang.value = eng;
-} else {
-  lang.value = zh;
-}
-
-var router = useRouter();
-const route = useRoute();
-const loading = ref(false);
-const isProduction = buildMode.mode === "development";
-/**
- * 注释: 去首页
- *
- * */
-const gotoHome = () => {
-  router.push({
-    path: "/home"
+  const lang = ref({
+    logo: 'ESL管理系统',
+    login: '登陆',
+    username: '用户名',
+    password: '密码',
   });
-};
 
-onMounted(async () => {
-  const token = route.query.token as string;
-  if (getToken()) {
-    gotoHome();
-    return;
-  }
-  if (!token) return;
-  if (token.length > 0) {
-    setToken(token);
-    const userInfo = await getUserProfile();
-    setUserInfo(userInfo.data.user);
-    setLang(userInfo.data.user.lang);
-    gotoHome();
-    return;
-  }
-});
-let formState = ref<FormState>({
-  username: "",
-  password: "",
-  remember: true,
-});
-/* 开发环境不显示密码 */
-
-if (!isProduction) {
-  formState.value = {
-    username: "",
-    password: "",
-    remember: true,
+  const zh = {
+    logo: 'ESL管理系统',
+    login: '登陆',
+    username: '用户名',
+    password: '密码',
   };
-} else {
-  formState.value = {
-    username: "gz001",
-    password: "430490",
-    remember: true,
+
+  const eng = {
+    logo: 'ESL Management System',
+    login: 'Login',
+    username: 'Username',
+    password: 'Password',
   };
-}
 
-const onFinish = async (val: any) => {
-  if (val.errors) {
-    return;
+  if (mode === 'eng') {
+    lang.value = eng;
+  } else {
+    lang.value = zh;
   }
-  loading.value = true;
-  try {
-    let result = await login(
-      formState.value.username,
-      formState.value.password
-    );
 
-    if (result.code === 200) {
-      clearToken();
-      setToken(result.data.token);
+  const router = useRouter();
+  const route = useRoute();
+  const loading = ref(false);
+  const isProduction = import.meta.env.VITE_APP_MODE === 'development';
+  /**
+   * 注释: 去首页
+   *
+   * */
+  const gotoHome = () => {
+    router.push({
+      path: '/home',
+    });
+  };
+
+  onMounted(async () => {
+    const token = route.query.token as string;
+    if (getToken()) {
+      gotoHome();
+      return;
+    }
+    if (!token) return;
+    if (token.length > 0) {
+      setToken(token);
       const userInfo = await getUserProfile();
       setUserInfo(userInfo.data.user);
       setLang(userInfo.data.user.lang);
       gotoHome();
     }
-    loading.value = false;
-  } catch (error) {
-    loading.value = false;
-  }
-};
+  });
+  const formState = ref<FormState>({
+    username: '',
+    password: '',
+    remember: true,
+  });
+  /* 开发环境不显示密码 */
 
+  if (!isProduction) {
+    formState.value = {
+      username: '',
+      password: '',
+      remember: true,
+    };
+  } else {
+    formState.value = {
+      username: 'gz001',
+      password: '430490',
+      remember: true,
+    };
+  }
+
+  const onFinish = async (val: any) => {
+    if (val.errors) {
+      return;
+    }
+    loading.value = true;
+    try {
+      const result = await login(
+        formState.value.username,
+        formState.value.password
+      );
+
+      if (result.code === 200) {
+        clearToken();
+        setToken(result.data.token);
+        const userInfo = await getUserProfile();
+        setUserInfo(userInfo.data.user);
+        setLang(userInfo.data.user.lang);
+        gotoHome();
+      }
+      loading.value = false;
+    } catch (error) {
+      loading.value = false;
+    }
+  };
+
+  const onFinishFailed = (errorInfo: any) => {
+    Message.warning('登陆失败');
+  };
 </script>
 
 <style lang="scss" scoped>
-.background {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-  background: url("../../assets/image/background.webp");
-  background-repeat: no-repeat;
-  background-size: cover;
-  filter: brightness(90%);
-}
-.login-container {
-  width: 100vw;
-  height: 100vh;
-  position: relative;
+  .background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: url('../../assets/image/background.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: brightness(90%);
+  }
+  .login-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
 
-  .login-form {
-    background-color: #ffffff73;
-    backdrop-filter: blur(1px);
-    width: 500px;
-    height: 400px;
-    margin: auto;
-    box-shadow: 0 0 25px #80808085;
-    border-radius: 12px;
+    .login-form {
+      background-color: #ffffff73;
+      backdrop-filter: blur(1px);
+      width: 500px;
+      height: 400px;
+      margin: auto;
+      box-shadow: 0 0 25px #80808085;
+      border-radius: 12px;
+    }
+    .form {
+      width: 400px;
+    }
   }
-  .form {
-    width: 400px;
-  }
-}
 </style>

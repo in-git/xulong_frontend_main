@@ -1,8 +1,7 @@
-import { filterBoolean } from "@/utils/utils";
-import { IShapeProps } from "@/interface/shape/IShape";
-import { getTextDomRect } from "@/utils/dom.utils";
-import { CSSProperties } from "vue";
-import { allowPaste } from "@/data/bus/stage";
+import { filterBoolean } from '@/utils/utils';
+import { IShapeProps } from '@/interface/shape/IShape';
+import { CSSProperties } from 'vue';
+import { allowPaste } from '@/data/bus/stage';
 
 /**
  * 注释: 字体组件失焦触发
@@ -28,41 +27,28 @@ export const onTextKeyDown = (id: string) => {
 };
 
 /**
- * 注释: 每次输入重新计算字体宽高
- *
- * */
-const calcFont = (textConfig: IShapeProps) => {
-  var rect = getTextDomRect(textConfig.text);
-  if (rect.width > textConfig.w) {
-    textConfig.w = rect.width;
-  }
-  return textConfig;
-};
-
-/**
  * 注释: 字体样式
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
   return {
     backgroundColor: item.bgcolor,
-    fontSize: item.fontSize + "px",
+    fontSize: `${item.fontSize}px`,
     color: item.textColor,
     // lineHeight: item.lineHeight + "px",
-    overflow: filterBoolean(item.overflow, "hidden"),
+    overflow: filterBoolean(item.overflow, 'hidden'),
     whiteSpace: item.wrap,
     fontStyle: item.fontStyle,
     fontWeight: item.bold ? 600 : 400,
     textDecoration: item.decoration,
     verticalAlign: item.verticalAlign,
-    letterSpacing: item.letterSpacing + "px",
-    wordSpacing: item.wordSpacing + "px",
-    wordBreak: !item.wordWrap ? "break-all" : "normal",
+    letterSpacing: `${item.letterSpacing}px`,
+    wordSpacing: `${item.wordSpacing}px`,
+    wordBreak: !item.wordWrap ? 'break-all' : 'normal',
     fontFamily: item.fontFamily,
     border: item.hasBorder
-    ? `1px solid ${item.borderColor} !important`
-    : 'none',
-
+      ? `1px solid ${item.borderColor} !important`
+      : 'none',
   };
 };
 

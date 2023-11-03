@@ -1,12 +1,13 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia';
 
-export const userStore = defineStore("user", {
+// eslint-disable-next-line import/prefer-default-export
+export const userStore = defineStore('user', {
   state: () => {
     return {
       userInfo: null as any,
       /* 用户的token */
-      token: "",
-      nickname: "",
+      token: '',
+      nickname: '',
     };
   },
   persist: true,

@@ -1,47 +1,31 @@
-import { useCloned } from "@vueuse/core";
-import { ref } from "vue";
-export interface Tree {
-  title: string;
-  key: string;
-  selected: boolean;
-  children: Tree[];
-}
+import { useCloned } from '@vueuse/core';
+import { ref } from 'vue';
+
 /* 表格对象 */
-let obj = {
-  roleName: "",
-  roleKey: "",
+const obj = {
+  roleName: '',
+  roleKey: '',
   roleSort: null as any,
-  dataScope: "",
+  dataScope: '',
   menuCheckStrictly: true,
   deptCheckStrictly: true,
-  status: "0",
+  status: '0',
   createBy: null,
-  createTime: "",
+  createTime: '',
   updateBy: null,
   updateTime: null,
-  remark: "",
+  remark: '',
   params: {},
   flag: false,
-  menuIds: new Set(),
+  menuIds: [] as Array<string>,
   deptIds: null,
   admin: true,
-  roleId: "",
+  show: false,
+  roleId: '',
 };
-export const formModal = ref({
-  ...obj,
-});
+export const formModal = ref(obj);
 
-export const treeData = ref<Tree[]>([]);
 /* 重置表格 */
 export const resetForm = () => {
-  formModal.value = {
-    ...obj,
-  };
-  console.log(formModal.value.menuIds);
-  treeData.value.forEach((e) => {
-    e.selected = false;
-    e.children.forEach(v=>{
-      v.selected = false;
-    })
-  });
+  formModal.value = useCloned(obj).cloned.value;
 };

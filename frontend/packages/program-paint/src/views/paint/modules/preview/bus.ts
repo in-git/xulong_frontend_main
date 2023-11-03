@@ -1,8 +1,8 @@
-import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
-import { Message, Modal } from "@arco-design/web-vue";
-import { ref } from "vue";
-import { saveTpl } from "@/api/service/template/template";
+import { shapeList } from '@/data/bus/shapes';
+import { stageConfig } from '@/data/bus/stage';
+import { Message, Modal } from '@arco-design/web-vue';
+import { ref } from 'vue';
+import { saveTpl } from '@/api/service/template/template';
 
 export const previewImageSrc = ref();
 
@@ -29,7 +29,7 @@ export const saveTemplate = async () => {
   }
   const result = await saveTpl(params, flag);
   if (result.code === 200) {
-    Message.success("success");
+    Message.success('success');
     stageConfig.value.id = result.data.templateId;
     // Message.success(result.msg);
   }

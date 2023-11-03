@@ -2,9 +2,9 @@
   <div
     class="in-list"
     :style="style"
-    @click="selectItem"
     :class="klass"
     :draggable="draggable"
+    @click="selectItem"
   >
     <div
       class="list-item flex align-center justify-between px-16 active-cursor"
@@ -32,67 +32,73 @@
     </div>
   </div>
 </template>
-<script lang="ts">
-export default {
-  name: "in-list",
-};
-</script>
+
+<script lang="ts"></script>
+
 <script setup lang="ts">
-import { filterBoolean } from "@/utils/utils";
-import { computed, ref } from "vue";
-import "./index.scss";
+  import { filterBoolean } from '@/utils/utils';
+  import { computed, ref } from 'vue';
+  import './index.scss';
 
-/**
- * 描述:属性
- */
-const props = defineProps({
-  data: [Array],
-  leftIcon: {},
-  rightIcon: String,
-  width: {
-    type: String,
-    default: "100%",
-  },
-  dence: {
-    type: Boolean,
-    default: false,
-  },
-  title: {
-    type: String,
-  },
-  block: {
-    type: Boolean,
-  },
-  border: {
-    type: Boolean,
-    default: true,
-  },
-  active: {
-    type: Boolean,
-    default: false,
-  },
-  draggable: {
-    type: Boolean,
-    default: false,
-  },
-  dragstate: {
-    type: Boolean,
-    default: false,
-  },
-});
+  // eslint-disable-next-line vue/no-export-in-script-setup
 
-const emit = defineEmits(["update:active", "onClick", "onEnter"]);
-const selectItem = () => {
-  emit("update:active", !props.active);
-  emit("onClick");
-};
-const style = computed(() => {
-  return {
-    width: props.width,
+  /**
+   * 描述:属性
+   */
+  const props = defineProps({
+    data: [Array],
+    leftIcon: {},
+    rightIcon: String,
+    width: {
+      type: String,
+      default: '100%',
+    },
+    dence: {
+      type: Boolean,
+      default: false,
+    },
+    title: {
+      type: String,
+    },
+    block: {
+      type: Boolean,
+    },
+    border: {
+      type: Boolean,
+      default: true,
+    },
+    active: {
+      type: Boolean,
+      default: false,
+    },
+    draggable: {
+      type: Boolean,
+      default: false,
+    },
+    dragstate: {
+      type: Boolean,
+      default: false,
+    },
+  });
+
+  const emit = defineEmits(['update:active', 'onClick', 'onEnter']);
+  const selectItem = () => {
+    emit('update:active', !props.active);
+    emit('onClick');
   };
-});
+  const style = computed(() => {
+    return {
+      width: props.width,
+    };
+  });
 
-const klass = computed(() => {
-  return [filterBoolean(!props.block, "block", "inline-block")];
-});
+  const klass = computed(() => {
+    return [filterBoolean(!props.block, 'block', 'inline-block')];
+  });
+</script>
+
+<script lang="ts">
+  export default {
+    name: 'in-list',
+  };
 </script>

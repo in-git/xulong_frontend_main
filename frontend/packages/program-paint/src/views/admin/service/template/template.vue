@@ -2,32 +2,32 @@
   <div class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="mini" @click="draw()" type="primary">
-          {{ t["新增"] }}
+        <a-button size="mini" type="primary" @click="draw()">
+          {{ t['新增'] }}
         </a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
-          size="mini"
           v-model="query.templateName"
+          size="mini"
           search-button
-          @keydown.enter="search"
-          @search="search"
           :button-text="t['搜索']"
           :placeholder="t['请输入模板名称']"
+          @keydown.enter="search"
+          @search="search"
         ></a-input-search>
         <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc["重置"] }}
+          {{ tc['重置'] }}
         </a-button>
       </div>
 
-      <InDelete @ok="delSelectItems" :disabled="selectedKeys.length <= 0" />
+      <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
     </div>
     <a-divider />
     <a-table
+      v-model:selectedKeys="selectedKeys"
       size="small"
       column-resizable
-      @filter-change="filterChange"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
@@ -38,9 +38,6 @@
         showCheckedAll: true,
         onlyCurrent: false,
       }"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
       row-key="templateId"
       :pagination="{
         pageSize: query.pageSize,
@@ -50,6 +47,9 @@
         showPageSize: true,
         showTotal: true,
       }"
+      @filter-change="filterChange"
+      @page-change="pageChange"
+      @page-size-change="pageSizeChange"
     >
       <template #index="{ rowIndex }">
         <span>{{ rowIndex + 1 }}</span>
@@ -67,10 +67,10 @@
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="draw(record)">
-            {{ t["绘制"] }}
+            {{ t['绘制'] }}
           </a-button>
           <a-button size="mini" @click="editTemplate(record)">
-            {{ tc["编辑"] }}
+            {{ tc['编辑'] }}
           </a-button>
           <InDelete size="mini" @ok="delSelectItems(record.templateId)">
             <IconDelete />
@@ -80,12 +80,12 @@
     </a-table>
 
     <a-modal
-      draggable
       v-model:visible="modelBox"
+      draggable
       :footer="false"
       :title="t['操作']"
     >
-      <a-form :model="form" @submit="saveOrUpdate" auto-label-width>
+      <a-form :model="form" auto-label-width @submit="saveOrUpdate">
         <a-form-item
           field="templateName"
           :label="t['模板名称']"
@@ -109,7 +109,11 @@
           :disabled="!!form.templateId"
         >
           <a-select v-model="form.resolutionId">
-            <a-option v-for="item in resolutionList" :value="item.value">
+            <a-option
+              v-for="(item, key) in resolutionList"
+              :key="key"
+              :value="item.value"
+            >
               {{ item.label }}
             </a-option>
           </a-select>
@@ -124,7 +128,7 @@
 
         <a-form-item>
           <a-button type="primary" html-type="submit" size="mini">
-            {{ t["保存"] }}
+            {{ t['保存'] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -133,161 +137,166 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { getResolution, resolutionList } from "./data";
-import { columns } from "./columns";
-import { form } from "./form";
-import {
-  delTemplate,
-  listTemplate,
-  updateTemplate,
-} from "@/api/service/template/template";
-import { SelectOptionData } from "@arco-design/web-vue";
-import InDelete from "../../components/InDelete.vue";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { ITemplate } from "@/api/service/template/types";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { listResolution } from "@/api/service/resolution/resolution";
-import { getResult } from "@/utils/form";
-import router from "@/router";
+  import { onMounted, ref } from 'vue';
+  import {
+    delTemplate,
+    listTemplate,
+    updateTemplate,
+  } from '@/api/service/template/template';
+  import { SelectOptionData } from '@arco-design/web-vue';
+  import translate, { useTranslateTable } from '@/hook/useTranslate';
+  import { ITemplate } from '@/api/service/template/types';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { listResolution } from '@/api/service/resolution/resolution';
+  import { getResult } from '@/utils/form';
+  // eslint-disable-next-line import/no-cycle
+  import { useRouter } from 'vue-router';
+  import InDelete from '../../components/InDelete.vue';
+  import { form } from './form';
+  import { columns } from './columns';
+  import { getResolution, resolutionList } from './data';
 
-const t = translate("模板模块");
-const tc = translate("公共模块");
-const query = ref<IQueryParams>({
-  pageSize: 20,
-  pageNum: 1,
-  templateName: "",
-  resolutionId: "",
-  total: 0,
-  orderByColumn: "template_id",
-  isAsc: "desc",
-});
-
-const tableData = ref();
-const modelBox = ref(false);
-
-const watchColumn = useTranslateTable("模板模块", columns);
-const ratioList = ref<Array<SelectOptionData>>([]);
-/*  */
-function pageChange(index: number) {
-  query.value.pageNum = index;
-  getList();
-}
-/* 编辑模板 */
-function editTemplate(record: ITemplate) {
-  getResolution();
-  form.value = record;
-  modelBox.value = true;
-}
-/* 已经选择的值 */
-const selectedKeys = ref([]);
-
-onMounted(async () => {
-  /* 价签尺寸列表 */
-  const result = await listResolution();
-
-  ratioList.value = result.rows.map((item) => {
-    return {
-      label: item.description,
-      value: item.resolutionId,
-    };
-  });
-  ratioList.value.unshift({
-    label: t.value["所有"],
-    value: "",
-  });
-  getList();
-});
-
-/* 保存或者更新 */
-async function saveOrUpdate(val: any) {
-  if (val.errors) {
-    return;
-  }
-  const result = await updateTemplate(form.value);
-  getResult(result, getList, form.value);
-  modelBox.value = false;
-}
-
-/* 删除选中的项目 */
-async function delSelectItems(id: string) {
-  let list = [];
-  if (!!id) {
-    list = [id];
-  } else {
-    list = selectedKeys.value;
-  }
-  const result = await delTemplate(list);
-  getResult(result, getList, form.value);
-}
-
-const draw = (item?: ITemplate) => {
-  if (item) {
-    router.push({
-      path: "/paint",
-      query: {
-        id: item.templateId,
-      },
-    });
-  } else {
-    router.push({
-      path: "/paint",
-    });
-  }
-};
-
-const pageSizeChange = (size: number) => {
-  query.value.pageSize = size;
-  getList();
-};
-/**
- * 注释:重置筛选
- *
- * */
-const resetQuery = () => {
-  query.value = {
-    pageSize: 10,
+  const router = useRouter();
+  const t = translate('模板模块');
+  const tc = translate('公共模块');
+  const query = ref<IQueryParams>({
+    pageSize: 20,
     pageNum: 1,
-    templateName: "",
-    resolutionId: "",
+    templateName: '',
+    resolutionId: '',
     total: 0,
-    orderByColumn: "template_id",
-    isAsc: "desc",
-  };
-  getList();
-};
-
-const getList = () => {
-  listTemplate(query.value).then((res) => {
-    query.value.total = res.total;
-    tableData.value = res.rows.map((e) => {
-      e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
-      return e;
-    });
-    columns.forEach((item) => {
-      if (item.dataIndex === "resolutionDesc" && item.filterable) {
-        item.filterable.filter = null as any;
-        item.filterable.filters = ratioList.value.map((item: any) => {
-          return {
-            text: item.label,
-            value: item.value,
-          };
-        });
-      }
-    });
+    orderByColumn: 'template_id',
+    isAsc: 'desc',
   });
-};
-const search = () => {
-  query.value.pageNum = 1;
-  getList();
-};
 
-const filterChange = (dataIndex: string, filteredValues: string[]) => {
-  if (dataIndex === "resolutionDesc") {
-    dataIndex = "resolutionId";
+  const tableData = ref();
+  const modelBox = ref(false);
+
+  const watchColumn = useTranslateTable('模板模块', columns);
+  const ratioList = ref<Array<SelectOptionData>>([]);
+
+  const getList = () => {
+    listTemplate(query.value).then((res) => {
+      query.value.total = res.total;
+      tableData.value = res.rows.map((e) => {
+        e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
+        return e;
+      });
+      columns.forEach((item) => {
+        if (item.dataIndex === 'resolutionDesc' && item.filterable) {
+          item.filterable.filter = null as any;
+          // eslint-disable-next-line no-shadow
+          item.filterable.filters = ratioList.value.map((item: any) => {
+            return {
+              text: item.label,
+              value: item.value,
+            };
+          });
+        }
+      });
+    });
+  };
+  /*  */
+  function pageChange(index: number) {
+    query.value.pageNum = index;
+    getList();
   }
-  query.value.pageNum = 1;
-  query.value[dataIndex] = filteredValues[0];
-  getList();
-};
+  /* 编辑模板 */
+  function editTemplate(record: ITemplate) {
+    getResolution();
+    form.value = record;
+    modelBox.value = true;
+  }
+  /* 已经选择的值 */
+  const selectedKeys = ref([]);
+
+  onMounted(async () => {
+    /* 价签尺寸列表 */
+    const result = await listResolution();
+
+    ratioList.value = result.rows.map((item) => {
+      return {
+        label: item.description,
+        value: item.resolutionId,
+      };
+    });
+    ratioList.value.unshift({
+      label: t.value['所有'],
+      value: '',
+    });
+    getList();
+  });
+
+  /* 保存或者更新 */
+  async function saveOrUpdate(val: any) {
+    if (val.errors) {
+      return;
+    }
+    const result = await updateTemplate(form.value);
+    getResult(result, getList, form.value);
+    modelBox.value = false;
+  }
+
+  /* 删除选中的项目 */
+  async function delSelectItems(id: string) {
+    let list = [];
+    if (id) {
+      list = [id];
+    } else {
+      list = selectedKeys.value;
+    }
+    const result = await delTemplate(list);
+    getResult(result, getList, form.value);
+  }
+
+  const draw = (item?: ITemplate) => {
+    if (item) {
+      router.push({
+        path: '/paint',
+        query: {
+          id: item.templateId,
+        },
+      });
+    } else {
+      router.push({
+        path: '/paint',
+      });
+    }
+  };
+
+  const pageSizeChange = (size: number) => {
+    query.value.pageSize = size;
+    getList();
+  };
+  /**
+   * 注释:重置筛选
+   *
+   * */
+  const resetQuery = () => {
+    query.value = {
+      pageSize: 10,
+      pageNum: 1,
+      templateName: '',
+      resolutionId: '',
+      total: 0,
+      orderByColumn: 'template_id',
+      isAsc: 'desc',
+    };
+    getList();
+  };
+
+  const search = () => {
+    query.value.pageNum = 1;
+    getList();
+  };
+
+  const filterChange = (dataIndex: string, filteredValues: string[]) => {
+    if (dataIndex === 'resolutionDesc') {
+      dataIndex = 'resolutionId';
+    }
+    query.value.pageNum = 1;
+    // eslint-disable-next-line prefer-destructuring
+    query.value[dataIndex] = filteredValues[0];
+    getList();
+  };
 </script>

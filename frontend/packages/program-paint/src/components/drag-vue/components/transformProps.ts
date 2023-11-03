@@ -9,7 +9,7 @@ export default {
   w: {
     type: [Number, String],
     default: 200,
-    validator: (val:number) => {
+    validator: (val: number) => {
       if (typeof val === 'number') {
         return val >= 0;
       }
@@ -19,7 +19,7 @@ export default {
   h: {
     type: [Number, String],
     default: 200,
-    validator: (val:number) => {
+    validator: (val: number) => {
       if (typeof val === 'number') {
         return val >= 0;
       }
@@ -29,22 +29,22 @@ export default {
   minWidth: {
     type: Number,
     default: 0,
-    validator: (val:number) => val >= 0,
+    validator: (val: number) => val >= 0,
   },
   minHeight: {
     type: Number,
     default: 0,
-    validator: (val:number) => val >= 0,
+    validator: (val: number) => val >= 0,
   },
   maxWidth: {
     type: Number,
     default: null,
-    validator: (val:number) => val >= 0,
+    validator: (val: number) => val >= 0,
   },
   maxHeight: {
     type: Number,
     default: null,
-    validator: (val:number) => val >= 0,
+    validator: (val: number) => val >= 0,
   },
   x: {
     type: Number,
@@ -57,11 +57,12 @@ export default {
   z: {
     type: [String, Number],
     default: 'auto',
-    validator: (val:number) => (typeof val === 'string' ? val === 'auto' : val >= 0),
+    validator: (val: number) =>
+      typeof val === 'string' ? val === 'auto' : val >= 0,
   },
   axis: {
     type: String,
     default: 'both',
-    validator: (val:string) => ['x', 'y', 'both'].includes(val),
+    validator: (val: string) => ['x', 'y', 'both'].includes(val),
   },
 };

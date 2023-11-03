@@ -1,7 +1,8 @@
-import { markRaw, ref } from "vue";
-import BaseConfig from "./config/Config.vue";
-import TemplateVue from "./template/Template.vue";
-import Product from "./product/Product.vue";
+import { markRaw, ref } from 'vue';
+import BaseConfig from './config/Config.vue';
+import TemplateVue from './template/Template.vue';
+import Product from './product/Product.vue';
+
 export type Step = {
   name: string;
   component: any;
@@ -11,31 +12,31 @@ export type Step = {
 export const currentStep = ref<Step>({
   step: 1,
   component: markRaw(BaseConfig),
-  name: "基本配置",
+  name: '基本配置',
 });
 export const steps = ref<Step[]>([
   {
-    name: "基本配置",
+    name: '基本配置',
     component: markRaw(BaseConfig),
     step: 1,
   },
   {
-    name: "选择商品",
+    name: '选择商品',
     component: markRaw(Product),
     step: 2,
   },
   {
-    name: "选择模板",
+    name: '选择模板',
     component: markRaw(TemplateVue),
     step: 3,
   },
 ]);
 export const setStep = (index: number) => {
-  let result = steps.value.find((e) => {
+  const result = steps.value.find((e) => {
     if (e.step === index) {
       return e;
     }
-    return;
+    return null;
   });
   if (!result) return;
   currentStep.value = result;

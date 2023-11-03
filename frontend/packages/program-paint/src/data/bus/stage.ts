@@ -1,6 +1,7 @@
-import { ref, nextTick } from "vue";
-import { IStage, IColor, IDeviceColor } from "@/interface/shape/IStage";
-import { nanoid } from "nanoid";
+import { ref, nextTick } from 'vue';
+import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
+import { nanoid } from 'nanoid';
+// eslint-disable-next-line import/no-cycle
 import { resolutionlist } from '@/views/paint/layout/init';
 import { Message } from '@arco-design/web-vue';
 
@@ -9,7 +10,7 @@ export const propMode = ref(true);
 export const stageConfig = ref<IStage>({
   w: 240,
   h: 128,
-  id: "",
+  id: '',
   backgroundColor: IColor.WHITE,
   scale: 1.6,
   rotate: 0,
@@ -21,11 +22,11 @@ export const stageConfig = ref<IStage>({
   ghostHandle: false,
   deviceColor: IDeviceColor.BWR,
   name: nanoid().slice(0, 8),
-  resolutionId: "",
+  resolutionId: '',
   /* 需要删除 */
   templateColor: IColor.WHITE,
-  templateId: "",
-  goodsId: "",
+  templateId: '',
+  goodsId: '',
   type: 0,
   showOutline: true,
 });
@@ -34,7 +35,7 @@ export const resetStage = () => {
   stageConfig.value = {
     w: 240,
     h: 128,
-    id: "",
+    id: '',
     backgroundColor: IColor.WHITE,
     scale: 1.6,
     rotate: 0,
@@ -46,11 +47,11 @@ export const resetStage = () => {
     ghostHandle: false,
     deviceColor: IDeviceColor.BWR,
     name: nanoid().slice(0, 8),
-    resolutionId: "",
+    resolutionId: '',
     /* 需要删除 */
     templateColor: IColor.WHITE,
-    templateId: "",
-    goodsId: "",
+    templateId: '',
+    goodsId: '',
     type: 0,
     showOutline: true,
   };
@@ -83,42 +84,42 @@ export const setComponentMode = () => {
  * */
 export const setHandleScale = () => {
   /* 缩放手柄 */
-  var handlers = document.querySelectorAll(
-    ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+  const handlers = document.querySelectorAll(
+    '.handle-tl , .handle-tr , .handle-bl,.handle-br'
   );
   Array.from(handlers).forEach((dom) => {
-    var el = dom as HTMLElement;
-    let size = 12 / stageConfig.value.scale;
-    el.style.width = size + "px ";
-    el.style.height = size + "px";
+    const el = dom as HTMLElement;
+    const size = 12 / stageConfig.value.scale;
+    el.style.width = `${size}px `;
+    el.style.height = `${size}px`;
   });
 };
 
 /* 隐藏手柄，主要用于框选 */
 export const toggleHandle = (flag: boolean) => {
   /* 缩放手柄 */
-  var handlers = document.querySelectorAll(
-    ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+  const handlers = document.querySelectorAll(
+    '.handle-tl , .handle-tr , .handle-bl,.handle-br'
   );
   Array.from(handlers).forEach((dom) => {
-    var el = dom as HTMLElement;
-    el.style.opacity = flag ? "1" : "0";
+    const el = dom as HTMLElement;
+    el.style.opacity = flag ? '1' : '0';
   });
 };
 
 /* 镂空手柄 */
 export const setGhostHandle = (flag: boolean) => {
   /* 缩放手柄 */
-  var handlers = document.querySelectorAll(
-    ".handle-tl , .handle-tr , .handle-bl,.handle-br"
+  const handlers = document.querySelectorAll(
+    '.handle-tl , .handle-tr , .handle-bl,.handle-br'
   );
   Array.from(handlers).forEach((dom) => {
-    var el = dom as HTMLElement;
-    el.style.backgroundColor = flag ? "transparent" : "var(--primary)";
+    const el = dom as HTMLElement;
+    el.style.backgroundColor = flag ? 'transparent' : 'var(--primary)';
   });
 };
 /* 用于校正画布到中心位置 */
-export let offsetDom = ref({
+export const offsetDom = ref({
   left: 0,
   top: 0,
   dom: null,
@@ -130,9 +131,9 @@ export let offsetDom = ref({
  * */
 export const setChildCenter = () => {
   nextTick(() => {
-    var parent = document.querySelector(".layout-content");
+    const parent = document.querySelector('.layout-content');
     if (!parent) return;
-    var parentRect = parent.getBoundingClientRect();
+    const parentRect = parent.getBoundingClientRect();
     offsetDom.value.left =
       parentRect.width / 2 -
       (stageConfig.value.w * stageConfig.value.scale) / 2;
@@ -149,7 +150,7 @@ export const setStageSize = (w: number, h: number, scale: number) => {
 
   stageConfig.value.scale = scale;
   setChildCenter();
-  updateStage.value++;
+  updateStage.value += 1;
 };
 
 /* 设置尺寸，颜色 */
@@ -168,45 +169,44 @@ export const setPerfectScale = () => {
   // let ratio =Number( (perfectSize / stageConfig.value.w).toFixed(0));
   // console.log(ratio);
 
-
-const target =   resolutionlist.value.find(e=>{
-    if(e.resolutionId===stageConfig.value.resolutionId){
-      return e
+  const target = resolutionlist.value.find((e) => {
+    if (e.resolutionId === stageConfig.value.resolutionId) {
+      return e;
     }
-  })
-  if(!target){
-    Message.warning("error");
-    return
+    return null;
+  });
+  if (!target) {
+    Message.warning('error');
+    return;
   }
 
   stageConfig.value.scale = target.scale;
   setChildCenter();
 };
 
-
 /* 画布的菜单 */
 export const stageContextmenu = ref<any[]>([
   {
-    title: "尺寸自动适应",
+    title: '尺寸自动适应',
     exec: () => {
       setPerfectScale();
     },
-    icon: "aspect-ratio",
+    icon: 'aspect-ratio',
   },
   {
-    title: "原比例",
+    title: '原比例',
     exec: () => {
       stageConfig.value.scale = 1;
       setChildCenter();
     },
-    icon: "bounding-box-circles",
+    icon: 'bounding-box-circles',
   },
   {
-    title: "画布位置还原",
+    title: '画布位置还原',
     exec: () => {
       setChildCenter();
     },
-    icon: "geo-alt",
+    icon: 'geo-alt',
   },
   // {
   //   title: "打开记事本",
@@ -216,30 +216,30 @@ export const stageContextmenu = ref<any[]>([
   //   icon: "book",
   // },
   {
-    title: "辅助功能",
-    exec: () => { },
-    icon: "columns-gap",
+    title: '辅助功能',
+    exec: () => {},
+    icon: 'columns-gap',
     children: [
       {
-        title: "显示标尺",
+        title: '显示标尺',
         exec: () => {
           stageConfig.value.showRule = !stageConfig.value.showRule;
         },
-        icon: "rulers",
+        icon: 'rulers',
       },
       {
-        title: "显示辅助线",
+        title: '显示辅助线',
         exec: () => {
           stageConfig.value.showSubline = !stageConfig.value.showSubline;
         },
-        icon: "slash",
+        icon: 'slash',
       },
       {
-        title: "显示宽高",
+        title: '显示宽高',
         exec: () => {
           stageConfig.value.showSize = !stageConfig.value.showSize;
         },
-        icon: "arrows-angle-expand",
+        icon: 'arrows-angle-expand',
       },
     ],
   },

@@ -22,8 +22,8 @@
     />
 
     <g
-      :transform="`scale(${width / child.w} ${height / child.h})`"
       v-if="type === SvgEnumType.PATH"
+      :transform="`scale(${width / child.w} ${height / child.h})`"
     >
       <path :d="child.d" :stroke="stroke" :stroke-width="strokeWidth" />
     </g>
@@ -31,31 +31,31 @@
 </template>
 
 <script setup lang="ts">
-import { SvgEnumType } from "@/types/SvgShape";
+  import { SvgEnumType } from '@/types/SvgShape';
 
-var props = defineProps({
-  type: String,
-  stroke: String,
-  strokeWidth: [Number, String],
-  width: {
-    type: Number,
-    default: 0,
-  },
-  height: {
-    type: Number,
-    default: 0,
-  },
-  child: {
-    type: Object as any,
-  },
-});
+  const props = defineProps({
+    type: String,
+    stroke: String,
+    strokeWidth: [Number, String],
+    width: {
+      type: Number,
+      default: 0,
+    },
+    height: {
+      type: Number,
+      default: 0,
+    },
+    child: {
+      type: Object as any,
+    },
+  });
 </script>
 
 <style lang="scss" scoped>
-svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: none;
-}
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none;
+  }
 </style>

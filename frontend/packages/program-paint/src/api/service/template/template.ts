@@ -2,20 +2,20 @@ import {
   IQueryParams,
   IResponse,
   ITableResponse,
-} from "@/interface/http/IAxios";
-import http from "../../config/http";
-import { ITemplate, TemplateStatistics } from "./types";
-import { IStage } from "@/interface/shape/IStage";
-import { IShapeProps } from "@/interface/shape/IShape";
-import { Tag } from "../priceTag/types";
+} from '@/interface/http/IAxios';
+import { IStage } from '@/interface/shape/IStage';
+import { IShapeProps } from '@/interface/shape/IShape';
+import http from '../../config/http';
+import { ITemplate, TemplateStatistics } from './types';
+import { Tag } from '../priceTag/types';
 
 // 查询模板管理列表
 export function listTemplate(
   query?: IQueryParams
 ): Promise<ITableResponse<ITemplate>> {
   return http.request({
-    url: "/template/template/list",
-    method: "get",
+    url: '/template/template/list',
+    method: 'get',
     params: query,
   });
 }
@@ -23,8 +23,8 @@ export function listTemplate(
 // 查询模板管理列表
 export function previewTpl(data: any) {
   return http.request({
-    url: "/template/template/previewTpl",
-    method: "post",
+    url: '/template/template/previewTpl',
+    method: 'post',
     data,
   });
 }
@@ -34,17 +34,17 @@ export function addTpl(data: {
   templateList: Array<IShapeProps>;
 }) {
   return http.request({
-    url: "/template/template/addTpl",
-    method: "post",
-    data: data,
+    url: '/template/template/addTpl',
+    method: 'post',
+    data,
   });
 }
 
 // 查询模板管理详细
 export function getTemplate(id: string) {
   return http.request({
-    url: "/template/template/" + id,
-    method: "get",
+    url: `/template/template/${id}`,
+    method: 'get',
   });
 }
 // 新增模板管理
@@ -57,42 +57,44 @@ export function saveTpl(
 ) {
   return http.request({
     url: `/template/template/saveTpl?immediately=${immediately}`,
-    method: "post",
-    data: data,
+    method: 'post',
+    data,
   });
 }
 
 // 修改模板管理
 export function updateTemplate(data: ITemplate): Promise<IResponse<any>> {
   return http.request({
-    url: "/template/template",
-    method: "put",
-    data: data,
+    url: '/template/template',
+    method: 'put',
+    data,
   });
 }
 
 // 删除模板管理
 export function delTemplate(id: Array<string>): Promise<IResponse<any>> {
   return http.request({
-    url: "/template/template/" + id,
-    method: "delete",
+    url: `/template/template/${id}`,
+    method: 'delete',
   });
 }
 
 // 获取绑定的模板的数量
 export function getBoundCount(id: string): Promise<IResponse<any>> {
   return http.request({
-    url: "/template/template/getBoundCount",
-    method: "get",
+    url: '/template/template/getBoundCount',
+    method: 'get',
     params: {
       templateId: id,
     },
   });
 }
-export const templateQuery = (queryType?: 0): Promise<IResponse<TemplateStatistics[]>> => {
+export const templateQuery = (
+  queryType?: 0
+): Promise<IResponse<TemplateStatistics[]>> => {
   return http.request({
-    url: "template/template/query",
-    method: "get",
+    url: 'template/template/query',
+    method: 'get',
     params: {
       queryType,
     },

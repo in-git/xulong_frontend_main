@@ -4,9 +4,10 @@ import { IShapeProps } from '@/interface/shape/IShape';
  * 注释: svg的样式
  *
  * */
-export const svgStyle = (item: IShapeProps ):CSSProperties => {
-    return {
-        width: item.w + 'px',
-        height: item.h + 'px'
-    }
-}
+// eslint-disable-next-line import/prefer-default-export
+export const svgStyle = (item: IShapeProps): CSSProperties => {
+  return {
+    width: `${item.w}px`,
+    height: `${item.h}px`,
+  };
+};

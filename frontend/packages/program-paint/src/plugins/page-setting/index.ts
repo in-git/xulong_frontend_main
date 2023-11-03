@@ -1,2 +1,4 @@
 import { ref } from 'vue';
-export const pageSetting=ref()
+
+// eslint-disable-next-line import/prefer-default-export
+export const pageSetting = ref();

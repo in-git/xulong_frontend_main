@@ -4,23 +4,23 @@
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
           <a-popover
+            v-model:popup-visible="modal"
             trigger="click"
             position="right"
             :title="t['警告']"
-            v-model:popup-visible="modal"
           >
             <a-button shape="circle" size="mini" type="secondary">
               <IconHome />
             </a-button>
             <template #content>
-              {{ t["请保存内容后再退出"] }}
+              {{ t['请保存内容后再退出'] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button size="mini" @click="clear" status="danger">
-                  {{ tc["确定"] }}
+                <a-button size="mini" status="danger" @click="clear">
+                  {{ tc['确定'] }}
                 </a-button>
-                <a-button size="mini" @click="modal = false" status="success">
-                  {{ tc["取消"] }}
+                <a-button size="mini" status="success" @click="modal = false">
+                  {{ tc['取消'] }}
                 </a-button>
               </div>
             </template>
@@ -30,9 +30,9 @@
         <!-- 顶部图形工具栏 -->
       </div>
       <div class="flex align-center gc-4">
-        {{ t["模板名称"] }}
+        {{ t['模板名称'] }}
         <span>
-          <input type="text" v-model.trim="stageConfig.name" v-noPaste />
+          <input v-model.trim="stageConfig.name" v-noPaste type="text" />
         </span>
         <div class="flex align-center gc-4">
           <a-button size="mini" class="random">
@@ -43,10 +43,10 @@
             />
           </a-button>
           <a-button size="mini" type="outline" @click="save">
-            {{ t["保存"] }}
+            {{ t['保存'] }}
           </a-button>
           <a-button size="mini" type="primary" @click="preview">
-            {{ t["预览"] }}
+            {{ t['预览'] }}
           </a-button>
         </div>
       </div>
@@ -78,80 +78,80 @@
 </template>
 
 <script setup lang="ts">
-import { stageConfig } from "@/data/bus/stage";
-import { nanoid } from "nanoid";
-import { useRouter } from "vue-router";
-import { shapeList } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
-import { ref } from "vue";
-import { saveTemplate, send } from "../modules/preview/bus";
-import { showPreview, tipsModal } from "./bus";
-import { getBoundCount } from "@/api/service/template/template";
+  import { stageConfig } from '@/data/bus/stage';
+  import { nanoid } from 'nanoid';
+  import { useRouter } from 'vue-router';
+  import { shapeList } from '@/data/bus/shapes';
+  import translate from '@/hook/useTranslate';
+  import { ref } from 'vue';
+  import { getBoundCount } from '@/api/service/template/template';
+  import { saveTemplate, send } from '../modules/preview/bus';
+  import { showPreview, tipsModal } from './bus';
 
-const modal = ref(false);
-const t = translate("模板模块");
-const tc = translate("公共模块");
-const router = useRouter();
-const clear = () => {
-  shapeList.value = [];
-  router.back();
-};
+  const modal = ref(false);
+  const t = translate('模板模块');
+  const tc = translate('公共模块');
+  const router = useRouter();
+  const clear = () => {
+    shapeList.value = [];
+    router.back();
+  };
 
-const randomName = () => {
-  stageConfig.value.id = "";
-  stageConfig.value.name = nanoid().slice(0, 5);
-};
+  const randomName = () => {
+    stageConfig.value.id = '';
+    stageConfig.value.name = nanoid().slice(0, 5);
+  };
 
-const save = async () => {
-  /* 如果ID为空则保存新的模板 */
-  if (stageConfig.value.id) {
-    const result = await getBoundCount(stageConfig.value.id);
-    if (parseInt(result.data) > 0) {
-      tipsModal.value = true;
+  const save = async () => {
+    /* 如果ID为空则保存新的模板 */
+    if (stageConfig.value.id) {
+      const result = await getBoundCount(stageConfig.value.id);
+      if (parseInt(result.data, 10) > 0) {
+        tipsModal.value = true;
+      }
     }
-  }
-  saveTemplate();
-};
-const preview = () => {
-  showPreview.value = true;
-};
+    saveTemplate();
+  };
+  const preview = () => {
+    showPreview.value = true;
+  };
 </script>
 
 <style lang="scss" scoped>
-.layout-header {
-  line-height: 48px;
-  height: 48px;
-  background-color: #333;
-  color: white;
+  .layout-header {
+    line-height: 48px;
+    height: 48px;
+    background-color: #333;
+    color: white;
 
-  .user {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    padding: 2px;
-    border: 1px solid #eee;
-    img {
+    .user {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      width: 100%;
-      height: 100%;
+      padding: 2px;
+      border: 1px solid #eee;
+      img {
+        border-radius: 50%;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    input {
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 24px;
+      border-radius: $radius-small;
+      background-color: #999;
     }
   }
-
-  input {
-    color: white;
-    text-align: center;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 24px;
-    border-radius: $radius-small;
-    background-color: #999;
+  .random {
+    background-color: transparent;
+    &:hover {
+      background-color: #eeeeee38;
+      color: white;
+    }
   }
-}
-.random {
-  background-color: transparent;
-  &:hover {
-    background-color: #eeeeee38;
-    color: white;
-  }
-}
 </style>

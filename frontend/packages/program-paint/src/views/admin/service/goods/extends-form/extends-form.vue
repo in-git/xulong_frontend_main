@@ -3,15 +3,16 @@
     <a-scrollbar style="height: 100%; overflow: auto">
       <a-form size="mini" :model="form" auto-label-width>
         <a-form-item
+          v-for="(item, key) in form.expands"
+          :key="key"
           field="goodsName"
-          :rules="{  message: tc['校验失败'] }"
+          :rules="{ message: tc['校验失败'] }"
           :label="item.fieldName"
-          v-for="item in form.expands"
         >
           <a-textarea
+            v-model="item.value"
             allow-clear
             :max-length="250"
-            v-model="item.value"
             show-word-limit
           />
         </a-form-item>
@@ -21,9 +22,10 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-import { form } from "../form";
-const tc = translate("公共模块");
+  import translate from '@/hook/useTranslate';
+  import { form } from '../form';
+
+  const tc = translate('公共模块');
 </script>
 
 <style lang="scss" scoped></style>

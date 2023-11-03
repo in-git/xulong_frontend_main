@@ -2,30 +2,30 @@
   <div>
     <div class="text-center">
       <img
-        @load="load"
         fit="fill"
         :preview="false"
         :src="comLogo"
         class="w-100"
         height="80"
+        @load="load"
       />
     </div>
     <a-menu :selected-keys="useKeys">
-      <div v-for="item in menuList">
+      <div v-for="(item, key) in menuList" :key="key">
         <a-sub-menu
-          :title="t[item.meta.title]"
-          :key="item.meta.path"
           v-if="item.name"
           v-show="!item.hidden"
+          :key="item.meta.path"
+          :title="t[item.meta.title]"
         >
           <template #icon>
             <component :is="getIcon(item.meta.icon)"></component>
           </template>
           <a-menu-item
-            :key="m.component"
-            @click="onClickMenuItem(m)"
             v-for="m in item.children"
             v-show="!m.hidden"
+            :key="m.component"
+            @click="onClickMenuItem(m)"
           >
             <template #icon>
               <component :is="getIcon(m.meta.icon)"></component>
@@ -35,9 +35,9 @@
         </a-sub-menu>
         <a-menu-item
           v-if="!item.name"
+          v-show="!item.hidden"
           :key="getPath(item)"
           @click="onClickMenuItem(item.children[0])"
-          v-show="!item.hidden"
         >
           <template #icon>
             <component :is="getIcon(item.children[0].meta.icon)"></component>
@@ -50,72 +50,73 @@
 </template>
 
 <script setup lang="ts">
-import { getRouters } from "@/api/service/system/menu";
-import { navItem } from "@/api/service/system/types";
-import { currentNavigation } from "@/data/bus/system";
-import translate from "@/hook/useTranslate";
-import { deleteUserInfo } from "@/store/modules/user/utils";
-import { computed, onMounted, ref, watch } from "vue";
-import { useRouter } from "vue-router";
-import { pageSetting } from "./bus";
-import iconMap from "./icons";
-import logo from "./logo";
-const t = translate("菜单");
-const router = useRouter();
-const loading = ref(false);
+  import { getRouters } from '@/api/service/system/menu';
+  import { navItem } from '@/api/service/system/types';
+  import { currentNavigation } from '@/data/bus/system';
+  import translate from '@/hook/useTranslate';
+  import { deleteUserInfo } from '@/store/modules/user/utils';
+  import { computed, onMounted, ref, watch } from 'vue';
+  import { useRouter } from 'vue-router';
+  import { pageSetting } from './bus';
+  import iconMap from './icons';
+  import logo from './logo';
 
-const comLogo = computed(() => {
-  return pageSetting.value.logo || logo;
-});
-const load = () => {
-  loading.value = false;
-};
-const useKeys = ref<string[]>([]);
-const menuList = ref([] as Array<any>);
+  const t = translate('菜单');
+  const router = useRouter();
+  const loading = ref(false);
 
-onMounted(() => {
-  getRouters()
-    .then((res) => {
-      // if (!res) {
-      //   deleteUserInfo();
-      //   router.push("/");
-      //   localStorage.setItem("lang", "");
-      //   return;
-      // }
-      if (res.code === 200) {
-        menuList.value = res.data;
-      }
-    })
-    .catch((e) => {
-      // window.location.href = "/";
-      // alert()
-    });
-});
-
-const onClickMenuItem = async (item: navItem) => {
-  currentNavigation.value = item;
-  console.log();
-
-  router.push({
-    path: `/${item.component}/`,
+  const comLogo = computed(() => {
+    return pageSetting.value.logo || logo;
   });
-};
+  const load = () => {
+    loading.value = false;
+  };
+  const useKeys = ref<string[]>([]);
+  const menuList = ref([] as Array<any>);
 
-const getPath = (item: any) => {
-  return item.children[0].component;
-};
-const getIcon = (icon: string) => {
-  return iconMap[icon];
-};
-watch(
-  router.currentRoute,
-  () => {
-    useKeys.value = [];
-    useKeys.value.push(router.currentRoute.value.name?.toString() || "");
-  },
-  {
-    deep: true,
-    immediate: true,
-  }
-);
+  onMounted(() => {
+    getRouters()
+      .then((res) => {
+        // if (!res) {
+        //   deleteUserInfo();
+        //   router.push("/");
+        //   localStorage.setItem("lang", "");
+        //   return;
+        // }
+        if (res.code === 200) {
+          menuList.value = res.data;
+        }
+      })
+      .catch((e) => {
+        // window.location.href = "/";
+        // alert()
+      });
+  });
+
+  const onClickMenuItem = async (item: navItem) => {
+    currentNavigation.value = item;
+    console.log();
+
+    router.push({
+      path: `/${item.component}/`,
+    });
+  };
+
+  const getPath = (item: any) => {
+    return item.children[0].component;
+  };
+  const getIcon = (icon: string) => {
+    return iconMap[icon];
+  };
+  watch(
+    router.currentRoute,
+    () => {
+      useKeys.value = [];
+      useKeys.value.push(router.currentRoute.value.name?.toString() || '');
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  );
 </script>

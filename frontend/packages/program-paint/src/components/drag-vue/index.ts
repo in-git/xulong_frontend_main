@@ -1,7 +1,7 @@
 import DynoItem from './components/DynoItem.vue';
 
 const DynoItemPlugin = () => ({
-  install(Vue:any) {
+  install(Vue: any) {
     const isDuplicateComponent = Vue.options.components[DynoItem.name];
 
     if (isDuplicateComponent) {
@@ -14,4 +14,4 @@ const DynoItemPlugin = () => ({
   },
 });
 
-export { DynoItemPlugin as default, DynoItem };
+export { DynoItemPlugin as any, DynoItem };

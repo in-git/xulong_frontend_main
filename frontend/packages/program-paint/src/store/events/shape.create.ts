@@ -1,24 +1,19 @@
-import { VideoShape } from "./../../types/VideoShape";
-import { DBarcode } from "./../../types/Barcode";
-import { IShapeProps } from "@/interface/shape/IShape";
-import { stageConfig } from "../../data/bus/stage";
-import { nanoid } from "nanoid";
-import { addShape, getMaxIndex } from "./shape.actions";
-import { IType } from "@/interface/shape/IStage";
-import { getTextDomRect } from "@/utils/dom.utils";
-import { previewBarCode, previewQrCode } from "@/api/service/utils";
-import { DQrcode, Qrcode } from "@/types/Qrcode";
-import { Barcode } from "@/types/Barcode";
-import { DynamicText, TextShape } from "@/types/TextShape";
-import { DImageShape, ImageShape } from "@/types/ImageShape";
-import { RectShape } from "@/types/RectShape";
-/**
- * 注释: 创建一个矩形
- *
- * */
-export const createRect = () => {
-  createShape(new RectShape());
-};
+import { IShapeProps } from '@/interface/shape/IShape';
+import { nanoid } from 'nanoid';
+import { IType } from '@/interface/shape/IStage';
+import { getTextDomRect } from '@/utils/dom.utils';
+// eslint-disable-next-line import/no-cycle
+import { previewBarCode, previewQrCode } from '@/api/service/utils';
+import { DQrcode, Qrcode } from '@/types/Qrcode';
+import { Barcode, DBarcode } from '@/types/Barcode';
+import { DynamicText, TextShape } from '@/types/TextShape';
+import { DImageShape, ImageShape } from '@/types/ImageShape';
+import { RectShape } from '@/types/RectShape';
+import { addShape, getMaxIndex } from './shape.actions';
+import { stageConfig } from '../../data/bus/stage';
+
+import { VideoShape } from '../../types/VideoShape';
+
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
   config.x = Math.round(stageConfig.value.w / 2 - config.w / 2);
@@ -28,25 +23,33 @@ export const createShape = (config: IShapeProps) => {
   addShape(JSON.parse(JSON.stringify(config)));
 };
 
+/**
+ * 注释: 创建一个矩形
+ *
+ * */
+export const createRect = () => {
+  createShape(new RectShape());
+};
+
 /* 创建文本类型 */
 export const createText = () => {
-  var textConfig = new TextShape();
+  const textConfig = new TextShape();
 
-  textConfig.w=80;
-  textConfig.h=30
+  textConfig.w = 80;
+  textConfig.h = 30;
   // var rect = getTextDomRect(textConfig);
   // textConfig.w = Math.round(rect.width);
   // textConfig.h = Math.round(rect.height);
-  textConfig.text = "text";
+  textConfig.text = 'text';
   createShape(textConfig);
 };
 
 /* 创建qrcode类型 */
 
 export const createQrcode = async () => {
-  var qrconfig = new Qrcode();
+  const qrconfig = new Qrcode();
 
-  var qrcode = await previewQrCode({
+  const qrcode = await previewQrCode({
     text: qrconfig.text,
     /* 二维码的大小 */
     size: qrconfig.size,
@@ -63,15 +66,15 @@ export const createQrcode = async () => {
 /* 创建动态qrcode类型 */
 
 export const createDynamicQrcode = async () => {
-  var qrconfig = new DQrcode();
+  const qrconfig = new DQrcode();
   createShape(qrconfig);
 };
 
 /* 创建barcode类型 */
 
 export const createBarcode = async () => {
-  var barcode = new Barcode();
-  var qrcode = await previewBarCode({
+  const barcode = new Barcode();
+  const qrcode = await previewBarCode({
     bgcolor: barcode.bgcolor,
     showText: barcode.showText,
     text: barcode.text,
@@ -89,14 +92,14 @@ export const createBarcode = async () => {
 /* 创建动态barcode类型 */
 
 export const createDynamicBarcode = () => {
-  var barcode = new DBarcode();
+  const barcode = new DBarcode();
   createShape(barcode);
 };
 /* 创建图片类型 */
 
 export const createImage = async (src?: string) => {
-  var imageConfig = new ImageShape();
-  if (!!src) {
+  const imageConfig = new ImageShape();
+  if (src) {
     imageConfig.src = src;
     imageConfig.cacheSrc = src;
   }
@@ -106,7 +109,7 @@ export const createImage = async (src?: string) => {
 /* 创建动态图片类型 */
 
 export const createDynamicImage = async (src?: string) => {
-  var imageConfig = new DImageShape();
+  const imageConfig = new DImageShape();
   createShape(imageConfig);
   return imageConfig;
 };
@@ -119,22 +122,22 @@ export const createDynamicText = async (
   fieldId: string,
   fieldType: 0 | 1 | 2
 ) => {
-  var config = new DynamicText();
+  const config = new DynamicText();
   config.type = IType.DTEXT;
   config.text = text;
   config.fieldId = fieldId;
   config.fieldCode = fieldCode;
 
   config.fieldType = fieldType;
-  var rect = getTextDomRect(config);
-  config.w = parseInt(`${rect.width}`);
-  config.h = parseInt(`${rect.height}`);
+  const rect = getTextDomRect(config);
+  config.w = parseInt(`${rect.width}`, 10);
+  config.h = parseInt(`${rect.height}`, 10);
   config.lineHeight = rect.height;
   createShape(config);
 };
 
 export const createVideo = () => {
-  var config = new VideoShape();
+  const config = new VideoShape();
 
   createShape(config);
 };

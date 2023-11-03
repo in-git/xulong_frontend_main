@@ -1,25 +1,26 @@
-import { ref } from "vue";
+import { ref } from 'vue';
 
+// eslint-disable-next-line import/prefer-default-export
 export const formData = ref({
   show: false,
-  menuId: "",
-  menuName: "",
+  menuId: '',
+  menuName: '',
   parentName: null,
-  parentId: "0",
+  parentId: '0',
   orderNum: undefined as any,
-  path: "",
-  component: "",
+  path: '',
+  component: '',
   isFrame: 1,
   isCache: 1,
-  menuType: "目录",
-  visible: "0",
+  menuType: '目录',
+  visible: '0',
   status: 0,
   perms: [],
-  icon: "#",
-  createBy: "",
-  createTime: "",
+  icon: '#',
+  createBy: '',
+  createTime: '',
   updateBy: null,
   updateTime: null,
-  remark: "",
+  remark: '',
   params: {},
 });

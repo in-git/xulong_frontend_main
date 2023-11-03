@@ -4,7 +4,7 @@
       <div class="w-100 flex justify-between container-header py-12 px-16">
         <div class="flex gc-4">
           <div class="text-14 text-bold">
-            {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
+            {{ t['模板名称'] }} <a-tag>{{ stageConfig.name }}</a-tag>
           </div>
 
           <a-popover position="bottom" trigger="click">
@@ -43,7 +43,7 @@
           </div> -->
         </div>
       </div>
-      <div class="flex-1" v-loading="loading">
+      <div v-loading="loading" class="flex-1">
         <div class="w-100 h-100 flex flex-s">
           <img class="w-80 h-80" :src="previewImageSrc" />
         </div>
@@ -53,68 +53,68 @@
 </template>
 
 <script setup lang="ts">
-import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
-import { onMounted, ref } from "vue";
-import { getBoundCount, previewTpl } from "@/api/service/template/template";
-import { previewImageSrc } from "./bus";
+  import { shapeList } from '@/data/bus/shapes';
+  import { stageConfig } from '@/data/bus/stage';
+  import { onMounted, ref } from 'vue';
+  import { getBoundCount, previewTpl } from '@/api/service/template/template';
+  import translate from '@/hook/useTranslate';
+  import { previewImageSrc } from './bus';
 
-import translate from "@/hook/useTranslate";
-const t = translate("模板模块");
-const tc = translate("公共模块");
-const loading = ref(true);
-const number = ref(0);
-onMounted(async () => {
-  const tempalteId = stageConfig.value.id;
-  if (tempalteId) {
-    const result = await getBoundCount(tempalteId);
-    number.value=parseInt(result.data)
-  }
+  const t = translate('模板模块');
+  const tc = translate('公共模块');
+  const loading = ref(true);
+  const number = ref(0);
 
-  previewImage();
-});
+  /**
+   * 注释: 生成预览
+   *
+   * */
+  const previewImage = async () => {
+    loading.value = true;
+    const result = await previewTpl({
+      stage: stageConfig.value,
+      templateList: shapeList.value,
+    });
+    previewImageSrc.value = result.data;
+    loading.value = false;
+  };
+  onMounted(async () => {
+    const tempalteId = stageConfig.value.id;
+    if (tempalteId) {
+      const result = await getBoundCount(tempalteId);
+      number.value = parseInt(result.data, 10);
+    }
 
-/**
- * 注释: 生成预览
- *
- * */
-const previewImage = async () => {
-  loading.value = true;
-  const result = await previewTpl({
-    stage: stageConfig.value,
-    templateList: shapeList.value,
+    previewImage();
   });
-  previewImageSrc.value = result.data;
-  loading.value = false;
-};
 </script>
 
 <style lang="scss" scoped>
-.image-container {
-  background-color: #f8f8f8;
-  color: black;
-  max-height: 500px;
-  .container-header {
-    background-color: white;
-    line-height: 24px;
-  }
-  .dispatch {
-    background-color: $primary;
-    border-radius: 4px;
-    text-align: center;
-    color: white;
-    height: 24px;
-    line-height: 24px;
-  }
+  .image-container {
+    background-color: #f8f8f8;
+    color: black;
+    max-height: 500px;
+    .container-header {
+      background-color: white;
+      line-height: 24px;
+    }
+    .dispatch {
+      background-color: $primary;
+      border-radius: 4px;
+      text-align: center;
+      color: white;
+      height: 24px;
+      line-height: 24px;
+    }
 
-  img {
-    object-fit: contain;
+    img {
+      object-fit: contain;
+    }
+    .tags {
+      background-color: #333;
+      color: white;
+      border-radius: 2px;
+      padding: 0 12px;
+    }
   }
-  .tags {
-    background-color: #333;
-    color: white;
-    border-radius: 2px;
-    padding: 0 12px;
-  }
-}
 </style>

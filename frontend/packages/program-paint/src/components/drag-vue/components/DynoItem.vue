@@ -1,7 +1,7 @@
 <template>
   <div
-    data-test="root"
     ref="root"
+    data-test="root"
     :style="style"
     :class="[
       {
@@ -33,400 +33,403 @@
     </div>
   </div>
 </template>
+
 <script lang="ts">
-import {
-  ref,
-  computed,
-  onMounted,
-  onBeforeUnmount,
-  watch,
-  reactive,
-  defineComponent,
-} from "vue";
-import events from "../utils/events";
-import useDrag from "../hooks/drag";
-import useTransform from "../hooks/transform";
-import useResize from "../hooks/resize";
-import {
-  addEvent,
-  removeEvent,
-  getBoundSize,
-  getParentSize,
-} from "../utils/dom";
-import classProps from "./classProps";
-import transformProps from "./transformProps";
+  import {
+    ref,
+    computed,
+    onMounted,
+    onBeforeUnmount,
+    watch,
+    reactive,
+    defineComponent,
+  } from 'vue';
+  import events from '../utils/events';
+  import useDrag from '../hooks/drag';
+  import useTransform from '../hooks/transform';
+  import useResize from '../hooks/resize';
+  import {
+    addEvent,
+    removeEvent,
+    getBoundSize,
+    getParentSize,
+  } from '../utils/dom';
+  import classProps from './classProps';
+  import transformProps from './transformProps';
 
-const userSelectNone = {
-  userSelect: "none",
-  MozUserSelect: "none",
-  WebkitUserSelect: "none",
-  MsUserSelect: "none",
-};
-const userSelectAuto = {
-  userSelect: "auto",
-  MozUserSelect: "auto",
-  WebkitUserSelect: "auto",
-  MsUserSelect: "auto",
-};
+  const userSelectNone = {
+    userSelect: 'none',
+    MozUserSelect: 'none',
+    WebkitUserSelect: 'none',
+    MsUserSelect: 'none',
+  };
+  const userSelectAuto = {
+    userSelect: 'auto',
+    MozUserSelect: 'auto',
+    WebkitUserSelect: 'auto',
+    MsUserSelect: 'auto',
+  };
 
-export default /* #__PURE__ */ defineComponent({
-  name: "dyno-item",
-  emits: [
-    "activated",
-    "touchstart",
-    "dragging",
-    "drag-stop",
-    "deactivated",
-    "resizing",
-    "resize-stop",
-    "onContextmenu",
-  ],
-  props: {
-    // custom class params
-    ...classProps,
-    ...transformProps,
-    // Component controls
-    /**
-     * Active state for the component, this props when change emit activated and deactivated event
-     */
-    active: {
-      type: Boolean,
-      default: false,
-    },
-    /**
-     * Draggable state for the component.
-     */
-    draggable: {
-      type: Boolean,
-      default: true,
-    },
-    /**
-     * UserSelect state for the component.
-     */
-    disableUserSelect: {
-      type: Boolean,
-      default: true,
-    },
-    /**
-     * Keep the component ever active
-     */
-    preventDeactivation: {
-      type: Boolean,
-      default: false,
-    },
-    /**
-     * Enable native drag inside the component
-     */
-    enableNativeDrag: {
-      type: Boolean,
-      default: false,
-    },
-    /**
-     * Restrict size and movement to parent element
-     */
-    parent: {
-      type: Boolean,
-      default: false,
-    },
-    /**
-     * Enable or disable element resize
-     */
-    resizable: {
-      type: Boolean,
-      default: true,
-    },
-    dragCancel: {
-      type: String,
-      default: null,
-    },
-    dragHandle: {
-      type: String,
-      default: null,
-    },
-    onResizeStart: {
-      type: Function,
-      default: () => true,
-    },
-    onResize: {
-      type: Function,
-      default: () => true,
-    },
-    scale: {
-      type: [Number, Array],
-      default: 1,
-      validator: (val: any) => {
-        if (typeof val === "number") {
-          return val > 0;
-        }
-        return val.length === 2 && val[0] > 0 && val[1] > 0;
+  export default /* #__PURE__ */ defineComponent({
+    name: 'DynoItem',
+    props: {
+      // custom class params
+      ...classProps,
+      ...transformProps,
+      // Component controls
+      /**
+       * Active state for the component, this props when change emit activated and deactivated event
+       */
+      active: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Draggable state for the component.
+       */
+      draggable: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * UserSelect state for the component.
+       */
+      disableUserSelect: {
+        type: Boolean,
+        default: true,
+      },
+      /**
+       * Keep the component ever active
+       */
+      preventDeactivation: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Enable native drag inside the component
+       */
+      enableNativeDrag: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Restrict size and movement to parent element
+       */
+      parent: {
+        type: Boolean,
+        default: false,
+      },
+      /**
+       * Enable or disable element resize
+       */
+      resizable: {
+        type: Boolean,
+        default: true,
+      },
+      dragCancel: {
+        type: String,
+        default: null,
+      },
+      dragHandle: {
+        type: String,
+        default: null,
+      },
+      onResizeStart: {
+        type: Function,
+        default: () => true,
+      },
+      onResize: {
+        type: Function,
+        default: () => true,
+      },
+      scale: {
+        type: [Number, Array],
+        default: 1,
+        validator: (val: any) => {
+          if (typeof val === 'number') {
+            return val > 0;
+          }
+          return val.length === 2 && val[0] > 0 && val[1] > 0;
+        },
+      },
+      onDragStart: {
+        type: Function,
+        default: () => true,
+      },
+      onDrag: {
+        type: Function,
+        default: () => true,
+      },
+      handles: {
+        type: Array,
+        default: () => ['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml'],
+        validator: (val: any) => {
+          const s = new Set(['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml']);
+          return new Set(val.filter((h: any) => s.has(h))).size === val.length;
+        },
+      },
+      grid: {
+        type: Array,
+        default: () => [1, 1],
       },
     },
-    onDragStart: {
-      type: Function,
-      default: () => true,
-    },
-    onDrag: {
-      type: Function,
-      default: () => true,
-    },
-    handles: {
-      type: Array,
-      default: () => ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
-      validator: (val: any) => {
-        const s = new Set(["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"]);
-        return new Set(val.filter((h: any) => s.has(h))).size === val.length;
-      },
-    },
-    grid: {
-      type: Array,
-      default: () => [1, 1],
-    },
-  },
-  setup(props, context) {
-    // Check win and height
-    // eslint-disable-next-line
+    emits: [
+      'activated',
+      'touchstart',
+      'dragging',
+      'drag-stop',
+      'deactivated',
+      'resizing',
+      'resize-stop',
+      'onContextmenu',
+    ],
+    setup(props, context) {
+      // Check win and height
+      // eslint-disable-next-line
     if (props.maxWidth && props.minWidth > props.maxWidth) {
-      console.warn(
-        "[warn]: Invalid prop: minWidth cannot be greater than maxWidth"
-      );
-    }
-    // eslint-disable-next-line
+        console.warn(
+          '[warn]: Invalid prop: minWidth cannot be greater than maxWidth'
+        );
+      }
+      // eslint-disable-next-line
     if (props.maxWidth && props.minHeight > props.maxHeight) {
-      console.warn(
-        "[warn]: Invalid prop: minHeight cannot be greater than maxHeight"
-      );
-    }
-    const onContextmenu = () => {
-      context.emit("onContextmenu");
-    };
-    const domRect: any = reactive({
-      bounds: {
-        minLeft: null,
-        maxLeft: null,
-        minRight: null,
-        maxRight: null,
-        minTop: null,
-        maxTop: null,
-        minBottom: null,
-        maxBottom: null,
-      },
-      width: null,
-      height: null,
-      left: props.x,
-      top: props.y,
-      right: 0,
-      bottom: 0,
-    });
-    const mouseClickPosition = ref({});
-    const root: any = ref({});
-    const content = ref();
-    const eventsFor = ref(events.mouse);
-    const parentHeight: any = ref(null);
-    const parentWidth: any = ref(null);
-    const aspectFactor: any = ref(null);
-    const enabled = ref(props.active);
-    const setNativeDrag = (val: any) => {
-      // Enable the html5 dragstart event
-      if (!val && !!root.value) {
-        root.value.ondragstart = () => false;
+        console.warn(
+          '[warn]: Invalid prop: minHeight cannot be greater than maxHeight'
+        );
       }
-    };
-    const resetBoundsAndMouseState = () => {
-      mouseClickPosition.value = {
-        mouseX: 0,
-        mouseY: 0,
-        x: 0,
-        y: 0,
-        w: 0,
-        h: 0,
+      const onContextmenu = () => {
+        context.emit('onContextmenu');
       };
-      domRect.bounds = {
-        minLeft: null,
-        maxLeft: null,
-        minRight: null,
-        maxRight: null,
-        minTop: null,
-        maxTop: null,
-        minBottom: null,
-        maxBottom: null,
+      const domRect: any = reactive({
+        bounds: {
+          minLeft: null,
+          maxLeft: null,
+          minRight: null,
+          maxRight: null,
+          minTop: null,
+          maxTop: null,
+          minBottom: null,
+          maxBottom: null,
+        },
+        width: null,
+        height: null,
+        left: props.x,
+        top: props.y,
+        right: 0,
+        bottom: 0,
+      });
+      const mouseClickPosition = ref({});
+      const root: any = ref({});
+      const content = ref();
+      const eventsFor = ref(events.mouse);
+      const parentHeight: any = ref(null);
+      const parentWidth: any = ref(null);
+      const aspectFactor: any = ref(null);
+      const enabled = ref(props.active);
+      const setNativeDrag = (val: any) => {
+        // Enable the html5 dragstart event
+        if (!val && !!root.value) {
+          root.value.ondragstart = () => false;
+        }
       };
-    };
-    resetBoundsAndMouseState();
-    const { elementMouseDown, elementTouchDown, dragging } = useDrag({
-      props,
-      context,
-      mouseClickPosition,
-      domRect,
-      eventsFor,
-      root,
-      enabled,
-      parentHeight,
-      parentWidth,
-      resetBoundsAndMouseState,
-    });
-
-    const {
-      handleResize,
-      handleDown,
-      handleTouchDown,
-      actualHandles,
-      resizing,
-    } = useResize({
-      context,
-      props,
-      domRect,
-      mouseClickPosition,
-      aspectFactor,
-      parentWidth,
-      parentHeight,
-      eventsFor,
-      resetBoundsAndMouseState,
-    });
-    /**
-     * Enable transformations for props x,y and w,h
-     */
-    useTransform({
-      props,
-      resizing,
-      dragging,
-      domRect,
-      aspectFactor,
-      parentWidth,
-      parentHeight,
-      content,
-    });
-    const deselect = (e: any) => {
-      const { target } = e;
-      const regex = new RegExp(`${props.className}-([trmbl]{2})`, "");
-      if (!root.value.contains(target) && !regex.test(target.className)) {
-        if (enabled.value && !props.preventDeactivation) {
-          enabled.value = false;
-          context.emit("deactivated");
-        }
-        if (eventsFor.value) {
-          removeEvent(
-            document.documentElement,
-            eventsFor.value.move,
-            handleResize
-          );
-        }
-      }
+      const resetBoundsAndMouseState = () => {
+        mouseClickPosition.value = {
+          mouseX: 0,
+          mouseY: 0,
+          x: 0,
+          y: 0,
+          w: 0,
+          h: 0,
+        };
+        domRect.bounds = {
+          minLeft: null,
+          maxLeft: null,
+          minRight: null,
+          maxRight: null,
+          minTop: null,
+          maxTop: null,
+          minBottom: null,
+          maxBottom: null,
+        };
+      };
       resetBoundsAndMouseState();
-    };
-    const checkParentSize = () => {
-      if (props.parent) {
+      const { elementMouseDown, elementTouchDown, dragging } = useDrag({
+        props,
+        context,
+        mouseClickPosition,
+        domRect,
+        eventsFor,
+        root,
+        enabled,
+        parentHeight,
+        parentWidth,
+        resetBoundsAndMouseState,
+      });
+
+      const {
+        handleResize,
+        handleDown,
+        handleTouchDown,
+        actualHandles,
+        resizing,
+      } = useResize({
+        context,
+        props,
+        domRect,
+        mouseClickPosition,
+        aspectFactor,
+        parentWidth,
+        parentHeight,
+        eventsFor,
+        resetBoundsAndMouseState,
+        root: undefined,
+        enabled: undefined,
+      });
+      /**
+       * Enable transformations for props x,y and w,h
+       */
+      useTransform({
+        props,
+        resizing,
+        dragging,
+        domRect,
+        aspectFactor,
+        parentWidth,
+        parentHeight,
+        content,
+      });
+      const deselect = (e: any) => {
+        const { target } = e;
+        const regex = new RegExp(`${props.className}-([trmbl]{2})`, '');
+        if (!root.value.contains(target) && !regex.test(target.className)) {
+          if (enabled.value && !props.preventDeactivation) {
+            enabled.value = false;
+            context.emit('deactivated');
+          }
+          if (eventsFor.value) {
+            removeEvent(
+              document.documentElement,
+              eventsFor.value.move,
+              handleResize
+            );
+          }
+        }
+        resetBoundsAndMouseState();
+      };
+      const checkParentSize = () => {
+        if (props.parent) {
+          [parentWidth.value, parentHeight.value] = getParentSize(
+            root.value,
+            props.parent
+          );
+          domRect.right = parentWidth.value - domRect.width - domRect.left;
+          domRect.bottom = parentHeight.value - domRect.height - domRect.top;
+        }
+      };
+      onMounted(() => {
+        setNativeDrag(props.enableNativeDrag);
         [parentWidth.value, parentHeight.value] = getParentSize(
           root.value,
           props.parent
         );
+        [domRect.width, domRect.height] = getBoundSize(content.value.children);
+        aspectFactor.value =
+          (props.w !== 'auto' ? props.w : domRect.width) /
+          (props.h !== 'auto' ? props.h : domRect.height);
+        domRect.width = props.w !== 'auto' ? props.w : domRect.width;
+        domRect.height = props.h !== 'auto' ? props.h : domRect.height;
         domRect.right = parentWidth.value - domRect.width - domRect.left;
         domRect.bottom = parentHeight.value - domRect.height - domRect.top;
-      }
-    };
-    onMounted(() => {
-      setNativeDrag(props.enableNativeDrag);
-      [parentWidth.value, parentHeight.value] = getParentSize(
-        root.value,
-        props.parent
+        if (props.active) {
+          context.emit('activated');
+        }
+        addEvent(document.documentElement, 'mousedown', deselect);
+        addEvent(document.documentElement, 'touchend touchcancel', deselect);
+        addEvent(window, 'resize', checkParentSize);
+      });
+      const handleStyle = computed(() => ({
+        display: enabled.value ? 'block' : 'none',
+      }));
+      const style: any = computed(() => ({
+        'transform': `translate(${domRect.left}px, ${domRect.top}px)`,
+        '-webkit-transition': 'transform 0s ease-in-out',
+        'width': `${domRect.width}px`,
+        'height': `${domRect.height}px`,
+        'zIndex': props.z,
+        'position': 'absolute',
+        ...(dragging.value && props.disableUserSelect
+          ? userSelectNone
+          : userSelectAuto),
+      }));
+      const contentStyle: any = computed(() => ({
+        width: `${domRect.width}px`,
+        height: `${domRect.height}px`,
+        position: 'absolute',
+        // overflow: "auto",
+        ...(dragging.value && props.disableUserSelect
+          ? userSelectNone
+          : userSelectAuto),
+      }));
+      onBeforeUnmount(() => {
+        removeEvent(document.documentElement, 'mousedown', deselect);
+        removeEvent(document.documentElement, 'touchend touchcancel', deselect);
+        removeEvent(window, 'resize', checkParentSize);
+      });
+
+      watch(
+        () => props.lockAspectRatio,
+        (val) => {
+          if (val) {
+            aspectFactor.value = domRect.width / domRect.height;
+          } else {
+            aspectFactor.value = null;
+          }
+        }
       );
-      [domRect.width, domRect.height] = getBoundSize(content.value.children);
-      aspectFactor.value =
-        (props.w !== "auto" ? props.w : domRect.width) /
-        (props.h !== "auto" ? props.h : domRect.height);
-      domRect.width = props.w !== "auto" ? props.w : domRect.width;
-      domRect.height = props.h !== "auto" ? props.h : domRect.height;
-      domRect.right = parentWidth.value - domRect.width - domRect.left;
-      domRect.bottom = parentHeight.value - domRect.height - domRect.top;
-      if (props.active) {
-        context.emit("activated");
-      }
-      addEvent(document.documentElement, "mousedown", deselect);
-      addEvent(document.documentElement, "touchend touchcancel", deselect);
-      addEvent(window, "resize", checkParentSize);
-    });
-    const handleStyle = computed(() => ({
-      display: enabled.value ? "block" : "none",
-    }));
-    const style: any = computed(() => ({
-      transform: `translate(${domRect.left}px, ${domRect.top}px)`,
-      "-webkit-transition": "transform 0s ease-in-out",
-      width: `${domRect.width}px`,
-      height: `${domRect.height}px`,
-      zIndex: props.z,
-      position: "absolute",
-      ...(dragging.value && props.disableUserSelect
-        ? userSelectNone
-        : userSelectAuto),
-    }));
-    const contentStyle: any = computed(() => ({
-      width: `${domRect.width}px`,
-      height: `${domRect.height}px`,
-      position: "absolute",
-      // overflow: "auto",
-      ...(dragging.value && props.disableUserSelect
-        ? userSelectNone
-        : userSelectAuto),
-    }));
-    onBeforeUnmount(() => {
-      removeEvent(document.documentElement, "mousedown", deselect);
-      removeEvent(document.documentElement, "touchend touchcancel", deselect);
-      removeEvent(window, "resize", checkParentSize);
-    });
-
-    watch(
-      () => props.lockAspectRatio,
-      (val) => {
-        if (val) {
-          aspectFactor.value = domRect.width / domRect.height;
-        } else {
-          aspectFactor.value = null;
+      watch(
+        () => props.parent,
+        () => {
+          checkParentSize();
         }
-      }
-    );
-    watch(
-      () => props.parent,
-      () => {
-        checkParentSize();
-      }
-    );
-    watch(
-      () => props.enableNativeDrag,
-      (val) => {
-        setNativeDrag(val);
-      }
-    );
-    watch(
-      () => props.active,
-      (val) => {
-        enabled.value = val;
-        if (val) {
-          context.emit("activated");
-        } else {
-          context.emit("deactivated");
+      );
+      watch(
+        () => props.enableNativeDrag,
+        (val) => {
+          setNativeDrag(val);
         }
-      }
-    );
+      );
+      watch(
+        () => props.active,
+        (val) => {
+          enabled.value = val;
+          if (val) {
+            context.emit('activated');
+          } else {
+            context.emit('deactivated');
+          }
+        }
+      );
 
-    return {
-      // Dragging feature
-      elementMouseDown,
-      elementTouchDown,
-      dragging,
-      // Resize feature
-      resizing,
-      handleDown,
-      handleTouchDown,
-      actualHandles,
-      // Item
-      root,
-      style,
-      contentStyle,
-      handleStyle,
-      enabled,
-      content,
-      aspectFactor,
-      onContextmenu,
-    };
-  },
-});
+      return {
+        // Dragging feature
+        elementMouseDown,
+        elementTouchDown,
+        dragging,
+        // Resize feature
+        resizing,
+        handleDown,
+        handleTouchDown,
+        actualHandles,
+        // Item
+        root,
+        style,
+        contentStyle,
+        handleStyle,
+        enabled,
+        content,
+        aspectFactor,
+        onContextmenu,
+      };
+    },
+  });
 </script>

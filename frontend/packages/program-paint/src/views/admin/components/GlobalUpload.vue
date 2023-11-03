@@ -1,7 +1,7 @@
 <template>
   <a-dropdown :popup-max-height="false">
     <a-button size="mini" type="primary">
-      {{ t["批量操作"] }} <IconCaretDown />
+      {{ t['批量操作'] }} <IconCaretDown />
     </a-button>
     <template #content>
       <a-doption
@@ -24,28 +24,28 @@
 </template>
 
 <script setup lang="ts">
-import { fileTemplate, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
-import { useUploadFile } from "@/utils/file";
-import { getResult } from "@/utils/form";
+  import { fileTemplate, updateFile } from '@/api/service/utils';
+  import translate from '@/hook/useTranslate';
+  import { useUploadFile } from '@/utils/file';
+  import { getResult } from '@/utils/form';
 
-const t = translate("公共模块");
-interface Config {
-  type: number;
-  text: string;
-}
-var props = defineProps<{
-  uploadArray: Array<Config>;
-  downloadArray: Array<Config>;
-  url: string;
-}>();
+  const t = translate('公共模块');
+  interface Config {
+    type: number;
+    text: string;
+  }
+  const props = defineProps<{
+    uploadArray: Array<Config>;
+    downloadArray: Array<Config>;
+    url: string;
+  }>();
 
-const download = (item: Config) => {
-  fileTemplate(props.url, item.type);
-};
-const upload = async (item: Config) => {
-  const file = await useUploadFile(".xls,.xlsx");
-  const result = await updateFile(file, props.url, item.type.toString());
-  getResult(result.data, null, null);
-};
+  const download = (item: Config) => {
+    fileTemplate(props.url, item.type);
+  };
+  const upload = async (item: Config) => {
+    const file = await useUploadFile('.xls,.xlsx');
+    const result = await updateFile(file, props.url, item.type.toString());
+    getResult(result.data, null, null);
+  };
 </script>

@@ -1,8 +1,8 @@
 <template>
-  <div class="template-info" v-draggable="true" v-if="templateInfoConfig.show">
+  <div v-if="templateInfoConfig.show" v-draggable="true" class="template-info">
     <div
-      v-loading="templateInfoConfig.loading"
       v-if="templateInfoConfig.loading"
+      v-loading="templateInfoConfig.loading"
       class="w-100 h-100"
       style="height: 300px"
     ></div>
@@ -30,75 +30,75 @@
       </div>
       <hr />
       <div class="px-16 actions flex justify-right">
-        <x-button primary @click="editTemplate">
+        <a-button size="mini" primary @click="editTemplate">
           <IconEdit />
-        </x-button>
+        </a-button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { shapeList as List } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
-import { templateInfoConfig } from ".";
+  import { shapeList as List } from '@/data/bus/shapes';
+  import { stageConfig } from '@/data/bus/stage';
+  import { templateInfoConfig } from '.';
 
-/**
- * 注释: 编辑模板
- *
- * */
-const editTemplate = () => {
-  var { templateData } = templateInfoConfig.info;
-  try {
-    var { templateList, stage, shapeList } = JSON.parse(templateData);
-    List.value = templateList || shapeList;
-    stageConfig.value = stage;
-    templateInfoConfig.show = false;
-    stageConfig.value.id = templateInfoConfig.info.templateId;
-    stageConfig.value.name = templateInfoConfig.title;
-  } catch (error) {
-    console.log("出了点错", error);
-  }
-};
+  /**
+   * 注释: 编辑模板
+   *
+   * */
+  const editTemplate = () => {
+    const { templateData } = templateInfoConfig.info;
+    try {
+      const { templateList, stage, shapeList } = JSON.parse(templateData);
+      List.value = templateList || shapeList;
+      stageConfig.value = stage;
+      templateInfoConfig.show = false;
+      stageConfig.value.id = templateInfoConfig.info.templateId;
+      stageConfig.value.name = templateInfoConfig.title;
+    } catch (error) {
+      console.log('出了点错', error);
+    }
+  };
 </script>
 
 <style lang="scss" scoped>
-.template-info {
-  left: 20%;
-  position: fixed;
-  background-color: white;
-  border: 1px solid #eee;
-  box-shadow: $shadow;
-  top: 120px;
-  width: 400px;
-  z-index: 40;
-  white-space: initial;
-  border-radius: $radius-small;
-  .image {
-    width: 100%;
-    height: 180px;
+  .template-info {
+    left: 20%;
+    position: fixed;
+    background-color: white;
+    border: 1px solid #eee;
+    box-shadow: $shadow;
+    top: 120px;
+    width: 400px;
+    z-index: 40;
+    white-space: initial;
+    border-radius: $radius-small;
+    .image {
+      width: 100%;
+      height: 180px;
 
-    img {
-      width: 80%;
-      object-fit: contain;
-      height: 100%;
+      img {
+        width: 80%;
+        object-fit: contain;
+        height: 100%;
+      }
+    }
+    .actions {
+      padding: 10px 0;
+      .icon-item {
+        background-color: #f8f8f8;
+        padding: 4px 16px;
+        border-radius: $radius-small;
+      }
+    }
+    .tags {
+      background-color: #333;
+      color: white;
+      border-radius: 2px;
+      padding: 0 6px;
+      line-height: 14px;
+      font-size: 12px;
     }
   }
-  .actions {
-    padding: 10px 0;
-    .icon-item {
-      background-color: #f8f8f8;
-      padding: 4px 16px;
-      border-radius: $radius-small;
-    }
-  }
-  .tags {
-    background-color: #333;
-    color: white;
-    border-radius: 2px;
-    padding: 0 6px;
-    line-height: 14px;
-    font-size: 12px;
-  }
-}
 </style>

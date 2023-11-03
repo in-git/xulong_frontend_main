@@ -5,17 +5,18 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  on: String,
-  off: String,
-  value: Boolean,
-  size: String,
-});
+  defineProps({
+    on: String,
+    off: String,
+    value: Boolean,
+    size: String,
+  });
 </script>
+
 <script lang="ts">
-export default {
-  name: "x-switch-icon",
-};
+  export default {
+    name: 'XSwitchIcon',
+  };
 </script>
 
 <style lang="scss" scoped></style>

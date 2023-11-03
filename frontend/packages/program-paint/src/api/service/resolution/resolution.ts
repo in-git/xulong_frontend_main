@@ -1,7 +1,8 @@
-import { ITableResponse } from "./../../../interface/http/IAxios";
-import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { Resolution } from "./types";
+// eslint-disable-next-line import/no-cycle
+import http from '@/api/config/http';
+import { IQueryParams, ITableResponse } from '@/interface/http/IAxios';
+import { Resolution } from './types';
+
 export interface IResolution {
   resolutionId: string;
   width: number;
@@ -11,38 +12,38 @@ export interface IResolution {
   scale: number;
   code: string;
   toRotate: number;
-  mode:string;
-  color:string
+  mode: string;
+  color: string;
 }
 export function listResolution(
   query?: IQueryParams
 ): Promise<ITableResponse<IResolution>> {
   return http.request({
-    url: "/resolution/resolution/list",
-    method: "get",
+    url: '/resolution/resolution/list',
+    method: 'get',
     params: query,
   });
 }
 // 删除resolution
 export function delResolution(resolutionId: Array<string>) {
   return http.request({
-    url: "/resolution/resolution/" + resolutionId,
-    method: "delete",
+    url: `/resolution/resolution/${resolutionId}`,
+    method: 'delete',
   });
 }
 // 新增resolution
 export function addResolution(data: Resolution) {
   return http.request({
-    url: "/resolution/resolution",
-    method: "post",
-    data: data,
+    url: '/resolution/resolution',
+    method: 'post',
+    data,
   });
 }
 // 修改resolution
-export function updateResolution(data:Resolution) {
+export function updateResolution(data: Resolution) {
   return http.request({
-    url: "/resolution/resolution",
-    method: "put",
-    data: data,
+    url: '/resolution/resolution',
+    method: 'put',
+    data,
   });
 }

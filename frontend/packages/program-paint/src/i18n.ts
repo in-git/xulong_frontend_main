@@ -1,6 +1,7 @@
-import axois from "axios";
-import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
-import { updateLang } from "./api/service/user";
+import axois from 'axios';
+import { getLanguage, setLanguage } from './store/modules/system/system.utils';
+import { updateLang } from './api/service/user';
+
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
 export async function getLangList() {
@@ -25,7 +26,7 @@ export async function setLang(lang: string) {
   const getLang = await axois.get(url);
   const { data } = getLang;
   const oldLang = getLanguage().value;
-  if (oldLang.local === lang&&!!oldLang.message) return;
+  if (oldLang.local === lang && !!oldLang.message) return;
   setLanguage(lang, data);
   await updateLang(lang);
 

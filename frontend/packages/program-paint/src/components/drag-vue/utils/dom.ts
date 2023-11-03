@@ -19,25 +19,25 @@ export const addEvent = (el, event, handler) => {
  * @param hasParent - if should have a parent
  * @returns {number[]|*[]}
  */
-export function getParentSize(el:any, hasParent:any) {
+export function getParentSize(el: any, hasParent: any) {
   if (hasParent) {
     const domRect = el.parentNode.getBoundingClientRect();
-    return [
-      domRect.width,
-      domRect.height,
-    ];
+    return [domRect.width, domRect.height];
   }
   return [null, null];
 }
 
-export function isFunction(func:any) {
-  return (typeof func === 'function' || Object.prototype.toString.call(func) === '[object Function]');
+export function isFunction(func: any) {
+  return (
+    typeof func === 'function' ||
+    Object.prototype.toString.call(func) === '[object Function]'
+  );
 }
-export function computeWidth(parentWidth:any, left:any, right:any) {
+export function computeWidth(parentWidth: any, left: any, right: any) {
   return parentWidth - left - right;
 }
 
-export function computeHeight(parentHeight:any, top:any, bottom:any) {
+export function computeHeight(parentHeight: any, top: any, bottom: any) {
   return parentHeight - top - bottom;
 }
 export function matchesSelectorToParentElements(el, selector, baseNode) {
@@ -80,10 +80,7 @@ export const getBoundSize = (children) => {
     w = Math.max(w, child.clientWidth);
     h += child.clientHeight;
   });
-  return [
-    parseFloat(w),
-    parseFloat(h),
-  ];
+  return [parseFloat(w), parseFloat(h)];
 };
 export const getComputedSize = ($el) => {
   const style = window.getComputedStyle($el);

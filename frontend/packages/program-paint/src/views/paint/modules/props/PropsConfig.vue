@@ -1,10 +1,10 @@
 <template>
-  <div class="px-16 overflow" v-if="currentShape.id">
+  <div v-if="currentShape.id" class="px-16 overflow">
     <!-- 多选对齐 -->
     <!-- 动态组件 -->
     <DynamicComponent />
     <Selection v-if="mode" />
-    <div v-else >
+    <div v-else>
       <x-collapse :title="t['基本配置']" :expand="true">
         <BaseInfo />
       </x-collapse>
@@ -13,21 +13,23 @@
 </template>
 
 <script setup lang="ts">
-import BaseInfo from "./sub-components/BaseInfo.vue";
-import { currentShape, dragBoxConfig } from "@/data/bus/shapes";
-const t = translate("模板模块");
-import DynamicComponent from "./sub-components/DynamicComponent.vue";
-import { computed } from "vue";
-import Selection from "./selection/SelectionConfig.vue";
-import translate from "@/hook/useTranslate";
-const mode = computed(() => {
-  return dragBoxConfig.value.show;
-});
+  import { currentShape, dragBoxConfig } from '@/data/bus/shapes';
+  import { computed } from 'vue';
+  import translate from '@/hook/useTranslate';
+  import BaseInfo from './sub-components/BaseInfo.vue';
+  import DynamicComponent from './sub-components/DynamicComponent.vue';
+  import Selection from './selection/SelectionConfig.vue';
+
+  const t = translate('模板模块');
+
+  const mode = computed(() => {
+    return dragBoxConfig.value.show;
+  });
 </script>
 
 <style lang="scss" scoped>
-.overflow {
-  max-height: 860px;
-  overflow-y: auto;
-}
+  .overflow {
+    max-height: 860px;
+    overflow-y: auto;
+  }
 </style>

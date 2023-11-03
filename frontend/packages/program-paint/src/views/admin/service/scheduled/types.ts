@@ -1,4 +1,3 @@
-
 export type Statistics = {
   desc: string;
   resolutionId: string;

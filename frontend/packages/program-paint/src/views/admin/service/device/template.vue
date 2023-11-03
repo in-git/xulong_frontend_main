@@ -3,7 +3,7 @@
     <a-card :bordered="false">
       <template #title>
         <div class="card-header flex gc-4">
-          <span>{{ t["模板列表"] }}</span>
+          <span>{{ t['模板列表'] }}</span>
           <a-tag>{{ form.resolutionDesc }}</a-tag>
         </div>
       </template>
@@ -23,17 +23,18 @@
         </div>
       </template>
       <a-input-search
+        v-model="query.templateName"
         size="small"
         :placeholder="t['请输入模板名称']"
-        v-model="query.templateName"
+        class="mb-8"
         @keydown.enter="getList"
         @search="getList"
-        class="mb-8"
       ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
-        <ul class="grid-list" v-if="templateList.length">
+        <ul v-if="templateList.length" class="grid-list">
           <li
-            v-for="item in templateList"
+            v-for="(item, key) in templateList"
+            :key="key"
             class="cursor-pointer p-4"
             :class="{ active: form.templateId === item.templateId }"
             @click="selectItem(item)"
@@ -58,110 +59,112 @@
 </template>
 
 <script setup lang="ts">
-import { listTemplate } from "@/api/service/template/template";
-import { ITemplate } from "@/api/service/template/types";
-import { onMounted, onUpdated, ref } from "vue";
-import { form } from "./form";
-import { clickTplPreviewWithGoods } from "@/api/service/device/device";
-import { watch } from "vue";
-import translate from "@/hook/useTranslate";
-const t = translate("绑定下发");
-const templateList = ref<Array<ITemplate>>([]);
-const loading = ref(true);
-const query = ref({
-  pageSize: 20,
-  templateId: "",
-  pageNum: 1,
-  total: 0,
-  resolutionId: "",
-  templateName: "",
-});
-watch(form, () => {
-  query.value.resolutionId = form.value.resolutionId ?? "";
-  query.value.templateName = "";
-  getList();
-});
-const getList = () => {
-  loading.value = true;
-  listTemplate(query.value).then((res) => {
-    templateList.value = res.rows.map((item) => {
-      item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
-      return item;
+  import { listTemplate } from '@/api/service/template/template';
+  import { ITemplate } from '@/api/service/template/types';
+  import { onMounted, onUpdated, ref, watch } from 'vue';
+  import { clickTplPreviewWithGoods } from '@/api/service/device/device';
+  import translate from '@/hook/useTranslate';
+  import { form } from './form';
+
+  const t = translate('绑定下发');
+  const templateList = ref<Array<ITemplate>>([]);
+  const loading = ref(true);
+  const query = ref({
+    pageSize: 20,
+    templateId: '',
+    pageNum: 1,
+    total: 0,
+    resolutionId: '',
+    templateName: '',
+  });
+  const getList = () => {
+    loading.value = true;
+    listTemplate(query.value).then((res) => {
+      templateList.value = res.rows.map((item) => {
+        item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
+        return item;
+      });
+      query.value.total = res.total;
+      loading.value = false;
     });
-    query.value.total = res.total;
-    loading.value = false;
-  });
-};
-const prePage = () => {
-  if (query.value.pageNum >= 2) {
-    query.value.pageNum--;
-    templateList.value = [];
+  };
+
+  const prePage = () => {
+    if (query.value.pageNum >= 2) {
+      query.value.pageNum -= 1;
+      templateList.value = [];
+      getList();
+    }
+  };
+
+  const nextPage = () => {
+    const pages = Math.ceil(query.value.total / query.value.pageSize);
+    if (query.value.pageNum < pages) {
+      templateList.value = [];
+      query.value.pageNum += 1;
+      getList();
+    }
+  };
+
+  const selectItem = async (item: ITemplate) => {
+    form.value.templateId = item.templateId;
+
+    // if (!form.value.goodsId) {
+    //   Message.info(t.value["请选择商品"]);
+    //   return;
+    // }
+    clickTplPreviewWithGoods({
+      templateId: form.value.templateId,
+      goodsId: form.value.goodsId,
+    }).then((res) => {
+      form.value.imgSrc = res.data;
+    });
+  };
+
+  watch(form, () => {
+    query.value.resolutionId = form.value.resolutionId ?? '';
+    query.value.templateName = '';
     getList();
-  }
-};
-
-const nextPage = () => {
-  const pages = Math.ceil(query.value.total / query.value.pageSize);
-  if (query.value.pageNum < pages) {
-    templateList.value = [];
-    query.value.pageNum++;
-    getList();
-  }
-};
-
-const selectItem = async (item: ITemplate) => {
-  form.value.templateId = item.templateId;
-
-  // if (!form.value.goodsId) {
-  //   Message.info(t.value["请选择商品"]);
-  //   return;
-  // }
-  clickTplPreviewWithGoods({
-    templateId: form.value.templateId,
-    goodsId: form.value.goodsId,
-  }).then((res) => {
-    form.value.imgSrc = res.data;
   });
-};
 </script>
 
 <style lang="scss" scoped>
-.template-list {
-  .card-header {
-    position: sticky;
-    top: 0;
-  }
-  .empty {
-    height: calc(100vh - 230px);
-  }
-  .grid-list {
-    height: calc(100vh - 230px);
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));
-    grid-template-rows: repeat(auto-fit, 100px);
-    column-gap: 10px;
-    row-gap: 20px;
-  }
-  @media screen and (max-width: 1610px) {
-    /* 样式代码 */
+  .template-list {
+    .card-header {
+      position: sticky;
+      top: 0;
+    }
+    .empty {
+      height: calc(100vh - 230px);
+    }
     .grid-list {
-      grid-template-columns: 1fr;
+      height: calc(100vh - 230px);
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));
+      grid-template-rows: repeat(auto-fit, 100px);
+      column-gap: 10px;
+      row-gap: 20px;
+    }
+    @media screen and (max-width: 1610px) {
+      /* 样式代码 */
+      .grid-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    li.active,
+    li:hover {
+      border: 2px dashed rgb(var(--primary-6));
+      ::v-deep(.arco-image) {
+        filter: opacity(1) !important;
+      }
+    }
+    li {
+      height: fit-content;
+      border: 2px solid transparent;
+      // ::v-deep(.arco-image) {
+      //   filter: grayscale(100%) !important;
+      // }
     }
   }
-  li.active,
-  li:hover {
-    border: 2px dashed rgb(var(--primary-6));
-    ::v-deep(.arco-image) {
-      filter: opacity(1) !important;
-    }
-  }
-  li {
-    height: fit-content;
-    border: 2px solid transparent;
-    // ::v-deep(.arco-image) {
-    //   filter: grayscale(100%) !important;
-    // }
-  }
-}
 </style>

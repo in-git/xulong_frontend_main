@@ -1,15 +1,37 @@
-import {
-  onBeforeUnmount,
-  ref,
-} from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { calcDragLimits, restrictToBounds, snapToGrid } from '../utils/bounds';
 import events from '../utils/events';
-import { addEvent, matchesSelectorToParentElements, removeEvent } from '../utils/dom';
+import {
+  addEvent,
+  matchesSelectorToParentElements,
+  removeEvent,
+} from '../utils/dom';
 
-export default function useDrag({
-  props, context, mouseClickPosition, domRect, eventsFor, root, enabled,
-  parentHeight, parentWidth, resetBoundsAndMouseState,
-}) {
+type ParamsType = {
+  props: any;
+  context: any;
+  mouseClickPosition: any;
+  domRect: any;
+  eventsFor: any;
+  root: any;
+  enabled: any;
+  parentHeight: any;
+  parentWidth: any;
+  resetBoundsAndMouseState: any;
+};
+export default function useDrag(params: ParamsType) {
+  const {
+    context,
+    props,
+    domRect,
+    mouseClickPosition,
+    parentWidth,
+    parentHeight,
+    enabled,
+    root,
+    eventsFor,
+    resetBoundsAndMouseState,
+  } = params;
   const dragEnable = ref(false);
   const dragging = ref(false);
   const mouseUp = () => {
@@ -24,26 +46,45 @@ export default function useDrag({
       context.emit('drag-stop', domRect.left, domRect.top);
     }
   };
-  const handleDrag = (e) => {
-    const tmpDeltaX = props.axis && props.axis !== 'y' ? mouseClickPosition.value.mouseX - (e.touches ? e.touches[0].pageX : e.pageX) : 0;
-    const tmpDeltaY = props.axis && props.axis !== 'x' ? mouseClickPosition.value.mouseY - (e.touches ? e.touches[0].pageY : e.pageY) : 0;
-    const [deltaX, deltaY] = snapToGrid(props.grid, tmpDeltaX, tmpDeltaY, props.scale);
+  const handleDrag = (e: any) => {
+    const tmpDeltaX =
+      props.axis && props.axis !== 'y'
+        ? mouseClickPosition.value.mouseX -
+          (e.touches ? e.touches[0].pageX : e.pageX)
+        : 0;
+    const tmpDeltaY =
+      props.axis && props.axis !== 'x'
+        ? mouseClickPosition.value.mouseY -
+          (e.touches ? e.touches[0].pageY : e.pageY)
+        : 0;
+    const [deltaX, deltaY] = snapToGrid(
+      props.grid,
+      tmpDeltaX,
+      tmpDeltaY,
+      props.scale
+    );
     const leftTmp = restrictToBounds(
-      mouseClickPosition.value.left - deltaX, domRect.bounds.minLeft, domRect.bounds.maxLeft,
+      mouseClickPosition.value.left - deltaX,
+      domRect.bounds.minLeft,
+      domRect.bounds.maxLeft
     );
     const topTmp = restrictToBounds(
-      mouseClickPosition.value.top - deltaY, domRect.bounds.minTop, domRect.bounds.maxTop,
+      mouseClickPosition.value.top - deltaY,
+      domRect.bounds.minTop,
+      domRect.bounds.maxTop
     );
     if (props.onDrag(leftTmp, topTmp) === false) {
       return;
     }
     const rightTmp = restrictToBounds(
-      mouseClickPosition.value.right + deltaX, domRect.bounds.minRight, domRect.bounds.maxRight,
+      mouseClickPosition.value.right + deltaX,
+      domRect.bounds.minRight,
+      domRect.bounds.maxRight
     );
     const bottomTmp = restrictToBounds(
       mouseClickPosition.value.bottom + deltaY,
       domRect.bounds.minBottom,
-      domRect.bounds.maxBottom,
+      domRect.bounds.maxBottom
     );
     // eslint-disable-next-line no-param-reassign
     domRect.left = leftTmp;
@@ -57,12 +98,12 @@ export default function useDrag({
     // eslint-disable-next-line no-param-reassign
     dragging.value = true;
   };
-  const move = (e) => {
+  const move = (e: any) => {
     if (dragEnable.value) {
       handleDrag(e);
     }
   };
-  const elementDown = (e) => {
+  const elementDown = (e: any) => {
     // Check if it's a mouse event
     // Button 0 is the main button: Main button pressed,
     // usually the left button or the un-initialized state
@@ -77,10 +118,14 @@ export default function useDrag({
         return;
       }
       if (
-        (props.dragHandle
-          && !matchesSelectorToParentElements(target, props.dragHandle, root.value))
-        || (props.dragCancel
-          && matchesSelectorToParentElements(target, props.dragCancel, root.value))
+        (props.dragHandle &&
+          !matchesSelectorToParentElements(
+            target,
+            props.dragHandle,
+            root.value
+          )) ||
+        (props.dragCancel &&
+          matchesSelectorToParentElements(target, props.dragCancel, root.value))
       ) {
         // eslint-disable-next-line no-param-reassign
         dragEnable.value = false;
@@ -96,9 +141,13 @@ export default function useDrag({
         dragEnable.value = true;
       }
       // eslint-disable-next-line no-param-reassign
-      mouseClickPosition.value.mouseX = e.touches ? e.touches[0].pageX : e.pageX;
+      mouseClickPosition.value.mouseX = e.touches
+        ? e.touches[0].pageX
+        : e.pageX;
       // eslint-disable-next-line no-param-reassign
-      mouseClickPosition.value.mouseY = e.touches ? e.touches[0].pageY : e.pageY;
+      mouseClickPosition.value.mouseY = e.touches
+        ? e.touches[0].pageY
+        : e.pageY;
       // eslint-disable-next-line no-param-reassign
       mouseClickPosition.value.left = domRect.left;
       // eslint-disable-next-line no-param-reassign
@@ -114,7 +163,7 @@ export default function useDrag({
           domRect,
           parentHeight.value,
           parentWidth.value,
-          props.grid,
+          props.grid
         );
       }
       addEvent(document.documentElement, eventsFor.value.move, move);
@@ -127,12 +176,12 @@ export default function useDrag({
    *
    * @param event
    */
-  const elementMouseDown = (event) => {
+  const elementMouseDown = (event: any) => {
     // eslint-disable-next-line no-param-reassign
     eventsFor.value = events.mouse;
     elementDown(event);
   };
-  const elementTouchDown = (e) => {
+  const elementTouchDown = (e: any) => {
     // eslint-disable-next-line no-param-reassign
     eventsFor.value = events.touch;
     elementDown(e);
@@ -142,6 +191,8 @@ export default function useDrag({
     removeEvent(document.documentElement, 'touchmove', move);
   });
   return {
-    elementMouseDown, elementTouchDown, dragging,
+    elementMouseDown,
+    elementTouchDown,
+    dragging,
   };
 }

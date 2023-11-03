@@ -3,24 +3,22 @@
     <div class="flex justify-between">
       <div class="flex gc-4">
         <a-button size="mini" type="primary" @click="newItem">{{
-          tc["新增"]
+          tc['新增']
         }}</a-button>
       </div>
       <div>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
+        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
       v-bind="comTableConfig"
+      v-model:selectedKeys="selectedKeys"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"
       :data="tableData"
       :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      @pageSizeChange="pageSizeChange"
       column-resizable
       row-key="id"
       :pagination="{
@@ -31,6 +29,8 @@
         showPageSize: true,
         showTotal: true,
       }"
+      @page-change="pageChange"
+      @pageSizeChange="pageSizeChange"
     >
       <template #imgSrc="{ record }">
         <a-image
@@ -46,10 +46,10 @@
       <template #actions="{ record }">
         <div class="flex justify-center gc-4">
           <a-button size="mini" @click="edititem(record)">
-            {{ tc["编辑"] }}
+            {{ tc['编辑'] }}
           </a-button>
           <InDelete size="mini" @ok="delByIds(record.id)">
-            {{ tc["删除"] }}</InDelete
+            {{ tc['删除'] }}</InDelete
           >
         </div>
       </template>
@@ -63,7 +63,7 @@
       :mask-closable="false"
       width="600px"
     >
-      <a-form @submit-success="handleSubmit" :model="form" auto-label-width>
+      <a-form :model="form" auto-label-width @submit-success="handleSubmit">
         <a-form-item
           field="storeName"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -101,7 +101,7 @@
         </a-form-item>
         <a-form-item>
           <a-button type="outline" html-type="submit">
-            {{ tc["确定"] }}
+            {{ tc['确定'] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -110,94 +110,96 @@
 </template>
 
 <script setup lang="ts">
-import useTableConfig from "@/hook/useTableConfig";
-import { onMounted, ref } from "vue";
-import InDelete from "../../components/InDelete.vue";
-import columns from "./data";
-import { Tag } from "@/api/service/priceTag/types";
-import {
-  listStore,
-  delStore,
-  updateStore,
-  addStore,
-} from "@/api/service/store/store";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { form } from "./form";
-import { getResult, resetForm } from "@/utils/form";
-import { IQueryParams } from "@/interface/http/IAxios";
-const t = translate("门店管理");
+  import useTableConfig from '@/hook/useTableConfig';
+  import { onMounted, ref } from 'vue';
+  import { Tag } from '@/api/service/priceTag/types';
+  import {
+    listStore,
+    delStore,
+    updateStore,
+    addStore,
+  } from '@/api/service/store/store';
+  import translate, { useTranslateTable } from '@/hook/useTranslate';
+  import { getResult, resetForm } from '@/utils/form';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { form } from './form';
+  import columns from './data';
+  import InDelete from '../../components/InDelete.vue';
 
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
-const tableData = ref([] as Array<Tag>);
-const tc = translate("公共模块");
-const watchColumn = useTranslateTable("门店管理", columns);
-const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc",
-  orderByColumn: "create_time",
-});
+  const t = translate('门店管理');
 
-function getList() {
-  listStore({
-    pageNum: query.value.pageNum,
-    pageSize: query.value.pageSize,
-  }).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
+  const { rowSelection, selectedKeys, comTableConfig } =
+    useTableConfig(columns);
+  const tableData = ref([] as Array<Tag>);
+  const tc = translate('公共模块');
+  const watchColumn = useTranslateTable('门店管理', columns);
+  const query = ref<IQueryParams>({
+    pageNum: 1,
+    pageSize: 10,
+    total: 0,
+    isAsc: 'desc',
+    orderByColumn: 'create_time',
   });
-}
-onMounted(() => {
-  getList();
-});
-function pageChange(index: number) {
-  query.value.pageNum = index;
-  getList();
-}
 
-const newItem = () => {
-  resetForm(form.value);
-  form.value.modal = true;
-};
+  function getList() {
+    listStore({
+      pageNum: query.value.pageNum,
+      pageSize: query.value.pageSize,
+    }).then((res) => {
+      tableData.value = res.rows;
+      query.value.total = res.total;
+    });
+  }
+  onMounted(() => {
+    getList();
+  });
+  function pageChange(index: number) {
+    query.value.pageNum = index;
+    getList();
+  }
 
-const edititem = (item: any) => {
-  form.value = { ...item };
-  form.value.modal = true;
-  form.value.username = item.user.userName;
-  form.value.userId = item.user.userId;
-};
-async function delByIds(id: string) {
-  let ids = [];
-  if (id) {
-    ids = [id];
-  } else {
-    ids = selectedKeys.value;
+  const newItem = () => {
+    resetForm(form.value);
+    form.value.modal = true;
+  };
+
+  const edititem = (item: any) => {
+    form.value = { ...item };
+    form.value.modal = true;
+    form.value.username = item.user.userName;
+    form.value.userId = item.user.userId;
+  };
+  async function delByIds(id: string) {
+    let ids = [];
+    if (id) {
+      ids = [id];
+    } else {
+      ids = selectedKeys.value;
+    }
+    const result = await delStore(ids);
+    getResult(result, getList, form.value);
+    selectedKeys.value = [];
   }
-  const result = await delStore(ids);
-  getResult(result, getList, form.value);
-  selectedKeys.value = [];
-}
-const pageSizeChange = (size: number) => {
-  query.value.pageSize = size;
-  getList();
-};
-/**
- * 注释: 提交
- *
- * */
-const handleSubmit = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
-  let result = null;
-  if (form.value.id) {
-    result = await updateStore(form.value);
-  } else {
-    result = await addStore(form.value);
-  }
-  getResult(result, getList, form.value);
-};
+  const pageSizeChange = (size: number) => {
+    query.value.pageSize = size;
+    getList();
+  };
+  /**
+   * 注释: 提交
+   *
+   * */
+  const handleSubmit = async (val: any) => {
+    if (val.errors) {
+      return;
+    }
+    let result = null;
+    if (form.value.id) {
+      result = await updateStore(form.value);
+    } else {
+      result = await addStore(form.value);
+    }
+    getResult(result, getList, form.value);
+  };
 </script>
 
 <style lang="scss" scoped></style>

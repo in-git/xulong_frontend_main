@@ -2,14 +2,14 @@
   <div>
     <a-card class="w-100">
       <div class="text-16 px-12 flex justify-between align-center">
-        <span>{{ t["选择商品"] }}</span>
+        <span>{{ t['选择商品'] }}</span>
         <div class="flex">
-          <a-select size="mini"  style="width: 100px" :options="categoryList">
+          <a-select size="mini" style="width: 100px" :options="categoryList">
           </a-select>
           <a-input-search
-          style="width: 200px"
-            size="mini"
             v-model="goodsQuery.goodsName"
+            style="width: 200px"
+            size="mini"
             @search="search"
             @keydown.enter="search"
           ></a-input-search>
@@ -30,13 +30,13 @@
         :columns="goodColumns"
         :data="goodsList"
         row-key="goodsId"
-        @page-size-change="pageChange"
-        @page-change="pageChange"
         :pagination="{
           total: goodsQuery.total,
           current: goodsQuery.pageNum,
           pageSize: goodsQuery.pageSize,
         }"
+        @page-size-change="pageChange"
+        @page-change="pageChange"
       >
         <template #actions>
           <a-button size="mini" shape="circle">
@@ -47,118 +47,119 @@
     </a-card>
 
     <div class="flex justify-between mt-12">
-      <a-button status="danger" @click="setStep(1)">{{ t["上一步"] }}</a-button>
-      <a-button type="primary" @click="nexStep">{{ t["下一步"] }}</a-button>
+      <a-button status="danger" @click="setStep(1)">{{ t['上一步'] }}</a-button>
+      <a-button type="primary" @click="nexStep">{{ t['下一步'] }}</a-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { listGoods } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
-import { onMounted, ref, watch } from "vue";
-import { goodColumns } from "../columns";
-import { form, goodsList, productKeys } from "../index";
-import { setStep } from "../step";
-import { templateQuery } from "@/api/service/template/template";
-import { statisticsList, templateList } from "../template/data";
-import { listCategory } from "@/api/service/goods/category";
-import { SelectOptionData } from '@arco-design/web-vue';
+  import { listGoods } from '@/api/service/goods/goods';
+  import translate from '@/hook/useTranslate';
+  import { onMounted, ref, watch } from 'vue';
+  import { templateQuery } from '@/api/service/template/template';
+  import { listCategory } from '@/api/service/goods/category';
+  import { SelectOptionData } from '@arco-design/web-vue';
+  import { goodColumns } from '../columns';
+  // eslint-disable-next-line import/no-cycle
+  import { form, goodsList, productKeys } from '../index';
+  import { setStep } from '../step';
+  import { statisticsList, templateList } from '../template/data';
 
-const categoryList = ref<SelectOptionData[]>([]);
-const t = translate("定时任务");
+  const categoryList = ref<SelectOptionData[]>([]);
+  const t = translate('定时任务');
 
-const goodsQuery = ref({
-  total: 0,
-  pageNum: 1,
-  pageSize: 15,
-  goodsName: "",
-  queryType: 0,
-});
-
-const getCategory = async () => {
-  if (categoryList.value.length === 0) {
-    const data = await listCategory({
-      orderByColumn: "create_time",
-      isAsc: "desc",
-    });
-    categoryList.value = data.rows.map((e) => {
-      return {
-        label: e.categoryName,
-        value: e.categoryName,
-      };
-    });
-  }
-};
-
-const getTemplateList = async () => {
-  templateList.value = [];
-  statisticsList.value = [];
-  const result = await templateQuery(0);
-  templateList.value = result.data;
-
-  result.data.forEach((e) => {
-    if (e.options) {
-      statisticsList.value.push({
-        desc: e.desc,
-        resolutionId: e.resolutionId,
-        count: 0,
-      });
-    }
-  });
-};
-onMounted(() => {
-  getTemplateList();
-  getCategory();
-});
-/* to next step */
-const nexStep = () => {
-  statisticsList.value.forEach((e) => {
-    e.count = 0;
-  });
-  goodsList.value.forEach((e) => {
-    if (!e.tagCount) return;
-    if (productKeys.value.includes(e.goodsId)) {
-      e.tagCount.forEach((m) => {
-        statisticsList.value.forEach((v) => {
-          if (v.resolutionId === m.resolutionId) {
-            v.count += m.count;
-          }
-        });
-      });
-    }
-  });
-  setStep(3);
-  // statistics
-};
-const getGoods = () => {
-  listGoods(goodsQuery.value).then((res) => {
-    goodsList.value = res.rows;
-    goodsQuery.value.total = res.total;
-  });
-};
-const pageChange = (index: number) => {
-  goodsQuery.value.pageNum = index;
-  getGoods();
-};
-onMounted(() => {
-  getGoods();
-});
-watch(form, () => {
-  goodsQuery.value = {
+  const goodsQuery = ref({
     total: 0,
     pageNum: 1,
-    pageSize: 17,
-    goodsName: "",
+    pageSize: 15,
+    goodsName: '',
     queryType: 0,
-  };
-  getGoods();
-});
+  });
 
-const search = () => {
-  goodsQuery.value.pageNum = 1;
-  getGoods();
-};
+  const getCategory = async () => {
+    if (categoryList.value.length === 0) {
+      const data = await listCategory({
+        orderByColumn: 'create_time',
+        isAsc: 'desc',
+      });
+      categoryList.value = data.rows.map((e) => {
+        return {
+          label: e.categoryName,
+          value: e.categoryName,
+        };
+      });
+    }
+  };
+
+  const getTemplateList = async () => {
+    templateList.value = [];
+    statisticsList.value = [];
+    const result = await templateQuery(0);
+    templateList.value = result.data;
+
+    result.data.forEach((e) => {
+      if (e.options) {
+        statisticsList.value.push({
+          desc: e.desc,
+          resolutionId: e.resolutionId,
+          count: 0,
+        });
+      }
+    });
+  };
+  onMounted(() => {
+    getTemplateList();
+    getCategory();
+  });
+  /* to next step */
+  const nexStep = () => {
+    statisticsList.value.forEach((e) => {
+      e.count = 0;
+    });
+    goodsList.value.forEach((e) => {
+      if (!e.tagCount) return;
+      if (productKeys.value.includes(e.goodsId)) {
+        e.tagCount.forEach((m) => {
+          statisticsList.value.forEach((v) => {
+            if (v.resolutionId === m.resolutionId) {
+              v.count += m.count;
+            }
+          });
+        });
+      }
+    });
+    setStep(3);
+    // statistics
+  };
+  const getGoods = () => {
+    listGoods(goodsQuery.value).then((res) => {
+      goodsList.value = res.rows;
+      goodsQuery.value.total = res.total;
+    });
+  };
+  const pageChange = (index: number) => {
+    goodsQuery.value.pageNum = index;
+    getGoods();
+  };
+  onMounted(() => {
+    getGoods();
+  });
+  watch(form, () => {
+    goodsQuery.value = {
+      total: 0,
+      pageNum: 1,
+      pageSize: 17,
+      goodsName: '',
+      queryType: 0,
+    };
+    getGoods();
+  });
+
+  const search = () => {
+    goodsQuery.value.pageNum = 1;
+    getGoods();
+  };
 </script>
 
 <style lang="scss" scoped></style>

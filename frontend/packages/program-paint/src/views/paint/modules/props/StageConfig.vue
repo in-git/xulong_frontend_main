@@ -2,7 +2,7 @@
   <div>
     <x-collapse expand :title="t['画布配置']" class="px-16">
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
+        <div class="text-12 text-999">{{ t['背景颜色'] }}</div>
         <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>
       </a-space>
 
@@ -23,15 +23,15 @@
       <x-list-item class="flex justify-between flex-wrap">
         <!-- 是否显示标尺 -->
         <a-checkbox v-model="stageConfig.showRule">
-          <span class="text-12 text-999">{{ t["标尺"] }}</span>
+          <span class="text-12 text-999">{{ t['标尺'] }}</span>
         </a-checkbox>
         <!-- 显示坐标信息 -->
         <a-checkbox v-model="stageConfig.showSubline">
-          <span class="text-12 text-999">{{ t["辅助线"] }}</span>
+          <span class="text-12 text-999">{{ t['辅助线'] }}</span>
         </a-checkbox>
         <!-- 镂空手柄 -->
         <a-checkbox v-model="stageConfig.ghostHandle">
-          <span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
+          <span class="text-12 text-999">{{ t['镂空手柄'] }}</span>
         </a-checkbox>
         <a-checkbox v-model="stageConfig.showOutline">
           <span class="text-12 text-999">dashed</span>
@@ -51,19 +51,19 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  setChildCenter,
-  setGhostHandle,
-  setPerfectScale,
-  stageConfig,
-} from "@/data/bus/stage";
-import { watch } from "vue";
-import translate from "@/hook/useTranslate";
-import ColorPicker from "../components/color-picker/ColorPicker.vue";
-const t = translate("模板模块");
+  import {
+    setChildCenter,
+    setGhostHandle,
+    setPerfectScale,
+    stageConfig,
+  } from '@/data/bus/stage';
+  import { watch } from 'vue';
+  import translate from '@/hook/useTranslate';
+  import ColorPicker from '../components/color-picker/ColorPicker.vue';
 
-watch(stageConfig.value, () => {
-  setGhostHandle(stageConfig.value.ghostHandle);
-});
+  const t = translate('模板模块');
 
+  watch(stageConfig.value, () => {
+    setGhostHandle(stageConfig.value.ghostHandle);
+  });
 </script>

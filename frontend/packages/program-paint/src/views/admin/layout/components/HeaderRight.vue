@@ -1,25 +1,23 @@
 <template>
   <div class="flex gc-8 align-center">
     <a-button size="mini" @click="showExcel = true"
-      >{{ t["批量更新"] }}
+      >{{ t['批量更新'] }}
     </a-button>
-    <a-button size="mini" @click="showFontModal = true" v-auth="userInfo">{{
-      tc["字体"]
-    }}</a-button>
-    <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
+    <!-- <a-button size="mini" @click="showFontModal=true">{{ tc['字体'] }}</a-button> -->
+    <a-button v-auth="userInfo" size="mini" @click="audit.visiable = true">
       审核
     </a-button>
     <a-dropdown>
-      <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
+      <a-button size="mini">{{ t['主题'] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
-          <a-doption @click="setTheme('light')">{{ t["明亮"] }}</a-doption>
-          <a-doption @click="setTheme('dark')">{{ t["黑暗"] }}</a-doption>
+          <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
+          <a-doption @click="setTheme('dark')">{{ t['黑暗'] }}</a-doption>
         </div>
       </template>
     </a-dropdown>
     <a-popover position="br" trigger="click">
-      <a-button><icon-english-fill /><icon-caret-down /> </a-button>
+      <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
       <template #content>
         <a-space
           fill
@@ -28,10 +26,11 @@
           class="text-center"
         >
           <a-button
+            v-for="(item, key) in langList"
+            :key="key"
             long
             size="mini"
             @click="setLang(item.key)"
-            v-for="item in langList"
           >
             {{ item.value }}
           </a-button>
@@ -41,18 +40,18 @@
             </span>
           </a-divider> -->
 
-          <a-button size="mini" long v-auth="userInfo">
+          <a-button v-auth="userInfo" size="mini" long>
             <a :href="langFile" download="file.xlsx" target="_blank">
-              {{ t["翻译文件"] }}<icon-download />
+              {{ t['翻译文件'] }}<icon-download />
             </a>
           </a-button>
           <a-button
-            @click="updateTranslationFile"
+            v-auth="userInfo"
             size="mini"
             long
-            v-auth="userInfo"
+            @click="updateTranslationFile"
           >
-            {{ t["更新翻译"] }}
+            {{ t['更新翻译'] }}
           </a-button>
         </a-space>
       </template>
@@ -63,16 +62,16 @@
         {{ userInfo.userName.charAt(0).toUpperCase() }}
       </a-avatar>
       <template #content>
-        <a-doption @click="showUserModal = true">{{ t["个人中心"] }}</a-doption>
-        <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
+        <a-doption @click="showUserModal = true">{{ t['个人中心'] }}</a-doption>
+        <a-doption @click="logout">{{ t['退出登录'] }}</a-doption>
       </template>
     </a-dropdown>
 
     <a-modal
-      width="800px"
+      v-if="userInfo?.admin"
       v-model:visible="audit.visiable"
+      width="800px"
       title="操作"
-      v-if="userInfo.admin"
     >
       <Audit />
     </a-modal>
@@ -82,89 +81,88 @@
 </template>
 
 <script setup lang="ts">
-import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
-import { ref } from "vue";
-import { useRouter } from "vue-router";
-import { getLangList, setLang } from "@/i18n";
-import translate from "@/hook/useTranslate";
-import { useUploadFile } from "@/utils/file";
-import { updateFile } from "@/api/service/utils";
-import { Message } from "@arco-design/web-vue";
-import { onBeforeMount } from "vue";
-import { showUserModal } from "../bus";
+  import { deleteUserInfo, getUserInfo } from '@/store/modules/user/utils';
+  import { ref, onBeforeMount, onMounted, computed } from 'vue';
+  import { useRouter } from 'vue-router';
+  import { getLangList, setLang } from '@/i18n';
+  import translate from '@/hook/useTranslate';
+  import { useUploadFile } from '@/utils/file';
+  import { updateFile } from '@/api/service/utils';
+  import { Message } from '@arco-design/web-vue';
+  import { getTheme } from '@/store/modules/system/system.utils';
+  import { showUserModal } from '../bus';
 
-import { getTheme } from "@/store/modules/system/system.utils";
-import { onMounted } from "vue";
-import Audit from "./Audit.vue";
-import FontVue from "../../function/font/Font.vue";
-import { showFontModal } from "../../function/font/bus";
-import { showExcel } from "../../function/excel/bus";
-import { buildMode } from '@/api/config/build';
+  import Audit from './Audit.vue';
+  import FontVue from '../../function/font/Font.vue';
+  import { showFontModal } from '../../function/font/bus';
+  import { showExcel } from '../../function/excel/bus';
 
-const userInfo = getUserInfo();
-const router = useRouter();
-const t = translate("系统主页");
-const tc = translate("公共模块");
-const audit = ref({
-  visiable: false,
-});
+  const userInfo = computed(() => {
+    return getUserInfo();
+  });
+  const router = useRouter();
+  const t = translate('系统主页');
+  const audit = ref({
+    visiable: false,
+  });
 
-/**
- * 注释:退出登陆
- *
- * */
-const langList = ref([] as Array<any>);
-const logout = () => {
-  deleteUserInfo();
-  router.push("/");
-  localStorage.setItem("lang", "");
-};
+  /**
+   * 注释:退出登陆
+   *
+   * */
+  const langList = ref([] as Array<any>);
+  const logout = () => {
+    deleteUserInfo();
+    router.push('/');
+    localStorage.setItem('lang', '');
+  };
 
-const langFile = `${buildMode.baseUrl}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
-const updateTranslationFile = async () => {
-  const file = await useUploadFile(
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  );
-  const url = "/v2/sys/api/language";
-  const res = await updateFile(file, url);
-  if (res.status === 200 && res.data.code === 200) {
-    Message.success(res.data.msg);
-  } else {
-    Message.warning(res.data.msg);
-  }
-};
+  const host = import.meta.env.VITE_BASEURL;
+  const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
+  const updateTranslationFile = async () => {
+    const file = await useUploadFile(
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    );
+    const url = '/v2/sys/api/language';
+    const res = await updateFile(file, url);
+    if (res.status === 200 && res.data.code === 200) {
+      Message.success(res.data.msg);
+    } else {
+      Message.warning(res.data.msg);
+    }
+  };
 
-/**
- * 注释:切换主题
- *
- * */
-const setTheme = (theme: string) => {
-  document.body.setAttribute("arco-theme", theme || "dark");
-  const themeConfig = getTheme();
-  themeConfig.value = theme;
-};
-onMounted(() => {
-  const themeConfig = getTheme();
-  document.body.setAttribute("arco-theme", themeConfig.value);
-});
-onBeforeMount(async () => {
-  langList.value = await getLangList();
-});
+  /**
+   * 注释:切换主题
+   *
+   * */
+  const setTheme = (theme: string) => {
+    document.body.setAttribute('arco-theme', theme || 'dark');
+    const themeConfig = getTheme();
+    themeConfig.value = theme;
+  };
+  onMounted(() => {
+    const themeConfig = getTheme();
+    document.body.setAttribute('arco-theme', themeConfig.value);
+  });
+  onBeforeMount(async () => {
+    langList.value = await getLangList();
+  });
 </script>
 
 <style lang="scss" scoped>
-.nav-button {
-  background-color: #333;
-  color: white;
-  line-height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  user-select: none;
-  &:hover {
-    background-color: #444;
-    border: 1px solid #000;
+  .nav-button {
+    background-color: #333;
+    color: white;
+    line-height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    user-select: none;
+    &:hover {
+      background-color: #444;
+      border: 1px solid #000;
+    }
   }
-}
 </style>

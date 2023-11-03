@@ -1,100 +1,108 @@
-import { getToken } from "@/store/modules/user/utils";
-import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
+import { getToken } from '@/store/modules/user/utils';
+import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router';
 import { markRaw } from 'vue';
 
 const routes: Array<RouteRecordRaw> = [
   {
-    path: "/paint",
-    name: "paint",
-    component: () => import("../views/paint/layout/ContainerVue.vue"),
+    path: '/paint',
+    name: 'paint',
+    component: () => import('../views/paint/layout/ContainerVue.vue'),
   },
   {
-    path: "/home",
-    name: "home",
-    component: () => import("../views/admin/layout/HomeVue.vue"),
+    path: '/home',
+    name: 'home',
+    component: () => import('../views/admin/layout/HomeVue.vue'),
     children: [
       {
-        path: "/home",
-        name: "home",
-        component: () => import("@/views/admin/service/home/home.vue"),
+        path: '/home',
+        name: 'home',
+        component: () => import('@/views/admin/service/home/home.vue'),
       },
       {
-        path: "/station",
-        name: "station",
-        component: () => import("@/views/admin/service/station/station.vue"),
+        path: '/station',
+        name: 'station',
+        component: () => import('@/views/admin/service/station/station.vue'),
       },
       {
-        path: "/priceTag",
-        name: "priceTag",
-        component: () => import("@/views/admin/service/priceTag/priceTag.vue"),
+        path: '/priceTag',
+        name: 'priceTag',
+        component: () => import('@/views/admin/service/priceTag/priceTag.vue'),
       },
       {
-        path: "/goods",
-        name: "goods",
-        component: () => import("@/views/admin/service/goods/goods.vue"),
+        path: '/goods',
+        name: 'goods',
+        component: () => import('@/views/admin/service/goods/goods.vue'),
       },
       {
-        path: "/field",
-        name: "field",
-        component: () => import("@/views/admin/service/field/field.vue"),
+        path: '/field',
+        name: 'field',
+        component: () => import('@/views/admin/service/field/field.vue'),
       },
       {
-        path: "/template",
-        name: "template",
-        component: () => import("@/views/admin/service/template/template.vue"),
+        path: '/template',
+        name: 'template',
+        component: () => import('@/views/admin/service/template/template.vue'),
       },
       {
-        path: "/user",
-        name: "user",
-        component: () => import("@/views/admin/service/user/user.vue"),
+        path: '/user',
+        name: 'user',
+        component: () => import('@/views/admin/service/user/user.vue'),
       },
       {
-        path: "/scheduled",
-        name: "scheduled",
-        component: () => import("@/views/admin/service/scheduled/scheduled.vue"),
+        path: '/scheduled',
+        name: 'scheduled',
+        component: () =>
+          import('@/views/admin/service/scheduled/scheduled.vue'),
       },
       {
-        path: "/store",
-        name: "store",
-        component: () => import("@/views/admin/service/store/store.vue"),
+        path: '/store',
+        name: 'store',
+        component: () => import('@/views/admin/service/store/store.vue'),
       },
       {
-        path: "/role",
-        name: "role",
-        component: () => import("@/views/admin/service/role/role.vue"),
+        path: '/role',
+        name: 'role',
+        component: () => import('@/views/admin/service/role/role.vue'),
       },
       {
-        path: "/menu",
-        name: "menu",
-        component: () => import("@/views/admin/service/menu/menu.vue"),
+        path: '/menu',
+        name: 'menu',
+        component: () => import('@/views/admin/service/menu/menu.vue'),
       },
       {
-        path: "/resolution",
-        name: "resolution",
-        component: () => import("@/views/admin/service/resolution/resolution.vue"),
+        path: '/resolution',
+        name: 'resolution',
+        component: () =>
+          import('@/views/admin/service/resolution/resolution.vue'),
       },
       {
-        path: "/sendqueue",
-        name: "sendqueue",
-        component: () => import("@/views/admin/service/sendqueue/sendqueue.vue"),
+        path: '/sendqueue',
+        name: 'sendqueue',
+        component: () =>
+          import('@/views/admin/service/sendqueue/sendqueue.vue'),
       },
     ],
   },
   {
-    path: "/",
-    name: "login",
-    component: () => import("../views/login/LoginVue.vue"),
+    path: '/',
+    name: 'login',
+    component: () => import('../views/login/LoginVue.vue'),
   },
-   { path: '/:catchAll(.*)',  component: () => import("@/views/admin/function/status/NotFoundComponent.vue") },
+  {
+    path: '/:catchAll(.*)',
+    component: () =>
+      import('@/views/admin/function/status/NotFoundComponent.vue'),
+  },
 ];
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
 });
-router.beforeEach((to, from) => {
+router.beforeEach((to) => {
   const token = getToken();
-  if (to.path === "/home" && !token) {
-    return { name: "login" };
+  if (to.path === '/home' && !token) {
+    return { name: 'login' };
   }
+  return undefined;
 });
 export default router;

@@ -11,35 +11,35 @@
 </template>
 
 <script setup lang="ts">
-import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
-import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
-import translate from "@/hook/useTranslate";
-import { onMounted, ref, watch } from "vue";
-import { propMode } from "@/data/bus/stage";
-const t = translate("模板模块");
-const mode = ref("1");
+  import StageConfig from '@/views/paint/modules/props/StageConfig.vue';
+  import PropsConfig from '@/views/paint/modules/props/PropsConfig.vue';
+  import translate from '@/hook/useTranslate';
+  import { ref, watch } from 'vue';
+  import { propMode } from '@/data/bus/stage';
 
+  const t = translate('模板模块');
+  const mode = ref('1');
 
-const change = (index: any) => {
-  mode.value = index;
-};
+  const change = (index: any) => {
+    mode.value = index;
+  };
 
-watch(
-  propMode,
-  () => {
-    mode.value = propMode.value ? "1" : "2";
-  },
-  {
-    deep: true,
-    immediate: true,
-  }
-);
+  watch(
+    propMode,
+    () => {
+      mode.value = propMode.value ? '1' : '2';
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  );
 </script>
 
 <style lang="scss" scoped>
-.layout-props {
-  color: var(--color-text-1);
-  background: var(--color-bg-3);
-  min-width: 300px;
-}
+  .layout-props {
+    color: var(--color-text-1);
+    background: var(--color-bg-3);
+    min-width: 300px;
+  }
 </style>

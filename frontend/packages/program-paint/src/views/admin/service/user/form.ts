@@ -1,15 +1,15 @@
-import { ref } from "vue";
-import { IUser } from "@/api/service/user/types";
+import { ref } from 'vue';
+import { IUser } from '@/api/service/user/types';
 
 const formData = {
   show: false,
-  userName: "",
-  nickName: "",
-  telephone: "",
+  userName: '',
+  nickName: '',
+  telephone: '',
   admin: false,
-  password: "",
+  password: '',
   roles: [] as Array<string>,
-  userId: "",
+  userId: '',
   roleIds: [] as Array<string>,
 };
 export const formModal = ref<Partial<IUser> & { show: boolean }>(formData);

@@ -2,9 +2,9 @@ import {
   IQueryParams,
   IResponse,
   ITableResponse,
-} from "@/interface/http/IAxios";
-import http from "../../config/http";
-import { Goods } from "./types";
+} from '@/interface/http/IAxios';
+import http from '../../config/http';
+import { Goods } from './types';
 
 // 查询商品信息列表
 
@@ -12,58 +12,58 @@ export function listGoods(
   query?: IQueryParams
 ): Promise<ITableResponse<Goods>> {
   return http.request({
-    url: "/goods/goods/list",
-    method: "get",
+    url: '/goods/goods/list',
+    method: 'get',
     params: query,
   });
 }
 // 导出商品信息
 export function exportGoods(query?: IQueryParams) {
   return http.request({
-    url: "/goods/goods/export",
-    method: "get",
+    url: '/goods/goods/export',
+    method: 'get',
     params: query,
   });
 }
 // 删除商品信息
 export function delGoods(goodsId: Array<string>) {
   return http.request({
-    url: "/goods/goods/" + goodsId,
-    method: "delete",
+    url: `/goods/goods/${goodsId}`,
+    method: 'delete',
   });
 }
 
 // 查询商品信息详细
 export function getGoods(goodsId: string): Promise<IResponse<Goods>> {
   return http.request({
-    url: "/goods/goods/" + goodsId,
-    method: "get",
+    url: `/goods/goods/${goodsId}`,
+    method: 'get',
   });
 }
 // 修改商品信息
 export function updateGoods(data: Goods) {
   return http.request({
-    url: "/goods/goods",
-    method: "put",
-    data: data,
+    url: '/goods/goods',
+    method: 'put',
+    data,
   });
 }
 export function addGoods(data: Goods) {
   return http.request({
-    url: "/goods/goods",
-    method: "post",
-    data: data,
+    url: '/goods/goods',
+    method: 'post',
+    data,
   });
 }
 // 查询商品扩展字段
 export function findGoodsExpandFields(
-  loadAll=true
+  loadAll = true
 ): Promise<IResponse<Array<any>>> {
   return http.request({
-    url: "/goods/goods/findGoodsExpandFields",
-    method: "get",
+    url: '/goods/goods/findGoodsExpandFields',
+    method: 'get',
     params: {
-      loadAll
+      loadAll,
     },
   });
 }
@@ -71,7 +71,7 @@ export function findGoodsExpandFields(
 // 下载导入模板
 export function goodsTemplate() {
   return http.request({
-    url: "/goods/goods/downImportTemplate",
-    method: "get",
+    url: '/goods/goods/downImportTemplate',
+    method: 'get',
   });
 }

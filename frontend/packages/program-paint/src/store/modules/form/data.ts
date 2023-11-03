@@ -14,7 +14,7 @@ export const tableConfigData = {
   /* 固定宽高 */
   tableLayoutFixed: false,
   /* 尺寸 */
-  size: "small" as any,
+  size: 'small' as any,
   /* 是否显示表头 */
   showHeader: true,
   stripe: false,
@@ -31,34 +31,36 @@ export const tableConfigData = {
     simple: true,
   },
   height: 690,
-  pagePosition: "bottom" as any,
+  pagePosition: 'bottom' as any,
 };
 
-export const getTableConfig = ()=>{
-  return JSON.parse(JSON.stringify(tableConfigData))
-}
+export const getTableConfig = () => {
+  return JSON.parse(JSON.stringify(tableConfigData));
+};
 
-export const productField= [    {
-  dataIndex:"optional",
-  title:"操作"
-},
-{
-  dataIndex:"index",
-  title:"索引"
-},
-{
-  dataIndex:"goodsName",
-  title:"商品名"
-},
-{
-  dataIndex:"storeName",
-  title:"门店名"
-},
-{
-  dataIndex:"barCode",
-  title:"条形码"
-},
-{
-  dataIndex:"retailPrice",
-  title:"零售价"
-},]
+export const productField = [
+  {
+    dataIndex: 'optional',
+    title: '操作',
+  },
+  {
+    dataIndex: 'index',
+    title: '索引',
+  },
+  {
+    dataIndex: 'goodsName',
+    title: '商品名',
+  },
+  {
+    dataIndex: 'storeName',
+    title: '门店名',
+  },
+  {
+    dataIndex: 'barCode',
+    title: '条形码',
+  },
+  {
+    dataIndex: 'retailPrice',
+    title: '零售价',
+  },
+];

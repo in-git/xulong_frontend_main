@@ -1,7 +1,9 @@
 <template>
   <div>
     <div id="base">
-      <h6 class="px-16 text-14 mt-8 mb-2"><IconStorage class="mr-4" />{{t['基础配置']}}</h6>
+      <h6 class="px-16 text-14 mt-8 mb-2"
+        ><IconStorage class="mr-4" />{{ t['基础配置'] }}</h6
+      >
       <a-space direction="vertical" fill size="small" class="px-16 mt-16">
         <a-row>
           <a-col :span="12">
@@ -55,8 +57,8 @@
           <a-col :span="12">
             <a-input-number
               v-model="currentShape.wordSpacing"
-              @change="onChange"
               size="mini"
+              @change="onChange"
             ></a-input-number>
           </a-col>
         </a-row>
@@ -67,14 +69,14 @@
           <a-col :span="12">
             <a-input-number
               v-model="currentShape.letterSpacing"
-              @change="onChange"
               size="mini"
+              @change="onChange"
             ></a-input-number>
           </a-col>
         </a-row>
         <a-row>
           <a-col :span="12">
-            <span class="text-999 text-12">{{ t["字体颜色"] }}</span>
+            <span class="text-999 text-12">{{ t['字体颜色'] }}</span>
           </a-col>
           <a-col :span="12">
             <x-color-input v-model:value="currentShape.textColor" />
@@ -86,14 +88,18 @@
 </template>
 
 <script setup lang="ts">
-import { whiteSpaceList } from "@/data/system/selection";
-import { decorationList, fontStyleList } from "@/data/system/selection";
-import { currentShape } from "@/data/bus/shapes";
-import { unredo } from "@/store/undo.redo";
-import translate from "@/hook/useTranslate";
-const t = translate("模板模块");
-function onChange() {
-  unredo.save();
-}
-</script>
+  import {
+    whiteSpaceList,
+    decorationList,
+    fontStyleList,
+  } from '@/data/system/selection';
 
+  import { currentShape } from '@/data/bus/shapes';
+  import { unredo } from '@/store/undo.redo';
+  import translate from '@/hook/useTranslate';
+
+  const t = translate('模板模块');
+  function onChange() {
+    unredo.save();
+  }
+</script>

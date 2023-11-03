@@ -1,9 +1,8 @@
-import { compressImage } from "@/api/service/utils";
-import { currentShape } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
-import { toBase64 } from "@/utils/file";
-import { useUploadFile } from "@/utils/file";
-import { isImage } from "@/utils/reg";
+import { compressImage } from '@/api/service/utils';
+import { currentShape } from '@/data/bus/shapes';
+import { stageConfig } from '@/data/bus/stage';
+import { toBase64, useUploadFile } from '@/utils/file';
+import { isImage } from '@/utils/reg';
 
 export const compressImg = async (base64: string) => {
   const { w, h } = stageConfig.value;
@@ -18,9 +17,9 @@ export const compressImg = async (base64: string) => {
 };
 
 export const uploadFile = async (accept: string) => {
-  let file = await useUploadFile(accept);
+  const file = await useUploadFile(accept);
   if (isImage(file.name)) {
-    let base64 = await toBase64(file);
+    const base64 = await toBase64(file);
     compressImg(base64);
   }
 };

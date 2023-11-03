@@ -1,22 +1,19 @@
-import { createApp } from "vue";
-import App from "./App.vue";
-import { createPinia } from "pinia";
-import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
-import directives from "./directives/index";
-import MyComponents from "@/components/index";
-import plugins from "./plugins";
-import router from "./router/index";
-import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import ArcoVue from "@arco-design/web-vue/es/arco-vue";
-import "@arco-design/web-vue/dist/arco.css";
-import "in-less";
-import "@/assets/style/index.scss";
-import "normalize.css/normalize.css";
-import "@/event/index";
-import "@/api/service/index";
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
+import MyComponents from '@/components/index';
+import ArcoVueIcon from '@arco-design/web-vue/es/icon';
+import ArcoVue from '@arco-design/web-vue/es/arco-vue';
+import directives from './directives/index';
+import plugins from './plugins';
+import router from './router/index';
+import App from './App.vue';
+import '@arco-design/web-vue/dist/arco.css';
+import 'in-less';
+import '@/assets/style/index.scss';
 
 const pinia = createPinia();
-var app = createApp(App);
+const app = createApp(App);
 /* 全局错误 */
 // app.config.errorHandler = (err: any) => {
 //   setCommand(err);
@@ -32,4 +29,4 @@ app.use(ArcoVue);
 app.use(pinia);
 app.use(ArcoVueIcon);
 
-app.mount("#app");
+app.mount('#app');

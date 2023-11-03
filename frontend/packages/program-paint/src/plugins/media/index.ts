@@ -1,2 +1,4 @@
-import {  ref } from 'vue';
-export let mediaPlugin = ref(false)
+import { ref } from 'vue';
+
+// eslint-disable-next-line import/prefer-default-export
+export const mediaPlugin = ref(false);

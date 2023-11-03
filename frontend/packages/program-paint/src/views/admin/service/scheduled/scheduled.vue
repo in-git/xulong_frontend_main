@@ -2,38 +2,35 @@
   <div class="p-16">
     <div class="flex justify-between">
       <div>
-        <a-button size="mini" @click="add">{{ tc["新增"] }}</a-button>
+        <a-button size="mini" @click="add">{{ tc['新增'] }}</a-button>
       </div>
       <div class="flex gc-4">
         <a-input-search
+          v-model="query.name"
           search-button
           size="mini"
-          v-model="query.name"
+          :button-text="tc['搜索']"
           @click="search"
           @keydown.enter="search"
-          :button-text="tc['搜索']"
         />
-        <a-button size="mini" @click="resetQuery" status="danger">
-          {{ tc["重置"] }}
+        <a-button size="mini" status="danger" @click="resetQuery">
+          {{ tc['重置'] }}
         </a-button>
       </div>
       <div class="align-center flex">
-        <InDelete @ok="deleteItem" :disabled="selectedKeys.length <= 0" />
+        <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
       </div>
     </div>
     <a-divider></a-divider>
     <a-table
-      @page-size-change="pageSizeChange"
       v-bind="comTableConfig"
+      v-model:selectedKeys="selectedKeys"
       :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="columnsData"
-      @filter-change="filterChange"
       :data="tableData"
       :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
       row-key="id"
       :pagination="{
         pageSize: query.pageSize,
@@ -43,6 +40,9 @@
         showPageSize: true,
         showTotal: true,
       }"
+      @page-size-change="pageSizeChange"
+      @filter-change="filterChange"
+      @page-change="pageChange"
     >
       <template #type="{ record }">
         <a-tag size="small">
@@ -61,10 +61,10 @@
       <template #actions="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="editItem(record)">
-            {{ tc["编辑"] }}
+            {{ tc['编辑'] }}
           </a-button>
-          <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
-            {{ tc["删除"] }}
+          <InDelete size="mini" status="danger" @ok="deleteItem(record.id)">
+            {{ tc['删除'] }}
           </InDelete>
         </div>
       </template>
@@ -78,132 +78,134 @@
 </template>
 
 <script setup lang="ts">
-import { delJobs, jobsList } from "@/api/service/scheduled/scheduled";
-import { QueueItem } from "@/api/service/sendqueue/types";
-import useTableConfig from "@/hook/useTableConfig";
-import { computed, onMounted, ref } from "vue";
-import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
-import translate from "@/hook/useTranslate";
-import { form, getType, productKeys, resetForm } from ".";
-import { getColumns } from "../../utils/form";
-import { getResult } from "@/utils/form";
-import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
-import { IQueryParams } from "@/interface/http/IAxios";
-import CreateScheduled from "./create-scheduled.vue";
-import { useEventBus } from "@vueuse/core";
-const bus = useEventBus("refresh");
-const { rowSelection, comTableConfig } = useTableConfig(columns);
-const tableData = ref([] as Array<QueueItem>);
-const t = translate("定时任务");
-const tc = translate("公共模块");
-const selectedKeys = ref<string[]>([]);
+  import { delJobs, jobsList } from '@/api/service/scheduled/scheduled';
+  import { QueueItem } from '@/api/service/sendqueue/types';
+  import useTableConfig from '@/hook/useTableConfig';
+  import { computed, onMounted, ref } from 'vue';
+  import translate from '@/hook/useTranslate';
+  import { getResult } from '@/utils/form';
+  import { Scheduled, ScheduledDetails } from '@/api/service/scheduled/type';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { useEventBus } from '@vueuse/core';
+  import InDelete from '../../components/InDelete.vue';
+  import { columns } from './columns';
+  import { form, getType, productKeys, resetForm } from '.';
+  import { getColumns } from '../../utils/form';
+  import CreateScheduled from './create-scheduled.vue';
 
-const query = ref<IQueryParams>({
-  name: "",
-  pageNum: 1,
-  pageSize: 30,
-  total: 10,
-  orderByColumn: "create_time",
-  isAsc: "desc",
-});
+  const bus = useEventBus('refresh');
+  const { rowSelection, comTableConfig } = useTableConfig(columns);
+  const tableData = ref([] as Array<QueueItem>);
+  const t = translate('定时任务');
+  const tc = translate('公共模块');
+  const selectedKeys = ref<string[]>([]);
 
-function getList() {
-  jobsList(query.value).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
-  });
-}
-bus.on(() => {
-  getList();
-});
-onMounted(() => {
-  getList();
-});
-
-function pageChange(index: number) {
-  query.value.pageNum = index;
-  getList();
-}
-
-const resetQuery = () => {
-  query.value = {
-    tagCode: "",
+  const query = ref<IQueryParams>({
+    name: '',
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 30,
     total: 10,
+    orderByColumn: 'create_time',
+    isAsc: 'desc',
+  });
+
+  function getList() {
+    jobsList(query.value).then((res) => {
+      tableData.value = res.rows;
+      query.value.total = res.total;
+    });
+  }
+  bus.on(() => {
+    getList();
+  });
+  onMounted(() => {
+    getList();
+  });
+
+  function pageChange(index: number) {
+    query.value.pageNum = index;
+    getList();
+  }
+
+  const resetQuery = () => {
+    query.value = {
+      tagCode: '',
+      pageNum: 1,
+      pageSize: 10,
+      total: 10,
+    };
+    getList();
   };
-  getList();
-};
-const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
-    item.align = "center";
-    item.slotName = item.dataIndex;
-    return item;
+  const columnsData = computed(() => {
+    return getColumns(columns).filter((item) => {
+      item.align = 'center';
+      item.slotName = item.dataIndex;
+      return item;
+    });
   });
-});
 
-const editItem = (item: Scheduled) => {
-  resetForm();
-  form.value.name = item.name;
-  form.value.id = item.id;
-  form.value.type = item.type;
-  form.value.startTime = item.start;
+  const editItem = (item: Scheduled) => {
+    resetForm();
+    form.value.name = item.name;
+    form.value.id = item.id;
+    form.value.type = item.type;
+    form.value.startTime = item.start;
 
-  form.value.endTime = item.stop;
-  form.value.rangeTime = [item.start, item.stop];
+    form.value.endTime = item.stop;
+    form.value.rangeTime = [item.start, item.stop];
 
-  form.value.visible = true;
-  form.value.deptId = item.deptId;
-  form.value.status = item.status;
+    form.value.visible = true;
+    form.value.deptId = item.deptId;
+    form.value.status = item.status;
 
-  const details: ScheduledDetails = JSON.parse(item.details);
-  form.value.template = details.template as any;
-  productKeys.value = details.goods;
-  form.value.fields = details.fields.map((e: any) => {
-    if (e.type === 0) {
-      e.value = Math.ceil(e.value * 100);
+    const details: ScheduledDetails = JSON.parse(item.details);
+    form.value.template = details.template as any;
+    productKeys.value = details.goods;
+    form.value.fields = details.fields.map((e: any) => {
+      if (e.type === 0) {
+        e.value = Math.ceil(e.value * 100);
+      }
+      return e;
+    });
+
+    if (item.type === '0' || item.type === '2') {
+      form.value.rangDate = [
+        `${details.work[0]} ${item.start}`,
+        `${details.work[1]} ${item.stop}`,
+      ];
+      // form.value.rangDate = [item.start, item.stop];
+    } else if (item.type === '3') {
+      form.value.work = details.work;
     }
-    return e;
-  });
+  };
 
-  if (item.type === "0" || item.type === "2") {
-    form.value.rangDate = [
-      details.work[0] + " " + item.start,
-      details.work[1] + " " + item.stop,
-    ];
-    // form.value.rangDate = [item.start, item.stop];
-  } else if (item.type === "3") {
-    form.value.work = details.work;
-  }
-};
+  const add = () => {
+    resetForm();
+    form.value.visible = true;
+  };
+  const filterChange = (dataIndex: string, filteredValues: string[]) => {
+    if (dataIndex === 'resolutionDesc') {
+      dataIndex = 'resolutionId';
+    }
+    // eslint-disable-next-line prefer-destructuring
+    query.value[dataIndex] = filteredValues[0];
+    getList();
+  };
+  const pageSizeChange = (size: number) => {
+    query.value.pageSize = size;
+    getList();
+  };
 
-const add = () => {
-  resetForm();
-  form.value.visible = true;
-};
-const filterChange = (dataIndex: string, filteredValues: string[]) => {
-  if (dataIndex === "resolutionDesc") {
-    dataIndex = "resolutionId";
-  }
-  query.value[dataIndex] = filteredValues[0];
-  getList();
-};
-const pageSizeChange = (size: number) => {
-  query.value.pageSize = size;
-  getList();
-};
+  const search = () => {
+    query.value.pageNum = 1;
+    getList();
+  };
 
-const search = () => {
-  query.value.pageNum = 1;
-  getList();
-};
-
-const deleteItem = async (id?: string) => {
-  const ids = id ? [id] : selectedKeys.value;
-  const result = await delJobs(ids);
-  getResult(result, getList, null);
-};
+  const deleteItem = async (id?: string) => {
+    const ids = id ? [id] : selectedKeys.value;
+    const result = await delJobs(ids);
+    getResult(result, getList, null);
+  };
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,32 +1,32 @@
-import { TableColumnData, TableRowSelection } from "@arco-design/web-vue";
+import { TableColumnData, TableRowSelection } from '@arco-design/web-vue';
 
 export const columns: Array<TableColumnData> = [
   {
-    title: "index",
-    dataIndex: "index",
-    slotName: "index",
+    title: 'index',
+    dataIndex: 'index',
+    slotName: 'index',
     width: 50,
   },
   {
-    title: "模板名称",
-    dataIndex: "templateName",
+    title: '模板名称',
+    dataIndex: 'templateName',
   },
   {
-    title: "预览图",
-    dataIndex: "imgSrc",
-    slotName: "imgSrc",
+    title: '预览图',
+    dataIndex: 'imgSrc',
+    slotName: 'imgSrc',
   },
   {
-    title: "店名",
-    dataIndex: "storeName",
+    title: '店名',
+    dataIndex: 'storeName',
   },
   // {
   //   title: "缩放",
   //   dataIndex: "scale",
   // },
   {
-    title: "价签尺寸",
-    dataIndex: "resolutionDesc",
+    title: '价签尺寸',
+    dataIndex: 'resolutionDesc',
     filterable: {
       filters: [],
       filter: (value, record) => {
@@ -52,9 +52,9 @@ export const columns: Array<TableColumnData> = [
   //   dataIndex: "templateId",
   // },
   {
-    title: "操作",
-    dataIndex: "optional",
-    fixed: "right",
+    title: '操作',
+    dataIndex: 'optional',
+    fixed: 'right',
     width: 200,
   },
 ];
@@ -65,7 +65,7 @@ export const initColums = (): Array<any> => {
       fixed: true,
       ellipsis: true,
       tooltip: true,
-      align: "center",
+      align: 'center',
       width: 100,
       slotName: item.dataIndex,
       ...item,

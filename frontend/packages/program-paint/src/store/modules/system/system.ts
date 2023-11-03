@@ -1,6 +1,7 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia';
 
-export const systemStore = defineStore("system", {
+// eslint-disable-next-line import/prefer-default-export
+export const systemStore = defineStore('system', {
   state: () => {
     return {
       /* 开局提示信息 */
@@ -17,10 +18,10 @@ export const systemStore = defineStore("system", {
       },
       language: {
         message: undefined as any,
-        local: "zh",
-        version: "",
+        local: 'zh',
+        version: '',
       },
-      theme: "light",
+      theme: 'light',
     };
   },
   persist: true,

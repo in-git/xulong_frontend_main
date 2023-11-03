@@ -1,3 +1,4 @@
 import { ref } from 'vue';
 
-export const showExcel =ref(false)
+// eslint-disable-next-line import/prefer-default-export
+export const showExcel = ref(false);
