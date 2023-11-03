@@ -8,7 +8,7 @@ module.exports = {
     // Parser that checks the content of the <script> tag
     parser: '@typescript-eslint/parser',
     sourceType: 'module',
-    ecmaVersion: 2020,
+    ecmaVersion: 2022,
     ecmaFeatures: {
       jsx: true,
     },
@@ -36,6 +36,7 @@ module.exports = {
     },
   },
   rules: {
+    'prettier/prettier': 1,
     // Vue: Recommended rules to be closed or modify
     'vue/require-default-prop': 0,
     'vue/singleline-html-element-content-newline': 0,
@@ -48,9 +49,10 @@ module.exports = {
     'vue/multi-word-component-names': 0,
     // Allow @ts-ignore comment
     '@typescript-eslint/ban-ts-comment': 0,
-    '@typescript-eslint/no-unused-vars': 1,
+    '@typescript-eslint/no-unused-vars': 0,
     '@typescript-eslint/no-empty-function': 1,
     '@typescript-eslint/no-explicit-any': 0,
+    'vue/no-template-shadow':'off',
     'import/extensions': [
       2,
       'ignorePackages',
@@ -65,6 +67,5 @@ module.exports = {
     'no-param-reassign': 0,
     'prefer-regex-literals': 0,
     'import/no-extraneous-dependencies': 0,
-    "prettier/prettier": ["error", { "endOfLine": "auto" }]
   },
 };

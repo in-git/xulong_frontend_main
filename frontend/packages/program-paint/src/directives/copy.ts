@@ -3,7 +3,6 @@ import { App } from 'vue';
 // eslint-disable-next-line import/prefer-default-export
 export const copy = (app: App) => {
   app.directive('copy', {
-    //    <div   v-copy="`${keyword}`">2321312</div>
     beforeMount(el, binding) {
       el.targetContent = binding.value;
       el.addEventListener('click', () => {

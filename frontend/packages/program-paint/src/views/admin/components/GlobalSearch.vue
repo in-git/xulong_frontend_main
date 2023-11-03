@@ -2,7 +2,7 @@
   <div class="flex flex-s global-search">
     <div class="flex search-input">
       <input
-        v-model="keyword"
+        v-model="kw"
         :placeholder="placeholder"
         @keydown.enter="search"
         @blur="onBlur"
@@ -34,18 +34,18 @@
     'onFocus',
   ]);
 
-  const keyword = ref();
+  const kw = ref('');
   const props = defineProps<{
-    keyword: any;
+    keyword: string;
     placeholder?: string;
   }>();
   const reset = () => {
     emit('reset');
-    keyword.value = '';
+    kw.value = '';
   };
   const search = () => {
-    emit('update:keyword', keyword.value);
-    emit('search', keyword.value);
+    emit('update:keyword', kw.value);
+    emit('search', kw.value);
   };
 
   const onBlur = () => {
