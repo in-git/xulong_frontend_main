@@ -1,4 +1,4 @@
-export const addEvent = (el, event, handler) => {
+export const addEvent = (el: any, event: any, handler: any) => {
   if (!el) {
     return;
   }
@@ -40,9 +40,13 @@ export function computeWidth(parentWidth: any, left: any, right: any) {
 export function computeHeight(parentHeight: any, top: any, bottom: any) {
   return parentHeight - top - bottom;
 }
-export function matchesSelectorToParentElements(el, selector, baseNode) {
+export function matchesSelectorToParentElements(
+  el: any,
+  selector: any,
+  baseNode: any
+) {
   let node = el;
-  const matchesSelectorFunc = [
+  const matchesSelectorFunc: any = [
     'matches',
     'webkitMatchesSelector',
     'mozMatchesSelector',
@@ -59,7 +63,7 @@ export function matchesSelectorToParentElements(el, selector, baseNode) {
   } while (node);
   return false;
 }
-export const removeEvent = (el, event, handler) => {
+export const removeEvent = (el: any, event: any, handler: any) => {
   if (!el) {
     return;
   }
@@ -72,17 +76,17 @@ export const removeEvent = (el, event, handler) => {
     el[`on${event}`] = null;
   }
 };
-export const getBoundSize = (children) => {
-  let h = 0;
-  let w = 0;
+export const getBoundSize = (children: any) => {
+  let h: any = 0;
+  let w: any = 0;
   // eslint-disable-next-line prefer-destructuring
-  Array.from(children).forEach((child) => {
+  Array.from(children).forEach((child: any) => {
     w = Math.max(w, child.clientWidth);
     h += child.clientHeight;
   });
   return [parseFloat(w), parseFloat(h)];
 };
-export const getComputedSize = ($el) => {
+export const getComputedSize = ($el: any) => {
   const style = window.getComputedStyle($el);
   return [
     parseFloat(style.getPropertyValue('width')),
