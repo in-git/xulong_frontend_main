@@ -5,7 +5,7 @@
         <x-icon v-if="icon" :name="icon"></x-icon>
         <span>{{ title }}</span>
       </div>
-      <a-button size="mini" shape="circle" @click="$emit('onClose')">
+      <a-button size="mini" shape="circle" @click="close">
         <IconClose />
       </a-button>
     </div>
@@ -19,6 +19,12 @@
     title: String,
     icon: String,
   });
+
+  const emit = defineEmits(['onClose']);
+
+  const close = () => {
+    emit('onClose');
+  };
 </script>
 
 <style lang="scss" scoped>
