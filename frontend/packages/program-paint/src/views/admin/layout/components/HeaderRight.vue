@@ -59,7 +59,7 @@
 
     <a-dropdown :popup-max-height="false" position="br">
       <a-avatar class="cursor-pointer" :size="32" shape="circle">
-        {{ userInfo.userName.charAt(0).toUpperCase() }}
+        {{ userInfo?.userName.charAt(0).toUpperCase() }}
       </a-avatar>
       <template #content>
         <a-doption @click="showUserModal = true">{{ t['个人中心'] }}</a-doption>
@@ -94,7 +94,6 @@
 
   import Audit from './Audit.vue';
   import FontVue from '../../function/font/Font.vue';
-  import { showFontModal } from '../../function/font/bus';
   import { showExcel } from '../../function/excel/bus';
 
   const userInfo = computed(() => {
