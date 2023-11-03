@@ -17,7 +17,10 @@
       </template>
     </a-dropdown>
     <a-popover position="br" trigger="click">
-      <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
+      <a-button size="mini">
+        <icon-translate :size="18" />
+        <icon-caret-down />
+      </a-button>
       <template #content>
         <a-space
           fill
@@ -32,7 +35,10 @@
             size="mini"
             @click="setLang(item.key)"
           >
-            {{ item.value }}
+            <div v-if="item.value === '中文'"> Chinese </div>
+            <div v-else>
+              {{ item.value }}
+            </div>
           </a-button>
           <!-- <a-divider :type="'double'">
             <span class="text-12 text-nowrap">
@@ -45,6 +51,7 @@
               {{ t['翻译文件'] }}<icon-download />
             </a>
           </a-button>
+
           <a-button
             v-auth="userInfo"
             size="mini"
