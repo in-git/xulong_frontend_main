@@ -63,6 +63,7 @@
   import { goodColumns } from '../columns';
   // eslint-disable-next-line import/no-cycle
   import { form, goodsList, productKeys } from '../index';
+  // eslint-disable-next-line import/no-cycle
   import { setStep } from '../step';
   import { statisticsList, templateList } from '../template/data';
 

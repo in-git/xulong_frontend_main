@@ -23,7 +23,7 @@
         :title="item.title"
         :right-icon="rightIcon(item)"
       ></in-list>
-      <in-contextmenu
+      <!-- <in-contextmenu
         v-if="item.expand && item.children?.length"
         v-model:show="item.expand"
         :data="item.children"
@@ -32,7 +32,7 @@
         :has-border="true"
         :shadow="false"
         :class="[filterBoolean(expand || selfExpand, 'is-expand', 'no-expand')]"
-      />
+      /> -->
     </ul>
   </div>
 </template>
@@ -43,26 +43,6 @@
   import { filterBoolean } from '@/utils/utils';
   import inList from './list/index.vue';
 
-  /**
-   * 描述:属性变量
-   */
-  /* 菜单栏的宽度 */
-  const THIS_WIDTH = 200;
-  const selfExpand = ref();
-  const rightIcon = (item: any) => {
-    if (item.rightIcon) {
-      return item.rightIcon;
-    }
-    if (!item.children || item.children.length === 0) {
-      // eslint-disable-next-line consistent-return
-      return;
-    }
-    if (props.expand || selfExpand.value) {
-      return item.expand ? 'chevron-down' : 'chevron-right';
-    }
-    return 'chevron-right';
-  };
-  const emit = defineEmits(['onSelect', 'update:show']);
   const props = defineProps({
     data: {
       type: Array<any>,
@@ -97,6 +77,34 @@
     },
   });
   /**
+   * 描述:属性变量
+   */
+  /* 菜单栏的宽度 */
+  const THIS_WIDTH = 200;
+  const selfExpand = ref();
+  const rightIcon = (item: any) => {
+    if (item.rightIcon) {
+      return item.rightIcon;
+    }
+    if (!item.children || item.children.length === 0) {
+      // eslint-disable-next-line consistent-return
+      return;
+    }
+    if (props.expand || selfExpand.value) {
+      return item.expand ? 'chevron-down' : 'chevron-right';
+    }
+    return 'chevron-right';
+  };
+  const emit = defineEmits(['onSelect', 'update:show']);
+  /**
+   * 描述:样式相关
+   *
+   */
+  const offset = ref({
+    x: 0,
+    y: 0,
+  });
+  /**
    * 描述:触发某一项
    */
   const selectItem = (item: any) => {
@@ -117,25 +125,25 @@
   /**
    * 描述:点击右键触发
    */
-  function contextmenu() {
+  const contextmenu = () => {
     const evt = window.event as MouseEvent;
     const target = evt.target as HTMLElement;
     if (!target.hasAttribute('data-contextmenu')) {
       emit('update:show', false);
       return;
     }
-
+    function mouseup() {
+      window.removeEventListener('mousedown', mousedown);
+      window.removeEventListener('mouseup', mouseup);
+    }
     // evt.preventDefault();
     window.addEventListener('click', mousedown);
     window.addEventListener('mouseup', mouseup);
     offset.value.x = evt.x;
     offset.value.y = evt.y;
     emit('update:show', true);
-  }
-  function mouseup() {
-    window.removeEventListener('mousedown', mousedown);
-    window.removeEventListener('mouseup', mouseup);
-  }
+  };
+
   /*
   鼠标移出菜单
  */
@@ -153,14 +161,6 @@
       selfExpand.value = true;
     }
   };
-  /**
-   * 描述:样式相关
-   *
-   */
-  const offset = ref({
-    x: 0,
-    y: 0,
-  });
 
   const style = computed(() => {
     const { x, y } = offset.value;
@@ -193,10 +193,4 @@
   onUnmounted(() => {
     window.removeEventListener('contextmenu', contextmenu);
   });
-</script>
-
-<script lang="ts">
-  export default {
-    name: 'InContextmenu',
-  };
 </script>

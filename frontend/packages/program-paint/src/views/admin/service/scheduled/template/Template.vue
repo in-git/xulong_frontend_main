@@ -47,6 +47,7 @@
   import { onMounted } from 'vue';
   // eslint-disable-next-line import/no-cycle
   import { form, productKeys, resetForm } from '..';
+  // eslint-disable-next-line import/no-cycle
   import { setStep } from '../step';
   import { templateList, statisticsList } from './data';
 

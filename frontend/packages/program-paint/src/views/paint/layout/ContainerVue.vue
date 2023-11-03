@@ -52,7 +52,6 @@
   import { useRoute } from 'vue-router';
   import { DynamicText } from '@/types/TextShape';
   import { IShapeProps } from '@/interface/shape/IShape';
-  import { isUndefined } from 'lodash';
   import NewTemplate from './NewTemplate.vue';
   import { initNickname, loadResolution, resolutionlist } from './init';
   import PluginVue from './PluginVue.vue';
@@ -76,7 +75,7 @@
         const object: any = new DynamicText();
         // eslint-disable-next-line no-restricted-syntax
         for (const key in object) {
-          if (isUndefined(e[key])) {
+          if (e[key]) {
             e[key] = object[key];
           }
         }

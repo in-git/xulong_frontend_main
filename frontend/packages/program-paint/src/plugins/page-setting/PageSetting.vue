@@ -1,6 +1,6 @@
 <template>
   <div v-auth="userInfo" class="setting-logo" @click="pageSetting = true">
-    <x-icon name="gear-fill" pointer size="24px"></x-icon>
+    <IconSettings :size="24"></IconSettings>
   </div>
 
   <x-drag
@@ -18,6 +18,7 @@
 
 <script setup lang="ts">
   import { getUserInfo } from '@/store/modules/user/utils';
+  import XDrag from '@/components/drag/index.vue';
   import { pageSetting } from '.';
   import Development from './pagesetting/Development.vue';
 

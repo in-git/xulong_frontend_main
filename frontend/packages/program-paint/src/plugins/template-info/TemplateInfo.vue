@@ -2,7 +2,6 @@
   <div v-if="templateInfoConfig.show" v-draggable="true" class="template-info">
     <div
       v-if="templateInfoConfig.loading"
-      v-loading="templateInfoConfig.loading"
       class="w-100 h-100"
       style="height: 300px"
     ></div>
@@ -41,8 +40,8 @@
 <script setup lang="ts">
   import { shapeList as List } from '@/data/bus/shapes';
   import { stageConfig } from '@/data/bus/stage';
+  import XIcon from '@/components/icons/index.vue';
   import { templateInfoConfig } from '.';
-
   /**
    * 注释: 编辑模板
    *

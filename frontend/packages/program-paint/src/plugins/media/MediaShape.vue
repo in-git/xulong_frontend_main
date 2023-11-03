@@ -9,7 +9,7 @@
       <a-tabs default-active-key="1">
         <a-tab-pane key="1" :title="t['视频']">
           <div class="new-video flex-s flex" @click="newVideo">
-            <x-icon name="plus" size="32px"></x-icon>
+            <icon-plus :size="32" />
           </div>
         </a-tab-pane>
         <a-tab-pane key="2" title="SVG">
@@ -43,6 +43,7 @@
   import { PathSvgShape } from '@/types/svg-children/PathSvgShape';
   import { createShape, createVideo } from '@/store/events/shape.create';
   import translate from '@/hook/useTranslate';
+  import XDrag from '@/components/drag/index.vue';
   import { mediaPlugin } from '.';
 
   const t = translate('模板模块');

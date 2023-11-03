@@ -65,7 +65,7 @@
       @click="loadMore"
     >
       <span>{{ t['加载更多'] }}</span>
-      <x-icon name="cloud-arrow-down"></x-icon>
+      <icon-arrow-down></icon-arrow-down>
     </div>
   </div>
 </template>

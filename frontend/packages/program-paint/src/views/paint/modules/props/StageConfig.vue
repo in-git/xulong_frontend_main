@@ -20,7 +20,7 @@
     </x-collapse>
 
     <x-collapse :title="t['其他配置']" expand class="px-16">
-      <x-list-item class="flex justify-between flex-wrap">
+      <div class="flex justify-between flex-wrap">
         <!-- 是否显示标尺 -->
         <a-checkbox v-model="stageConfig.showRule">
           <span class="text-12 text-999">{{ t['标尺'] }}</span>
@@ -36,7 +36,7 @@
         <a-checkbox v-model="stageConfig.showOutline">
           <span class="text-12 text-999">dashed</span>
         </a-checkbox>
-      </x-list-item>
+      </div>
     </x-collapse>
     <!-- <a-modal
       v-model:visible="modal.visiable"
@@ -57,6 +57,7 @@
     setPerfectScale,
     stageConfig,
   } from '@/data/bus/stage';
+  import XCollapse from '@/components/collapse/index.vue';
   import { watch } from 'vue';
   import translate from '@/hook/useTranslate';
   import ColorPicker from '../components/color-picker/ColorPicker.vue';

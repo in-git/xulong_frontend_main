@@ -22,9 +22,9 @@
 </template>
 
 <script setup lang="ts">
-  import { colorList } from '@/data/system/selection';
   import { currentShape } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
+  import XCollapse from '@/components/collapse/index.vue';
   import ColorPicker from '../../components/color-picker/ColorPicker.vue';
 
   const t = translate('模板模块');

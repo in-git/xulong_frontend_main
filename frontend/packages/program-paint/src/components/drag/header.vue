@@ -13,16 +13,12 @@
 </template>
 
 <script setup lang="ts">
+  import XIcon from '@/components/icons/index.vue';
+
   const props = defineProps({
     title: String,
     icon: String,
   });
-</script>
-
-<script lang="ts">
-  export default {
-    name: 'XDragHeader',
-  };
 </script>
 
 <style lang="scss" scoped>

@@ -3,7 +3,7 @@
     <x-collapse expand :title="t['对齐']">
       <PositionAlign />
       <div class="text-12 text-666">{{ t['分布'] }}</div>
-      <x-list-item class="flex px-16">
+      <div class="flex px-16">
         <template v-for="(item, key) in alignList" :key="key">
           <a-tooltip :content="item.desc">
             <x-icon
@@ -14,7 +14,7 @@
             ></x-icon>
           </a-tooltip>
         </template>
-      </x-list-item>
+      </div>
     </x-collapse>
   </div>
 </template>
@@ -25,6 +25,8 @@
   import { stageConfig } from '@/data/bus/stage';
   import { ref } from 'vue';
   import translate from '@/hook/useTranslate';
+  import XCollapse from '@/components/collapse/index.vue';
+  import XIcon from '@/components/icons/index.vue';
   import PositionAlign from './PositionAlign.vue';
 
   const t = translate('模板模块');

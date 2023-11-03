@@ -43,7 +43,7 @@
           </div> -->
         </div>
       </div>
-      <div v-loading="loading" class="flex-1">
+      <div class="flex-1">
         <div class="w-100 h-100 flex flex-s">
           <img class="w-80 h-80" :src="previewImageSrc" />
         </div>

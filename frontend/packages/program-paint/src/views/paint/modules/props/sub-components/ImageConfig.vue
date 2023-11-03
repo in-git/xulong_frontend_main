@@ -46,6 +46,7 @@
   import { stageConfig } from '@/data/bus/stage';
   import translate from '@/hook/useTranslate';
   import { ref, watch } from 'vue';
+  import XCollapse from '@/components/collapse/index.vue';
 
   const isDithered = ref(false);
   const src = ref();

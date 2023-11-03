@@ -130,6 +130,7 @@
   // eslint-disable-next-line import/no-cycle
   import { planOptions, form, typeOptions } from '../index';
   import WeekPicker from './WeekPicker.vue';
+  // eslint-disable-next-line import/no-cycle
   import { setStep } from '../step';
 
   const t = translate('定时任务');

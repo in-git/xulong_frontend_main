@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand :title="t['私有配置']">
-      <x-list-item class="px-16">
+      <div class="px-16">
         <div class="barcode-text flex justify-between">
           <div class="text-999 text-12">{{ t['文字'] }}</div>
           <div>
@@ -14,9 +14,9 @@
             />
           </div>
         </div>
-      </x-list-item>
+      </div>
 
-      <x-list-item class="px-16">
+      <div class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t['背景颜色'] }}</div>
           <color-picker
@@ -25,9 +25,9 @@
             @change="setBackgroundColor"
           ></color-picker>
         </div>
-      </x-list-item>
+      </div>
 
-      <x-list-item class="px-16">
+      <div class="px-16">
         <div class="qrcode-text flex justify-between">
           <div class="text-999 text-12">{{ t['线条颜色'] }}</div>
           <color-picker
@@ -36,9 +36,9 @@
             @change="changeTextColor"
           ></color-picker>
         </div>
-      </x-list-item>
+      </div>
 
-      <!-- <x-list-item class="px-16">
+      <!-- <div class="px-16">
         <div class="qrcode-text flex justify-between align-center">
           <div class="text-999 text-12">{{ t["显示文字"] }}</div>
           <a-switch
@@ -47,7 +47,7 @@
             @change="showText"
           ></a-switch>
         </div>
-      </x-list-item> -->
+      </div> -->
     </x-collapse>
   </div>
 </template>
@@ -56,6 +56,7 @@
   import { previewBarCode } from '@/api/service/utils';
   import { currentShape } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
+  import XCollapse from '@/components/collapse/index.vue';
   import ColorPicker from '../../components/color-picker/ColorPicker.vue';
 
   const t = translate('模板模块');

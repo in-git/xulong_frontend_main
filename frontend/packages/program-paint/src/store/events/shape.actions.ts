@@ -10,6 +10,7 @@ import {
   shapeList,
 } from '../../data/bus/shapes';
 
+// eslint-disable-next-line import/no-cycle
 import { unredo } from '../undo.redo';
 
 /**

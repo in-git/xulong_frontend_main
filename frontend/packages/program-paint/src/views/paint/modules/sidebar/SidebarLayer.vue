@@ -44,7 +44,7 @@
   } from '@/store/events/shape.actions';
   import { addIdInSet, selectSet, shapeList } from '@/data/bus/shapes';
   import { computed } from 'vue';
-
+  import XIcon from '@/components/icons/index.vue';
   /* 从外部引入  */
 
   /**

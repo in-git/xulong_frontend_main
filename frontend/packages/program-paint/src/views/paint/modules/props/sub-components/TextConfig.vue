@@ -66,7 +66,7 @@
       </a-space>
     </a-space>
     <a-divider></a-divider>
-    <x-list-item class="flex flex-wrap justify-between">
+    <div class="flex flex-wrap justify-between">
       <a-button size="mini" @click="textCheckout">
         {{ t['自动宽高'] }}
       </a-button>
@@ -89,7 +89,7 @@
           <span class="text-12 text-999">{{ t['删除线'] }}</span>
         </a-checkbox>
       </div>
-    </x-list-item>
+    </div>
     <a-divider></a-divider>
     <div>
       <div>
@@ -139,6 +139,7 @@
   import translate from '@/hook/useTranslate';
   import { onMounted, ref, watch } from 'vue';
   import { getFonts } from '@/api/service/home';
+  import XCollapse from '@/components/collapse/index.vue';
   import ColorPicker from '../../components/color-picker/ColorPicker.vue';
   import DynamicConfig from './components/DynamicConfig.vue';
   import TextPosition from './TextPosition.vue';

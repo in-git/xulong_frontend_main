@@ -16,6 +16,7 @@
   import { currentShape, dragBoxConfig } from '@/data/bus/shapes';
   import { computed } from 'vue';
   import translate from '@/hook/useTranslate';
+  import XCollapse from '@/components/collapse/index.vue';
   import BaseInfo from './sub-components/BaseInfo.vue';
   import DynamicComponent from './sub-components/DynamicComponent.vue';
   import Selection from './selection/SelectionConfig.vue';

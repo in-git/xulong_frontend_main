@@ -1,7 +1,7 @@
 <template>
   <div class="px-16">
     <div class="text-12 text-666">{{ t['对齐'] }}</div>
-    <x-list-item
+    <div
       :disabled="!dragBoxConfig.show"
       has-border
       class="flex justify-between"
@@ -16,7 +16,7 @@
           ></x-icon>
         </a-tooltip>
       </template>
-    </x-list-item>
+    </div>
   </div>
 </template>
 
@@ -26,6 +26,7 @@
   import { stageConfig } from '@/data/bus/stage';
   import { selectSet, dragBoxConfig } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
+  import XIcon from '@/components/icons/index.vue';
 
   const t = translate('模板模块');
   const alignList = ref([

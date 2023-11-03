@@ -16,13 +16,6 @@
     >
       <div class="inline-flex align-center">
         <slot name="head">
-          <x-icon
-            :name="leftIcon"
-            class="icon mr-2 event-none"
-            size="14"
-            :dark="active"
-          >
-          </x-icon>
           <span class="title">{{ title }}</span>
         </slot>
       </div>
@@ -33,13 +26,12 @@
   </div>
 </template>
 
-<script lang="ts"></script>
-
 <script setup lang="ts">
   import { filterBoolean } from '@/utils/utils';
   import { computed, ref } from 'vue';
-  import './index.scss';
 
+  import XIcon from '@/components/icons/index.vue';
+  import './index.scss';
   // eslint-disable-next-line vue/no-export-in-script-setup
 
   /**
@@ -95,10 +87,4 @@
   const klass = computed(() => {
     return [filterBoolean(!props.block, 'block', 'inline-block')];
   });
-</script>
-
-<script lang="ts">
-  export default {
-    name: 'in-list',
-  };
 </script>

@@ -13,6 +13,7 @@
   import DynamicShapeContainer from '@/views/paint/modules/sidebar/DynamicShapeContainer.vue';
   import { onMounted, ref } from 'vue';
   import { listField } from '@/api/service/field/field';
+  import XDrag from '@/components/drag/index.vue';
   import { dynamicShapeConfig } from '.';
 
   const filedList = ref([] as Array<any>);

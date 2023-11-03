@@ -30,6 +30,7 @@
   import { colorList } from '@/data/system/selection';
   import { currentShape } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
+  import XCollapse from '@/components/collapse/index.vue';
 
   const t = translate('模板模块');
 </script>

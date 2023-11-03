@@ -60,12 +60,6 @@
   });
 </script>
 
-<script lang="ts">
-  export default {
-    name: 'XIcon',
-  };
-</script>
-
 <style lang="scss" scoped>
   .has-bg {
     border-radius: 2px;

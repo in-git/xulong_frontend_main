@@ -8,7 +8,6 @@
         <x-icon v-if="icon" :name="icon"></x-icon>
         <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
       </span>
-      <!-- <x-icon name="plus" size="24px" class="cursor-pointer" :rotate="show ? 45 : 0" bg></x-icon> -->
       <x-switch-icon
         size="24px"
         on="dash"
@@ -26,6 +25,8 @@
 
 <script lang="ts" setup>
   import { onMounted, ref } from 'vue';
+  import XIcon from '@/components/icons/index.vue';
+  import XSwitchIcon from '@/components/icons/switch-icon.vue';
   // eslint-disable-next-line vars-on-top
   const props = defineProps({
     title: String,
@@ -39,12 +40,6 @@
   onMounted(() => {
     show.value = props.expand;
   });
-</script>
-
-<script lang="ts">
-  export default {
-    name: 'XCollapse',
-  };
 </script>
 
 <style lang="scss" scoped>

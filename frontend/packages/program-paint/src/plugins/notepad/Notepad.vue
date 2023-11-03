@@ -10,7 +10,6 @@
         <li
           v-for="(item, key) in menuList"
           :key="key"
-          v-clickoutside="closeMenu"
           class="text-12 relative"
           @click="item.showDropdown = true"
         >
@@ -41,6 +40,7 @@
 <script setup lang="ts">
   import { downloadText } from '@/utils/utils';
   import { ref } from 'vue';
+  import XDrag from '@/components/drag/index.vue';
   import { notepadConfig } from '.';
 
   const textContent = ref();
@@ -54,6 +54,7 @@
           event() {
             const dom = textContent.value as HTMLElement;
             downloadText(dom.innerText);
+            // eslint-disable-next-line no-use-before-define
             closeMenu();
           },
         },
@@ -67,12 +68,6 @@
   const closeMenu = () => {
     // eslint-disable-next-line no-return-assign
     menuList.value.forEach((e) => (e.showDropdown = false));
-  };
-</script>
-
-<script lang="ts">
-  export default {
-    name: 'Notepad',
   };
 </script>
 

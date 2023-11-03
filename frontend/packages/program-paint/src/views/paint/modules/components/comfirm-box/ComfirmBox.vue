@@ -7,7 +7,7 @@
   >
     <div class="comfirm-wrap p-2">
       <div class="text-12 flex align-center">
-        <x-icon name="info-circle" color="var(--warning)"></x-icon>
+        <IconInfo></IconInfo>
         <span class="text-999 text-12">{{ title }}</span>
       </div>
       <hr />

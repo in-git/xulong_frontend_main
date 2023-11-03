@@ -71,8 +71,9 @@
     createRect,
     createText,
   } from '@/store/events/shape.create';
-
+  import XCollapse from '@/components/collapse/index.vue';
   import { onMounted, reactive, ref } from 'vue';
+  import XIcon from '@/components/icons/index.vue';
 
   const t = translate('模板模块');
   const query = ref({

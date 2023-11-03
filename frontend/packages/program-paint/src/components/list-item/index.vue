@@ -29,12 +29,6 @@
   });
 </script>
 
-<script lang="ts">
-  export default {
-    name: 'XListItem',
-  };
-</script>
-
 <style lang="scss" scoped>
   .list-item {
     line-height: $item-height;

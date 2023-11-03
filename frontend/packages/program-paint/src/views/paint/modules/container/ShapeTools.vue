@@ -37,6 +37,7 @@
   import { showLogin, showPreview } from '@/views/paint/layout/bus';
   import { getUserInfo } from '@/store/modules/user/utils';
   import translate from '@/hook/useTranslate';
+  import XIcon from '@/components/icons/index.vue';
 
   const t = translate('模板模块');
   /**

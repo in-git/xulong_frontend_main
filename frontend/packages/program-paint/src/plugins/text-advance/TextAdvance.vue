@@ -25,6 +25,7 @@
 <script setup lang="ts">
   import { currentShape } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
+  import XDragHeader from '@/components/drag/header.vue';
   import { textPlugin } from '.';
   import TextBaseConfig from './text-advance/TextBaseConfig.vue';
 

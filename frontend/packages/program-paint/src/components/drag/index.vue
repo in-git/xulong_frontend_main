@@ -25,12 +25,6 @@
   });
 </script>
 
-<script lang="ts">
-  export default {
-    name: 'XDrag',
-  };
-</script>
-
 <style lang="scss" scoped>
   .x-drag {
     position: absolute;
