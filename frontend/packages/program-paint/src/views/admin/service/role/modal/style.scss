@@ -16,7 +16,7 @@
     padding: 0 12px;
   }
   .base-info {
-    width: 300px;
+    width: 260px;
   }
   .roles {
     background-color: #f5f2f3;
@@ -25,10 +25,14 @@
   }
   .module {
     background-color: white;
-
     white-space: nowrap;
     border-radius: 4px;
-    min-width: 94px;
+
+    div {
+      width: 74px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     label {
       padding: 8px 12px;
     }
@@ -49,6 +53,6 @@
     height: 100%;
     user-select: none;
     white-space: nowrap;
-    padding: 4px 8px;
+    padding: 4px 6px;
   }
 }
