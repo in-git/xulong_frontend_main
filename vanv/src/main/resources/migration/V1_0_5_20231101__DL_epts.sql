@@ -10,7 +10,7 @@ ALTER TABLE `ept_goods` ADD `model` varchar(100) DEFAULT NULL COMMENT '型号' A
 ALTER TABLE `ept_goods` ADD `item_no` varchar(100) DEFAULT NULL COMMENT '货号' AFTER `model`;
 ALTER TABLE `ept_goods` ADD `promotion_begin` datetime DEFAULT NULL COMMENT '促销开始' AFTER `item_no`;
 ALTER TABLE `ept_goods` ADD `promotion_end` datetime DEFAULT NULL COMMENT '促销结束' AFTER `promotion_begin`;
-ALTER TABLE `ept_goods` ADD `production_date` datetime DEFAULT NULL COMMENT '生产日期' AFTER `promotion_end`;
+ALTER TABLE `ept_goods` ADD `production_date` varchar(25) DEFAULT NULL COMMENT '生产日期' AFTER `promotion_end`;
 ALTER TABLE `ept_goods` ADD `warehouse` varchar(100) DEFAULT NULL COMMENT '仓库' AFTER `production_date`;
 ALTER TABLE `ept_goods` ADD `freight_space` varchar(100) DEFAULT NULL COMMENT '仓位' AFTER `warehouse`;
 ALTER TABLE `ept_goods` ADD `shelf_life` varchar(100) DEFAULT NULL COMMENT '保质期' AFTER `freight_space`;

@@ -107,7 +107,7 @@ public class EptGoods implements Serializable {
     /**
      * 生产日期
      */
-    private Date productionDate;
+    private String productionDate;
 
     /**
      * 仓库

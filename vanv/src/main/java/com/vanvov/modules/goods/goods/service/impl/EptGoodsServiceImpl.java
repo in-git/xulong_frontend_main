@@ -59,6 +59,11 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
         if (iPage == null || iPage.getRecords() == null || iPage.getRecords().isEmpty()) return new Page<>();
+        // 预处理
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
+            Integer stock = t.getStock();
+            t.setStock(stock == -1 ? null : stock);
+        }).collect(Collectors.toList()));
 
         List<Long> longs = iPage.getRecords().stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
         Stream<EptGoodsVo> stream = iPage.getRecords().stream();
