@@ -29,10 +29,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -188,5 +185,55 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (!removeByIds(ids)) {
             throw new CustomI18nException("store.data.delete.failed");
         }
+    }
+
+    @Override
+    public SysUser resetStoreAccount(Long deptId, String username, String password) {
+
+        Long[] array = userService.lambdaQuery().select(SysUser::getUserId).eq(SysUser::getDeptId, deptId).list().stream().map(SysUser::getUserId).toArray(Long[]::new);
+        LambdaQueryWrapper<SysRole> queryWrapper = new LambdaQueryWrapper<SysRole>().select(SysRole::getRoleId, SysRole::getRoleKey).in(SysRole::getRoleKey, "major", "branch");
+        List<SysRole> roles = roleMapper.selectList(queryWrapper);
+        if (array.length > 0) {
+            List<Long> roleId = roles.stream().map(SysRole::getRoleId).collect(Collectors.toList());
+            LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<SysUserRole>().select(SysUserRole::getRoleId).in(SysUserRole::getRoleId, roleId);
+            if (userRoleMapper.selectCount(wrapper) > 0) {
+                throw new CustomI18nException("The store manager already exists!");
+            }
+        }
+        if (roles == null) return null;
+
+        Long[] roleIds = roles.stream().sorted((v1, v2) -> Math.toIntExact(v1.getRoleId() - v2.getRoleId())).map(SysRole::getRoleId).toArray(Long[]::new);
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        SysUser sysUser = new SysUser();
+        sysUser.setSex("0");
+        // 设置账号为启用状态
+        sysUser.setStatus("0");
+        // 门店关联
+        sysUser.setDeptId(deptId);
+        sysUser.setUserName(username);
+        sysUser.setNickName(username);
+        sysUser.setPassword(SecurityUtils.encryptPassword(password));
+        sysUser.setLang(loginUser.getUser().getLang());
+        sysUser.setCreateBy(loginUser.getUsername());
+        sysUser.setCreateTime(new Date());
+
+        if (!userService.save(sysUser)) {
+            throw new CustomI18nException("store.user.create.failed");
+        }
+
+        // 激活类型与主控创建都为顶层门店
+        Long roleId = loginUser.getRoles().stream().anyMatch(t -> "admin".equals(t) || "common".equals(t) || "manager".equals(t)) ? roleIds[0] : roleIds[1];
+        // 账号角色
+        SysUserRole userRole = new SysUserRole();
+        userRole.setRoleId(roleId);
+        userRole.setUserId(sysUser.getUserId());
+
+        if (userRoleMapper.insert(userRole) == 0) {
+            // 移除创建的用户
+            userService.removeById(sysUser.getUserId());
+
+            throw new CustomI18nException("store.user.role.setting.failed");
+        }
+        return sysUser;
     }
 }

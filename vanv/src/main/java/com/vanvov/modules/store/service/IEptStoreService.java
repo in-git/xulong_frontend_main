@@ -3,6 +3,7 @@ package com.vanvov.modules.store.service;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.vo.EptStoreVo;
+import com.vanvov.system.domain.SysUser;
 
 import java.util.List;
 
@@ -34,5 +35,14 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
      * @param ids 门店与账号
      */
     void destroyStoreAccount(List<Long> ids);
+
+    /**
+     * 重置门店管理员
+     *
+     * @param deptId   门店ID
+     * @param username 账号
+     * @param password 密码
+     */
+    SysUser resetStoreAccount(Long deptId, String username, String password);
 
 }

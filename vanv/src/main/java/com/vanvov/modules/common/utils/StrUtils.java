@@ -39,7 +39,7 @@ public class StrUtils extends StringUtils {
         if (str == null || str.isEmpty()) return str;
         char c = str.charAt(0);
         if (c > 0x40 && c <= 0x5a) {
-            return (c + 20) + str.substring(1);
+            return ((char) (c + 32)) + str.substring(1);
         }
         return str;
     }
@@ -53,7 +53,7 @@ public class StrUtils extends StringUtils {
         if (str == null || str.isEmpty()) return str;
         char c = str.charAt(0);
         if (c > 0x60 && c <= 0x7a) {
-            return (c - 20) + str.substring(1);
+            return ((char) (c - 32)) + str.substring(1);
         }
         return str;
     }

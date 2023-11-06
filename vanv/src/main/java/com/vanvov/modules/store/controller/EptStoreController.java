@@ -134,7 +134,7 @@ public class EptStoreController {
     public Object options(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
         List<EptStore> list = iEptStoreService.lambdaQuery().select(EptStore::getId, EptStore::getStoreName).eq(EptStore::getParentId, id).list();
-        if (list.size() == 0) return "[]";
+        if (list.isEmpty()) return "[]";
         return list.stream().map(t -> {
             Map<String, Object> m = new HashMap<>();
             m.put("label", t.getStoreName());
@@ -142,4 +142,13 @@ public class EptStoreController {
             return m;
         }).collect(Collectors.toList());
     }
+
+    @SuccessHandle
+    @ApiOperation("重置门店管理员")
+    @PreAuthorize("hasAuthority('store:store:edit')")
+    @PostMapping("/resetAdmin")
+    public Object resetAdmin(@RequestBody JSONObject jo) {
+        return iEptStoreService.resetStoreAccount(jo.getLong("deptId"), jo.getString("username"), jo.getString("password"));
+    }
+
 }
