@@ -39,7 +39,6 @@
   import right from '@/assets/image/right.png';
   import center from '@/assets/image/center.png';
   import middle from '@/assets/image/middle.png';
-  import PositionAlign from './PositionAlign.vue';
 
   const t = translate('模板模块');
 
