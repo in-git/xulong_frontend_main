@@ -2,7 +2,6 @@
   <div class="x-drag-header py-6 px-16">
     <div class="flex justify-between align-center" data-drag>
       <div>
-        <x-icon v-if="icon" :name="icon"></x-icon>
         <span>{{ title }}</span>
       </div>
       <a-button size="mini" shape="circle" @click="close">

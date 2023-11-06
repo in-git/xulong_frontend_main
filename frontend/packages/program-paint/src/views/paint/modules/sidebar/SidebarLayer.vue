@@ -10,22 +10,15 @@
         @mouseenter="item.showIcon = true"
         @mouseleave="item.showIcon = false"
       >
-        <div>
-          <x-icon :name="item.icon" class="mr-2"></x-icon>
-          {{ item.type }}-{{ item.z }}
-        </div>
-        <div v-show="item.showIcon" class="flex align-center">
-          <x-icon
-            name="arrow-bar-up"
+        <div> {{ item.type }}-{{ item.z }} </div>
+        <div v-show="item.showIcon" class="flex align-center gc-4">
+          <IconUp
             :v-show="getMaxIndex() !== item.z"
             @click="moveUp(item.z)"
-          ></x-icon>
-          <x-icon name="arrow-bar-down" @click="moveDown(item.z)"></x-icon>
+          ></IconUp>
+          <IconDown @click="moveDown(item.z)"> </IconDown>
 
-          <x-icon
-            :name="item.show ? 'eye' : 'eye-slash'"
-            @click="toggleById(item.id)"
-          ></x-icon>
+          <IconEye @click="toggleById(item.id)"></IconEye>
           <IconDelete @click="deleteShapeById(item.id)"></IconDelete>
         </div>
       </li>

@@ -17,12 +17,6 @@
             {{ templateInfoConfig.desc.resolutionDesc }}
           </span>
         </div>
-        <x-icon
-          name="x-lg"
-          bg
-          pointer
-          @click="templateInfoConfig.show = false"
-        ></x-icon>
       </div>
       <div class="px-16 image my-4 flex flex-s">
         <img :src="templateInfoConfig.image" />
