@@ -93,8 +93,11 @@
       <a-form-item field="sku" label="t[商品SKU]">
         <a-input v-model="form.sku" allow-clear show-word-limit />
       </a-form-item>
-      <a-form-item field="itemNo" label="t[库存]">
+      <a-form-item field="itemNo" label="t[货号]">
         <a-input v-model="form.itemNo" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="stock" label="t[库存]">
+        <a-input v-model="form.stock" allow-clear show-word-limit />
       </a-form-item>
       <a-form-item field="promotionBegin" label="t[促销开始]">
         <a-input v-model="form.promotionBegin" allow-clear show-word-limit />
