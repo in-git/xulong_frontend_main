@@ -5,16 +5,10 @@
       @click="show = !show"
     >
       <span>
-        <x-icon v-if="icon" :name="icon"></x-icon>
         <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
       </span>
-      <x-switch-icon
-        size="24px"
-        on="dash"
-        off="plus"
-        class="cursor-pointer"
-        :value="show"
-      ></x-switch-icon>
+      <icon-plus v-if="!show"></icon-plus>
+      <icon-minus v-else></icon-minus>
     </div>
     <!--  -->
     <div v-if="show" class="py-8">
@@ -25,8 +19,6 @@
 
 <script lang="ts" setup>
   import { onMounted, ref } from 'vue';
-  import XIcon from '@/components/icons/index.vue';
-  import XSwitchIcon from '@/components/icons/switch-icon.vue';
   // eslint-disable-next-line vars-on-top
   const props = defineProps({
     title: String,

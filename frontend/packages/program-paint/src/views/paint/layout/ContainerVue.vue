@@ -73,9 +73,10 @@
       /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
       if (e.type === 'd-text') {
         const object: any = new DynamicText();
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line no-restricted-syntax, guard-for-in
         for (const key in object) {
-          if (e[key]) {
+          // eslint-disable-next-line no-prototype-builtins
+          if (!e.hasOwnProperty(key)) {
             e[key] = object[key];
           }
         }
@@ -92,7 +93,6 @@
 
       const { templateName } = templateInfo.data;
       const { templateList, stage } = JSON.parse(templateData);
-
       patchField(templateList);
       const tempConfig: any = stageConfig.value;
 

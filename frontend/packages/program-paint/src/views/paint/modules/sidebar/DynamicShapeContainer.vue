@@ -10,7 +10,7 @@
               @mouseenter="item.showSubItems = true"
             >
               <!-- 底部导航 -->
-              <x-icon :name="item.icon" size="20px"></x-icon>
+              <component :is="item.icon" :size="20"></component>
               <div class="text-999 text-12 item-desc">{{ item.title }}</div>
             </li>
           </a-tooltip>
@@ -25,7 +25,7 @@
           class="text-center cursor-pointer"
           @click="item.event"
         >
-          <x-icon :name="item.icon" size="18px"></x-icon>
+          <component :is="item.icon" :size="20"></component>
           <div class="text-12 text-999 item-desc">{{ item.text }}</div>
         </li>
       </ul>
@@ -72,8 +72,15 @@
     createText,
   } from '@/store/events/shape.create';
   import XCollapse from '@/components/collapse/index.vue';
-  import { onMounted, reactive, ref } from 'vue';
-  import XIcon from '@/components/icons/index.vue';
+  import { markRaw, onMounted, reactive, ref } from 'vue';
+  import {
+    IconFontColors,
+    IconImage,
+    IconPaste,
+    IconPlayArrowFill,
+    IconQrcode,
+    IconScan,
+  } from '@arco-design/web-vue/es/icon';
 
   const t = translate('模板模块');
   const query = ref({
@@ -85,30 +92,29 @@
   const dynamicImageList = ref([
     {
       text: t.value['条形码'],
-      icon: 'upc-scan',
+      icon: markRaw(IconScan),
       event() {
         createDynamicBarcode();
       },
     },
     {
       text: t.value['二维码'],
-      icon: 'qr-code',
+      icon: markRaw(IconQrcode),
       event() {
         createDynamicQrcode();
       },
     },
     {
       text: t.value['图片'],
-      icon: 'image-alt',
+      icon: markRaw(IconImage),
       event() {
         createDynamicImage();
       },
     },
   ]);
-
   const allShapeNav = reactive([
     {
-      icon: 'camera-video',
+      icon: markRaw(IconPlayArrowFill),
       title: t.value['多媒体'],
       showIcon: false,
       type: IType.SVG,
@@ -119,7 +125,7 @@
       },
     },
     {
-      icon: 'upc-scan',
+      icon: markRaw(IconScan),
       title: t.value['条形码'],
       showIcon: false,
       type: IType.BARCODE,
@@ -130,7 +136,7 @@
       },
     },
     {
-      icon: 'image-alt',
+      icon: markRaw(IconImage),
       title: t.value['图片'],
       showIcon: false,
       type: IType.IMAGE,
@@ -141,7 +147,7 @@
       },
     },
     {
-      icon: 'qr-code',
+      icon: markRaw(IconQrcode),
       title: t.value['二维码'],
       showIcon: false,
       type: IType.QRCODE,
@@ -152,7 +158,7 @@
       },
     },
     {
-      icon: 'fonts',
+      icon: markRaw(IconFontColors),
       title: t.value['文本'],
       showIcon: false,
       type: IType.TEXT,
@@ -163,7 +169,7 @@
       },
     },
     {
-      icon: 'square',
+      icon: markRaw(IconPaste),
       title: t.value['矩形'],
       showIcon: false,
       type: IType.RECT,
