@@ -5,6 +5,7 @@ import {
 } from '@/interface/http/IAxios';
 import http from '../../config/http';
 import { Goods } from './types';
+import { fileTemplate } from '../utils';
 
 // 查询商品信息列表
 
@@ -75,3 +76,6 @@ export function goodsTemplate() {
     method: 'get',
   });
 }
+export const downloadFile = () => {
+  return fileTemplate('/goods/goods/export');
+};

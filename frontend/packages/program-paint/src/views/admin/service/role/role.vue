@@ -64,7 +64,6 @@
   const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
     useTableConfig(columns);
   const watchColumn = useTranslateTable('角色管理', columns);
-  const td = translate('菜单');
   const query = ref<IQueryParams>({
     pageSize: 20,
     total: 0,
@@ -134,7 +133,6 @@
       formModal.value.menuIds.add(v);
     });
     showModal.value = true;
-    console.log(formModal.value.menuIds);
     treeData.value = treeData.value.map((e) => {
       e.selected = formModal.value.menuIds.has(e.key);
       if (e.children) {

@@ -38,7 +38,7 @@ export const resetForm = () => {
   formModal.value = {
     ...obj,
   };
-  console.log(formModal.value.menuIds);
+  formModal.value.menuIds = new Set();
   treeData.value.forEach((e) => {
     e.selected = false;
     e.children.forEach((v) => {

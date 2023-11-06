@@ -19,16 +19,27 @@ export interface Goods {
   department: string;
   category: string;
   tagCount: TagStatistics[];
+
+  /*  */
+  shelfLife: string;
+  specif: string;
+  sku: string;
+  stock: string;
+  itemNo: string;
+  promotionBegin: string;
+  promotionEnd: string;
+  productionDate: string;
+  warehouse: string;
+  freightSpace: string;
 }
 
-
-export interface GoodsCategory{
-    categoryId: string;
-    categoryName: string;
-    status?: string;
-    deptId?: string;
-    createBy?: string;
-    createTime?: string;
-    updateBy?: string | null;
-    updateTime?: string | null;
+export interface GoodsCategory {
+  categoryId: string;
+  categoryName: string;
+  status?: string;
+  deptId?: string;
+  createBy?: string;
+  createTime?: string;
+  updateBy?: string | null;
+  updateTime?: string | null;
 }

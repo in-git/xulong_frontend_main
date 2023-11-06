@@ -94,7 +94,7 @@
   import { listMenu } from '@/api/service/system/menu';
   import { addRole, updateRole } from '@/api/service/user/roles';
   import { getResult } from '@/utils/form';
-  import { formModal, Tree, treeData } from '../form';
+  import { formModal, resetForm, Tree, treeData } from '../form';
 
   const t = translate('角色管理');
   const tc = translate('公共模块');
@@ -107,6 +107,7 @@
 
   const selectParent = (item: Tree) => {
     const isExsit = formModal.value.menuIds.has(item.key);
+    console.log(isExsit);
 
     if (!isExsit) {
       formModal.value.menuIds.add(item.key);
@@ -184,6 +185,7 @@
         result = await addRole(formModal.value);
       }
       getResult(result, null, formModal.value);
+      resetForm();
       close();
       emit('refresh');
     }

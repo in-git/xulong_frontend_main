@@ -5,6 +5,9 @@
         <a-button size="mini" type="primary" @click="newAddly">
           {{ tc['新增'] }}
         </a-button>
+        <a-button size="mini" @click="exportFile">
+          {{ tc['导出'] }}
+        </a-button>
 
         <a-button
           size="mini"
@@ -28,9 +31,9 @@
           </template>
         </a-popover>
 
-        <a-button size="mini" @click="showColumnConfig = true">{{
-          t['列配置']
-        }}</a-button>
+        <a-button size="mini" @click="showColumnConfig = true">
+          {{ t['列配置'] }}
+        </a-button>
         <div class="relative">
           <a-dropdown-button size="mini" @click="showCategory = true">
             <div class="text-12">{{ t['分类'] }}</div>
@@ -170,7 +173,7 @@
   import { Message } from '@arco-design/web-vue';
   import {
     delGoods,
-    findGoodsExpandFields,
+    downloadFile,
     getGoods,
     listGoods,
   } from '@/api/service/goods/goods';
@@ -183,13 +186,12 @@
   import { queryField } from '@/api/service/field/field';
   import InDelete from '../../components/InDelete.vue';
   import ColumnConfig from './column-config/ColumnConfig.vue';
-  import columns, { fixedFields, transferColumns } from './columns';
+  import columns from './columns';
 
   import StaticForm from './static-form/static-form.vue';
   import ExtendsForm from './extends-form/extends-form.vue';
   import { form, fileList, extendsFields } from './form';
   import GlobalUpload from '../../components/GlobalUpload.vue';
-  import { getColumns } from '../../utils/form';
   import GlobalSearch from '../../components/GlobalSearch.vue';
   import Category from './category/category.vue';
   import { categoryList, showCategory } from './category/category';
@@ -406,6 +408,10 @@
       category: '',
     };
     getList();
+  };
+
+  const exportFile = async () => {
+    await downloadFile();
   };
 </script>
 

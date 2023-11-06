@@ -22,6 +22,17 @@ export const form = ref<Goods & { modal: boolean }>({
   department: '',
   category: '',
   tagCount: [],
+  /*  */
+  shelfLife: '',
+  specif: '',
+  sku: '',
+  stock: '',
+  itemNo: '',
+  promotionBegin: '',
+  promotionEnd: '',
+  productionDate: '',
+  warehouse: '',
+  freightSpace: '',
 });
 export const keywordOptions = [
   {

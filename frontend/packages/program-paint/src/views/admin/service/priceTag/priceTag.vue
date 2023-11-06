@@ -314,20 +314,13 @@
   import Dispatch from '../device/dispatch.vue';
   import { form as deviceForm } from '../device/form';
   import Device from '../device/device.vue';
-  import GlobalUpload from '../../components/GlobalUpload.vue';
   import { getColumns } from '../../utils/form';
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
   import GlobalSearch from '../../components/GlobalSearch.vue';
   import { columns } from './columns';
   import HistoryVue from '../sendqueue/sendqueue.vue';
   import InDelete from '../../components/InDelete.vue';
-  import {
-    form,
-    resetForm,
-    uploadArray,
-    downloadArray,
-    transferColumns,
-  } from './form';
+  import { form, resetForm, transferColumns } from './form';
 
   const t = translate('价签管理');
   const tc = translate('公共模块');
@@ -413,8 +406,7 @@
     keyword: '',
   });
   const exportFile = async () => {
-    const result = await downloadFile();
-    console.log(result);
+    await downloadFile();
   };
   /**
    * 注释:价签尺寸列表

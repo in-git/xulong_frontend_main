@@ -14,10 +14,6 @@ import '@/assets/style/index.scss';
 
 const pinia = createPinia();
 const app = createApp(App);
-/* 全局错误 */
-// app.config.errorHandler = (err: any) => {
-//   setCommand(err);
-// };
 
 pinia.use(piniaPluginPersistedstate);
 

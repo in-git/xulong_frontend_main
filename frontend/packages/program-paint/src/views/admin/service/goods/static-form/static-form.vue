@@ -84,6 +84,33 @@
       <a-form-item field="category" :label="t['分类']">
         <a-select v-model="form.category" :options="categorys"> </a-select>
       </a-form-item>
+      <a-form-item field="shelfLife" label="t[保质期]">
+        <a-input v-model="form.shelfLife" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="specif" label="t[规格]">
+        <a-input v-model="form.specif" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="sku" label="t[商品SKU]">
+        <a-input v-model="form.sku" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="itemNo" label="t[库存]">
+        <a-input v-model="form.itemNo" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="promotionBegin" label="t[促销开始]">
+        <a-input v-model="form.promotionBegin" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="promotionEnd" label="t[促销结束]">
+        <a-input v-model="form.promotionEnd" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="productionDate" label="t[生产日期]">
+        <a-input v-model="form.productionDate" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="freightSpace" label="t[仓位]">
+        <a-input v-model="form.freightSpace" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="warehouse" label="t[仓库]">
+        <a-input v-model="form.warehouse" allow-clear show-word-limit />
+      </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">
