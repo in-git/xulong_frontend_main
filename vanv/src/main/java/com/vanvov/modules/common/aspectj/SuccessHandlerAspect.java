@@ -59,7 +59,7 @@ public class SuccessHandlerAspect {
     }
 
 
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.getInfo(..))||execution(public Object com.vanvov.modules..controller.*.exist(..))||execution(public Object com.vanvov.modules..controller.*.news(..))")
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.getInfo(..))||execution(public Object com.vanvov.modules..controller.*.exist(..))||execution(public Object com.vanvov.modules..controller.*.news(..))||execution(public Object com.vanvov.modules..controller.*.shift(..))||execution(public Object com.vanvov.modules..controller.*.recover(..))")
     public void body() {
     }
 

@@ -37,4 +37,14 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * @param to   目标
      */
     int refModify(Long from, Long to);
+
+    /**
+     * @param serializable 转入价签
+     */
+    int recover(Long[] serializable);
+
+    /**
+     * @param from 转出门店ID
+     */
+    int recover(Long from);
 }

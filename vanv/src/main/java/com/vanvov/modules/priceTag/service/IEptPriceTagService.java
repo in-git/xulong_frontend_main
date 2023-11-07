@@ -59,6 +59,16 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     int refModify(Long from, Long to);
 
     /**
+     * @param serializable 转入价签
+     */
+    int recover(Long[] serializable);
+
+    /**
+     * @param from 转出门店ID
+     */
+    int recover(Long from);
+
+    /**
      * 尺寸列表
      */
     Map<String, EptResolution> mSizeList();

@@ -5,9 +5,12 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -114,5 +117,25 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptStation::getDeptId, from);
         return refModify(to, list(wrapper).stream().map(EptStation::getStationId).toArray(Long[]::new));
+    }
+
+    /**
+     * @param serializable 转入价签
+     */
+    @Override
+    public int recover(Long[] serializable) {
+        LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
+        return refModify(deptId, serializable);
+    }
+
+    /**
+     * @param from 转出门店ID
+     */
+    @Override
+    public int recover(Long from) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptStation::getStationId, from);
+        return recover(list(wrapper).stream().map(EptStation::getStationId).toArray(Long[]::new));
     }
 }

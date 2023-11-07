@@ -7,9 +7,11 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.TagXls;
@@ -157,6 +159,26 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptPriceTag::getDeptId, from);
         return refModify(to, list(wrapper).stream().map(EptPriceTag::getTagId).toArray(Long[]::new));
+    }
+
+    /**
+     * @param serializable 转入价签
+     */
+    @Override
+    public int recover(Long[] serializable) {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
+        return refModify(deptId, serializable);
+    }
+
+    /**
+     * @param from 转出门店ID
+     */
+    @Override
+    public int recover(Long from) {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptPriceTag::getDeptId, from);
+        return recover(list(wrapper).stream().map(EptPriceTag::getTagId).toArray(Long[]::new));
     }
 
     @Override

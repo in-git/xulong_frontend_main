@@ -17,7 +17,7 @@ import javax.validation.constraints.NotNull;
 @Getter
 @Setter
 @ToString
-public class ShiftSerializable {
+public class ShiftModel {
     @NotNull(message = "sunlux.dept.to.empty")
     private Long to;
 
