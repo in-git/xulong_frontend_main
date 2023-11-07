@@ -18,6 +18,7 @@ import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.vo.ShiftSerializable;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -289,5 +290,26 @@ public class EptStationController {
             return object;
         }
         throw new CustomI18nException();
+    }
+
+    /**
+     * @param from 转出门店
+     * @param to   转入门店
+     */
+    @SuccessHandle
+    @GetMapping("shift")
+    public Object shift(@NotNull(message = "sunlux.dept.from.empty") Long from, @NotNull(message = "sunlux.dept.to.empty") Long to) {
+        return iEptStationService.refModify(from, to);
+    }
+
+    /**
+     * 基站转移
+     */
+    @SuccessHandle
+    @PostMapping("shift")
+    public Object shift(@RequestBody @Valid ShiftSerializable momo) {
+        Long[] forms = momo.getList();
+        if (forms == null || forms.length == 0) return 0;
+        return iEptStationService.refModify(momo.getTo(), forms);
     }
 }

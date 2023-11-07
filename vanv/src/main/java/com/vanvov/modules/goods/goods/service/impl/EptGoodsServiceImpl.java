@@ -20,6 +20,8 @@ import com.vanvov.modules.common.annotation.GoodsXls;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
+import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.expand.vo.EptGoodsExpandVo;
@@ -37,7 +39,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -54,6 +55,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
+
+    private final IEptGoodsCategoryService iEptGoodsCategoryService;
 
     private final IModuleService iModuleService;
 
@@ -161,7 +164,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param bytes 表格数据
      */
     @Override
-    public String priceUpdate(SysUser sysUser, byte[] bytes) throws IOException {
+    public String priceUpdate(SysUser sysUser, byte[] bytes) {
         final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, GoodsPriceXls.class, bytes, locale);
         if (list.isEmpty()) throw new CustomI18nException("poi.read.invalid");
@@ -199,7 +202,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param bytes 表格数据
      */
     @Override
-    public String goodsUpdate(SysUser sysUser, byte[] bytes) throws IOException {
+    public String goodsUpdate(SysUser sysUser, byte[] bytes) {
         final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         // 扩展属性
         final Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), "Y").stream().collect(Collectors.toMap(t -> t.getFieldName().strip(), EptGoodsField::getFieldId, (v1, v2) -> v1));
@@ -216,9 +219,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             t.setExpands(expands);
         });
+        // 查询本门店的所有分类
+        Set<String> strings = iEptGoodsCategoryService.lambdaQuery().select(EptGoodsCategory::getCategoryName).eq(EptGoodsCategory::getDeptId, sysUser.getDeptId()).list().stream().map(EptGoodsCategory::getCategoryName).collect(Collectors.toSet());
         // 查询本店的所有商品
         Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
-
         int count = 0;
         List<Long> products = new ArrayList<>();
         List<String> failList = new ArrayList<>();
@@ -241,6 +245,20 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 failList.add(goods.getGoodsName());
                 continue;
             }
+            // 增添分类
+            String categoryName = goods.getCategory();
+            if (StringUtils.isNotBlank(categoryName) && !strings.contains(categoryName)) {
+                EptGoodsCategory category = new EptGoodsCategory();
+                category.setCategoryName(categoryName);
+                category.setStatus("0");
+                category.setDeptId(sysUser.getDeptId());
+                category.setCreateBy(sysUser.getUserName());
+                category.setCreateTime(new Date());
+                if (iEptGoodsCategoryService.save(category)) {
+                    strings.add(categoryName);
+                }
+            }
+
             count++;
             products.add(goods.getGoodsId());
             // 删除原有的扩展字段

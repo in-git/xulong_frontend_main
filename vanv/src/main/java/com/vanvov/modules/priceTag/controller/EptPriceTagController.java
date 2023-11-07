@@ -14,6 +14,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.common.vo.ShiftSerializable;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -324,5 +325,26 @@ public class EptPriceTagController {
             throw new CustomI18nException("data.queue.empty", Arrays.asList(ids));
         }
         return iEptPriceTagService.light(light.getColor(), light.getTimes(), tags.toArray(EptPriceTag[]::new));
+    }
+
+    /**
+     * @param from 转出门店
+     * @param to   转入门店
+     */
+    @SuccessHandle
+    @GetMapping("shift")
+    public Object shift(@NotNull(message = "sunlux.dept.from.empty") Long from, @NotNull(message = "sunlux.dept.to.empty") Long to) {
+        return iEptPriceTagService.refModify(from, to);
+    }
+
+    /**
+     * 价签转移
+     */
+    @SuccessHandle
+    @PostMapping("shift")
+    public Object shift(@RequestBody @Valid ShiftSerializable momo) {
+        Long[] forms = momo.getList();
+        if (forms == null || forms.length == 0) return 0;
+        return iEptPriceTagService.refModify(momo.getTo(), forms);
     }
 }

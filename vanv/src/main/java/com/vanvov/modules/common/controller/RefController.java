@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author HuangYongLang
@@ -29,12 +31,19 @@ public class RefController {
 
     private final IEptPriceTagService iEptPriceTagService;
 
+    /**
+     * 门店设备转移
+     *
+     * @param from 转出门店
+     * @param to   转入门店
+     */
     @PreAuthorize("hasRole('admin')")
-    @SuccessHandle(false)
-    @GetMapping("changeRef")
+    @SuccessHandle
+    @GetMapping("shift")
     public Object refObject(@NotNull(message = "sunlux.dept.from.empty") Long from, @NotNull(message = "sunlux.dept.to.empty") Long to) {
-        iEptStationService.refModify(from, to);
-        iEptPriceTagService.refModify(from, to);
-        return "SUCCESS";
+        Map<String, Integer> r = new HashMap<>();
+        r.put("station", iEptStationService.refModify(from, to));
+        r.put("tag", iEptPriceTagService.refModify(from, to));
+        return r;
     }
 }

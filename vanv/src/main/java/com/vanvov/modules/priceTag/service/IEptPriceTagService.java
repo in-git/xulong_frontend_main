@@ -1,6 +1,5 @@
 package com.vanvov.modules.priceTag.service;
 
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
@@ -48,21 +47,16 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     void bind(EptPriceTagVo vo);
 
     /**
-     * @param to           目标
-     * @param serializable 数据
+     * @param to           转入门店
+     * @param serializable 转入标签
      */
     int refModify(Long to, Long[] serializable);
 
     /**
-     * @param from 数据来源
-     * @param to   目标
+     * @param from 转出门店
+     * @param to   转入门店
      */
     int refModify(Long from, Long to);
-
-    /**
-     * 模版表头
-     */
-    <T, R> R excelTitle(Class<T> tClass, SFunction<Map<String, String>, R> func);
 
     /**
      * 尺寸列表

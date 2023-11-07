@@ -64,6 +64,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品SKU
      */
     @FixedFields
+    @GoodsXls
     @ExcelProperty
     @I18n("poi.head.goods.sku")
     @ColumnWidth(20)
@@ -134,6 +135,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 规格
      */
     @FixedFields
+    @GoodsXls(8)
     @ExcelProperty
     @I18n("poi.head.goods.specif")
     @ColumnWidth(15)
@@ -143,6 +145,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 等级
      */
     @FixedFields
+    @GoodsXls(9)
     @ExcelProperty
     @I18n("poi.head.goods.grade")
     @ColumnWidth(15)
@@ -152,6 +155,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 产地
      */
     @FixedFields
+    @GoodsXls(10)
     @ExcelProperty
     @I18n("poi.head.goods.origin")
     @ColumnWidth(20)
@@ -161,6 +165,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 库存
      */
     @FixedFields
+    @GoodsXls(11)
     @ExcelProperty
     @I18n("poi.head.goods.stock")
     @ColumnWidth(15)
@@ -170,6 +175,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 型号
      */
     @FixedFields
+    @GoodsXls(12)
     @ExcelProperty
     @I18n("poi.head.goods.model")
     @ColumnWidth(20)
@@ -179,6 +185,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 货号
      */
     @FixedFields
+    @GoodsXls(13)
     @ExcelProperty
     @I18n("poi.head.goods.itemNo")
     @ColumnWidth(20)
@@ -188,6 +195,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销开始
      */
     @FixedFields
+    @GoodsXls(14)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionBegin")
     @ColumnWidth(25)
@@ -197,6 +205,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销结束
      */
     @FixedFields
+    @GoodsXls(15)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionEnd")
     @ColumnWidth(25)
@@ -206,6 +215,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 生产日期
      */
     @FixedFields
+    @GoodsXls(16)
     @I18n("poi.head.goods.promotionDate")
     @ColumnWidth(25)
     private String productionDate;
@@ -214,6 +224,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 仓库
      */
     @FixedFields
+    @GoodsXls(17)
     @ExcelProperty
     @I18n("poi.head.goods.warehouse")
     @ColumnWidth(25)
@@ -223,6 +234,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 仓位
      */
     @FixedFields
+    @GoodsXls(18)
     @ExcelProperty
     @I18n("poi.head.goods.freightSpace")
     private String freightSpace;
@@ -231,6 +243,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 保质期
      */
     @FixedFields
+    @GoodsXls(19)
     @ExcelProperty
     @I18n("poi.head.goods.shelfLife")
     private String shelfLife;
@@ -239,6 +252,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 模式
      */
     @FixedFields
+    @GoodsXls(20)
     @ExcelProperty
     @I18n("poi.head.goods.mode")
     private String mode;
@@ -272,6 +286,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品类别
      */
+    @FixedFields
+    @GoodsXls(7)
     @ExcelProperty
     @I18n("poi.head.goods.category")
     @ColumnWidth(15)
