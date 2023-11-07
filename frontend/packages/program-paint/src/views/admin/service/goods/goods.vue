@@ -354,10 +354,15 @@
     return getGoodsTableConfig().tableConfig;
   });
   const columnsData = computed(() => {
+    function toCamelCase(str: string): string {
+      return str.replace(/[-_](\w)/g, (_, c) => c.toUpperCase());
+    }
     const result = columns.value.filter((item) => {
       item.title = t.value[item.title as string] || item.title;
       item.align = 'center';
-      item.slotName = item.dataIndex;
+      item.slotName = toCamelCase(item.dataIndex || '');
+      item.dataIndex = toCamelCase(item.dataIndex || '');
+
       if (!item.width) item.width = 200;
       const tableConfig = getGoodsTableConfig();
 
@@ -367,6 +372,8 @@
         }) > -1
       );
     });
+    console.log(result);
+
     return result;
   });
   // const refresh = () => {

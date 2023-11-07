@@ -186,6 +186,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     filter: brightness(90%);
+    z-index: -1;
   }
   .login-container {
     width: 100vw;
@@ -195,14 +196,14 @@
     .login-form {
       background-color: #ffffff73;
       backdrop-filter: blur(1px);
-      width: 500px;
-      height: 400px;
+      width: 380px;
+      height: 420px;
       margin: auto;
       box-shadow: 0 0 25px #80808085;
       border-radius: 12px;
     }
     .form {
-      width: 400px;
+      width: 320px;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form ref="staticForm" size="medium" :model="form" layout="horizontal">
+    <a-form ref="staticForm" size="medium" :model="form" layout="vertical">
       <!--  -->
       <a-form-item
         field="barCode"
@@ -228,7 +228,6 @@
     }
   };
   // .then(async(res) => {
-
   // });
   bus.on(() => {
     validate();
@@ -239,9 +238,9 @@
       Authorization: `Bearer ${getToken()}`,
     },
   });
-  onMounted(() => {
-    getCategorys();
-  });
+  // onMounted(() => {
+  //   getCategorys();
+  // });
 
   const uploadImage = async () => {
     const file = await useUploadFile('image/*');

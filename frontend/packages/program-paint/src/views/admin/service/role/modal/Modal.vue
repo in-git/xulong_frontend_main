@@ -1,7 +1,7 @@
 <template>
-  <div v-if="show" class="modal flex flex-col">
+  <div v-if="show" class="modal flex flex-col px-8">
     <div class="head flex justify-between align-center">
-      <div class="text-16 text-bold" style="font-size: 14px">角色分配</div>
+      <div class="text-16 text-bold py-8" style="font-size: 14px">角色分配</div>
       <div>
         <a-button size="mini" @click="close">
           <IconClose />
@@ -38,11 +38,12 @@
         </div>
       </div>
       <div class="base-info">
-        <a-card class="w-100" :bordered="false" title="基本信息">
+        <a-card class="w-100" size="small" :bordered="false" title="基本信息">
           <a-form
             :model="formModal"
             auto-label-width
             :layout="'vertical'"
+            size="small"
             @submit="save"
           >
             <a-form-item

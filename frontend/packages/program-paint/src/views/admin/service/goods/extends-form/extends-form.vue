@@ -1,7 +1,7 @@
 <template>
   <div class="filed-list px-16">
     <a-scrollbar style="height: 100%; overflow: auto">
-      <a-form size="mini" :model="form" auto-label-width>
+      <a-form size="mini" :model="form" auto-label-width layout="vertical">
         <a-form-item
           v-for="(item, key) in form.expands"
           :key="key"
