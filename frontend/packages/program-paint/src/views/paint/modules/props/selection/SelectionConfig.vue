@@ -32,7 +32,6 @@
   import { ref, markRaw } from 'vue';
   import translate from '@/hook/useTranslate';
   import XCollapse from '@/components/collapse/index.vue';
-  import { IconMenu } from '@arco-design/web-vue/es/icon';
   import top from '@/assets/image/top.png';
   import left from '@/assets/image/left.png';
   import bottom from '@/assets/image/bottom.png';

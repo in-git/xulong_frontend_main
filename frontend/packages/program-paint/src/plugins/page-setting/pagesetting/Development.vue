@@ -15,7 +15,7 @@
             <div class="text-12">{{ item.text }}</div>
             <div class="actions">
               <a-tooltip :content="t['查看']">
-                <x-icon name="eye" @click="item.lookup()"></x-icon>
+                <IconEye @click="item.lookup()"></IconEye>
               </a-tooltip>
               <a-tooltip :content="t['下载']">
                 <IconDownload @click="item.download()"></IconDownload>

@@ -10,7 +10,6 @@
             @mouseenter="item.showSubItems = true"
           >
             <!-- 底部导航 -->
-            <x-icon :name="item.icon" size="18px"></x-icon>
           </li>
         </a-tooltip>
       </template>

@@ -4,7 +4,12 @@
       <div class="text-16 px-12 flex justify-between align-center">
         <span>{{ t['选择商品'] }}</span>
         <div class="flex">
-          <a-select size="mini" style="width: 100px" :options="categoryList">
+          <a-select
+            v-model="goodsQuery.category"
+            size="mini"
+            style="width: 100px"
+            :options="categoryList"
+          >
           </a-select>
           <a-input-search
             v-model="goodsQuery.goodsName"
@@ -69,13 +74,16 @@
 
   const categoryList = ref<SelectOptionData[]>([]);
   const t = translate('定时任务');
-
-  const goodsQuery = ref({
+  const query = {
     total: 0,
     pageNum: 1,
     pageSize: 15,
     goodsName: '',
     queryType: 0,
+    category: '',
+  };
+  const goodsQuery = ref({
+    ...query,
   });
 
   const getCategory = async () => {
@@ -148,11 +156,7 @@
   });
   watch(form, () => {
     goodsQuery.value = {
-      total: 0,
-      pageNum: 1,
-      pageSize: 17,
-      goodsName: '',
-      queryType: 0,
+      ...query,
     };
     getGoods();
   });

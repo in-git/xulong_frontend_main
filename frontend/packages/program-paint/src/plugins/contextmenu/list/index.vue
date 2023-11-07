@@ -20,7 +20,7 @@
         </slot>
       </div>
       <div>
-        <x-icon :name="rightIcon" :dark="active" size="14"></x-icon>
+        <icon-right></icon-right>
       </div>
     </div>
   </div>
@@ -30,7 +30,6 @@
   import { filterBoolean } from '@/utils/utils';
   import { computed, ref } from 'vue';
 
-  import XIcon from '@/components/icons/index.vue';
   import './index.scss';
   // eslint-disable-next-line vue/no-export-in-script-setup
 
@@ -39,7 +38,6 @@
    */
   const props = defineProps({
     data: [Array],
-    leftIcon: {},
     rightIcon: String,
     width: {
       type: String,

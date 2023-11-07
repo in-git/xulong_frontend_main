@@ -319,7 +319,7 @@
 
     form.value = {
       ...res.data,
-      barCode: parseInt(res.data.barCode, 10),
+      barCode: res.data.barCode,
       modal: true,
     };
     fileList.value.push(form.value.goodsPhoto);

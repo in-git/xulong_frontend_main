@@ -26,7 +26,7 @@ export const form = ref<Goods & { modal: boolean }>({
   shelfLife: '',
   specif: '',
   sku: '',
-  stock: '',
+  stock: undefined,
   itemNo: '',
   promotionBegin: '',
   promotionEnd: '',

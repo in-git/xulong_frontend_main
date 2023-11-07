@@ -24,7 +24,7 @@ export interface Goods {
   shelfLife: string;
   specif: string;
   sku: string;
-  stock: string;
+  stock: number | undefined;
   itemNo: string;
   promotionBegin: string;
   promotionEnd: string;
