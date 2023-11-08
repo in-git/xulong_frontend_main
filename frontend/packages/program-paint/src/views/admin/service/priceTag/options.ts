@@ -28,7 +28,7 @@ export const conditionOptions = [
     value: 5,
   },
 ];
-export const scopedOptions = [
+export const scopeOptions = [
   {
     label: '本门店',
     value: 0,
