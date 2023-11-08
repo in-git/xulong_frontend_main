@@ -21,6 +21,7 @@
 <style lang="scss" scoped>
   .migration {
     background-color: #eee;
+    height: calc(100% - 18px);
     .file {
       border: 2px dashed #aaa;
       background-color: white;

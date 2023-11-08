@@ -535,6 +535,7 @@
 
   function editTag(tag: Tag) {
     form.value = { ...tag };
+    showForm.value = true;
   }
 
   const setColumns = () => {

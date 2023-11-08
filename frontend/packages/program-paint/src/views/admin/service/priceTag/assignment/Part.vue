@@ -1,55 +1,58 @@
 <template>
   <div class="part flex">
-    <div class="tags px-12">
-      <div class="text-14 py-8">已选择价签【{{ selectedKeys.length }}】</div>
-      <ul v-if="selectedList.length > 0">
-        <li
-          v-for="(item, key) in selectedList"
-          :key="key"
-          class="flex align-center gc-6"
-        >
-          <img :src="devicePng" width="20" />
-          <div> {{ item.slice(10, -1) }} </div>
-        </li>
-      </ul>
-      <div v-else class="text-center text-999 empty">
-        <a-empty> 没有选择任何价签 </a-empty>
-      </div>
+    <div class="tags pl-4">
+      <a-card size="small">
+        <template #title>
+          <span class="text-12">已选择价签【{{ selectedKeys.length }}】</span>
+        </template>
+        <ul v-if="selectedList.length > 0">
+          <li
+            v-for="(item, key) in selectedList"
+            :key="key"
+            class="flex align-center gc-6"
+          >
+            <img :src="devicePng" width="20" />
+            <div> {{ item.slice(10, -1) }} </div>
+          </li>
+        </ul>
+        <div v-else class="text-center text-999 empty">
+          <a-empty> 没有选择任何价签 </a-empty>
+        </div>
+      </a-card>
     </div>
     <div class="px-14 flex align-center">
       <img :src="arrowPng" width="24" />
     </div>
-    <div class="stores flex-1 p-12 flex flex-col">
-      <div class="flex justify-between align-center">
-        <div class="text-bold text-14">门店列表 </div>
+    <a-card class="flex-1 stores">
+      <template #title>
         <div class="flex justify-between">
-          <a-button
-            size="mini"
-            type="primary"
-            :disabled="!storeId || selectKeys.length > 0"
-            @click="finished"
-            >完成
-          </a-button>
+          <span class="text-12">门店列表{{ storeList.length }}】</span>
+          <div class="flex justify-between">
+            <a-button
+              size="mini"
+              type="primary"
+              :disabled="!storeId || selectKeys.length > 0"
+              @click="finished"
+              >完成
+            </a-button>
+          </div>
         </div>
-      </div>
-      <a-divider margin="8px" />
-      <div class="flex-1">
-        <ul class="p-12">
-          <li
-            v-for="(item, key) in storeList"
-            :key="key"
-            class="flex flex-col"
-            :class="{ active: storeId === item.value }"
-            @click="selectStore(item.value)"
-          >
-            <div class="info-item">
-              <icon-archive size="16" />
-              <div> {{ item.label }} </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
+      </template>
+      <ul class="p-12">
+        <li
+          v-for="(item, key) in storeList"
+          :key="key"
+          class="flex flex-col"
+          :class="{ active: storeId === item.value }"
+          @click="selectStore(item.value)"
+        >
+          <div class="info-item">
+            <icon-archive size="16" />
+            <div> {{ item.label }} </div>
+          </div>
+        </li>
+      </ul>
+    </a-card>
   </div>
 </template>
 
@@ -95,7 +98,7 @@
 </script>
 
 <style lang="scss" scoped>
-  $max-height: 480px;
+  $max-height: 420px;
   .part {
     height: 100%;
     font-size: 12px;
@@ -117,11 +120,11 @@
         padding: 0 8px;
         background-color: white;
         border-radius: 4px;
+        font-size: 12px;
       }
     }
   }
   .stores {
-    background-color: #eee;
     ul {
       display: grid;
       gap: 8px;
@@ -136,6 +139,7 @@
       box-shadow: 0 0 25px #88888825;
     }
     li {
+      font-size: 12px;
       height: fit-content;
       background-color: white;
       border-radius: 4px;

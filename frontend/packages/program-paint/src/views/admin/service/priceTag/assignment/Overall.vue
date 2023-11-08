@@ -1,7 +1,7 @@
 <template>
   <div class="overall flex gc-4 flex-col gr-4">
-    <div class="flex justify-between">
-      <div> 门店列表【{{ storeList.length }}】 </div>
+    <div class="flex justify-between align-center head">
+      <span>门店列表【{{ storeList.length }}】</span>
       <a-button
         size="mini"
         type="primary"
@@ -10,39 +10,44 @@
         >确定</a-button
       >
     </div>
-    <a-divider margin="8px"></a-divider>
     <div class="flex gc-4 flex-1">
       <div class="flex-1 source">
-        <div class="mb-12 text-bold"> 源门店 </div>
-        <ul>
-          <li
-            v-for="(item, key) in storeList"
-            :key="key"
-            :class="{ active: item.value === sourceId }"
-            @click="sourceId = item.value"
-          >
-            {{ item.label }}
-          </li>
-        </ul>
+        <a-card size="small" :body-style="{ height: '400px' }">
+          <template #title> <span class="text-12">源门店</span></template>
+          <ul>
+            <li
+              v-for="(item, key) in storeList"
+              :key="key"
+              :class="{ active: item.value === sourceId }"
+              @click="sourceId = item.value"
+            >
+              {{ item.label }}
+            </li>
+          </ul>
+        </a-card>
       </div>
       <div class="px-14 flex align-center">
         <img :src="arrowPng" width="24" />
       </div>
       <div class="flex-1 target">
-        <div class="mb-12 text-bold"> 目标门店 </div>
-        <ul>
-          <li
-            v-for="(item, key) in storeList"
-            :key="key"
-            :class="{
-              active: item.value === targetId,
-              disabled: item.value === sourceId,
-            }"
-            @click="targetId = item.value"
-          >
-            {{ item.label }}
-          </li>
-        </ul>
+        <a-card size="small" :body-style="{ height: '400px' }">
+          <template #title>
+            <span class="text-12">目标门店</span>
+          </template>
+          <ul>
+            <li
+              v-for="(item, key) in storeList"
+              :key="key"
+              :class="{
+                active: item.value === targetId,
+                disabled: item.value === sourceId,
+              }"
+              @click="targetId = item.value"
+            >
+              {{ item.label }}
+            </li>
+          </ul>
+        </a-card>
       </div>
     </div>
   </div>
@@ -81,19 +86,14 @@
     background-color: #f5f2f3;
     height: 100%;
     font-size: 12px;
-    padding: 12px;
-    .source,
-    .target {
-      background-color: #f8f8f8;
-      height: 100%;
-      padding: 12px;
-    }
     ul {
       display: flex;
       flex-direction: column;
       gap: 8px;
       overflow-y: auto;
-      max-height: calc(100% - 62px);
+      height: 380px;
+      background-color: #eee;
+      padding: 8px;
       li {
         background-color: white;
         height: 32px;
@@ -101,6 +101,7 @@
         border-radius: 4px;
         padding: 0 12px;
         cursor: pointer;
+        font-size: 12px;
       }
       li.active {
         background-color: #2c9ef4;
@@ -112,6 +113,11 @@
         color: #666;
         cursor: not-allowed;
       }
+    }
+    .head {
+      background-color: #f8f8f8;
+      line-height: 42px;
+      padding: 0 16px;
     }
   }
 </style>
