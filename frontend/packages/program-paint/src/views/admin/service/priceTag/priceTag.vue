@@ -59,19 +59,32 @@
             </div>
           </div>
           <a-divider margin="8px" />
-          <div>
-            <a-checkbox-group
-              v-model="query.mType"
-              :default-value="[]"
-              :options="conditionOptions"
-            >
-            </a-checkbox-group>
-          </div>
-          <div class="mt-12">
-            {{ t['耗时'] }}:
-            <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
-              {{ condition.endTime / 1000 }}s
-            </a-tag>
+          <div class="flex flex-col gr-12">
+            <div class="flex align-center justify-between">
+              <div class="text-nowrap">范围</div>
+              <a-select
+                v-model="form.scoped"
+                size="mini"
+                style="width: 120px"
+                :options="scopedOptions"
+              >
+              </a-select>
+            </div>
+            <div>
+              <a-checkbox-group
+                v-model="query.mType"
+                :default-value="[]"
+                :options="conditionOptions"
+              >
+              </a-checkbox-group>
+            </div>
+
+            <div class="mt-12">
+              {{ t['耗时'] }}:
+              <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
+                {{ condition.endTime / 1000 }}s
+              </a-tag>
+            </div>
           </div>
         </div>
       </div>
@@ -172,7 +185,7 @@
 
     <!-- 模态框 -->
     <a-modal
-      v-model:visible="form.modal"
+      v-model:visible="showForm"
       :draggable="true"
       :title="tc['操作']"
       :footer="false"
@@ -337,8 +350,9 @@
     showAssigment,
     selectedKeys,
     tableData,
+    showForm,
   } from './form';
-  import { conditionOptions } from './options';
+  import { conditionOptions, scopedOptions } from './options';
 
   const queryObject = {
     pageNum: 1,
@@ -482,6 +496,7 @@
 
   onUnmounted(() => {
     document.onmousedown = null;
+    selectedKeys.value = [];
   });
 
   const setColumnsData = () => {
@@ -517,7 +532,7 @@
   }
 
   function editTag(tag: Tag) {
-    form.value = { ...tag, modal: true };
+    form.value = { ...tag };
   }
 
   const setColumns = () => {
@@ -586,7 +601,7 @@
   /* 打开模态框 */
   const openModal = () => {
     resetForm();
-    form.value.modal = true;
+    showForm.value = true;
   };
 
   const filterChange = (dataIndex: string, filteredValues: string[]) => {

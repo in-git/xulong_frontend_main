@@ -7,8 +7,8 @@ import { columns } from './columns';
 
 const t = translate('价签管理');
 
-const formData: Tag & { modal: boolean } = {
-  modal: false,
+export const showForm = ref(false);
+const formData: Tag = {
   tagId: '',
   tagCode: '',
   goodsId: '',
@@ -41,6 +41,7 @@ const formData: Tag & { modal: boolean } = {
   resolutionHeight: 0,
   vlast: 0,
   location: '',
+  scoped: 3,
 };
 export const form = ref(formData);
 export const resetForm = () => {
