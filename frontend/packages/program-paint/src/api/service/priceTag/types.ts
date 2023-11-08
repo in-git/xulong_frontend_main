@@ -32,5 +32,5 @@ export interface Tag {
   vlast: number;
   light?: boolean;
   location: string;
-  scoped: number;
+  scope: number;
 }

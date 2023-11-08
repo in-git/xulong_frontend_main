@@ -63,10 +63,10 @@
             <div class="flex align-center justify-between">
               <div class="text-nowrap">范围</div>
               <a-select
-                v-model="form.scoped"
+                v-model="form.scope"
                 size="mini"
                 style="width: 120px"
-                :options="scopedOptions"
+                :options="scopeOptions"
               >
               </a-select>
             </div>
@@ -352,7 +352,7 @@
     tableData,
     showForm,
   } from './form';
-  import { conditionOptions, scopedOptions } from './options';
+  import { conditionOptions, scopeOptions } from './options';
 
   const queryObject = {
     pageNum: 1,
@@ -628,6 +628,6 @@
   };
 </script>
 
-<style scoped lang="scss">
+<style scope lang="scss">
   @import './priceTag';
 </style>
