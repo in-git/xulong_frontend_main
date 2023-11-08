@@ -41,7 +41,6 @@ const formData: Tag = {
   resolutionHeight: 0,
   vlast: 0,
   location: '',
-  scope: 3,
 };
 export const form = ref(formData);
 export const resetForm = () => {

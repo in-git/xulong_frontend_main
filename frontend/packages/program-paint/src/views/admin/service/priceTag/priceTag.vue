@@ -63,7 +63,7 @@
             <div class="flex align-center justify-between">
               <div class="text-nowrap">范围</div>
               <a-select
-                v-model="form.scope"
+                v-model="query.scope"
                 size="mini"
                 style="width: 120px"
                 :options="scopeOptions"
@@ -363,6 +363,7 @@
     mType: [0, 1, 2, 3, 4, 5],
     orderByColumn: 'tag_code',
     keyword: '',
+    scope: 3,
   };
   const t = translate('价签管理');
   const tc = translate('公共模块');
