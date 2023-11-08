@@ -78,6 +78,6 @@ export const transferColumns = computed((): TransferItem[] => {
   });
 });
 
-export const showAssigment = ref(true);
+export const showAssigment = ref(false);
 export const selectedKeys = ref<string[]>([]);
 export const tableData = ref([] as Array<Tag>);

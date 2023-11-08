@@ -61,9 +61,9 @@
   import devicePng from '@/assets/image/device.png';
   import { computed, ref, onMounted } from 'vue';
   import { IStore } from '@/api/service/store/types';
-  import { listStore } from '@/api/service/store/store';
+  import { listStore, options } from '@/api/service/store/store';
   import arrowPng from '@/assets/image/arrow-double-right.png';
-  import { transport } from '@/api/service/priceTag/priceTag';
+  import { transportPart } from '@/api/service/priceTag/priceTag';
   import { getResult } from '@/utils/form';
   import { selectedKeys, tableData } from '../form';
   import { selectKeys } from '../../goods/category/category';
@@ -80,8 +80,12 @@
   const selectStore = (id: string) => {
     storeId.value = id;
   };
+
+  options().then((res) => {
+    console.log(res);
+  });
   const finished = async () => {
-    const result = await transport(storeId.value, selectedKeys.value);
+    const result = await transportPart(storeId.value, selectedKeys.value);
 
     getResult(result, null, null);
   };

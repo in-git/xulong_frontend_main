@@ -18,10 +18,10 @@
           <li
             v-for="(item, key) in storeList"
             :key="key"
-            :class="{ active: item.id === sourceId }"
-            @click="sourceId = item.id"
+            :class="{ active: item.value === sourceId }"
+            @click="sourceId = item.value"
           >
-            {{ item.storeName }}
+            {{ item.label }}
           </li>
         </ul>
       </div>
@@ -34,10 +34,13 @@
           <li
             v-for="(item, key) in storeList"
             :key="key"
-            :class="{ active: item.id === targetId }"
-            @click="targetId = item.id"
+            :class="{
+              active: item.value === targetId,
+              disabled: item.value === sourceId,
+            }"
+            @click="targetId = item.value"
           >
-            {{ item.storeName }}
+            {{ item.label }}
           </li>
         </ul>
       </div>
@@ -46,23 +49,26 @@
 </template>
 
 <script setup lang="ts">
-  import { transport } from '@/api/service/priceTag/priceTag';
-  import { listStore } from '@/api/service/store/store';
-  import { IStore } from '@/api/service/store/types';
+  import { transportAll } from '@/api/service/priceTag/priceTag';
+  import { listStore, options } from '@/api/service/store/store';
   import arrowPng from '@/assets/image/arrow-double-right.png';
   import { getResult } from '@/utils/form';
+  import { SelectOptionData } from '@arco-design/web-vue';
   import { onMounted, ref } from 'vue';
 
-  const storeList = ref<IStore[]>([]);
+  const storeList = ref<SelectOptionData[]>([]);
 
-  const targetId = ref<string>('');
-  const sourceId = ref<string>('');
+  const targetId = ref();
+  const sourceId = ref();
   const getStoreList = async () => {
-    const { rows } = await listStore({ pageSize: 100 });
-    storeList.value = rows;
+    const { data } = await options();
+    storeList.value = data;
   };
   const comfirm = async () => {
-    const result = await transport(targetId.value, undefined, sourceId.value);
+    const result = await transportAll(
+      targetId.value || '',
+      sourceId.value || ''
+    );
     getResult(result, null, null);
   };
   onMounted(() => {
@@ -92,10 +98,16 @@
         line-height: 32px;
         border-radius: 4px;
         padding: 0 12px;
+        cursor: pointer;
       }
       li.active {
         background-color: #2c9ef4;
         color: white;
+      }
+      li.disabled {
+        background-color: #ddd;
+        color: #666;
+        cursor: not-allowed;
       }
     }
   }
