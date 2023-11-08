@@ -2,7 +2,7 @@
   <div class="part flex">
     <div class="tags p-12">
       <div class="text-14">已选择价签【{{ selectedKeys.length }}】</div>
-      <ul class="mt-8">
+      <ul v-if="selectedList.length > 0" class="mt-8">
         <li
           v-for="(item, key) in selectedList"
           :key="key"
@@ -12,6 +12,9 @@
           <div> {{ item.slice(10, -1) }} </div>
         </li>
       </ul>
+      <div v-else class="text-center text-999 empty">
+        <a-empty> 没有选择任何价签 </a-empty>
+      </div>
     </div>
     <div class="px-14 flex align-center">
       <img :src="arrowPng" width="24" />
@@ -23,10 +26,10 @@
           <a-button
             size="mini"
             type="primary"
-            :disabled="!storeId"
+            :disabled="!storeId || selectKeys.length > 0"
             @click="finished"
-            >完成</a-button
-          >
+            >完成
+          </a-button>
         </div>
       </div>
       <a-divider margin="8px" />
@@ -35,16 +38,17 @@
           <li
             v-for="(item, key) in storeList"
             :key="key"
-            class="flex flex-col justify-center align-center gr-8 flex-1"
+            class="flex flex-col"
             :class="{ active: storeId === item.id }"
             @click="selectStore(item.id)"
           >
-            <img :src="storePng" width="42" />
-            <div class="store-name"> {{ item.storeName }} </div>
-            <a-divider margin="8px"></a-divider>
-            <div>
-              <div class="text-999 text-10 text-center">管理员</div>
-              <div class="manager"> {{ item.storeManager }}</div>
+            <div class="info-item">
+              <icon-gift></icon-gift>
+              <div> {{ item.storeName }} </div>
+            </div>
+            <div class="info-item">
+              <icon-user />
+              <div> {{ item.storeManager }}</div>
             </div>
           </li>
         </ul>
@@ -58,10 +62,11 @@
   import { computed, ref, onMounted } from 'vue';
   import { IStore } from '@/api/service/store/types';
   import { listStore } from '@/api/service/store/store';
-  import storePng from '@/assets/image/store.png';
   import arrowPng from '@/assets/image/arrow-double-right.png';
   import { transport } from '@/api/service/priceTag/priceTag';
+  import { getResult } from '@/utils/form';
   import { selectedKeys, tableData } from '../form';
+  import { selectKeys } from '../../goods/category/category';
 
   const storeList = ref<IStore[]>([]);
   const storeId = ref<string>('');
@@ -70,7 +75,6 @@
       pageSize: 100,
     });
     // storeList.value = data;
-    console.log(rows);
     storeList.value = rows;
   };
   const selectStore = (id: string) => {
@@ -78,7 +82,8 @@
   };
   const finished = async () => {
     const result = await transport(storeId.value, selectedKeys.value);
-    console.log(result);
+
+    getResult(result, null, null);
   };
   onMounted(() => {
     getStores();
@@ -129,20 +134,18 @@
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       flex-wrap: wrap;
       overflow-y: auto;
-      padding: 12px;
       background-color: #f5f2f3;
       max-height: $max-height;
     }
     %active {
       border: 1px solid #2c9ef4;
       box-shadow: 0 0 25px #88888825;
-      color: #2c9ef4;
     }
     li {
-      height: 160px;
+      height: fit-content;
       background-color: white;
       border-radius: 4px;
-      padding: 12px;
+      padding: 8px;
       border: 1px solid transparent;
       &:hover {
         @extend %active;
@@ -157,9 +160,17 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    .manager {
-      font-weight: bolder;
-      font-size: 14px;
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      div {
+        white-space: nowrap;
+        max-width: 120px;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
   }
 </style>

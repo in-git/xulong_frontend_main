@@ -48,3 +48,9 @@ export function getDetails() {
     method: 'get',
   });
 }
+export function options() {
+  return http.request({
+    url: 'store/store/options',
+    method: 'get',
+  });
+}

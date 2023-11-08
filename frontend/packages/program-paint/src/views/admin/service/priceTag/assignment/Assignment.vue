@@ -1,6 +1,6 @@
 <template>
   <div v-if="showAssigment" class="assigment flex-col flex-s">
-    <div class="inner w-60 h-70 flex flex-col">
+    <div class="inner w-50 h-70 flex flex-col">
       <div class="head flex justify-between align-center">
         <div>分配</div>
         <div>

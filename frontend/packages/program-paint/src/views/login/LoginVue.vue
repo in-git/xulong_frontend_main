@@ -186,6 +186,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     filter: brightness(90%);
+    z-index: -1;
   }
   .login-container {
     width: 100vw;

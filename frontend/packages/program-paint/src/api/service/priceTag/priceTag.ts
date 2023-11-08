@@ -105,13 +105,14 @@ export function downloadTemplate(url: string) {
 export const downloadFile = () => {
   return fileTemplate('/priceTag/priceTag/export');
 };
-export const transport = (to: string, list: string[]) => {
+export const transport = (to: string, list?: string[], from?: string) => {
   return http.request({
     url: '/priceTag/priceTag/shift',
     method: 'post',
     data: {
       list,
       to,
+      from,
     },
   });
 };
