@@ -128,13 +128,14 @@ public class EptStoreController {
         return "SUCCESS";
     }
 
+    @SuccessHandle
     @ApiOperation("子门店列表")
     @PreAuthorize("hasAuthority('store:store:list')")
     @GetMapping("/options")
     public Object options(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
         List<EptStore> list = iEptStoreService.lambdaQuery().select(EptStore::getId, EptStore::getStoreName).eq(EptStore::getParentId, id).list();
-        if (list.isEmpty()) return "[]";
+        if (list.isEmpty()) return Collections.emptyList();
         return list.stream().map(t -> {
             Map<String, Object> m = new HashMap<>();
             m.put("label", t.getStoreName());

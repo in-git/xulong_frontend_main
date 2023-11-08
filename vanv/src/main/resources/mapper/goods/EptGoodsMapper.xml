@@ -32,6 +32,9 @@
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <resultMap id="VoResultMapEx" type="com.vanvov.modules.goods.goods.vo.EptGoodsVo" extends="VoResultMap">
         <!-- 所属门店 -->
         <association property="storeName"
                      javaType="java.lang.String"
@@ -47,7 +50,7 @@
         create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
-    <select id="mListPage" resultMap="VoResultMap">
+    <select id="mListPage" resultMap="VoResultMapEx">
         select
         <include refid="selectEptGoodsVo"/>
         from ept_goods
