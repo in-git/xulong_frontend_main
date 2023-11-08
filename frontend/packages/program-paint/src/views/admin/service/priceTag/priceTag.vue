@@ -340,6 +340,16 @@
   } from './form';
   import { conditionOptions } from './options';
 
+  const queryObject = {
+    pageNum: 1,
+    pageSize: 20,
+    total: 0,
+    isAsc: 'asc',
+    // 4 represents location.
+    mType: [0, 1, 2, 3, 4, 5],
+    orderByColumn: 'tag_code',
+    keyword: '',
+  };
   const t = translate('价签管理');
   const tc = translate('公共模块');
   const columnsData = ref<TableColumnData[]>([]);
@@ -380,14 +390,7 @@
   const stationList = ref<Array<SelectOption>>([]);
 
   const query = ref<IQueryParams>({
-    pageNum: 1,
-    pageSize: 20,
-    total: 0,
-    isAsc: 'asc',
-    // 4 represents location.
-    mType: [0, 1, 2, 3, 4, 5],
-    orderByColumn: 'tag_code',
-    keyword: '',
+    ...queryObject,
   });
   const exportFile = async () => {
     await downloadFile();
@@ -564,14 +567,7 @@
   const resetQuery = () => {
     selectedKeys.value = [];
     query.value = {
-      pageNum: 1,
-      pageSize: 20,
-      total: 0,
-      isAsc: 'asc',
-      orderByColumn: 'tag_code',
-      mType: [0, 1, 2, 3, 4],
-      keyword: '',
-      location: '',
+      ...queryObject,
     };
     keyword.value = '';
     getList();

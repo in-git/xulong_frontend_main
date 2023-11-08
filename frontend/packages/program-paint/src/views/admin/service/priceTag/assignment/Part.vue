@@ -1,8 +1,8 @@
 <template>
   <div class="part flex">
-    <div class="tags p-12">
-      <div class="text-14">已选择价签【{{ selectedKeys.length }}】</div>
-      <ul v-if="selectedList.length > 0" class="mt-8">
+    <div class="tags px-12">
+      <div class="text-14 py-8">已选择价签【{{ selectedKeys.length }}】</div>
+      <ul v-if="selectedList.length > 0">
         <li
           v-for="(item, key) in selectedList"
           :key="key"
@@ -21,7 +21,7 @@
     </div>
     <div class="stores flex-1 p-12 flex flex-col">
       <div class="flex justify-between align-center">
-        <div class="mb-8 text-bold text-14">门店列表 </div>
+        <div class="text-bold text-14">门店列表 </div>
         <div class="flex justify-between">
           <a-button
             size="mini"
@@ -34,21 +34,17 @@
       </div>
       <a-divider margin="8px" />
       <div class="flex-1">
-        <ul>
+        <ul class="p-12">
           <li
             v-for="(item, key) in storeList"
             :key="key"
             class="flex flex-col"
-            :class="{ active: storeId === item.id }"
-            @click="selectStore(item.id)"
+            :class="{ active: storeId === item.value }"
+            @click="selectStore(item.value)"
           >
             <div class="info-item">
-              <icon-gift></icon-gift>
-              <div> {{ item.storeName }} </div>
-            </div>
-            <div class="info-item">
-              <icon-user />
-              <div> {{ item.storeManager }}</div>
+              <icon-archive size="16" />
+              <div> {{ item.label }} </div>
             </div>
           </li>
         </ul>
@@ -60,30 +56,24 @@
 <script setup lang="ts">
   import devicePng from '@/assets/image/device.png';
   import { computed, ref, onMounted } from 'vue';
-  import { IStore } from '@/api/service/store/types';
   import { listStore, options } from '@/api/service/store/store';
   import arrowPng from '@/assets/image/arrow-double-right.png';
   import { transportPart } from '@/api/service/priceTag/priceTag';
   import { getResult } from '@/utils/form';
+  import { SelectOptionData } from '@arco-design/web-vue';
   import { selectedKeys, tableData } from '../form';
   import { selectKeys } from '../../goods/category/category';
 
-  const storeList = ref<IStore[]>([]);
-  const storeId = ref<string>('');
+  const storeList = ref<SelectOptionData[]>([]);
+  const storeId = ref();
   const getStores = async () => {
-    const { rows } = await listStore({
-      pageSize: 100,
-    });
+    const { data } = await options();
     // storeList.value = data;
-    storeList.value = rows;
+    storeList.value = data;
   };
-  const selectStore = (id: string) => {
+  const selectStore = (id: any) => {
     storeId.value = id;
   };
-
-  options().then((res) => {
-    console.log(res);
-  });
   const finished = async () => {
     const result = await transportPart(storeId.value, selectedKeys.value);
 
@@ -151,6 +141,8 @@
       border-radius: 4px;
       padding: 8px;
       border: 1px solid transparent;
+      width: 120px;
+      cursor: pointer;
       &:hover {
         @extend %active;
       }
@@ -170,7 +162,7 @@
       gap: 8px;
       div {
         white-space: nowrap;
-        max-width: 120px;
+        max-width: 70px;
 
         overflow: hidden;
         text-overflow: ellipsis;

@@ -11,25 +11,13 @@
       </div>
 
       <section>
-        <div class="flex tabs align-center">
-          <div
-            v-for="(item, key) in tabs"
-            :key="key"
-            class="tab"
-            :class="{ active: currentTab.id === item.id }"
-            @click="selectTab(item)"
-          >
-            {{ item.title }}
-          </div>
-        </div>
-      </section>
-      <section class="flex-1">
-        <template v-if="currentTab.id === 0">
-          <Part></Part>
-        </template>
-        <template v-else>
-          <Overall></Overall>
-        </template>
+        <a-tabs>
+          <a-tab-pane key="1" title="批量迁移">
+            <Migration></Migration>
+          </a-tab-pane>
+          <a-tab-pane key="2" title="少量迁移"> <Part></Part></a-tab-pane>
+          <a-tab-pane key="3" title="整店迁移"> <Overall></Overall></a-tab-pane>
+        </a-tabs>
       </section>
     </div>
   </div>
@@ -40,6 +28,7 @@
   import { showAssigment } from '../form';
   import Overall from './Overall.vue';
   import Part from './Part.vue';
+  import Migration from './Migration.vue';
 
   type ITab = {
     title: string;
@@ -47,12 +36,16 @@
   };
   const tabs = ref<ITab[]>([
     {
-      title: '部分迁移',
+      title: '批量迁移',
       id: 0,
     },
     {
-      title: '整店迁移',
+      title: '少量迁移',
       id: 1,
+    },
+    {
+      title: '整店迁移',
+      id: 2,
     },
   ]);
 

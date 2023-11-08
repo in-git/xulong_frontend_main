@@ -92,6 +92,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      overflow-y: auto;
+      max-height: calc(100% - 62px);
       li {
         background-color: white;
         height: 32px;
@@ -103,6 +105,7 @@
       li.active {
         background-color: #2c9ef4;
         color: white;
+        pointer-events: none;
       }
       li.disabled {
         background-color: #ddd;

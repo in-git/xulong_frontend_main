@@ -5,7 +5,7 @@
   background-color: #36363659;
   top: 0;
   left: 0;
-  z-index: 20;
+  z-index: 120;
   .inner {
     background-color: white;
     border-radius: 4px;
@@ -39,4 +39,7 @@
     color: white !important;
     border-radius: 4px;
   }
+}
+::v-deep(.arco-tabs-pane){
+  height: 510px;
 }
