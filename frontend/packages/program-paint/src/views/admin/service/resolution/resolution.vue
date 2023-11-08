@@ -136,7 +136,7 @@
               <a-input-number
                 v-model="formModal.scale"
                 :max="3"
-                :min="0.5"
+                :min="0"
                 :step="0.1"
               />
             </a-form-item>
@@ -258,7 +258,8 @@
       } else {
         result = await addResolution(formModal.value);
       }
-      getResult(result, getList, formModal.value);
+      getResult(result, getList, null);
+      showModal.value = false;
     }
   };
   const pageSizeChange = (size: number) => {

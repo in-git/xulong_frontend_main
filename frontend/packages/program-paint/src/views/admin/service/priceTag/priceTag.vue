@@ -37,6 +37,10 @@
           </template>
         </a-popover>
       </div>
+
+      <div>
+        <a-button size="mini" @click="showAssigment = true">分配</a-button>
+      </div>
     </div>
     <div class="flex flex-s my-24">
       <div class="relative">
@@ -59,7 +63,7 @@
             <a-checkbox-group
               v-model="query.mType"
               :default-value="[]"
-              :options="condition.options"
+              :options="conditionOptions"
             >
             </a-checkbox-group>
           </div>
@@ -73,16 +77,16 @@
       </div>
     </div>
     <a-table
-      v-bind="comTableConfig"
+      v-bind="tagTableConfig.tableConfig"
       v-model:selectedKeys="selectedKeys"
-      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
+      :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
       :columns="columnsData"
-      :page-position="comTableConfig.pagePosition"
+      :page-position="tagTableConfig.tableConfig.pagePosition"
       :bordered="{
-        bodyCell: comTableConfig.bordered.bodyCell,
-        wrapper: comTableConfig.bordered.wrapper,
-        headerCell: comTableConfig.bordered.headerCell,
-        cell: comTableConfig.bordered.cell,
+        bodyCell: tagTableConfig.tableConfig.bordered.bodyCell,
+        wrapper: tagTableConfig.tableConfig.bordered.wrapper,
+        headerCell: tagTableConfig.tableConfig.bordered.headerCell,
+        cell: tagTableConfig.tableConfig.bordered.cell,
       }"
       :data="tableData"
       :row-selection="{
@@ -95,11 +99,11 @@
         pageSize: query.pageSize,
         total: query.total,
         current: query.pageNum,
-        showJumper: comTableConfig.pagination.showJumper,
-        showPageSize: comTableConfig.pagination.showPageSize,
-        showTotal: comTableConfig.pagination.showTotal,
-        simple: comTableConfig.pagination.simple,
-        showMore: comTableConfig.pagination.showMore,
+        showJumper: tagTableConfig.tableConfig.pagination.showJumper,
+        showPageSize: tagTableConfig.tableConfig.pagination.showPageSize,
+        showTotal: tagTableConfig.tableConfig.pagination.showTotal,
+        simple: tagTableConfig.tableConfig.pagination.simple,
+        showMore: tagTableConfig.tableConfig.pagination.showMore,
       }"
       @filter-change="filterChange"
       @sorter-change="sorterChange"
@@ -285,6 +289,7 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
+  <AssigmentVue></AssigmentVue>
 </template>
 
 <script setup lang="ts">
@@ -298,7 +303,12 @@
     addPriceTag,
     downloadFile,
   } from '@/api/service/priceTag/priceTag';
-  import { Message, SelectOption, TableColumnData } from '@arco-design/web-vue';
+  import {
+    Message,
+    SelectOption,
+    TableColumnData,
+    TableData,
+  } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
   import { queryResolution } from '@/api/service/device/device';
   import { queryStation } from '@/api/service/station/station';
@@ -309,7 +319,7 @@
   import { camelToUnderline } from '@/utils/reg';
   import { copyText, importAssets } from '@/utils/utils';
   import { getTagTableConfig } from '@/store/modules/form/form.utils';
-  import { getUserInfo } from '@/store/modules/user/utils';
+  import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
   import { form as deviceForm } from '../device/form';
@@ -320,47 +330,26 @@
   import { columns } from './columns';
   import HistoryVue from '../sendqueue/sendqueue.vue';
   import InDelete from '../../components/InDelete.vue';
-  import { form, resetForm, transferColumns } from './form';
+  import {
+    form,
+    resetForm,
+    transferColumns,
+    showAssigment,
+    selectedKeys,
+    tableData,
+  } from './form';
+  import { conditionOptions } from './options';
 
   const t = translate('价签管理');
   const tc = translate('公共模块');
-  const userInfo = getUserInfo();
   const columnsData = ref<TableColumnData[]>([]);
 
   const tagTableConfig = computed(() => {
     return getTagTableConfig();
   });
 
-  const selectedKeys = ref([]);
-
   const condition = ref({
     show: false,
-    options: [
-      {
-        label: t.value['商品名称'],
-        value: 0,
-      },
-      {
-        label: t.value['模板名称'],
-        value: 1,
-      },
-      {
-        label: t.value['基站名称'],
-        value: 2,
-      },
-      {
-        label: t.value['价签编码'],
-        value: 3,
-      },
-      {
-        label: t.value['区域'],
-        value: 4,
-      },
-      {
-        label: t.value['条形码'],
-        value: 5,
-      },
-    ],
     startTime: 0,
     endTime: 0,
   });
@@ -373,10 +362,6 @@
   });
   const showDispatch = ref(false);
 
-  const comTableConfig = computed(() => {
-    return getTagTableConfig().tableConfig;
-  });
-
   const getHistory = (record: { tagCode: string }) => {
     copyText(record.tagCode);
     historyModal.value.show = true;
@@ -387,7 +372,6 @@
     item.imgSrc = importAssets('image/error.png');
   };
   const { loading } = useTableConfig(columns);
-  const tableData = ref([] as Array<Tag>);
 
   const mode = ref(true);
 
@@ -634,39 +618,5 @@
 </script>
 
 <style scoped lang="scss">
-  .highlight {
-    background-color: #fc0000;
-    color: white;
-  }
-
-  .search-input {
-    width: 400px;
-    input {
-      width: 300px;
-      border: 2px solid #111;
-      border-radius: 20px;
-      text-align: center;
-      color: #333;
-      line-height: 36px;
-    }
-    button {
-      border: none;
-      width: 60px;
-    }
-  }
-  .x-table {
-    padding: 20px;
-    background-color: #f2f3f5;
-  }
-  .condition {
-    width: 100%;
-    left: 0;
-    top: calc(100% + 8px);
-    padding: 16px;
-    height: fit-content;
-    box-shadow: 0 0 5px #80808069;
-    z-index: 1000;
-    border-radius: 12px;
-    background-color: white;
-  }
+  @import './priceTag';
 </style>

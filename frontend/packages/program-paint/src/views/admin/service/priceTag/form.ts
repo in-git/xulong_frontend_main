@@ -2,6 +2,7 @@ import { Tag } from '@/api/service/priceTag/types';
 import translate from '@/hook/useTranslate';
 import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
 import { computed, ref } from 'vue';
+import { TableData } from '@arco-design/web-vue';
 import { columns } from './columns';
 
 const t = translate('价签管理');
@@ -76,3 +77,7 @@ export const transferColumns = computed((): TransferItem[] => {
     };
   });
 });
+
+export const showAssigment = ref(true);
+export const selectedKeys = ref<string[]>([]);
+export const tableData = ref([] as Array<Tag>);

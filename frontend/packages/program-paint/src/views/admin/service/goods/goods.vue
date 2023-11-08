@@ -372,8 +372,6 @@
         }) > -1
       );
     });
-    console.log(result);
-
     return result;
   });
   // const refresh = () => {
