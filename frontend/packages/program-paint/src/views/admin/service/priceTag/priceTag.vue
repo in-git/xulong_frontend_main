@@ -62,13 +62,14 @@
           <div class="flex flex-col gr-12">
             <div class="flex align-center justify-between">
               <div class="text-nowrap">范围</div>
-              <a-select
-                v-model="query.scope"
-                size="mini"
-                style="width: 120px"
-                :options="scopeOptions"
-              >
-              </a-select>
+              <select v-model="query.scope" size="mini" style="width: 120px">
+                <option
+                  v-for="(item, key) in scopeOptions"
+                  :key="key"
+                  :value="item.value"
+                  >{{ item.label }}</option
+                >
+              </select>
             </div>
             <div>
               <a-checkbox-group

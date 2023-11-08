@@ -67,7 +67,7 @@
       }
     }
     input {
-      width: 350px;
+      width: 400px;
       border: 2px solid #111;
       border-radius: 20px;
       color: #333;
