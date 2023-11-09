@@ -64,11 +64,10 @@
 <script setup lang="ts">
   import { fileTemplate, updateFile } from '@/api/service/utils';
   import { useUploadFile } from '@/utils/file';
-  import { getResult } from '@/utils/form';
   import { Message, Modal, TableColumnData } from '@arco-design/web-vue';
   import { ref } from 'vue';
 
-  const visible = ref(true);
+  const visible = ref(false);
   const errorColumns: TableColumnData[] = [
     { title: '门店名称', dataIndex: 'name', align: 'center' },
     { title: '错误原因', dataIndex: 'msg', align: 'center' },
