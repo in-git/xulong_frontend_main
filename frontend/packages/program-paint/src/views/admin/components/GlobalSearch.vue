@@ -73,6 +73,7 @@
       color: #333;
       line-height: 36px;
       padding-left: 20px;
+      font-size: 14px;
     }
 
     .search-button {
@@ -82,6 +83,7 @@
       background-color: #111;
       right: 0;
       cursor: pointer;
+
       opacity: 0;
       &:hover {
         background-color: #333;

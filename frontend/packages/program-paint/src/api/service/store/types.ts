@@ -1,5 +1,4 @@
 export interface IStore {
-  modal: boolean;
   id: string;
   parentId: string;
   storeName: string;
@@ -9,4 +8,6 @@ export interface IStore {
   createTime: string;
   username: string;
   password: string;
+  userId: string;
+  userNo: string;
 }

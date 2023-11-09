@@ -12,7 +12,7 @@
     </div>
     <div class="flex gc-4 flex-1">
       <div class="flex-1 source">
-        <a-card size="small" :body-style="{ height: '400px' }">
+        <a-card size="small" :body-style="{ height: '420px' }">
           <template #title> <span class="text-12">源门店</span></template>
           <ul>
             <li
@@ -30,7 +30,7 @@
         <img :src="arrowPng" width="24" />
       </div>
       <div class="flex-1 target">
-        <a-card size="small" :body-style="{ height: '400px' }">
+        <a-card size="small" :body-style="{ height: '420px' }">
           <template #title>
             <span class="text-12">目标门店</span>
           </template>
@@ -91,7 +91,7 @@
       flex-direction: column;
       gap: 8px;
       overflow-y: auto;
-      height: 380px;
+      height: 100%;
       background-color: #eee;
       padding: 8px;
       li {

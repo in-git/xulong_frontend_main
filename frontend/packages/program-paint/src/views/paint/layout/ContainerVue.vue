@@ -48,6 +48,7 @@
     setStageSize,
     setStageInfo,
     resetStage,
+    setChildCenter,
   } from '@/data/bus/stage';
   import { useRoute } from 'vue-router';
   import { DynamicText } from '@/types/TextShape';
@@ -105,6 +106,7 @@
       }
       stageConfig.value.id = id;
       stageConfig.value.name = templateName;
+      setChildCenter();
     } else {
       // /* 加载本地模板 */
       shapeList.value = [];

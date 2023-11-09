@@ -1,8 +1,7 @@
+import { IStore } from '@/api/service/store/types';
 import { ref } from 'vue';
 
-// eslint-disable-next-line import/prefer-default-export
-export const form = ref({
-  modal: false,
+export const form = ref<IStore>({
   id: '',
   parentId: '',
   storeName: '',
@@ -13,4 +12,6 @@ export const form = ref({
   password: '',
   username: '',
   userId: '',
+  userNo: '',
 });
+export const showModal = ref(false);

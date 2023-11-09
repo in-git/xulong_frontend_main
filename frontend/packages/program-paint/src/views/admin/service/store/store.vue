@@ -56,7 +56,7 @@
     </a-table>
 
     <a-modal
-      v-model:visible="form.modal"
+      v-model:visible="showModal"
       :draggable="true"
       :title="tc['操作']"
       :footer="false"
@@ -122,7 +122,7 @@
   import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { getResult, resetForm } from '@/utils/form';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { form } from './form';
+  import { form, showModal } from './form';
   import columns from './data';
   import InDelete from '../../components/InDelete.vue';
 
@@ -160,12 +160,12 @@
 
   const newItem = () => {
     resetForm(form.value);
-    form.value.modal = true;
+    showModal.value = true;
   };
 
   const edititem = (item: any) => {
     form.value = { ...item };
-    form.value.modal = true;
+    showModal.value = true;
     form.value.username = item.user.userName;
     form.value.userId = item.user.userId;
   };

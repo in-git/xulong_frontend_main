@@ -1,10 +1,10 @@
 .update-excel {
   position: fixed;
-  background-color: #333333da;
-
   width: 100vw;
-  z-index: 100;
+  z-index: 140;
   height: 100vh;
+  background-color: #24232341;
+
   .card-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -15,10 +15,11 @@
   left: 0;
   .inner {
     width: 800px;
-    background-color: #8cb6a7;
+    background-color: #eee;
     border-radius: 8px;
     padding: 12px;
-    border: 2px solid #2a8364;
+    border: 2px solid #333;
+    box-shadow: 0 0 25px gray;
   }
   .card {
     border: 1px solid #eee;
@@ -33,9 +34,9 @@
       -webkit-line-clamp: 5; /* 指定显示的行数 */
       min-height: 60px;
       -webkit-box-orient: vertical;
-      background-color: #8cb6a749;
+      background-color: #f5f2f3;
       padding: 8px;
-      border-radius: 8px;
+      border-radius: 4px;
     }
   }
   .active {
@@ -63,13 +64,14 @@
 }
 .close {
   display: flex;
-  width: 263px;
   justify-content: center;
   align-items: center;
-  height: 32px;
   margin-top: 24px;
   border-radius: 8px;
-  background: #45675b;
+  background: #333;
   color: white;
   cursor: pointer;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
 }

@@ -1,9 +1,10 @@
 <template>
   <div v-show="showExcel" class="update-excel flex-s flex">
     <div class="inner flex flex-col">
-      <div class="text-32 text-white text-center mb-12 text-bold">
+      <div class="text-32 text-center mb-12 text-bold">
         {{ t['批量更新'] }}
       </div>
+      <a-divider></a-divider>
       <div class="flex-1">
         <div class="card-list">
           <div
@@ -32,7 +33,7 @@
       </div>
       <div class="flex flex-s">
         <div class="close" @click="showExcel = false">
-          <IconClose />
+          <IconClose :size="32" />
         </div>
       </div>
     </div>
