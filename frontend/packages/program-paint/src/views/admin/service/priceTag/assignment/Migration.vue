@@ -13,6 +13,45 @@
         </a-link>
       </div>
     </div>
+    <a-modal v-model:visible="visible" title="结果">
+      <div class="flex gc-8">
+        <a-card class="flex-1">
+          <a-statistic
+            title="成功"
+            :value="uploadResult.success"
+            animation
+            :value-style="{ color: '#0fbf60' }"
+          >
+          </a-statistic>
+        </a-card>
+        <a-card class="flex-1">
+          <a-statistic
+            title="总数"
+            :value="uploadResult.total"
+            show-group-separator
+          >
+          </a-statistic>
+        </a-card>
+        <a-card class="flex-1">
+          <a-statistic
+            title="失败"
+            :value="uploadResult.unknown"
+            show-group-separator
+            :value-style="{ color: 'red' }"
+          >
+          </a-statistic>
+        </a-card>
+        <a-card class="flex-1">
+          <a-statistic
+            title="无权限"
+            :value="uploadResult.unAuths"
+            show-group-separator
+            :value-style="{ color: 'orange' }"
+          >
+          </a-statistic>
+        </a-card>
+      </div>
+    </a-modal>
   </div>
 </template>
 
@@ -20,14 +59,43 @@
   import { fileTemplate, updateFile } from '@/api/service/utils';
   import { useUploadFile } from '@/utils/file';
   import { getResult } from '@/utils/form';
+  import { Message, Modal } from '@arco-design/web-vue';
+  import { ref } from 'vue';
 
+  const visible = ref(false);
+
+  const uploadResult = ref({
+    success: 0,
+    total: 0,
+    unknown: 0,
+    unAuths: 0,
+  });
   const download = async () => {
     await fileTemplate('/priceTag/priceTag/shift/xlsx');
   };
   const upload = async () => {
     const file = await useUploadFile('.xls,.xlsx');
-    const result = await updateFile(file, '/priceTag/priceTag/shift/xlsx', '0');
-    getResult(result.data, null, null);
+    const { data } = await updateFile(
+      file,
+      '/priceTag/priceTag/shift/xlsx',
+      '0'
+    );
+    if (data.code === 500) {
+      Message.warning(data.msg);
+      return;
+    }
+    const { suc, sum, unknown, unAuths } = data.data;
+
+    visible.value = true;
+    uploadResult.value.success = suc;
+    uploadResult.value.total = sum;
+    console.log(data.data);
+
+    uploadResult.value.unknown = unknown?.length || 0;
+    uploadResult.value.unAuths = unAuths?.length || 0;
+    // Modal.success({
+    //   'title':''
+    // })
   };
 </script>
 
