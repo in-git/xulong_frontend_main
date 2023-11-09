@@ -72,13 +72,17 @@
       desc: '录入一批标签到系统',
       type: 0,
       async download() {
-        await fileTemplate('/priceTag/priceTag/xlsx', 0);
+        await fileTemplate('/priceTag/priceTag/shift/xlsx', 0);
         Message.success('success');
       },
       url: '/priceTag/priceTag/xlsx',
       async upload() {
         const file = await useUploadFile('.xls,.xlsx');
-        const result = await updateFile(file, '/priceTag/priceTag/xlsx', '0');
+        const result = await updateFile(
+          file,
+          '/priceTag/priceTag/shift/xlsx',
+          '0'
+        );
         getResult(result.data, null, null);
       },
       auth: getAuth(),
