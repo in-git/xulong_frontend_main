@@ -51,6 +51,12 @@
           </a-statistic>
         </a-card>
       </div>
+      <a-divider>错误信息</a-divider>
+      <a-table
+        size="small"
+        :data="uploadResult.tips"
+        :columns="errorColumns"
+      ></a-table>
     </a-modal>
   </div>
 </template>
@@ -59,16 +65,21 @@
   import { fileTemplate, updateFile } from '@/api/service/utils';
   import { useUploadFile } from '@/utils/file';
   import { getResult } from '@/utils/form';
-  import { Message, Modal } from '@arco-design/web-vue';
+  import { Message, Modal, TableColumnData } from '@arco-design/web-vue';
   import { ref } from 'vue';
 
-  const visible = ref(false);
+  const visible = ref(true);
+  const errorColumns: TableColumnData[] = [
+    { title: '门店名称', dataIndex: 'name', align: 'center' },
+    { title: '错误原因', dataIndex: 'msg', align: 'center' },
+  ];
 
   const uploadResult = ref({
     success: 0,
     total: 0,
     unknown: 0,
     unAuths: 0,
+    tips: [],
   });
   const download = async () => {
     await fileTemplate('/priceTag/priceTag/shift/xlsx');
@@ -84,15 +95,17 @@
       Message.warning(data.msg);
       return;
     }
-    const { suc, sum, unknown, unAuths } = data.data;
+    const { suc, sum, unknown, unAuths, tips } = data.data;
 
     visible.value = true;
     uploadResult.value.success = suc;
     uploadResult.value.total = sum;
-    console.log(data.data);
 
     uploadResult.value.unknown = unknown?.length || 0;
     uploadResult.value.unAuths = unAuths?.length || 0;
+    uploadResult.value.tips = tips || [];
+    console.log(tips);
+
     // Modal.success({
     //   'title':''
     // })
