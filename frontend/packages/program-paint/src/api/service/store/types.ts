@@ -9,5 +9,5 @@ export interface IStore {
   username: string;
   password: string;
   userId: string;
-  userNo: string;
+  storeNo: string;
 }

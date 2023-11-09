@@ -12,6 +12,6 @@ export const form = ref<IStore>({
   password: '',
   username: '',
   userId: '',
-  userNo: '',
+  storeNo: '',
 });
 export const showModal = ref(false);
