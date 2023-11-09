@@ -312,7 +312,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Locale locale = tokenService.getBrowseLocale();
         final String code = MessageUtils.message(locale, "poi.head.tag.code");
         // 待入库价签
-        Set<String> strings = list.stream().map(t -> t.get(code)).collect(Collectors.toSet());
+        List<String> strings = list.stream().map(t -> t.get(code)).collect(Collectors.toList());
         // 已存在价签
         Set<String> priceTags = lambdaQuery().select(EptPriceTag::getTagCode).isNotNull(EptPriceTag::getTagCode).list().stream().map(t -> t.getTagCode().strip()).collect(Collectors.toSet());
         // 尺寸
@@ -326,20 +326,27 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         color.put("2", "黑白黄");
         color.put("3", "黑白红黄");
 
-        // 已存在标签
-        Set<String> exists = new HashSet<>();
-        // 无效的标签
-        Set<String> invalid = new HashSet<>();
+        int index = 2, exists = 0, unknown = 0;
 
+        List<JSONObject> objects = new ArrayList<>();
         List<EptPriceTag> tagList = new ArrayList<>();
         for (String string : strings) {
+            JSONObject object = new JSONObject();
+            object.put("index", index++);
+
             if (priceTags.contains(string)) {
-                exists.add(string);
+                exists++;
+                object.put("name", string);
+                object.put("msg", MessageUtils.message(locale, "shift.tagCode.exists"));
+                objects.add(object);
                 continue;
             }
             // 判断尺寸
             if (!StrUtils.isNewCodeRule(string)) {
-                invalid.add(string);
+                unknown++;
+                object.put("name", string);
+                object.put("msg", MessageUtils.message(locale, "shift.tagCode.invalid"));
+                objects.add(object);
                 continue;
             }
             String key = string.substring(4, 6);
@@ -368,7 +375,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         jo.put("sum", strings.size());
         jo.put("suc", sum);
         jo.put("exists", exists);
-        jo.put("invalid", invalid);
+        jo.put("unknown", unknown);
+        jo.put("tips", objects);
 
         return jo;
     }
@@ -396,16 +404,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             tag.setTagCode(tagCode);
             tag.setStoreNo(No);
             return tag;
-        }).filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> StringUtils.isNotBlank(t.getStoreNo())).collect(Collectors.toList());
+        })/*.filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> StringUtils.isNotBlank(t.getStoreNo()))*/.collect(Collectors.toList());
 
-        if (maps.isEmpty()) {
-            throw new CustomI18nException();
-        }
         // 允许操作的门店
         Map<String, Long> parents = iEptStoreService.parents(user);
         Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
         // 标签ID
-        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId).in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).collect(Collectors.toSet())).list();
+        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId).in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet())).list();
         Map<String, Long> tMap = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
         // 标签归属
         Map<String, String> tDept = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> {
@@ -413,27 +418,52 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             String string = tParents.get(t.getDeptId());
             return string == null ? "" : string;
         }, (v1, v2) -> v1));
-        // 无权限操作列表
-        Set<String> unAuths = new HashSet<>();
-        // 无效标签
-        Set<String> unknown = new HashSet<>();
+
         // 转移列表
         Map<Long, List<Long>> shift = new HashMap<>();
+
+        int index = 2, unAuths = 0, unknown = 0;
+        List<JSONObject> objects = new ArrayList<>();
         for (DomainShift t : maps) {
+            index++;
+
+            JSONObject object = new JSONObject();
+            object.put("index", index);
+
+            if (StringUtils.isBlank(t.getStoreNo())) {
+                object.put("msg", MessageUtils.message(locale, "shift.storeNo.null"));
+                objects.add(object);
+                continue;
+            }
+
+            if (StringUtils.isBlank(t.getTagCode())) {
+                object.put("msg", MessageUtils.message(locale, "shift.tagCode.null"));
+                objects.add(object);
+                continue;
+            }
+
             // 有效标签判断
             if (!tMap.containsKey(t.getTagCode())) {
-                unknown.add(t.getTagCode());
+                unknown++;
+                object.put("name", t.getTagCode());
+                object.put("msg", MessageUtils.message(locale, "shift.tagCode.unknown"));
+                objects.add(object);
                 continue;
             }
             // 转入目标权限判断
             if (!parents.containsKey(t.getStoreNo())) {
-                unAuths.add(t.getStoreNo());
+                unAuths++;
+                object.put("name", t.getStoreNo());
+                object.put("msg", MessageUtils.message(locale, "shift.no.permission"));
+                objects.add(object);
                 continue;
             }
             // 转出目标权限判断
             String string = tDept.get(t.getTagCode());
             if (!parents.containsKey(string)) {
-                unAuths.add(t.getTagCode());
+                unAuths++;
+                object.put("name", t.getTagCode());
+                object.put("msg", MessageUtils.message(locale, "shift.no.permission"));
                 continue;
             }
             // 当前价签所在门店ID
@@ -454,6 +484,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         jo.put("suc", sum);
         jo.put("unknown", unknown);
         jo.put("unAuths", unAuths);
+        jo.put("tips", objects);
+
         return jo;
     }
 
