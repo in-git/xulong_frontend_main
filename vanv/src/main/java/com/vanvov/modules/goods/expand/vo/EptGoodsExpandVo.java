@@ -3,7 +3,6 @@ package com.vanvov.modules.goods.expand.vo;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -26,43 +25,36 @@ public class EptGoodsExpandVo extends PramsVo implements Serializable {
     /**
      * 主键
      */
-    @ApiModelProperty("主键")
     private Long expandId;
 
     /**
      * 商品Id
      */
-    @ApiModelProperty("商品Id")
     private Long goodsId;
 
     /**
      * 商品字段Id
      */
-    @ApiModelProperty("商品字段Id")
     private Long fieldId;
 
     /**
      * 扩展字段值
      */
-    @ApiModelProperty("扩展字段值")
     private String value;
 
     /**
      * 扩展字段Code
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    @ApiModelProperty("扩展字段Code")
     private String fieldCode;
     /**
      * 扩展字段名称
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    @ApiModelProperty("扩展字段名称")
     private String fieldName;
     /**
      * 扩展字段状态
      */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    @ApiModelProperty("扩展字段状态")
     private String status;
 }

@@ -1,6 +1,7 @@
 package com.vanvov.modules.priceTag.service.impl;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -11,6 +12,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
@@ -19,8 +21,10 @@ import com.vanvov.modules.common.annotation.TagXlsBind;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.vo.DomainShift;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -31,10 +35,12 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,6 +66,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final IEptGoodsService goodsService;
     private final IModuleService iModuleService;
     private final MqttService mqttService;
+    private final IEptStoreService iEptStoreService;
     private final TokenService tokenService;
 
     /**
@@ -293,12 +300,171 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     /**
+     * @param bytes 字节流
+     */
+    @SneakyThrows
+    @Override
+    public Object warehouse(byte[] bytes, LoginUser user) {
+        if (!user.hasAnyRole("admin", "common", "manager")) {
+            throw new CustomI18nException("user.access.denied");
+        }
+        List<Map<String, String>> list = EasyExcelUtils.parseExcel(bytes);
+        Locale locale = tokenService.getBrowseLocale();
+        final String code = MessageUtils.message(locale, "poi.head.tag.code");
+        // 待入库价签
+        Set<String> strings = list.stream().map(t -> t.get(code)).collect(Collectors.toSet());
+        // 已存在价签
+        Set<String> priceTags = lambdaQuery().select(EptPriceTag::getTagCode).isNotNull(EptPriceTag::getTagCode).list().stream().map(t -> t.getTagCode().strip()).collect(Collectors.toSet());
+        // 尺寸
+        Map<String, EptResolution> mResolution = mSizeList();
+        // 型号匹配
+        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
+        // 颜色
+        Map<String, String> color = new HashMap<>();
+        color.put("0", "黑白");
+        color.put("1", "黑白红");
+        color.put("2", "黑白黄");
+        color.put("3", "黑白红黄");
+
+        // 已存在标签
+        Set<String> exists = new HashSet<>();
+        // 无效的标签
+        Set<String> invalid = new HashSet<>();
+
+        List<EptPriceTag> tagList = new ArrayList<>();
+        for (String string : strings) {
+            if (priceTags.contains(string)) {
+                exists.add(string);
+                continue;
+            }
+            // 判断尺寸
+            if (!StrUtils.isNewCodeRule(string)) {
+                invalid.add(string);
+                continue;
+            }
+            String key = string.substring(4, 6);
+            EptResolution r = mResolution.get(key);
+            if (r == null) continue;
+
+            EptPriceTag priceTag = new EptPriceTag();
+            // 标签编号
+            priceTag.setTagCode(string);
+            // 尺寸
+            priceTag.setResolutionId(r.getResolutionId());
+            // 型号
+            priceTag.setTagModel(r.getCode());
+            // 颜色
+            priceTag.setTagColor(color.get(r.getColor()));
+
+            tagList.add(priceTag);
+        }
+
+        int sum = 0;
+        if (!tagList.isEmpty() && saveBatch(tagList)) {
+            sum += tagList.size();
+        }
+
+        JSONObject jo = new JSONObject();
+        jo.put("sum", strings.size());
+        jo.put("suc", sum);
+        jo.put("exists", exists);
+        jo.put("invalid", invalid);
+
+        return jo;
+    }
+
+    /**
+     * @param bytes 字节流
+     */
+    @SneakyThrows
+    @Override
+    public Object shift(byte[] bytes, LoginUser user) {
+        List<Map<String, String>> list = EasyExcelUtils.parseExcel(bytes);
+        if (list.isEmpty()) {
+            throw new CustomI18nException("poi.read.invalid");
+        }
+        // 表格数据转换
+        Locale locale = tokenService.getBrowseLocale();
+        final String code = MessageUtils.message(locale, "poi.head.tag.code");
+        final String no = MessageUtils.message(locale, "poi.head.store.no");
+
+        List<DomainShift> maps = list.stream().map(t -> {
+            String tagCode = t.get(code);
+            String No = t.get(no);
+
+            DomainShift tag = new DomainShift();
+            tag.setTagCode(tagCode);
+            tag.setStoreNo(No);
+            return tag;
+        }).filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> StringUtils.isNotBlank(t.getStoreNo())).collect(Collectors.toList());
+
+        if (maps.isEmpty()) {
+            throw new CustomI18nException();
+        }
+        // 允许操作的门店
+        Map<String, Long> parents = iEptStoreService.parents(user);
+        Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
+        // 标签ID
+        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId).in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).collect(Collectors.toSet())).list();
+        Map<String, Long> tMap = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
+        // 标签归属
+        Map<String, String> tDept = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> {
+            if (t.getDeptId() == null) return "Y";
+            String string = tParents.get(t.getDeptId());
+            return string == null ? "" : string;
+        }, (v1, v2) -> v1));
+        // 无权限操作列表
+        Set<String> unAuths = new HashSet<>();
+        // 无效标签
+        Set<String> unknown = new HashSet<>();
+        // 转移列表
+        Map<Long, List<Long>> shift = new HashMap<>();
+        for (DomainShift t : maps) {
+            // 有效标签判断
+            if (!tMap.containsKey(t.getTagCode())) {
+                unknown.add(t.getTagCode());
+                continue;
+            }
+            // 转入目标权限判断
+            if (!parents.containsKey(t.getStoreNo())) {
+                unAuths.add(t.getStoreNo());
+                continue;
+            }
+            // 转出目标权限判断
+            String string = tDept.get(t.getTagCode());
+            if (!parents.containsKey(string)) {
+                unAuths.add(t.getTagCode());
+                continue;
+            }
+            // 当前价签所在门店ID
+            Long id = parents.get(t.getStoreNo());
+            List<Long> groups = shift.containsKey(id) ? shift.get(id) : new ArrayList<>();
+
+            groups.add(tMap.get(t.getTagCode()));
+            shift.put(id, groups);
+        }
+        int sum = 0;
+        // 执行迁移操作
+        for (Map.Entry<Long, List<Long>> entry : shift.entrySet()) {
+            sum += refModify(entry.getKey(), entry.getValue().toArray(Long[]::new));
+        }
+
+        JSONObject jo = new JSONObject();
+        jo.put("sum", maps.size());
+        jo.put("suc", sum);
+        jo.put("unknown", unknown);
+        jo.put("unAuths", unAuths);
+        return jo;
+    }
+
+    /**
      * 电量提醒
      *
      * @param tag 价签
      */
     @GenParamValue
     @Override
+
     public List<Map<String, Object>> powerState(EptPriceTag tag) {
         List<EptPriceTag> list = lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStatus, EptPriceTag::getPower, EptPriceTag::getLastOnlineTime).eq(EptPriceTag::getDeptId, tag.getDeptId()).list();
         return list.stream().peek(t -> t.setSoc(computeSoc(t.getSoc(), t.getTagId()))).filter(t -> t.getSoc() < 30).map(t -> {

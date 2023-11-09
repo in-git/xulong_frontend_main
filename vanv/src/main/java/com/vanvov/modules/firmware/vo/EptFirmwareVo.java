@@ -9,7 +9,6 @@ import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -37,13 +36,11 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
      * ID
      */
     @ExcelIgnore
-    @ApiModelProperty("ID")
     private Long id;
 
     /**
      * 尺寸ID
      */
-    @ApiModelProperty("尺寸ID")
     @FieldExecuteAttr(required = "firmware.size.empty")
     @ExcelProperty("尺寸ID")
     private Long resolutionId;
@@ -51,7 +48,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 固件版本
      */
-    @ApiModelProperty("固件版本")
     @FieldExecuteAttr(required = "firmware.version.empty")
     @ExcelProperty("固件版本")
     private String fwVersion;
@@ -59,7 +55,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 文件路径
      */
-    @ApiModelProperty("文件路径")
     @FieldExecuteAttr(required = "firmware.file.path.empty")
     @ExcelProperty("文件路径")
     private String fwFile;
@@ -67,7 +62,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 创建者
      */
-    @ApiModelProperty("创建者")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("创建者")
     private String createBy;
@@ -75,7 +69,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 创建时间
      */
-    @ApiModelProperty("创建时间")
     @FieldExecuteAttr(value = 1)
     @ColumnWidth(30)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
@@ -84,7 +77,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 更新者
      */
-    @ApiModelProperty("更新者")
     @FieldExecuteAttr(value = 1)
     @ExcelProperty("更新者")
     private String updateBy;
@@ -92,7 +84,6 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     /**
      * 更新时间
      */
-    @ApiModelProperty("更新时间")
     @FieldExecuteAttr(value = 1)
     @ColumnWidth(30)
     @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)

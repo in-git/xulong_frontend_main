@@ -30,13 +30,10 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -78,15 +75,11 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final IEptSendQueueService queueService;
 
-    private final MqttService mqttService;
-
     private final RedisCacheService redisCacheService;
 
     private final ScheduledExecutorService executorService;
 
     private final GoodsUtils goodsUtils;
-
-    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
     /**
      * @param resolutionId 尺寸ID

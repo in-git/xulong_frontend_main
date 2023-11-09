@@ -51,6 +51,11 @@ public class EptGoodsField implements Serializable {
     private String status;
 
     /**
+     * 类型（0私有 1拷贝 2共享）
+     */
+    private String genre;
+
+    /**
      * 可删除（N代表不可删 Y代表可删）
      */
     private String isDel;

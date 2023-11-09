@@ -29,6 +29,7 @@
         <result property="goodsPhoto" column="goods_photo"/>
         <result property="category" column="category"/>
         <result property="department" column="department"/>
+        <result property="genre" column="genre"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
@@ -46,8 +47,8 @@
         goods_id
         , goods_name , sku , bar_code , retail_price , member_price , sale_price , sales_unit , specif , grade , origin
         , stock , model , item_no, promotion_begin , promotion_end, production_date , warehouse , freight_space ,
-        shelf_life , mode , qrcode_url , refresh_times , goods_photo , category, department , dept_id , create_by ,
-        create_time , update_by , update_time
+        shelf_life , mode , qrcode_url , refresh_times , goods_photo , category, department , genre , dept_id ,
+        create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMapEx">
@@ -63,6 +64,9 @@
             </if>
             <if test="ew.category != null  and ew.category != ''">
                 and category = #{ew.category}
+            </if>
+            <if test="ew.genre != null and ew.genre !=''">
+                and genre = #{ew.genre}
             </if>
             <if test="ew.keyword != null and ew.keyword !=''">
                 and (goods_name like concat('%', #{ew.keyword},'%') or bar_code like concat('%', #{ew.keyword},'%') or

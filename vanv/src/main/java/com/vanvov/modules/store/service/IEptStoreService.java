@@ -1,11 +1,15 @@
 package com.vanvov.modules.store.service;
 
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.store.domain.EptStore;
+import com.vanvov.modules.store.vo.EptStoreTree;
 import com.vanvov.modules.store.vo.EptStoreVo;
 import com.vanvov.system.domain.SysUser;
 
+import javax.validation.constraints.NotNull;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author vanv
@@ -45,4 +49,13 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
      */
     SysUser resetStoreAccount(Long deptId, String username, String password);
 
+    /**
+     * 门店树形
+     */
+    List<EptStoreTree> tree();
+
+    /**
+     * 所有上级门店
+     */
+    Map<String, Long> parents(@NotNull LoginUser user);
 }

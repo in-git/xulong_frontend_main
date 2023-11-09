@@ -10,7 +10,6 @@ import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -36,14 +35,12 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
      * 商户UID
      */
     @ExcelIgnore
-    @ApiModelProperty("商户UID")
     @Pattern(regexp = "^\\w{32}$", message = "saas.sid.invalid")
     private String uid;
 
     /**
      * 总商户UID
      */
-    @ApiModelProperty("总商户UID")
     @ExcelProperty("总商户UID")
     @Pattern(regexp = "^\\w{32}$", message = "saas.parent.invalid")
     private String parentUid;
@@ -51,7 +48,6 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     /**
      * 平台标识
      */
-    @ApiModelProperty("平台标识")
     @FieldExecuteAttr(required = "Platform not be null")
     @ExcelProperty("平台标识")
     private String platform;
@@ -59,42 +55,36 @@ public class EptSaasMapVo extends PramsVo implements Serializable {
     /**
      * 自定义参数
      */
-    @ApiModelProperty("自定义参数")
     @ExcelProperty("自定义参数")
     private String extendParams;
 
     /**
      * 账号ID
      */
-    @ApiModelProperty("门店ID")
     @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
     private Long deptId;
 
     /**
      * 账号ID
      */
-    @ApiModelProperty("下次通知时间")
     @ExcelProperty(value = "下次通知时间")
     private Integer retryTm;
 
     /**
      * 激活回调
      */
-    @ApiModelProperty("激活回调")
     @ExcelProperty("激活回调")
     private String notice;
 
     /**
      * SID
      */
-    @ApiModelProperty("SID")
     @ExcelProperty("SID")
     private String sid;
 
     /**
      * 状态 (0已注册 1审核中 2已注销)
      */
-    @ApiModelProperty("状态 (0已注册 1审核中 2已注销)")
     @ExcelProperty("状态 (0已注册 1审核中 2已注销)")
     private String status;
 

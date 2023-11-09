@@ -302,6 +302,11 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     private String department;
 
     /**
+     * 类型（0私有 1拷贝 2共享）
+     */
+    private String genre;
+
+    /**
      * 门店
      */
     @ExcelIgnore

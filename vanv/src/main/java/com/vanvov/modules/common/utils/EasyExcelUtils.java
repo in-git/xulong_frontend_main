@@ -99,7 +99,8 @@ public final class EasyExcelUtils {
                 public void invoke(Map<Integer, String> t, AnalysisContext context) {
                     Map<String, String> obj = new HashMap<>();
                     for (Integer i : t.keySet()) {
-                        obj.put(headerList.get(i), t.get(i));
+                        String value = t.get(i);
+                        obj.put(headerList.get(i), value == null ? null : value.strip());
                     }
                     list.add(obj);
                 }

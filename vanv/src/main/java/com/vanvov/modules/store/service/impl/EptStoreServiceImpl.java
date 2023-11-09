@@ -14,6 +14,8 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.modules.store.service.IEptStoreService;
+import com.vanvov.modules.store.vo.EptStoreParents;
+import com.vanvov.modules.store.vo.EptStoreTree;
 import com.vanvov.modules.store.vo.EptStoreVo;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
@@ -29,10 +31,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.validation.constraints.NotNull;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @author vanv
@@ -242,5 +246,53 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
             throw new CustomI18nException("store.user.role.setting.failed");
         }
         return sysUser;
+    }
+
+    private EptStoreTree tree(EptStoreTree node, List<EptStore> list) {
+        List<EptStoreTree> nodes = list.stream().filter(t -> t.getParentId().equals(node.getId())).map(t -> {
+            EptStoreTree tNode = new EptStoreTree();
+            tNode.setId(t.getId());
+            tNode.setName(t.getStoreName());
+            tNode.setNum(t.getStoreNo());
+            return tree(tNode, list);
+        }).collect(Collectors.toList());
+
+        node.setChildren(nodes);
+        return node;
+    }
+
+    @Override
+    public List<EptStoreTree> tree() {
+        List<EptStore> stores = lambdaQuery().select(EptStore::getId, EptStore::getParentId, EptStore::getStoreNo, EptStore::getStoreName).list();
+        return stores.stream().filter(t -> t.getParentId() == 0).map(t -> {
+            EptStoreTree node = new EptStoreTree();
+            node.setId(t.getId());
+            node.setName(t.getStoreName());
+            node.setNum(t.getStoreNo());
+            return tree(node, stores);
+        }).collect(Collectors.toList());
+    }
+
+    private List<EptStoreParents> parents(List<EptStore> stores, Long id) {
+        return stores.stream().filter(t -> t.getParentId().equals(id)).map(t -> {
+            List<EptStoreParents> parents = parents(stores, t.getId());
+            parents.add(new EptStoreParents(t.getId(), t.getStoreNo()));
+            return parents.stream();
+        }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList())).orElse(new ArrayList<>());
+    }
+
+    @Override
+    public Map<String, Long> parents(@NotNull LoginUser user) {
+        List<EptStore> stores = lambdaQuery().select(EptStore::getId, EptStore::getParentId, EptStore::getStoreNo).isNotNull(EptStore::getStoreNo).list();
+        Map<String, Long> map = new HashMap<>();
+        Long id = user.getUser().getDeptId();
+        if (!user.hasAnyRole("admin", "common", "manager")) {
+            map.putAll(stores.stream().filter(t -> id.equals(t.getId())).collect(Collectors.toMap(EptStore::getStoreNo, EptStore::getId, (v1, v2) -> v1)));
+            if (map.isEmpty()) return map;
+        }
+        // 超级管理员
+        map.put("Y", 0L);
+        map.putAll(parents(stores, id).stream().collect(Collectors.toMap(EptStoreParents::getNo, EptStoreParents::getId, (v1, v2) -> v1)));
+        return map;
     }
 }

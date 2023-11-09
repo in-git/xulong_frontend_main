@@ -70,6 +70,11 @@ public class EptSendQueue implements Serializable {
     private Date sendTime;
 
     /**
+     * 次数
+     */
+    private Integer times;
+
+    /**
      * 完成时间
      */
     private Date doneTime;

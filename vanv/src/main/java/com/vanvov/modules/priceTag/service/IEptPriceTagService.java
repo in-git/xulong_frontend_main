@@ -1,5 +1,6 @@
 package com.vanvov.modules.priceTag.service;
 
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
@@ -86,6 +87,20 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param bytes 字节流
      */
     int bachBind(byte[] bytes, Long deptId, String originalFilename) throws IOException;
+
+    /**
+     * 入库
+     *
+     * @param bytes 字节流
+     */
+    Object warehouse(byte[] bytes, LoginUser user);
+
+    /**
+     * 转移
+     *
+     * @param bytes 字节流
+     */
+    Object shift(byte[] bytes, LoginUser user);
 
     /**
      * 电量提醒

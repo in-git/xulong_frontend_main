@@ -8,7 +8,6 @@ import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -34,13 +33,11 @@ public class EptSaasVo extends PramsVo implements Serializable {
      * SID
      */
     @ExcelIgnore
-    @ApiModelProperty("SID")
     private String sid;
 
     /**
      * 密钥
      */
-    @ApiModelProperty("密钥")
     @FieldExecuteAttr(required = "Encrypt not be null")
     @ExcelProperty("密钥")
     private String encrypt;
@@ -49,14 +46,12 @@ public class EptSaasVo extends PramsVo implements Serializable {
      * 名称
      */
     @NotNull(message = "saas.platform.name.empty")
-    @ApiModelProperty("名称")
     @ExcelProperty("名称")
     private String platform;
 
     /**
      * 状态 (0启用 1停用)
      */
-    @ApiModelProperty("状态 (0启用 1停用)")
     @ExcelProperty("状态 (0启用 1停用)")
     private String status;
 

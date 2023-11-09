@@ -9,7 +9,6 @@ import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,109 +36,108 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
      * Id
      */
     @ExcelIgnore
-    @ApiModelProperty("Id")
     private Long queueId;
 
     /**
      * 价签code
      */
-    @ApiModelProperty("价签code")
+    @FieldExecuteAttr(value = 1)
     private String tagCode;
 
     /**
      * 商品ID
      */
-    @ApiModelProperty("商品ID")
     @FieldExecuteAttr(value = 1)
     private Long goodsId;
 
     /**
      * 商品名称
      */
-    @ApiModelProperty("商品名称")
+    @FieldExecuteAttr(value = 1)
     private String goodsName;
 
     /**
      * 条形码
      */
-    @ApiModelProperty("条形码")
+    @FieldExecuteAttr(value = 1)
     private String barCode;
 
     /**
      * 零售价
      */
-    @ApiModelProperty("零售价")
+    @FieldExecuteAttr(value = 1)
     @NumberFormat("##.##")
     private BigDecimal retailPrice;
 
     /**
      * 基站编号
      */
-    @ApiModelProperty("基站编号")
+    @FieldExecuteAttr(value = 1)
     private String stationNum;
 
     /**
      * 下发时间
      */
-    @ApiModelProperty("下发时间")
+    @FieldExecuteAttr(value = 1)
     @TimeZone
     private Date sendTime;
 
     /**
      * 完成时间
      */
-    @ApiModelProperty("完成时间")
+    @FieldExecuteAttr(value = 1)
     @TimeZone
     private Date doneTime;
 
     /**
      * 任务标识
      */
-    @ApiModelProperty("任务标识")
     @FieldExecuteAttr(value = 1)
     private Integer packetSn;
 
     /**
      * 刷新状态(1待更新 2更新中 3已更新 4已过期)
      */
-    @ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已过期)")
+    @FieldExecuteAttr(value = 1)
     private String status;
 
     /**
-     * 触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)
+     * 下发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)
      */
-    @ApiModelProperty("触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)")
+    @FieldExecuteAttr(value = 1)
     private String triggerType;
 
     /**
      * 重试次数
      */
-    @ApiModelProperty("重试次数")
     @FieldExecuteAttr(value = 1)
     private Integer retryTimes;
 
     /**
+     * 次数
+     */
+    @FieldExecuteAttr(value = 1)
+    private Integer times;
+
+    /**
      * 价签尺寸
      */
-    @ApiModelProperty("价签尺寸")
     @FieldExecuteAttr(value = 1)
     private Long resolutionId;
 
     /**
      * 门店
      */
-    @ApiModelProperty("所属门店")
+    @FieldExecuteAttr(value = 1)
     private Long deptId;
 
-    @ApiModelProperty("状态描述")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String statusDesc;
 
-    @ApiModelProperty("错误原因")
+    @FieldExecuteAttr(value = 1)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String err;
 
-    @ApiModelProperty("价签尺寸信息")
     @ExcelIgnore
     @JsonIgnore
     private EptResolutionVo resolution;

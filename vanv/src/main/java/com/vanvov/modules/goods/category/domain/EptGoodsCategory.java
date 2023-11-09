@@ -34,6 +34,16 @@ public class EptGoodsCategory implements Serializable {
     private String categoryName;
 
     /**
+     * 类型（0私有 1拷贝 2共享）
+     */
+    private String genre;
+
+    /**
+     * （N代表不可删 Y代表可删）
+     */
+    private String isDel;
+
+    /**
      * 状态（0正常 1停用）
      */
     private String status;

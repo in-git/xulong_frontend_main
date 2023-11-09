@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -29,48 +28,45 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
     /**
      * Id
      */
-    @ApiModelProperty("Id")
     private Long fieldId;
 
     /**
      * 字段code
      */
     @Pattern(regexp = "^[a-zA-Z]\\w+", message = "goods.field.input.format")
-    @ApiModelProperty("字段code")
     private String fieldCode;
 
     /**
      * 字段名
      */
-    @ApiModelProperty("字段名")
     private String fieldName;
 
     /**
      * 类型（0文本 1数值 2图片）
      */
-    @ApiModelProperty("类型（0文本 1数值 2图片）")
     private String fieldType;
 
     /**
      * 状态（0正常 1停用）
      */
-    @ApiModelProperty("使用状态（0正常 1停用）")
     private String status;
+
+    /**
+     * 类型（0私有 1拷贝 2共享）
+     */
+    private String genre;
 
     /**
      * 可删除（N代表不可删 Y代表可删）
      */
-    @ApiModelProperty("可删除（N代表不可删 Y代表可删）")
     @FieldExecuteAttr(value = 1)
     private String isDel;
 
     /**
      * 备注
      */
-    @ApiModelProperty("备注")
     private String remark;
 
-    @ApiModelProperty("所属门店")
     @ExcelIgnore
     private Long deptId;
 

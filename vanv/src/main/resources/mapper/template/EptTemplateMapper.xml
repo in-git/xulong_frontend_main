@@ -10,6 +10,8 @@
         <result property="templateColor" column="template_color"/>
         <result property="templateData" column="template_data"/>
         <result property="imgSrc" column="img_src"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="genre" column="genre"/>
         <result property="scale" column="scale"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
@@ -28,7 +30,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
         template_id
-        , template_name , resolution_id , template_color , template_data , img_src , `scale` ,
+        , template_name , resolution_id , template_color , template_data , img_src , field_id , genre , `scale` ,
         dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
@@ -45,6 +47,9 @@
             </if>
             <if test="ew.templateColor != null  and ew.templateColor != ''">
                 and template_color = #{ew.templateColor}
+            </if>
+            <if test="ew.genre != null and ew.genre !=''">
+                and genre = #{ew.genre}
             </if>
             <if test="ew.deptId != null">
                 <choose>

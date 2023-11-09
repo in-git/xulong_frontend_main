@@ -8,6 +8,7 @@
         <result property="fieldName" column="field_name"/>
         <result property="fieldType" column="field_type"/>
         <result property="status" column="status"/>
+        <result property="genre" column="genre"/>
         <result property="isDel" column="is_del"/>
         <result property="remark" column="remark"/>
         <result property="deptId" column="dept_id"/>
@@ -20,7 +21,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsFieldVo">
         field_id
-        , field_code , field_name , field_type ,status , is_del , dept_id, create_by , create_time , update_by ,
+        , field_code , field_name , field_type ,status , genre , is_del , dept_id, create_by , create_time , update_by ,
         update_time , remark
     </sql>
     <!-- 列表查询-->
@@ -40,6 +41,9 @@
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
+            </if>
+            <if test="ew.genre != null and ew.genre !=''">
+                and genre = #{ew.genre}
             </if>
             <if test="ew.isDel !=null and ew.isDel != ''">
                 and is_del = #{ew.isDel}

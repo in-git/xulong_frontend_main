@@ -54,7 +54,7 @@ public class RefUtils {
         if (serializable == null || serializable.length == 0) return false;
         LambdaUpdateWrapper<T> wrapper = new LambdaUpdateWrapper<>();
         // 转移数据
-        wrapper.set(column, to).eq(serializable.length == 1, where, serializable[0]).in(serializable.length > 1, where, Arrays.asList(serializable));
+        wrapper.set(column, to).ne(column, to).eq(serializable.length == 1, where, serializable[0]).in(serializable.length > 1, where, Arrays.asList(serializable));
         return service.update(wrapper);
     }
 

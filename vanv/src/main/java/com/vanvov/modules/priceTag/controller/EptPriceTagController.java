@@ -3,6 +3,7 @@ package com.vanvov.modules.priceTag.controller;
 import cn.hutool.core.img.ImgUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
@@ -75,7 +76,6 @@ public class EptPriceTagController {
     /**
      * 查询价签
      */
-
     @ApiOperation("查询价签")
     @TimeZone
     @ResourceURL
@@ -220,6 +220,56 @@ public class EptPriceTagController {
         return iModuleService.render(json, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
+
+    /**
+     * 文件写入
+     **/
+    private void outWrite(HttpServletResponse resp, byte[] bytes, String filename) throws IOException {
+        try (OutputStream out = resp.getOutputStream()) {
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(filename, StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        }
+    }
+
+    /**
+     * 入库/转移(表格下载)
+     */
+    @GetMapping("{type}/xlsx")
+    public void xlsx(HttpServletResponse resp, @PathVariable("type") String type) {
+        try {
+            Locale locale = tokenService.getBrowseLocale();
+            String filename = String.format("%s.xlsx", RandomStringUtils.randomNumeric(5));
+            String tagCode = MessageUtils.message(locale, "poi.head.tag.code");
+            List<List<String>> headers = new ArrayList<>(List.of(List.of(tagCode)));
+            if ("shift".equals(type)) {
+                String storeNo = MessageUtils.message(locale, "poi.head.store.no");
+                headers.add(List.of(storeNo));
+            }
+            byte[] bytes = EasyExcelUtils.exportExcel(RandomStringUtils.randomNumeric(5), headers, null);
+            outWrite(resp, bytes, filename);
+        } catch (IOException e) {
+            throw new CustomI18nException("poi.sheet.write.err", e);
+        }
+    }
+
+    /**
+     * 价签转移
+     */
+    @SuccessHandle
+    @PostMapping("{type}/xlsx")
+    public Object xlsx(HttpServletRequest request, @NotNull MultipartFile file, @PathVariable("type") String type) throws IOException {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        if ("shift".equals(type)) {
+            return iEptPriceTagService.shift(file.getBytes(), loginUser);
+        } else if ("warehouse".equals(type)) {
+            return iEptPriceTagService.warehouse(file.getBytes(), loginUser);
+        }
+        return new CustomI18nException();
+    }
+
     /**
      * @param type 0批量导入 1批量绑定
      */
@@ -362,4 +412,5 @@ public class EptPriceTagController {
     public Object recover(@RequestBody Long[] list) {
         return iEptPriceTagService.recover(list);
     }
+
 }
