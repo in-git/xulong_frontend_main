@@ -26,7 +26,7 @@
   };
   const upload = async () => {
     const file = await useUploadFile('.xls,.xlsx');
-    const result = await updateFile(file, '/goods/goods/xlsx', '0');
+    const result = await updateFile(file, '/priceTag/priceTag/shift/xlsx', '0');
     getResult(result.data, null, null);
   };
 </script>
