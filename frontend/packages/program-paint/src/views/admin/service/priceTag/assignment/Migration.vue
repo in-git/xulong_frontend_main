@@ -100,10 +100,9 @@
     uploadResult.value.success = suc;
     uploadResult.value.total = sum;
 
-    uploadResult.value.unknown = unknown?.length || 0;
-    uploadResult.value.unAuths = unAuths?.length || 0;
+    uploadResult.value.unknown = unknown;
+    uploadResult.value.unAuths = unAuths;
     uploadResult.value.tips = tips || [];
-    console.log(tips);
 
     // Modal.success({
     //   'title':''
