@@ -71,6 +71,7 @@
   const errorColumns: TableColumnData[] = [
     { title: '门店名称', dataIndex: 'name', align: 'center' },
     { title: '错误原因', dataIndex: 'msg', align: 'center' },
+    { title: '行号', dataIndex: 'index', align: 'center' },
   ];
 
   const uploadResult = ref({
