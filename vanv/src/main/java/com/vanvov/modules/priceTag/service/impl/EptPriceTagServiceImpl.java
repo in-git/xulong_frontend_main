@@ -464,6 +464,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 unAuths++;
                 object.put("name", t.getTagCode());
                 object.put("msg", MessageUtils.message(locale, "shift.no.permission"));
+                objects.add(object);
                 continue;
             }
             // 当前价签所在门店ID
