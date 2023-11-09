@@ -112,6 +112,13 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (!userService.save(user)) {
             throw new CustomI18nException("store.user.create.failed");
         }
+
+        // 设置门店编号
+        String No = String.format("E%08d", user.getUserId());
+        if (!lambdaUpdate().set(EptStore::getStoreNo, No).eq(EptStore::getId, vo.getId()).update()) {
+            throw new CustomI18nException("store.data.save.failed");
+        }
+
         vo.setUserId(user.getUserId());
         vo.setId(user.getDeptId());
 

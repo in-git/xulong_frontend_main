@@ -59,14 +59,14 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
             LambdaQueryWrapper<SysUserRole> tWrapper = new LambdaQueryWrapper<>();
             tWrapper.eq(SysUserRole::getUserId, user.getUserId());
             List<Long> roles = userRoleMapper.selectList(tWrapper).stream().map(SysUserRole::getRoleId).distinct().collect(Collectors.toList());
-            if (roles.size() == 0) return new Long[]{-1L};
+            if (roles.isEmpty()) return new Long[]{-1L};
             wrapper.eq(roles.size() == 1, SysRoleMenu::getRoleId, roles.get(0)).in(roles.size() > 1, SysRoleMenu::getRoleId, roles);
         } else {
             wrapper.eq(SysRoleMenu::getRoleId, roleId);
         }
         List<SysRoleMenu> roleMenus = roleMenuMapper.selectList(wrapper);
 
-        if (roleMenus == null || roleMenus.size() == 0) return new Long[]{-1L};
+        if (roleMenus == null || roleMenus.isEmpty()) return new Long[]{-1L};
         return roleMenus.stream().map(SysRoleMenu::getMenuId).distinct().toArray(Long[]::new);
     }
 
@@ -123,13 +123,13 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         if (userId == null) return func.apply(Stream.empty());
 
         List<SysUserRole> roles = userRoleMapper.selectList(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId));
-        if (roles.size() == 0) return func.apply(Stream.empty());
+        if (roles.isEmpty()) return func.apply(Stream.empty());
 
         Long[] roleIds = roles.stream().map(SysUserRole::getRoleId).distinct().toArray(Long[]::new);
         LambdaQueryWrapper<SysRoleMenu> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(roleIds.length == 1, SysRoleMenu::getRoleId, roleIds[0]).in(roleIds.length > 1, SysRoleMenu::getRoleId, Arrays.asList(roleIds));
         List<SysRoleMenu> roleMenus = roleMenuMapper.selectList(queryWrapper);
-        if (roleMenus == null || roleMenus.size() == 0) return func.apply(Stream.empty());
+        if (roleMenus == null || roleMenus.isEmpty()) return func.apply(Stream.empty());
 
         Long[] menuIds = roleMenus.stream().map(SysRoleMenu::getMenuId).distinct().toArray(Long[]::new);
         LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<>();
@@ -142,7 +142,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
      * 过滤子节点
      */
     private List<SysMenuVo> getChildList(List<SysMenuVo> list, SysMenuVo node) {
-        if (list == null || list.size() == 0) return new ArrayList<>();
+        if (list == null || list.isEmpty()) return new ArrayList<>();
         return list.stream().filter(t -> node.getMenuId().equals(t.getParentId())).collect(Collectors.toList());
     }
 
@@ -152,7 +152,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     private <T> T menuFunc(final List<SysMenuVo> list, SysMenuVo t, Function<SysMenuVo, T> func1, BiFunction<T, List<T>, T> func2) {
         // 得到子节点列表
         List<SysMenuVo> childList = getChildList(list, t);
-        if (childList.size() == 0) {
+        if (childList.isEmpty()) {
             t.setChildren(childList);
             return func1.apply(t);
         }

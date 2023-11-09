@@ -12,7 +12,6 @@ import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -40,21 +39,18 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 门店ID
      */
-    @ApiModelProperty("门店ID")
     @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
     private Long id;
 
     /**
      * 总店ID
      */
-    @ApiModelProperty("总店ID")
     @ExcelProperty(value = "总店ID", converter = CustomLongConverter.class)
     private Long parentId;
 
     /**
      * 门店名称
      */
-    @ApiModelProperty("门店名称")
     @FieldExecuteAttr(required = "store.data.input.name.empty")
     @ExcelProperty("门店名称")
     private String storeName;
@@ -62,21 +58,24 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 门店管理者
      */
-    @ApiModelProperty("门店管理者")
     @ExcelProperty("门店管理者")
     private String storeManager;
 
     /**
+     * 门店编号
+     */
+    @FieldExecuteAttr(value = 1)
+    private String storeNo;
+
+    /**
      * 联系电话
      */
-    @ApiModelProperty("联系电话")
     @ExcelProperty("联系电话")
     private String telephone;
 
     /**
      * 状态（0正常 1过期）
      */
-    @ApiModelProperty("状态")
     @FieldExecuteAttr(1)
     @ExcelProperty("状态")
     private String status;
@@ -84,7 +83,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 续费日期
      */
-    @ApiModelProperty("续费日期")
     @TimeZone
     @FieldExecuteAttr(1)
     @ExcelProperty("续费日期")
@@ -93,7 +91,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 到期日期
      */
-    @ApiModelProperty("到期日期")
     @TimeZone
     @FieldExecuteAttr(1)
     @ExcelProperty("到期日期")
@@ -102,21 +99,18 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 自定义参数
      */
-    @ApiModelProperty("自定义参数")
     @ExcelProperty("自定义参数")
     private String details;
 
     /**
      * 门店设备数
      */
-    @ApiModelProperty("门店设备数")
     @ExcelProperty("门店设备数")
     private Integer equipmentCount;
 
     /**
      * 创建时间
      */
-    @ApiModelProperty("创建时间")
     @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "创建时间", converter = CustomDateConverter.class)
@@ -125,7 +119,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
     /**
      * 更新时间
      */
-    @ApiModelProperty("更新时间")
     @TimeZone
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(value = "更新时间", converter = CustomDateConverter.class)
@@ -135,7 +128,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 账号
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ApiModelProperty("账号")
     @FieldExecuteAttr(required = "store.data.input.username.empty")
     @ExcelIgnore
     private String username;
@@ -144,7 +136,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 密码
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ApiModelProperty("密码")
     @ExcelIgnore
     private String password;
 
@@ -152,7 +143,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * userId
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ApiModelProperty("userId")
     @FieldExecuteAttr(5)
     @ExcelIgnore
     private Long userId;

@@ -47,6 +47,11 @@ public class EptStore implements Serializable {
     private String storeManager;
 
     /**
+     * 门店编号
+     */
+    private String storeNo;
+
+    /**
      * 联系电话
      */
     private String telephone;

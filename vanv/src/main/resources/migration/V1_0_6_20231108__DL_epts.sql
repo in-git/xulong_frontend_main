@@ -9,7 +9,7 @@ ALTER TABLE `ept_goods_category` ADD `is_del` char(1)  DEFAULT 'Y' COMMENT '可�
 ALTER TABLE `ept_template` ADD `field_id` bigint(20) DEFAULT NULL COMMENT '绑定字段' AFTER `img_src`;
 ALTER TABLE `ept_template` ADD `genre` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）' AFTER `field_id`;
 -- 基站
-
+ALTER TABLE `ept_station` ADD `station_xid` bigint(20) DEFAULT NULL COMMENT '备选基站ID' AFTER `mac`;
 -- 门店
 ALTER TABLE `ept_store` ADD `store_no` varchar(12) DEFAULT NULL COMMENT '门店编号' AFTER `store_manager`;
 ALTER TABLE `ept_store` ADD UNIQUE KEY `AK_no` (`store_no`) USING BTREE;
