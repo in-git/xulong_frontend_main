@@ -199,6 +199,7 @@
       result = await addStore(form.value);
     }
     getResult(result, getList, form.value);
+    showModal.value = false;
   };
 </script>
 
