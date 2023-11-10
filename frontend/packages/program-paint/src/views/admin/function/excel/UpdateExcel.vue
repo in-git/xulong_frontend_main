@@ -80,7 +80,7 @@
         const file = await useUploadFile('.xls,.xlsx');
         const result = await updateFile(
           file,
-          'priceTag/priceTag/warehouse/xlsx',
+          '/priceTag/priceTag/warehouse/xlsx',
           '0'
         );
         getResult(result.data, null, null);
