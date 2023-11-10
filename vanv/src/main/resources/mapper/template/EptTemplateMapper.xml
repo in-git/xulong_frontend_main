@@ -53,14 +53,23 @@
             </if>
             <if test="ew.deptId != null">
                 <choose>
+                    <!-- 本门店 -->
                     <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
                         and dept_id = #{ew.deptId}
                     </when>
+                    <!-- 直属子门店 -->
                     <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
                         and dept_id in (select id from ept_store where parent_id = #{ew.deptId})
                     </when>
+                    <!-- 本门店及直属 -->
+                    <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
+                        and (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
+                        #{ew.deptId}))
+                    </when>
+                    <!-- 所有 -->
                     <otherwise>
-                        and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+                        and (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
+                        #{ew.deptId}))
                     </otherwise>
                 </choose>
             </if>
