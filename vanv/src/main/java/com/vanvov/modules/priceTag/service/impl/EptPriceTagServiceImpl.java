@@ -130,9 +130,16 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             throw new CustomI18nException("data.queue.empty", vo.getTagId());
         }
         if (iEptTemplateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
-            throw new CustomI18nException("tag.template.bind.failed", vo.getTagCode());
+            throw new CustomI18nException("tag.template.bind.failed", tag.getTagCode());
         }
-        if (!lambdaUpdate().set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId()).update()) {
+        LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
+                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
+                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
+                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
+                .eq(EptPriceTag::getTagId, vo.getTagId());
+
+        if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, vo.getTagId());
