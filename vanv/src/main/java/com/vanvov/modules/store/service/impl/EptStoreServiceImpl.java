@@ -289,9 +289,10 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (!user.hasAnyRole("admin", "common", "manager")) {
             map.putAll(stores.stream().filter(t -> id.equals(t.getId())).collect(Collectors.toMap(EptStore::getStoreNo, EptStore::getId, (v1, v2) -> v1)));
             if (map.isEmpty()) return map;
+        } else {
+            // 管理员人员
+            map.put("Y", 0L);
         }
-        // 超级管理员
-        map.put("Y", 0L);
         map.putAll(parents(stores, id).stream().collect(Collectors.toMap(EptStoreParents::getNo, EptStoreParents::getId, (v1, v2) -> v1)));
         return map;
     }

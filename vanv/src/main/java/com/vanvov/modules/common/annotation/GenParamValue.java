@@ -22,4 +22,9 @@ public @interface GenParamValue {
      * 用户列表中排除自己
      */
     boolean oneself() default false;
+
+    /**
+     * 查询本门店及一下所有子门店
+     */
+    boolean children() default false;
 }

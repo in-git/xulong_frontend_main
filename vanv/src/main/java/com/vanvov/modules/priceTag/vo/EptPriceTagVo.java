@@ -301,12 +301,12 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String goodsName;
 
     @ExcelIgnore
-    @TagXlsBind(2)
+    @TagXlsBind(3)
     @I18n("poi.head.goods.barcode")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String barcode;
 
-    @TagXlsBind(1)
+    @TagXlsBind(2)
     @ExcelProperty
     @I18n("poi.head.template.name")
     @ColumnWidth(20)

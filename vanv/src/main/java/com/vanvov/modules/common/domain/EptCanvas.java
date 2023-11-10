@@ -82,10 +82,6 @@ public class EptCanvas {
     @JsonProperty("goodsId")
     private Long goodsId;
 
-    @JSONField(name = "stationId")
-    @JsonProperty("stationId")
-    private Long stationId;
-
     @Deprecated
     public String getResolutionId() {
         return resolutionId == null ? templateResolution : resolutionId;

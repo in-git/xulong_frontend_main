@@ -4,6 +4,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.store.service.IEptStoreService;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
@@ -14,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Map;
 
 /**
  * @author HuangYongLang
@@ -26,6 +29,8 @@ import java.lang.reflect.Field;
 @Component
 public class GenParamValueHandleAspect {
     private final TokenService tokenService;
+
+    private final IEptStoreService iEptStoreService;
 
     /**
      * 设置参数注解
@@ -53,9 +58,33 @@ public class GenParamValueHandleAspect {
             } else if (name.equals(tField.getName())) {
                 LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
                 tField.setAccessible(true);
+
                 Long deptId = user.getUser().getDeptId();
                 deptId = user.hasAnyRole("admin", "common", "manager") ? 0L : (deptId == null ? -1L : deptId);
                 tField.set(args[0], deptId);
+
+                if (annotation.children()) {
+                    Field[] declaredFields = args[0].getClass().getSuperclass().getDeclaredFields();
+                    Field field = Arrays.stream(declaredFields).filter(t -> t.getName().equals("scope")).findFirst().orElse(null);
+
+                    if (field == null) return;
+                    field.setAccessible(true);
+                    // 查询所有标识
+                    if (!"3".equals(field.get(args[0]))) return;
+
+                    // 查询所有子级门店
+                    Long[] values = iEptStoreService.parents(user).values().toArray(Long[]::new);
+                    if (values.length == 0) return;
+
+                    Field params = Arrays.stream(declaredFields).filter(t -> t.getName().equals("params")).findFirst().orElse(null);
+                    if (params == null) return;
+                    params.setAccessible(true);
+
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> object = (Map<String, Object>) params.get(args[0]);
+                    object.put("children", values);
+                    params.set(args[0], object);
+                }
                 return;
             }
         }

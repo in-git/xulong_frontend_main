@@ -170,6 +170,8 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
+        iEptGoodsService.permission(vo.getGoodsId());
+
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomI18nException();
         }
@@ -197,6 +199,8 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:remove')")
     @DeleteMapping("/{goodsIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] goodsIds) {
+        iEptGoodsService.permissions(goodsIds);
+
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
             throw new CustomI18nException();
         }

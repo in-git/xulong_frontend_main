@@ -72,28 +72,44 @@
                 and (goods_name like concat('%', #{ew.keyword},'%') or bar_code like concat('%', #{ew.keyword},'%') or
                 department like concat('%', #{ew.keyword},'%') or category like concat('%', #{ew.keyword},'%'))
             </if>
-            <if test="ew.deptId != null">
-                <choose>
-                    <!-- 本门店 -->
-                    <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
-                        and dept_id = #{ew.deptId}
-                    </when>
-                    <!-- 直属子门店 -->
-                    <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
-                        and dept_id in (select id from ept_store where parent_id = #{ew.deptId})
-                    </when>
-                    <!-- 本门店及直属 -->
-                    <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
-                        and (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
-                        #{ew.deptId}))
-                    </when>
-                    <!-- 所有 -->
-                    <otherwise>
-                        and (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
-                        #{ew.deptId}))
-                    </otherwise>
-                </choose>
-            </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = NULL
+                </when>
+                <otherwise>
+                    and (
+                    <choose>
+                        <!-- 本门店 -->
+                        <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                            dept_id = #{ew.deptId}
+                        </when>
+                        <!-- 直属子门店 -->
+                        <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
+                            dept_id in (select id from ept_store where parent_id = #{ew.deptId})
+                        </when>
+                        <!-- 本门店及直属 -->
+                        <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
+                            (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
+                            #{ew.deptId}))
+                        </when>
+                        <!-- 所有 -->
+                        <otherwise>
+                            (dept_id = #{ew.deptId}
+                            <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
+                                or dept_id in
+                                <foreach item="item" index="index" collection="ew.params.children" open="("
+                                         separator=","
+                                         close=")">
+                                    #{item}
+                                </foreach>
+                            </if>
+                            )
+                        </otherwise>
+                    </choose>
+                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and genre = '2'))
+                </otherwise>
+            </choose>
+
             <if test="ew.params.modify_time != null">
                 and (IFNULL(update_time,create_time) &gt;= #{ew.params.modify_time})
             </if>

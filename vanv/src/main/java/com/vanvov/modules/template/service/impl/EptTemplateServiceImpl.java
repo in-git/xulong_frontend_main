@@ -49,7 +49,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
      *
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public IPage<EptTemplateVo> mListPage(EptTemplateVo vo) {
         IPage<EptTemplateVo> page = new Page<>();
@@ -65,7 +65,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     /**
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public List<EptTemplateVo> mList(EptTemplateVo vo) {
         if (vo == null) new EptTemplateVo();

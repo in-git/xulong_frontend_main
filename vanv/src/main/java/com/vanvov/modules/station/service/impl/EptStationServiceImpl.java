@@ -46,7 +46,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
      *
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public IPage<EptStationVo> mListPage(EptStationVo vo) {
         IPage<EptStationVo> page = new Page<>();
@@ -62,7 +62,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     /**
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public List<EptStationVo> mList(EptStationVo vo) {
         if (vo == null) new EptStationVo();

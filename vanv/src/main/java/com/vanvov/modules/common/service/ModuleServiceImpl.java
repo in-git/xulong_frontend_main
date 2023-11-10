@@ -443,7 +443,6 @@ public class ModuleServiceImpl implements IModuleService {
             log.info("[QUEUE] 没有相关的商品 {}", tags);
             return new HashMap<>();
         }
-
         return goods.parallelStream().collect(Collectors.toMap(EptGoods::getGoodsId, eptGoods -> {
             Map<String, Object> obj = goodsUtils.refGoods(eptGoods);
 
@@ -523,7 +522,7 @@ public class ModuleServiceImpl implements IModuleService {
         EptCanvas stage = jo.getStage();
         String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
         final Color bgColor = ImageUtils.str2color(bg);
-        // 渲染颜色模式
+        // 渲染颜色模式(0：单色 1：全彩)
         boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
         // 有效组件
         Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));

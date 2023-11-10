@@ -8,9 +8,11 @@ import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapp
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -59,6 +61,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsCategoryService iEptGoodsCategoryService;
 
     private final IModuleService iModuleService;
+
+    private final TokenService tokenService;
+
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
         if (iPage == null || iPage.getRecords() == null || iPage.getRecords().isEmpty()) return new Page<>();
@@ -114,7 +119,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      *
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public IPage<EptGoodsVo> mListPage(EptGoodsVo vo) {
         IPage<EptGoodsVo> page = new Page<>();
@@ -130,7 +135,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     /**
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public List<EptGoodsVo> mList(EptGoodsVo vo) {
         if (vo == null) new EptGoodsVo();
@@ -405,5 +410,35 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         res.put("msg", strings);
         res.put("suc", voList);
         return res;
+    }
+
+    @Override
+    public void permission(Long id) {
+        LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
+        if (!user.hasAnyRole("admin", "common", "manager")) {
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, id).ne(EptGoods::getGenre, "0");
+            EptGoods goods = getById(wrapper);
+            if (goods != null && (goods.getDeptId().equals(user.getUser().getDeptId()))) {
+                throw new CustomI18nException("goods.no.permission", goods.getGoodsName());
+            }
+        }
+    }
+
+    @Override
+    public void permissions(Long[] id) {
+        LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
+        if (!user.hasAnyRole("admin", "common", "manager")) {
+            Long deptId = user.getUser().getDeptId();
+
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName)
+                    .ne(EptGoods::getGenre, "0").eq(id.length == 1, EptGoods::getGoodsId, id[0])
+                    .in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
+            Set<String> strings = list(wrapper).stream().filter(t -> t.getDeptId().equals(deptId)).map(EptGoods::getGoodsName).collect(Collectors.toSet());
+            if (!strings.isEmpty()) {
+                throw new CustomI18nException("goods.no.permission", strings);
+            }
+        }
     }
 }

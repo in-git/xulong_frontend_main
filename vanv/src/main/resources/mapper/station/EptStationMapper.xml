@@ -61,8 +61,15 @@
                     </when>
                     <!-- 所有 -->
                     <otherwise>
-                        and (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
-                        #{ew.deptId}))
+                        and (dept_id = #{ew.deptId}
+                        <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
+                            or dept_id in
+                            <foreach item="item" index="index" collection="ew.params.children" open="(" separator=","
+                                     close=")">
+                                #{item}
+                            </foreach>
+                        </if>
+                        )
                     </otherwise>
                 </choose>
             </if>

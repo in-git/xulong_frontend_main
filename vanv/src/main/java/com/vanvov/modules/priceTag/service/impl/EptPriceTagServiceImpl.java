@@ -74,7 +74,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      *
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public IPage<EptPriceTagVo> mListPage(EptPriceTagVo vo) {
         IPage<EptPriceTagVo> page = new Page<>();
@@ -90,7 +90,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * @param vo 查询条件
      */
-    @GenParamValue
+    @GenParamValue(children = true)
     @Override
     public List<EptPriceTagVo> mList(EptPriceTagVo vo) {
         if (vo == null) new EptPriceTagVo();
@@ -133,11 +133,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             throw new CustomI18nException("tag.template.bind.failed", tag.getTagCode());
         }
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
-                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
-                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
-                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
-                .eq(EptPriceTag::getTagId, vo.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
 
         if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
@@ -154,11 +150,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (serializable == null) return 0;
         if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true)) {
             // 解除商品绑定
-            RefUtils.refObject(this, EptPriceTag::getGoodsId, null, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getGoodsId, 0L, EptPriceTag::getTagId, serializable);
             // 解除模版绑定
-            RefUtils.refObject(this, EptPriceTag::getTemplateId, null, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getTemplateId, 0L, EptPriceTag::getTagId, serializable);
             // 解除基站绑定
-            RefUtils.refObject(this, EptPriceTag::getStationId, null, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getStationId, 0L, EptPriceTag::getTagId, serializable);
             return serializable.length;
         }
         return 0;
@@ -338,6 +334,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         List<JSONObject> objects = new ArrayList<>();
         List<EptPriceTag> tagList = new ArrayList<>();
         for (String string : strings) {
+
             JSONObject object = new JSONObject();
             object.put("index", index++);
 
@@ -412,6 +409,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             tag.setStoreNo(No);
             return tag;
         })/*.filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> StringUtils.isNotBlank(t.getStoreNo()))*/.collect(Collectors.toList());
+
         // 管理员类型
         final boolean hasAnyRole = user.hasAnyRole("admin", "common", "manager");
         // 允许操作的门店
@@ -434,10 +432,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         int index = 2, unAuths = 0, unknown = 0;
         List<JSONObject> objects = new ArrayList<>();
         for (DomainShift t : maps) {
-            index++;
 
             JSONObject object = new JSONObject();
-            object.put("index", index);
+            object.put("index", index++);
 
             if (StringUtils.isBlank(t.getStoreNo())) {
                 if (!hasAnyRole) {
