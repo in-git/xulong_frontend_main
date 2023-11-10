@@ -352,6 +352,7 @@
     selectedKeys,
     tableData,
     showForm,
+    stationList,
   } from './form';
   import { conditionOptions, scopeOptions } from './options';
 
@@ -402,8 +403,6 @@
   const mode = ref(true);
 
   const ratioList = ref<Array<SelectOption>>([]);
-
-  const stationList = ref<Array<SelectOption>>([]);
 
   const query = ref<IQueryParams>({
     ...queryObject,

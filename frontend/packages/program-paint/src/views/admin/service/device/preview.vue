@@ -4,14 +4,23 @@
       <a-card hoverable>
         <div class="flex justify-between">
           <span>{{ t['预览'] }}</span>
-          <a-button
-            :loading="loading"
-            size="small"
-            type="primary"
-            @click="save"
-          >
-            {{ t['下发'] }}
-          </a-button>
+          <div class="flex">
+            <a-select
+              v-model="stationId"
+              size="mini"
+              :options="stationList"
+              style="width: 160px"
+              placeholder="请选择基站"
+            ></a-select>
+            <a-button
+              :loading="loading"
+              size="small"
+              type="primary"
+              @click="save"
+            >
+              {{ t['下发'] }}
+            </a-button>
+          </div>
         </div>
       </a-card>
     </div>
@@ -25,9 +34,11 @@
   import { Message } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
   import { form } from './form';
+  import { stationList } from '../priceTag/form';
 
   const loading = ref(false);
   const t = translate('绑定下发');
+  const stationId = ref('');
 
   const scale = ref(1);
   const image = computed(() => {
@@ -47,8 +58,15 @@
    * */
   const save = () => {
     loading.value = true;
+
+    const { tagId, templateId, goodsId } = form.value;
     try {
-      saveAndSend(form.value).then((res) => {
+      saveAndSend({
+        tagId,
+        templateId,
+        goodsId,
+        stationId: stationId.value,
+      }).then((res) => {
         if (res.code === 200) {
           Message.success(res.msg);
         }
