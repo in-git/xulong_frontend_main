@@ -46,7 +46,6 @@
   import { ref } from 'vue';
 
   import { useUploadFile } from '@/utils/file';
-  import { getResult } from '@/utils/form';
   import translate from '@/hook/useTranslate';
   import { getUserInfo } from '@/store/modules/user/utils';
   import { showExcel } from './bus';
@@ -65,6 +64,14 @@
     return !!userInfo.admin;
   };
   const t = translate('系统主页');
+  const getResult = (result: any) => {
+    if (result.code === 200) {
+      const { suc, unknown } = result.data;
+      Message.info(`成功${suc},失败:${unknown}`);
+    } else {
+      Message.warning(result.msg);
+    }
+  };
   const current = ref();
   const list: Types[] = [
     {
@@ -83,7 +90,7 @@
           '/priceTag/priceTag/warehouse/xlsx',
           '0'
         );
-        getResult(result.data, null, null);
+        getResult(result.data);
       },
       auth: getAuth(),
     },
@@ -99,7 +106,7 @@
       async upload() {
         const file = await useUploadFile('.xls,.xlsx');
         const result = await updateFile(file, '/priceTag/priceTag/xlsx', '1');
-        getResult(result.data, null, null);
+        getResult(result.data);
       },
       auth: true,
     },
@@ -115,7 +122,7 @@
       async upload() {
         const file = await useUploadFile('.xls,.xlsx');
         const result = await updateFile(file, '/goods/goods/xlsx', '0');
-        getResult(result.data, null, null);
+        getResult(result.data);
       },
       auth: true,
     },
@@ -131,7 +138,7 @@
       async upload() {
         const file = await useUploadFile('.xls,.xlsx');
         const result = await updateFile(file, '/goods/goods/xlsx', '1');
-        getResult(result.data, null, null);
+        getResult(result.data);
       },
       auth: true,
     },
