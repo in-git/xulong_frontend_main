@@ -100,7 +100,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     @Override
     public int refModify(Long to, Long[] serializable) {
         if (serializable == null) return 0;
-        if (RefUtils.refObject(this, EptStation::getDeptId, to, EptStation::getStationId, serializable)) {
+        if (RefUtils.refObject(this, EptStation::getDeptId, to, EptStation::getStationId, serializable, true)) {
             // 解除价签绑定
             RefUtils.refObject(SpringUtils.getBean(IEptPriceTagService.class), EptPriceTag::getStationId, serializable);
             return serializable.length;

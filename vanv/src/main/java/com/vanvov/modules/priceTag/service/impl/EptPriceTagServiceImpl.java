@@ -145,7 +145,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public int refModify(Long to, Long[] serializable) {
         if (serializable == null) return 0;
-        if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable)) {
+        if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true)) {
             // 解除商品绑定
             RefUtils.refObject(this, EptPriceTag::getGoodsId, null, EptPriceTag::getTagId, serializable);
             // 解除模版绑定
@@ -405,7 +405,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             tag.setStoreNo(No);
             return tag;
         })/*.filter(t -> StringUtils.isNotBlank(t.getTagCode())).filter(t -> StringUtils.isNotBlank(t.getStoreNo()))*/.collect(Collectors.toList());
-
+        // 管理员类型
+        final boolean hasAnyRole = user.hasAnyRole("admin", "common", "manager");
         // 允许操作的门店
         Map<String, Long> parents = iEptStoreService.parents(user);
         Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
@@ -414,9 +415,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, Long> tMap = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
         // 标签归属
         Map<String, String> tDept = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> {
+            // 入库状态
             if (t.getDeptId() == null) return "Y";
             String string = tParents.get(t.getDeptId());
-            return string == null ? "" : string;
+            return string == null ? (hasAnyRole ? "Y" : "") : string;
         }, (v1, v2) -> v1));
 
         // 转移列表
@@ -431,9 +433,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             object.put("index", index);
 
             if (StringUtils.isBlank(t.getStoreNo())) {
-                object.put("msg", MessageUtils.message(locale, "shift.storeNo.null"));
-                objects.add(object);
-                continue;
+                if (!hasAnyRole) {
+                    object.put("msg", MessageUtils.message(locale, "shift.storeNo.null"));
+                    objects.add(object);
+                    continue;
+                }
+                // 设置为入库
+                t.setStoreNo("Y");
             }
 
             if (StringUtils.isBlank(t.getTagCode())) {
