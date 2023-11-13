@@ -39,7 +39,7 @@
         from ept_station
         <where>
             <if test="ew.stationName != null  and ew.stationName != ''">
-                and station_name like concat('%', #{ew.stationName}, '%')
+                and instr(station_name,#{ew.stationName}) > 0
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}

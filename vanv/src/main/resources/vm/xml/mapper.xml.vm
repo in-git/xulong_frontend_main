@@ -54,7 +54,7 @@
                         </if>
                     #elseif($queryType == "LIKE")
                         <if test="$javaField != null #if($javaType == 'String' ) and $javaField.trim() != ''#end">
-                            and $columnName like concat('%', #{$javaField}, '%')
+                            and instr($columnName,#{$javaField}) > 0
                         </if>
                     #elseif($queryType == "BETWEEN")
                         <if test="ew.params.begin$AttrName != null and ew.params.begin$AttrName != ''">

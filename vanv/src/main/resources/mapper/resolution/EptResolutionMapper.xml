@@ -28,7 +28,7 @@
         from ept_resolution
         <where>
             <if test="ew.description != null  and ew.description != ''">
-                and description like concat('%', #{ew.description}, '%')
+                and instr(description,#{ew.description}) > 0
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

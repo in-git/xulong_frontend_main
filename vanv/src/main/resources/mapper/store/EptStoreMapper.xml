@@ -37,11 +37,11 @@
             </if>
 
             <if test="ew.storeName != null  and ew.storeName != ''">
-                and store_name like concat('%', #{ew.storeName}, '%')
+                and instr(store_name, #{ew.storeName}) > 0
             </if>
 
             <if test="ew.storeManager != null  and ew.storeManager != ''">
-                and store_manager like concat('%', #{ew.storeManager}, '%')
+                and instr(store_manager,#{ew.storeManager}) > 0
             </if>
         </where>
         <if test="ew.orderByColumn!=null">

@@ -27,7 +27,7 @@
         from ept_jobs
         <where>
             <if test="ew.name != null  and ew.name != ''">
-                and name like concat('%', #{ew.name}, '%')
+                and instr(name,#{ew.name}) > 0
             </if>
             <if test="ew.type != null  and ew.type != ''">
                 and type = #{ew.type}

@@ -57,7 +57,7 @@
         from ept_goods
         <where>
             <if test="ew.goodsName != null  and ew.goodsName != ''">
-                and goods_name like concat('%', #{ew.goodsName}, '%')
+                and instr(goods_name,#{ew.goodsName}) > 0
             </if>
             <if test="ew.barCode != null  and ew.barCode != ''">
                 and bar_code = #{ew.barCode}
@@ -69,8 +69,8 @@
                 and genre = #{ew.genre}
             </if>
             <if test="ew.keyword != null and ew.keyword !=''">
-                and (goods_name like concat('%', #{ew.keyword},'%') or bar_code like concat('%', #{ew.keyword},'%') or
-                department like concat('%', #{ew.keyword},'%') or category like concat('%', #{ew.keyword},'%'))
+                and (instr(goods_name,#{ew.keyword}) > 0 or instr(bar_code,#{ew.keyword}) > 0 or
+                instr(department,#{ew.keyword}) > 0 or instr(category,#{ew.keyword}) > 0)
             </if>
             <choose>
                 <when test="ew.deptId == null">

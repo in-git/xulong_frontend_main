@@ -20,7 +20,7 @@
         from ept_fonts
         <where>
             <if test="ew.name != null  and ew.name != ''">
-                and name like concat('%', #{ew.name}, '%')
+                and instr(name,#{ew.name}) > 0
             </if>
             <if test="ew.path != null  and ew.path != ''">
                 and path = #{ew.path}

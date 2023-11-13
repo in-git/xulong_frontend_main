@@ -64,6 +64,8 @@
         dept_id
     </sql>
 
+    <!-- 数据范围 -->
+
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
@@ -79,47 +81,50 @@
                         and (
                         <trim prefixOverrides="or">
                             <!-- 商品名称 -->
-                            <if test="ew.mType.contains('0'.toString())">
+                            <if test="ew.mType.contains('0'.toString()) or ew.mType.contains('5'.toString())">
                                 or goods_id in(select goods_id
                                 from ept_goods
-                                where goods_name like concat('%', #{ew.keyword}, '%'))
+                                <where>
+                                    <if test="ew.mType.contains('0'.toString())">
+                                        instr(goods_name,#{ew.keyword}) > 0
+                                    </if>
+                                    <if test="ew.mType.contains('5'.toString())">
+                                        or bar_code = #{ew.keyword}
+                                    </if>
+                                </where>
+                                )
                             </if>
                             <!-- 模版名称 -->
                             <if test="ew.mType.contains('1'.toString())">
                                 or template_id in(select template_id
                                 from ept_template
-                                where template_name like concat('%', #{ew.keyword}, '%'))
+                                where instr(template_name,#{ew.keyword}) > 0)
                             </if>
                             <!-- 基站名称 -->
                             <if test="ew.mType.contains('2'.toString())">
                                 or station_id in(select station_id
                                 from ept_station
-                                where station_name like concat('%', #{ew.keyword}, '%'))
+                                where instr(station_name,#{ew.keyword}) > 0)
                             </if>
                             <if test="ew.mType.contains('3'.toString())">
-                                or tag_code like concat('%', #{ew.keyword}, '%')
+                                or substring(tag_code,instr(tag_code,#{ew.keyword})) = #{ew.keyword}
                             </if>
                             <if test="ew.mType.contains('4'.toString())">
-                                or location like concat('%', #{ew.keyword}, '%')
-                            </if>
-                            <if test="ew.mType.contains('5'.toString())">
-                                or goods_id in(select goods_id
-                                from ept_goods
-                                where bar_code = #{ew.keyword})
+                                or instr(location,#{ew.keyword}) > 0
                             </if>
                         </trim>
                         )
                     </when>
                     <otherwise>
-                        and tag_code like concat('%', #{ew.keyword}, '%')
+                        and substring(tag_code,instr(tag_code,#{ew.keyword})) = #{ew.keyword}
                     </otherwise>
                 </choose>
             </if>
             <if test="ew.tagCode != null  and ew.tagCode != ''">
-                and tag_code like concat('%', #{ew.tagCode}, '%')
+                and substring(tag_code,instr(tag_code,#{ew.tagCode})) = #{ew.tagCode}
             </if>
             <if test="ew.location !=null and ew.location != ''">
-                and location like concat('%', #{ew.location}, '%')
+                and instr(location,#{ew.location}) > 0
             </if>
             <if test="ew.resolutionId != null ">
                 and resolution_id = #{ew.resolutionId}

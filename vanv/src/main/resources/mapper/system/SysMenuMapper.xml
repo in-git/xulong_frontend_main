@@ -35,7 +35,7 @@
         from sys_menu
         <where>
             <if test="ew.menuName != null and ew.menuName != ''">
-                and menu_name like concat('%', #{ew.menuName}, '%')
+                and instr(menu_name,#{ew.menuName}) > 0
             </if>
             <if test="ew.visible != null and ew.visible != ''">
                 and visible = #{ew.visible}

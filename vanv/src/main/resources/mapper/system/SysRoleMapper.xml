@@ -29,10 +29,10 @@
         from sys_role
         <where>
             <if test="ew.roleName != null and ew.roleName != ''">
-                and role_name like concat('%', #{ew.roleName}, '%')
+                and instr(role_name,#{ew.roleName}) > 0
             </if>
             <if test="ew.roleKey != null and ew.roleKey != ''">
-                and role_key like concat('%', #{ew.roleKey}, '%')
+                and instr(role_key,#{ew.roleKey}) > 0
             </if>
             <if test="ew.status != null and ew.status != ''">
                 and status = #{ew.status}
