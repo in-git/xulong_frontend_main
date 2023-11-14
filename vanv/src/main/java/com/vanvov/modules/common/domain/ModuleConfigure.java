@@ -4,6 +4,7 @@ import com.vanvov.common.enums.TriggerType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +23,10 @@ public class ModuleConfigure {
      * 触发类型
      */
     private TriggerType trigger;
+    /**
+     * 分组标识
+     */
+    private String batchName;
     /**
      * 变价 (0还原 1变价)
      */
@@ -45,5 +50,6 @@ public class ModuleConfigure {
 
     public ModuleConfigure(TriggerType trigger) {
         this.trigger = trigger;
+        this.batchName = RandomStringUtils.randomAlphabetic(20).toLowerCase();
     }
 }

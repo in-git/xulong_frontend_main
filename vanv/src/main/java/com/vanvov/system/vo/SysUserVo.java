@@ -88,6 +88,11 @@ public class SysUserVo extends PramsVo implements Serializable {
     private String lang;
 
     /**
+     * 时区
+     */
+    private String timezone;
+
+    /**
      * 密码
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

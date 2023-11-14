@@ -8,8 +8,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
@@ -121,9 +124,12 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     @Override
     public int reissue(Integer time) {
+        TokenService tokenService = SpringUtils.getBean(TokenService.class);
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+
         LocalDateTime dateTime = LocalDateTime.now().minusMinutes(time);
         LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT).ge(EptSendQueue::getSendTime, dateTime);
+        wrapper.eq(EptSendQueue::getDeptId, loginUser.getUser().getDeptId()).eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT).ge(EptSendQueue::getSendTime, dateTime);
         return reissue(wrapper);
     }
 

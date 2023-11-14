@@ -104,7 +104,7 @@ public class EptSendQueueController {
     @ApiOperation("删除下发队列")
     @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
     @DeleteMapping("/{queueIds}")
-    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] queueIds) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable("queueIds") Long[] queueIds) {
         if (!iEptSendQueueService.removeByIds(Arrays.asList(queueIds))) {
             throw new CustomI18nException();
         }
@@ -117,8 +117,33 @@ public class EptSendQueueController {
     @SuccessHandle
     @ApiOperation("重新下发数据")
     @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
-    @PutMapping("/reissue/{queueId}")
-    public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable Long queueId) {
-        return iEptSendQueueService.reissue(queueId);
+    @RequestMapping(value = "/reissue/{queueIds}", method = {RequestMethod.GET, RequestMethod.PUT})
+    public Object reissue(@NotEmpty(message = "form.input.key.empty") @PathVariable("queueIds") Long[] queueIds) {
+        return iEptSendQueueService.reissue(queueIds);
     }
+
+    @SuccessHandle
+    @ApiOperation("重写下发N分钟以内的数据")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
+    @GetMapping("/reissue/min/{value}")
+    public Object mReissue(@PathVariable("value") Integer value) {
+        return iEptSendQueueService.reissue(value);
+    }
+
+    @SuccessHandle
+    @ApiOperation("重写下发N小时以内的数据")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
+    @GetMapping("/reissue/hour/{value}")
+    public Object hReissue(@PathVariable("value") Integer value) {
+        return iEptSendQueueService.reissue(value * 60);
+    }
+
+    @SuccessHandle
+    @ApiOperation("重写下发N天以内的数据")
+    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
+    @GetMapping("/reissue/day/{value}")
+    public Object dReissue(@PathVariable("value") Integer value) {
+        return iEptSendQueueService.reissue(value * 60 * 24);
+    }
+
 }

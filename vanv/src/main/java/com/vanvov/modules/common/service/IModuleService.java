@@ -46,9 +46,10 @@ public interface IModuleService {
      * @param t           价签信息
      * @param goods       绑定的商品
      * @param triggerType 类型 0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发
+     * @param batchName   下发批次
      * @param photo       下发图片
      */
-    void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo);
+    void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String batchName, String photo);
 
     /**
      * 替换商品属性

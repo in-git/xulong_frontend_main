@@ -24,9 +24,7 @@ import java.util.Date;
 @NoArgsConstructor
 @TableName("ept_send_queue")
 public class EptSendQueue implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
 
     /**
      * Id
@@ -73,6 +71,11 @@ public class EptSendQueue implements Serializable {
      * 次数
      */
     private Integer times;
+
+    /**
+     * 下发批次
+     */
+    private String batchName;
 
     /**
      * 完成时间

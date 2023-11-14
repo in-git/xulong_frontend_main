@@ -335,4 +335,26 @@ public class EptSysController {
         }
         return update;
     }
+
+    /**
+     * 设置用户时区
+     *
+     * @param param 时区
+     */
+    @SuccessHandle
+    @GetMapping("timezone/{param}")
+    public Object setUserTimezone(@PathVariable("param") String param) {
+        String timezone = Optional.ofNullable(param).orElse("");
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        SysUser user = loginUser.getUser();
+        LambdaUpdateChainWrapper<SysUser> wrapper = iSysUserService.lambdaUpdate().set(SysUser::getTimezone, timezone).eq(SysUser::getUserId, user.getUserId());
+        boolean update = wrapper.update();
+        if (update) {
+            user.setTimezone(timezone);
+            loginUser.setUser(user);
+
+            tokenService.refreshToken(loginUser);
+        }
+        return update;
+    }
 }

@@ -67,6 +67,11 @@ public class SysUser implements Serializable {
     private String lang;
 
     /**
+     * 时区
+     */
+    private String timezone;
+
+    /**
      * 密码
      */
     private String password;

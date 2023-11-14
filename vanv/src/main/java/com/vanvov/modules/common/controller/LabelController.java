@@ -130,18 +130,24 @@ public class LabelController {
                 } else {
                     bgHeight = attr.getY();
                 }
-                // 读取图片
-                BufferedImage image = ImageIO.read(new URL(baseUrl + iUrl));
-                BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
-                for (int i = 0; i < cache.getWidth(); i++) {
-                    for (int j = 0; j < cache.getHeight(); j++) {
-                        int rgb = image.getRGB(i, j + offsetY);
-                        cache.setRGB(i, j, rgb);
+
+                if (height > 0) {
+                    // 读取图片
+                    BufferedImage image = ImageIO.read(new URL(baseUrl + iUrl));
+                    BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
+                    for (int i = 0; i < cache.getWidth(); i++) {
+                        for (int j = 0; j < cache.getHeight(); j++) {
+                            int rgb = image.getRGB(i, j + offsetY);
+                            cache.setRGB(i, j, rgb);
+                        }
                     }
+                    iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
+                    pictureName = "NEW_" + pictureName;
+                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
+                } else {
+                    iUrl = "#";
                 }
-                iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
-                pictureName = "NEW_" + pictureName;
-                ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
+
                 // 视频地址
                 String vUrl = attr.getImg();
                 if (StringUtils.isNotBlank(vUrl)) {
@@ -179,7 +185,7 @@ public class LabelController {
             picture.put("Height", bgHeight);
 
 
-            picture.put("PictureUrl", StrUtils.preUrlReplace(baseUrl, iUrl));
+            picture.put("PictureUrl", "#".equals(iUrl) ? "#" : StrUtils.preUrlReplace(baseUrl, iUrl));
             picture.put("PictureName", pictureName);
             picture.put("PictureMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl)));
             data.put("LabelPicture", picture);

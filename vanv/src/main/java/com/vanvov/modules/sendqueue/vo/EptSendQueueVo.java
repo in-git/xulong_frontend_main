@@ -120,6 +120,12 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     private Integer times;
 
     /**
+     * 下发批次
+     */
+    @FieldExecuteAttr(value = 1)
+    private String batchName;
+
+    /**
      * 价签尺寸
      */
     @FieldExecuteAttr(value = 1)

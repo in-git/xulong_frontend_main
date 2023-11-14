@@ -126,7 +126,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param photo 下发图片
      */
     @Override
-    public void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String photo) {
+    public void rQueue(EptPriceTag t, Map<String, Object> goods, TriggerType triggerType, String batchName, String photo) {
         // 更新价签
         if (/*true || */priceTagMapper.updateById(t) == 0) {
             log.error("TEMPLATE RENDER: [{}] 更新失败", t.getTagCode());
@@ -163,6 +163,10 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setSendTime(new Date());
         // 下发类型
         queue.setTriggerType(triggerType);
+        // 下发次数
+        queue.setTimes(1);
+        // 下发批次
+        queue.setBatchName(batchName);
 
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
@@ -574,7 +578,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
                 log.info("{} => {} MIX_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, configure.getTrigger(), builder.toString());
+                rQueue(t, obj, configure.getTrigger(), configure.getBatchName(), builder.toString());
             });
         } else {
             // 缓存相同的渲染结果
@@ -604,7 +608,7 @@ public class ModuleServiceImpl implements IModuleService {
                 t.setNLast(nLast < 10 ? nLast : 1);
                 t.setImgSrc(imgSrc);
                 log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, configure.getTrigger(), null);
+                rQueue(t, obj, configure.getTrigger(), configure.getBatchName(), null);
             });
         }
         log.info("{} => {} T渲染耗时:{}ms", jo.getStage().getName(), tags.size(), (System.currentTimeMillis() - sec));
