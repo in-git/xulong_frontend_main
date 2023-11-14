@@ -31,6 +31,7 @@ export interface Goods {
   productionDate: string;
   warehouse: string;
   freightSpace: string;
+  scope: number;
 }
 
 export interface GoodsCategory {

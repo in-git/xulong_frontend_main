@@ -5,6 +5,19 @@
         <a-button type="primary" size="mini" @click="openModal">
           {{ tc['新增'] }}
         </a-button>
+        <div class="flex align-center">
+          <a-select
+            v-model="query.scope"
+            placeholder="请选择"
+            style="width: 120px"
+            :options="scopeOptions"
+            size="mini"
+          >
+          </a-select>
+          <a-button size="mini" @click="getList">
+            <IconRefresh />
+          </a-button>
+        </div>
       </div>
       <div>
         <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
@@ -50,7 +63,7 @@
     </a-table>
 
     <a-modal
-      v-model:visible="form.model"
+      v-model:visible="showStation"
       :draggable="true"
       :title="t['操作']"
       :footer="false"
@@ -169,13 +182,20 @@
   import useTableConfig from '@/hook/useTableConfig';
   import { onMounted, ref } from 'vue';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { getResult, resetForm } from '@/utils/form';
+  import { getResult } from '@/utils/form';
   import { NewStation, Station } from '@/api/service/station/types';
   import { isOnline } from '@/data/system/status';
   import { useUploadFile } from '@/utils/file';
   import { updateFile } from '@/api/service/utils';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { columns, form, newStationColumns } from './form';
+  import { scopeOptions } from '@/data/system/selection';
+  import {
+    columns,
+    form,
+    newStationColumns,
+    showStation,
+    resetForm,
+  } from './form';
   import InDelete from '../../components/InDelete.vue';
 
   const watchColumn = useTranslateTable('基站管理', columns);
@@ -185,10 +205,15 @@
   const IPData = ['192.168.0.164'];
   const MacData = ['46:90:52:5D:32:1E'];
   const newStationList = ref<Array<NewStation>>();
-  const query = ref<IQueryParams>({
+
+  const queryObject = {
     pageNum: 1,
     total: 0,
     pageSize: 10,
+    scope: 3,
+  };
+  const query = ref<IQueryParams>({
+    ...queryObject,
   });
   const updateOptions = [
     {
@@ -216,6 +241,7 @@
       pageSize: query.value.pageSize,
       orderByColumn: 'create_time',
       isAsc: 'desc',
+      scope: query.value.scope,
     }).then((res) => {
       tableData.value = res.rows;
       query.value.total = res.total;
@@ -228,8 +254,8 @@
   const editItem = (item: Station) => {
     form.value = {
       ...item,
-      model: true,
     };
+    showStation.value = true;
   };
   /**
    * 注释:提交校验
@@ -246,10 +272,10 @@
   };
 
   const openModal = () => {
-    resetForm(form.value);
-    form.value.model = true;
+    resetForm();
+    showStation.value = true;
   };
-  const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
+  const { rowSelection, selectedKeys, comTableConfig } =
     useTableConfig(columns);
 
   function pageChange(index: number) {

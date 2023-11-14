@@ -1,7 +1,7 @@
 import { ITemplate } from '@/api/service/template/types';
 import { ref } from 'vue';
 
-export const form = ref<ITemplate>({
+const formObject: ITemplate = {
   templateId: '',
   templateName: '',
   resolutionId: '',
@@ -22,29 +22,13 @@ export const form = ref<ITemplate>({
   resolutionDesc: '',
   resolutionWidth: 0,
   resolutionHeight: 0,
+};
+export const form = ref<ITemplate>({
+  ...formObject,
 });
 export function resetForm() {
   form.value = {
-    templateId: '',
-    templateName: '',
-    resolutionId: '',
-    templateColor: '',
-    templateData: null,
-    imgSrc: '',
-    scale: 0,
-    deptId: '',
-    resolution: {
-      resolutionId: '',
-      width: 0,
-      height: 0,
-      description: '',
-      dpi: 0,
-      scale: 0,
-      toRotate: 0,
-    },
-    resolutionDesc: '',
-    resolutionWidth: 0,
-    resolutionHeight: 0,
+    ...formObject,
   };
 }
 export const orderList = [];

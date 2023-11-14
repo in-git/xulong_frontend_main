@@ -219,3 +219,17 @@ export const whiteSpaceList = ref([
     value: 'pre',
   },
 ]);
+export const scopeOptions = [
+  {
+    label: '本门店',
+    value: 0,
+  },
+  {
+    label: '子门店',
+    value: 1,
+  },
+  {
+    label: '所有',
+    value: 3,
+  },
+];

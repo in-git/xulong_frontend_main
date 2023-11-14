@@ -7,6 +7,13 @@
         </a-button>
       </div>
       <div class="flex gc-4">
+        <a-select
+          v-model="query.scope"
+          style="width: 120px"
+          :options="scopeOptions"
+          size="mini"
+        >
+        </a-select>
         <a-input-search
           v-model="query.templateName"
           size="mini"
@@ -151,6 +158,7 @@
   import { getResult } from '@/utils/form';
   // eslint-disable-next-line import/no-cycle
   import { useRouter } from 'vue-router';
+  import { scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
   import { form } from './form';
   import { columns } from './columns';
@@ -167,6 +175,7 @@
     total: 0,
     orderByColumn: 'template_id',
     isAsc: 'desc',
+    scope: 3,
   });
 
   const tableData = ref();

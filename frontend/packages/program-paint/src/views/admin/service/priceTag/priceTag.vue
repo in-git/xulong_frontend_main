@@ -327,7 +327,7 @@
   import { queryResolution } from '@/api/service/device/device';
   import { queryStation } from '@/api/service/station/station';
   import { getResult } from '@/utils/form';
-  import { deviceColorList } from '@/data/system/selection';
+  import { deviceColorList, scopeOptions } from '@/data/system/selection';
   import { getBindMode, isOnline } from '@/data/system/status';
   import { IQueryParams } from '@/interface/http/IAxios';
   import { camelToUnderline } from '@/utils/reg';
@@ -354,7 +354,7 @@
     showForm,
     stationList,
   } from './form';
-  import { conditionOptions, scopeOptions } from './options';
+  import { conditionOptions } from './options';
 
   const queryObject = {
     pageNum: 1,

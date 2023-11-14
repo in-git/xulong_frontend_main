@@ -2,6 +2,7 @@ import translate from '@/hook/useTranslate';
 
 const t = translate('价签管理');
 
+// eslint-disable-next-line import/prefer-default-export
 export const conditionOptions = [
   {
     label: t.value['商品名称'],
@@ -26,19 +27,5 @@ export const conditionOptions = [
   {
     label: t.value['条形码'],
     value: 5,
-  },
-];
-export const scopeOptions = [
-  {
-    label: '本门店',
-    value: 0,
-  },
-  {
-    label: '子门店',
-    value: 1,
-  },
-  {
-    label: '所有',
-    value: 3,
   },
 ];

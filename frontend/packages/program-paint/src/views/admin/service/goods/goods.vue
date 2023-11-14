@@ -34,6 +34,7 @@
         <a-button size="mini" @click="showColumnConfig = true">
           {{ t['列配置'] }}
         </a-button>
+
         <div class="relative">
           <a-dropdown-button size="mini" @click="showCategory = true">
             <div class="text-12">{{ t['分类'] }}</div>
@@ -64,6 +65,14 @@
 
           <Category></Category>
         </div>
+
+        <a-select
+          v-model="query.scope"
+          style="width: 120px"
+          :options="scopeOptions"
+          size="mini"
+        >
+        </a-select>
       </div>
 
       <div class="flex align-center gc-4">
@@ -94,7 +103,6 @@
       @search="search"
       @reset="resetQuery"
     />
-
     <a-table
       v-bind="comTableConfig"
       v-model:selectedKeys="selectedKeys"
@@ -197,6 +205,7 @@
   import { useEventBus } from '@vueuse/core';
   import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { queryField } from '@/api/service/field/field';
+  import { scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
   import ColumnConfig from './column-config/ColumnConfig.vue';
   import columns from './columns';
@@ -217,8 +226,8 @@
   const { selectedKeys } = useTableConfig([]);
   const tableData = ref([] as Array<Goods>);
   const showColumnConfig = ref(false);
-  // This corresponds to the search conditions.
-  const query = ref({
+
+  const queryObject = {
     pageNum: 1,
     pageSize: 20,
     total: 0,
@@ -233,6 +242,11 @@
     /* Exmaple: */
     retailPrice: '',
     category: '',
+    scope: 3,
+  };
+  // This corresponds to the search conditions.
+  const query = ref({
+    ...queryObject,
   });
 
   /*  */
@@ -444,17 +458,7 @@
   };
   const resetQuery = () => {
     query.value = {
-      pageNum: 1,
-      pageSize: 20,
-      total: 0,
-      orderByColumn: 'goods_id',
-      isAsc: 'desc',
-      /* Query bar code conditions */
-      barCode: '',
-      /* barcode ,department,product name */
-      keyword: '',
-      retailPrice: '',
-      category: '',
+      ...queryObject,
     };
     getList();
   };

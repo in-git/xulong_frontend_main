@@ -21,9 +21,10 @@ export const columns = [
     width: 150,
   },
 ];
-/* 表单元素 */
-export const form = ref<Station & { model: boolean }>({
-  model: false,
+
+export const showStation = ref(false);
+
+const formObject: Station = {
   stationId: '',
   stationNum: '',
   stationName: '',
@@ -35,9 +36,18 @@ export const form = ref<Station & { model: boolean }>({
   sendTimes: 0,
   createTime: '',
   retainSend: 0,
+};
+/* 表单元素 */
+export const form = ref<Station>({
+  ...formObject,
 });
 export const newStationColumns = [
   { title: '基站编码', dataIndex: 'stationNum' },
   { title: '基站IP', dataIndex: 'stationIp' },
   { title: '操作', dataIndex: 'option' },
 ];
+export const resetForm = () => {
+  form.value = {
+    ...formObject,
+  };
+};

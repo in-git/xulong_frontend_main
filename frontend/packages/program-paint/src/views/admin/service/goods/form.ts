@@ -33,6 +33,7 @@ export const form = ref<Goods & { modal: boolean }>({
   productionDate: '',
   warehouse: '',
   freightSpace: '',
+  scope: 3,
 });
 export const keywordOptions = [
   {
@@ -56,6 +57,18 @@ export const orderOptions = [
   {
     label: t.value['创建时间'],
     value: 'goods_id',
+  },
+];
+
+/* 查询范围 options 列表 */
+export const scopeOptions = [
+  {
+    label: '全部',
+    value: 1,
+  },
+  {
+    label: '本门店',
+    value: 1,
   },
 ];
 export const extendsFields = ref<any[]>([]);
