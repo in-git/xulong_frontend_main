@@ -106,7 +106,7 @@
                             )
                         </otherwise>
                     </choose>
-                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and genre = '2'))
+                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and genre = '1'))
                 </otherwise>
             </choose>
 

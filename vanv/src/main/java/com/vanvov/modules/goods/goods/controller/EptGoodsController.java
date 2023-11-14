@@ -170,7 +170,7 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
-        iEptGoodsService.permission(vo.getGoodsId());
+        iEptGoodsService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getGoodsId());
 
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomI18nException();
@@ -199,7 +199,7 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:remove')")
     @DeleteMapping("/{goodsIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] goodsIds) {
-        iEptGoodsService.permissions(goodsIds);
+        iEptGoodsService.permissions(tokenService.getLoginUser(ServletUtils.getRequest()), goodsIds);
 
         if (!iEptGoodsService.removeByIds(Arrays.asList(goodsIds))) {
             throw new CustomI18nException();
@@ -291,13 +291,27 @@ public class EptGoodsController {
      */
     @SuccessHandle(false)
     @PostMapping("xlsx")
-    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
-        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+    public Object parseTemplate(@NotNull MultipartFile file, String type) throws Exception {
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         if ("0".equals(type)) {
             return iEptGoodsService.goodsUpdate(sysUser, file.getBytes());
         } else {
             return iEptGoodsService.priceUpdate(sysUser, file.getBytes());
         }
+    }
+
+    @ApiOperation("一键共享/取消共享")
+    @SuccessHandle
+    @GetMapping("touchGenre/{type}")
+    public Object touchGenre(@PathVariable("type") String type) {
+        return iEptGoodsService.ounTouchGenre(tokenService.getLoginUser(ServletUtils.getRequest()), type);
+    }
+
+    @ApiOperation("选中商品共享/取消共享")
+    @SuccessHandle
+    @PostMapping("genre/{type}")
+    public Object genre(@RequestBody Long[] goodsIds, @PathVariable("type") String type) {
+        return iEptGoodsService.selectGenre(goodsIds, type);
     }
 
     @ApiOperation("商品数据批量新增")

@@ -3,6 +3,7 @@ package com.vanvov.modules.goods.goods.service.impl;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
@@ -12,7 +13,6 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -35,8 +35,10 @@ import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -61,9 +63,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsCategoryService iEptGoodsCategoryService;
 
     private final IModuleService iModuleService;
-
-    private final TokenService tokenService;
-
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
         if (iPage == null || iPage.getRecords() == null || iPage.getRecords().isEmpty()) return new Page<>();
@@ -413,32 +412,108 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public void permission(Long id) {
-        LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
-        if (!user.hasAnyRole("admin", "common", "manager")) {
+    public void permission(LoginUser loginUser, Long id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
             LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, id).ne(EptGoods::getGenre, "0");
+            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId).eq(EptGoods::getGoodsId, id);
             EptGoods goods = getOne(wrapper);
-            if (goods != null && (goods.getDeptId().equals(user.getUser().getDeptId()))) {
-                throw new CustomI18nException("goods.no.permission", goods.getGoodsName());
+            if (goods != null) {
+                SysUser sysUser = loginUser.getUser();
+                if (goods.getDeptId() == null || !(goods.getDeptId().equals(sysUser.getDeptId()))) {
+                    throw new CustomI18nException("goods.no.permission", goods.getGoodsName());
+                }
             }
         }
     }
 
     @Override
-    public void permissions(Long[] id) {
-        LoginUser user = tokenService.getLoginUser(ServletUtils.getRequest());
-        if (!user.hasAnyRole("admin", "common", "manager")) {
-            Long deptId = user.getUser().getDeptId();
-
+    public void permissions(LoginUser loginUser, Long[] id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            Long deptId = loginUser.getUser().getDeptId();
             LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName)
-                    .ne(EptGoods::getGenre, "0").eq(id.length == 1, EptGoods::getGoodsId, id[0])
+            // 共享商品
+            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId)
+                    .eq(id.length == 1, EptGoods::getGoodsId, id[0])
                     .in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
-            Set<String> strings = list(wrapper).stream().filter(t -> t.getDeptId().equals(deptId)).map(EptGoods::getGoodsName).collect(Collectors.toSet());
+
+            List<EptGoods> goodsList = list(wrapper);
+            Set<String> strings = goodsList.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptGoods::getGoodsName).collect(Collectors.toSet());
+
             if (!strings.isEmpty()) {
                 throw new CustomI18nException("goods.no.permission", strings);
             }
         }
+    }
+
+    /**
+     * 共享/取消共享
+     *
+     * @param uWrapper 商品属性更新
+     * @param wrapper  标签更新
+     */
+    @SneakyThrows
+    private int genre(LambdaUpdateWrapper<EptGoods> uWrapper, LambdaQueryWrapper<EptGoods> wrapper) {
+        uWrapper.set(EptGoods::getGenre, wrapper == null ? "1" : "0");
+        if (wrapper != null) {
+            wrapper.select(EptGoods::getGoodsId, EptGoods::getDeptId);
+
+            LambdaUpdateWrapper<EptPriceTag> priceTagWrapper = new LambdaUpdateWrapper<>();
+            priceTagWrapper.set(EptPriceTag::getGoodsId, null);
+            Map<Long, Set<Long>> tMap = new HashMap<>();
+
+            for (EptGoods goods : list(wrapper)) {
+                Long deptId = goods.getDeptId();
+                Set<Long> set;
+                if (tMap.containsKey(deptId)) {
+                    set = tMap.get(deptId);
+                } else {
+                    set = new HashSet<>();
+                }
+                set.add(goods.getGoodsId());
+                tMap.put(deptId, set);
+            }
+            for (Map.Entry<Long, Set<Long>> entry : tMap.entrySet()) {
+                Long key = entry.getKey();
+                Set<Long> value = entry.getValue();
+                if (value == null || value.isEmpty()) continue;
+                priceTagWrapper.or(t -> t.eq(EptPriceTag::getDeptId, key).in(EptPriceTag::getGoodsId, value));
+            }
+
+            IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
+            priceTagService.update(priceTagWrapper);
+        }
+        return baseMapper.update(null, uWrapper);
+    }
+
+    @SneakyThrows
+    @Override
+    public int selectGenre(Long[] id, String genre) {
+        if (id == null || id.length == 0) return 0;
+
+        LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
+        if ("1".equals(genre)) {
+            return genre(updateWrapper, null);
+        }
+
+        LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
+        return genre(updateWrapper, queryWrapper);
+    }
+
+    @SneakyThrows
+    @Override
+    public int ounTouchGenre(LoginUser loginUser, String genre) {
+        // 所在门店ID
+        Long deptId = loginUser.getUser().getDeptId();
+        LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.eq(EptGoods::getDeptId, deptId);
+        if ("1".equals(genre)) {
+            return genre(updateWrapper, null);
+        }
+
+        LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(EptGoods::getDeptId, deptId);
+        return genre(updateWrapper, queryWrapper);
     }
 }

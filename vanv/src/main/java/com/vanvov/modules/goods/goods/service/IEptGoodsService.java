@@ -1,5 +1,6 @@
 package com.vanvov.modules.goods.goods.service;
 
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -59,10 +60,23 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     /**
      * @param id 商品ID
      */
-    void permission(Long id);
+    void permission(LoginUser loginUser, Long id);
 
     /**
      * 无权限操作列表
      */
-    void permissions(Long[] id);
+    void permissions(LoginUser loginUser, Long[] id);
+
+    /**
+     * 商品共享属性切换
+     *
+     * @param id    商品ID
+     * @param genre 0:私有 1共享
+     */
+    int selectGenre(Long[] id, String genre);
+
+    /**
+     * 一键共享/取消共享
+     */
+    int ounTouchGenre(LoginUser loginUser, String genre);
 }
