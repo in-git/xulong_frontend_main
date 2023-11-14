@@ -418,7 +418,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (!user.hasAnyRole("admin", "common", "manager")) {
             LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, id).ne(EptGoods::getGenre, "0");
-            EptGoods goods = getById(wrapper);
+            EptGoods goods = getOne(wrapper);
             if (goods != null && (goods.getDeptId().equals(user.getUser().getDeptId()))) {
                 throw new CustomI18nException("goods.no.permission", goods.getGoodsName());
             }
