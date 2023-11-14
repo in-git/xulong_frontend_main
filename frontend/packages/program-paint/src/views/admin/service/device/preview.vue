@@ -44,6 +44,7 @@
   const image = computed(() => {
     return form.value.imgSrc;
   });
+
   const onWheel = (e: WheelEvent) => {
     if (e.deltaY > 0) {
       scale.value += 0.2;

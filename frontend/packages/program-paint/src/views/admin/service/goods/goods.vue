@@ -72,7 +72,18 @@
           :upload-array="uploadArray"
           url="/goods/goods/xlsx"
         />
-
+        <a-dropdown>
+          <a-button size="mini">共享</a-button>
+          <template #content>
+            <a-doption
+              v-for="(item, key) in shareOptions"
+              :key="key"
+              @click="item.action"
+            >
+              {{ item.title }}
+            </a-doption>
+          </template>
+        </a-dropdown>
         <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
     </div>
@@ -176,11 +187,13 @@
     downloadFile,
     getGoods,
     listGoods,
+    setGoodsIsPrivate,
+    setGoodsIsPrivateBatch,
   } from '@/api/service/goods/goods';
   import GlobleTableConfig from '@/views/admin/components/GlobleTableConfig.vue';
   import { Goods } from '@/api/service/goods/types';
   import translate from '@/hook/useTranslate';
-  import { resetForm } from '@/utils/form';
+  import { getResult, resetForm } from '@/utils/form';
   import { useEventBus } from '@vueuse/core';
   import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { queryField } from '@/api/service/field/field';
@@ -222,6 +235,37 @@
     category: '',
   });
 
+  /*  */
+  const shareOptions = [
+    {
+      title: '所有商品公开',
+      async action() {
+        const result = await setGoodsIsPrivate(1);
+        getResult(result, null, null);
+      },
+    },
+    {
+      title: '所有商品私有',
+      async action() {
+        const result = await setGoodsIsPrivate(0);
+        getResult(result, null, null);
+      },
+    },
+    {
+      title: '选中商品公开',
+      async action() {
+        const result = await setGoodsIsPrivateBatch(1, selectedKeys.value);
+        getResult(result, null, null);
+      },
+    },
+    {
+      title: '选中商品私有',
+      async action() {
+        const result = await setGoodsIsPrivateBatch(0, selectedKeys.value);
+        getResult(result, null, null);
+      },
+    },
+  ];
   async function getList() {
     tableLoading.value = true;
     const res = await listGoods({

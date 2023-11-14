@@ -79,3 +79,23 @@ export function goodsTemplate() {
 export const downloadFile = () => {
   return fileTemplate('/goods/goods/export');
 };
+
+/* 将所有商品设为私有或者共享 */
+export function setGoodsIsPrivate(isPrivate: 1 | 0) {
+  return http.request({
+    url: `/goods/goods/touchGenre/${isPrivate}`,
+    method: 'post',
+  });
+}
+
+/* 将选定的多个商品设为私有或者共享 */
+export function setGoodsIsPrivateBatch(
+  isPrivate: 1 | 0,
+  goodsIds: Array<string>
+) {
+  return http.request({
+    url: `/goods/goods/touchGenreBatch/${isPrivate}`,
+    method: 'post',
+    data: goodsIds,
+  });
+}
