@@ -84,7 +84,7 @@ export const downloadFile = () => {
 export function setGoodsIsPrivate(isPrivate: 1 | 0) {
   return http.request({
     url: `/goods/goods/touchGenre/${isPrivate}`,
-    method: 'post',
+    method: 'get',
   });
 }
 
@@ -94,7 +94,7 @@ export function setGoodsIsPrivateBatch(
   goodsIds: Array<string>
 ) {
   return http.request({
-    url: `/goods/goods/touchGenreBatch/${isPrivate}`,
+    url: `/goods/goods/genre/${isPrivate}`,
     method: 'post',
     data: goodsIds,
   });

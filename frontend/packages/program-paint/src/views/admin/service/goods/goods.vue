@@ -201,11 +201,12 @@
   import GlobleTableConfig from '@/views/admin/components/GlobleTableConfig.vue';
   import { Goods } from '@/api/service/goods/types';
   import translate from '@/hook/useTranslate';
-  import { getResult, resetForm } from '@/utils/form';
+  import { resetForm } from '@/utils/form';
   import { useEventBus } from '@vueuse/core';
   import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { queryField } from '@/api/service/field/field';
   import { scopeOptions } from '@/data/system/selection';
+  import { IResponse } from '@/interface/http/IAxios';
   import InDelete from '../../components/InDelete.vue';
   import ColumnConfig from './column-config/ColumnConfig.vue';
   import columns from './columns';
@@ -248,35 +249,39 @@
   const query = ref({
     ...queryObject,
   });
-
+  const getResult = (result: IResponse<any>) => {
+    if (result.code === 200) {
+      Message.success(result.msg);
+    }
+  };
   /*  */
   const shareOptions = [
     {
       title: '所有商品公开',
       async action() {
         const result = await setGoodsIsPrivate(1);
-        getResult(result, null, null);
+        getResult(result);
       },
     },
     {
       title: '所有商品私有',
       async action() {
         const result = await setGoodsIsPrivate(0);
-        getResult(result, null, null);
+        getResult(result);
       },
     },
     {
       title: '选中商品公开',
       async action() {
         const result = await setGoodsIsPrivateBatch(1, selectedKeys.value);
-        getResult(result, null, null);
+        getResult(result);
       },
     },
     {
       title: '选中商品私有',
       async action() {
         const result = await setGoodsIsPrivateBatch(0, selectedKeys.value);
-        getResult(result, null, null);
+        getResult(result);
       },
     },
   ];
