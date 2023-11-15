@@ -62,7 +62,12 @@
           <div class="flex flex-col gr-12">
             <div class="flex align-center justify-between">
               <div class="text-nowrap">范围</div>
-              <select v-model="query.scope" size="mini" style="width: 120px">
+              <select
+                v-model="query.scope"
+                size="mini"
+                style="width: 120px"
+                @change="getList"
+              >
                 <option
                   v-for="(item, key) in scopeOptions"
                   :key="key"
