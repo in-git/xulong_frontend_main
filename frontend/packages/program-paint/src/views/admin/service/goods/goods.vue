@@ -5,6 +5,7 @@
         <a-button size="mini" type="primary" @click="newAddly">
           {{ tc['新增'] }}
         </a-button>
+
         <a-button size="mini" @click="exportFile">
           {{ tc['导出'] }}
         </a-button>
@@ -71,6 +72,7 @@
           style="width: 120px"
           :options="scopeOptions"
           size="mini"
+          @change="getList"
         >
         </a-select>
       </div>

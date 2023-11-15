@@ -12,6 +12,7 @@
           style="width: 120px"
           :options="scopeOptions"
           size="mini"
+          @change="getList"
         >
         </a-select>
         <a-input-search

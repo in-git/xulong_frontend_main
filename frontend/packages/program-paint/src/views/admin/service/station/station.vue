@@ -12,11 +12,9 @@
             style="width: 120px"
             :options="scopeOptions"
             size="mini"
+            @change="getList"
           >
           </a-select>
-          <a-button size="mini" @click="getList">
-            <IconRefresh />
-          </a-button>
         </div>
       </div>
       <div>
@@ -269,6 +267,7 @@
       const res = await addStation(form.value);
       getResult(res, getList, form.value);
     }
+    showStation.value = false;
   };
 
   const openModal = () => {
