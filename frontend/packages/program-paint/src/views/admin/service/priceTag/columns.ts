@@ -72,6 +72,11 @@ export const columns: Array<TableColumnData> = [
     width: 120,
   },
   {
+    title: '共享',
+    dataIndex: 'genre',
+    width: 120,
+  },
+  {
     title: '剩余电量',
     dataIndex: 'soc',
     width: 120,

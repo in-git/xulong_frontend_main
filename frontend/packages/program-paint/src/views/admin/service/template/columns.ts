@@ -20,6 +20,10 @@ export const columns: Array<TableColumnData> = [
     title: '店名',
     dataIndex: 'storeName',
   },
+  {
+    title: '共享',
+    dataIndex: 'genre',
+  },
   // {
   //   title: "缩放",
   //   dataIndex: "scale",

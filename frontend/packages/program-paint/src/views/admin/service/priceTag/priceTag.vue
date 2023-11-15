@@ -98,6 +98,7 @@
     <a-table
       v-bind="tagTableConfig.tableConfig"
       v-model:selectedKeys="selectedKeys"
+      :loading="loading"
       :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
       :columns="columnsData"
       :page-position="tagTableConfig.tableConfig.pagePosition"
@@ -169,6 +170,15 @@
         <a-tag :color="record.status === '1' ? 'red' : 'green'">
           {{ isOnline(record.status) }}
         </a-tag>
+      </template>
+      <template #genre="{ record }">
+        <template v-if="Number(record.genre) === 0">
+          <icon-lock />
+        </template>
+
+        <template v-else>
+          <icon-unlock style="color: green" />
+        </template>
       </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
@@ -361,6 +371,7 @@
   } from './form';
   import { conditionOptions } from './options';
 
+  const loading = ref(true);
   const queryObject = {
     pageNum: 1,
     pageSize: 20,
@@ -403,7 +414,6 @@
   const onError = (item: Tag) => {
     item.imgSrc = importAssets('image/error.png');
   };
-  const { loading } = useTableConfig(columns);
 
   const mode = ref(true);
 

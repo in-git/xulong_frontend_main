@@ -85,6 +85,16 @@
           </InDelete>
         </div>
       </template>
+
+      <template #genre="{ record }">
+        <template v-if="Number(record.genre) === 0">
+          <icon-lock />
+        </template>
+
+        <template v-else>
+          <icon-unlock style="color: green" />
+        </template>
+      </template>
     </a-table>
 
     <a-modal
