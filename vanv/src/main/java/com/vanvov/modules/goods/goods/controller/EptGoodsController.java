@@ -309,8 +309,8 @@ public class EptGoodsController {
 
     @ApiOperation("选中商品共享/取消共享")
     @SuccessHandle
-    @PostMapping("genre/{type}")
-    public Object genre(@RequestBody Long[] goodsIds, @PathVariable("type") String type) {
+    @PostMapping("share/{type}")
+    public Object share(@RequestBody Long[] goodsIds, @PathVariable("type") String type) {
         return iEptGoodsService.selectGenre(goodsIds, type);
     }
 

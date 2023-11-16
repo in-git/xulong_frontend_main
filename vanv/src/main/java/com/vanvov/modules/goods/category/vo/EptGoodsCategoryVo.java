@@ -37,7 +37,7 @@ public class EptGoodsCategoryVo extends PramsVo implements Serializable {
     /**
      * 类型（0私有 1拷贝 2共享）
      */
-    private String genre;
+    private String share;
 
     /**
      * （N代表不可删 Y代表可删）

@@ -29,7 +29,7 @@
         <result property="goodsPhoto" column="goods_photo"/>
         <result property="category" column="category"/>
         <result property="department" column="department"/>
-        <result property="genre" column="genre"/>
+        <result property="share" column="share"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
@@ -47,7 +47,7 @@
         goods_id
         , goods_name , sku , bar_code , retail_price , member_price , sale_price , sales_unit , specif , grade , origin
         , stock , model , item_no, promotion_begin , promotion_end, production_date , warehouse , freight_space ,
-        shelf_life , mode , qrcode_url , refresh_times , goods_photo , category, department , genre , dept_id ,
+        shelf_life , mode , qrcode_url , refresh_times , goods_photo , category, department , share , dept_id ,
         create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
@@ -65,8 +65,8 @@
             <if test="ew.category != null  and ew.category != ''">
                 and category = #{ew.category}
             </if>
-            <if test="ew.genre != null and ew.genre !=''">
-                and genre = #{ew.genre}
+            <if test="ew.share != null and ew.share !=''">
+                and share = #{ew.share}
             </if>
             <if test="ew.keyword != null and ew.keyword !=''">
                 and (instr(goods_name,#{ew.keyword}) > 0 or instr(bar_code,#{ew.keyword}) > 0 or
@@ -106,7 +106,7 @@
                             )
                         </otherwise>
                     </choose>
-                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and genre = '1'))
+                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and share = '1'))
                 </otherwise>
             </choose>
 

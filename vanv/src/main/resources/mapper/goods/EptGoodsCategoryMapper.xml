@@ -5,7 +5,7 @@
     <resultMap id="VoResultMap" type="com.vanvov.modules.goods.category.vo.EptGoodsCategoryVo">
         <id property="categoryId" column="category_id"/>
         <result property="categoryName" column="category_name"/>
-        <result property="genre" column="genre"/>
+        <result property="share" column="share"/>
         <result property="isDel" column="is_del"/>
         <result property="status" column="status"/>
         <result property="deptId" column="dept_id"/>
@@ -17,7 +17,7 @@
     <!-- 列表字段 -->
     <sql id="selectEptGoodsCategoryVo">
         category_id
-        , category_name , genre , is_del , status , dept_id, create_by , create_time , update_by , update_time
+        , category_name , share , is_del , status , dept_id, create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
@@ -28,8 +28,8 @@
             <if test="ew.categoryName != null  and ew.categoryName != ''">
                 and instr(category_name,#{ew.categoryName}) > 0
             </if>
-            <if test="ew.genre != null and ew.genre !=''">
-                and genre = #{ew.genre}
+            <if test="ew.share != null and ew.share !=''">
+                and share = #{ew.share}
             </if>
             <choose>
                 <when test="ew.deptId == null">

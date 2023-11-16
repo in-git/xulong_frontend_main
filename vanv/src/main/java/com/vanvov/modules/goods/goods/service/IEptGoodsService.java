@@ -71,12 +71,12 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * 商品共享属性切换
      *
      * @param id    商品ID
-     * @param genre 0:私有 1共享
+     * @param share 0:私有 1共享
      */
-    int selectGenre(Long[] id, String genre);
+    int selectGenre(Long[] id, String share);
 
     /**
      * 一键共享/取消共享
      */
-    int ounTouchGenre(LoginUser loginUser, String genre);
+    int ounTouchGenre(LoginUser loginUser, String share);
 }

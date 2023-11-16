@@ -11,7 +11,8 @@
         <result property="templateData" column="template_data"/>
         <result property="imgSrc" column="img_src"/>
         <result property="fieldId" column="field_id"/>
-        <result property="genre" column="genre"/>
+        <result property="share" column="share"/>
+        <result property="major" column="major"/>
         <result property="scale" column="scale"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
@@ -30,8 +31,8 @@
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
         template_id
-        , template_name , resolution_id , template_color , template_data , img_src , field_id , genre , `scale` ,
-        dept_id , create_by , create_time , update_by , update_time
+        , template_name , resolution_id , template_color , template_data , img_src , field_id , share , major , `scale`
+        , dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
@@ -48,8 +49,8 @@
             <if test="ew.templateColor != null  and ew.templateColor != ''">
                 and template_color = #{ew.templateColor}
             </if>
-            <if test="ew.genre != null and ew.genre !=''">
-                and genre = #{ew.genre}
+            <if test="ew.share != null and ew.share !=''">
+                and share = #{ew.share}
             </if>
             <if test="ew.deptId != null">
                 <choose>

@@ -64,7 +64,12 @@ public class EptTemplate implements Serializable {
     /**
      * 类型（0私有 1拷贝 2共享）
      */
-    private String genre;
+    private String share;
+
+    /**
+     * 标识（0主体 1关联）
+     */
+    private String major;
 
     /**
      * 缩放比例

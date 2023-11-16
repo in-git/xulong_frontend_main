@@ -450,8 +450,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
      * @param wrapper  标签更新
      */
     @SneakyThrows
-    private int genre(LambdaUpdateWrapper<EptGoods> uWrapper, LambdaQueryWrapper<EptGoods> wrapper) {
-        uWrapper.set(EptGoods::getGenre, wrapper == null ? "1" : "0");
+    private int share(LambdaUpdateWrapper<EptGoods> uWrapper, LambdaQueryWrapper<EptGoods> wrapper) {
+        uWrapper.set(EptGoods::getShare, wrapper == null ? "1" : "0");
         // 解除绑定
         if (wrapper != null) {
             IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
@@ -478,33 +478,33 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @SneakyThrows
     @Override
-    public int selectGenre(Long[] id, String genre) {
+    public int selectGenre(Long[] id, String share) {
         if (id == null || id.length == 0) return 0;
 
         LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
-        if ("1".equals(genre)) {
-            return genre(updateWrapper, null);
+        if ("1".equals(share)) {
+            return share(updateWrapper, null);
         }
 
         LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
-        return genre(updateWrapper, queryWrapper);
+        return share(updateWrapper, queryWrapper);
     }
 
     @SneakyThrows
     @Override
-    public int ounTouchGenre(LoginUser loginUser, String genre) {
+    public int ounTouchGenre(LoginUser loginUser, String share) {
         // 所在门店ID
         Long deptId = loginUser.getUser().getDeptId();
         LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.eq(EptGoods::getDeptId, deptId);
-        if ("1".equals(genre)) {
-            return genre(updateWrapper, null);
+        if ("1".equals(share)) {
+            return share(updateWrapper, null);
         }
 
         LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(EptGoods::getDeptId, deptId);
-        return genre(updateWrapper, queryWrapper);
+        return share(updateWrapper, queryWrapper);
     }
 }
