@@ -1,6 +1,6 @@
 import { IQueryParams, ITableResponse } from '@/interface/http/IAxios';
 import http from '@/api/config/http';
-import { QueueItem } from './types';
+import { QueueGroup, QueueItem } from './types';
 
 // 查询下发队列列表
 export function listSendqueue(
@@ -43,5 +43,14 @@ export function reissue(queueId: string) {
   return http.request({
     url: `/sendqueue/sendqueue/reissue/${queueId}`,
     method: 'put',
+  });
+}
+export function groupsList(
+  query?: IQueryParams
+): Promise<ITableResponse<QueueGroup>> {
+  return http.request({
+    url: `/sendqueue/sendqueue/groupsList`,
+    method: 'get',
+    params: query,
   });
 }

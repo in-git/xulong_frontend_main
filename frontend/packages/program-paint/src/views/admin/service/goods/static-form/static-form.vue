@@ -155,7 +155,7 @@
 
 <script setup lang="ts">
   import translate from '@/hook/useTranslate';
-  import { ref, watch, onMounted } from 'vue';
+  import { ref, watch } from 'vue';
   import { getToken } from '@/store/modules/user/utils';
   import { updateFile } from '@/api/service/utils';
   import { useUploadFile } from '@/utils/file';
@@ -166,8 +166,8 @@
   import { queryCategory } from '@/api/service/goods/category';
   import { GoodsCategory } from '@/api/service/goods/types';
   import { FieldRule } from '@arco-design/web-vue/es/form/interface';
-  import { isList, scopeOptions } from '@/data/system/selection';
-  import { categoryList, categoryOption } from '../category/category';
+  import { isList } from '@/data/system/selection';
+  import { categoryList } from '../category/category';
   import { form, showGoods } from '../form';
 
   const staticForm = ref();
@@ -269,4 +269,3 @@
     line-height: 30px;
   }
 </style>
-./category ./category/category

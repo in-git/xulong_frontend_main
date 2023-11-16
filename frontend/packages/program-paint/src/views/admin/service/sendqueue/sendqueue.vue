@@ -1,195 +1,80 @@
 <template>
-  <div class="table-container">
-    <div class="flex justify-between">
-      <div></div>
-      <div class="flex gc-4">
-        <a-input-search
-          v-model="query.keyword"
-          search-button
-          size="mini"
-          :button-text="tc['搜索']"
-          :placeholder="t['价签编码']"
-          @click="search"
-          @keydown.enter="search"
-        />
-        <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc['重置'] }}
-        </a-button>
-      </div>
-      <div class="flex align-center gc-4">
-        <a-popover trigger="click">
-          <a-button size="mini">{{ tc['列配置'] }}</a-button>
-          <template #content>
-            <a-transfer
-              v-model:model-value="tableConfig.defaultField"
-              :data="transferColumns()"
-              :title="[tc['已隐藏'], tc['已显示']]"
-              @change="setColumns"
-            />
-          </template>
-        </a-popover>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-model:selectedKeys="selectedKeys"
-      :scroll="{ x: '100%', y: '740px' }"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="columnsData"
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="queueId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-size-change="pageSizeChange"
-      @filter-change="filterChange"
-      @page-change="pageChange"
-    >
-      <template #status="{ record }">
-        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
-          {{ getQueueStatus(record.status)?.text }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <a-button
-          size="mini"
-          :disabled="record.status !== '4'"
-          @click="retry(record)"
-          >{{ t['重新下发'] }}
-        </a-button>
-      </template>
-    </a-table>
+  <div class="queue">
+    <a-card size="small" :loading="tableConfig.loading">
+      <a-table
+        :pagination="{ pageSize: tableConfig.pageSize }"
+        :columns="columns"
+        :data="tableData"
+        table-layout-fixed
+      >
+        <template #progress="{ record }">
+          <a-progress
+            :percent="progress(record).percent"
+            :status="progress(record).status"
+          />
+        </template>
+        <template #status="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-tag color="red" bordered>{{ record.timeout }}</a-tag>
+            <a-tag color="green">{{ record.suc }}</a-tag>
+            <a-tag color="orange">{{ record.wait }}</a-tag>
+          </div>
+        </template>
+        <template #actions>
+          <a-button size="mini">补发</a-button>
+          <a-button size="mini" class="mr-8" type="primary">详情</a-button>
+        </template>
+      </a-table>
+    </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-  import {
-    delSendqueue,
-    listSendqueue,
-    reissue,
-  } from '@/api/service/sendqueue/sendqueue';
-  import { QueueItem } from '@/api/service/sendqueue/types';
-  import useTableConfig from '@/hook/useTableConfig';
-  import { computed, onMounted, ref, watch } from 'vue';
-  import { getColumns } from '@/views/admin/utils/form';
-  import translate from '@/hook/useTranslate';
-  import { getQueueStatus } from '@/data/system/status';
-  import { getResult } from '@/utils/form';
-  import { getQueueTableConfig } from '@/store/modules/form/form.utils';
-  import { columns, transferColumns } from './columns';
-  import InDelete from '../../components/InDelete.vue';
+  import { ref, onMounted, computed } from 'vue';
+  import { QueueGroup } from '@/api/service/sendqueue/types';
+  import { groupsList } from '@/api/service/sendqueue/sendqueue';
+  import { groupColumns } from './column';
 
-  const { rowSelection, selectedKeys } = useTableConfig(columns);
-  const tableData = ref([] as Array<QueueItem>);
-  const t = translate('下发队列');
-  const tc = translate('公共模块');
-  const tableConfig = getQueueTableConfig();
+  const tableData = ref<QueueGroup[]>([]);
 
-  const props = defineProps<{
-    tagCode?: string;
-  }>();
-
-  const query = ref<{ [key: string]: any }>({
-    keyword: '',
-    pageNum: 1,
+  const tableConfig = ref({
+    loading: true,
     pageSize: 20,
-    total: 0,
   });
 
-  function getList() {
-    listSendqueue(query.value).then((res) => {
-      tableData.value = res.rows;
-      query.value.total = res.total;
-    });
-  }
+  const progress = (record: QueueGroup) => {
+    const percent = record.suc / record.total;
+    let status: any = 'default';
+    if (percent < 0.3) {
+      status = 'danger';
+    } else if (percent < 0.6) {
+      status = 'warning';
+    } else {
+      status = 'success';
+    }
+    return {
+      percent,
+      status,
+    };
+  };
+  const getList = async () => {
+    const { rows } = await groupsList();
+    tableData.value = rows;
 
-  const columnsData = computed(() => {
-    return getColumns(columns).filter((item) => {
-      item.title = t.value[item.title as string];
-      item.align = 'center';
-      if (!item.width) item.width = 120;
-      item.slotName = item.dataIndex;
-      return (
-        Object.values(tableConfig.defaultField).findIndex(
-          (e) => e === item.dataIndex
-        ) > -1
-      );
-    });
-  });
+    tableConfig.value.loading = false;
+  };
+
   onMounted(() => {
     getList();
   });
-  watch(props, () => {
-    if (!props.tagCode) {
-      return;
-    }
-    query.value.tagCode = props.tagCode;
 
-    getList();
+  const columns = computed(() => {
+    return groupColumns.map((e) => {
+      e.align = 'center';
+      e.slotName = e.dataIndex;
+      return e;
+    });
   });
-  function pageChange(index: number) {
-    query.value.pageNum = index;
-    getList();
-  }
-
-  async function delByIds() {
-    const result = await delSendqueue(selectedKeys.value);
-    selectedKeys.value = [];
-    getResult(result, getList, tableData.value);
-    selectedKeys.value = [];
-  }
-
-  const retry = async (item: QueueItem) => {
-    const result = await reissue(item.queueId);
-    getResult(result, getList, null);
-  };
-
-  const setColumns = () => {
-    if (tableConfig.defaultField.length === 0) {
-      tableConfig.defaultField = [
-        'tagCode',
-        'goodsName',
-        'status',
-        'err',
-        'sendTime',
-        'index',
-        'optional',
-      ];
-    }
-  };
-
-  const resetQuery = () => {
-    query.value = {
-      tagCode: '',
-      pageNum: 1,
-      pageSize: 10,
-      total: 10,
-    };
-    getList();
-  };
-  const filterChange = (dataIndex: string, filteredValues: string[]) => {
-    if (dataIndex === 'resolutionDesc') {
-      dataIndex = 'resolutionId';
-    }
-    // eslint-disable-next-line prefer-destructuring
-    query.value[dataIndex] = filteredValues[0];
-    getList();
-  };
-  const pageSizeChange = (size: number) => {
-    query.value.pageSize = size;
-    getList();
-  };
-
-  const search = () => {
-    query.value.pageNum = 1;
-    getList();
-  };
 </script>
+
+<style lang="scss" scoped></style>
