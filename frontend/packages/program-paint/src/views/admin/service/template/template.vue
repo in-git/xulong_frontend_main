@@ -87,8 +87,8 @@
         </div>
       </template>
 
-      <template #genre="{ record }">
-        <template v-if="Number(record.genre) === 0">
+      <template #share="{ record }">
+        <template v-if="Number(record.share) === 0">
           <icon-stop style="color: red" />
         </template>
 
@@ -122,7 +122,7 @@
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
         <a-form-item field="templateColor" label="t['是否共享']">
-          <a-radio-group v-model="form.genre" :options="isList"></a-radio-group>
+          <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
         </a-form-item>
 
         <a-form-item

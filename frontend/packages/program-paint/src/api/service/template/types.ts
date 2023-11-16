@@ -9,7 +9,7 @@ export interface ITemplate {
   imgSrc: string;
   scale: number;
   deptId: string;
-  genre: '0' | '1';
+  share: '0' | '1';
   resolution: {
     resolutionId: string;
     width: number;

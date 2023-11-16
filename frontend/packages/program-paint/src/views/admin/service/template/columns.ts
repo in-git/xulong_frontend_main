@@ -22,7 +22,7 @@ export const columns: Array<TableColumnData> = [
   },
   {
     title: '是否共享',
-    dataIndex: 'genre',
+    dataIndex: 'share',
   },
   // {
   //   title: "缩放",

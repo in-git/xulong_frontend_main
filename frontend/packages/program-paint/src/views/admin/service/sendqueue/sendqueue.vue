@@ -1,11 +1,29 @@
 <template>
   <div class="queue">
+    <a-card class="mb-16">
+      <div class="flex gc-16 justify-between">
+        <div>下发队列</div>
+        <div>
+          <a-dropdown>
+            <a-button size="mini">按时间补发 <IconDown /></a-button>
+            <template #content>
+              <a-doption
+                v-for="(item, key) in reissueTimeList"
+                :key="key"
+                @click="reissueWithTime(item.value)"
+              >
+                {{ item.label }}
+              </a-doption>
+            </template>
+          </a-dropdown>
+        </div>
+      </div>
+    </a-card>
     <a-card size="small" :loading="tableConfig.loading">
       <a-table
         :pagination="{ pageSize: tableConfig.pageSize }"
         :columns="columns"
         :data="tableData"
-        table-layout-fixed
       >
         <template #progress="{ record }">
           <a-progress
@@ -21,31 +39,40 @@
           </div>
         </template>
         <template #actions="{ record }">
-          <a-button size="mini">补发</a-button>
+          <a-button size="mini" @click="reissue(record)">补发</a-button>
           <a-button
             size="mini"
             class="mr-8"
             type="primary"
             @click="getDetail(record)"
-            >详情</a-button
-          >
+            >详情
+          </a-button>
         </template>
       </a-table>
     </a-card>
     <a-modal v-model:visible="modelVisible" fullscreen title="下发队列">
-      <DetailsVue :batch-name="batchName"></DetailsVue>
+      <DetailsVue ref="detailsRef" :batch-name="batchName"></DetailsVue>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted, computed } from 'vue';
+  import { ref, onMounted, computed, nextTick } from 'vue';
   import { QueueGroup } from '@/api/service/sendqueue/types';
-  import { groupsList, listSendqueue } from '@/api/service/sendqueue/sendqueue';
+  import {
+    batchReissue,
+    groupsList,
+    reissueByTime,
+  } from '@/api/service/sendqueue/sendqueue';
+  import { Message } from '@arco-design/web-vue';
   import { groupColumns } from './column';
   import DetailsVue from './details/details.vue';
+  import { ITime, reissueTimeList } from './sendqueue';
 
   const tableData = ref<QueueGroup[]>([]);
+
+  const detailsRef = ref();
+  /* 重发时间列表 */
 
   /* 批次名称 */
   const batchName = ref('');
@@ -55,7 +82,14 @@
     loading: true,
     pageSize: 20,
   });
-
+  const reissueWithTime = async (time: ITime) => {
+    const { msg } = await reissueByTime(time.time, time.value);
+    Message.success(msg);
+  };
+  const reissue = async (record: QueueGroup) => {
+    const { msg } = await batchReissue(record.batchName);
+    Message.success(msg);
+  };
   const progress = (record: QueueGroup) => {
     const percent = record.suc / record.total;
     let status: any = 'default';
@@ -74,19 +108,20 @@
   const getList = async () => {
     const { rows } = await groupsList();
     tableData.value = rows;
-
     tableConfig.value.loading = false;
   };
 
   onMounted(() => {
     getList();
   });
+
   const getDetail = async (record: QueueGroup) => {
     modelVisible.value = true;
     batchName.value = record.batchName;
-    const result = await listSendqueue({
-      batchName: record.batchName,
-    });
+
+    if (detailsRef.value) {
+      detailsRef.value.getListByBatchName(record.batchName);
+    }
   };
   const columns = computed(() => {
     return groupColumns.map((e) => {

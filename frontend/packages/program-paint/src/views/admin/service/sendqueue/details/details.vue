@@ -87,7 +87,6 @@
   import { getResult } from '@/utils/form';
   import { getQueueTableConfig } from '@/store/modules/form/form.utils';
   import InDelete from '@/views/admin/components/InDelete.vue';
-  import { IQueryParams } from '@/interface/http/IAxios';
   import { columns, transferColumns } from './columns';
 
   const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -96,27 +95,33 @@
   const tc = translate('公共模块');
   const tableConfig = getQueueTableConfig();
   const loading = ref(true);
-
   const props = defineProps<{
     tagCode?: string;
     batchName?: string;
   }>();
 
-  const query = ref<IQueryParams>({
+  const query = ref<{ [key: string]: any }>({
     keyword: '',
     pageNum: 1,
     pageSize: 20,
     total: 0,
-    batchName: undefined,
   });
-
-  const getList = async () => {
+  function getList() {
+    loading.value = true;
     tableData.value = [];
-    const { rows, total } = await listSendqueue(query.value);
-    tableData.value = rows;
-    query.value.total = total;
-    loading.value = false;
+    listSendqueue(query.value).then((res) => {
+      tableData.value = res.rows;
+      query.value.total = res.total;
+      loading.value = false;
+    });
+  }
+  const getListByBatchName = async (batchName: string) => {
+    query.value.batchName = batchName;
+    getList();
   };
+  defineExpose({
+    getListByBatchName,
+  });
   const columnsData = computed(() => {
     return getColumns(columns).filter((item) => {
       item.title = t.value[item.title as string];
@@ -130,22 +135,17 @@
       );
     });
   });
-  watch(
-    props,
-    () => {
-      loading.value = true;
-      if (props.tagCode) {
-        query.value.tagCode = props.tagCode;
-        return;
-      }
+  onMounted(() => {
+    getList();
+  });
+  watch(props, () => {
+    if (!props.tagCode) {
+      return;
+    }
+    query.value.tagCode = props.tagCode;
 
-      if (props.batchName) {
-        query.value.batchName = props.batchName;
-      }
-      getList();
-    },
-    { deep: true }
-  );
+    getList();
+  });
   function pageChange(index: number) {
     query.value.pageNum = index;
     getList();

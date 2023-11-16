@@ -45,6 +45,15 @@ export function reissue(queueId: string) {
     method: 'put',
   });
 }
+export function batchReissue(batch: string) {
+  return http.request({
+    url: `/sendqueue/sendqueue/reissue/batch`,
+    method: 'get',
+    params: {
+      batch,
+    },
+  });
+}
 export function groupsList(
   query?: IQueryParams
 ): Promise<ITableResponse<QueueGroup>> {
@@ -52,5 +61,18 @@ export function groupsList(
     url: `/sendqueue/sendqueue/groupsList`,
     method: 'get',
     params: query,
+  });
+}
+export function reissueByTime(
+  type: 'min' | 'hover' | 'day',
+  value: number
+): Promise<ITableResponse<QueueGroup>> {
+  return http.request({
+    url: `/sendqueue/sendqueue/reissue`,
+    method: 'get',
+    params: {
+      type,
+      value,
+    },
   });
 }

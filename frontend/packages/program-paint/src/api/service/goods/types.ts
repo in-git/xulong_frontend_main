@@ -31,7 +31,7 @@ export interface Goods {
   productionDate: string;
   warehouse: string;
   freightSpace: string;
-  genre: '0' | '1';
+  share: '0' | '1';
 }
 
 export interface GoodsCategory {

@@ -163,8 +163,8 @@
         </div>
       </template>
 
-      <template #genre="{ record }">
-        <template v-if="Number(record.genre) === 0">
+      <template #share="{ record }">
+        <template v-if="Number(record.share) === 0">
           <icon-stop style="color: red" />
         </template>
 

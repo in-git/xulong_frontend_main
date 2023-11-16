@@ -114,9 +114,9 @@
       <a-form-item field="warehouse" label="t[仓库]">
         <a-input v-model="form.warehouse" allow-clear show-word-limit />
       </a-form-item>
-      <a-form-item field="genre" label="t[是否共享]">
+      <a-form-item field="share" label="t[是否共享]">
         <a-select
-          v-model="form.genre"
+          v-model="form.share"
           allow-clear
           show-word-limit
           :options="isList"

@@ -33,7 +33,7 @@ const formObject: Goods = {
   productionDate: '',
   warehouse: '',
   freightSpace: '',
-  genre: '1',
+  share: '1',
 };
 export const form = ref<Goods>({
   ...formObject,

@@ -94,7 +94,7 @@ export function setGoodsIsPrivateBatch(
   goodsIds: Array<string>
 ) {
   return http.request({
-    url: `/goods/goods/genre/${isPrivate}`,
+    url: `/goods/goods/share/${isPrivate}`,
     method: 'post',
     data: goodsIds,
   });
