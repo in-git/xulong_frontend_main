@@ -114,6 +114,14 @@
       <a-form-item field="warehouse" label="t[仓库]">
         <a-input v-model="form.warehouse" allow-clear show-word-limit />
       </a-form-item>
+      <a-form-item field="genre" label="t[共享]">
+        <a-select
+          v-model="form.genre"
+          allow-clear
+          show-word-limit
+          :options="scopeOptions"
+        />
+      </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
         <div>
           <div v-if="form.goodsPhoto" class="cursor-pointer">
@@ -158,8 +166,9 @@
   import { queryCategory } from '@/api/service/goods/category';
   import { GoodsCategory } from '@/api/service/goods/types';
   import { FieldRule } from '@arco-design/web-vue/es/form/interface';
+  import { scopeOptions } from '@/data/system/selection';
   import { categoryList, categoryOption } from '../category/category';
-  import { form, categoryData } from '../form';
+  import { form, showGoods } from '../form';
 
   const staticForm = ref();
 

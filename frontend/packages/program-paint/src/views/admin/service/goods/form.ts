@@ -3,9 +3,9 @@ import translate from '@/hook/useTranslate';
 import { ref } from 'vue';
 
 const t = translate('商品信息');
+export const showGoods = ref(false);
 
-export const form = ref<Goods & { modal: boolean }>({
-  modal: false,
+const formObject: Goods = {
   goodsId: '',
   goodsName: '',
   barCode: null,
@@ -33,8 +33,17 @@ export const form = ref<Goods & { modal: boolean }>({
   productionDate: '',
   warehouse: '',
   freightSpace: '',
-  scope: 3,
+  genre: '3',
+};
+export const form = ref<Goods>({
+  ...formObject,
 });
+
+export const resetForm = () => {
+  form.value = {
+    ...formObject,
+  };
+};
 export const keywordOptions = [
   {
     label: t.value['商品名称'],
@@ -60,17 +69,6 @@ export const orderOptions = [
   },
 ];
 
-/* 查询范围 options 列表 */
-export const scopeOptions = [
-  {
-    label: '全部',
-    value: 1,
-  },
-  {
-    label: '本门店',
-    value: 1,
-  },
-];
 export const extendsFields = ref<any[]>([]);
 export const fileList = ref<any[]>([]);
 export const categoryData = ref([]);

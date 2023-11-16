@@ -165,16 +165,16 @@
 
       <template #genre="{ record }">
         <template v-if="Number(record.genre) === 0">
-          <icon-lock />
+          <icon-stop style="color: red" />
         </template>
 
         <template v-else>
-          <icon-unlock style="color: green" />
+          <IconCheck style="color: green" />
         </template>
       </template>
     </a-table>
     <a-modal
-      v-model:visible="form.modal"
+      v-model:visible="showGoods"
       :draggable="true"
       :title="tc['操作']"
       :mask-closable="false"
@@ -213,7 +213,6 @@
   import GlobleTableConfig from '@/views/admin/components/GlobleTableConfig.vue';
   import { Goods } from '@/api/service/goods/types';
   import translate from '@/hook/useTranslate';
-  import { resetForm } from '@/utils/form';
   import { useEventBus } from '@vueuse/core';
   import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { queryField } from '@/api/service/field/field';
@@ -225,7 +224,7 @@
 
   import StaticForm from './static-form/static-form.vue';
   import ExtendsForm from './extends-form/extends-form.vue';
-  import { form, fileList, extendsFields } from './form';
+  import { form, fileList, extendsFields, showGoods, resetForm } from './form';
   import GlobalUpload from '../../components/GlobalUpload.vue';
   import GlobalSearch from '../../components/GlobalSearch.vue';
   import Category from './category/category.vue';
@@ -255,7 +254,7 @@
     /* Exmaple: */
     retailPrice: '',
     category: '',
-    scope: 3,
+    scope: '3',
   };
   // This corresponds to the search conditions.
   const query = ref({
@@ -357,10 +356,9 @@
   }
 
   const newAddly = () => {
-    resetForm(form.value);
-
+    resetForm();
     form.value.expands = extendsFields.value;
-    form.value.modal = true;
+    showGoods.value = true;
   };
   const delByIds = async (id?: any) => {
     let ids = [];
@@ -389,13 +387,12 @@
     } else {
       config = item.goodsId;
     }
-    form.value.modal = true;
+    showGoods.value = true;
     const res = await getGoods(config);
 
     form.value = {
       ...res.data,
       barCode: res.data.barCode,
-      modal: true,
     };
     fileList.value.push(form.value.goodsPhoto);
   };
@@ -405,13 +402,6 @@
    * */
   const submit = () => {
     bus.emit('submit');
-    // if (form.value.goodsId) {
-    //   const res = await updateGoods(form.value);
-    //   getResult(res, getList, form.value);
-    // } else {
-    //   const res = await addGoods(form.value);
-    //   getResult(res, getList, form.value);
-    // }
   };
 
   bus.on((_, category: string) => {

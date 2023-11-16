@@ -171,15 +171,6 @@
           {{ isOnline(record.status) }}
         </a-tag>
       </template>
-      <template #genre="{ record }">
-        <template v-if="Number(record.genre) === 0">
-          <icon-lock />
-        </template>
-
-        <template v-else>
-          <icon-unlock style="color: green" />
-        </template>
-      </template>
       <template #optional="{ record }">
         <div class="flex gc-4 justify-center">
           <a-button size="mini" @click="send(record)">
@@ -371,7 +362,6 @@
   } from './form';
   import { conditionOptions } from './options';
 
-  const loading = ref(true);
   const queryObject = {
     pageNum: 1,
     pageSize: 20,
@@ -414,6 +404,7 @@
   const onError = (item: Tag) => {
     item.imgSrc = importAssets('image/error.png');
   };
+  const loading = ref(false);
 
   const mode = ref(true);
 

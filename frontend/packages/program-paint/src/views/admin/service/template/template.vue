@@ -9,7 +9,7 @@
       <div class="flex gc-4">
         <a-select
           v-model="query.scope"
-          style="width: 120px"
+          style="width: 160px"
           :options="scopeOptions"
           size="mini"
           @change="getList"
@@ -24,6 +24,7 @@
           @keydown.enter="search"
           @search="search"
         ></a-input-search>
+
         <a-button size="mini" status="danger" @click="resetQuery">
           {{ tc['重置'] }}
         </a-button>
@@ -88,11 +89,11 @@
 
       <template #genre="{ record }">
         <template v-if="Number(record.genre) === 0">
-          <icon-lock />
+          <icon-stop style="color: red" />
         </template>
 
         <template v-else>
-          <icon-unlock style="color: green" />
+          <icon-share-alt style="color: green" />
         </template>
       </template>
     </a-table>
@@ -186,7 +187,7 @@
     total: 0,
     orderByColumn: 'template_id',
     isAsc: 'desc',
-    scope: 3,
+    scope: '3',
   });
 
   const tableData = ref();
