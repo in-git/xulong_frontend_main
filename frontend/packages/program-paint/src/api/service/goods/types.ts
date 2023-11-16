@@ -7,9 +7,9 @@ export interface Goods {
   goodsName: string;
   barCode: any;
   salesUnit: string;
-  retailPrice: number;
-  memberPrice: number;
-  salePrice: number;
+  retailPrice: undefined;
+  memberPrice: undefined;
+  salePrice: undefined;
   qrcodeUrl: string;
   refreshTimes: string;
   goodsPhoto: string;
@@ -31,7 +31,7 @@ export interface Goods {
   productionDate: string;
   warehouse: string;
   freightSpace: string;
-  genre: '0' | '1' | '2' | '3';
+  genre: '0' | '1';
 }
 
 export interface GoodsCategory {

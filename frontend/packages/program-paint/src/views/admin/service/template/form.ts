@@ -10,6 +10,7 @@ const formObject: ITemplate = {
   imgSrc: '',
   scale: 0,
   deptId: '',
+  genre: '0',
   resolution: {
     resolutionId: '',
     width: 0,

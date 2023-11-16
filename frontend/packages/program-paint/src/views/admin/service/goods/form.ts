@@ -10,9 +10,9 @@ const formObject: Goods = {
   goodsName: '',
   barCode: null,
   salesUnit: '',
-  retailPrice: 0,
-  memberPrice: 0,
-  salePrice: 0,
+  retailPrice: undefined,
+  memberPrice: undefined,
+  salePrice: undefined,
   qrcodeUrl: '',
   refreshTimes: '',
   goodsPhoto: '',
@@ -33,7 +33,7 @@ const formObject: Goods = {
   productionDate: '',
   warehouse: '',
   freightSpace: '',
-  genre: '3',
+  genre: '1',
 };
 export const form = ref<Goods>({
   ...formObject,

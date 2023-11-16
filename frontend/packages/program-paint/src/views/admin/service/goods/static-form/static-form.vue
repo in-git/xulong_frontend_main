@@ -119,7 +119,7 @@
           v-model="form.genre"
           allow-clear
           show-word-limit
-          :options="scopeOptions"
+          :options="isList"
         />
       </a-form-item>
       <a-form-item field="goodsPhoto" :label="t['商品图片']">
@@ -166,7 +166,7 @@
   import { queryCategory } from '@/api/service/goods/category';
   import { GoodsCategory } from '@/api/service/goods/types';
   import { FieldRule } from '@arco-design/web-vue/es/form/interface';
-  import { scopeOptions } from '@/data/system/selection';
+  import { isList, scopeOptions } from '@/data/system/selection';
   import { categoryList, categoryOption } from '../category/category';
   import { form, showGoods } from '../form';
 
@@ -230,6 +230,7 @@
           const res = await addGoods(form.value);
           getResult(res, null, form.value);
         }
+        showGoods.value = false;
         props.getList();
       }
     } catch (error) {

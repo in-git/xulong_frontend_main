@@ -237,3 +237,14 @@ export const scopeOptions = [
     value: '3',
   },
 ];
+/* 是否 */
+export const isList = ref([
+  {
+    label: tc.value['是'],
+    value: '1',
+  },
+  {
+    label: tc.value['否'],
+    value: '0',
+  },
+]);

@@ -121,6 +121,9 @@
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
+        <a-form-item field="templateColor" label="t['是否共享']">
+          <a-radio-group v-model="form.genre" :options="isList"></a-radio-group>
+        </a-form-item>
 
         <a-form-item
           field="name"
@@ -170,7 +173,7 @@
   import { getResult } from '@/utils/form';
   // eslint-disable-next-line import/no-cycle
   import { useRouter } from 'vue-router';
-  import { scopeOptions } from '@/data/system/selection';
+  import { isList, scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
   import { form } from './form';
   import { columns } from './columns';
