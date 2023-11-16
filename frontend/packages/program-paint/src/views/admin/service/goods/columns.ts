@@ -29,7 +29,7 @@ export const fixedFields: Array<TableColumnData> = [
   { title: '生产日期', dataIndex: 'production_date' },
   { title: '仓库', dataIndex: 'warehouse' },
   { title: '仓位', dataIndex: 'freight_space' },
-  { title: '共享', dataIndex: 'genre' },
+  { title: '是否共享', dataIndex: 'genre' },
   // { title: "创建时间", dataIndex: "createTime" },
 
   //  Add this piece of code

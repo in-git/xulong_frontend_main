@@ -21,7 +21,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: 'storeName',
   },
   {
-    title: '共享',
+    title: '是否共享',
     dataIndex: 'genre',
   },
   // {

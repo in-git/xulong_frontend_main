@@ -30,9 +30,13 @@
       @page-size-change="pageSizeChange"
     >
       <template #toRotate="{ record }">
-        <a-tag :color="filterBoolean(record.toRotate == '1', '', 'green')">
-          {{ filterBoolean(record.toRotate == '1', t['否'], t['是']) }}
-        </a-tag>
+        <div>
+          <IconCheck
+            v-if="record.toRotate == '0'"
+            style="color: green"
+          ></IconCheck>
+          <IconClose v-else style="color: red"></IconClose>
+        </div>
       </template>
       <template #color="{ record }">
         <a-tag>

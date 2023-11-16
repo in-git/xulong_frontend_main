@@ -51,9 +51,11 @@
         </span>
       </template>
       <template #status="{ record }">
-        <a-tag :color="record.status === '1' ? 'red' : 'green'">
-          {{ getBoolean(record.status) }}
-        </a-tag>
+        <IconCheck
+          v-if="record.status === '0'"
+          style="color: green"
+        ></IconCheck>
+        <IconClose v-else style="color: red"></IconClose>
       </template>
       <template #optional="{ record }">
         <a-space>
