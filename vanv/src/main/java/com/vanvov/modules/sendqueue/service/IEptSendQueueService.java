@@ -13,6 +13,12 @@ import java.util.Map;
  * @date 2022-12-23
  */
 public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSendQueueVo> {
+    /**
+     * 按批次重发
+     *
+     * @param batch 批次号
+     */
+    int reissue(String batch);
 
     /**
      * 根据选中ID补发

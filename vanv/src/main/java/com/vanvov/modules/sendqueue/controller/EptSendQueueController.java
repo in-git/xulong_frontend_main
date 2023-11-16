@@ -122,30 +122,37 @@ public class EptSendQueueController {
         return iEptSendQueueService.reissue(queueIds);
     }
 
+
     @SuccessHandle
-    @ApiOperation("重写下发N分钟以内的数据")
     @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
-    @GetMapping("/reissue/min/{value}")
-    public Object mReissue(@PathVariable("value") Integer value) {
+    @GetMapping("/reissue")
+    public Object reissue(@RequestParam("type") String type, @RequestParam("value") Integer value) {
+        // 天
+        if ("day".equals(type)) {
+            return iEptSendQueueService.reissue(24 * value * 60);
+        }
+        // 小时
+        if ("hour".equals(type)) {
+            return iEptSendQueueService.reissue(value * 60);
+        }
+        // 分钟
         return iEptSendQueueService.reissue(value);
     }
 
+    /**
+     * 批次重发
+     */
     @SuccessHandle
-    @ApiOperation("重写下发N小时以内的数据")
     @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
-    @GetMapping("/reissue/hour/{value}")
-    public Object hReissue(@PathVariable("value") Integer value) {
-        return iEptSendQueueService.reissue(value * 60);
+    @GetMapping("reissue/batch")
+    public Object batchReissue(@RequestParam("batch") String batch) {
+        return iEptSendQueueService.reissue(batch);
     }
 
-    @SuccessHandle
-    @ApiOperation("重写下发N天以内的数据")
-    @PreAuthorize("hasAuthority('sendqueue:sendqueue:edit')")
-    @GetMapping("/reissue/day/{value}")
-    public Object dReissue(@PathVariable("value") Integer value) {
-        return iEptSendQueueService.reissue(value * 60 * 24);
-    }
-
+    /**
+     * 批次查询
+     */
+    @PreAuthorize("hasPermission(#baseReq,'sendqueue:sendqueue:list,sendqueue:sendqueue:query')")
     @GetMapping("groupsList")
     public Object groupsList(EptSendQueueVo param) {
         return iEptSendQueueService.groupsList(param);

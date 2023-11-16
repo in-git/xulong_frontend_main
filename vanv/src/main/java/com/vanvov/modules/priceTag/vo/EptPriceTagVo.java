@@ -300,7 +300,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
-    @ExcelIgnore
+    @ExcelProperty
     @TagXlsBind(3)
     @I18n("poi.head.goods.barcode")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

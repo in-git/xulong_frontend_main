@@ -124,6 +124,13 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     }
 
     @Override
+    public int reissue(String batch) {
+        LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptSendQueue::getBatchName, batch).eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT);
+        return reissue(wrapper);
+    }
+
+    @Override
     public int reissue(Long... queueId) {
         if (queueId == null || queueId.length == 0) return 0;
         LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
