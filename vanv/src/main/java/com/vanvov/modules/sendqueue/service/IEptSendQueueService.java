@@ -4,6 +4,8 @@ import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
 
+import java.util.Map;
+
 /**
  * @author vanv
  * @version 1.0
@@ -30,4 +32,9 @@ public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSe
      * @param trigger 下发来源
      */
     boolean issued(EptSendQueue queue, String photo, String trigger);
+
+    /**
+     * 按批次查询
+     */
+    Map<String, Object> groupsList(EptSendQueueVo vo);
 }

@@ -1,10 +1,10 @@
 package com.vanvov.modules.common.domain;
 
+import cn.hutool.core.lang.Snowflake;
 import com.vanvov.common.enums.TriggerType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.apache.commons.lang3.RandomStringUtils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +19,7 @@ import java.util.Map;
 @Getter
 @Setter
 public class ModuleConfigure {
+    private final static Snowflake snowflake = new Snowflake(1, 2);
     /**
      * 触发类型
      */
@@ -50,6 +51,6 @@ public class ModuleConfigure {
 
     public ModuleConfigure(TriggerType trigger) {
         this.trigger = trigger;
-        this.batchName = RandomStringUtils.randomAlphabetic(20).toLowerCase();
+        this.batchName = snowflake.nextIdStr();
     }
 }

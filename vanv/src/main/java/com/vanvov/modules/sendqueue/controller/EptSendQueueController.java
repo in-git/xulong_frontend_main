@@ -146,4 +146,9 @@ public class EptSendQueueController {
         return iEptSendQueueService.reissue(value * 60 * 24);
     }
 
+    @GetMapping("groupsList")
+    public Object groupsList(EptSendQueueVo param) {
+        return iEptSendQueueService.groupsList(param);
+    }
+
 }

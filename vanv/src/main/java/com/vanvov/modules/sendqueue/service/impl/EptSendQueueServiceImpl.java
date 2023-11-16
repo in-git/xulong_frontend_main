@@ -10,6 +10,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -23,16 +24,21 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.sendqueue.vo.SendQueueGroup;
+import com.vanvov.modules.store.domain.EptStore;
+import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -48,6 +54,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
+
+    private final TokenService tokenService;
+
 
     /**
      * 下发队列 分页查询接口
@@ -124,7 +133,6 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     @Override
     public int reissue(Integer time) {
-        TokenService tokenService = SpringUtils.getBean(TokenService.class);
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
 
         LocalDateTime dateTime = LocalDateTime.now().minusMinutes(time);
@@ -166,5 +174,35 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             return true;
         }
         return false;
+    }
+
+    @GenParamValue
+    @Override
+    public Map<String, Object> groupsList(EptSendQueueVo vo) {
+        IPage<EptSendQueueVo> page = new Page<>();
+        if (vo == null) {
+            vo = new EptSendQueueVo();
+        }
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+
+        IPage<SendQueueGroup> iPage = baseMapper.groupsList(page, vo);
+
+        // 查询当前门店
+        EptStore eptStore = SpringUtils.getBean(IEptStoreService.class).getById(vo.getDeptId());
+        final String object = Optional.ofNullable(eptStore).map(EptStore::getStoreName).orElse("");
+
+        List<SendQueueGroup> groups = iPage.getRecords().stream().peek(t -> {
+            t.setStoreName(object);
+            t.setTriggerType(TriggerType.findTrigger(t.getTriggerType()));
+        }).collect(Collectors.toList());
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("code", HttpStatus.OK.value());
+        map.put("msg", "SUCCESS");
+        map.put("total", (int) iPage.getTotal());
+        map.put("rows", groups);
+
+        return map;
     }
 }

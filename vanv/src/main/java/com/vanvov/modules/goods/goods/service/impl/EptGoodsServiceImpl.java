@@ -432,9 +432,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             Long deptId = loginUser.getUser().getDeptId();
             LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
             // 共享商品
-            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId)
-                    .eq(id.length == 1, EptGoods::getGoodsId, id[0])
-                    .in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
+            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId).eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
 
             List<EptGoods> goodsList = list(wrapper);
             Set<String> strings = goodsList.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptGoods::getGoodsName).collect(Collectors.toSet());
@@ -454,34 +452,27 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @SneakyThrows
     private int genre(LambdaUpdateWrapper<EptGoods> uWrapper, LambdaQueryWrapper<EptGoods> wrapper) {
         uWrapper.set(EptGoods::getGenre, wrapper == null ? "1" : "0");
+        // 解除绑定
         if (wrapper != null) {
-            wrapper.select(EptGoods::getGoodsId, EptGoods::getDeptId);
-
-            LambdaUpdateWrapper<EptPriceTag> priceTagWrapper = new LambdaUpdateWrapper<>();
-            priceTagWrapper.set(EptPriceTag::getGoodsId, null);
-            Map<Long, Set<Long>> tMap = new HashMap<>();
-
-            for (EptGoods goods : list(wrapper)) {
-                Long deptId = goods.getDeptId();
-                Set<Long> set;
-                if (tMap.containsKey(deptId)) {
-                    set = tMap.get(deptId);
-                } else {
-                    set = new HashSet<>();
-                }
-                set.add(goods.getGoodsId());
-                tMap.put(deptId, set);
-            }
-            for (Map.Entry<Long, Set<Long>> entry : tMap.entrySet()) {
-                Long key = entry.getKey();
-                Set<Long> value = entry.getValue();
-                if (value == null || value.isEmpty()) continue;
-                priceTagWrapper.or(t -> t.eq(EptPriceTag::getDeptId, key).in(EptPriceTag::getGoodsId, value));
-            }
-
             IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
-            priceTagService.update(priceTagWrapper);
+            // 设置属性的商品
+            List<EptGoods> goodsList = baseMapper.selectList(wrapper);
+
+            LambdaUpdateWrapper<EptPriceTag> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.set(EptPriceTag::getGoodsId, null);
+
+            for (Map.Entry<Long, List<EptGoods>> entry : goodsList.stream().collect(Collectors.groupingBy(EptGoods::getDeptId)).entrySet()) {
+                if (entry.getKey() == null) continue;
+                List<Long> value = entry.getValue().stream().map(EptGoods::getGoodsId).distinct().collect(Collectors.toList());
+
+                priceTagService.lambdaUpdate().set(EptPriceTag::getGoodsId, null)
+                        .ne(EptPriceTag::getDeptId, entry.getKey())
+                        .eq(value.size() == 1, EptPriceTag::getGoodsId, value.get(0))
+                        .in(value.size() > 1, EptPriceTag::getGoodsId, value)
+                        .update();
+            }
         }
+        // 更新商品类型(0私有 1共享)
         return baseMapper.update(null, uWrapper);
     }
 

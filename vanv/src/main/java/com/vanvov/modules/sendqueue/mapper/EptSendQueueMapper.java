@@ -1,8 +1,11 @@
 package com.vanvov.modules.sendqueue.mapper;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.common.service.ICommonMapper;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
+import com.vanvov.modules.sendqueue.vo.SendQueueGroup;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * @author vanv
@@ -11,4 +14,9 @@ import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
  * @date 2022-12-23
  */
 public interface EptSendQueueMapper extends ICommonMapper<EptSendQueue, EptSendQueueVo> {
+
+    /**
+     * 按批次查询
+     */
+    IPage<SendQueueGroup> groupsList(IPage<EptSendQueueVo> page, @Param("ew") EptSendQueueVo vo);
 }
