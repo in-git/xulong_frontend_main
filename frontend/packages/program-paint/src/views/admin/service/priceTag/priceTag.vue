@@ -348,7 +348,7 @@
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
   import GlobalSearch from '../../components/GlobalSearch.vue';
   import { columns } from './columns';
-  import HistoryVue from '../sendqueue/sendqueue.vue';
+  import HistoryVue from '../sendqueue/details/details.vue';
   import InDelete from '../../components/InDelete.vue';
   import {
     form,

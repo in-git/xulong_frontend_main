@@ -20,23 +20,37 @@
             <a-tag color="orange">{{ record.wait }}</a-tag>
           </div>
         </template>
-        <template #actions>
+        <template #actions="{ record }">
           <a-button size="mini">补发</a-button>
-          <a-button size="mini" class="mr-8" type="primary">详情</a-button>
+          <a-button
+            size="mini"
+            class="mr-8"
+            type="primary"
+            @click="getDetail(record)"
+            >详情</a-button
+          >
         </template>
       </a-table>
     </a-card>
+    <a-modal v-model:visible="modelVisible" fullscreen title="下发队列">
+      <DetailsVue :batch-name="batchName"></DetailsVue>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
   import { ref, onMounted, computed } from 'vue';
   import { QueueGroup } from '@/api/service/sendqueue/types';
-  import { groupsList } from '@/api/service/sendqueue/sendqueue';
+  import { groupsList, listSendqueue } from '@/api/service/sendqueue/sendqueue';
   import { groupColumns } from './column';
+  import DetailsVue from './details/details.vue';
 
   const tableData = ref<QueueGroup[]>([]);
 
+  /* 批次名称 */
+  const batchName = ref('');
+
+  const modelVisible = ref(false);
   const tableConfig = ref({
     loading: true,
     pageSize: 20,
@@ -67,7 +81,13 @@
   onMounted(() => {
     getList();
   });
-
+  const getDetail = async (record: QueueGroup) => {
+    modelVisible.value = true;
+    batchName.value = record.batchName;
+    const result = await listSendqueue({
+      batchName: record.batchName,
+    });
+  };
   const columns = computed(() => {
     return groupColumns.map((e) => {
       e.align = 'center';

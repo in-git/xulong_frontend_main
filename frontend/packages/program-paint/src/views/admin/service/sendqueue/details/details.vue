@@ -38,6 +38,7 @@
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="columnsData"
+      :loading="loading"
       :data="tableData"
       :row-selection="rowSelection"
       row-key="queueId"
@@ -86,6 +87,7 @@
   import { getResult } from '@/utils/form';
   import { getQueueTableConfig } from '@/store/modules/form/form.utils';
   import InDelete from '@/views/admin/components/InDelete.vue';
+  import { IQueryParams } from '@/interface/http/IAxios';
   import { columns, transferColumns } from './columns';
 
   const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -93,25 +95,28 @@
   const t = translate('下发队列');
   const tc = translate('公共模块');
   const tableConfig = getQueueTableConfig();
+  const loading = ref(true);
 
   const props = defineProps<{
     tagCode?: string;
+    batchName?: string;
   }>();
 
-  const query = ref<{ [key: string]: any }>({
+  const query = ref<IQueryParams>({
     keyword: '',
     pageNum: 1,
     pageSize: 20,
     total: 0,
+    batchName: undefined,
   });
 
-  function getList() {
-    listSendqueue(query.value).then((res) => {
-      tableData.value = res.rows;
-      query.value.total = res.total;
-    });
-  }
-
+  const getList = async () => {
+    tableData.value = [];
+    const { rows, total } = await listSendqueue(query.value);
+    tableData.value = rows;
+    query.value.total = total;
+    loading.value = false;
+  };
   const columnsData = computed(() => {
     return getColumns(columns).filter((item) => {
       item.title = t.value[item.title as string];
@@ -125,17 +130,22 @@
       );
     });
   });
-  onMounted(() => {
-    getList();
-  });
-  watch(props, () => {
-    if (!props.tagCode) {
-      return;
-    }
-    query.value.tagCode = props.tagCode;
+  watch(
+    props,
+    () => {
+      loading.value = true;
+      if (props.tagCode) {
+        query.value.tagCode = props.tagCode;
+        return;
+      }
 
-    getList();
-  });
+      if (props.batchName) {
+        query.value.batchName = props.batchName;
+      }
+      getList();
+    },
+    { deep: true }
+  );
   function pageChange(index: number) {
     query.value.pageNum = index;
     getList();
