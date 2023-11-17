@@ -208,7 +208,7 @@
     pageNum: 1,
     total: 0,
     pageSize: 10,
-    scope: 3,
+    scope: '3',
   };
   const query = ref<IQueryParams>({
     ...queryObject,

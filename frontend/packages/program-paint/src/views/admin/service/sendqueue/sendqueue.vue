@@ -21,9 +21,15 @@
     </a-card>
     <a-card size="small" :loading="tableConfig.loading">
       <a-table
-        :pagination="{ pageSize: tableConfig.pageSize }"
+        :pagination="{
+          pageSize: tableConfig.pageSize,
+          current: query.pageNum,
+          total: query.total,
+        }"
+        :loading="tableLoading"
         :columns="columns"
         :data="tableData"
+        @page-change="pageChange"
       >
         <template #progress="{ record }">
           <a-progress
@@ -65,6 +71,7 @@
     reissueByTime,
   } from '@/api/service/sendqueue/sendqueue';
   import { Message } from '@arco-design/web-vue';
+  import { IQueryParams } from '@/interface/http/IAxios';
   import { groupColumns } from './column';
   import DetailsVue from './details/details.vue';
   import { ITime, reissueTimeList } from './sendqueue';
@@ -72,12 +79,18 @@
   const tableData = ref<QueueGroup[]>([]);
 
   const detailsRef = ref();
+  const tableLoading = ref(true);
   /* 重发时间列表 */
 
   /* 批次名称 */
   const batchName = ref('');
 
   const modelVisible = ref(false);
+
+  const query = ref<IQueryParams>({
+    pageNum: 1,
+    total: 0,
+  });
   const tableConfig = ref({
     loading: true,
     pageSize: 20,
@@ -90,6 +103,7 @@
     const { msg } = await batchReissue(record.batchName);
     Message.success(msg);
   };
+
   const progress = (record: QueueGroup) => {
     const percent = record.suc / record.total;
     let status: any = 'default';
@@ -106,11 +120,17 @@
     };
   };
   const getList = async () => {
-    const { rows } = await groupsList();
+    tableLoading.value = true;
+    const { rows, total } = await groupsList(query.value);
     tableData.value = rows;
     tableConfig.value.loading = false;
+    query.value.total = total;
+    tableLoading.value = false;
   };
-
+  const pageChange = (index: number) => {
+    query.value.pageNum = index;
+    getList();
+  };
   onMounted(() => {
     getList();
   });
