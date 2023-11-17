@@ -2,7 +2,12 @@
   <div v-if="mode" class="table-container">
     <div class="flex justify-between">
       <div class="flex gc-4">
-        <a-button size="mini" type="primary" @click="openModal">
+        <a-button
+          v-auth="userInfo"
+          size="mini"
+          type="primary"
+          @click="openModal"
+        >
           {{ t['新增'] }}
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
@@ -251,7 +256,7 @@
 
         <a-form-item
           field="stationId"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          :rules="{ message: tc['校验失败'] }"
           :label="t['选取基站']"
         >
           <a-select v-model="form.stationId" :options="stationList"></a-select>
@@ -313,7 +318,6 @@
 </template>
 
 <script setup lang="ts">
-  import useTableConfig from '@/hook/useTableConfig';
   import { computed, onMounted, ref, onUnmounted, watch } from 'vue';
   import { Tag } from '@/api/service/priceTag/types';
   import {
@@ -339,6 +343,7 @@
   import { camelToUnderline } from '@/utils/reg';
   import { copyText, importAssets } from '@/utils/utils';
   import { getTagTableConfig } from '@/store/modules/form/form.utils';
+  import { getUserInfo } from '@/store/modules/user/utils';
   import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
@@ -373,6 +378,7 @@
     keyword: '',
     scope: 3,
   };
+  const userInfo = getUserInfo();
   const t = translate('价签管理');
   const tc = translate('公共模块');
   const columnsData = ref<TableColumnData[]>([]);
@@ -582,6 +588,7 @@
       const res = await addPriceTag(form.value);
       getResult(res, getList, form.value);
     }
+    showForm.value = false;
   };
   /**
    * 注释: 重置搜索
