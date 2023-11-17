@@ -24,7 +24,9 @@
         </div>
       </a-card>
     </div>
-    <img :src="image" :style="{ transform: `scale(${scale})` }" />
+    <div class="image-container">
+      <img :src="image" :style="{ transform: `scale(${scale})` }" />
+    </div>
   </div>
 </template>
 
@@ -90,6 +92,15 @@
       top: 0;
       left: 0;
       width: 100%;
+    }
+    .image-container {
+      height: calc(100% - 100px);
+      overflow: hidden;
+      padding: 20px;
+      img {
+        max-width: 100%;
+        transform-origin: 50% 30%;
+      }
     }
   }
 </style>

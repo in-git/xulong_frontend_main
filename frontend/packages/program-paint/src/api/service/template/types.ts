@@ -22,6 +22,9 @@ export interface ITemplate {
   resolutionDesc: string;
   resolutionWidth: number;
   resolutionHeight: number;
+  templateList: Array<any>;
+  /* 是否是主模板 */
+  major: '0' | '1';
 }
 export type TemplateStatistics = {
   desc: string;

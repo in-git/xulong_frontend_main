@@ -121,6 +121,14 @@
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
+
+        <a-form-item field="mojor" label="t['模式']">
+          <a-radio-group
+            :options="mojorList"
+            :model-value="form.major"
+          ></a-radio-group>
+        </a-form-item>
+
         <a-form-item field="templateColor" label="t['是否共享']">
           <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
         </a-form-item>
@@ -143,17 +151,22 @@
 
         <a-form-item field="templateColor" label="关联模板">
           <div class="flex gr-8 flex-col">
-            <div class="flex gc-8 justify-between w-100">
-              <a-select placeholder="选择字段" size="mini"></a-select>
-              <a-select placeholder="选择模板" size="mini"></a-select>
-            </div>
-            <div class="flex gc-8 justify-between w-100">
-              <a-select placeholder="选择字段" size="mini"></a-select>
-              <a-select placeholder="选择模板" size="mini"></a-select>
-            </div>
-            <div class="flex gc-8 justify-between w-100">
-              <a-select placeholder="选择字段" size="mini"></a-select>
-              <a-select placeholder="选择模板" size="mini"></a-select>
+            <div
+              v-for="(item, key) in form.templateList"
+              :key="key"
+              class="flex gc-8 justify-between w-100"
+            >
+              <a-select
+                v-model="item.param"
+                placeholder="选择字段"
+                :options="paramOptions"
+                size="mini"
+              ></a-select>
+              <a-select
+                v-model="item.template"
+                placeholder="选择模板"
+                size="mini"
+              ></a-select>
             </div>
           </div>
         </a-form-item>
@@ -173,6 +186,8 @@
   import {
     delTemplate,
     listTemplate,
+    refOptions,
+    templateQuery,
     updateTemplate,
   } from '@/api/service/template/template';
   import { SelectOptionData } from '@arco-design/web-vue';
@@ -185,7 +200,7 @@
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
-  import { form } from './form';
+  import { form, paramOptions, mojorList } from './form';
   import { columns } from './columns';
   import { getResolution, resolutionList } from './data';
 
@@ -205,15 +220,26 @@
 
   const tableData = ref();
   const modelBox = ref(false);
-
+  const refTemplateOptions = ref<SelectOptionData[]>([]);
   const watchColumn = useTranslateTable('模板模块', columns);
   const ratioList = ref<Array<SelectOptionData>>([]);
+  const getTemplateOptions = async (id: string) => {
+    //
+    if (form.value.templateId) {
+      const { data } = await refOptions(id);
+      refTemplateOptions.value = data;
+    }
+  };
 
   const getList = () => {
     listTemplate(query.value).then((res) => {
       query.value.total = res.total;
+
       tableData.value = res.rows.map((e) => {
         e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
+        if (e.templateList) {
+          e.templateList = form.value.templateList;
+        }
         return e;
       });
       columns.forEach((item) => {
@@ -236,11 +262,15 @@
     getList();
   }
   /* 编辑模板 */
-  function editTemplate(record: ITemplate) {
+  const editTemplate = async (record: ITemplate) => {
+    await getTemplateOptions(record.templateId || '');
     getResolution();
+    if (!record.templateList) {
+      record.templateList = form.value.templateList;
+    }
     form.value = record;
     modelBox.value = true;
-  }
+  };
   /* 已经选择的值 */
   const selectedKeys = ref([]);
 

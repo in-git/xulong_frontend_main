@@ -78,6 +78,16 @@ export function delTemplate(id: Array<string>): Promise<IResponse<any>> {
     method: 'delete',
   });
 }
+export function refOptions(id: string): Promise<IResponse<any>> {
+  return http.request({
+    url: `/template/template/refOptions`,
+    method: 'get',
+    params: {
+      scope: 0,
+      templateId: id,
+    },
+  });
+}
 
 // 获取绑定的模板的数量
 export function getBoundCount(id: string): Promise<IResponse<any>> {
@@ -89,6 +99,7 @@ export function getBoundCount(id: string): Promise<IResponse<any>> {
     },
   });
 }
+
 export const templateQuery = (
   queryType?: 0
 ): Promise<IResponse<TemplateStatistics[]>> => {

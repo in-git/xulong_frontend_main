@@ -1,4 +1,5 @@
 import { ITemplate } from '@/api/service/template/types';
+import { SelectOptionData } from '@arco-design/web-vue';
 import { ref } from 'vue';
 
 const formObject: ITemplate = {
@@ -23,13 +24,55 @@ const formObject: ITemplate = {
   resolutionDesc: '',
   resolutionWidth: 0,
   resolutionHeight: 0,
+  major: '0',
+  /* 关联的模板列表 */
+  templateList: [
+    {
+      param: '',
+      template: '',
+    },
+    {
+      param: '',
+      template: '',
+    },
+    {
+      param: '',
+      template: '',
+    },
+  ],
 };
+
 export const form = ref<ITemplate>({
   ...formObject,
 });
+
 export function resetForm() {
   form.value = {
     ...formObject,
   };
 }
 export const orderList = [];
+export const paramOptions = [
+  {
+    label: '促销价',
+    value: 'salePrice',
+  },
+  {
+    label: '会员价',
+    value: 'memberPrice',
+  },
+  {
+    label: '零售价',
+    value: 'retailPrice',
+  },
+];
+export const mojorList = [
+  {
+    label: '主模板',
+    value: '0',
+  },
+  {
+    label: '副模板',
+    value: '1',
+  },
+];
