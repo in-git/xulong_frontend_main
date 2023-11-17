@@ -39,10 +39,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -264,6 +261,30 @@ public class EptTemplateController {
     public Object saveTemplate(@RequestParam(required = false, defaultValue = "false") Boolean immediately, @NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo, immediately);
     }
+
+    @SuccessHandle
+    @ApiOperation("同尺寸次级模版")
+    @PreAuthorize("hasAuthority('template:template:add')")
+    @GetMapping("refOptions")
+    public Object refTemplateList(EptTemplateVo param) {
+        EptTemplate template = iEptTemplateService.getById(param.getTemplateId());
+        if (template == null) {
+            return new ArrayList<>();
+        }
+
+        EptTemplateVo vo = new EptTemplateVo();
+        vo.setResolutionId(template.getResolutionId());
+        vo.setDeptId(template.getDeptId());
+        vo.setMajor("1");
+
+        return iEptTemplateService.mList(vo).stream().map(t -> {
+            Map<String, Object> tMap = new HashMap<>();
+            tMap.put("label", t.getTemplateName());
+            tMap.put("value", t.getTemplateId());
+            return tMap;
+        }).collect(Collectors.toList());
+    }
+
 
     @GenParamValue
     @SuccessHandle

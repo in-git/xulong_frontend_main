@@ -52,6 +52,9 @@
             <if test="ew.share != null and ew.share !=''">
                 and share = #{ew.share}
             </if>
+            <if test="ew.major != null and ew.major != ''">
+                and major = #{ew.major}
+            </if>
             <if test="ew.deptId != null">
                 <choose>
                     <!-- 本门店 -->

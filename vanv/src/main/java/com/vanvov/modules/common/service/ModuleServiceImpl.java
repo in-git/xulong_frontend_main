@@ -478,6 +478,18 @@ public class ModuleServiceImpl implements IModuleService {
             throw new CustomI18nException("template.config.empty");
         }
         EptCanvas stage = jo.getStage();
+
+        EptGoods goods = goodsMapper.selectById(stage.getGoodsId());
+        // 根据商品内容切换模版
+        if (goods != null) {
+            // 切换到库存模版
+            if (goods.getStock() != null && goods.getStock() == 0) {
+
+            } else {
+                //goods.getPromotionBegin()
+            }
+        }
+
         String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
         BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), ImageUtils.str2color(bg));
         // 渲染颜色模式
@@ -487,7 +499,7 @@ public class ModuleServiceImpl implements IModuleService {
         if (mAttr.isEmpty()) return func.apply(cache);
 
         List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
-        Map<String, Object> obj = goodsUtils.refGoods(goodsMapper.selectById(stage.getGoodsId()));
+        Map<String, Object> obj = goodsUtils.refGoods(goods);
         List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
         rAttr(dynamic, obj, true);
         attributes.addAll(dynamic);

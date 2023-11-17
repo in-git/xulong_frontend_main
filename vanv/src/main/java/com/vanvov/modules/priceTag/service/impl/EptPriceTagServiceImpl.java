@@ -102,8 +102,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1));
-            String key = vo.getTagCode().substring(4, 6);
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+            String key = vo.getTagCode().substring(3, 6);
             r = mMap.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
         } else {
@@ -212,7 +212,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 尺寸
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
-        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
+        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1)));
 
         // 颜色
         Map<String, String> color = new HashMap<>();
@@ -237,7 +237,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 判断尺寸
             String key;
             if (StrUtils.isNewCodeRule(t.getTagCode())) {
-                key = t.getTagCode().substring(4, 6);
+                key = t.getTagCode().substring(3, 6);
             } else {
                 key = t.getResolutionDesc();
             }

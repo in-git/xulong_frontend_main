@@ -92,7 +92,7 @@
                 </otherwise>
             </choose>
         </where>
-        group by batch_name
+        group by batch_name order by create_time desc
     </select>
 
     <!-- 查询对应基站未更新条目-->
