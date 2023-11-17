@@ -142,9 +142,19 @@
         </a-form-item>
 
         <a-form-item field="templateColor" label="关联模板">
-          <div class="flex gc-8 justify-between w-100">
-            <a-select placeholder="选择字段" size="mini"></a-select>
-            <a-select placeholder="选择模板" size="mini"></a-select>
+          <div class="flex gr-8 flex-col">
+            <div class="flex gc-8 justify-between w-100">
+              <a-select placeholder="选择字段" size="mini"></a-select>
+              <a-select placeholder="选择模板" size="mini"></a-select>
+            </div>
+            <div class="flex gc-8 justify-between w-100">
+              <a-select placeholder="选择字段" size="mini"></a-select>
+              <a-select placeholder="选择模板" size="mini"></a-select>
+            </div>
+            <div class="flex gc-8 justify-between w-100">
+              <a-select placeholder="选择字段" size="mini"></a-select>
+              <a-select placeholder="选择模板" size="mini"></a-select>
+            </div>
           </div>
         </a-form-item>
 

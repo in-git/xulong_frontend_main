@@ -25,6 +25,7 @@
           pageSize: tableConfig.pageSize,
           current: query.pageNum,
           total: query.total,
+          showTotal: true,
         }"
         :loading="tableLoading"
         :columns="columns"
@@ -43,6 +44,9 @@
             <a-tag color="green">{{ record.suc }}</a-tag>
             <a-tag color="orange">{{ record.wait }}</a-tag>
           </div>
+        </template>
+        <template #index="{ rowIndex }">
+          {{ rowIndex + 1 }}
         </template>
         <template #actions="{ record }">
           <a-button size="mini" @click="reissue(record)">补发</a-button>

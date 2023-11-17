@@ -67,8 +67,14 @@
         :style="componentStyle(item)"
         @dblclick="uploadVideo"
       >
-        <video v-if="!!item.src" autoplay :width="item.w" :height="item.h">
-          <source :src="item.src" />
+        <video
+          v-if="!!item.src"
+          autoplay
+          :width="item.w"
+          :height="item.h"
+          :src="item.src"
+        >
+          <source :key="item.src" />
         </video>
         <div v-else class="no-video w-100 h-100 flex flex-s">
           {{ t['上传'] }}

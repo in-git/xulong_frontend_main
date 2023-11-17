@@ -9,6 +9,8 @@ export const uploadVideo = async () => {
   if (isMp4(file.name)) {
     try {
       const result = await updateFile(file);
+      console.log(result.data.data);
+
       currentShape.value.src = result.data.data;
     } catch (error) {
       // console.log(error);

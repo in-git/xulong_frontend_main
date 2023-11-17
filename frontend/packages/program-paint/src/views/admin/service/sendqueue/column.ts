@@ -3,6 +3,10 @@ import { TableColumnData } from '@arco-design/web-vue';
 // eslint-disable-next-line import/prefer-default-export
 export const groupColumns: TableColumnData[] = [
   {
+    title: '',
+    dataIndex: 'index',
+  },
+  {
     title: '批次',
     dataIndex: 'batchName',
   },
