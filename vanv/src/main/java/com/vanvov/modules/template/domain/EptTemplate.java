@@ -57,11 +57,6 @@ public class EptTemplate implements Serializable {
     private String imgSrc;
 
     /**
-     * 绑定字段
-     */
-    private Long fieldId;
-
-    /**
      * 类型（0私有 1拷贝 2共享）
      */
     private String share;

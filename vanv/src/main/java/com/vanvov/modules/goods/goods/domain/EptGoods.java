@@ -1,9 +1,6 @@
 package com.vanvov.modules.goods.goods.domain;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -52,11 +49,13 @@ public class EptGoods implements Serializable {
     /**
      * 会员价
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private BigDecimal memberPrice;
 
     /**
      * 促销价
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private BigDecimal salePrice;
 
     /**
@@ -82,6 +81,7 @@ public class EptGoods implements Serializable {
     /**
      * 库存
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Integer stock;
 
     /**
@@ -97,11 +97,13 @@ public class EptGoods implements Serializable {
     /**
      * 促销开始
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Date promotionBegin;
 
     /**
      * 促销结束
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Date promotionEnd;
 
     /**

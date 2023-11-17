@@ -3,6 +3,7 @@ package com.vanvov.modules.template.controller;
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
@@ -100,7 +101,9 @@ public class EptTemplateController {
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
-        return iEptTemplateService.mListPage(param);
+        IPage<EptTemplateVo> iPage = iEptTemplateService.mListPage(param);
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> t.setTemplateList(iEptTemplateService.getTemplateList(t.getTemplateId()))).collect(Collectors.toList()));
+        return iPage;
     }
 
     /**
@@ -171,6 +174,7 @@ public class EptTemplateController {
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
             throw new CustomI18nException();
         }
+
         return vo;
     }
 

@@ -69,7 +69,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         // 预处理
         iPage.setRecords(iPage.getRecords().stream().peek(t -> {
             Integer stock = t.getStock();
-            t.setStock(stock == -1 ? null : stock);
+            t.setStock((stock == null || stock == -1) ? null : stock);
         }).collect(Collectors.toList()));
 
         List<Long> longs = iPage.getRecords().stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
@@ -465,11 +465,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 if (entry.getKey() == null) continue;
                 List<Long> value = entry.getValue().stream().map(EptGoods::getGoodsId).distinct().collect(Collectors.toList());
 
-                priceTagService.lambdaUpdate().set(EptPriceTag::getGoodsId, null)
-                        .ne(EptPriceTag::getDeptId, entry.getKey())
-                        .eq(value.size() == 1, EptPriceTag::getGoodsId, value.get(0))
-                        .in(value.size() > 1, EptPriceTag::getGoodsId, value)
-                        .update();
+                priceTagService.lambdaUpdate().set(EptPriceTag::getGoodsId, null).ne(EptPriceTag::getDeptId, entry.getKey()).eq(value.size() == 1, EptPriceTag::getGoodsId, value.get(0)).in(value.size() > 1, EptPriceTag::getGoodsId, value).update();
             }
         }
         // 更新商品类型(0私有 1共享)

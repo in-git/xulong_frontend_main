@@ -8,6 +8,7 @@ import com.vanvov.modules.template.vo.EptTemplateVo;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author vanv
@@ -42,4 +43,11 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * @param id 待复制模版的ID
      */
     long copyTemplate(EptTemplateVo vo, Serializable... id);
+
+    /**
+     * 读取关联模版
+     *
+     * @param id 模版ID
+     */
+    List<Map<String, String>> getTemplateList(Serializable id);
 }

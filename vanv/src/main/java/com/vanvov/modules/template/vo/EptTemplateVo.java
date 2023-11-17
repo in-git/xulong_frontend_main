@@ -16,6 +16,8 @@ import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -66,23 +68,19 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     /**
      * 模版JSON数据
      */
+    @FieldExecuteAttr(1)
     @ExcelIgnore
     private String templateData;
 
     /**
      * 模板图片地址
      */
+    @FieldExecuteAttr(1)
     @ResourceURL
     @ExcelProperty
     @I18n("poi.head.preview.uri")
     @ColumnWidth(80)
     private String imgSrc;
-
-    /**
-     * 绑定字段
-     */
-    @ExcelIgnore
-    private Long fieldId;
 
     /**
      * 类型（0私有 1拷贝 2共享）
@@ -132,6 +130,12 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
+
+    /**
+     * 关联模版
+     */
+    @ExcelIgnore
+    private List<Map<String, String>> templateList;
 
     @ExcelIgnore
     private EptResolutionVo resolution;

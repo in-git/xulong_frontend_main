@@ -2,6 +2,7 @@ package com.vanvov.modules.template.service.impl;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -17,7 +18,9 @@ import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.domain.EptTemplateRef;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
+import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import lombok.RequiredArgsConstructor;
@@ -25,12 +28,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -43,6 +45,8 @@ import java.util.Optional;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final IModuleService iModuleService;
+
+    private final EptTemplateRefMapper refMapper;
 
     /**
      * 模版 分页查询接口
@@ -73,6 +77,28 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         return list == null ? new ArrayList<>() : list;
     }
 
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public boolean editVo(EptTemplateVo vo, Class<EptTemplate> tClass) {
+        List<Map<String, String>> templateList = vo.getTemplateList();
+        if ("0".equals(vo.getMajor()) && templateList != null && !templateList.isEmpty()) {
+            List<EptTemplateRef> refs = templateList.stream().filter(t -> StringUtils.isNotBlank(t.get("param"))).filter(t -> StringUtils.isNotBlank(t.get("template")) && StrUtils.isInteger(t.get("template"))).map(t -> {
+                EptTemplateRef ref = new EptTemplateRef();
+                ref.setTemplateId(vo.getTemplateId());
+                ref.setTemplateRefName(t.get("param"));
+                ref.setTemplateRefId(Long.valueOf(t.get("template")));
+                return ref;
+            }).collect(Collectors.toList());
+            // 清除旧关联
+            refMapper.delete(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, vo.getTemplateId()));
+            for (EptTemplateRef ref : refs) {
+                if (refMapper.insert(ref) == 0) {
+                    throw new CustomI18nException("sql.execute.err");
+                }
+            }
+        }
+        return IEptTemplateService.super.editVo(vo, tClass);
+    }
 
     /**
      * @param vo 多门店参数
@@ -180,5 +206,15 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (id == null || id.length == 0) return count;
         List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
         return invokeCopyTemplate(templates, vo.getDeptId());
+    }
+
+    @Override
+    public List<Map<String, String>> getTemplateList(Serializable id) {
+        return refMapper.selectList(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, id)).stream().map(t -> {
+            Map<String, String> tMap = new HashMap<>();
+            tMap.put("param", t.getTemplateRefName());
+            tMap.put("template", "" + t.getTemplateRefId());
+            return tMap;
+        }).collect(Collectors.toList());
     }
 }
