@@ -105,7 +105,7 @@
   };
 
   const progress = (record: QueueGroup) => {
-    const percent = record.suc / record.total;
+    const percent = Number((record.suc / record.total).toFixed(0));
     let status: any = 'default';
     if (percent < 0.3) {
       status = 'danger';
