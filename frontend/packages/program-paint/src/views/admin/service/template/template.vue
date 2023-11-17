@@ -124,8 +124,8 @@
 
         <a-form-item field="mojor" label="t['模式']">
           <a-radio-group
+            v-model="form.major"
             :options="mojorList"
-            :model-value="form.major"
           ></a-radio-group>
         </a-form-item>
 

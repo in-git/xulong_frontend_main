@@ -62,8 +62,8 @@ export const paramOptions = [
     value: 'memberPrice',
   },
   {
-    label: '零售价',
-    value: 'retailPrice',
+    label: '库存',
+    value: 'stock',
   },
 ];
 export const mojorList = [
