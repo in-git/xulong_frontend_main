@@ -154,7 +154,11 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item field="templateColor" label="关联模板">
+        <a-form-item
+          v-if="form.major === '0'"
+          field="templateColor"
+          label="关联模板"
+        >
           <div class="flex gr-8 flex-col">
             <div
               v-for="(item, key) in form.templateList"
@@ -165,11 +169,13 @@
                 v-model="item.param"
                 placeholder="选择字段"
                 :options="paramOptions"
+                style="width: 160px"
                 size="mini"
               ></a-select>
               <a-select
                 v-model="item.template"
                 placeholder="选择模板"
+                style="width: 160px"
                 size="mini"
                 :options="refTemplateOptions"
               ></a-select>
@@ -241,7 +247,7 @@
       query.value.total = res.total;
       tableData.value = res.rows.map((e) => {
         e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
-        if (e.templateList) {
+        if (!e.templateList) {
           e.templateList = form.value.templateList;
         }
         return e;
@@ -272,7 +278,6 @@
     if (!record.templateList) {
       record.templateList = form.value.templateList;
     }
-
     form.value = record;
     modelBox.value = true;
   };
@@ -305,6 +310,7 @@
     getResult(result, getList, null);
     modelBox.value = false;
     resetForm();
+    console.log('save', form.value);
   }
 
   /* 删除选中的项目 */

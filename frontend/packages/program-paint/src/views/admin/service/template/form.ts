@@ -26,20 +26,10 @@ const formObject: ITemplate = {
   resolutionHeight: 0,
   major: '0',
   /* 关联的模板列表 */
-  templateList: [
-    {
-      param: '',
-      template: '',
-    },
-    {
-      param: '',
-      template: '',
-    },
-    {
-      param: '',
-      template: '',
-    },
-  ],
+  templateList: new Array(3).fill({
+    param: '',
+    template: '',
+  }),
 };
 
 export const form = ref<ITemplate>({
@@ -47,6 +37,10 @@ export const form = ref<ITemplate>({
 });
 
 export function resetForm() {
+  formObject.templateList = new Array(3).fill({
+    param: '',
+    template: '',
+  });
   form.value = {
     ...formObject,
   };
