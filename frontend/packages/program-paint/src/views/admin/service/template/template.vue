@@ -88,7 +88,7 @@
       </template>
 
       <template #major="{ record }">
-        <a-tag v-if="parseInt(record.major, 10) === 1">主</a-tag>
+        <a-tag v-if="`${record.major}` === EMAJOR.MAIN">主</a-tag>
         <a-tag v-else>副</a-tag>
       </template>
 
@@ -155,7 +155,7 @@
         </a-form-item>
 
         <a-form-item
-          v-if="form.major === '0'"
+          v-if="form.major === EMAJOR.MAIN"
           field="templateColor"
           label="关联模板"
         >
@@ -203,7 +203,7 @@
   } from '@/api/service/template/template';
   import { SelectOptionData } from '@arco-design/web-vue';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { ITemplate } from '@/api/service/template/types';
+  import { EMAJOR, ITemplate } from '@/api/service/template/types';
   import { IQueryParams } from '@/interface/http/IAxios';
   import { listResolution } from '@/api/service/resolution/resolution';
   import { getResult } from '@/utils/form';
@@ -310,7 +310,6 @@
     getResult(result, getList, null);
     modelBox.value = false;
     resetForm();
-    console.log('save', form.value);
   }
 
   /* 删除选中的项目 */

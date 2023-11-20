@@ -1,5 +1,10 @@
 import { SelectOptionData } from '@arco-design/web-vue';
 
+// eslint-disable-next-line no-shadow
+export enum EMAJOR {
+  MAIN = '0',
+  SUB = '1',
+}
 export interface ITemplate {
   templateId?: string;
   templateName: string;
@@ -24,7 +29,7 @@ export interface ITemplate {
   resolutionHeight: number;
   templateList: Array<any>;
   /* 是否是主模板 */
-  major: '0' | '1';
+  major: EMAJOR;
 }
 export type TemplateStatistics = {
   desc: string;

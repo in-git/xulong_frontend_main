@@ -1,4 +1,4 @@
-import { ITemplate } from '@/api/service/template/types';
+import { EMAJOR, ITemplate } from '@/api/service/template/types';
 import { SelectOptionData } from '@arco-design/web-vue';
 import { ref } from 'vue';
 
@@ -24,7 +24,7 @@ const formObject: ITemplate = {
   resolutionDesc: '',
   resolutionWidth: 0,
   resolutionHeight: 0,
-  major: '0',
+  major: EMAJOR.MAIN,
   /* 关联的模板列表 */
   templateList: new Array(3).fill({
     param: '',
