@@ -48,6 +48,7 @@
         <template #index="{ rowIndex }">
           {{ rowIndex + 1 }}
         </template>
+
         <template #actions="{ record }">
           <a-button size="mini" @click="reissue(record)">补发</a-button>
           <a-button

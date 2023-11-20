@@ -76,6 +76,7 @@
     total: 0,
     resolutionId: '',
     templateName: '',
+    major: '1',
   });
   const getList = () => {
     loading.value = true;

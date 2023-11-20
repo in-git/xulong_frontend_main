@@ -21,6 +21,11 @@ export const columns: Array<TableColumnData> = [
     dataIndex: 'storeName',
   },
   {
+    title: '主/副',
+    dataIndex: 'major',
+    slotName: 'major',
+  },
+  {
     title: '是否共享',
     dataIndex: 'share',
   },

@@ -87,6 +87,11 @@
         </div>
       </template>
 
+      <template #major="{ record }">
+        <a-tag v-if="parseInt(record.major, 10) === 1">主</a-tag>
+        <a-tag v-else>副</a-tag>
+      </template>
+
       <template #share="{ record }">
         <template v-if="Number(record.share) === 0">
           <icon-stop style="color: red" />
