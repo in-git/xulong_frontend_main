@@ -166,6 +166,7 @@
                 v-model="item.template"
                 placeholder="选择模板"
                 size="mini"
+                :options="refTemplateOptions"
               ></a-select>
             </div>
           </div>
