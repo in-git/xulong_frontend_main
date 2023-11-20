@@ -273,14 +273,12 @@
   }
   /* 编辑模板 */
   const editTemplate = async (record: ITemplate) => {
-    await getTemplateOptions(record.templateId || '');
-    getResolution();
-    console.log(record.templateList);
-
     form.value = record;
     if (!record.templateList || record.templateList.length === 0) {
       form.value.templateList = filedList;
     }
+    await getTemplateOptions(record.templateId || '');
+    getResolution();
     modelBox.value = true;
   };
   /* 已经选择的值 */
