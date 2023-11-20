@@ -96,6 +96,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                     throw new CustomI18nException("sql.execute.err");
                 }
             }
+        } else {
+            // 清除旧关联
+            refMapper.delete(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, vo.getTemplateId()));
         }
         return IEptTemplateService.super.editVo(vo, tClass);
     }

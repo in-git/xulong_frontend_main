@@ -487,11 +487,11 @@ public class ModuleServiceImpl implements IModuleService {
                 return jo;
             }
             // 促销模版
-            if (goods.getPromotionBegin() != null && goods.getPromotionEnd() != null) {
+            if (goods.getSalePrice() != null) {
                 Date begin = goods.getPromotionBegin();
                 Date end = goods.getPromotionEnd();
                 Date now = new Date();
-                if (begin.before(now) && end.after(now) && goods.getSalePrice() != null) {
+                if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
                     LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
                     wrapper.eq(EptTemplateRef::getTemplateId, stage.getId()).eq(EptTemplateRef::getTemplateRefName, "salePrice");
                     EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
@@ -700,16 +700,14 @@ public class ModuleServiceImpl implements IModuleService {
             } else {
                 final Map<Long, Long> mTemplate = configure.getTemplate();
                 // 根据更换模版
-                tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId()))
-                        .entrySet().parallelStream()
-                        .forEach(t -> {
-                            EptTemplateJson jo = readCacheTemplate(t.getKey());
-                            if (jo == null || jo.getStage() == null) {
-                                log.warn("No templates related to {} were found.", t.getKey());
-                                return;
-                            }
-                            renderTemplate(jo, t.getValue(), configure);
-                        });
+                tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId())).entrySet().parallelStream().forEach(t -> {
+                    EptTemplateJson jo = readCacheTemplate(t.getKey());
+                    if (jo == null || jo.getStage() == null) {
+                        log.warn("No templates related to {} were found.", t.getKey());
+                        return;
+                    }
+                    renderTemplate(jo, t.getValue(), configure);
+                });
             }
         }, 500, TimeUnit.MILLISECONDS);
     }
