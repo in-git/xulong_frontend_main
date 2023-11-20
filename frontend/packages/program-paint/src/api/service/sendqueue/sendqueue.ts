@@ -64,7 +64,7 @@ export function groupsList(
   });
 }
 export function reissueByTime(
-  type: 'min' | 'hover' | 'day',
+  type: 'min' | 'hour' | 'day',
   value: number
 ): Promise<ITableResponse<QueueGroup>> {
   return http.request({
