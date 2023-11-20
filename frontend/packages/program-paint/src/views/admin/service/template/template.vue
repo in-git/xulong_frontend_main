@@ -275,7 +275,7 @@
   const editTemplate = async (record: ITemplate) => {
     await getTemplateOptions(record.templateId || '');
     getResolution();
-    if (!record.templateList) {
+    if (!record.templateList || record.templateList.length === 0) {
       record.templateList = form.value.templateList;
     }
     form.value = record;
