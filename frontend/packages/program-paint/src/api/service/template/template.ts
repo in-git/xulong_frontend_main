@@ -83,7 +83,7 @@ export function refOptions(id: string): Promise<IResponse<any>> {
     url: `/template/template/refOptions`,
     method: 'get',
     params: {
-      scope: 0,
+      scope: 3,
       templateId: id,
     },
   });

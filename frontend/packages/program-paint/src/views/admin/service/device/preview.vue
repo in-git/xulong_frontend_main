@@ -24,7 +24,7 @@
         </div>
       </a-card>
     </div>
-    <div class="image-container">
+    <div class="image-container flex flex-s">
       <img :src="image" :style="{ transform: `scale(${scale})` }" />
     </div>
   </div>
@@ -97,6 +97,7 @@
       height: calc(100% - 100px);
       overflow: hidden;
       padding: 20px;
+      width: 100%;
       img {
         max-width: 100%;
         transform-origin: 50% 30%;

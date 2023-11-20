@@ -187,7 +187,6 @@
     delTemplate,
     listTemplate,
     refOptions,
-    templateQuery,
     updateTemplate,
   } from '@/api/service/template/template';
   import { SelectOptionData } from '@arco-design/web-vue';
@@ -200,7 +199,7 @@
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
-  import { form, paramOptions, mojorList } from './form';
+  import { form, paramOptions, mojorList, resetForm } from './form';
   import { columns } from './columns';
   import { getResolution, resolutionList } from './data';
 
@@ -234,7 +233,6 @@
   const getList = () => {
     listTemplate(query.value).then((res) => {
       query.value.total = res.total;
-
       tableData.value = res.rows.map((e) => {
         e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
         if (e.templateList) {
@@ -268,6 +266,7 @@
     if (!record.templateList) {
       record.templateList = form.value.templateList;
     }
+
     form.value = record;
     modelBox.value = true;
   };
@@ -297,8 +296,9 @@
       return;
     }
     const result = await updateTemplate(form.value);
-    getResult(result, getList, form.value);
+    getResult(result, getList, null);
     modelBox.value = false;
+    resetForm();
   }
 
   /* 删除选中的项目 */
