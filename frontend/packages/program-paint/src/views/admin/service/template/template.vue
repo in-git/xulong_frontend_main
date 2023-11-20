@@ -211,7 +211,7 @@
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
-  import { form, paramOptions, mojorList, resetForm } from './form';
+  import { form, paramOptions, mojorList, resetForm, filedList } from './form';
   import { columns } from './columns';
   import { getResolution, resolutionList } from './data';
 
@@ -275,10 +275,12 @@
   const editTemplate = async (record: ITemplate) => {
     await getTemplateOptions(record.templateId || '');
     getResolution();
-    if (!record.templateList || record.templateList.length === 0) {
-      record.templateList = form.value.templateList;
-    }
+    console.log(record.templateList);
+
     form.value = record;
+    if (!record.templateList || record.templateList.length === 0) {
+      form.value.templateList = filedList;
+    }
     modelBox.value = true;
   };
   /* 已经选择的值 */
