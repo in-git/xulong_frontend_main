@@ -36,7 +36,7 @@ CREATE TABLE `ept_template_ref` (
   `template_id` bigint(20) NOT NULL COMMENT '主键',
   `template_ref_id` bigint(20) NOT NULL COMMENT '关联模版',
   `template_ref_name` varchar(20) NOT NULL COMMENT '关联字段',
-  PRIMARY KEY (`template_id`,`template_ref_id`) USING BTREE,
+  PRIMARY KEY (`template_id`,`template_ref_name`) USING BTREE,
   CONSTRAINT `ept_template_id_FK` FOREIGN KEY (`template_id`) REFERENCES `ept_template` (`template_id`) ON DELETE CASCADE,
   CONSTRAINT `ept_template_ref_id_FK` FOREIGN KEY (`template_ref_id`) REFERENCES `ept_template` (`template_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='模版关联';
