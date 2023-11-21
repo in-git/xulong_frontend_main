@@ -274,9 +274,8 @@
   }
   /* 编辑模板 */
   const editTemplate = async (record: ITemplate) => {
+    resetForm();
     form.value = record;
-    console.log(record);
-
     if (!record.templateList || record.templateList.length === 0) {
       form.value.templateList = filedList;
     }
