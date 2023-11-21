@@ -271,35 +271,24 @@ public class EptPriceTagController {
     }
 
     /**
-     * @param type 0批量导入 1批量绑定
+     * 批量绑定模版
      */
-    @ApiOperation("价签模板下载")
+    @ApiOperation("价签批量绑定模板下载")
     @GetMapping("xlsx")
-    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp, String type) {
+    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp) {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             final Locale locale = tokenService.getBrowseLocale();
-            String name = MessageUtils.message("tag.batch.file", locale);
-            byte[] bytes;
-            // 价签模版
-            if ("0".equals(type)) {
-                String[] station = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
-                String[] size = iEptPriceTagService.mSizeList().keySet().stream().map(String::valueOf).toArray(String[]::new);
-                // 表头
-                List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagXls.class, locale);
-                Map<Integer, String[]> map = new HashMap<>();
-                map.put(0, station);
-                map.put(2, size);
-                bytes = EasyExcelUtils.exportExcel(name, strings, map);
-            } else {
-                name = MessageUtils.message("tag.batch.bind.file", locale);
-                String[] objects = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
-                // 表头
-                List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagXlsBind.class, locale);
-                Map<Integer, String[]> map = new HashMap<>();
-                map.put(1, objects);
-                bytes = EasyExcelUtils.exportExcel(name, strings, map);
-            }
+            String name = MessageUtils.message("tag.batch.bind.file", locale);
+            String[] templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+            String[] stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
+            // 表头
+            List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagBound.class, locale);
+            Map<Integer, String[]> map = new HashMap<>();
+            map.put(2, templates);
+            map.put(3, stations);
+            byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
+
             resp.setContentType("application/octet-stream;charset=utf-8");
             resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
@@ -311,20 +300,14 @@ public class EptPriceTagController {
     }
 
     /**
-     * @param file 文件
-     * @param type 0批量商品 1批量改价
+     * @param file 批量绑定文件
      */
     @SuccessHandle(false)
     @PostMapping("xlsx")
-    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file, String type) throws Exception {
+    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file) throws Exception {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
-        if ("0".equals(type)) {
-            int i = iEptPriceTagService.bachWrite(file.getBytes(), sysUser.getDeptId());
-            return MessageUtils.message("tag.batch.success", i);
-        } else {
-            int i = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
-            return MessageUtils.message("tag.batch.bind.success", i);
-        }
+        int i = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
+        return MessageUtils.message("tag.batch.bind.success", i);
     }
 
 

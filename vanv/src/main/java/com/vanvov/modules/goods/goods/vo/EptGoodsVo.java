@@ -64,7 +64,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品SKU
      */
     @FixedFields
-    @GoodsXls
+    @GoodsXls(2)
     @ExcelProperty
     @I18n("poi.head.goods.sku")
     @ColumnWidth(20)
@@ -86,7 +86,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 计价单位
      */
     @FixedFields
-    @GoodsXls(2)
+    @GoodsXls(3)
     @ExcelProperty
     @I18n("poi.head.goods.unit")
     @ColumnWidth(15)
@@ -96,7 +96,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 零售价
      */
     @FixedFields
-    @GoodsXls(3)
+    @GoodsXls(4)
     @GoodsPriceXls(1)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -109,7 +109,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 会员价
      */
     @FixedFields
-    @GoodsXls(4)
+    @GoodsXls(5)
     @GoodsPriceXls(2)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -122,7 +122,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销价
      */
     @FixedFields
-    @GoodsXls(5)
+    @GoodsXls(6)
     @GoodsPriceXls(3)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -135,7 +135,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 规格
      */
     @FixedFields
-    @GoodsXls(8)
+    @GoodsXls(7)
     @ExcelProperty
     @I18n("poi.head.goods.specif")
     @ColumnWidth(15)
@@ -216,6 +216,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @FixedFields
     @GoodsXls(16)
+    @ExcelProperty
     @I18n("poi.head.goods.promotionDate")
     @ColumnWidth(25)
     private String productionDate;
@@ -304,6 +305,8 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 类型（0私有 1拷贝 2共享）
      */
+    @ExcelProperty
+    @I18n("poi.head.goods.share")
     private String share;
 
     /**

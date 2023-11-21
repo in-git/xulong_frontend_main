@@ -5,7 +5,7 @@ ALTER TABLE `ept_goods` CHANGE sales_unit sales_unit varchar(10) NULL COMMENT '�
 ALTER TABLE `ept_goods` ADD `specif` varchar(100) DEFAULT NULL COMMENT '规格' AFTER `sales_unit`;
 ALTER TABLE `ept_goods` ADD `grade` varchar(100) DEFAULT NULL COMMENT '等级' AFTER `specif`;
 ALTER TABLE `ept_goods` ADD `origin` varchar(100) DEFAULT NULL COMMENT '产地' AFTER `grade`;
-ALTER TABLE `ept_goods` ADD `stock` int(11) DEFAULT -1 COMMENT '库存' AFTER `origin`;
+ALTER TABLE `ept_goods` ADD `stock` int(11) DEFAULT NULL COMMENT '库存' AFTER `origin`;
 ALTER TABLE `ept_goods` ADD `model` varchar(100) DEFAULT NULL COMMENT '型号' AFTER `stock`;
 ALTER TABLE `ept_goods` ADD `item_no` varchar(100) DEFAULT NULL COMMENT '货号' AFTER `model`;
 ALTER TABLE `ept_goods` ADD `promotion_begin` datetime DEFAULT NULL COMMENT '促销开始' AFTER `item_no`;

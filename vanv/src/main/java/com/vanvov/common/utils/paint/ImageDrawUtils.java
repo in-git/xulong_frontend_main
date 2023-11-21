@@ -150,12 +150,12 @@ public final class ImageDrawUtils {
                 if (StrUtils.isURL(vURL)) {
                     // 异步执行
                     SpringUtils.getBean(ScheduledExecutorService.class).schedule(() -> {
-                        int rate = 3500 * 1000;
                         int width = attribute.getWidth();
                         int height = attribute.getHeight();
                         // 读取文件名
                         try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
                             ff.start();
+                            int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
                             // MP4、分辨率
                             if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
                                 ff.stop();

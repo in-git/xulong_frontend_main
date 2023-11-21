@@ -11,6 +11,6 @@ import java.lang.annotation.*;
 @Target({ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
-public @interface TagXlsBind {
+public @interface TagBound {
     int value() default 0;
 }

@@ -75,18 +75,11 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     Map<String, EptResolution> mSizeList();
 
     /**
-     * 批量导入
-     *
-     * @param bytes 字节
-     */
-    int bachWrite(byte[] bytes, Long deptId) throws IOException;
-
-    /**
      * 批量绑定价签
      *
      * @param bytes 字节流
      */
-    int bachBind(byte[] bytes, Long deptId, String originalFilename) throws IOException;
+    int bachBind(byte[] bytes, Long deptId, String file) throws IOException;
 
     /**
      * 入库
