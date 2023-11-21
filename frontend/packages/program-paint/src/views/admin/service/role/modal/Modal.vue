@@ -9,11 +9,13 @@
       </div>
     </div>
     <div class="flex-1 flex gc-8 px-12">
-      <div class="flex-1 roles flex flex-col gr-4 pt-8">
+      <div class="flex-1 roles flex flex-col gr-12 pt-8">
         <div v-for="(item, key) in treeList" :key="key" class="flex px-12 gc-6">
           <div class="module flex align-center">
             <label :for="item.key" class="flex gc-2 align-center">
-              <div>{{ item.title }}</div>
+              <a-tooltip :content="item.title">
+                <div>{{ item.title }}</div>
+              </a-tooltip>
               <input
                 :id="item.key"
                 v-model="item.selected"
@@ -108,7 +110,6 @@
 
   const selectParent = (item: Tree) => {
     const isExsit = formModal.value.menuIds.has(item.key);
-    console.log(isExsit);
 
     if (!isExsit) {
       formModal.value.menuIds.add(item.key);

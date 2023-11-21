@@ -108,6 +108,7 @@
       draggable
       :footer="false"
       :title="t['操作']"
+      @close="resetForm"
     >
       <a-form :model="form" auto-label-width @submit="saveOrUpdate">
         <a-form-item
@@ -274,9 +275,22 @@
   /* 编辑模板 */
   const editTemplate = async (record: ITemplate) => {
     form.value = record;
+
     if (!record.templateList || record.templateList.length === 0) {
       form.value.templateList = filedList;
     }
+    /* 补充的列表 */
+
+    form.value.templateList = form.value.templateList.concat(
+      JSON.parse(
+        JSON.stringify(
+          new Array(3 - record.templateList.length).fill({
+            param: '',
+            template: '',
+          })
+        )
+      )
+    );
     await getTemplateOptions(record.templateId || '');
     getResolution();
     modelBox.value = true;
@@ -338,7 +352,7 @@
       });
     }
   };
-
+  resetForm();
   const pageSizeChange = (size: number) => {
     query.value.pageSize = size;
     getList();

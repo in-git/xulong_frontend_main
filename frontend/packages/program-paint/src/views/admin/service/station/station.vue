@@ -25,7 +25,6 @@
     <a-table
       v-bind="comTableConfig"
       v-model:selectedKeys="selectedKeys"
-      size="small"
       page-position="bottom"
       :bordered="{ cell: true }"
       :columns="watchColumn"

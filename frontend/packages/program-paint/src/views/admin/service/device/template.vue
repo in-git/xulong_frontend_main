@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
   import { listTemplate } from '@/api/service/template/template';
-  import { ITemplate } from '@/api/service/template/types';
+  import { EMAJOR, ITemplate } from '@/api/service/template/types';
   import { onMounted, onUpdated, ref, watch } from 'vue';
   import { clickTplPreviewWithGoods } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
@@ -76,7 +76,7 @@
     total: 0,
     resolutionId: '',
     templateName: '',
-    major: '1',
+    major: EMAJOR.MAIN,
   });
   const getList = () => {
     loading.value = true;
