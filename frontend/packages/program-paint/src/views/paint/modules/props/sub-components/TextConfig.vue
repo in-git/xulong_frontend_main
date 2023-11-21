@@ -76,6 +76,9 @@
       <a-checkbox v-model="currentShape.wordWrap">
         <span class="text-12 text-999">{{ t['单词换行'] }}</span>
       </a-checkbox>
+      <a-checkbox v-model="wrap" @change="setWhiteSpace">
+        <span class="text-12 text-999">{{ t['原始格式'] }}</span>
+      </a-checkbox>
       <a-checkbox v-model="currentShape.bold">
         <span class="text-12 text-999">{{ t['加粗'] }}</span>
       </a-checkbox>
@@ -150,6 +153,7 @@
   const t = translate('模板模块');
 
   const underline = ref(false);
+  const wrap = ref(false);
   const lineThrough = ref(false);
   function getArabic(number: number): any {
     // eslint-disable-next-line no-restricted-globals
@@ -168,6 +172,7 @@
       '٨',
       '٩',
     ];
+
     const numberString = String(number);
     let result = '';
 
@@ -183,6 +188,10 @@
 
     return result;
   }
+  const setWhiteSpace = () => {
+    console.log(currentShape.value);
+    currentShape.value.wrap = wrap.value ? 'pre' : 'normal';
+  };
   const toArabic = () => {
     if (currentShape.value.arabic) {
       const number = getArabic(currentShape.value.text);

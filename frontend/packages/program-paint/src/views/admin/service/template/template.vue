@@ -172,7 +172,6 @@
                 :options="paramOptions"
                 style="width: 160px"
                 size="mini"
-                disabled
               ></a-select>
               <a-select
                 v-model="item.template"
