@@ -12,7 +12,6 @@ import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.FileUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
@@ -108,9 +107,13 @@ public class LabelController {
             // 读取视频控件
             EptAttribute attr = template.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
             int offsetY = 0;
+
             String iUrl = tag.getImgSrc();
             String[] strings = iUrl.split("/");
             String pictureName = strings[strings.length - 1];
+
+            String pictureUrl = "#";
+            String pictureMD5 = "";
 
             int bgHeight = canvas.getHeight();
             // 有视频
@@ -141,11 +144,10 @@ public class LabelController {
                             cache.setRGB(i, j, rgb);
                         }
                     }
-                    iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
+                    pictureUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
                     pictureName = "NEW_" + pictureName;
-                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
-                } else {
-                    iUrl = "#";
+                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + pictureUrl));
+                    pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
                 }
 
                 // 视频地址
@@ -185,9 +187,9 @@ public class LabelController {
             picture.put("Height", bgHeight);
 
 
-            picture.put("PictureUrl", "#".equals(iUrl) ? "#" : StrUtils.preUrlReplace(baseUrl, iUrl));
+            picture.put("PictureUrl", pictureUrl);
             picture.put("PictureName", pictureName);
-            picture.put("PictureMD5", DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl)));
+            picture.put("PictureMD5", pictureMD5);
             data.put("LabelPicture", picture);
             data.put("Nlast", tag.getNLast());
 
