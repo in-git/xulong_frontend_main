@@ -133,7 +133,7 @@ public class LabelController {
                 } else {
                     bgHeight = attr.getY();
                 }
-
+                // 有背景图
                 if (height > 0) {
                     // 读取图片
                     BufferedImage image = ImageIO.read(new URL(baseUrl + iUrl));
@@ -144,13 +144,13 @@ public class LabelController {
                             cache.setRGB(i, j, rgb);
                         }
                     }
-                    pictureUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
+                    iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
                     pictureName = "NEW_" + pictureName;
-                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + pictureUrl));
+                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
 
-                    pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
+                    pictureUrl = baseUrl + iUrl;
+                    pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl));
                 }
-
                 // 视频地址
                 String vUrl = attr.getImg();
                 if (StringUtils.isNotBlank(vUrl)) {
@@ -179,6 +179,10 @@ public class LabelController {
 
                     video.put("VideoList", videoList);
                     data.put("LabelVideo", video);
+                    // 图片纵轴偏移
+                    if ((attr.getY() + attr.getHeight()) >= canvas.getHeight()) {
+                        offsetY = canvas.getHeight();
+                    }
                 }
             }
             JSONObject picture = new JSONObject();
