@@ -96,7 +96,7 @@ public class LabelController {
         JSONObject data = new JSONObject();
         data.put("Id", "D5E7D1A9BBE1");
         data.put("ItemCode", "D5E7D1A9BBE1");
-        data.put("ItemName", "RGB LCD Demo");
+        data.put("ItemName", "RGB LCD");
         data.put("Nlast", nlast);
         iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
@@ -112,8 +112,8 @@ public class LabelController {
             String[] strings = iUrl.split("/");
             String pictureName = strings[strings.length - 1];
 
-            String pictureUrl = "#";
-            String pictureMD5 = "";
+            String pictureUrl = baseUrl + iUrl;
+            String pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl));
 
             int bgHeight = canvas.getHeight();
             // 有视频
@@ -147,6 +147,7 @@ public class LabelController {
                     pictureUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
                     pictureName = "NEW_" + pictureName;
                     ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + pictureUrl));
+
                     pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
                 }
 
