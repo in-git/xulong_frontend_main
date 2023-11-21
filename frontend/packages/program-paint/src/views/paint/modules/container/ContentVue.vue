@@ -256,7 +256,6 @@
           /* 当检测到冲突 */
           const id = dom.getAttribute('data-id');
           if (!id) return;
-          const current = findShapeById(id);
           if (isCollision) {
             selectSet.value.add(id);
             // current.hiddenHandle = false;

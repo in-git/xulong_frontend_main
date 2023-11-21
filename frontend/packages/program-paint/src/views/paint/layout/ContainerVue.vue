@@ -39,10 +39,10 @@
 
 <script setup lang="ts">
   import ContentVue from '@/views/paint/modules/container/ContentVue.vue';
-  import { onMounted, onUnmounted, ref } from 'vue';
+  import { onMounted, onUnmounted, ref, watch } from 'vue';
   import { getTheme } from '@/store/modules/system/system.utils';
   import { getTemplate } from '@/api/service/template/template';
-  import { shapeList } from '@/data/bus/shapes';
+  import { dragBoxConfig, selectSet, shapeList } from '@/data/bus/shapes';
   import {
     stageConfig,
     setStageSize,
@@ -53,10 +53,11 @@
   import { useRoute } from 'vue-router';
   import { DynamicText } from '@/types/TextShape';
   import { IShapeProps } from '@/interface/shape/IShape';
+  import { useMagicKeys } from '@vueuse/core';
   import NewTemplate from './NewTemplate.vue';
   import { initNickname, loadResolution, resolutionlist } from './init';
   import PluginVue from './PluginVue.vue';
-  import { showPreview, showLogin, onDrop, cancelEvent } from './bus';
+  import { showPreview, onDrop, cancelEvent } from './bus';
   import PropsVue from './PropsVue.vue';
   import SidebarVue from './SidebarVue.vue';
   import PreviewVue from './PreviewVue.vue';
@@ -130,6 +131,16 @@
     loadTemplate();
     const theme = getTheme();
     document.body.setAttribute('arco-theme', theme.value || 'dark');
+    const { Delete } = useMagicKeys();
+
+    watch(Delete, (v) => {
+      if (v) {
+        shapeList.value = shapeList.value.filter((e) => {
+          return !selectSet.value.has(e.id);
+        });
+        dragBoxConfig.value.show = false;
+      }
+    });
 
     /*  */
   });
