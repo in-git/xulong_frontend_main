@@ -1,16 +1,23 @@
 import { EMAJOR, ITemplate } from '@/api/service/template/types';
-import { SelectOptionData } from '@arco-design/web-vue';
 import { ref } from 'vue';
 
 /* 字段列表 */
-export const filedList = JSON.parse(
-  JSON.stringify(
-    new Array(3).fill({
-      param: '',
+export const getFiledList = () => {
+  return [
+    {
+      param: 'salePrice',
       template: '',
-    })
-  )
-);
+    },
+    {
+      param: 'memberPrice',
+      template: '',
+    },
+    {
+      param: 'stock',
+      template: '',
+    },
+  ];
+};
 const formObject: ITemplate = {
   templateId: '',
   templateName: '',
@@ -35,7 +42,7 @@ const formObject: ITemplate = {
   resolutionHeight: 0,
   major: EMAJOR.MAIN,
   /* 关联的模板列表 */
-  templateList: filedList,
+  templateList: getFiledList(),
 };
 
 export const form = ref<ITemplate>({
@@ -43,7 +50,7 @@ export const form = ref<ITemplate>({
 });
 
 export function resetForm() {
-  formObject.templateList = filedList;
+  formObject.templateList = getFiledList();
   form.value = {
     ...formObject,
   };

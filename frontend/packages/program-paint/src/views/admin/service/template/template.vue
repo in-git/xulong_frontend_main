@@ -172,6 +172,7 @@
                 :options="paramOptions"
                 style="width: 160px"
                 size="mini"
+                disabled
               ></a-select>
               <a-select
                 v-model="item.template"
@@ -212,7 +213,13 @@
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
   import InDelete from '../../components/InDelete.vue';
-  import { form, paramOptions, mojorList, resetForm, filedList } from './form';
+  import {
+    form,
+    paramOptions,
+    mojorList,
+    resetForm,
+    getFiledList,
+  } from './form';
   import { columns } from './columns';
   import { getResolution, resolutionList } from './data';
 
@@ -277,7 +284,7 @@
     resetForm();
     form.value = record;
     if (!record.templateList || record.templateList.length === 0) {
-      form.value.templateList = filedList;
+      form.value.templateList = getFiledList();
     }
     /* 补充的列表 */
 
