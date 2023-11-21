@@ -473,9 +473,9 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     private EptTemplateJson refTemplate(EptGoods goods, EptTemplateJson jo) {
-        EptCanvas stage = jo.getStage();
         // 根据商品内容切换模版
         if (goods != null) {
+            EptCanvas stage = jo.getStage();
             // 库存模版
             if (goods.getStock() != null && goods.getStock() == 0) {
                 LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
@@ -685,7 +685,7 @@ public class ModuleServiceImpl implements IModuleService {
         executorService.schedule(() -> {
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
                 // 按商品分组
-                for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId)).entrySet()) {
+                for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(t -> t.getGoodsId() == null ? -1L : t.getGoodsId())).entrySet()) {
                     final EptGoods goods = goodsMapper.selectById(entry.getKey());
                     entry.getValue().stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> {
                         EptTemplateJson jo = readCacheTemplate(t.getKey());
