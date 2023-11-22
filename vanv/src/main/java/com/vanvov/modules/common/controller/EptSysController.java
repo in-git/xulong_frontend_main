@@ -2,6 +2,9 @@ package com.vanvov.modules.common.controller;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.lang.UUID;
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.write.metadata.style.WriteCellStyle;
+import com.alibaba.excel.write.style.HorizontalCellStyleStrategy;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
@@ -13,6 +16,7 @@ import com.vanvov.common.utils.ip.AddressUtils;
 import com.vanvov.common.utils.paint.FontFile;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.ShakeRGB;
+import com.vanvov.common.utils.poi.EasyExcelStyle;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.config.properties.TokenProperties;
 import com.vanvov.framework.web.service.TokenService;
@@ -20,6 +24,7 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.vo.AutoIdModel;
 import com.vanvov.modules.fonts.domain.EptFonts;
 import com.vanvov.modules.fonts.service.IEptFontsService;
 import com.vanvov.modules.saas.domain.EptSaas;
@@ -40,13 +45,19 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -342,8 +353,8 @@ public class EptSysController {
      * @param param 时区
      */
     @SuccessHandle
-    @GetMapping("timezone/{param}")
-    public Object setUserTimezone(@PathVariable("param") String param) {
+    @GetMapping("timezone")
+    public Object setUserTimezone(@RequestParam("value") String param) {
         String timezone = Optional.ofNullable(param).orElse("");
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         SysUser user = loginUser.getUser();
@@ -356,5 +367,39 @@ public class EptSysController {
             tokenService.refreshToken(loginUser);
         }
         return update;
+    }
+
+    /**
+     * ID自动
+     **/
+    @GetMapping("auto/id")
+    public void autoId(@RequestParam("model") Integer model, @RequestParam("count") Integer count, @RequestParam(value = "index", required = false) Long index, HttpServletResponse resp) {
+        if (model == null || count == null) throw new CustomI18nException();
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
+        LocalDate now = LocalDate.now();
+        String prefix = now.format(formatter).substring(3) + String.format("%03d", model);
+        index = index == null ? 32068171 : index;
+
+        List<AutoIdModel> data = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            AutoIdModel t = new AutoIdModel();
+            t.setTagCode(prefix + String.format("%010d", index + i));
+            data.add(t);
+        }
+
+        Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
+        // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
+        HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
+        try (OutputStream out = resp.getOutputStream()) {
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(prefix + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+
+            EasyExcel.write(out, AutoIdModel.class).registerWriteHandler(horizontalCellStyleStrategy).sheet("Sheet").doWrite(data);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("data.output.error");
+        }
     }
 }

@@ -114,6 +114,30 @@ public class EptPriceTagController {
     }
 
     /**
+     * 导出价签设备清单
+     */
+    @ApiOperation("价签清单导出")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
+    @GetMapping("/manifest")
+    public void manifest(HttpServletResponse resp, EptPriceTagVo param) {
+        Locale locale = tokenService.getBrowseLocale();
+        // 表头
+        List<List<String>> heads = RefUtils.refColumnsList(EptPriceTagVo.class, Manifest.class, locale);
+        // 数据项
+        List<List<String>> values = RefUtils.refManifestData(EptPriceTagVo.class, iEptPriceTagService.mList(param));
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("data.output.error");
+        }
+    }
+
+    /**
      * 获取价签详细信息
      */
     @ResourceURL

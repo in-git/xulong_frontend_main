@@ -469,7 +469,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @SneakyThrows
     @Override
-    public int selectGenre(Long[] id, String share) {
+    public int selectShare(Long[] id, String share) {
         if (id == null || id.length == 0) return 0;
 
         LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
@@ -485,7 +485,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @SneakyThrows
     @Override
-    public int ounTouchGenre(LoginUser loginUser, String share) {
+    public int ounTouchShare(LoginUser loginUser, String share) {
         // 所在门店ID
         Long deptId = loginUser.getUser().getDeptId();
         LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();

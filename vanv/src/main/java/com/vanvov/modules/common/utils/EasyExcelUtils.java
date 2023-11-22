@@ -45,6 +45,32 @@ public final class EasyExcelUtils {
     }
 
     /**
+     * @param header 表头
+     * @param data   数据
+     * @return 字节流
+     */
+    public static <T> byte[] exportExcel(List<List<String>> header, List<List<String>> data) throws IOException {
+        Map<String, WriteCellStyle> styles = EasyExcelStyle.getStyles();
+        // 这个策略是 头是头的样式 内容是内容的样式 其他的策略可以自己实现
+        HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            EasyExcel.write(out).registerWriteHandler(horizontalCellStyleStrategy).registerWriteHandler(new CellWriteHandler() {
+                @Override
+                public void afterCellDispose(CellWriteHandlerContext context) {
+                    // 当前事件会在 数据设置到poi的cell里面才会回调
+                    if (context.getHead()) {
+                        Cell cell = context.getCell();
+                        Sheet sheet = context.getWriteSheetHolder().getSheet();
+                        // 设置动态列默认宽度
+                        sheet.setColumnWidth(cell.getColumnIndex(), 5000);
+                    }
+                }
+            }).head(header).sheet("Sheet").doWrite(data);
+            return out.toByteArray();
+        }
+    }
+
+    /**
      * 动态模板
      *
      * @param sheetName 表名

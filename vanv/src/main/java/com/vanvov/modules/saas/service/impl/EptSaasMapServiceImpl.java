@@ -141,7 +141,7 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
             String params = "uid=" + map.getUid() + "&sign=" + sign + "&timestamp=" + timestamp;
             String str = HttpUtils.get(map.getNotice(), params);
 
-            if (str.length() == 0 || 200 != JSON.parseObject(str).getInteger("code")) {
+            if (str.isEmpty() || 200 != JSON.parseObject(str).getInteger("status")) {
                 lambdaUpdate().set(EptSaasMap::getRetryTm, retryTm == -1 ? 15 : retryTm * 2).set(EptSaasMap::getUpdateTime, LocalDateTime.now()).eq(EptSaasMap::getUid, map.getUid()).update();
             } else {
                 lambdaUpdate().set(EptSaasMap::getRetryTm, -1).eq(EptSaasMap::getUid, map.getUid()).update();
@@ -155,7 +155,7 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
     @Override
     public void noticeRetry() {
         List<EptSaasMap> list = lambdaQuery().select(EptSaasMap::getUid, EptSaasMap::getNotice, EptSaasMap::getSid, EptSaasMap::getRetryTm, EptSaasMap::getUpdateTime).eq(EptSaasMap::getStatus, "1").ne(EptSaasMap::getRetryTm, -1).ne(EptSaasMap::getRetryTm, 0).list();
-        if (list.size() == 0) return;
+        if (list.isEmpty()) return;
 
         final long currentTime = System.currentTimeMillis();
         // 过滤需要推送的数据

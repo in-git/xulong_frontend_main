@@ -1,7 +1,9 @@
 package com.vanvov.modules.common.utils;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.*;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 /**
@@ -12,6 +14,8 @@ import java.util.Date;
  */
 public final class DateTimeUtils extends org.apache.commons.lang3.time.DateUtils {
     private static final String[] PARSE_PATTERNS = {"yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM", "yyyy/MM/dd", "yyyy/MM/dd HH:mm:ss", "yyyy/MM/dd HH:mm", "yyyy/MM", "yyyy.MM.dd", "yyyy.MM.dd HH:mm:ss", "yyyy.MM.dd HH:mm", "yyyy.MM"};
+    private final static SimpleDateFormat SIMPLE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private final static DateTimeFormatter LOCAL_DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     /**
      * 客户端时区转服务器时区
@@ -60,5 +64,19 @@ public final class DateTimeUtils extends org.apache.commons.lang3.time.DateUtils
         if (str == null) return null;
 
         return parseDate(str.toString(), PARSE_PATTERNS);
+    }
+
+    /**
+     * @param date 时间日期
+     */
+    public static String formatDatetime(Date date) {
+        return SIMPLE_DATE_FORMAT.format(date);
+    }
+
+    /**
+     * @param dateTime 时间日期
+     */
+    public static String formatLocalDatetime(LocalDateTime dateTime) {
+        return dateTime.format(LOCAL_DATE_TIME_FORMAT);
     }
 }

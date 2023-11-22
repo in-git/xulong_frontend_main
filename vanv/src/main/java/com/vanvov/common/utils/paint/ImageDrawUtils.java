@@ -192,7 +192,6 @@ public final class ImageDrawUtils {
 
                                 // 拷贝原始文件操作
                                 File tFile = FileUtils.createTempFile();
-                                log.info("临时文件 {}", tFile.getAbsolutePath());
                                 String tURL = vURL.replaceAll("(http|https)://\\S{1,2000}profile", VanvConfig.getProfile());
                                 FileUtils.copy(new File(tURL), tFile, true);
 

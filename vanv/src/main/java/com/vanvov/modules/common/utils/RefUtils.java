@@ -7,17 +7,22 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.ReflectUtils;
 import com.vanvov.modules.common.annotation.I18n;
+import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.EasyI18nColumn;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -27,6 +32,7 @@ import java.util.stream.Collectors;
  * @date 2023/10/13
  */
 public class RefUtils {
+    private final static Logger logger = LoggerFactory.getLogger("refUtils-logs");
 
     /**
      * 价签解绑模版或商品
@@ -129,4 +135,67 @@ public class RefUtils {
         return refExcel2Object(tClass, aclass, bytes, locale, null);
     }
 
+    /**
+     * 数据转excel清单
+     *
+     * @param list 数据源
+     */
+    @SneakyThrows
+    public static <T> List<List<String>> refManifestData(Class<T> tClass, List<T> list, Function<T, List<String>> func) {
+        if (list == null || list.isEmpty()) return new ArrayList<>();
+        // 方法排序
+        List<Method> methods = Arrays.stream(tClass.getDeclaredFields()).filter(t -> t.isAnnotationPresent(Manifest.class)).peek(t -> t.setAccessible(true)).sorted((o1, o2) -> {
+            int v1 = o1.getAnnotation(Manifest.class).value();
+            int v2 = o2.getAnnotation(Manifest.class).value();
+            return v1 - v2;
+        }).map(t -> {
+            String name = "get" + t.getName().substring(0, 1).toUpperCase() + t.getName().substring(1);
+            try {
+                return tClass.getMethod(name);
+            } catch (NoSuchMethodException e) {
+                logger.error("No such method: {}", name);
+                return null;
+            }
+        }).collect(Collectors.toList());
+        // 构造值
+        List<List<String>> values = new ArrayList<>();
+        for (T t : list) {
+            List<String> tList = new ArrayList<>();
+            for (Method method : methods) {
+                String value = "";
+                if (method == null) {
+                    tList.add(value);
+                    continue;
+                }
+                Object o = method.invoke(t);
+                if (o == null) {
+                    tList.add(value);
+                    continue;
+                }
+                if (o instanceof String) {
+                    value = (String) o;
+                } else if (o instanceof Date) {
+                    value = DateTimeUtils.formatDatetime((Date) o);
+                } else if (o instanceof LocalDateTime) {
+                    value = DateTimeUtils.formatLocalDatetime((LocalDateTime) o);
+                } else {
+                    value = o.toString();
+                }
+                tList.add(value);
+            }
+            // 额外项
+            if (func != null) {
+                tList.addAll(func.apply(t));
+            }
+            values.add(tList);
+        }
+        return values;
+    }
+
+    /**
+     * @param list 数据源
+     */
+    public static <T> List<List<String>> refManifestData(Class<T> tClass, List<T> list) {
+        return refManifestData(tClass, list, null);
+    }
 }

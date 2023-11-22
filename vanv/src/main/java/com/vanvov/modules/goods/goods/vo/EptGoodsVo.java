@@ -53,6 +53,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品名称
      */
+    @Manifest
     @FixedFields
     @GoodsXls(1)
     @ExcelProperty
@@ -63,6 +64,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品SKU
      */
+    @Manifest(2)
     @FixedFields
     @GoodsXls(2)
     @ExcelProperty
@@ -74,6 +76,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 条形码
      */
     @Pattern(regexp = "^[\\x00-\\xff]{0,120}", message = "goods.input.barcode.regex")
+    @Manifest(1)
     @FixedFields
     @GoodsXls
     @GoodsPriceXls
@@ -85,6 +88,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 计价单位
      */
+    @Manifest(3)
     @FixedFields
     @GoodsXls(3)
     @ExcelProperty
@@ -95,6 +99,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 零售价
      */
+    @Manifest(4)
     @FixedFields
     @GoodsXls(4)
     @GoodsPriceXls(1)
@@ -108,6 +113,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 会员价
      */
+    @Manifest(5)
     @FixedFields
     @GoodsXls(5)
     @GoodsPriceXls(2)
@@ -121,6 +127,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销价
      */
+    @Manifest(6)
     @FixedFields
     @GoodsXls(6)
     @GoodsPriceXls(3)
@@ -134,6 +141,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 规格
      */
+    @Manifest(7)
     @FixedFields
     @GoodsXls(7)
     @ExcelProperty
@@ -144,6 +152,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 等级
      */
+    @Manifest(8)
     @FixedFields
     @GoodsXls(9)
     @ExcelProperty
@@ -154,6 +163,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 产地
      */
+    @Manifest(9)
     @FixedFields
     @GoodsXls(10)
     @ExcelProperty
@@ -164,6 +174,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 库存
      */
+    @Manifest(10)
     @FixedFields
     @GoodsXls(11)
     @ExcelProperty
@@ -174,6 +185,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 型号
      */
+    @Manifest(11)
     @FixedFields
     @GoodsXls(12)
     @ExcelProperty
@@ -184,6 +196,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 货号
      */
+    @Manifest(12)
     @FixedFields
     @GoodsXls(13)
     @ExcelProperty
@@ -214,6 +227,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 生产日期
      */
+    @Manifest(13)
     @FixedFields
     @GoodsXls(16)
     @ExcelProperty
@@ -224,6 +238,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 仓库
      */
+    @Manifest(14)
     @FixedFields
     @GoodsXls(17)
     @ExcelProperty
@@ -234,6 +249,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 仓位
      */
+    @Manifest(15)
     @FixedFields
     @GoodsXls(18)
     @ExcelProperty
@@ -243,6 +259,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 保质期
      */
+    @Manifest(16)
     @FixedFields
     @GoodsXls(19)
     @ExcelProperty
@@ -252,6 +269,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 模式
      */
+    @Manifest(17)
     @FixedFields
     @GoodsXls(20)
     @ExcelProperty
@@ -261,6 +279,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
+    @Manifest(18)
     @FixedFields
     @GoodsXls(6)
     @ExcelProperty
@@ -271,13 +290,14 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 刷新次数
      */
-
     @ExcelProperty
     @I18n("poi.head.refreshTimes")
     private Long refreshTimes;
     /**
      * 商品图片(多张用分号隔开)
      */
+
+    @Manifest(19)
     @ResourceURL
     @ExcelProperty
     @I18n("poi.head.goods.photo")
@@ -287,6 +307,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品类别
      */
+    @Manifest(20)
     @FixedFields
     @GoodsXls(7)
     @ExcelProperty
@@ -303,10 +324,11 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     private String department;
 
     /**
-     * 类型（0私有 1拷贝 2共享）
+     * 类型（0私有 1共享）
      */
     @ExcelProperty
     @I18n("poi.head.goods.share")
+    @EasyRewrite(value = "share")
     private String share;
 
     /**
@@ -315,6 +337,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
+    @Manifest(21)
     @ExcelProperty
     @I18n("poi.head.store")
     @ColumnWidth(20)
@@ -324,6 +347,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 创建时间
      */
+    @Manifest(22)
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.create.time")

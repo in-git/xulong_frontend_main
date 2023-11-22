@@ -116,6 +116,55 @@ public class EptGoodsController {
     }
 
     /**
+     * 导出商品清单
+     */
+    @ApiOperation("商品清单导出")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
+    @GetMapping("/manifest")
+    public void manifest(HttpServletResponse resp, EptGoodsVo param) {
+        Locale locale = tokenService.getBrowseLocale();
+        // 表头
+        List<List<String>> heads = RefUtils.refColumnsList(EptGoodsVo.class, Manifest.class, locale);
+        // 自定义字段
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+
+        List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(loginUser.getUser().getDeptId(), "Y");
+        final LinkedHashMap<Long, String> linked = new LinkedHashMap<>(fields.stream().collect(Collectors.toMap(EptGoodsField::getFieldId, EptGoodsField::getFieldName)));
+        // 扩展表头
+        heads.addAll(linked.values().stream().map(List::of).collect(Collectors.toList()));
+
+        // 数据项
+        List<EptGoodsVo> list = iEptGoodsService.mList(param);
+
+        Set<Long> goodsId = list.stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toSet());
+        Map<Long, Map<Long, String>> mExpands = iEptGoodsExpandService.lambdaQuery().in(EptGoodsExpand::getGoodsId, goodsId).list().stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue)), (v1, v2) -> v1));
+
+
+        List<List<String>> values = RefUtils.refManifestData(EptGoodsVo.class, list, t -> {
+            if (!mExpands.containsKey(t.getGoodsId())) return new ArrayList<>();
+            // 扩展项
+            List<String> tValue = new ArrayList<>();
+            Map<Long, String> mValue = mExpands.get(t.getGoodsId());
+            for (Map.Entry<Long, String> entry : linked.entrySet()) {
+                String value = mValue.get(entry.getKey());
+                tValue.add(value);
+            }
+            return tValue;
+        });
+
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("data.output.error");
+        }
+    }
+
+    /**
      * 获取商品详细信息
      */
     @ApiOperation("获取商品详细信息")
@@ -302,16 +351,16 @@ public class EptGoodsController {
 
     @ApiOperation("一键共享/取消共享")
     @SuccessHandle
-    @GetMapping("touchGenre/{type}")
-    public Object touchGenre(@PathVariable("type") String type) {
-        return iEptGoodsService.ounTouchGenre(tokenService.getLoginUser(ServletUtils.getRequest()), type);
+    @GetMapping(value = {"touchGenre/{type}", "touchShare/{type}"})
+    public Object touchShare(@PathVariable("type") String type) {
+        return iEptGoodsService.ounTouchShare(tokenService.getLoginUser(ServletUtils.getRequest()), type);
     }
 
     @ApiOperation("选中商品共享/取消共享")
     @SuccessHandle
     @PostMapping("share/{type}")
     public Object share(@RequestBody Long[] goodsIds, @PathVariable("type") String type) {
-        return iEptGoodsService.selectGenre(goodsIds, type);
+        return iEptGoodsService.selectShare(goodsIds, type);
     }
 
     @ApiOperation("商品数据批量新增")

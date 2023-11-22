@@ -113,6 +113,12 @@ public final class ReflectExcelUtils {
                     } else if ("1".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.manual"));
                     }
+                } else if ("share".equals(tValue) || "major".equals(tValue)) {
+                    if ("0".equals(value)) {
+                        field.set(t, MessageUtils.message(locale, "poi.cell.yes"));
+                    } else {
+                        field.set(t, MessageUtils.message(locale, "poi.cell.no"));
+                    }
                 }
             }
         }

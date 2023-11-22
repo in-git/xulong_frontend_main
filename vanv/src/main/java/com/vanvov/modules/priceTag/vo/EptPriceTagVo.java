@@ -50,6 +50,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 价签code
      */
     @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
+    @Manifest
     @TagBound
     @ExcelProperty
     @I18n("poi.head.tag.code")
@@ -95,6 +96,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 价签颜色
      */
+    @Manifest(2)
     @ExcelProperty
     @I18n("poi.head.color")
     @EasyRewrite(value = "color")
@@ -272,9 +274,11 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonIgnore
     private EptStationVo stationVo;
+
     @ExcelIgnore
     @JsonIgnore
     private EptResolutionVo resolution;
+
     @ExcelIgnore
     @JsonIgnore
     private EptGoodsVo goodsVo;
@@ -312,6 +316,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String templateName;
 
+    @Manifest(1)
     @ExcelProperty
     @I18n("poi.head.size")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

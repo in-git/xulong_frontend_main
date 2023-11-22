@@ -83,13 +83,19 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String imgSrc;
 
     /**
-     * 类型（0私有 1拷贝 2共享）
+     * 类型（0私有 1共享）
      */
+    @ExcelProperty
+    @I18n("poi.head.goods.share")
+    @EasyRewrite(value = "share")
     private String share;
 
     /**
      * 标识（0主体 1关联）
      */
+    @ExcelProperty
+    @I18n("poi.head.goods.major")
+    @EasyRewrite(value = "major")
     private String major;
 
     /**

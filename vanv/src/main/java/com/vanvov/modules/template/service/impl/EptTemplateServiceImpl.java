@@ -129,6 +129,8 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
             throw new CustomI18nException("form.input.exists", canvas.getName());
         }
+        value.getStage().setId(id);
+
         EptTemplate template = new EptTemplate();
         template.setTemplateId(id == null ? StrUtils.snowId() : id);
         if (id == null) {

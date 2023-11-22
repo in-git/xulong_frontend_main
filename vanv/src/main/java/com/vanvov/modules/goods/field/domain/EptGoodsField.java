@@ -51,7 +51,7 @@ public class EptGoodsField implements Serializable {
     private String status;
 
     /**
-     * 类型（0私有 1拷贝 2共享）
+     * 类型（0私有 1共享）
      */
     private String share;
 

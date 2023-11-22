@@ -106,12 +106,17 @@ public class ModuleServiceImpl implements IModuleService {
         if (str == null || str.isEmpty()) {
             EptTemplate value = templateMapper.selectById(id);
             str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse(null);
-            if (str == null) throw new CustomI18nException("template.data.not.found", id);
+            if (str == null) {
+                throw new CustomI18nException("template.data.not.found", id);
+            }
             writeCacheTemplate(id, str);
         }
-        // TODO
+        // FIXME
         str = str.replace("templateResolution", "resolutionId");
-        return JSON.parseObject(str, EptTemplateJson.class);
+        EptTemplateJson jo = JSON.parseObject(str, EptTemplateJson.class);
+        // 设置ID
+        jo.getStage().setId(id);
+        return jo;
     }
 
     @Override
@@ -472,18 +477,23 @@ public class ModuleServiceImpl implements IModuleService {
         }, (v1, v2) -> v1));
     }
 
+    /**
+     * @param goods 商品信息
+     * @param jo    模版信息
+     */
     private EptTemplateJson refTemplate(EptGoods goods, EptTemplateJson jo) {
         // 根据商品内容切换模版
         if (goods != null) {
-            EptCanvas stage = jo.getStage();
+            Long id = jo.getStage().getId();
             // 库存模版
             if (goods.getStock() != null && goods.getStock() == 0) {
                 LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(EptTemplateRef::getTemplateId, stage.getId()).eq(EptTemplateRef::getTemplateRefName, "stock");
+                wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "stock");
                 EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
                 if (ref != null) {
                     return readCacheTemplate(ref.getTemplateRefId());
                 }
+                log.warn("{} 库存模版不存在！[{}]", jo.getStage().getName(), id);
                 return jo;
             }
             // 促销模版
@@ -493,22 +503,24 @@ public class ModuleServiceImpl implements IModuleService {
                 Date now = new Date();
                 if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
                     LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                    wrapper.eq(EptTemplateRef::getTemplateId, stage.getId()).eq(EptTemplateRef::getTemplateRefName, "salePrice");
+                    wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "salePrice");
                     EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
                     if (ref != null) {
                         return readCacheTemplate(ref.getTemplateRefId());
                     }
                 }
+                log.warn("{} 促销模版不存在！[{}]", jo.getStage().getName(), id);
                 return jo;
             }
             // 会员模版
             if (goods.getMemberPrice() != null) {
                 LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(EptTemplateRef::getTemplateId, stage.getId()).eq(EptTemplateRef::getTemplateRefName, "memberPrice");
+                wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "memberPrice");
                 EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
                 if (ref != null) {
                     return readCacheTemplate(ref.getTemplateRefId());
                 }
+                log.warn("{} 会员模版不存在！[{}]", jo.getStage().getName(), id);
                 return jo;
             }
         }
@@ -674,7 +686,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper = wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast);
-        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         if (tags == null || tags.isEmpty()) {
@@ -687,6 +699,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 按商品分组
                 for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(t -> t.getGoodsId() == null ? -1L : t.getGoodsId())).entrySet()) {
                     final EptGoods goods = goodsMapper.selectById(entry.getKey());
+                    // 按模版分组
                     entry.getValue().stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> {
                         EptTemplateJson jo = readCacheTemplate(t.getKey());
                         if (jo == null || jo.getStage() == null) {

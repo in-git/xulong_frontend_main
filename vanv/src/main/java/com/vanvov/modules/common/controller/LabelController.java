@@ -94,63 +94,69 @@ public class LabelController {
         object.put("ErrorColumn", null);
 
         JSONObject data = new JSONObject();
-        data.put("Id", "D5E7D1A9BBE1");
-        data.put("ItemCode", "D5E7D1A9BBE1");
+        data.put("Id", client);
+        data.put("ItemCode", id);
         data.put("ItemName", "RGB LCD");
         data.put("Nlast", nlast);
+
         iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id).update();
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, id).one();
         if (tag != null && !tag.getNLast().equals(nlast)) {
-            String baseUrl = VanvConfig.getHttpPre();
+            // URL前缀
+            String prefixUrl = VanvConfig.getHttpPre();
             EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
             EptCanvas canvas = template.getStage();
             // 读取视频控件
             EptAttribute attr = template.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
-            int offsetY = 0;
-
-            String iUrl = tag.getImgSrc();
-            String[] strings = iUrl.split("/");
-            String pictureName = strings[strings.length - 1];
-
-            String pictureUrl = baseUrl + iUrl;
-            String pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl));
-
+            // 背景图片名称
+            String pictureName = "";
+            // 背景图链接
+            String pictureUrl = "";
+            // 背景图MD5
+            String pictureMD5 = "";
+            // 背景图高度
             int bgHeight = canvas.getHeight();
-            // 有视频
+            // 背景图纵轴偏移量
+            int offsetY = 0;
+            // 背景图
+            String iUrl = tag.getImgSrc();
+            // 有视频组件
             JSONObject video = new JSONObject();
-            // 读取宽高Y轴坐标，截取图片
             if (attr != null) {
-                // 底边
-                int bottom = attr.getY() + attr.getHeight();
-                // 底边距
-                int mBottom = canvas.getHeight() - bottom;
-                int height = attr.getY();
-                // 裁剪顶部
-                if (attr.getY() < mBottom) {
-                    offsetY = bottom;
-                    height = mBottom;
-                    bgHeight = bgHeight - bottom;
+                // 距离顶部距离
+                int tMargin = attr.getY();
+                // 距离底部距离
+                int bMargin = bgHeight - attr.getY() - attr.getHeight();
+                // 全屏,移除屏幕外
+                if (attr.getY() == 0 && attr.getHeight() >= bgHeight) {
+                    offsetY = canvas.getHeight();
                 } else {
-                    bgHeight = attr.getY();
-                }
-                // 有背景图
-                if (height > 0) {
-                    // 读取图片
-                    BufferedImage image = ImageIO.read(new URL(baseUrl + iUrl));
-                    BufferedImage cache = new BufferedImage(image.getWidth(), height, BufferedImage.TYPE_INT_RGB);
+                    // 提取图片名称
+                    String[] strings = iUrl.split("/");
+                    pictureName = strings[strings.length - 1];
+                    // 从顶部开始裁剪
+                    if (tMargin > bMargin) {
+                        bgHeight = tMargin;
+                    } else {
+                        offsetY = bgHeight - bMargin;
+                        bgHeight = bMargin;
+                    }
+                    // 裁剪背景图片
+                    BufferedImage image = ImageIO.read(new URL(prefixUrl + iUrl));
+                    BufferedImage cache = new BufferedImage(image.getWidth(), bgHeight, BufferedImage.TYPE_INT_RGB);
                     for (int i = 0; i < cache.getWidth(); i++) {
                         for (int j = 0; j < cache.getHeight(); j++) {
                             int rgb = image.getRGB(i, j + offsetY);
                             cache.setRGB(i, j, rgb);
                         }
                     }
-                    iUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
+                    pictureUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
                     pictureName = "NEW_" + pictureName;
-                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + iUrl));
-
-                    pictureUrl = baseUrl + iUrl;
-                    pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + iUrl));
+                    ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + pictureUrl));
+                    // 计算背景图片的MD5
+                    pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
                 }
+
                 // 视频地址
                 String vUrl = attr.getImg();
                 if (StringUtils.isNotBlank(vUrl)) {
@@ -184,17 +190,35 @@ public class LabelController {
                         offsetY = canvas.getHeight();
                     }
                 }
+            } else if (iUrl != null) {// 仅有背景图
+                pictureUrl = iUrl;
+                // 提取图片名称
+                String[] strings = iUrl.split("/");
+                pictureName = strings[strings.length - 1];
+                // 计算背景图片的MD5
+                pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
             }
             JSONObject picture = new JSONObject();
             picture.put("X", 0);
             picture.put("Y", offsetY);
             picture.put("Width", canvas.getWidth());
             picture.put("Height", bgHeight);
-
-
-            picture.put("PictureUrl", pictureUrl);
+            // 没有图片
+            if (pictureUrl.isEmpty()) {
+                pictureName = canvas.getName() + ".jpeg";
+                File file = new File(VanvConfig.getDownloadPath() + "/" + pictureName);
+                if (!file.exists()) {
+                    BufferedImage cache = new BufferedImage(canvas.getWidth(), canvas.getHeight(), BufferedImage.TYPE_INT_RGB);
+                    ImageIO.write(cache, "jpeg", file);
+                }
+                pictureUrl = FileUtils.relativePath(file.getPath(), VanvConfig.getProfile());
+                // 计算背景图片的MD5
+                pictureMD5 = DigestUtils.md5Hex(new FileInputStream(file));
+            }
+            picture.put("PictureUrl", prefixUrl + pictureUrl);
             picture.put("PictureName", pictureName);
             picture.put("PictureMD5", pictureMD5);
+
             data.put("LabelPicture", picture);
             data.put("Nlast", tag.getNLast());
 
