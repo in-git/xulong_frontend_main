@@ -1,50 +1,56 @@
 ul.list {
-    column-count: 5;
-    column-gap: 16px;
-    li {
-      width: 100%;
-      background-color: white;
-      margin-bottom: 36px;
-      page-break-inside: avoid;
-      position: relative;
-      overflow: hidden;
+  column-count: 5;
+  column-gap: 16px;
+  li {
+    width: 100%;
+    background-color: white;
+    margin-bottom: 36px;
+    page-break-inside: avoid;
+    position: relative;
+    overflow: hidden;
 
-      &:hover {
-        .image-box {
-          border: 1px solid var(--primary);
-        }
-        .copy {
-          opacity: 1;
-        }
-      }
-      img {
-        width: 100%;
-        object-fit: contain;
-      }
+    &:hover {
       .image-box {
-        padding: 4px;
-        border-radius: 4px;
-        border: 1px solid #eee;
-        min-height: 100px;
-      }
-      .actions {
-        position: absolute;
-        bottom: 2px;
-        width: 100%;
-        padding: 8px 16px;
-        /* 线性渐变背景 */
-        background: linear-gradient(to bottom, #0e0e0e00, #535353);
-        color: white;
-        opacity: 1;
+        border: 1px solid var(--primary);
       }
       .copy {
-        opacity: 0;
-      }
-      .size {
-        position: absolute;
-        right: 0;
-        top: 0;
-        padding: 16px;
+        opacity: 1;
       }
     }
+    img {
+      width: 100%;
+      object-fit: contain;
+    }
+    .image-box {
+      padding: 4px;
+      border-radius: 4px;
+      border: 1px solid #eee;
+      min-height: 100px;
+    }
+    .actions {
+      position: absolute;
+      bottom: 2px;
+      width: 100%;
+      padding: 8px 16px;
+      /* 线性渐变背景 */
+      background: linear-gradient(to bottom, #0e0e0e00, #535353);
+      color: white;
+      opacity: 1;
+    }
+    .copy {
+      opacity: 0;
+    }
+    .size {
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 16px;
+    }
   }
+}
+
+.resolution-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+}
