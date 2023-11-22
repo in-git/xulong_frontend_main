@@ -42,7 +42,7 @@
     </a-table>
 
     <a-modal
-      v-model:visible="formData.show"
+      v-model:visible="showForm"
       :title="t['操作']"
       :footer="false"
       draggable
@@ -70,12 +70,12 @@
         <a-form-item :label="t['路径']" field="path">
           <a-input v-model="formData.path"></a-input>
         </a-form-item>
-        <!-- <a-form-item field="component" :label="t['组件路径']">
+        <a-form-item field="component" :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
         <a-form-item field="icon" :label="t['图标']">
           <a-input v-model="formData.icon"></a-input>
-        </a-form-item> -->
+        </a-form-item>
         <a-form-item field="visible" :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t['是'] }}</a-radio>
@@ -94,11 +94,11 @@
   import { listMenu } from '@/api/service/system/menu';
   import { ref, onMounted } from 'vue';
   import { addMenu, delMenu, updateMenu } from '@/api/service/menu/menu';
-  import { getResult, resetForm } from '@/utils/form';
+  import { getResult } from '@/utils/form';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { Message } from '@arco-design/web-vue';
+  import { IMenu } from '@/api/service/menu/types';
   import InDelete from '../../components/InDelete.vue';
-  import { formData } from './form';
+  import { formData, resetForm, showForm } from './form';
   import { columns } from './columns';
   /**
    * 注释:构造递归结构
@@ -149,11 +149,13 @@
    * 注释: 新的菜单
    *
    * */
-  const editMenu = (item: any) => {
+  const editMenu = (item: IMenu) => {
+    console.log(item);
+
     formData.value = {
       ...item,
     };
-    formData.value.show = true;
+    showForm.value = true;
   };
 
   /**
@@ -161,11 +163,11 @@
    *
    * */
   const newMenu = () => {
-    resetForm(formData.value);
+    resetForm();
     formData.value.visible = '0';
     formData.value.menuType = 'C';
     formData.value.parentId = '0';
-    formData.value.show = true;
+    showForm.value = true;
   };
 
   /**
@@ -179,6 +181,8 @@
     } else {
       result = await addMenu(formData.value);
     }
-    getResult(result, getList, formData.value);
+    getResult(result, getList, null);
+    resetForm();
+    showForm.value = false;
   };
 </script>

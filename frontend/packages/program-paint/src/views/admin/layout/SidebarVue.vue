@@ -16,7 +16,7 @@
           v-if="item.name"
           v-show="!item.hidden"
           :key="item.meta.path"
-          :title="t[item.meta.title]"
+          :title="t[item.meta.title] || item.meta.title"
         >
           <template #icon>
             <component :is="getIcon(item.meta.icon)"></component>
@@ -28,9 +28,11 @@
             @click="onClickMenuItem(m)"
           >
             <template #icon>
-              <component :is="getIcon(m.meta.icon)"></component>
+              <div class="icon">
+                <component :is="getIcon(m.meta.icon)"></component>
+              </div>
             </template>
-            {{ t[m.meta.title] }}
+            {{ t[m.meta.title] || m.meta.title }}
           </a-menu-item>
         </a-sub-menu>
         <a-menu-item
@@ -42,7 +44,7 @@
           <template #icon>
             <component :is="getIcon(item.children[0].meta.icon)"></component>
           </template>
-          {{ t[item.children[0].meta.title] }}
+          {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
         </a-menu-item>
       </div>
     </a-menu>
@@ -75,28 +77,15 @@
   const menuList = ref([] as Array<any>);
 
   onMounted(() => {
-    getRouters()
-      .then((res) => {
-        // if (!res) {
-        //   deleteUserInfo();
-        //   router.push("/");
-        //   localStorage.setItem("lang", "");
-        //   return;
-        // }
-        if (res.code === 200) {
-          menuList.value = res.data;
-        }
-      })
-      .catch((e) => {
-        // window.location.href = "/";
-        // alert()
-      });
+    getRouters().then((res) => {
+      if (res.code === 200) {
+        menuList.value = res.data.filter((item: any) => item.path);
+      }
+    });
   });
 
   const onClickMenuItem = async (item: navItem) => {
     currentNavigation.value = item;
-    console.log();
-
     router.push({
       path: `/${item.component}/`,
     });
@@ -120,3 +109,5 @@
     }
   );
 </script>
+
+<style></style>

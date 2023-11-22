@@ -184,7 +184,6 @@
       cursor: pointer;
     }
     li.active {
-      color: white !important;
       background: linear-gradient(45deg, #74b0ff, #73defe, #74b0ff);
     }
     li {
@@ -196,7 +195,6 @@
       &:hover {
         $color: #73defe;
         border: 1px solid $color;
-        color: $color;
       }
     }
     .shape {

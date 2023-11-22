@@ -29,7 +29,9 @@
               :size="18"
               @click="collapsed = !collapsed"
             />
-            {{ t[currentNavigation.meta.title] }}
+            {{
+              t[currentNavigation.meta.title] || currentNavigation.meta.title
+            }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />

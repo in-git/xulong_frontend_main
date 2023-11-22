@@ -45,13 +45,18 @@
             </template>
             <template #content>
               <div style="width: 120px">
-                <a-doption
-                  v-for="item in categoryList"
-                  :key="item.categoryId"
-                  @click="selectByCategory(item.categoryName)"
-                >
-                  {{ item.categoryName }}
-                </a-doption>
+                <template v-if="categoryList.length > 0">
+                  <a-doption
+                    v-for="item in categoryList"
+                    :key="item.categoryId"
+                    @click="selectByCategory(item.categoryName)"
+                  >
+                    {{ item.categoryName }}
+                  </a-doption>
+                </template>
+                <template v-else>
+                  <a-empty></a-empty>
+                </template>
                 <a-button
                   size="mini"
                   class="w-100"

@@ -60,6 +60,11 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/views/admin/service/store/store.vue'),
       },
       {
+        path: '/market',
+        name: 'market',
+        component: () => import('@/views/admin/service/market/market.vue'),
+      },
+      {
         path: '/role',
         name: 'role',
         component: () => import('@/views/admin/service/role/role.vue'),
