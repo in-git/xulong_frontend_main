@@ -29,8 +29,6 @@
         </template>
       </a-split>
       <PreviewVue v-if="showPreview" />
-      <!-- 插件区 -->
-      <PluginVue />
 
       <NewTemplate v-model:show="showTemplateConfig"></NewTemplate>
     </div>
@@ -56,7 +54,6 @@
   import { useMagicKeys } from '@vueuse/core';
   import NewTemplate from './NewTemplate.vue';
   import { initNickname, loadResolution, resolutionlist } from './init';
-  import PluginVue from './PluginVue.vue';
   import { showPreview, onDrop, cancelEvent } from './bus';
   import PropsVue from './PropsVue.vue';
   import SidebarVue from './SidebarVue.vue';

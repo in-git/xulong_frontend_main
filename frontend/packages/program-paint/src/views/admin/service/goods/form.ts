@@ -34,6 +34,9 @@ const formObject: Goods = {
   warehouse: '',
   freightSpace: '',
   share: '1',
+  grade: '',
+  mode: '',
+  origin: '',
 };
 export const form = ref<Goods>({
   ...formObject,

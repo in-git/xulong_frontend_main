@@ -12,9 +12,15 @@
         </a-button>
         <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
-        <a-button size="mini" @click="exportFile">
-          {{ t['导出'] }}
-        </a-button>
+        <a-popover trigger="click" position="bl" :title="t['导出']">
+          <a-button size="mini"> {{ t['导出'] }}<IconDown /> </a-button>
+          <template #content>
+            <div class="flex flex-col gr-4" style="width: 140px">
+              <a-button size="mini" @click="exportFile"> 标签信息 </a-button>
+              <a-button size="mini" @click="exportFile"> 关联信息 </a-button>
+            </div>
+          </template>
+        </a-popover>
 
         <a-popover
           trigger="click"

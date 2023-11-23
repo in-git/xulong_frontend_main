@@ -32,6 +32,9 @@ export interface Goods {
   warehouse: string;
   freightSpace: string;
   share: '0' | '1';
+  grade: string;
+  mode: string;
+  origin: string;
 }
 
 export interface GoodsCategory {

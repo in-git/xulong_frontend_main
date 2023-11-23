@@ -99,6 +99,12 @@
       <a-form-item field="stock" label="t[库存]">
         <a-input-number v-model="form.stock" allow-clear show-word-limit />
       </a-form-item>
+      <a-form-item field="grade" label="t[等级]">
+        <a-input v-model="form.grade" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="mode" label="t[模式]">
+        <a-input v-model="form.mode" allow-clear show-word-limit />
+      </a-form-item>
       <a-form-item field="promotionBegin" label="t[促销开始]">
         <a-input v-model="form.promotionBegin" allow-clear show-word-limit />
       </a-form-item>
@@ -110,6 +116,9 @@
       </a-form-item>
       <a-form-item field="freightSpace" label="t[仓位]">
         <a-input v-model="form.freightSpace" allow-clear show-word-limit />
+      </a-form-item>
+      <a-form-item field="origin" label="t[产地]">
+        <a-input v-model="form.origin" allow-clear show-word-limit />
       </a-form-item>
       <a-form-item field="warehouse" label="t[仓库]">
         <a-input v-model="form.warehouse" allow-clear show-word-limit />

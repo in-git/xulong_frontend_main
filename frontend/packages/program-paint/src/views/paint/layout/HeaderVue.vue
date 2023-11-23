@@ -60,6 +60,9 @@
           </div>
           <UserInfo v-model:show="showUserInfo" />
         </div> -->
+        <a-button size="mini" shape="circle" @click="exportJson">
+          <IconExport></IconExport>
+        </a-button>
       </div>
     </div>
   </div>
@@ -85,6 +88,7 @@
   import translate from '@/hook/useTranslate';
   import { ref } from 'vue';
   import { getBoundCount } from '@/api/service/template/template';
+  import { downloadText } from '@/utils/utils';
   import { saveTemplate, send } from '../modules/preview/bus';
   import { showPreview, tipsModal } from './bus';
 
@@ -96,7 +100,9 @@
     shapeList.value = [];
     router.back();
   };
-
+  const exportJson = () => {
+    downloadText(JSON.stringify(shapeList.value), 'json.json');
+  };
   const randomName = () => {
     stageConfig.value.id = '';
     stageConfig.value.name = nanoid().slice(0, 5);

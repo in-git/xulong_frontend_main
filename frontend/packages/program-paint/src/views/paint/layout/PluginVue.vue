@@ -19,14 +19,17 @@
     <!-- 全局提示框 -->
     <!-- 动态组件 -->
     <DynamicShape />
+    <PageSetting></PageSetting>
   </div>
 </template>
 
 <script setup lang="ts">
   import ContextmenuPlugin from '@/plugins/contextmenu/ContextmenuPlugin.vue';
   import { contextmenu } from '@/plugins/contextmenu/contextmenu';
+  import DynamicShape from '@/plugins/dynamic-shape/DynamicShape.vue';
   import MediaShape from '@/plugins/media/MediaShape.vue';
   import Notepad from '@/plugins/notepad/Notepad.vue';
+  import PageSetting from '@/plugins/page-setting/PageSetting.vue';
   import TemplateInfo from '@/plugins/template-info/TemplateInfo.vue';
 </script>
 
@@ -35,7 +38,7 @@
     width: 100vw;
     height: 100vh;
     pointer-events: none;
-    z-index: 100;
+    z-index: 1000;
     * {
       pointer-events: initial;
     }

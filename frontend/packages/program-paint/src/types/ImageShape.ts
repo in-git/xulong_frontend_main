@@ -25,9 +25,9 @@ export class ImageShape extends BaseShape {
     this.cacheSrc = '';
     this.w = 60;
     this.h = 60;
-    this.minWidth = 24;
+    // this.minWidth = 10;
     this.rotate = 0;
-    this.minHeight = 24;
+    // this.minHeight = 10;
     this.icon = 'image-alt';
   }
 }

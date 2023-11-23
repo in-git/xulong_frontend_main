@@ -28,8 +28,8 @@
 <style lang="scss" scoped>
   %position {
     right: 80px;
-    position: absolute;
-    z-index: 40;
+    position: fixed;
+    z-index: 140;
   }
   .setting-logo {
     @extend %position;
