@@ -8,7 +8,7 @@ import plugins from './plugins';
 import router from './router/index';
 import App from './App.vue';
 
-import '@arco-design/web-vue/dist/arco.css';
+import '@arco-themes/vue-xl-purple/index.less';
 import 'in-less';
 import '@/assets/style/index.scss';
 

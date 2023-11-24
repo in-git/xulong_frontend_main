@@ -1,5 +1,14 @@
 <template>
   <div class="flex gc-8 align-center">
+    <a-dropdown>
+      <a-button>{{ t['主题'] }} <icon-caret-down /> </a-button>
+      <template #content>
+        <div style="width: 120px" class="px-16">
+          <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
+          <a-doption @click="setTheme('dark')">{{ t['黑暗'] }}</a-doption>
+        </div>
+      </template>
+    </a-dropdown>
     <a-button type="text" @click="showExcel = true">
       {{ t['批量更新'] }}
     </a-button>
@@ -7,15 +16,7 @@
     <a-button v-auth="userInfo" type="text" @click="audit.visiable = true">
       审核
     </a-button>
-    <a-dropdown>
-      <a-button>{{ t['主题'] }} <icon-caret-down /> </a-button>
-      <template #content>
-        <div style="width: 80px">
-          <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
-          <a-doption @click="setTheme('dark')">{{ t['黑暗'] }}</a-doption>
-        </div>
-      </template>
-    </a-dropdown>
+
     <a-popover position="br" trigger="click">
       <a-button type="outline">
         <icon-translate :size="14" />
