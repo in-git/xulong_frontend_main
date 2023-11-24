@@ -31,6 +31,7 @@
       <PreviewVue v-if="showPreview" />
 
       <NewTemplate v-model:show="showTemplateConfig"></NewTemplate>
+      <PluginVue></PluginVue>
     </div>
   </div>
 </template>
@@ -59,6 +60,7 @@
   import SidebarVue from './SidebarVue.vue';
   import PreviewVue from './PreviewVue.vue';
   import HeaderVue from './HeaderVue.vue';
+  import PluginVue from './PluginVue.vue';
 
   const left = ref(0.2);
   const right = ref(0.7);
