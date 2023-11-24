@@ -13,6 +13,7 @@
           :model="formState"
           autocomplete="off"
           layout="vertical"
+          size="large"
           @submit="onFinish"
         >
           <a-form-item
@@ -30,13 +31,14 @@
           >
             <a-input-password v-model="formState.password" />
           </a-form-item>
-          <a-divider />
-          <div>
+
+          <div class="my-16">
             <a-button
               style="background-color: #030303; color: white"
               long
               html-type="submit"
               :loading="loading"
+              size="large"
             >
               {{ lang.login }}
             </a-button>
@@ -194,11 +196,11 @@
     position: relative;
 
     .login-form {
-      background-color: #ffffff73;
-      backdrop-filter: blur(1px);
+      background-color: white;
+      backdrop-filter: blur(2px);
       width: 500px;
-      height: 400px;
       margin: auto;
+      padding: 20px 0;
       box-shadow: 0 0 25px #80808085;
       border-radius: 12px;
     }
