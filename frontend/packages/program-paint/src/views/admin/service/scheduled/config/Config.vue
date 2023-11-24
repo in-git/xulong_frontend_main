@@ -2,19 +2,22 @@
   <div class="h-100 px-16" style="background-color: #f8f8f8">
     <div>
       <a-form
-
+        size="medium"
         :model="form"
         :label-col-props="{ span: 4 }"
+        layout="vertical"
         @submit="submit"
       >
         <div>
           <div>
-            <a-card class="mb-8">
-              <a-form-item field="name" required :label="t['任务名称']">
-                <a-input v-model="form.name" style="width: 200px" />
-              </a-form-item>
+            <a-card class="mb-8" :title="t['任务名称']">
+              <div class="flex flex-s">
+                <a-form-item field="name" required :label="t['任务名称']">
+                  <a-input v-model="form.name" style="width: 200px" />
+                </a-form-item>
+              </div>
             </a-card>
-            <a-card class="mb-8">
+            <a-card class="mb-8" title="t['选择时间']">
               <a-form-item field="type" required :label="t['类型']">
                 <a-radio-group
                   v-model="form.type"
@@ -25,7 +28,7 @@
 
               <div
                 style="height: 120px; background-color: #f8f8f8"
-                class="py-12"
+                class="py-12 flex flex-s"
               >
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
@@ -101,7 +104,7 @@
                     <template #suffix> % </template>
                   </a-input-number> -->
                     <a-button @click="handleDelete(index)">
-                      {{ tc['删除'] }}
+                      <IconDelete />
                     </a-button>
                   </div>
                 </a-form-item>
@@ -186,7 +189,7 @@
 <style scoped lang="scss">
   .overflow {
     overflow-y: scroll;
-    max-height: 360px;
+    max-height: 350px;
     overflow-x: hidden;
   }
   input[type='number'] {

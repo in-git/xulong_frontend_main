@@ -27,8 +27,8 @@ ul.list {
       overflow: hidden;
       img {
         width: 100%;
-        object-fit: contain;
         height: 100%;
+        object-fit: cover;
       }
     }
     .actions {

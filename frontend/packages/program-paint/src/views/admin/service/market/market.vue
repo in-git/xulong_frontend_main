@@ -47,7 +47,7 @@
             class="template-list"
           >
             <div class="image-box">
-              <a-image :src="item.imgSrc" />
+              <img :src="item.imgSrc" />
             </div>
             <div class="mt-12 flex justify-between align-center actions">
               <div class="flex gc-4 align-center">

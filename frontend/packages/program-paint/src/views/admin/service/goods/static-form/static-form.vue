@@ -1,6 +1,40 @@
 <template>
   <div>
     <a-form ref="staticForm" size="medium" :model="form" layout="vertical">
+      <div class="upload flex flex-s">
+        <div>
+          <a-form-item field="goodsPhoto">
+            <div
+              v-if="form.goodsPhoto"
+              class="cursor-pointer flex flex-col gr-12"
+            >
+              <a-image
+                v-if="!!form.goodsPhoto"
+                height="100"
+                :src="form.goodsPhoto"
+                :preview="false"
+                @click="uploadImage"
+              ></a-image>
+              <div class="text-center">
+                <a-button
+                  status="danger"
+                  shape="circle"
+                  @click="form.goodsPhoto = ''"
+                >
+                  <icon-close />
+                </a-button>
+              </div>
+            </div>
+            <div v-else class="text-center">
+              <a-button type="primary" @click="uploadImage">
+                {{ t['点击上传'] }}
+                <icon-upload />
+              </a-button>
+              <div class="text-999 mt-12">{{ t['商品图片'] }}</div>
+            </div>
+          </a-form-item>
+        </div>
+      </div>
       <!--  -->
       <div class="grid">
         <a-form-item
@@ -132,33 +166,6 @@
             :options="isList"
           />
         </a-form-item>
-        <a-form-item field="goodsPhoto" :label="t['商品图片']">
-          <div>
-            <div v-if="form.goodsPhoto" class="cursor-pointer">
-              <a-image
-                v-if="!!form.goodsPhoto"
-                height="100"
-                :src="form.goodsPhoto"
-                :preview="false"
-                @click="uploadImage"
-              ></a-image>
-              <a-button
-                status="danger"
-                type="text"
-                shape="circle"
-                @click="form.goodsPhoto = ''"
-              >
-                <icon-close />
-              </a-button>
-            </div>
-            <div v-else>
-              <a-button type="primary" @click="uploadImage">
-                {{ t['点击上传'] }}
-                <icon-upload />
-              </a-button>
-            </div>
-          </div>
-        </a-form-item>
       </div>
     </a-form>
   </div>
@@ -275,12 +282,5 @@
 </script>
 
 <style lang="scss" scoped>
-  input {
-    border: 1px solid #eee;
-    line-height: 30px;
-  }
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 12px;
-  }
+  @import './style';
 </style>

@@ -51,7 +51,13 @@
       :footer="false"
       draggable
     >
-      <a-form :model="formData" auto-label-width @submit="save">
+      <a-form
+        :model="formData"
+        auto-label-width
+        layout="vertical"
+        size="medium"
+        @submit="save"
+      >
         <a-form-item :label="t['菜单名称']" field="menuName">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>

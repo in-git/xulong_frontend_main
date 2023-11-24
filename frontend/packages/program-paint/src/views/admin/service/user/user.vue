@@ -52,7 +52,13 @@
       :footer="false"
       :mask-closable="false"
     >
-      <a-form :model="formModal" :auto-label-width="true" @submit="save">
+      <a-form
+        :model="formModal"
+        :auto-label-width="true"
+        layout="vertical"
+        size="medium"
+        @submit="save"
+      >
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"
           field="nickName"

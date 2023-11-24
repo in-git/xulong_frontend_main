@@ -15,6 +15,7 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
+        :bordered="false"
         size="medium"
         page-position="bottom"
         :columns="watchColumn"
@@ -63,7 +64,13 @@
       :mask-closable="false"
       width="600px"
     >
-      <a-form :model="form" auto-label-width @submit-success="handleSubmit">
+      <a-form
+        layout="vertical"
+        size="medium"
+        :model="form"
+        auto-label-width
+        @submit-success="handleSubmit"
+      >
         <a-form-item
           field="storeName"
           :rules="{ required: true, message: tc['校验失败'] }"

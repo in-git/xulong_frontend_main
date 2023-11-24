@@ -28,6 +28,7 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
+        :bordered="false"
         size="medium"
         :columns="watchColumn"
         :data="tableData"
@@ -92,6 +93,8 @@
         :model="form"
         :wrapper-col-props="{ span: 16 }"
         :label-col-props="{ span: 8 }"
+        layout="vertical"
+        size="large"
         @submit="submit"
       >
         <!-- <a-form-item
