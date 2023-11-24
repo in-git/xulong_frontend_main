@@ -8,7 +8,7 @@
           </div>
 
           <a-popover position="bottom" trigger="click">
-            <a-button size="mini">
+            <a-button>
               <div>{{ t['更多'] }}</div>
               <IconDown />
             </a-button>
@@ -35,7 +35,7 @@
           </a-popover>
         </div>
         <div class="flex gc-4 align-center">
-          <a-button size="mini" @click="previewImage">
+          <a-button @click="previewImage">
             <IconRefresh />
           </a-button>
           <!-- <div class="dispatch cursor-pointer px-16" @click="saveTemplate">

@@ -5,7 +5,7 @@
         <div class="frame-body flex flex-col h-100">
           <div class="main-content flex-1">
             <div class="close">
-              <a-button size="small" status="danger" @click="onClose">
+              <a-button  status="danger" @click="onClose">
                 <icon-close></icon-close>
               </a-button>
             </div>

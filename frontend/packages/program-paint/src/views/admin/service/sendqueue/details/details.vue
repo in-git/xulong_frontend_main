@@ -6,19 +6,18 @@
         <a-input-search
           v-model="query.keyword"
           search-button
-          size="mini"
           :button-text="tc['搜索']"
           :placeholder="t['价签编码']"
           @click="search"
           @keydown.enter="search"
         />
-        <a-button size="mini" status="danger" @click="resetQuery">
+        <a-button status="danger" @click="resetQuery">
           {{ tc['重置'] }}
         </a-button>
       </div>
       <div class="flex align-center gc-4">
         <a-popover trigger="click">
-          <a-button size="mini">{{ tc['列配置'] }}</a-button>
+          <a-button>{{ tc['列配置'] }}</a-button>
           <template #content>
             <a-transfer
               v-model:model-value="tableConfig.defaultField"
@@ -36,7 +35,7 @@
       v-model:selectedKeys="selectedKeys"
       :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
-      :bordered="{ cell: true }"
+
       :columns="columnsData"
       :loading="loading"
       :data="tableData"
@@ -55,15 +54,12 @@
       @page-change="pageChange"
     >
       <template #status="{ record }">
-        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
+        <a-tag :color="getQueueStatus(record.status)?.color">
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
       <template #optional="{ record }">
-        <a-button
-          size="mini"
-          :disabled="record.status !== '4'"
-          @click="retry(record)"
+        <a-button :disabled="record.status !== '4'" @click="retry(record)"
           >{{ t['重新下发'] }}
         </a-button>
       </template>

@@ -8,7 +8,6 @@
           :field-names="{ label: 'title' }"
           :options="colorList"
           style="width: 120px"
-          size="mini"
         ></a-select>
       </a-space>
 
@@ -19,7 +18,6 @@
           :field-names="{ label: 'title' }"
           :options="colorList"
           style="width: 120px"
-          size="mini"
         ></a-select>
       </a-space>
     </a-space>

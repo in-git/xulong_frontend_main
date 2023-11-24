@@ -4,23 +4,20 @@
     <a-tabs default-active-key="1" style="width: 350px">
       <a-tab-pane key="1" :title="t['基本配置']">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-space fill direction="vertical" size="small">
+          <a-space fill direction="vertical">
             <div class="flex align-center">
               <div class="settings-title">{{ t['斑马线'] }}</div>
-              <a-switch v-model="tableConfig.stripe" size="small"></a-switch>
+              <a-switch v-model="tableConfig.stripe"></a-switch>
             </div>
 
             <div class="flex align-center">
               <div class="settings-title">{{ t['鼠标滑过'] }}</div>
-              <a-switch v-model="tableConfig.hoverable" size="small"></a-switch>
+              <a-switch v-model="tableConfig.hoverable"></a-switch>
             </div>
 
             <div class="flex align-center">
               <div class="settings-title">{{ t['显示表头'] }}</div>
-              <a-switch
-                v-model="tableConfig.showHeader"
-                size="small"
-              ></a-switch>
+              <a-switch v-model="tableConfig.showHeader"></a-switch>
             </div>
 
             <div class="flex align-center">
@@ -28,7 +25,6 @@
               <a-select
                 v-model="tableConfig.size"
                 type="button"
-                size="mini"
                 style="width: 120px"
                 :options="sizeOption"
               >
@@ -39,7 +35,6 @@
               <div class="settings-title">{{ t['表格高度'] }}</div>
               <a-input-number
                 v-model="tableConfig.height"
-                size="mini"
                 style="width: 120px"
               ></a-input-number>
             </div>
@@ -48,49 +43,36 @@
       </a-tab-pane>
       <a-tab-pane key="2" :title="t['边框配置']">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-space fill direction="vertical" size="small">
+          <a-space fill direction="vertical">
             <div class="flex align-center">
               <div class="settings-title">{{ t['内边框'] }}</div>
-              <a-switch
-                v-model="tableConfig.bordered.cell"
-                size="small"
-              ></a-switch>
+              <a-switch v-model="tableConfig.bordered.cell"></a-switch>
             </div>
             <div class="flex align-center">
               <div class="settings-title">{{ t['外边框'] }}</div>
-              <a-switch
-                v-model="tableConfig.bordered.wrapper"
-                size="small"
-              ></a-switch>
+              <a-switch v-model="tableConfig.bordered.wrapper"></a-switch>
             </div>
             <div class="flex align-center">
               <div class="settings-title">{{ t['表头边框'] }}</div>
-              <a-switch
-                v-model="tableConfig.bordered.headerCell"
-                size="small"
-              ></a-switch>
+              <a-switch v-model="tableConfig.bordered.headerCell"></a-switch>
             </div>
 
             <a-divider margin="10px"></a-divider>
 
             <div class="flex align-center">
               <div class="settings-title">{{ t['表格调整'] }}</div>
-              <a-switch
-                v-model="tableConfig.columnResizable"
-                size="small"
-              ></a-switch>
+              <a-switch v-model="tableConfig.columnResizable"></a-switch>
             </div>
           </a-space>
         </a-card>
       </a-tab-pane>
       <a-tab-pane key="3" :title="t['分页配置']">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-space direction="vertical" size="small">
+          <a-space direction="vertical">
             <div class="flex align-center">
               <div class="settings-title">{{ t['显示跳转'] }}</div>
               <a-switch
                 v-model="tableConfig.pagination.showJumper"
-                size="small"
                 :options="pagePositionList"
               ></a-switch>
             </div>
@@ -99,7 +81,6 @@
               <div class="settings-title">{{ t['分页大小'] }}</div>
               <a-switch
                 v-model="tableConfig.pagination.showPageSize"
-                size="small"
                 :options="pagePositionList"
               ></a-switch>
             </div>
@@ -108,7 +89,6 @@
               <div class="settings-title">{{ t['显示总数'] }}</div>
               <a-switch
                 v-model="tableConfig.pagination.showTotal"
-                size="small"
                 :options="pagePositionList"
               ></a-switch>
             </div>
@@ -117,7 +97,6 @@
               <div class="settings-title">{{ t['显示更多'] }}</div>
               <a-switch
                 v-model="tableConfig.pagination.showMore"
-                size="small"
                 :options="pagePositionList"
               ></a-switch>
             </div>
@@ -127,7 +106,6 @@
                 v-model="tableConfig.pagePosition"
                 :options="pagePositionList"
                 style="width: 120px"
-                size="mini"
               ></a-select>
             </div>
             <a-divider margin="10px" />
@@ -135,7 +113,6 @@
               <div class="settings-title">{{ t['简约'] }}</div>
               <a-switch
                 v-model="tableConfig.pagination.simple"
-                size="small"
                 :options="pagePositionList"
               ></a-switch>
             </div>

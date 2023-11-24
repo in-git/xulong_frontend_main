@@ -1,59 +1,59 @@
 <template>
   <div>
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button size="mini" type="primary" @click="newItem">{{
-          tc['新增']
-        }}</a-button>
-      </div>
-      <div>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :row-selection="rowSelection"
-      column-resizable
-      row-key="id"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-change="pageChange"
-      @pageSizeChange="pageSizeChange"
-    >
-      <template #imgSrc="{ record }">
-        <a-image
-          :preview="false"
-          :src="record.imgSrc"
-          width="100"
-          height="45"
-        ></a-image>
-      </template>
-      <template #bindMode="{ record }">
-        <a-switch v-model:model-value="record.bindMode"></a-switch>
-      </template>
-      <template #actions="{ record }">
-        <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="edititem(record)">
-            {{ tc['编辑'] }}
-          </a-button>
-          <InDelete size="mini" @ok="delByIds(record.id)">
-            {{ tc['删除'] }}</InDelete
-          >
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="newItem">{{ tc['新增'] }}</a-button>
         </div>
-      </template>
-    </a-table>
+        <div>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
+      </div>
+    </a-card>
+
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        page-position="bottom"
+        :columns="watchColumn"
+        :data="tableData"
+        :row-selection="rowSelection"
+        column-resizable
+        row-key="id"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @page-change="pageChange"
+        @pageSizeChange="pageSizeChange"
+      >
+        <template #imgSrc="{ record }">
+          <a-image
+            :preview="false"
+            :src="record.imgSrc"
+            width="100"
+            height="45"
+          ></a-image>
+        </template>
+        <template #bindMode="{ record }">
+          <a-switch v-model:model-value="record.bindMode"></a-switch>
+        </template>
+        <template #actions="{ record }">
+          <div class="flex justify-center gc-4">
+            <a-button @click="edititem(record)">
+              {{ tc['编辑'] }}
+            </a-button>
+            <InDelete @ok="delByIds(record.id)"> {{ tc['删除'] }}</InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
       v-model:visible="showModal"

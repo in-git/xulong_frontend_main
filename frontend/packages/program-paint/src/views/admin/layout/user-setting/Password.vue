@@ -2,7 +2,7 @@
   <div class="password-setting p-16 h-100">
     <a-form
       :model="form"
-      size="mini"
+
       :wrapper-col-props="{
         span: 8,
       }"
@@ -16,7 +16,7 @@
           <div class="text-bold">{{ t['密码配置'] }}</div>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" html-type="submit">
+          <a-button  type="outline" html-type="submit">
             {{ tc['保存'] }}
           </a-button>
         </template>

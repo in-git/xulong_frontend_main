@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-popover trigger="click" position="bl" :title="t['筛选']">
-      <a-button size="mini">
+      <a-button >
         <IconFilter />
       </a-button>
       <template #content>
@@ -12,7 +12,7 @@
               <a-select
                 v-model="queryConfig.resolutionId"
                 :options="ratioList"
-                size="mini"
+
                 @change="ok"
               ></a-select>
             </a-col>
@@ -22,7 +22,7 @@
             <a-col :span="16">
               <a-radio-group
                 v-model="queryConfig.status"
-                size="mini"
+
                 direction="horizontal"
                 @change="ok"
               >
@@ -37,7 +37,7 @@
             <a-col :span="16">
               <a-radio-group
                 v-model="queryConfig.pageSize"
-                size="mini"
+
                 direction="horizontal"
                 @change="ok"
               >

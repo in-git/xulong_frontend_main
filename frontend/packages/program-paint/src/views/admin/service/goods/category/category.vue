@@ -9,16 +9,16 @@
 
     <div class="toolbar">
       <a-popover v-model:popup-visible="popover" position="bl" trigger="click">
-        <a-button size="mini"> {{ tc['新增'] }} <IconPlus /></a-button>
+        <a-button > {{ tc['新增'] }} <IconPlus /></a-button>
         <template #content>
           <a-input
             v-model="categoryName"
-            size="mini"
+
             placeholder="请输入分类名"
           ></a-input>
           <div class="text-right">
             <a-button
-              size="mini"
+
               class="mt-8 w-100"
               type="primary"
               @click="newItem"

@@ -1,47 +1,50 @@
 <template>
   <div>
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
-      </div>
-      <div class="flex gc-4">
-        <a-button shape="circle" @click="getList">
-          <IconRefresh />
-        </a-button>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="userId"
-      :pagination="{
-        pageSize: tableConfig.pageSize,
-        total: tableConfig.total,
-        current: tableConfig.current,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-change="pageChange"
-    >
-      <template #more="{ record }">
-        <div class="flex justify-center gc-4">
-          <a-button size="mini" shape="circle" @click="editUser(record)">
-            <IconEdit></IconEdit>
-          </a-button>
-          <InDelete size="mini" shape="circle" @ok="delByIds(record.userId)">
-            <IconDelete />
-          </InDelete>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
         </div>
-      </template>
-    </a-table>
+        <div class="flex gc-4">
+          <a-button shape="circle" @click="getList">
+            <IconRefresh />
+          </a-button>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        page-position="bottom"
+        :columns="watchColumn"
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="userId"
+        :pagination="{
+          pageSize: tableConfig.pageSize,
+          total: tableConfig.total,
+          current: tableConfig.current,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @page-change="pageChange"
+      >
+        <template #more="{ record }">
+          <div class="flex justify-center gc-4">
+            <a-button shape="circle" @click="editUser(record)">
+              <IconEdit></IconEdit>
+            </a-button>
+            <InDelete shape="circle" @ok="delByIds(record.userId)">
+              <IconDelete />
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
       v-model:visible="formModal.show"
@@ -89,7 +92,7 @@
 
         <a-form-item>
           <div class="flex w-100">
-            <a-button size="small" type="primary" html-type="submit">{{
+            <a-button type="primary" html-type="submit">{{
               t['保存']
             }}</a-button>
           </div>

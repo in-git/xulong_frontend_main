@@ -1,107 +1,109 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button size="mini" type="primary" @click="draw()">
-          {{ t['新增'] }}
-        </a-button>
-      </div>
-      <div class="flex gc-4">
-        <a-select
-          v-model="query.scope"
-          style="width: 160px"
-          :options="scopeOptions"
-          size="mini"
-          @change="getList"
-        >
-        </a-select>
-        <a-input-search
-          v-model="query.templateName"
-          size="mini"
-          search-button
-          :button-text="t['搜索']"
-          :placeholder="t['请输入模板名称']"
-          @keydown.enter="search"
-          @search="search"
-        ></a-input-search>
-
-        <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc['重置'] }}
-        </a-button>
-      </div>
-
-      <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
-    </div>
-    <a-divider />
-    <a-table
-      v-model:selectedKeys="selectedKeys"
-      size="small"
-      column-resizable
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :scroll="{ y: '720px', x: '100%' }"
-      :row-selection="{
-        type: 'checkbox',
-        showCheckedAll: true,
-        onlyCurrent: false,
-      }"
-      row-key="templateId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @filter-change="filterChange"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
-    >
-      <template #index="{ rowIndex }">
-        <span>{{ rowIndex + 1 }}</span>
-      </template>
-      <template #tooltip> </template>
-      <template #imgSrc="{ record }">
-        <a-image
-          :preview="false"
-          :width="100"
-          :height="60"
-          :src="record.imgSrc"
-          fit="contain"
-        />
-      </template>
-      <template #optional="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="draw(record)">
-            {{ t['绘制'] }}
+    <a-card class="mb-12" :bordered="false">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="draw()">
+            {{ t['新增'] }}
           </a-button>
-          <a-button size="mini" @click="editTemplate(record)">
-            {{ tc['编辑'] }}
-          </a-button>
-          <InDelete size="mini" @ok="delSelectItems(record.templateId)">
-            <IconDelete />
-          </InDelete>
         </div>
-      </template>
+        <div class="flex gc-4">
+          <a-select
+            v-model="query.scope"
+            style="width: 160px"
+            :options="scopeOptions"
+            @change="getList"
+          >
+          </a-select>
+          <a-input-search
+            v-model="query.templateName"
+            search-button
+            :button-text="t['搜索']"
+            :placeholder="t['请输入模板名称']"
+            @keydown.enter="search"
+            @search="search"
+          ></a-input-search>
 
-      <template #major="{ record }">
-        <a-tag v-if="`${record.major}` === EMAJOR.MAIN">主</a-tag>
-        <a-tag v-else>副</a-tag>
-      </template>
+          <a-button status="danger" @click="resetQuery">
+            {{ tc['重置'] }}
+          </a-button>
+        </div>
 
-      <template #share="{ record }">
-        <template v-if="Number(record.share) === 0">
-          <icon-stop style="color: red" />
+        <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
+      </div>
+    </a-card>
+
+    <a-card :bordered="false">
+      <a-table
+        v-model:selectedKeys="selectedKeys"
+        column-resizable
+        page-position="bottom"
+        :columns="watchColumn"
+        :data="tableData"
+        :scroll="{ y: '720px', x: '100%' }"
+        :row-selection="{
+          type: 'checkbox',
+          showCheckedAll: true,
+          onlyCurrent: false,
+        }"
+        :bordered="false"
+        size="medium"
+        row-key="templateId"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @filter-change="filterChange"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #index="{ rowIndex }">
+          <span>{{ rowIndex + 1 }}</span>
+        </template>
+        <template #tooltip> </template>
+        <template #imgSrc="{ record }">
+          <a-image
+            :preview="false"
+            :width="100"
+            :height="60"
+            :src="record.imgSrc"
+            fit="contain"
+          />
+        </template>
+        <template #optional="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button @click="draw(record)">
+              {{ t['绘制'] }}
+            </a-button>
+            <a-button @click="editTemplate(record)">
+              {{ tc['编辑'] }}
+            </a-button>
+            <InDelete @ok="delSelectItems(record.templateId)">
+              <IconDelete />
+            </InDelete>
+          </div>
         </template>
 
-        <template v-else>
-          <icon-share-alt style="color: green" />
+        <template #major="{ record }">
+          <a-tag v-if="`${record.major}` === EMAJOR.MAIN">主</a-tag>
+          <a-tag v-else>副</a-tag>
         </template>
-      </template>
-    </a-table>
+
+        <template #share="{ record }">
+          <template v-if="Number(record.share) === 0">
+            <icon-stop style="color: red" />
+          </template>
+
+          <template v-else>
+            <icon-share-alt style="color: green" />
+          </template>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
       v-model:visible="modelBox"
@@ -171,13 +173,11 @@
                 placeholder="选择字段"
                 :options="paramOptions"
                 style="width: 160px"
-                size="mini"
               ></a-select>
               <a-select
                 v-model="item.template"
                 placeholder="选择模板"
                 style="width: 160px"
-                size="mini"
                 :options="refTemplateOptions"
               ></a-select>
             </div>
@@ -185,7 +185,7 @@
         </a-form-item>
 
         <a-form-item>
-          <a-button type="primary" html-type="submit" size="mini">
+          <a-button type="primary" html-type="submit">
             {{ t['保存'] }}
           </a-button>
         </a-form-item>

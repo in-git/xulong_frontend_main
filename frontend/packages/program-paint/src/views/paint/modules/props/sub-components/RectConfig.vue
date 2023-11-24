@@ -8,7 +8,7 @@
           :options="colorList"
           v-model="currentShape.bgcolor"
           style="width: 120px"
-          size="mini"
+
         ></a-select> -->
 
         <color-picker v-model="currentShape.bgcolor"></color-picker>

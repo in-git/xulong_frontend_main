@@ -7,7 +7,6 @@
           <a-input
             v-model="currentShape.text"
             style="width: 120px"
-            size="mini"
             @change="changeText"
           ></a-input>
         </a-space>
@@ -17,7 +16,6 @@
             v-model="currentShape.size"
             :options="colorList"
             style="width: 120px"
-            size="mini"
           ></a-input-number>
         </a-space>
         <a-space class="flex justify-between px-16" fill>

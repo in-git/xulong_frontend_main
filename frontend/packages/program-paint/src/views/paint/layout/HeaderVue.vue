@@ -9,17 +9,17 @@
             position="right"
             :title="t['警告']"
           >
-            <a-button shape="circle" size="mini" type="secondary">
+            <a-button shape="circle"  type="secondary">
               <IconHome />
             </a-button>
             <template #content>
               {{ t['请保存内容后再退出'] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button size="mini" status="danger" @click="clear">
+                <a-button  status="danger" @click="clear">
                   {{ tc['确定'] }}
                 </a-button>
-                <a-button size="mini" status="success" @click="modal = false">
+                <a-button  status="success" @click="modal = false">
                   {{ tc['取消'] }}
                 </a-button>
               </div>
@@ -35,17 +35,17 @@
           <input v-model.trim="stageConfig.name" v-noPaste type="text" />
         </span>
         <div class="flex align-center gc-4">
-          <a-button size="mini" class="random">
+          <a-button  class="random">
             <IconRefresh
               class="cursor-pointer"
               :size="20"
               @click="randomName"
             />
           </a-button>
-          <a-button size="mini" type="outline" @click="save">
+          <a-button  type="outline" @click="save">
             {{ t['保存'] }}
           </a-button>
-          <a-button size="mini" type="primary" @click="preview">
+          <a-button  type="primary" @click="preview">
             {{ t['预览'] }}
           </a-button>
         </div>
@@ -60,7 +60,7 @@
           </div>
           <UserInfo v-model:show="showUserInfo" />
         </div> -->
-        <a-button size="mini" shape="circle" @click="exportJson">
+        <a-button  shape="circle" @click="exportJson">
           <IconExport></IconExport>
         </a-button>
       </div>

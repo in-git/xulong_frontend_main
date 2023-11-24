@@ -1,42 +1,44 @@
 <template>
   <div>
-    <div class="flex justify-between">
-      <a-button size="mini" type="primary" @click="newItem">
-        {{ t['新增'] }}
-      </a-button>
-    </div>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <a-button type="primary" @click="newItem">
+          {{ t['新增'] }}
+        </a-button>
+      </div>
+    </a-card>
 
-    <a-divider></a-divider>
-
-    <a-table
-      v-bind="comTableConfig"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="roleId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-change="pageChange"
-    >
-      <template #actions="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" shape="circle" @click="editRole(record)">
-            <IconEdit />
-          </a-button>
-          <InDelete size="mini" shape="circle" @ok="delByIds(record.roleId)">
-            <IconDelete />
-          </InDelete>
-        </div>
-      </template>
-    </a-table>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        page-position="bottom"
+        :columns="watchColumn"
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="roleId"
+        size="medium"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @page-change="pageChange"
+      >
+        <template #actions="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button shape="circle" @click="editRole(record)">
+              <IconEdit />
+            </a-button>
+            <InDelete shape="circle" @ok="delByIds(record.roleId)">
+              <IconDelete />
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <Modal v-model:show="showModal" @refresh="getList"></Modal>
   </div>

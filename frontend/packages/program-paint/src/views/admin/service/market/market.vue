@@ -5,9 +5,9 @@
         <div class="flex justify-between">
           <div>模板市场</div>
           <div class="flex gc-4">
-            <a-input-search size="mini"></a-input-search>
+            <a-input-search></a-input-search>
             <a-popover trigger="click" position="br" title=" 尺寸">
-              <a-button size="mini">
+              <a-button>
                 筛选
                 <icon-down />
               </a-button>
@@ -18,7 +18,6 @@
                       v-for="item in resolutionList"
                       :key="item.label"
                       :value="item.value"
-                      size="mini"
                       :type="
                         resolution === item.value ? 'primary' : 'secondary'
                       "
@@ -28,11 +27,7 @@
                     </a-button>
                   </div>
                   <a-divider />
-                  <a-button
-                    size="mini"
-                    status="warning"
-                    @click="clearResolution"
-                  >
+                  <a-button status="warning" @click="clearResolution">
                     清空
                   </a-button>
                 </a-card>
@@ -52,14 +47,14 @@
             class="template-list"
           >
             <div class="image-box">
-              <img :src="item.imgSrc" />
+              <a-image :src="item.imgSrc" />
             </div>
             <div class="mt-12 flex justify-between align-center actions">
               <div class="flex gc-4 align-center">
                 <div class="title">{{ item.templateName }}</div>
               </div>
               <div class="copy">
-                <a-button type="primary" size="mini">复制</a-button>
+                <a-button type="primary">复制</a-button>
               </div>
             </div>
 

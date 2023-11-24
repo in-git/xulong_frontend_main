@@ -1,74 +1,76 @@
 <template>
-  <div class="p-16">
-    <div class="flex justify-between">
-      <div>
-        <a-button size="mini" @click="add">{{ tc['新增'] }}</a-button>
-      </div>
-      <div class="flex gc-4">
-        <a-input-search
-          v-model="query.name"
-          search-button
-          size="mini"
-          :button-text="tc['搜索']"
-          @click="search"
-          @keydown.enter="search"
-        />
-        <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc['重置'] }}
-        </a-button>
-      </div>
-      <div class="align-center flex">
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      :scroll="{ x: '100%', y: '740px' }"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="columnsData"
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="id"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-size-change="pageSizeChange"
-      @filter-change="filterChange"
-      @page-change="pageChange"
-    >
-      <template #type="{ record }">
-        <a-tag size="small">
-          {{ getType(record.type)?.label }}
-        </a-tag>
-      </template>
-      <template #status="{ record }">
-        <a-switch
-          :model-value="record.status === '0'"
-          size="small"
-          checked-color="#47976Caa"
-          unchecked-color="#FF5400aa"
-          disabled
-        ></a-switch>
-      </template>
-      <template #actions="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc['编辑'] }}
-          </a-button>
-          <InDelete size="mini" status="danger" @ok="deleteItem(record.id)">
-            {{ tc['删除'] }}
-          </InDelete>
+  <div>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div>
+          <a-button @click="add">{{ tc['新增'] }}</a-button>
         </div>
-      </template>
-    </a-table>
+        <div class="flex gc-4">
+          <a-input-search
+            v-model="query.name"
+            search-button
+            :button-text="tc['搜索']"
+            @click="search"
+            @keydown.enter="search"
+          />
+          <a-button status="danger" @click="resetQuery">
+            {{ tc['重置'] }}
+          </a-button>
+        </div>
+        <div class="align-center flex">
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
+        </div>
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        :bordered="false"
+        :scroll="{ x: '100%', y: '740px' }"
+        page-position="bottom"
+        :columns="columnsData"
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="id"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @page-size-change="pageSizeChange"
+        @filter-change="filterChange"
+        @page-change="pageChange"
+      >
+        <template #type="{ record }">
+          <a-tag>
+            {{ getType(record.type)?.label }}
+          </a-tag>
+        </template>
+        <template #status="{ record }">
+          <a-switch
+            :model-value="record.status === '0'"
+            checked-color="#47976Caa"
+            unchecked-color="#FF5400aa"
+            disabled
+          ></a-switch>
+        </template>
+        <template #actions="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button @click="editItem(record)">
+              {{ tc['编辑'] }}
+            </a-button>
+            <InDelete status="danger" @ok="deleteItem(record.id)">
+              {{ tc['删除'] }}
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <CreateScheduled
       v-if="form.visible"

@@ -2,7 +2,7 @@
   <div class="h-100 px-16" style="background-color: #f8f8f8">
     <div>
       <a-form
-        size="small"
+
         :model="form"
         :label-col-props="{ span: 4 }"
         @submit="submit"

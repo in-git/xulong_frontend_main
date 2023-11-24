@@ -5,7 +5,7 @@
         <div>
           {{ t['列表'] }}
         </div>
-        <a-button size="mini" @click="$emit('update:mode', !mode)">
+        <a-button  @click="$emit('update:mode', !mode)">
           {{ t['表格'] }}
         </a-button>
       </div>
@@ -17,13 +17,13 @@
         /> -->
 
         <!-- <a-input-search
-          size="mini"
+
           search-button
           @search="getList"
           v-model="query.tagCode"
           @keydown.enter="getList"
         />
-        <a-button status="danger" @click="resetQuery" size="mini">
+        <a-button status="danger" @click="resetQuery" >
           <IconRefresh />
         </a-button> -->
         <GlobalSearch
@@ -33,7 +33,7 @@
         />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button-group size="mini">
+        <a-button-group >
           <a-button @click="prePage">
             <IconLeft />
           </a-button>
@@ -66,7 +66,7 @@
           </a-typography-paragraph>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" @click="bind(item)">
+          <a-button  type="outline" @click="bind(item)">
             {{ t['绑定'] }}
           </a-button>
         </template>

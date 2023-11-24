@@ -1,66 +1,69 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <a-button type="primary" size="mini" @click="newItem">
-        {{ tc['新增'] }}
-      </a-button>
-      <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :loading="loading"
-      column-resizable
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="resolutionId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
-    >
-      <template #toRotate="{ record }">
-        <div>
-          <IconCheck
-            v-if="record.toRotate == '0'"
-            style="color: green"
-          ></IconCheck>
-          <IconClose v-else style="color: red"></IconClose>
-        </div>
-      </template>
-      <template #color="{ record }">
-        <a-tag>
-          {{ deviceColorList[record.color].title }}
-        </a-tag>
-      </template>
-      <template #mode="{ record }">
-        <a-tag>
-          {{ modeOptions[record.mode].label }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc['编辑'] }}
-          </a-button>
-          <InDelete size="mini" @ok="delByIds(record.resolutionId)">
-            {{ tc['删除'] }}
-          </InDelete>
-        </div>
-      </template>
-    </a-table>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <a-button type="primary" @click="newItem">
+          {{ tc['新增'] }}
+        </a-button>
+        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        page-position="bottom"
+        :columns="watchColumn"
+        :loading="loading"
+        column-resizable
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="resolutionId"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true,
+        }"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #toRotate="{ record }">
+          <div>
+            <IconCheck
+              v-if="record.toRotate == '0'"
+              style="color: green"
+            ></IconCheck>
+            <IconClose v-else style="color: red"></IconClose>
+          </div>
+        </template>
+        <template #color="{ record }">
+          <a-tag>
+            {{ deviceColorList[record.color].title }}
+          </a-tag>
+        </template>
+        <template #mode="{ record }">
+          <a-tag>
+            {{ modeOptions[record.mode].label }}
+          </a-tag>
+        </template>
+        <template #optional="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button @click="editItem(record)">
+              {{ tc['编辑'] }}
+            </a-button>
+            <InDelete @ok="delByIds(record.resolutionId)">
+              {{ tc['删除'] }}
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
     <a-modal v-model:visible="showModal" :title="t['操作']" :footer="false">
-      <a-form :model="formModal" size="mini" layout="vertical" @submit="save">
+      <a-form :model="formModal" layout="vertical" @submit="save">
         <a-row :gutter="12">
           <a-col :span="12">
             <a-form-item

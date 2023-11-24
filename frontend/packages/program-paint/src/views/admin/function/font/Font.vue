@@ -2,12 +2,12 @@
   <div>
     <a-modal v-model:visible="showFontModal" :title="t['字体']" width="600px">
       <div>
-        <a-button size="mini" @click="upload">{{ tc['新增'] }}</a-button>
+        <a-button  @click="upload">{{ tc['新增'] }}</a-button>
       </div>
       <a-divider />
       <a-table :columns="watchColumn" :data="tableData" table-layout-fixed>
         <template #optional="{ record }">
-          <in-delete size="mini" @ok="del(record)"> 删除 </in-delete>
+          <in-delete  @ok="del(record)"> 删除 </in-delete>
         </template>
       </a-table>
     </a-modal>

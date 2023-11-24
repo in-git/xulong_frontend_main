@@ -26,12 +26,12 @@
           <a-switch
             v-model="isRotate"
             @change="setRotate"
-            size="small"
+
           ></a-switch>
         </div> -->
         <div class="justify-between flex align-center">
           <div class="text-999 text-12">{{ t['删除图片'] }}</div>
-          <a-button shape="circle" size="mini" @click="deleteImage">
+          <a-button shape="circle" @click="deleteImage">
             <icon-delete />
           </a-button>
         </div>

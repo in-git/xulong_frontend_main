@@ -3,7 +3,7 @@
     <div class="head flex justify-between align-center">
       <div class="text-16 text-bold py-8" style="font-size: 14px">角色分配</div>
       <div>
-        <a-button size="mini" @click="close">
+        <a-button @click="close">
           <IconClose />
         </a-button>
       </div>
@@ -40,12 +40,11 @@
         </div>
       </div>
       <div class="base-info">
-        <a-card class="w-100" size="small" :bordered="false" title="基本信息">
+        <a-card class="w-100" :bordered="false" title="基本信息">
           <a-form
             :model="formModal"
             auto-label-width
             :layout="'vertical'"
-            size="small"
             @submit="save"
           >
             <a-form-item

@@ -4,7 +4,7 @@
       <div class="head flex justify-between">
         <div>列配置</div>
         <div>
-          <a-button size="mini" @click="close">
+          <a-button  @click="close">
             <IconClose />
           </a-button>
         </div>

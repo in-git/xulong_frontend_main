@@ -3,7 +3,6 @@
     <a-input-search
       v-model="queryParam.templateName"
       v-noPaste
-      size="mini"
       type="text"
       style="width: 140px"
       @keydown.enter="loadTemplate"

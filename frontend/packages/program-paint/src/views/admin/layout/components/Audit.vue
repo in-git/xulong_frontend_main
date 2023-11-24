@@ -2,7 +2,7 @@
   <div>
     <a-table :data="tableData" :columns="columns">
       <template #actions="{ record }">
-        <a-button size="mini" @click="active(record)">审核</a-button>
+        <a-button  @click="active(record)">审核</a-button>
       </template>
       <template #status="{ record }">
         <a-tag>{{ record.status === 0 ? '是' : '否' }}</a-tag>

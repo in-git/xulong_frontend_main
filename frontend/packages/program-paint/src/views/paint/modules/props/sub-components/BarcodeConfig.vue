@@ -1,53 +1,46 @@
 <template>
   <div>
     <x-collapse expand :title="t['私有配置']">
-      <div class="px-16">
-        <div class="barcode-text flex justify-between">
-          <div class="text-999 text-12">{{ t['文字'] }}</div>
-          <div>
+      <div class="flex flex-col gr-8">
+        <a-row>
+          <a-col :span="12">
+            <span class="text-999 text-12">
+              {{ t['文字'] }}
+            </span>
+          </a-col>
+          <a-col :span="12">
             <a-input
               v-model.lazy="currentShape.text"
-              style="width: 120px"
               type="text"
-              size="mini"
               @change="changeText"
             />
-          </div>
-        </div>
+          </a-col>
+        </a-row>
+        <a-row>
+          <a-col :span="12">
+            <div class="text-999 text-12">{{ t['背景颜色'] }}</div>
+          </a-col>
+          <a-col :span="12">
+            <color-picker
+              v-model="currentShape.bgcolor"
+              style="width: 120px"
+              @change="setBackgroundColor"
+            ></color-picker>
+          </a-col>
+        </a-row>
+        <a-row>
+          <a-col :span="12">
+            <div class="text-999 text-12">{{ t['线条颜色'] }}</div>
+          </a-col>
+          <a-col :span="12">
+            <color-picker
+              v-model="currentShape.textColor"
+              style="width: 120px"
+              @change="changeTextColor"
+            ></color-picker>
+          </a-col>
+        </a-row>
       </div>
-
-      <div class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">{{ t['背景颜色'] }}</div>
-          <color-picker
-            v-model="currentShape.bgcolor"
-            style="width: 120px"
-            @change="setBackgroundColor"
-          ></color-picker>
-        </div>
-      </div>
-
-      <div class="px-16">
-        <div class="qrcode-text flex justify-between">
-          <div class="text-999 text-12">{{ t['线条颜色'] }}</div>
-          <color-picker
-            v-model="currentShape.textColor"
-            style="width: 120px"
-            @change="changeTextColor"
-          ></color-picker>
-        </div>
-      </div>
-
-      <!-- <div class="px-16">
-        <div class="qrcode-text flex justify-between align-center">
-          <div class="text-999 text-12">{{ t["显示文字"] }}</div>
-          <a-switch
-            size="small"
-            v-model="currentShape.showText"
-            @change="showText"
-          ></a-switch>
-        </div>
-      </div> -->
     </x-collapse>
   </div>
 </template>
@@ -103,7 +96,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .barcode-text {
+  .text {
     input {
       border: 1px solid #eee;
       text-align: center;

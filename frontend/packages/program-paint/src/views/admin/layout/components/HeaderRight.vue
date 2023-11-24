@@ -1,14 +1,10 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-button size="mini" @click="showExcel = true"
-      >{{ t['批量更新'] }}
-    </a-button>
-    <!-- <a-button size="mini" @click="showFontModal=true">{{ tc['字体'] }}</a-button> -->
-    <a-button v-auth="userInfo" size="mini" @click="audit.visiable = true">
-      审核
-    </a-button>
+    <a-button @click="showExcel = true">{{ t['批量更新'] }} </a-button>
+    <!-- <a-button  @click="showFontModal=true">{{ tc['字体'] }}</a-button> -->
+    <a-button v-auth="userInfo" @click="audit.visiable = true"> 审核 </a-button>
     <a-dropdown>
-      <a-button size="mini">{{ t['主题'] }} <icon-caret-down /> </a-button>
+      <a-button>{{ t['主题'] }} <icon-caret-down /> </a-button>
       <template #content>
         <div style="width: 80px">
           <a-doption @click="setTheme('light')">{{ t['明亮'] }}</a-doption>
@@ -17,7 +13,7 @@
       </template>
     </a-dropdown>
     <a-popover position="br" trigger="click">
-      <a-button size="mini">
+      <a-button>
         <icon-translate :size="18" />
         <icon-caret-down />
       </a-button>
@@ -32,7 +28,6 @@
             v-for="(item, key) in langList"
             :key="key"
             long
-            size="mini"
             @click="setLang(item.key)"
           >
             <div v-if="item.value === '中文'"> Chinese </div>
@@ -46,18 +41,13 @@
             </span>
           </a-divider> -->
 
-          <a-button v-auth="userInfo" size="mini" long>
+          <a-button v-auth="userInfo" long>
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t['翻译文件'] }}<icon-download />
             </a>
           </a-button>
 
-          <a-button
-            v-auth="userInfo"
-            size="mini"
-            long
-            @click="updateTranslationFile"
-          >
+          <a-button v-auth="userInfo" long @click="updateTranslationFile">
             {{ t['更新翻译'] }}
           </a-button>
         </a-space>
@@ -69,8 +59,26 @@
         {{ userInfo?.userName.charAt(0).toUpperCase() }}
       </a-avatar>
       <template #content>
-        <a-doption @click="showUserModal = true">{{ t['个人中心'] }}</a-doption>
-        <a-doption @click="logout">{{ t['退出登录'] }}</a-doption>
+        <div class="user-info">
+          <div class="flex align-center justify-between">
+            <div>
+              <a-image :src="userPng" width="32"></a-image>
+            </div>
+            <div>
+              <div class="text-16">{{ userInfo?.userName }}</div>
+              <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
+            </div>
+          </div>
+          <a-divider></a-divider>
+          <a-doption @click="showUserModal = true">
+            <IconUser />
+            {{ t['个人中心'] }}
+          </a-doption>
+          <a-doption @click="logout">
+            <IconLayout />
+            {{ t['退出登录'] }}
+          </a-doption>
+        </div>
       </template>
     </a-dropdown>
 
@@ -97,6 +105,7 @@
   import { updateFile } from '@/api/service/utils';
   import { Message } from '@arco-design/web-vue';
   import { getTheme } from '@/store/modules/system/system.utils';
+  import userPng from '@/assets/image/user.png';
   import { showUserModal } from '../bus';
 
   import Audit from './Audit.vue';
@@ -170,5 +179,9 @@
       background-color: #444;
       border: 1px solid #000;
     }
+  }
+  .user-info {
+    width: 160px;
+    padding: 8px 16px;
   }
 </style>

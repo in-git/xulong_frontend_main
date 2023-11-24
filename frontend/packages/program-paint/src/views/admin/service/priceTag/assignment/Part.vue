@@ -1,7 +1,7 @@
 <template>
   <div class="part flex">
     <div class="tags pl-4">
-      <a-card size="small">
+      <a-card >
         <template #title>
           <span class="text-12">已选择价签【{{ selectedKeys.length }}】</span>
         </template>
@@ -29,7 +29,7 @@
           <span class="text-12">门店列表{{ storeList.length }}】</span>
           <div class="flex justify-between">
             <a-button
-              size="mini"
+
               type="primary"
               :disabled="!storeId || selectKeys.length > 0"
               @click="finished"

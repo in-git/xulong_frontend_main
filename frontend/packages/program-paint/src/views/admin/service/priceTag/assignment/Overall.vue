@@ -3,7 +3,7 @@
     <div class="flex justify-between align-center head">
       <span>门店列表【{{ storeList.length }}】</span>
       <a-button
-        size="mini"
+
         type="primary"
         :disabled="!targetId || !sourceId"
         @click="comfirm"
@@ -12,7 +12,7 @@
     </div>
     <div class="flex gc-4 flex-1">
       <div class="flex-1 source">
-        <a-card size="small" :body-style="{ height: '420px' }">
+        <a-card  :body-style="{ height: '420px' }">
           <template #title> <span class="text-12">源门店</span></template>
           <ul>
             <li
@@ -30,7 +30,7 @@
         <img :src="arrowPng" width="24" />
       </div>
       <div class="flex-1 target">
-        <a-card size="small" :body-style="{ height: '420px' }">
+        <a-card  :body-style="{ height: '420px' }">
           <template #title>
             <span class="text-12">目标门店</span>
           </template>

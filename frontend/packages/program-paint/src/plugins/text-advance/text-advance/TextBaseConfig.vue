@@ -4,7 +4,7 @@
       <h6 class="px-16 text-14 mt-8 mb-2"
         ><IconStorage class="mr-4" />{{ t['基础配置'] }}</h6
       >
-      <a-space direction="vertical" fill size="small" class="px-16 mt-16">
+      <a-space direction="vertical" fill  class="px-16 mt-16">
         <a-row>
           <a-col :span="12">
             <span class="text-999 text-12">{{ t['装饰线'] }}</span>
@@ -12,7 +12,7 @@
           <a-col :span="12">
             <a-select
               v-model="currentShape.decoration"
-              size="mini"
+
               :options="decorationList"
               :field-names="{ label: 'title' }"
               @change="onChange"
@@ -27,7 +27,7 @@
           <a-col :span="12">
             <a-select
               v-model="currentShape.wrap"
-              size="mini"
+
               :options="whiteSpaceList"
               :field-names="{ label: 'title' }"
               @change="onChange"
@@ -42,7 +42,7 @@
           <a-col :span="12">
             <a-select
               v-model="currentShape.fontStyle"
-              size="mini"
+
               :options="fontStyleList"
               :field-names="{ label: 'title' }"
               @change="onChange"
@@ -57,7 +57,7 @@
           <a-col :span="12">
             <a-input-number
               v-model="currentShape.wordSpacing"
-              size="mini"
+
               @change="onChange"
             ></a-input-number>
           </a-col>
@@ -69,7 +69,7 @@
           <a-col :span="12">
             <a-input-number
               v-model="currentShape.letterSpacing"
-              size="mini"
+
               @change="onChange"
             ></a-input-number>
           </a-col>

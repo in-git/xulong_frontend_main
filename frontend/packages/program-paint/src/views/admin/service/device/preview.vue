@@ -7,17 +7,11 @@
           <div class="flex">
             <a-select
               v-model="stationId"
-              size="mini"
               :options="stationList"
               style="width: 160px"
               placeholder="请选择基站"
             ></a-select>
-            <a-button
-              :loading="loading"
-              size="small"
-              type="primary"
-              @click="save"
-            >
+            <a-button :loading="loading" type="primary" @click="save">
               {{ t['下发'] }}
             </a-button>
           </div>

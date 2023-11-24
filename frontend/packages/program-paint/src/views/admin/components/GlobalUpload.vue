@@ -1,6 +1,6 @@
 <template>
   <a-dropdown :popup-max-height="false">
-    <a-button size="mini" type="primary">
+    <a-button  type="primary">
       {{ t['批量操作'] }} <IconCaretDown />
     </a-button>
     <template #content>
@@ -9,7 +9,7 @@
         :key="item.type"
         @click="download(item)"
       >
-        <a-button size="mini"> <IconDownload /> {{ item.text }} </a-button>
+        <a-button > <IconDownload /> {{ item.text }} </a-button>
       </a-doption>
       <a-divider class="my-8" />
       <a-doption
@@ -17,7 +17,7 @@
         :key="item.type"
         @click="upload(item)"
       >
-        <a-button size="mini"> <IconUpload /> {{ item.text }} </a-button>
+        <a-button > <IconUpload /> {{ item.text }} </a-button>
       </a-doption>
     </template>
   </a-dropdown>

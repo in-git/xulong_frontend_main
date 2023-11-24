@@ -7,13 +7,13 @@
       </a-space>
 
       <a-space class="mt-8" size="medium">
-        <a-button shape="circle" size="mini" @click="setPerfectScale">
+        <a-button shape="circle" @click="setPerfectScale">
           <icon-paste />
         </a-button>
-        <a-button shape="circle" size="mini" @click="stageConfig.scale = 1">
+        <a-button shape="circle" @click="stageConfig.scale = 1">
           <icon-original-size />
         </a-button>
-        <a-button shape="circle" size="mini" @click="setChildCenter">
+        <a-button shape="circle" @click="setChildCenter">
           <icon-refresh />
         </a-button>
       </a-space>

@@ -1,108 +1,100 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <div class="flex gc-4 align-center">
-        <a-button size="mini" type="primary" @click="newAddly">
-          {{ tc['新增'] }}
-        </a-button>
+    <a-card :bordered="false">
+      <div class="flex justify-between">
+        <div class="flex gc-4 align-center">
+          <a-button type="primary" @click="newAddly">
+            {{ tc['新增'] }}
+          </a-button>
 
-        <a-button size="mini" @click="exportFile">
-          {{ tc['导出'] }}
-        </a-button>
+          <a-button @click="exportFile">
+            {{ tc['导出'] }}
+          </a-button>
 
-        <a-button
-          size="mini"
-          :disabled="selectedKeys.length !== 1"
-          @click="editItem()"
-        >
-          {{ tc['编辑'] }}
-        </a-button>
+          <a-button :disabled="selectedKeys.length !== 1" @click="editItem()">
+            {{ tc['编辑'] }}
+          </a-button>
 
-        <a-popover
-          trigger="click"
-          position="bottom"
-          :arrow-style="{ display: 'none' }"
-          content-class="p-8"
-        >
-          <a-button size="mini">{{ t['表配置'] }}</a-button>
-          <template #content>
-            <GlobleTableConfig
-              :table-config="getGoodsTableConfig().tableConfig"
-            ></GlobleTableConfig>
-          </template>
-        </a-popover>
-
-        <a-button size="mini" @click="showColumnConfig = true">
-          {{ t['列配置'] }}
-        </a-button>
-
-        <div class="relative">
-          <a-dropdown-button size="mini" @click="showCategory = true">
-            <div class="text-12">{{ t['分类'] }}</div>
-
-            <template #icon>
-              <icon-down />
-            </template>
+          <a-popover
+            trigger="click"
+            position="bottom"
+            :arrow-style="{ display: 'none' }"
+            content-class="p-8"
+          >
+            <a-button>{{ t['表配置'] }}</a-button>
             <template #content>
-              <div style="width: 120px">
-                <template v-if="categoryList.length > 0">
-                  <a-doption
-                    v-for="item in categoryList"
-                    :key="item.categoryId"
-                    @click="selectByCategory(item.categoryName)"
-                  >
-                    {{ item.categoryName }}
-                  </a-doption>
-                </template>
-                <template v-else>
-                  <a-empty></a-empty>
-                </template>
-                <a-button
-                  size="mini"
-                  class="w-100"
-                  status="danger"
-                  @click="resetQuery"
-                >
-                  {{ t['清空'] }}
-                </a-button>
-              </div>
+              <GlobleTableConfig
+                :table-config="getGoodsTableConfig().tableConfig"
+              ></GlobleTableConfig>
             </template>
-          </a-dropdown-button>
+          </a-popover>
 
-          <Category></Category>
+          <a-button @click="showColumnConfig = true">
+            {{ t['列配置'] }}
+          </a-button>
+
+          <div class="relative">
+            <a-dropdown-button @click="showCategory = true">
+              <div class="text-12">{{ t['分类'] }}</div>
+
+              <template #icon>
+                <icon-down />
+              </template>
+              <template #content>
+                <div style="width: 120px">
+                  <template v-if="categoryList.length > 0">
+                    <a-doption
+                      v-for="item in categoryList"
+                      :key="item.categoryId"
+                      @click="selectByCategory(item.categoryName)"
+                    >
+                      {{ item.categoryName }}
+                    </a-doption>
+                  </template>
+                  <template v-else>
+                    <a-empty></a-empty>
+                  </template>
+                  <a-button class="w-100" status="danger" @click="resetQuery">
+                    {{ t['清空'] }}
+                  </a-button>
+                </div>
+              </template>
+            </a-dropdown-button>
+
+            <Category></Category>
+          </div>
+
+          <a-select
+            v-model="query.scope"
+            style="width: 120px"
+            :options="scopeOptions"
+            @change="getList"
+          >
+          </a-select>
         </div>
 
-        <a-select
-          v-model="query.scope"
-          style="width: 120px"
-          :options="scopeOptions"
-          size="mini"
-          @change="getList"
-        >
-        </a-select>
+        <div class="flex align-center gc-4">
+          <GlobalUpload
+            :download-array="downloadArray"
+            :upload-array="uploadArray"
+            url="/goods/goods/xlsx"
+          />
+          <a-dropdown>
+            <a-button>共享</a-button>
+            <template #content>
+              <a-doption
+                v-for="(item, key) in shareOptions"
+                :key="key"
+                @click="item.action"
+              >
+                {{ item.title }}
+              </a-doption>
+            </template>
+          </a-dropdown>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
       </div>
-
-      <div class="flex align-center gc-4">
-        <GlobalUpload
-          :download-array="downloadArray"
-          :upload-array="uploadArray"
-          url="/goods/goods/xlsx"
-        />
-        <a-dropdown>
-          <a-button size="mini">共享</a-button>
-          <template #content>
-            <a-doption
-              v-for="(item, key) in shareOptions"
-              :key="key"
-              @click="item.action"
-            >
-              {{ item.title }}
-            </a-doption>
-          </template>
-        </a-dropdown>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-      </div>
-    </div>
+    </a-card>
     <GlobalSearch
       v-model:keyword="query.keyword"
       class="py-24"
@@ -110,74 +102,76 @@
       @search="search"
       @reset="resetQuery"
     />
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
-      :columns="columnsData"
-      :loading="tableLoading"
-      :page-position="comTableConfig.pagePosition"
-      :bordered="{
-        bodyCell: comTableConfig.bordered.bodyCell,
-        wrapper: comTableConfig.bordered.wrapper,
-        headerCell: comTableConfig.bordered.headerCell,
-        cell: comTableConfig.bordered.cell,
-      }"
-      :data="tableData"
-      :row-selection="{
-        showCheckedAll: true,
-        type: 'checkbox',
-        onlyCurrent: false,
-      }"
-      row-key="goodsId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: comTableConfig.pagination.showJumper,
-        showPageSize: comTableConfig.pagination.showPageSize,
-        showTotal: comTableConfig.pagination.showTotal,
-        simple: comTableConfig.pagination.simple,
-        showMore: comTableConfig.pagination.showMore,
-      }"
-      @row-dblclick="rowDblClick"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
-    >
-      <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
-      <template #goodsPhoto="{ record }">
-        <div style="height: 60px">
-          <a-image
-            v-if="!!record.goodsPhoto"
-            :src="record.goodsPhoto"
-            :preview="false"
-            fit="contain"
-            height="60"
-          ></a-image>
-        </div>
-      </template>
-      <template #optional="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc['编辑'] }}
-          </a-button>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
+        :columns="columnsData"
+        :loading="tableLoading"
+        :page-position="comTableConfig.pagePosition"
+        :bordered="{
+          bodyCell: comTableConfig.bordered.bodyCell,
+          wrapper: comTableConfig.bordered.wrapper,
+          headerCell: comTableConfig.bordered.headerCell,
+          cell: comTableConfig.bordered.cell,
+        }"
+        :data="tableData"
+        :row-selection="{
+          showCheckedAll: true,
+          type: 'checkbox',
+          onlyCurrent: false,
+        }"
+        row-key="goodsId"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: comTableConfig.pagination.showJumper,
+          showPageSize: comTableConfig.pagination.showPageSize,
+          showTotal: comTableConfig.pagination.showTotal,
+          simple: comTableConfig.pagination.simple,
+          showMore: comTableConfig.pagination.showMore,
+        }"
+        @row-dblclick="rowDblClick"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #index="{ rowIndex }">{{ rowIndex + 1 }}</template>
+        <template #goodsPhoto="{ record }">
+          <div style="height: 60px">
+            <a-image
+              v-if="!!record.goodsPhoto"
+              :src="record.goodsPhoto"
+              :preview="false"
+              fit="contain"
+              height="60"
+            ></a-image>
+          </div>
+        </template>
+        <template #optional="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button @click="editItem(record)">
+              {{ tc['编辑'] }}
+            </a-button>
 
-          <InDelete size="mini" @ok="delByIds(record.goodsId)">
-            {{ tc['删除'] }}
-          </InDelete>
-        </div>
-      </template>
-
-      <template #share="{ record }">
-        <template v-if="Number(record.share) === 0">
-          <icon-stop style="color: red" />
+            <InDelete @ok="delByIds(record.goodsId)">
+              {{ tc['删除'] }}
+            </InDelete>
+          </div>
         </template>
 
-        <template v-else>
-          <IconCheck style="color: green" />
+        <template #share="{ record }">
+          <template v-if="Number(record.share) === 0">
+            <icon-stop style="color: red" />
+          </template>
+
+          <template v-else>
+            <IconCheck style="color: green" />
+          </template>
         </template>
-      </template>
-    </a-table>
+      </a-table>
+    </a-card>
     <a-modal
       v-model:visible="showGoods"
       :draggable="true"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-center">
+    <div class="text-center p-8">
       <img
         fit="fill"
         :preview="false"

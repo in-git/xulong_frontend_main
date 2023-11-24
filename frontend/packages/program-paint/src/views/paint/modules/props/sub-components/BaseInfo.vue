@@ -1,45 +1,25 @@
 <template>
   <div class="mt-8 flex gc-8">
-    <a-space size="small" direction="vertical" fill>
+    <a-space  direction="vertical" fill>
       <a-space size="large" fill>
-        <a-input-number
-          v-model="currentShape.x"
-          size="mini"
-          :min="0"
-          style="width: 80px"
-        >
+        <a-input-number v-model="currentShape.x" :min="0" style="width: 80px">
           <template #prefix>
             <span class="text-12 text-999">X</span>
           </template>
         </a-input-number>
-        <a-input-number
-          v-model="currentShape.y"
-          size="mini"
-          :min="0"
-          style="width: 80px"
-        >
+        <a-input-number v-model="currentShape.y" :min="0" style="width: 80px">
           <template #prefix>
             <span class="text-12 text-999">Y</span>
           </template>
         </a-input-number>
       </a-space>
       <a-space size="large" fill>
-        <a-input-number
-          v-model="currentShape.w"
-          size="mini"
-          :min="0"
-          style="width: 80px"
-        >
+        <a-input-number v-model="currentShape.w" :min="0" style="width: 80px">
           <template #prefix>
             <span class="text-12 text-999">W</span>
           </template>
         </a-input-number>
-        <a-input-number
-          v-model="currentShape.h"
-          size="mini"
-          :min="0"
-          style="width: 80px"
-        >
+        <a-input-number v-model="currentShape.h" :min="0" style="width: 80px">
           <template #prefix>
             <span class="text-12 text-999">H</span>
           </template>
@@ -70,7 +50,7 @@
   </div>
 
   <div>
-    <!-- <a-button size="mini" :disabled="!enableUpdate">
+    <!-- <a-button  :disabled="!enableUpdate">
       <IconRefresh />
       <span>{{ t["更新"] }}</span>
     </a-button> -->

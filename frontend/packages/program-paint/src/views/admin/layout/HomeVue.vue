@@ -39,10 +39,7 @@
       </a-layout-header>
       <a-layout>
         <a-layout-content>
-          <a-card :bordered="false">
-            <!-- <component :is="realComponent"></component> -->
-            <router-view></router-view>
-          </a-card>
+          <router-view></router-view>
         </a-layout-content>
       </a-layout>
     </a-layout>

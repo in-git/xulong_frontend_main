@@ -19,11 +19,11 @@
       >
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button size="mini" shape="circle" @click="editGoods()">
+            <a-button  shape="circle" @click="editGoods()">
               <icon-edit />
             </a-button>
             <a-button
-              size="mini"
+
               :status="record.goodsId !== form.goodsId ? 'normal' : 'success'"
               shape="circle"
               @click="selectGoods(record)"
@@ -37,7 +37,7 @@
         <a-input-search
           v-model="query.goodsName"
           :placeholder="t['商品名称']"
-          size="mini"
+
           @keydown.enter="search"
           @search="search"
         ></a-input-search>

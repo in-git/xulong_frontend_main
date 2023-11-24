@@ -1,45 +1,49 @@
 <template>
   <div>
-    <div class="flex justify-between">
-      <div>
-        <a-button type="primary" @click="newMenu">{{ t['新增'] }}</a-button>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div>
+          <a-button type="primary" @click="newMenu">{{ t['新增'] }}</a-button>
+        </div>
+        <div class="flex">
+          <a-button @click="getList">
+            <IconRefresh />
+          </a-button>
+        </div>
       </div>
-      <div class="flex">
-        <a-button @click="getList">
-          <IconRefresh />
-        </a-button>
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-model:expandedKeys="expandedKeys"
-      :columns="watchColumn"
-      :pagination="{
-        pageSize: 20,
-      }"
-      :data="treeData"
-      row-key="menuId"
-    >
-      <!-- <template #visible="{ record }">
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-model:expandedKeys="expandedKeys"
+        :columns="watchColumn"
+        size="medium"
+        :pagination="{
+          pageSize: 20,
+        }"
+        :data="treeData"
+        row-key="menuId"
+      >
+        <!-- <template #visible="{ record }">
         <a-radio-group v-model="record.visible" disabled>
           <a-radio value="1">否</a-radio>
           <a-radio value="0">是</a-radio>
         </a-radio-group>
       </template> -->
-      <template #menuName="{ record }">
-        {{ record.menuName }}
-      </template>
-      <template #actions="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" shape="circle" @click="editMenu(record)">
-            <IconEdit />
-          </a-button>
-          <InDelete size="mini" shape="circle" @ok="deleteById(record.menuId)">
-            <IconDelete />
-          </InDelete>
-        </div>
-      </template>
-    </a-table>
+        <template #menuName="{ record }">
+          {{ record.menuName }}
+        </template>
+        <template #actions="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button shape="circle" @click="editMenu(record)">
+              <IconEdit />
+            </a-button>
+            <InDelete shape="circle" @ok="deleteById(record.menuId)">
+              <IconDelete />
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
       v-model:visible="showForm"
@@ -47,7 +51,7 @@
       :footer="false"
       draggable
     >
-      <a-form :model="formData" size="mini" auto-label-width @submit="save">
+      <a-form :model="formData" auto-label-width @submit="save">
         <a-form-item :label="t['菜单名称']" field="menuName">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>

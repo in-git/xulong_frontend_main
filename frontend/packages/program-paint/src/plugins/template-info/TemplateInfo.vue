@@ -23,7 +23,7 @@
       </div>
       <hr />
       <div class="px-16 actions flex justify-right">
-        <a-button size="mini" primary @click="editTemplate">
+        <a-button  primary @click="editTemplate">
           <IconEdit />
         </a-button>
       </div>

@@ -25,7 +25,6 @@
             <span>{{ t['分隔符'] }}</span>
             <a-checkbox
               v-model="currentShape.format"
-              size="mini"
               style="width: 64px"
             ></a-checkbox>
           </div>
@@ -33,7 +32,6 @@
             <span class="text-12 text-666">{{ t['阿拉伯'] }}</span>
             <a-checkbox
               v-model="currentShape.arabic"
-              size="mini"
               style="width: 64px"
               @change="toArabic"
             ></a-checkbox>
@@ -47,7 +45,6 @@
         <div class="text-12 text-999">{{ t['字体'] }}</div>
         <a-select
           v-model="currentShape.fontFamily"
-          size="mini"
           :options="fontFamilyList"
           style="width: 140px"
           :field-names="{ label: 'title' }"
@@ -67,7 +64,7 @@
     </a-space>
     <a-divider></a-divider>
     <div class="flex flex-wrap justify-between">
-      <a-button size="mini" @click="textCheckout">
+      <a-button @click="textCheckout">
         {{ t['自动宽高'] }}
       </a-button>
       <a-checkbox v-model="currentShape.overflow">
@@ -101,7 +98,6 @@
             <span class="text-nowrap text-12">{{ t['字体大小'] }}</span>
             <a-input-number
               v-model="currentShape.fontSize"
-              size="mini"
               :max="100"
               style="width: 100px"
               :min="12"
@@ -116,7 +112,7 @@
             <div class="text-12 title text-nowrap text-999 mr-8">显示小数</div>
             <a-switch
               v-model="currentShape.decimal.hasDecimal"
-              size="small"
+
             ></a-switch>
           </div>
         </div>

@@ -3,7 +3,7 @@
     <div class="file w-90 h-90 flex flex-s flex-col text-center gr-12">
       <icon-drive-file size="48" />
       <div>
-        <a-button size="mini" type="primary" @click="upload">
+        <a-button  type="primary" @click="upload">
           上传文件 <IconUpload />
         </a-button>
       </div>
@@ -53,7 +53,7 @@
       </div>
       <a-divider>错误信息</a-divider>
       <a-table
-        size="small"
+
         :data="uploadResult.tips"
         :columns="errorColumns"
       ></a-table>

@@ -1,63 +1,66 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button type="primary" size="mini" @click="openModal">
-          {{ tc['新增'] }}
-        </a-button>
-        <div class="flex align-center">
-          <a-select
-            v-model="query.scope"
-            placeholder="请选择"
-            style="width: 120px"
-            :options="scopeOptions"
-            size="mini"
-            @change="getList"
-          >
-          </a-select>
-        </div>
-      </div>
-      <div>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      v-model:selectedKeys="selectedKeys"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      column-resizable
-      :data="tableData"
-      :row-selection="rowSelection"
-      row-key="stationId"
-      :scroll="{ x: '100%', y: '740px' }"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showTotal: true,
-      }"
-      @page-change="pageChange"
-    >
-      <template #status="{ record }">
-        <a-tag :color="record.status === '0' ? 'green' : 'red'">
-          {{ isOnline(record.status) }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc['编辑'] }}
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="openModal">
+            {{ tc['新增'] }}
           </a-button>
-          <InDelete size="mini" @ok="delByIds(record.stationId)">
-            {{ tc['删除'] }}
-          </InDelete>
+          <div class="flex align-center">
+            <a-select
+              v-model="query.scope"
+              placeholder="请选择"
+              style="width: 120px"
+              :options="scopeOptions"
+              @change="getList"
+            >
+            </a-select>
+          </div>
         </div>
-      </template>
-    </a-table>
+        <div>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        page-position="bottom"
+        :bordered="false"
+        size="small"
+        :columns="watchColumn"
+        column-resizable
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="stationId"
+        :scroll="{ x: '100%', y: '740px' }"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showTotal: true,
+        }"
+        @page-change="pageChange"
+      >
+        <template #status="{ record }">
+          <a-tag :color="record.status === '0' ? 'green' : 'red'">
+            {{ isOnline(record.status) }}
+          </a-tag>
+        </template>
+        <template #optional="{ record }">
+          <div class="flex justify-center gc-4">
+            <a-button @click="editItem(record)">
+              {{ tc['编辑'] }}
+            </a-button>
+            <InDelete @ok="delByIds(record.stationId)">
+              {{ tc['删除'] }}
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
       v-model:visible="showStation"
@@ -80,11 +83,7 @@
               :data="newStationList"
             >
               <template #option="{ record }">
-                <a-button
-                  shape="circle"
-                  size="small"
-                  @click="selectNewStation(record)"
-                >
+                <a-button shape="circle" @click="selectNewStation(record)">
                   <IconCheck />
                 </a-button>
               </template>
@@ -124,7 +123,7 @@
             </a-form-item>
             <a-form-item>
               <div class="flex justify-between w-100">
-                <a-button type="outline" size="mini" html-type="submit">
+                <a-button type="outline" html-type="submit">
                   {{ t['确定'] }}
                 </a-button>
                 <a-popover trigger="click" position="tr">
@@ -135,9 +134,8 @@
                         <a-select
                           v-model="upgradeConfig.type"
                           :options="updateOptions"
-                          size="mini"
                         ></a-select>
-                        <a-button size="mini" @click="upload">
+                        <a-button @click="upload">
                           {{ tc['上传文件'] }}
                           <IconUpload />
                         </a-button>
@@ -148,13 +146,13 @@
                           </a-tag>
                         </div>
 
-                        <a-button type="primary" size="mini" @click="upgrade">
+                        <a-button type="primary" @click="upgrade">
                           {{ t['上传'] }}
                         </a-button>
                       </div>
                     </div>
                   </template>
-                  <a-button v-if="form.stationId" size="mini">
+                  <a-button v-if="form.stationId">
                     {{ tc['更新'] }}<IconCaretUp />
                   </a-button>
                 </a-popover>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-popover trigger="click" position="bl" :title="t['筛选']">
-      <a-button size="mini">
+      <a-button >
         <IconFilter />
       </a-button>
       <template #content>
@@ -11,7 +11,7 @@
             <div class="filter-title">{{ t['排序'] }}</div>
             <a-radio-group
               v-model="queryConfig.orderByColumn"
-              size="mini"
+
               direction="horizontal"
               :options="orderList"
               @change="ok"
@@ -22,7 +22,7 @@
             <div class="filter-title">{{ t['排序规则'] }}</div>
             <a-radio-group
               v-model="queryConfig.isAsc"
-              size="mini"
+
               direction="horizontal"
               :options="orderRuleOptions"
               @change="ok"

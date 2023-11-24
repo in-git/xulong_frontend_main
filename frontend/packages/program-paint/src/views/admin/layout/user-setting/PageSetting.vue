@@ -2,7 +2,7 @@
   <div class="page-setting p-16">
     <a-form
       :model="form"
-      size="mini"
+
       :wrapper-col-props="{
         span: 12,
       }"
@@ -16,7 +16,7 @@
           <div class="text-bold">{{ t['基础设置'] }}</div>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" html-type="submit">
+          <a-button  type="outline" html-type="submit">
             {{ tc['保存'] }}
           </a-button>
         </template>
@@ -44,13 +44,13 @@
             @click="upload"
           >
             <template #error>
-              <a-button size="mini" @click="upload">
+              <a-button  @click="upload">
                 {{ t['重新上传'] }}
                 <IconUpload />
               </a-button>
             </template>
           </a-image>
-          <a-button v-else size="mini" @click="upload">
+          <a-button v-else  @click="upload">
             {{ tc['上传'] }}
             <IconUpload />
           </a-button>

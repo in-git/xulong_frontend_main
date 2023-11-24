@@ -15,12 +15,12 @@
       <div class="flex">
         <!-- 搜索列表 -->
         <!-- <div v-if="!searchMode" class="flex relative gc-6">
-          <a-button size="mini" shape="circle" @click="searchMode = true">
+          <a-button  shape="circle" @click="searchMode = true">
             <IconSearch />
           </a-button>
 
         </div> -->
-        <a-button size="mini" shape="circle" @click="viewMode = !viewMode">
+        <a-button shape="circle" @click="viewMode = !viewMode">
           <icon-mind-mapping />
         </a-button>
         <!-- <SearchTemplate @onSearch="onSearch" v-else /> -->
@@ -37,7 +37,7 @@
         @mouseleave="item.showAcions = false"
       >
         <div class="text-mode">
-          <a-card :title="item.templateName" size="small" :bordered="false">
+          <a-card :title="item.templateName"  :bordered="false">
             <div v-if="viewMode" class="image flex flex-s">
               <img draggable="false" :src="item.imgSrc" class="w-100" />
             </div>

@@ -9,7 +9,7 @@
       </template>
       <template #extra>
         <div class="flex gc-4">
-          <a-button-group size="mini">
+          <a-button-group>
             <a-button @click="prePage">
               <icon-left />
             </a-button>
@@ -24,7 +24,6 @@
       </template>
       <a-input-search
         v-model="query.templateName"
-        size="small"
         :placeholder="t['请输入模板名称']"
         class="mb-8"
         @keydown.enter="getList"

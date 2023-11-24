@@ -5,7 +5,7 @@
         <div>下发队列</div>
         <div>
           <a-dropdown>
-            <a-button size="mini">按时间补发 <IconDown /></a-button>
+            <a-button>按时间补发 <IconDown /></a-button>
             <template #content>
               <a-doption
                 v-for="(item, key) in reissueTimeList"
@@ -19,7 +19,7 @@
         </div>
       </div>
     </a-card>
-    <a-card size="small" :loading="tableConfig.loading">
+    <a-card :loading="tableConfig.loading">
       <a-table
         :pagination="{
           pageSize: tableConfig.pageSize,
@@ -27,6 +27,7 @@
           total: query.total,
           showTotal: true,
         }"
+        size="medium"
         :loading="tableLoading"
         :columns="columns"
         :data="tableData"
@@ -50,12 +51,8 @@
         </template>
 
         <template #actions="{ record }">
-          <a-button size="mini" @click="reissue(record)">补发</a-button>
-          <a-button
-            size="mini"
-            class="mr-8"
-            type="primary"
-            @click="getDetail(record)"
+          <a-button @click="reissue(record)">补发</a-button>
+          <a-button class="mr-8" type="primary" @click="getDetail(record)"
             >详情
           </a-button>
         </template>

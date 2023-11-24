@@ -1,58 +1,55 @@
 <template>
   <div v-if="mode" class="table-container">
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button
-          v-auth="userInfo"
-          size="mini"
-          type="primary"
-          @click="openModal"
-        >
-          {{ t['新增'] }}
-        </a-button>
-        <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
+    <a-card :bordered="false">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button v-auth="userInfo" type="primary" @click="openModal">
+            {{ t['新增'] }}
+          </a-button>
+          <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
-        <a-popover trigger="click" position="bl" :title="t['导出']">
-          <a-button size="mini"> {{ t['导出'] }}<IconDown /> </a-button>
-          <template #content>
-            <div class="flex flex-col gr-4" style="width: 140px">
-              <a-button size="mini" @click="exportFile"> 标签信息 </a-button>
-              <a-button size="mini" @click="exportFile"> 关联信息 </a-button>
-            </div>
-          </template>
-        </a-popover>
+          <a-popover trigger="click" position="bl" :title="t['导出']">
+            <a-button> {{ t['导出'] }}<IconDown /> </a-button>
+            <template #content>
+              <div class="flex flex-col gr-4" style="width: 140px">
+                <a-button @click="exportFile"> 标签信息 </a-button>
+                <a-button @click="exportFile"> 关联信息 </a-button>
+              </div>
+            </template>
+          </a-popover>
 
-        <a-popover
-          trigger="click"
-          position="bottom"
-          :arrow-style="{ display: 'none' }"
-          content-class="p-8"
-        >
-          <a-button size="mini">{{ t['表配置'] }}</a-button>
-          <template #content>
-            <GlobleTableConfig
-              :table-config="getTagTableConfig().tableConfig"
-            ></GlobleTableConfig>
-          </template>
-        </a-popover>
+          <a-popover
+            trigger="click"
+            position="bottom"
+            :arrow-style="{ display: 'none' }"
+            content-class="p-8"
+          >
+            <a-button>{{ t['表配置'] }}</a-button>
+            <template #content>
+              <GlobleTableConfig
+                :table-config="getTagTableConfig().tableConfig"
+              ></GlobleTableConfig>
+            </template>
+          </a-popover>
 
-        <a-popover trigger="click">
-          <a-button size="mini">{{ t['列配置'] }}</a-button>
-          <template #content>
-            <a-transfer
-              v-model:model-value="tagTableConfig.defaultField"
-              :data="transferColumns"
-              :title="[tc['已隐藏'], tc['已显示']]"
-              @change="setColumns"
-            />
-          </template>
-        </a-popover>
+          <a-popover trigger="click">
+            <a-button>{{ t['列配置'] }}</a-button>
+            <template #content>
+              <a-transfer
+                v-model:model-value="tagTableConfig.defaultField"
+                :data="transferColumns"
+                :title="[tc['已隐藏'], tc['已显示']]"
+                @change="setColumns"
+              />
+            </template>
+          </a-popover>
+        </div>
+
+        <div>
+          <a-button @click="showAssigment = true">分配</a-button>
+        </div>
       </div>
-
-      <div>
-        <a-button size="mini" @click="showAssigment = true">分配</a-button>
-      </div>
-    </div>
+    </a-card>
     <div class="flex flex-s my-24">
       <div class="relative">
         <GlobalSearch
@@ -75,7 +72,6 @@
               <div class="text-nowrap">范围</div>
               <select
                 v-model="query.scope"
-                size="mini"
                 style="width: 120px"
                 @change="getList"
               >
@@ -106,100 +102,102 @@
         </div>
       </div>
     </div>
-    <a-table
-      v-bind="tagTableConfig.tableConfig"
-      v-model:selectedKeys="selectedKeys"
-      :loading="loading"
-      :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
-      :columns="columnsData"
-      :page-position="tagTableConfig.tableConfig.pagePosition"
-      :bordered="{
-        bodyCell: tagTableConfig.tableConfig.bordered.bodyCell,
-        wrapper: tagTableConfig.tableConfig.bordered.wrapper,
-        headerCell: tagTableConfig.tableConfig.bordered.headerCell,
-        cell: tagTableConfig.tableConfig.bordered.cell,
-      }"
-      :data="tableData"
-      :row-selection="{
-        showCheckedAll: true,
-        type: 'checkbox',
-        onlyCurrent: false,
-      }"
-      row-key="tagId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: tagTableConfig.tableConfig.pagination.showJumper,
-        showPageSize: tagTableConfig.tableConfig.pagination.showPageSize,
-        showTotal: tagTableConfig.tableConfig.pagination.showTotal,
-        simple: tagTableConfig.tableConfig.pagination.simple,
-        showMore: tagTableConfig.tableConfig.pagination.showMore,
-      }"
-      @filter-change="filterChange"
-      @sorter-change="sorterChange"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
-    >
-      <template #index="{ rowIndex }">
-        <span>{{ rowIndex + 1 }}</span>
-      </template>
-      <template #imgSrc="{ record }">
-        <div style="height: 60px" class="flex flex-s">
-          <a-image
-            v-if="record.imgSrc"
-            :src="record.imgSrc"
-            :preview="false"
-            :fit="'contain'"
-            width="100"
-            @error="onError(record)"
-          >
-          </a-image>
-        </div>
-      </template>
-      <template #rssi="{ record }">
-        <a-progress :percent="record.rssi / 100" size="small"></a-progress>
-      </template>
-      <template #soc="{ record }">
-        <a-progress :percent="record.soc / 100" size="small"></a-progress>
-      </template>
+    <a-card :loading="loading">
+      <a-table
+        v-bind="tagTableConfig.tableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
+        :columns="columnsData"
+        :page-position="tagTableConfig.tableConfig.pagePosition"
+        :bordered="{
+          bodyCell: tagTableConfig.tableConfig.bordered.bodyCell,
+          wrapper: tagTableConfig.tableConfig.bordered.wrapper,
+          headerCell: tagTableConfig.tableConfig.bordered.headerCell,
+          cell: tagTableConfig.tableConfig.bordered.cell,
+        }"
+        :data="tableData"
+        :row-selection="{
+          showCheckedAll: true,
+          type: 'checkbox',
+          onlyCurrent: false,
+        }"
+        row-key="tagId"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: tagTableConfig.tableConfig.pagination.showJumper,
+          showPageSize: tagTableConfig.tableConfig.pagination.showPageSize,
+          showTotal: tagTableConfig.tableConfig.pagination.showTotal,
+          simple: tagTableConfig.tableConfig.pagination.simple,
+          showMore: tagTableConfig.tableConfig.pagination.showMore,
+        }"
+        @filter-change="filterChange"
+        @sorter-change="sorterChange"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #index="{ rowIndex }">
+          <span>{{ rowIndex + 1 }}</span>
+        </template>
+        <template #imgSrc="{ record }">
+          <div style="height: 60px" class="flex flex-s">
+            <a-image
+              v-if="record.imgSrc"
+              :src="record.imgSrc"
+              :preview="false"
+              :fit="'contain'"
+              width="100"
+              @error="onError(record)"
+            >
+            </a-image>
+          </div>
+        </template>
+        <template #rssi="{ record }">
+          <a-progress :percent="record.rssi / 100"></a-progress>
+        </template>
+        <template #soc="{ record }">
+          <a-progress :percent="record.soc / 100"></a-progress>
+        </template>
 
-      <template #tagCode="{ record }">
-        <div
-          class="cursor-pointer text-nowrap"
-          @click.stop="copy(record.tagCode)"
-        >
-          <span v-html="highLight(record.tagCode)"></span>
-          <IconCopy />
-        </div>
-      </template>
-      <template #bindMode="{ record }">
-        <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
-      </template>
-      <!-- 状态 -->
-      <template #status="{ record }">
-        <a-tag :color="record.status === '1' ? 'red' : 'green'">
-          {{ isOnline(record.status) }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="send(record)">
-            {{ t['下发'] }}
-          </a-button>
-          <a-button size="mini" @click="getHistory(record)"> 记录 </a-button>
-          <a-button size="mini" @click="editTag(record)">
-            {{ t['编辑'] }}
-          </a-button>
-          <InDelete status="danger" size="mini" @ok="delByIds(record.tagId)">
-            <IconDelete />
-          </InDelete>
-        </div>
-      </template>
-      <template #tagColor="{ record }">
-        {{ tc[record.tagColor] }}
-      </template>
-    </a-table>
+        <template #tagCode="{ record }">
+          <div
+            class="cursor-pointer text-nowrap"
+            @click.stop="copy(record.tagCode)"
+          >
+            <span v-html="highLight(record.tagCode)"></span>
+            <IconCopy />
+          </div>
+        </template>
+        <template #bindMode="{ record }">
+          <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
+        </template>
+        <!-- 状态 -->
+        <template #status="{ record }">
+          <a-tag :color="record.status === '1' ? 'red' : 'green'">
+            {{ isOnline(record.status) }}
+          </a-tag>
+        </template>
+        <template #optional="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-button @click="send(record)">
+              {{ t['下发'] }}
+            </a-button>
+            <a-button @click="getHistory(record)"> 记录 </a-button>
+            <a-button @click="editTag(record)">
+              {{ t['编辑'] }}
+            </a-button>
+            <InDelete status="danger" @ok="delByIds(record.tagId)">
+              <IconDelete />
+            </InDelete>
+          </div>
+        </template>
+        <template #tagColor="{ record }">
+          {{ tc[record.tagColor] }}
+        </template>
+      </a-table>
+    </a-card>
 
     <!-- 模态框 -->
     <a-modal
@@ -278,7 +276,7 @@
           </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button html-type="submit" size="mini" type="primary">
+          <a-button html-type="submit" type="primary">
             {{ t['保存'] }}
           </a-button>
         </a-form-item>

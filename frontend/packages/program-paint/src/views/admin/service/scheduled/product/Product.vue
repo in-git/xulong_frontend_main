@@ -6,7 +6,7 @@
         <div class="flex">
           <a-select
             v-model="goodsQuery.category"
-            size="mini"
+
             style="width: 100px"
             :options="categoryList"
           >
@@ -14,7 +14,7 @@
           <a-input-search
             v-model="goodsQuery.goodsName"
             style="width: 200px"
-            size="mini"
+
             @search="search"
             @keydown.enter="search"
           ></a-input-search>
@@ -31,7 +31,7 @@
           showCheckedAll: true,
           onlyCurrent: false,
         }"
-        size="small"
+
         :columns="goodColumns"
         :data="goodsList"
         row-key="goodsId"
@@ -44,7 +44,7 @@
         @page-change="pageChange"
       >
         <template #actions>
-          <a-button size="mini" shape="circle">
+          <a-button  shape="circle">
             <IconCheck />
           </a-button>
         </template>

@@ -151,7 +151,7 @@
             </a-button>
           </div>
           <div v-else>
-            <a-button size="mini" type="primary" @click="uploadImage">
+            <a-button  type="primary" @click="uploadImage">
               {{ t['点击上传'] }}
               <icon-upload />
             </a-button>

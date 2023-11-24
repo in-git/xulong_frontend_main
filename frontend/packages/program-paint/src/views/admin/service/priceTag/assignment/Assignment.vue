@@ -4,7 +4,7 @@
       <div class="head flex justify-between align-center">
         <div>分配</div>
         <div>
-          <a-button size="mini" shape="circle" @click="showAssigment = false">
+          <a-button  shape="circle" @click="showAssigment = false">
             <IconClose></IconClose>
           </a-button>
         </div>
