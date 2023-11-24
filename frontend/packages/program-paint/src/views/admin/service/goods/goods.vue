@@ -7,21 +7,16 @@
             {{ tc['新增'] }}
           </a-button>
 
-          <a-button @click="exportFile">
-            {{ tc['导出'] }}
-          </a-button>
-
-          <a-button :disabled="selectedKeys.length !== 1" @click="editItem()">
-            {{ tc['编辑'] }}
-          </a-button>
-
           <a-popover
             trigger="click"
             position="bottom"
             :arrow-style="{ display: 'none' }"
             content-class="p-8"
           >
-            <a-button>{{ t['表配置'] }}</a-button>
+            <a-button>
+              <IconSettings />
+              {{ t['表配置'] }}
+            </a-button>
             <template #content>
               <GlobleTableConfig
                 :table-config="getGoodsTableConfig().tableConfig"
@@ -79,8 +74,11 @@
             :upload-array="uploadArray"
             url="/goods/goods/xlsx"
           />
+          <a-button type="outline" @click="exportFile">
+            {{ tc['导出'] }}
+          </a-button>
           <a-dropdown>
-            <a-button>共享</a-button>
+            <a-button>共享 <IconDown /></a-button>
             <template #content>
               <a-doption
                 v-for="(item, key) in shareOptions"

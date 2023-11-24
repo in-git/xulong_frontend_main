@@ -2,22 +2,21 @@
   <div>
     <a-card :bordered="false" class="mb-12">
       <div class="flex justify-between">
-        <div>
-          <a-button @click="add">{{ tc['新增'] }}</a-button>
-        </div>
-        <div class="flex gc-4">
-          <a-input-search
-            v-model="query.name"
-            search-button
-            :button-text="tc['搜索']"
-            @click="search"
-            @keydown.enter="search"
-          />
-          <a-button status="danger" @click="resetQuery">
-            {{ tc['重置'] }}
-          </a-button>
-        </div>
-        <div class="align-center flex">
+        <a-button @click="add">{{ tc['新增'] }}</a-button>
+        <div class="flex">
+          <div class="flex gc-4">
+            <a-button status="warning" @click="resetQuery">
+              {{ tc['重置'] }}
+            </a-button>
+            <a-input-search
+              v-model="query.name"
+              search-button
+              :button-text="tc['搜索']"
+              @click="search"
+              @keydown.enter="search"
+            />
+          </div>
+          <a-divider direction="vertical" class="h-100"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
         </div>
       </div>

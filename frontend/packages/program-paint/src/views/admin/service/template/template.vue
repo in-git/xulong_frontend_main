@@ -7,29 +7,30 @@
             {{ t['新增'] }}
           </a-button>
         </div>
-        <div class="flex gc-4">
-          <a-select
-            v-model="query.scope"
-            style="width: 160px"
-            :options="scopeOptions"
-            @change="getList"
-          >
-          </a-select>
-          <a-input-search
-            v-model="query.templateName"
-            search-button
-            :button-text="t['搜索']"
-            :placeholder="t['请输入模板名称']"
-            @keydown.enter="search"
-            @search="search"
-          ></a-input-search>
+        <div class="flex">
+          <div class="flex gc-4">
+            <a-select
+              v-model="query.scope"
+              style="width: 160px"
+              :options="scopeOptions"
+              @change="getList"
+            >
+            </a-select>
+            <a-input-search
+              v-model="query.templateName"
+              search-button
+              :placeholder="t['请输入模板名称']"
+              @keydown.enter="search"
+              @search="search"
+            ></a-input-search>
 
-          <a-button status="danger" @click="resetQuery">
-            {{ tc['重置'] }}
-          </a-button>
+            <a-button status="warning" @click="resetQuery">
+              {{ tc['重置'] }}
+            </a-button>
+          </div>
+          <a-divider direction="vertical" class="h-100"></a-divider>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
         </div>
-
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
       </div>
     </a-card>
 

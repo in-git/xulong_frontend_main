@@ -1,8 +1,12 @@
 <template>
   <div class="flex gc-8 align-center">
-    <a-button @click="showExcel = true">{{ t['批量更新'] }} </a-button>
+    <a-button type="text" @click="showExcel = true">
+      {{ t['批量更新'] }}
+    </a-button>
     <!-- <a-button  @click="showFontModal=true">{{ tc['字体'] }}</a-button> -->
-    <a-button v-auth="userInfo" @click="audit.visiable = true"> 审核 </a-button>
+    <a-button v-auth="userInfo" type="text" @click="audit.visiable = true">
+      审核
+    </a-button>
     <a-dropdown>
       <a-button>{{ t['主题'] }} <icon-caret-down /> </a-button>
       <template #content>
@@ -13,8 +17,8 @@
       </template>
     </a-dropdown>
     <a-popover position="br" trigger="click">
-      <a-button>
-        <icon-translate :size="18" />
+      <a-button type="outline">
+        <icon-translate :size="14" />
         <icon-caret-down />
       </a-button>
       <template #content>
@@ -53,11 +57,9 @@
         </a-space>
       </template>
     </a-popover>
-
+    <a-divider direction="vertical"></a-divider>
     <a-dropdown :popup-max-height="false" position="br">
-      <a-avatar class="cursor-pointer" :size="32" shape="circle">
-        {{ userInfo?.userName.charAt(0).toUpperCase() }}
-      </a-avatar>
+      <div class="cursor-pointer"> <IconUser /> {{ userInfo?.userName }} </div>
       <template #content>
         <div class="user-info">
           <div class="flex align-center justify-between">
