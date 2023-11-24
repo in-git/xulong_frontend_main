@@ -5,7 +5,7 @@
         <div>下发队列</div>
         <div>
           <a-dropdown>
-            <a-button>按时间补发 <IconDown /></a-button>
+            <a-button type="text">按时间补发 <IconDown /></a-button>
             <template #content>
               <a-doption
                 v-for="(item, key) in reissueTimeList"

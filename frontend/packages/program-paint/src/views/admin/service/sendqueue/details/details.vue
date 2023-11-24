@@ -35,7 +35,6 @@
       v-model:selectedKeys="selectedKeys"
       :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
-
       :columns="columnsData"
       :loading="loading"
       :data="tableData"

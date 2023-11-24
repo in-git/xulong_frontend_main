@@ -8,8 +8,11 @@
     @ok="ok"
     @cancel="cancel"
   >
-    <a-button  :disabled="disabled" status="danger" v-bind="$attrs">
-      <slot> {{ tc['批量删除'] }}</slot>
+    <a-button :disabled="disabled" status="danger" type="text" v-bind="$attrs">
+      <slot>
+        <icon-delete size="14" />
+        {{ tc['批量删除'] }}
+      </slot>
     </a-button>
   </a-popconfirm>
 </template>

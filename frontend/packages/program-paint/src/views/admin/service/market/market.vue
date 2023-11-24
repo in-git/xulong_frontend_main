@@ -7,7 +7,7 @@
           <div class="flex gc-4">
             <a-input-search></a-input-search>
             <a-popover trigger="click" position="br" title=" 尺寸">
-              <a-button>
+              <a-button type="text">
                 筛选
                 <icon-down />
               </a-button>
