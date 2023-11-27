@@ -4,7 +4,7 @@ import { App } from 'vue';
 export const auth = (app: App) => {
   app.directive('auth', {
     beforeMount(el: HTMLElement, config) {
-      if (!config.value.admin) {
+      if (!config.value && !config.value.admin) {
         el.style.display = 'none';
       }
     },
