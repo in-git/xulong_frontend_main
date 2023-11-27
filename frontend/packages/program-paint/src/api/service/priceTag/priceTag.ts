@@ -102,9 +102,14 @@ export function downloadTemplate(url: string) {
     method: 'get',
   });
 }
+
 export const downloadFile = () => {
   return fileTemplate('/priceTag/priceTag/export');
 };
+export const manifestFile = () => {
+  return fileTemplate('/priceTag/priceTag/manifest?scope=0');
+};
+
 export const transportPart = (to: string, list?: string[]) => {
   return http.request({
     url: '/priceTag/priceTag/shift',

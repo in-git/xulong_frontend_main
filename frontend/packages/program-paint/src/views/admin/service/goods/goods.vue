@@ -74,9 +74,17 @@
             :upload-array="uploadArray"
             url="/goods/goods/xlsx"
           />
-          <a-button type="outline" @click="exportFile">
-            {{ tc['导出'] }}
-          </a-button>
+
+          <a-popover trigger="click" position="bl" :title="t['导出']">
+            <a-button type="outline"> {{ tc['导出'] }} <IconDown /> </a-button>
+            <template #content>
+              <div class="flex flex-col gr-4" style="width: 140px">
+                <a-button @click="exportFile"> 商品信息 </a-button>
+                <a-button @click="exportManifestFile"> 设备清单 </a-button>
+              </div>
+            </template>
+          </a-popover>
+
           <a-dropdown>
             <a-button>共享 <IconDown /></a-button>
             <template #content>
@@ -204,6 +212,7 @@
     downloadFile,
     getGoods,
     listGoods,
+    manifestFile,
     setGoodsIsPrivate,
     setGoodsIsPrivateBatch,
   } from '@/api/service/goods/goods';
@@ -469,6 +478,9 @@
 
   const exportFile = async () => {
     await downloadFile();
+  };
+  const exportManifestFile = async () => {
+    await manifestFile();
   };
 </script>
 

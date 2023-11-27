@@ -79,6 +79,9 @@ export function goodsTemplate() {
 export const downloadFile = () => {
   return fileTemplate('/goods/goods/export');
 };
+export const manifestFile = () => {
+  return fileTemplate('/goods/goods/manifest?scope=0');
+};
 
 /* 将所有商品设为私有或者共享 */
 export function setGoodsIsPrivate(isPrivate: 1 | 0) {
