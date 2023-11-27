@@ -51,6 +51,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @Pattern(regexp = "^(([0-9]{16})|([0-9]{18}))$", message = "tag.code.invalid")
     @Manifest
+    @Relations
     @TagBound
     @ExcelProperty
     @I18n("poi.head.tag.code")
@@ -237,6 +238,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 位置
      */
+    @Relations(5)
     @ExcelProperty
     @I18n("poi.head.tag.location")
     @ColumnWidth(20)
@@ -290,6 +292,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationName;
 
+    @Relations(3)
     @TagBound(3)
     @ExcelProperty
     @I18n("poi.head.station.num")
@@ -297,18 +300,21 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationNum;
 
+    @Relations(4)
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
+    @Relations(2)
     @ExcelProperty
     @TagBound(1)
     @I18n("poi.head.goods.barcode")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String barcode;
 
+    @Relations(1)
     @TagBound(2)
     @ExcelProperty
     @I18n("poi.head.template.name")

@@ -140,7 +140,7 @@ public class EptGoodsController {
         Map<Long, Map<Long, String>> mExpands = iEptGoodsExpandService.lambdaQuery().in(EptGoodsExpand::getGoodsId, goodsId).list().stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue)), (v1, v2) -> v1));
 
 
-        List<List<String>> values = RefUtils.refManifestData(EptGoodsVo.class, list, t -> {
+        List<List<String>> values = RefUtils.refAnnotData(EptGoodsVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), list, t -> {
             if (!mExpands.containsKey(t.getGoodsId())) return new ArrayList<>();
             // 扩展项
             List<String> tValue = new ArrayList<>();

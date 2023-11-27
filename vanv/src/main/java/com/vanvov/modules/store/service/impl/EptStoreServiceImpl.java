@@ -2,6 +2,7 @@ package com.vanvov.modules.store.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -9,8 +10,19 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
+import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
+import com.vanvov.modules.goods.field.domain.EptGoodsField;
+import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.modules.store.service.IEptStoreService;
@@ -52,6 +64,9 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     private final SysUserRoleMapper userRoleMapper;
     private final TokenService tokenService;
     private final IEptTemplateService templateService;
+    private final IEptGoodsCategoryService goodsCategoryService;
+    private final IEptGoodsFieldService goodsFieldService;
+    private final IEptGoodsService goodsService;
     private final ScheduledExecutorService executorService;
 
     /**
@@ -166,6 +181,10 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         return vo;
     }
 
+    private <T> LambdaQueryWrapper<T> mWrapper(SFunction<T, ?> column, List<Long> ids) {
+        return new LambdaQueryWrapper<T>().eq(ids.size() == 1, column, ids.get(0)).in(ids.size() > 1, column, ids);
+    }
+
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void destroyStoreAccount(List<Long> ids) {
@@ -191,7 +210,20 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (roles.length > 0) {
             roleMapper.deleteBatchIds(Arrays.asList(roles));
         }
-
+        // 删除模版
+        templateService.remove(mWrapper(EptTemplate::getDeptId, ids));
+        // 删除商品
+        goodsCategoryService.remove(mWrapper(EptGoodsCategory::getDeptId, ids));
+        goodsFieldService.remove(mWrapper(EptGoodsField::getDeptId, ids));
+        goodsService.remove(mWrapper(EptGoods::getDeptId, ids));
+        // 迁移基站
+        IEptStationService stationService = SpringUtils.getBean(IEptStationService.class);
+        Long[] stations = stationService.list(mWrapper(EptStation::getDeptId, ids)).stream().map(EptStation::getStationId).toArray(Long[]::new);
+        stationService.refModify(sysUser.getDeptId(), stations);
+        // 迁移价签
+        IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
+        Long[] priceTags = priceTagService.list(mWrapper(EptPriceTag::getDeptId, ids)).stream().map(EptPriceTag::getTagId).toArray(Long[]::new);
+        priceTagService.refModify(sysUser.getDeptId(), priceTags);
         // 删除门店数据
         if (!removeByIds(ids)) {
             throw new CustomI18nException("store.data.delete.failed");

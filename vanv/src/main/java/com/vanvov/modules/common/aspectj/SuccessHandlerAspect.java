@@ -77,7 +77,7 @@ public class SuccessHandlerAspect {
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
         log.info("Remote：{} {} URL:{}", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
         log.info("Method：{} TimeZone: {}", jp.getSignature(), request.getHeader("Timezone"));
-        log.debug("Params：{}", Arrays.toString(jp.getArgs()));
+        log.info("Params：{}", Arrays.toString(jp.getArgs()));
         // 解析分页查询结果
         Map<String, Object> map = new HashMap<>();
         map.put("code", HttpStatus.OK.value());

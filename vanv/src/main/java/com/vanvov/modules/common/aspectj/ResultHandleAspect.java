@@ -48,7 +48,7 @@ public class ResultHandleAspect {
         HttpServletRequest request = Objects.requireNonNull(attributes).getRequest();
         log.info("Remote：{} {} URL:{}   ", request.getRemoteAddr(), request.getMethod(), request.getRequestURL());
         log.info("响应方法：{}", jp.getSignature());
-        log.debug("请求参数：{}", Arrays.toString(jp.getArgs()));
+        log.info("请求参数：{}", Arrays.toString(jp.getArgs()));
 
         Object proceed = jp.proceed();
         SuccessHandle annotation = ((MethodSignature) jp.getSignature()).getMethod().getAnnotation(SuccessHandle.class);

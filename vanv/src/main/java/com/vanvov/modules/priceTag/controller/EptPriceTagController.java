@@ -124,7 +124,28 @@ public class EptPriceTagController {
         // 表头
         List<List<String>> heads = RefUtils.refColumnsList(EptPriceTagVo.class, Manifest.class, locale);
         // 数据项
-        List<List<String>> values = RefUtils.refManifestData(EptPriceTagVo.class, iEptPriceTagService.mList(param));
+        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), iEptPriceTagService.mList(param));
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("data.output.error");
+        }
+    }
+
+    @ApiOperation("价签绑定关系")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
+    @GetMapping("relations")
+    public void relations(HttpServletResponse resp, EptPriceTagVo param) {
+        Locale locale = tokenService.getBrowseLocale();
+        // 表头
+        List<List<String>> heads = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
+        // 数据项
+        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), iEptPriceTagService.mList(param));
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
             resp.setContentType("application/octet-stream;charset=utf-8");

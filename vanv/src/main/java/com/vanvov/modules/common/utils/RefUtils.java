@@ -7,7 +7,6 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.ReflectUtils;
 import com.vanvov.modules.common.annotation.I18n;
-import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.EasyI18nColumn;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
@@ -141,14 +140,10 @@ public class RefUtils {
      * @param list 数据源
      */
     @SneakyThrows
-    public static <T> List<List<String>> refManifestData(Class<T> tClass, List<T> list, Function<T, List<String>> func) {
+    public static <T> List<List<String>> refAnnotData(Class<T> tClass, Class<? extends Annotation> aclass, Function<Field, Integer> sFunc, List<T> list, Function<T, List<String>> func) {
         if (list == null || list.isEmpty()) return new ArrayList<>();
         // 方法排序
-        List<Method> methods = Arrays.stream(tClass.getDeclaredFields()).filter(t -> t.isAnnotationPresent(Manifest.class)).peek(t -> t.setAccessible(true)).sorted((o1, o2) -> {
-            int v1 = o1.getAnnotation(Manifest.class).value();
-            int v2 = o2.getAnnotation(Manifest.class).value();
-            return v1 - v2;
-        }).map(t -> {
+        List<Method> methods = Arrays.stream(tClass.getDeclaredFields()).filter(t -> t.isAnnotationPresent(aclass)).peek(t -> t.setAccessible(true)).sorted(Comparator.comparingInt(sFunc::apply)).map(t -> {
             String name = "get" + t.getName().substring(0, 1).toUpperCase() + t.getName().substring(1);
             try {
                 return tClass.getMethod(name);
@@ -195,7 +190,7 @@ public class RefUtils {
     /**
      * @param list 数据源
      */
-    public static <T> List<List<String>> refManifestData(Class<T> tClass, List<T> list) {
-        return refManifestData(tClass, list, null);
+    public static <T> List<List<String>> refAnnotData(Class<T> tClass, Class<? extends Annotation> aclass, Function<Field, Integer> sFunc, List<T> list) {
+        return refAnnotData(tClass, aclass, sFunc, list, null);
     }
 }
