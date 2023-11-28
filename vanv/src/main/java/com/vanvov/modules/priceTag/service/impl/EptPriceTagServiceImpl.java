@@ -16,7 +16,7 @@ import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.TagBound;
+import com.vanvov.modules.common.annotation.Relations;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
@@ -199,9 +199,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param bytes 字节流
      */
     @Override
-    public int bachBind(byte[] bytes, Long deptId, String file) {
+    public int bachBind(byte[] bytes, String file) {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
         final Locale locale = tokenService.getBrowseLocale();
-        List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, TagBound.class, bytes, locale);
+        List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, Relations.class, bytes, locale);
         // 查询模板
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templates.length == 0) {
@@ -228,8 +230,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
+
             LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-            wrapper.set(EptPriceTag::getGoodsId, mGoods.get(t.getBarcode())).set(EptPriceTag::getStationId, mStation.get(t.getStationNum())).set(EptPriceTag::getTemplateId, mTemplate.get(t.getTemplateName().strip())).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : mGoods.get(t.getBarcode()))
+                    .set(EptPriceTag::getStationId, t.getStationNum() == null ? null : mStation.get(t.getStationNum()))
+                    .set(EptPriceTag::getTemplateId, t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip()))
+                    .set(EptPriceTag::getBindingTime, LocalDateTime.now())
+                    .eq(EptPriceTag::getTagId, id);
+
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 

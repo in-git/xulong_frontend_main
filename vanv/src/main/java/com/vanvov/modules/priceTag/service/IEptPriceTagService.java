@@ -79,7 +79,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param bytes 字节流
      */
-    int bachBind(byte[] bytes, Long deptId, String file) throws IOException;
+    int bachBind(byte[] bytes, String file) throws IOException;
 
     /**
      * 入库

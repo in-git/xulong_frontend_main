@@ -328,9 +328,9 @@ public class EptPriceTagController {
             String[] templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
             String[] stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
             // 表头
-            List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, TagBound.class, locale);
+            List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
             Map<Integer, String[]> map = new HashMap<>();
-            map.put(2, templates);
+            map.put(1, templates);
             map.put(3, stations);
             byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
 
@@ -349,9 +349,8 @@ public class EptPriceTagController {
      */
     @SuccessHandle(false)
     @PostMapping("xlsx")
-    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file) throws Exception {
-        SysUser sysUser = tokenService.getLoginUser(request).getUser();
-        int i = iEptPriceTagService.bachBind(file.getBytes(), sysUser.getDeptId(), file.getOriginalFilename());
+    public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
+        int i = iEptPriceTagService.bachBind(file.getBytes(), file.getOriginalFilename());
         return MessageUtils.message("tag.batch.bind.success", i);
     }
 

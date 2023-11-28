@@ -84,7 +84,8 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
         String platform = StringUtils.isBlank(param.getPlatform()) ? "NOT" : param.getPlatform();
 
         EptStoreVo vo = new EptStoreVo();
-        vo.setStoreName(param.getUid());
+        // 平台标识+截取前5位作为门店名称
+        vo.setStoreName(platform + "_" + param.getUid().substring(0, 5));
         vo.setStoreManager(platform);
         vo.setUsername(param.getUid());
         vo.setPassword(param.getUid());
