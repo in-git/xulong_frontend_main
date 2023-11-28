@@ -55,7 +55,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest
     @FixedFields
-    @GoodsXls(1)
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)
@@ -66,7 +65,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(2)
     @FixedFields
-    @GoodsXls(2)
     @ExcelProperty
     @I18n("poi.head.goods.sku")
     @ColumnWidth(20)
@@ -78,7 +76,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @Pattern(regexp = "^[\\x00-\\xff]{0,120}", message = "goods.input.barcode.regex")
     @Manifest(1)
     @FixedFields
-    @GoodsXls
     @GoodsPriceXls
     @ExcelProperty
     @I18n("poi.head.goods.barcode")
@@ -90,7 +87,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(3)
     @FixedFields
-    @GoodsXls(3)
     @ExcelProperty
     @I18n("poi.head.goods.unit")
     @ColumnWidth(15)
@@ -101,7 +97,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(4)
     @FixedFields
-    @GoodsXls(4)
     @GoodsPriceXls(1)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -115,7 +110,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(5)
     @FixedFields
-    @GoodsXls(5)
     @GoodsPriceXls(2)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -129,7 +123,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(6)
     @FixedFields
-    @GoodsXls(6)
     @GoodsPriceXls(3)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
@@ -143,7 +136,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(7)
     @FixedFields
-    @GoodsXls(7)
     @ExcelProperty
     @I18n("poi.head.goods.specif")
     @ColumnWidth(15)
@@ -154,7 +146,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(8)
     @FixedFields
-    @GoodsXls(9)
     @ExcelProperty
     @I18n("poi.head.goods.grade")
     @ColumnWidth(15)
@@ -165,7 +156,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(9)
     @FixedFields
-    @GoodsXls(10)
     @ExcelProperty
     @I18n("poi.head.goods.origin")
     @ColumnWidth(20)
@@ -176,7 +166,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(10)
     @FixedFields
-    @GoodsXls(11)
     @ExcelProperty
     @I18n("poi.head.goods.stock")
     @ColumnWidth(15)
@@ -187,7 +176,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(11)
     @FixedFields
-    @GoodsXls(12)
     @ExcelProperty
     @I18n("poi.head.goods.model")
     @ColumnWidth(20)
@@ -198,7 +186,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(12)
     @FixedFields
-    @GoodsXls(13)
     @ExcelProperty
     @I18n("poi.head.goods.itemNo")
     @ColumnWidth(20)
@@ -208,7 +195,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销开始
      */
     @FixedFields
-    @GoodsXls(14)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionBegin")
     @ColumnWidth(25)
@@ -218,7 +204,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 促销结束
      */
     @FixedFields
-    @GoodsXls(15)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionEnd")
     @ColumnWidth(25)
@@ -229,7 +214,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(13)
     @FixedFields
-    @GoodsXls(16)
     @ExcelProperty
     @I18n("poi.head.goods.promotionDate")
     @ColumnWidth(25)
@@ -240,7 +224,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(14)
     @FixedFields
-    @GoodsXls(17)
     @ExcelProperty
     @I18n("poi.head.goods.warehouse")
     @ColumnWidth(25)
@@ -251,7 +234,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(15)
     @FixedFields
-    @GoodsXls(18)
     @ExcelProperty
     @I18n("poi.head.goods.freightSpace")
     private String freightSpace;
@@ -261,7 +243,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(16)
     @FixedFields
-    @GoodsXls(19)
     @ExcelProperty
     @I18n("poi.head.goods.shelfLife")
     private String shelfLife;
@@ -271,7 +252,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(17)
     @FixedFields
-    @GoodsXls(20)
     @ExcelProperty
     @I18n("poi.head.goods.mode")
     private String mode;
@@ -281,7 +261,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(18)
     @FixedFields
-    @GoodsXls(6)
     @ExcelProperty
     @I18n("poi.head.goods.qrcode")
     @ColumnWidth(40)
@@ -309,7 +288,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(20)
     @FixedFields
-    @GoodsXls(7)
     @ExcelProperty
     @I18n("poi.head.goods.category")
     @ColumnWidth(15)

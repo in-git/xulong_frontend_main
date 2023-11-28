@@ -206,7 +206,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
     @GenParamValue
     @Override
-    public long copyTemplate(EptTemplateVo vo, Serializable... id) {
+    public int copyTemplate(EptTemplateVo vo, Serializable... id) {
         int count = 0;
         if (id == null || id.length == 0) return count;
         List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
@@ -214,7 +214,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     }
 
     @Override
-    public List<Map<String, String>> getTemplateList(Serializable id) {
+    public List<Map<String, String>> refTemplate(Serializable id) {
         return refMapper.selectList(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, id)).stream().map(t -> {
             Map<String, String> tMap = new HashMap<>();
             tMap.put("param", t.getTemplateRefName());

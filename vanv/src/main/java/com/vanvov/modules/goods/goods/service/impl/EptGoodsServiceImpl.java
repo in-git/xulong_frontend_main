@@ -18,7 +18,7 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.GoodsPriceXls;
-import com.vanvov.modules.common.annotation.GoodsXls;
+import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -205,7 +205,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         // 扩展属性
         final Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), "Y").stream().collect(Collectors.toMap(t -> t.getFieldName().strip(), EptGoodsField::getFieldId, (v1, v2) -> v1));
-        List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, GoodsXls.class, bytes, locale, (t, m) -> {
+        List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, Manifest.class, bytes, locale, (t, m) -> {
             List<EptGoodsExpandVo> expands = new ArrayList<>();
             for (Map.Entry<String, String> entry : m.entrySet()) {
                 String key = entry.getKey().strip();

@@ -20,9 +20,9 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
     /**
      * 更新/保存模板
      *
-     * @param immediately 是否立即下发
      * @param vo          注解获取门店参数
      * @param jo          模板数据
+     * @param immediately 是否立即下发
      */
     EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately);
 
@@ -32,22 +32,24 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
     IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo);
 
     /**
-     * 执行拷贝
+     * 执行拷贝并创建预览
      *
      * @param list   模板列表
-     * @param deptId 目标门店
+     * @param deptId 拷贝到目标门店ID
      */
     int invokeCopyTemplate(List<EptTemplate> list, Long deptId);
 
     /**
-     * @param id 待复制模版的ID
+     * 拷贝模版
+     *
+     * @param id 待拷贝模版ID集合
      */
-    long copyTemplate(EptTemplateVo vo, Serializable... id);
+    int copyTemplate(EptTemplateVo vo, Serializable... id);
 
     /**
-     * 读取关联模版
+     * 获取关联模版
      *
-     * @param id 模版ID
+     * @param id 主模版ID
      */
-    List<Map<String, String>> getTemplateList(Serializable id);
+    List<Map<String, String>> refTemplate(Serializable id);
 }

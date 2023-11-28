@@ -39,6 +39,7 @@ public class EptGoods implements Serializable {
     /**
      * 条形码
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private String barCode;
 
     /**
@@ -134,6 +135,7 @@ public class EptGoods implements Serializable {
     /**
      * 二维码URL
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private String qrcodeUrl;
 
     /**
@@ -144,6 +146,7 @@ public class EptGoods implements Serializable {
     /**
      * 商品图片(多张用分号隔开)
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private String goodsPhoto;
 
     /**

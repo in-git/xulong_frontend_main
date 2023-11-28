@@ -135,9 +135,14 @@ public class EptGoodsController {
 
         // 数据项
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
+        Class<EptGoodsVo> tClass = ReflectExcelUtils.reflectField(EptGoodsVo.class);
+        ReflectExcelUtils.makeFieldValue(tClass, list);
 
         Set<Long> goodsId = list.stream().map(EptGoodsVo::getGoodsId).collect(Collectors.toSet());
-        Map<Long, Map<Long, String>> mExpands = iEptGoodsExpandService.lambdaQuery().in(EptGoodsExpand::getGoodsId, goodsId).list().stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> t.getValue().stream().collect(Collectors.toMap(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue)), (v1, v2) -> v1));
+        Map<Long, Map<Long, String>> mExpands = iEptGoodsExpandService.lambdaQuery().in(EptGoodsExpand::getGoodsId, goodsId).list().stream().collect(Collectors.groupingBy(EptGoodsExpand::getGoodsId)).entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, t -> {
+            if (t.getValue() == null) return new HashMap<>();
+            return t.getValue().stream().filter(t1 -> t1.getValue() != null).collect(Collectors.toMap(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue));
+        }, (v1, v2) -> v1));
 
 
         List<List<String>> values = RefUtils.refAnnotData(EptGoodsVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), list, t -> {
@@ -220,7 +225,6 @@ public class EptGoodsController {
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
         iEptGoodsService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getGoodsId());
-
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomI18nException();
         }
@@ -312,13 +316,17 @@ public class EptGoodsController {
             byte[] bytes;
             // 商品模版
             if ("0".equals(type)) {
-                List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsXls.class, locale);
+                // 表头
+                List<List<String>> heads = RefUtils.refColumnsList(EptGoodsVo.class, Manifest.class, locale);
+                // 自定义字段
+                LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
 
-                List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), null);
-                List<List<String>> fieldName = fields.stream().sorted(Comparator.comparingLong(EptGoodsField::getFieldId)).filter(t1 -> "0".equals(t1.getStatus())).filter(t1 -> "Y".equals(t1.getIsDel())).map(t -> List.of(t.getFieldName())).distinct().collect(Collectors.toList());
-                strings.addAll(fieldName);
+                List<EptGoodsField> fields = iEptGoodsFieldService.fieldsList(loginUser.getUser().getDeptId(), "Y");
+                final LinkedHashMap<Long, String> linked = new LinkedHashMap<>(fields.stream().collect(Collectors.toMap(EptGoodsField::getFieldId, EptGoodsField::getFieldName)));
+                // 扩展表头
+                heads.addAll(linked.values().stream().map(List::of).collect(Collectors.toList()));
 
-                bytes = EasyExcelUtils.exportExcel(name, strings, null);
+                bytes = EasyExcelUtils.exportExcel(name, heads, null);
             } else {
                 name = MessageUtils.message("goods.batch.price.file", locale);
                 List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsPriceXls.class, locale);
