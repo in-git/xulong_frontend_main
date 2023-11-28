@@ -30,7 +30,7 @@
       </a-split>
       <PreviewVue v-if="showPreview" />
 
-      <NewTemplate v-model:show="showTemplateConfig"></NewTemplate>
+      <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
       <!-- <PluginVue></PluginVue> -->
     </div>
   </div>
@@ -53,7 +53,7 @@
   import { DynamicText } from '@/types/TextShape';
   import { IShapeProps } from '@/interface/shape/IShape';
   import { useMagicKeys } from '@vueuse/core';
-  import NewTemplate from './NewTemplate.vue';
+  import CreateTemplate from './create-template/CreateTemplate.vue';
   import { initNickname, loadResolution, resolutionlist } from './init';
   import { showPreview, onDrop, cancelEvent } from './bus';
   import PropsVue from './PropsVue.vue';

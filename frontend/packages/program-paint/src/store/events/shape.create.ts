@@ -10,14 +10,14 @@ import { DynamicText, TextShape } from '@/types/TextShape';
 import { DImageShape, ImageShape } from '@/types/ImageShape';
 import { RectShape } from '@/types/RectShape';
 import { addShape, getMaxIndex } from './shape.actions';
-import { stageConfig } from '../../data/bus/stage';
+import { currentStage, stageConfig } from '../../data/bus/stage';
 
 import { VideoShape } from '../../types/VideoShape';
 
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
-  config.x = Math.round(stageConfig.value.w / 2 - config.w / 2);
-  config.y = Math.round(stageConfig.value.h / 2 - config.h / 2);
+  config.x = Math.round(currentStage.value.w / 2 - config.w / 2);
+  config.y = Math.round(currentStage.value.h / 2 - config.h / 2);
   config.id = nanoid();
   config.z = getMaxIndex() + 1;
   addShape(JSON.parse(JSON.stringify(config)));

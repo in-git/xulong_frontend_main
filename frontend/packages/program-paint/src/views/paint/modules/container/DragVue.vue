@@ -12,13 +12,13 @@
       "
     /> -->
     <DynoItem
-      v-for="item in shapeList"
+      v-for="item in currentStage.components"
       v-show="item.show"
       :id="item.id"
       :key="item.id"
       :w="item.w"
       :h="item.h"
-      :scale="stageConfig.scale"
+      :scale="currentStage.scale"
       :x="item.x"
       :y="item.y"
       :parent="item.parent"
@@ -258,6 +258,7 @@
   import { DynoItem } from '@/components/drag-vue/index';
 
   import {
+    currentStage,
     propMode,
     setComponentMode,
     setHandleScale,
@@ -268,7 +269,6 @@
     addIdInSet,
     currentShape,
     selectSet,
-    shapeList,
   } from '@/data/bus/shapes';
   import { IShapeProps } from '@/interface/shape/IShape';
   import { updateShape } from '@/store/events/shape.actions';

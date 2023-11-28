@@ -1,11 +1,12 @@
 import { ref } from 'vue';
 
 // eslint-disable-next-line import/no-cycle
-import { stageConfig } from '@/data/bus/stage';
+import { stageConfig, stageObject } from '@/data/bus/stage';
 import { shapeList } from '@/data/bus/shapes';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';
 import { isImage } from '@/utils/reg';
+import { useCloned } from '@vueuse/core';
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
 

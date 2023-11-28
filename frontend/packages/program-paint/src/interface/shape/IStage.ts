@@ -1,8 +1,13 @@
 /**
+import { IShapeProps } from '@/interface/shape/IShape';
  * 注释: 价签属性
  *
  * */
 /* 设备属性颜色 */
+
+// eslint-disable-next-line import/no-cycle
+import { IShapeProps } from './IShape';
+
 // eslint-disable-next-line no-shadow
 export enum IDeviceColor {
   BW = '黑白',
@@ -84,4 +89,17 @@ export interface IStage {
   type: 0 | 1;
   /* 是否显示虚线 */
   showOutline: boolean;
+  /* 版本号 */
+  version: string;
+  /*
+    0:不分屏
+    1:左右分屏
+    2:上下分屏
+  */
+  split: '0' | '1' | '2';
+  /* 字模板 */
+  subs: IStage[];
+  components: IShapeProps[];
+  /* 别名 */
+  alias?: 'a' | 'b';
 }

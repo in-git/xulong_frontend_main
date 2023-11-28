@@ -4,7 +4,7 @@
       <div>
         <span>{{ title }}</span>
       </div>
-      <a-button  shape="circle" @click="close">
+      <a-button shape="circle" @click="close">
         <IconClose />
       </a-button>
     </div>
@@ -12,9 +12,7 @@
 </template>
 
 <script setup lang="ts">
-  import XIcon from '@/components/icons/index.vue';
-
-  const props = defineProps({
+  defineProps({
     title: String,
     icon: String,
   });

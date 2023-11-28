@@ -4,7 +4,7 @@ import collapse from './collapse/index.vue';
 import drag from './drag/index.vue';
 import xDragHeader from './drag/header.vue';
 
-export const components = [icon, collapse, drag, xDragHeader];
+export const components = [collapse, drag, xDragHeader];
 
 /**
  * 注释: 导出所有组件

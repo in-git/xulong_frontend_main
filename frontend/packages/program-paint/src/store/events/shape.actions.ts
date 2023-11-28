@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import { IShapeProps } from '@/interface/shape/IShape';
 // eslint-disable-next-line import/no-cycle
-import { allowPaste } from '@/data/bus/stage';
+import { allowPaste, currentStage } from '@/data/bus/stage';
 // eslint-disable-next-line import/no-cycle
 import {
   copySet,
@@ -27,6 +27,7 @@ export const deleteShapeById = (id: string) => {
 
 export const addShape = (item: IShapeProps) => {
   shapeList.value.unshift(item);
+  currentStage.value.components.unshift(item);
   unredo.save();
 };
 

@@ -7,7 +7,8 @@ import { Message } from '@arco-design/web-vue';
 
 /* 切换侧边栏模式 */
 export const propMode = ref(true);
-export const stageConfig = ref<IStage>({
+
+export const stageObject: IStage = {
   w: 240,
   h: 128,
   id: '',
@@ -29,31 +30,21 @@ export const stageConfig = ref<IStage>({
   goodsId: '',
   type: 0,
   showOutline: true,
-});
+  version: '甲',
+  split: '0',
+  subs: [],
+  components: [],
+};
 
+export const stageConfig = ref<IStage>({
+  ...stageObject,
+});
+export const currentStage = ref<IStage>({
+  ...stageObject,
+});
 export const resetStage = () => {
   stageConfig.value = {
-    w: 240,
-    h: 128,
-    id: '',
-    backgroundColor: IColor.WHITE,
-    scale: 1.6,
-    rotate: 0,
-    draggable: false,
-    showRule: true,
-    customSize: false,
-    showSubline: false,
-    showSize: true,
-    ghostHandle: false,
-    deviceColor: IDeviceColor.BWR,
-    name: nanoid().slice(0, 8),
-    resolutionId: '',
-    /* 需要删除 */
-    templateColor: IColor.WHITE,
-    templateId: '',
-    goodsId: '',
-    type: 0,
-    showOutline: true,
+    ...stageObject,
   };
 };
 
@@ -136,10 +127,10 @@ export const setChildCenter = () => {
     const parentRect = parent.getBoundingClientRect();
     offsetDom.value.left =
       parentRect.width / 2 -
-      (stageConfig.value.w * stageConfig.value.scale) / 2;
+      (stageConfig.value.w * currentStage.value.scale) / 2;
     offsetDom.value.top =
       parentRect.height / 2 -
-      (stageConfig.value.h * stageConfig.value.scale) / 2;
+      (stageConfig.value.h * currentStage.value.scale) / 2;
   });
 };
 
@@ -159,16 +150,6 @@ export const setStageInfo = (resolutionId: string) => {
 };
 /* 计算合适的尺寸 */
 export const setPerfectScale = () => {
-  // var parent = document.querySelector(".layout-content");
-  // if (!parent) return;
-  // var parentRect = parent.getBoundingClientRect();
-  // var wRatio = parentRect.width * 0.6;
-  // var hRatio = parentRect.height * 0.6;
-  // var perfectSize = stageConfig.value.w > stageConfig.value.h ? wRatio : hRatio;
-
-  // let ratio =Number( (perfectSize / stageConfig.value.w).toFixed(0));
-  // console.log(ratio);
-
   const target = resolutionlist.value.find((e) => {
     if (e.resolutionId === stageConfig.value.resolutionId) {
       return e;
@@ -180,7 +161,7 @@ export const setPerfectScale = () => {
     return;
   }
 
-  stageConfig.value.scale = target.scale;
+  currentStage.value.scale = target.scale;
   setChildCenter();
 };
 

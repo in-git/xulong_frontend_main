@@ -10,9 +10,9 @@
         />
       </div>
       <div class="flex-1 flex gc-8">
-        <div class="device-color">
+        <div class="sidebar">
           <div class="mb-12">{{ t['价签颜色'] }}</div>
-          <ul class="flex gr-8 flex-col">
+          <ul class="flex gr-8 flex-col device-color">
             <li
               v-for="(item, key) in deviceColorList"
               :key="key"
@@ -22,12 +22,25 @@
               {{ item.title }}
             </li>
           </ul>
+          <a-divider></a-divider>
+          <div class="mb-12">方向</div>
+          <ul class="flex w-100 flex-wrap direction">
+            <li
+              v-for="item in directions"
+              :key="item.direction"
+              class="p-8 w-45"
+              :class="{ active: item.direction === stageConfig.split }"
+              @click="selectDirection(item)"
+            >
+              <img :src="item.image" width="64" />
+            </li>
+          </ul>
         </div>
         <div class="device-size flex-1">
           <div class="mb-12">
             {{ t['价签尺寸'] }} 【{{ resolutionlist.length }}】
           </div>
-          <ul>
+          <ul class="flex">
             <li
               v-for="(item, key) in resolutionlist"
               :key="key"
@@ -63,10 +76,11 @@
   } from '@/data/bus/stage';
   import { deviceColorList } from '@/data/system/selection';
   import { resolutionlist } from '@/views/paint/layout/init';
-  import { ref, watch, onMounted, CSSProperties } from 'vue';
+  import { ref, watch, onMounted, CSSProperties, h } from 'vue';
   import translate from '@/hook/useTranslate';
   import { shapeList } from '@/data/bus/shapes';
   import { IResolution } from '@/api/service/resolution/resolution';
+  import { IDirection, splitScreen, directions } from './create-template';
 
   const t = translate('模板模块');
 
@@ -74,25 +88,19 @@
   watch(stageConfig.value, () => {
     setGhostHandle(stageConfig.value.ghostHandle);
   });
-
+  const selectDirection = (item: IDirection) => {
+    stageConfig.value.split = item.direction;
+  };
   const input = ref();
   const props = defineProps<{
     show: boolean;
   }>();
+
   const selectResolution = (id: string) => {
     shapeList.value = [];
     propMode.value = true;
-    const res = resolutionlist.value.find((e) => {
-      if (e.resolutionId === id) {
-        return e;
-      }
-      return null;
-    });
+
     stageConfig.value.resolutionId = id;
-    if (res) {
-      const { width, height, scale } = res;
-      setStageSize(width, height, Number(scale));
-    }
   };
   const shapeStyle = (item: IResolution): CSSProperties => {
     const wRatio = item.width / item.height;
@@ -113,7 +121,19 @@
 
   const confirm = () => {
     emit('update:show', !props.show);
-    setPerfectScale();
+    const res = resolutionlist.value.find((e) => {
+      if (e.resolutionId === stageConfig.value.resolutionId) {
+        return e;
+      }
+      return null;
+    });
+    if (res) {
+      const { width, height, scale } = res;
+      // setStageSize(width, height, Number(scale));
+
+      splitScreen(width, height);
+      setPerfectScale();
+    }
   };
 </script>
 
@@ -125,6 +145,7 @@
     top: 0;
     position: absolute;
     background-color: #3333336b;
+    z-index: 100;
     .inner {
       width: 800px;
       height: 600px;
@@ -152,7 +173,7 @@
       border-radius: 8px;
       padding: 20px;
     }
-    .device-color {
+    ul.device-color {
       width: 200px;
       @extend %device;
       li {
@@ -169,6 +190,7 @@
       }
       li {
         width: 96px;
+        overflow: hidden;
         height: 96px;
         border: 1px solid #eee;
       }
@@ -184,22 +206,37 @@
       cursor: pointer;
     }
     li.active {
-      background: linear-gradient(45deg, #74b0ff, #73defe, #74b0ff);
+      background: #f5f2f3;
+      color: black;
+      border: 1px solid var(--primary);
+
+      text-shadow: 0 0 2px white;
+      .shape {
+        background-color: white;
+      }
     }
     li {
       text-align: center;
       color: #666;
       cursor: pointer;
-      border: 1px solid transparent;
+      outline: 1px solid transparent;
       border-radius: 4px;
       &:hover {
-        $color: #73defe;
-        border: 1px solid $color;
+        $color: var(--primary);
+        outline: 1px solid $color;
       }
     }
     .shape {
-      border: 1px solid #666;
-      background-color: #f8f8f8;
+      background-color: #f1f1f1;
+      border-radius: 4px;
+    }
+  }
+  .sidebar {
+    width: 200px;
+    .direction {
+      gap: 8px;
+      background-color: #eee;
+      padding: 8px;
     }
   }
 </style>

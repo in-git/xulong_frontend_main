@@ -8,9 +8,9 @@
   >
     <div :style="style" class="canvas relative">
       <!--  -->
-      <div v-show="stageConfig.showRule">
-        <HorizontalRule :width="stageConfig.w" />
-        <VerticalRule :height="stageConfig.h" />
+      <div v-show="currentStage.showRule">
+        <HorizontalRule :width="currentStage.w" />
+        <VerticalRule :height="currentStage.h" />
       </div>
       <!-- 边界出问题了，来看这里 -->
       <DragVue :key="updateStage" />
@@ -32,6 +32,7 @@
       ></div>
     </div>
     <!-- <ShapeTools /> -->
+    <Split></Split>
   </div>
 </template>
 
@@ -50,7 +51,7 @@
     setChildCenter,
     setHandleScale,
     setStageMode,
-    stageConfig,
+    currentStage,
     stageContextmenu,
     toggleHandle,
     updateStage,
@@ -61,6 +62,8 @@
   import DragVue from './DragVue.vue';
   import HorizontalRule from './rules/HorizontalRule.vue';
   import VerticalRule from './rules/VerticalRule.vue';
+  import Split from './split/Split.vue';
+  import '@/event/event.keydown';
 
   /**
    * 注释: 鼠标右键菜单
@@ -99,13 +102,13 @@
 
   const keydown = (e: KeyboardEvent) => {
     if (e.key === ' ') {
-      stageConfig.value.draggable = true;
+      currentStage.value.draggable = true;
     }
   };
 
   const keyup = (e: KeyboardEvent) => {
     if (e.key === ' ') {
-      stageConfig.value.draggable = false;
+      currentStage.value.draggable = false;
     }
   };
 
@@ -120,13 +123,13 @@
 
     dragBoxConfig.value.show = false;
     if (e.deltaY < 0) {
-      if (stageConfig.value.scale < 3) {
-        stageConfig.value.scale += 0.05;
+      if (currentStage.value.scale < 3) {
+        currentStage.value.scale += 0.05;
       } else {
-        stageConfig.value.scale = 3;
+        currentStage.value.scale = 3;
       }
-    } else if (stageConfig.value.scale > 0.5) {
-      stageConfig.value.scale -= 0.05;
+    } else if (currentStage.value.scale > 0.5) {
+      currentStage.value.scale -= 0.05;
     }
     offset.value.ox = e.x;
     offset.value.oy = e.y;
@@ -165,7 +168,7 @@
       setStageMode();
     }
     /* 如果是点在图形里面就取消框选 */
-    if (!stageConfig.value.draggable) {
+    if (!currentStage.value.draggable) {
       /* 框选逻辑 */
       mutipleSelectMode.value = true; // 打开多选,鼠标抬起关闭多选
 
@@ -201,7 +204,7 @@
       }
 
       /* 整个画布拖拽的逻辑 */
-      if (stageConfig.value.draggable) {
+      if (currentStage.value.draggable) {
         offsetDom.value.top = evt.y - oy;
         offsetDom.value.left = evt.x - ox;
       } else {
@@ -230,7 +233,7 @@
 
         const list = document.querySelectorAll('[data-id]');
         const selectionDom = selection.value as HTMLDivElement;
-        const { scale } = stageConfig.value;
+        const { scale } = currentStage.value;
         Array.from(list).forEach((dom) => {
           const { x, y, width, height } = dom.getBoundingClientRect();
           const {
@@ -280,7 +283,7 @@
         if (!shape) return;
         attrList.push(shape);
       });
-      const { scale } = stageConfig.value;
+      const { scale } = currentStage.value;
       /* 获取所有的属性 */
       const minXSet = attrList.reduce((arr, item, key) => {
         arr.push(item.x * scale);
@@ -329,8 +332,8 @@
       return {
         x: item.x,
         y: item.y,
-        ox: item.x - left / stageConfig.value.scale,
-        oy: item.y - top / stageConfig.value.scale,
+        ox: item.x - left / currentStage.value.scale,
+        oy: item.y - top / currentStage.value.scale,
       };
     });
     const mousemove = (evt: MouseEvent) => {
@@ -342,34 +345,34 @@
       dragBoxConfig.value.left = range(
         ox,
         0,
-        stageConfig.value.w * stageConfig.value.scale - width
+        currentStage.value.w * currentStage.value.scale - width
       );
       dragBoxConfig.value.top = range(
         oy,
         0,
-        stageConfig.value.h * stageConfig.value.scale - height
+        currentStage.value.h * currentStage.value.scale - height
       );
 
       const items = Array.from(selectSet.value);
 
       items.forEach((id, index) => {
         const current = findShapeById(id);
-        const cx = mx / stageConfig.value.scale + offsetList[index].x;
-        const cy = my / stageConfig.value.scale + offsetList[index].y;
+        const cx = mx / currentStage.value.scale + offsetList[index].x;
+        const cy = my / currentStage.value.scale + offsetList[index].y;
         const minx = offsetList[index].ox;
         const miny = offsetList[index].oy;
         current.x = range(
           cx,
           minx,
-          stageConfig.value.w -
-            width / stageConfig.value.scale +
+          currentStage.value.w -
+            width / currentStage.value.scale +
             offsetList[index].ox
         );
         current.y = range(
           cy,
           miny,
-          stageConfig.value.h -
-            height / stageConfig.value.scale +
+          currentStage.value.h -
+            height / currentStage.value.scale +
             offsetList[index].oy
         );
       });
@@ -400,30 +403,30 @@
    * */
   const style = computed(() => {
     return {
-      width: `${Math.ceil(stageConfig.value.w)}px`,
-      height: `${Math.ceil(stageConfig.value.h)}px`,
-      left: `${offsetDom.value.left / stageConfig.value.scale}px`,
-      top: `${offsetDom.value.top / stageConfig.value.scale}px`,
-      zoom: stageConfig.value.scale,
-      backgroundColor: stageConfig.value.backgroundColor,
+      width: `${Math.ceil(currentStage.value.w)}px`,
+      height: `${Math.ceil(currentStage.value.h)}px`,
+      left: `${offsetDom.value.left / currentStage.value.scale}px`,
+      top: `${offsetDom.value.top / currentStage.value.scale}px`,
+      zoom: currentStage.value.scale,
+      backgroundColor: currentStage.value.backgroundColor,
     };
   });
 
   const selectionStyle = computed(() => {
     return {
-      left: `${selectionConfig.value.left / stageConfig.value.scale}px`,
-      top: `${selectionConfig.value.top / stageConfig.value.scale}px`,
-      width: `${selectionConfig.value.width / stageConfig.value.scale}px`,
-      height: `${selectionConfig.value.height / stageConfig.value.scale}px`,
+      left: `${selectionConfig.value.left / currentStage.value.scale}px`,
+      top: `${selectionConfig.value.top / currentStage.value.scale}px`,
+      width: `${selectionConfig.value.width / currentStage.value.scale}px`,
+      height: `${selectionConfig.value.height / currentStage.value.scale}px`,
     };
   });
 
   const containerStyle = computed(() => {
     return {
-      left: `${dragBoxConfig.value.left / stageConfig.value.scale}px`,
-      top: `${dragBoxConfig.value.top / stageConfig.value.scale}px`,
-      width: `${dragBoxConfig.value.width / stageConfig.value.scale}px`,
-      height: `${dragBoxConfig.value.height / stageConfig.value.scale}px`,
+      left: `${dragBoxConfig.value.left / currentStage.value.scale}px`,
+      top: `${dragBoxConfig.value.top / currentStage.value.scale}px`,
+      width: `${dragBoxConfig.value.width / currentStage.value.scale}px`,
+      height: `${dragBoxConfig.value.height / currentStage.value.scale}px`,
     };
   });
 
@@ -432,7 +435,7 @@
    *
    * */
   watch(
-    stageConfig,
+    currentStage,
     () => {
       setHandleScale();
     },

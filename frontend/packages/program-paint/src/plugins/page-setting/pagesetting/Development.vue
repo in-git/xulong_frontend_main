@@ -54,7 +54,6 @@
   import ComfirmBox from '@/views/paint/modules/components/comfirm-box/ComfirmBox.vue';
   import { deleteUserInfo, getUserInfo } from '@/store/modules/user/utils';
   import translate from '@/hook/useTranslate';
-  import XIcon from '@/components/icons/index.vue';
 
   const t = translate('模板模块');
   const comfirmBox = ref({
