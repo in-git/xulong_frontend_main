@@ -191,7 +191,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
-                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
+                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "jpg", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 
@@ -207,9 +207,15 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @GenParamValue
     @Override
     public int copyTemplate(EptTemplateVo vo, Serializable... id) {
-        int count = 0;
-        if (id == null || id.length == 0) return count;
-        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
+        if (id == null || id.length == 0) return 0;
+        // 查询共享模版
+        List<EptTemplate> templates = lambdaQuery()
+                .select(EptTemplate::getTemplateData)
+                .eq(EptTemplate::getShare, "0")
+                .eq(id.length == 1, EptTemplate::getTemplateId, id[0])
+                .in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id))
+                .list();
+
         return invokeCopyTemplate(templates, vo.getDeptId());
     }
 

@@ -8,6 +8,7 @@ import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.mapper.EptGoodsFieldMapper;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -61,5 +62,20 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
     public List<EptGoodsField> fieldsList(Long deptId, String del) {
         List<EptGoodsField> fields = lambdaQuery().eq(EptGoodsField::getStatus, "0").eq(del != null, EptGoodsField::getIsDel, del).and(wr -> wr.eq(EptGoodsField::getDeptId, deptId).or().isNull(EptGoodsField::getDeptId)).list();
         return fields.stream().filter(t -> StringUtils.isNotBlank(t.getFieldName())).filter(t -> StringUtils.isNotBlank(t.getFieldCode())).collect(Collectors.toList());
+    }
+
+    /**
+     * @param deptId 门店ID
+     */
+    @Override
+    public String genFieldCode(Long deptId) {
+        String code;
+        boolean make;
+        do {
+            code = RandomStringUtils.randomAlphabetic(5);
+            make = lambdaQuery().eq(EptGoodsField::getDeptId, deptId).eq(EptGoodsField::getFieldCode, code).count() > 0;
+        } while (make);
+
+        return code;
     }
 }

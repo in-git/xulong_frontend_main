@@ -65,6 +65,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(2)
     @FixedFields
+    @GoodsPriceXls(1)
     @ExcelProperty
     @I18n("poi.head.goods.sku")
     @ColumnWidth(20)
@@ -97,7 +98,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(4)
     @FixedFields
-    @GoodsPriceXls(1)
+    @GoodsPriceXls(2)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.retailPrice")
@@ -110,7 +111,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(5)
     @FixedFields
-    @GoodsPriceXls(2)
+    @GoodsPriceXls(3)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.memberPrice")
@@ -123,7 +124,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(6)
     @FixedFields
-    @GoodsPriceXls(3)
+    @GoodsPriceXls(4)
     @Digits(integer = 6, fraction = 2, message = "goods.input.price")
     @ExcelProperty
     @I18n("poi.head.goods.salePrice")

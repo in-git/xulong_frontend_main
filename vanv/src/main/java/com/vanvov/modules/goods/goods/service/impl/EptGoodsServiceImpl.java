@@ -159,6 +159,24 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         return goods;
     }
 
+
+    /**
+     * @param goodsList 商品数据
+     * @param isBarcode 根据条码执行
+     */
+    private Map<String, Long> refGoodsMap(List<EptGoods> goodsList, boolean isBarcode) {
+        if (goodsList == null || goodsList.isEmpty()) return new HashMap<>();
+
+        return goodsList.stream().filter(t -> StringUtils.isNotBlank(isBarcode ? t.getBarCode() : t.getSku())).collect(Collectors.toMap(t -> (isBarcode ? t.getBarCode() : t.getSku()).strip(), EptGoods::getGoodsId, (v1, v2) -> v1));
+    }
+
+    /**
+     * @param mMap 映射数据
+     */
+    private Long refGoodsId(Map<String, Long> mMap, String string) {
+        return string == null ? null : mMap.get(string.strip());
+    }
+
     /**
      * @param bytes 表格数据
      */
@@ -169,16 +187,18 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (list.isEmpty()) throw new CustomI18nException("poi.read.invalid");
 
         // 查询本店的所有商品
-        final Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
-
+        List<EptGoods> goodsLists = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).list();
+        Map<String, Long> mGoods = refGoodsMap(goodsLists, true);
+        Map<String, Long> mGoodsSku = refGoodsMap(goodsLists, false);
         // 无效条码
         List<String> barcodeList = new ArrayList<>();
-        List<EptGoods> goodsList = list.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode())).filter(t -> !(t.getRetailPrice() == null && t.getMemberPrice() == null && t.getSalePrice() == null)).map(t -> {
-            if (mGoods.containsKey(t.getBarCode())) {
-                t.setGoodsId(mGoods.get(t.getBarCode()));
+        List<EptGoods> goodsList = list.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode()) || StringUtils.isNotBlank(t.getSku())).filter(t -> t.getRetailPrice() != null).map(t -> {
+            Long id = refGoodsId(mGoods, t.getBarCode());
+            if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
+                t.setGoodsId(id);
                 return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             }
-            barcodeList.add(t.getBarCode());
+            barcodeList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
             return null;
         }).filter(Objects::nonNull).collect(Collectors.toList());
 
@@ -203,12 +223,36 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public String goodsUpdate(SysUser sysUser, byte[] bytes) {
         final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
+        // 公共字段
+        Set<String> stringSet = RefUtils.refColumnsList(EptGoodsVo.class, Manifest.class, locale).stream().map(t -> t.get(0)).collect(Collectors.toSet());
+        Long deptId = sysUser.getDeptId();
+        String userName = sysUser.getUserName();
         // 扩展属性
-        final Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(sysUser.getDeptId(), "Y").stream().collect(Collectors.toMap(t -> t.getFieldName().strip(), EptGoodsField::getFieldId, (v1, v2) -> v1));
+        final Map<String, Long> mFields = iEptGoodsFieldService.fieldsList(deptId, "Y").stream().collect(Collectors.toMap(t -> t.getFieldName().strip(), EptGoodsField::getFieldId, (v1, v2) -> v1));
+
         List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, Manifest.class, bytes, locale, (t, m) -> {
             List<EptGoodsExpandVo> expands = new ArrayList<>();
             for (Map.Entry<String, String> entry : m.entrySet()) {
                 String key = entry.getKey().strip();
+                // 新增字段
+                if (!mFields.containsKey(key) && !stringSet.contains(key)) {
+                    EptGoodsField field = new EptGoodsField();
+                    field.setFieldName(key);
+                    String string = iEptGoodsFieldService.genFieldCode(deptId);
+                    field.setFieldCode(string);
+                    field.setFieldType("0");
+                    field.setIsDel("Y");
+                    field.setStatus("0");
+                    field.setShare("0");
+                    field.setDeptId(deptId);
+                    field.setCreateBy(userName);
+                    field.setCreateTime(new Date());
+
+                    if (iEptGoodsFieldService.save(field)) {
+                        mFields.put(key, field.getFieldId());
+                    }
+                }
+                // 扩展字段值填充
                 if (mFields.containsKey(key)) {
                     EptGoodsExpandVo expand = new EptGoodsExpandVo();
                     expand.setFieldId(mFields.get(key));
@@ -218,39 +262,46 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             t.setExpands(expands);
         });
+
         // 查询本门店的所有分类
-        Set<String> strings = iEptGoodsCategoryService.lambdaQuery().select(EptGoodsCategory::getCategoryName).eq(EptGoodsCategory::getDeptId, sysUser.getDeptId()).list().stream().map(EptGoodsCategory::getCategoryName).collect(Collectors.toSet());
+        Set<String> strings = iEptGoodsCategoryService.lambdaQuery().select(EptGoodsCategory::getCategoryName).eq(EptGoodsCategory::getDeptId, deptId).list().stream().map(EptGoodsCategory::getCategoryName).collect(Collectors.toSet());
+
         // 查询本店的所有商品
-        Map<String, Long> mGoods = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).isNotNull(EptGoods::getBarCode).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
+        List<EptGoods> goodsList = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku, EptGoods::getGoodsName).eq(EptGoods::getDeptId, deptId).list();
+        Map<String, Long> mGoods = refGoodsMap(goodsList, true);
+        Map<String, Long> mGoodsSku = refGoodsMap(goodsList, false);
         int count = 0;
         List<Long> products = new ArrayList<>();
         List<String> failList = new ArrayList<>();
         List<String> failExpands = new ArrayList<>();
 
         for (EptGoodsVo t : list) {
-            // 无效商品
-            if (StringUtils.isBlank(t.getGoodsName()) && StringUtils.isBlank(t.getBarCode()) && StringUtils.isBlank(t.getBarCode())) {
-                continue;
-            }
             EptGoods goods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
-            if (mGoods.containsKey(t.getBarCode())) {
-                goods.setGoodsId(mGoods.get(t.getBarCode()));
-                goods.setUpdateBy(sysUser.getUserName());
-            } else {
-                goods.setDeptId(sysUser.getDeptId());
+            Long id = refGoodsId(mGoods, t.getBarCode());
+            id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id;
+            goods.setGoodsId(id);
+
+            if (id == null) {
+                goods.setBarCode(null);
+                goods.setSku(null);
+                goods.setDeptId(deptId);
                 goods.setCreateBy(sysUser.getUserName());
+            } else {
+                goods.setUpdateBy(sysUser.getUserName());
             }
+
             if (!saveOrUpdate(goods)) {
                 failList.add(goods.getGoodsName());
                 continue;
             }
+
             // 增添分类
             String categoryName = goods.getCategory();
             if (StringUtils.isNotBlank(categoryName) && !strings.contains(categoryName)) {
                 EptGoodsCategory category = new EptGoodsCategory();
                 category.setCategoryName(categoryName);
                 category.setStatus("0");
-                category.setDeptId(sysUser.getDeptId());
+                category.setDeptId(deptId);
                 category.setCreateBy(sysUser.getUserName());
                 category.setCreateTime(new Date());
                 if (iEptGoodsCategoryService.save(category)) {

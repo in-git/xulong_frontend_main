@@ -20,4 +20,11 @@ public interface IEptGoodsFieldService extends ICommonService<EptGoodsField, Ept
      * @param del    Y/N
      */
     List<EptGoodsField> fieldsList(Long deptId, String del);
+
+    /**
+     * 生成字段编码
+     *
+     * @param deptId 门店ID
+     */
+    String genFieldCode(Long deptId);
 }

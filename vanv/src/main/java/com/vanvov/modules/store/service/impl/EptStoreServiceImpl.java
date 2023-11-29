@@ -46,7 +46,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.validation.constraints.NotNull;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -151,12 +150,6 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (userRoleMapper.insert(userRole) == 0) {
             throw new CustomI18nException("store.user.role.setting.failed");
         }
-        // 异步拷贝模板
-        executorService.schedule(() -> {
-            // 拷贝默认模版
-            List<EptTemplate> list = templateService.lambdaQuery().eq(EptTemplate::getDeptId, 0L/*vo.getParentId()*/).list();
-            templateService.invokeCopyTemplate(list, vo.getId());
-        }, 500, TimeUnit.MILLISECONDS);
         return vo;
     }
 
