@@ -127,10 +127,10 @@ export const setChildCenter = () => {
     const parentRect = parent.getBoundingClientRect();
     offsetDom.value.left =
       parentRect.width / 2 -
-      (stageConfig.value.w * currentStage.value.scale) / 2;
+      (currentStage.value.w * currentStage.value.scale) / 2;
     offsetDom.value.top =
       parentRect.height / 2 -
-      (stageConfig.value.h * currentStage.value.scale) / 2;
+      (currentStage.value.h * currentStage.value.scale) / 2;
   });
 };
 

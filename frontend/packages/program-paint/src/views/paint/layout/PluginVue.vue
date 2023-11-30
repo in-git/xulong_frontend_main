@@ -19,7 +19,6 @@
     <!-- 全局提示框 -->
     <!-- 动态组件 -->
     <DynamicShape />
-    <PageSetting></PageSetting>
   </div>
 </template>
 

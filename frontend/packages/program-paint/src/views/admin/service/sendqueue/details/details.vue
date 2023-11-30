@@ -75,13 +75,14 @@
   } from '@/api/service/sendqueue/sendqueue';
   import { QueueItem } from '@/api/service/sendqueue/types';
   import useTableConfig from '@/hook/useTableConfig';
-  import { computed, onMounted, ref, watch } from 'vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
   import { getColumns } from '@/views/admin/utils/form';
   import translate from '@/hook/useTranslate';
   import { getQueueStatus } from '@/data/system/status';
   import { getResult } from '@/utils/form';
   import { getQueueTableConfig } from '@/store/modules/form/form.utils';
   import InDelete from '@/views/admin/components/InDelete.vue';
+  import { IQueryParams } from '@/interface/http/IAxios';
   import { columns, transferColumns } from './columns';
 
   const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -94,12 +95,16 @@
     tagCode?: string;
     batchName?: string;
   }>();
-
-  const query = ref<{ [key: string]: any }>({
+  const queryObject: IQueryParams = {
     keyword: '',
     pageNum: 1,
     pageSize: 20,
     total: 0,
+    batchName: '',
+  };
+
+  const query = ref<{ [key: string]: any }>({
+    ...queryObject,
   });
   function getList() {
     loading.value = true;
@@ -114,9 +119,7 @@
     query.value.batchName = batchName;
     getList();
   };
-  defineExpose({
-    getListByBatchName,
-  });
+
   const columnsData = computed(() => {
     return getColumns(columns).filter((item) => {
       item.title = t.value[item.title as string];
@@ -130,9 +133,11 @@
       );
     });
   });
+
   onMounted(() => {
     getList();
   });
+
   watch(props, () => {
     if (!props.tagCode) {
       return;
@@ -174,13 +179,11 @@
 
   const resetQuery = () => {
     query.value = {
-      tagCode: '',
-      pageNum: 1,
-      pageSize: 10,
-      total: 10,
+      ...queryObject,
     };
     getList();
   };
+
   const filterChange = (dataIndex: string, filteredValues: string[]) => {
     if (dataIndex === 'resolutionDesc') {
       dataIndex = 'resolutionId';
@@ -198,4 +201,9 @@
     query.value.pageNum = 1;
     getList();
   };
+
+  defineExpose({
+    getListByBatchName,
+    resetQuery,
+  });
 </script>

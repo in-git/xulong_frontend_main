@@ -1,13 +1,20 @@
 <template>
   <div class="goods-list">
-    <a-card :title="t['商品列表']">
+    <a-card :title="t['商品列表']" :loading="loading">
+      <div class="flex gc-8 align-center">
+        <span>选择屏幕</span>
+        <a-radio-group type="button">
+          <a-radio value="a">A</a-radio>
+          <a-radio value="b">B</a-radio>
+        </a-radio-group>
+      </div>
+      <a-divider />
       <a-table
         v-model:selectedKeys="selectedKeys"
         :data="goodsData"
         :columns="watchColumn"
         row-key="goodsId"
-        size="large"
-        :scroll="{ y: '740px' }"
+        size="mini"
         v-bind="tableConfig"
         :pagination="{
           pageSize: query.pageSize,
@@ -19,11 +26,10 @@
       >
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button  shape="circle" @click="editGoods()">
+            <a-button shape="circle" @click="editGoods()">
               <icon-edit />
             </a-button>
             <a-button
-
               :status="record.goodsId !== form.goodsId ? 'normal' : 'success'"
               shape="circle"
               @click="selectGoods(record)"
@@ -37,7 +43,6 @@
         <a-input-search
           v-model="query.goodsName"
           :placeholder="t['商品名称']"
-
           @keydown.enter="search"
           @search="search"
         ></a-input-search>
@@ -58,6 +63,7 @@
   import { form } from './form';
 
   const router = useRouter();
+  const loading = ref(true);
   const t = translate('绑定下发');
   const query = ref({
     pageNum: 1,
@@ -96,9 +102,11 @@
     selectGoods(object);
   };
   const getList = () => {
+    loading.value = true;
     listGoods(query.value).then((res) => {
       goodsData.value = res.rows;
       query.value.total = res.total;
+      loading.value = false;
     });
   };
 
@@ -135,5 +143,8 @@
 <style lang="scss" scoped>
   .goods-list {
     width: 400px;
+    height: 100%;
+    overflow: hidden;
+    overflow-y: auto;
   }
 </style>

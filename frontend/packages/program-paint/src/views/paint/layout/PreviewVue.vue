@@ -3,7 +3,7 @@
     <div v-draggable="true" class="preview flex flex-col">
       <div data-drag class="flex justify-between align-center header px-16">
         <div class="text-bold">{{ t['预览'] }}</div>
-        <a-button  shape="circle" @click="showPreview = false">
+        <a-button shape="circle" @click="showPreview = false">
           <icon-close />
         </a-button>
       </div>

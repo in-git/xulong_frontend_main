@@ -23,7 +23,7 @@
       </div>
       <hr />
       <div class="px-16 actions flex justify-right">
-        <a-button  primary @click="editTemplate">
+        <a-button primary @click="editTemplate">
           <IconEdit />
         </a-button>
       </div>
@@ -34,7 +34,6 @@
 <script setup lang="ts">
   import { shapeList as List } from '@/data/bus/shapes';
   import { stageConfig } from '@/data/bus/stage';
-  import XIcon from '@/components/icons/index.vue';
   import { templateInfoConfig } from '.';
   /**
    * 注释: 编辑模板

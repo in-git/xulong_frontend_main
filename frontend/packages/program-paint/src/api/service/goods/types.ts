@@ -18,6 +18,7 @@ export interface Goods {
   expands: any[]; // 或具体定义 expends 的结构
   department: string;
   category: string;
+  model: string;
   tagCount: TagStatistics[];
 
   /*  */

@@ -18,9 +18,11 @@ import { unredo } from '../undo.redo';
  *
  * */
 export const deleteShapeById = (id: string) => {
-  shapeList.value = shapeList.value.filter((item) => {
-    return item.id !== id;
-  });
+  currentStage.value.components = currentStage.value.components.filter(
+    (item) => {
+      return item.id !== id;
+    }
+  );
   currentShape.value.id = '';
   unredo.save();
 };

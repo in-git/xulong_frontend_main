@@ -37,6 +37,7 @@ const formObject: Goods = {
   grade: '',
   mode: '',
   origin: '',
+  model: '',
 };
 export const form = ref<Goods>({
   ...formObject,

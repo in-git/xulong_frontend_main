@@ -120,6 +120,7 @@ export const transportPart = (to: string, list?: string[]) => {
     },
   });
 };
+
 export const transportAll = (to: string, from: string) => {
   return http.request({
     url: '/priceTag/priceTag/shift',
@@ -128,5 +129,11 @@ export const transportAll = (to: string, from: string) => {
       to,
       from,
     },
+  });
+};
+export const relations = () => {
+  return http.request({
+    url: '/priceTag/priceTag/relations?scope=0',
+    method: 'get',
   });
 };

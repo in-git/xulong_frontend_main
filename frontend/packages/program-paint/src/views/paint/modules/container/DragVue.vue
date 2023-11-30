@@ -272,14 +272,12 @@
   } from '@/data/bus/shapes';
   import { IShapeProps } from '@/interface/shape/IShape';
   import { updateShape } from '@/store/events/shape.actions';
-  import { filterBoolean } from '@/utils/utils';
   import { CSSProperties, nextTick } from 'vue';
   import { setMenuData } from '@/plugins/contextmenu/contextmenu';
   import { shapeContextmenu } from '@/data/shapes/contextmenu';
   import translate from '@/hook/useTranslate';
   import SvgContainer from './SvgContainer.vue';
   import SublineVue from './SublineVue.vue';
-  import PositionInfo from './PositionInfo.vue';
   import { uploadFile } from './shape-config/image.event';
   import { uploadVideo } from './shape-config/video.event';
   import { svgStyle } from './shape-config/svg.event';

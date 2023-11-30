@@ -14,6 +14,7 @@
               <div class="flex flex-col gr-4" style="width: 140px">
                 <a-button @click="exportFile"> 标签信息 </a-button>
                 <a-button @click="exportManifestFile"> 设备清单 </a-button>
+                <a-button @click="exportRelationsFile"> 设备关系 </a-button>
               </div>
             </template>
           </a-popover>
@@ -331,6 +332,7 @@
     addPriceTag,
     downloadFile,
     manifestFile,
+    relations,
   } from '@/api/service/priceTag/priceTag';
   import {
     Message,
@@ -429,6 +431,10 @@
   };
   const exportManifestFile = async () => {
     await manifestFile();
+  };
+
+  const exportRelationsFile = async () => {
+    await relations();
   };
   /**
    * 注释:价签尺寸列表

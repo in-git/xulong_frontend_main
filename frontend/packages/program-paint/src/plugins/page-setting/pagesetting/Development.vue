@@ -137,7 +137,7 @@
       desc: t.value['重置系统'],
       event() {
         comfirmBox.value.desc = t.value['将会清除所有系统设置'];
-        comfirmBox.value.confirm = function () {
+        comfirmBox.value.confirm = () => {
           localStorage.setItem('system', '');
         };
         comfirmBox.value.show = true;

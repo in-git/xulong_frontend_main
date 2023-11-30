@@ -64,13 +64,13 @@ export const directions: IDirection[] = [
     split(w: number, h: number) {
       split([
         {
-          w: w / 2,
-          h,
+          w,
+          h: h / 2,
           alias: 'a',
         },
         {
-          w: w / 2,
-          h,
+          w,
+          h: h / 2,
           alias: 'b',
         },
       ]);

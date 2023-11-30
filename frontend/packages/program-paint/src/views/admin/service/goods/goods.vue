@@ -80,7 +80,7 @@
             <template #content>
               <div class="flex flex-col gr-4" style="width: 140px">
                 <a-button @click="exportFile"> 商品信息 </a-button>
-                <a-button @click="exportManifestFile"> 设备清单 </a-button>
+                <a-button @click="exportManifestFile"> 商品清单 </a-button>
               </div>
             </template>
           </a-popover>

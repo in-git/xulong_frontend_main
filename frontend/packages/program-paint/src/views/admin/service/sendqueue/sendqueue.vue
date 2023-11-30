@@ -58,7 +58,12 @@
         </template>
       </a-table>
     </a-card>
-    <a-modal v-model:visible="modelVisible" fullscreen title="下发队列">
+    <a-modal
+      v-model:visible="modelVisible"
+      fullscreen
+      title="下发队列"
+      @close="reset"
+    >
       <DetailsVue ref="detailsRef" :batch-name="batchName"></DetailsVue>
     </a-modal>
   </div>
@@ -93,6 +98,10 @@
     pageNum: 1,
     total: 0,
   });
+
+  const reset = () => {
+    detailsRef.value.resetQuery();
+  };
   const tableConfig = ref({
     loading: true,
     pageSize: 20,

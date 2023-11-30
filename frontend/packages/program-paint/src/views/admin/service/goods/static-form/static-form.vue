@@ -140,6 +140,9 @@
         <a-form-item field="mode" label="t[模式]">
           <a-input v-model="form.mode" allow-clear show-word-limit />
         </a-form-item>
+        <a-form-item field="mode" label="t[型号]">
+          <a-input v-model="form.model" allow-clear show-word-limit />
+        </a-form-item>
         <a-form-item field="promotionBegin" label="t[促销开始]">
           <a-input v-model="form.promotionBegin" allow-clear show-word-limit />
         </a-form-item>
