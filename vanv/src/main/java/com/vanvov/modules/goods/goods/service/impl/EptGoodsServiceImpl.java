@@ -282,8 +282,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             goods.setGoodsId(id);
 
             if (id == null) {
-                goods.setBarCode(null);
-                goods.setSku(null);
+                goods.setBarCode(t.getBarCode());
+                goods.setSku(t.getSku());
                 goods.setDeptId(deptId);
                 goods.setCreateBy(sysUser.getUserName());
             } else {

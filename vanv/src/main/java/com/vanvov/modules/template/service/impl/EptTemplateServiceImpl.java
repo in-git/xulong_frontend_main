@@ -211,7 +211,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         // 查询共享模版
         List<EptTemplate> templates = lambdaQuery()
                 .select(EptTemplate::getTemplateData)
-                .eq(EptTemplate::getShare, "0")
+                .and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId))
                 .eq(id.length == 1, EptTemplate::getTemplateId, id[0])
                 .in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id))
                 .list();
