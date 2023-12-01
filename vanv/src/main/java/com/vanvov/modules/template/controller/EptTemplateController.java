@@ -7,7 +7,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -61,6 +63,7 @@ public class EptTemplateController {
     private final IEptTemplateService iEptTemplateService;
     private final IEptPriceTagService iEptPriceTagService;
     private final ScheduledExecutorService executorService;
+    private final TokenService tokenService;
     private final IModuleService iModuleService;
 
     /**
@@ -174,6 +177,7 @@ public class EptTemplateController {
     @PreAuthorize("hasAuthority('template:template:edit')")
     @PutMapping
     public Object edit(@RequestBody EptTemplateVo vo) {
+        iEptTemplateService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getTemplateId());
         if (!iEptTemplateService.editVo(vo, EptTemplate.class)) {
             throw new CustomI18nException();
         }
@@ -188,6 +192,7 @@ public class EptTemplateController {
     @PreAuthorize("hasAuthority('template:template:remove')")
     @DeleteMapping("/{templateIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] templateIds) {
+        iEptTemplateService.permissions(tokenService.getLoginUser(ServletUtils.getRequest()), templateIds);
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomI18nException();
         }

@@ -466,7 +466,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (goods != null) {
                 SysUser sysUser = loginUser.getUser();
                 if (goods.getDeptId() == null || !(goods.getDeptId().equals(sysUser.getDeptId()))) {
-                    throw new CustomI18nException("goods.no.permission", goods.getGoodsName());
+                    throw new CustomI18nException("sys.no.permission", goods.getGoodsName());
                 }
             }
         }
@@ -484,7 +484,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             Set<String> strings = goodsList.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptGoods::getGoodsName).collect(Collectors.toSet());
 
             if (!strings.isEmpty()) {
-                throw new CustomI18nException("goods.no.permission", strings);
+                throw new CustomI18nException("sys.no.permission", strings);
             }
         }
     }

@@ -7,8 +7,12 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptCanvas;
 import com.vanvov.modules.common.domain.EptTemplateJson;
@@ -23,6 +27,7 @@ import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -124,11 +129,16 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (!StrUtils.isInteger(canvas.getResolutionId())) {
             throw new CustomI18nException("template.data.input.size.empty");
         }
+
         Long id = canvas.getId();
         // 新增校验模版名称的唯一性
         if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
             throw new CustomI18nException("form.input.exists", canvas.getName());
+        } else {
+            LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(ServletUtils.getRequest());
+            permission(loginUser, id);
         }
+
         value.getStage().setId(id);
 
         EptTemplate template = new EptTemplate();
@@ -209,12 +219,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     public int copyTemplate(EptTemplateVo vo, Serializable... id) {
         if (id == null || id.length == 0) return 0;
         // 查询共享模版
-        List<EptTemplate> templates = lambdaQuery()
-                .select(EptTemplate::getTemplateData)
-                .and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId))
-                .eq(id.length == 1, EptTemplate::getTemplateId, id[0])
-                .in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id))
-                .list();
+        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId)).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
 
         return invokeCopyTemplate(templates, vo.getDeptId());
     }
@@ -227,5 +232,37 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             tMap.put("template", "" + t.getTemplateRefId());
             return tMap;
         }).collect(Collectors.toList());
+    }
+
+    @Override
+    public void permission(LoginUser loginUser, Long id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptTemplate::getTemplateName, EptTemplate::getDeptId).eq(EptTemplate::getTemplateId, id);
+            EptTemplate template = getOne(wrapper);
+            if (template != null) {
+                SysUser sysUser = loginUser.getUser();
+                if (template.getDeptId() == null || !(template.getDeptId().equals(sysUser.getDeptId()))) {
+                    throw new CustomI18nException("sys.no.permission", template.getTemplateName());
+                }
+            }
+        }
+    }
+
+    @Override
+    public void permissions(LoginUser loginUser, Long[] id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            Long deptId = loginUser.getUser().getDeptId();
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            // 共享商品
+            wrapper.select(EptTemplate::getTemplateName, EptTemplate::getDeptId).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id));
+
+            List<EptTemplate> templates = list(wrapper);
+            Set<String> strings = templates.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptTemplate::getTemplateName).collect(Collectors.toSet());
+
+            if (!strings.isEmpty()) {
+                throw new CustomI18nException("sys.no.permission", strings);
+            }
+        }
     }
 }
