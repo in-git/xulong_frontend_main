@@ -160,11 +160,16 @@ export const setPerfectScale = () => {
     Message.warning('error');
     return;
   }
-
-  currentStage.value.scale = target.scale;
+  stageConfig.value.subs.forEach((e) => {
+    e.scale = target.scale;
+  });
   setChildCenter();
 };
-
+export const resetScale = () => {
+  stageConfig.value.subs.forEach((e) => {
+    e.scale = stageConfig.value.scale / 2;
+  });
+};
 /* 画布的菜单 */
 export const stageContextmenu = ref<any[]>([
   {

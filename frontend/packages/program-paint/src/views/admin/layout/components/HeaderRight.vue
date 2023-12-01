@@ -60,19 +60,19 @@
     </a-popover>
     <a-divider direction="vertical"></a-divider>
     <a-dropdown :popup-max-height="false" position="br">
-      <div class="cursor-pointer"> <IconUser /> {{ userInfo?.userName }} </div>
+      <div class="cursor-pointer">
+        <IconUser /> {{ userInfo?.userName }} <IconDown />
+      </div>
       <template #content>
         <div class="user-info">
           <div class="flex align-center justify-between">
-            <div>
-              <a-image :src="userPng" width="32"></a-image>
-            </div>
+            <img :src="userPng" width="24" />
             <div>
               <div class="text-16">{{ userInfo?.userName }}</div>
               <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
             </div>
           </div>
-          <a-divider></a-divider>
+          <a-divider margin="12px"></a-divider>
           <a-doption @click="showUserModal = true">
             <IconUser />
             {{ t['个人中心'] }}

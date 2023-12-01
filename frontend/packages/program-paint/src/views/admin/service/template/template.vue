@@ -77,6 +77,12 @@
         </template>
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
+            <a-button
+              v-if="record.share === '0'"
+              @click="copy(record.templateId)"
+            >
+              <IconCopy />
+            </a-button>
             <a-button @click="draw(record)">
               {{ t['绘制'] }}
             </a-button>
@@ -198,12 +204,13 @@
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
   import {
+    copyTemplate,
     delTemplate,
     listTemplate,
     refOptions,
     updateTemplate,
   } from '@/api/service/template/template';
-  import { SelectOptionData } from '@arco-design/web-vue';
+  import { Message, SelectOptionData } from '@arco-design/web-vue';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { EMAJOR, ITemplate } from '@/api/service/template/types';
   import { IQueryParams } from '@/interface/http/IAxios';
@@ -358,6 +365,11 @@
         path: '/paint',
       });
     }
+  };
+
+  const copy = async (id: string) => {
+    await copyTemplate([id]);
+    Message.success('复制成功');
   };
   resetForm();
   const pageSizeChange = (size: number) => {

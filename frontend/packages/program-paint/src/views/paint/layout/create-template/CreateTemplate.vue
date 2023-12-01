@@ -127,10 +127,13 @@
       }
       return null;
     });
+    // resetStage();
+    stageConfig.value.subs = [];
     if (res) {
       const { width, height, scale } = res;
       // setStageSize(width, height, Number(scale));
 
+      setStageSize(width, height, Number(scale));
       splitScreen(width, height);
       setPerfectScale();
     }

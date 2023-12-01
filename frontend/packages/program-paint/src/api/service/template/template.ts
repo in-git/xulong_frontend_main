@@ -78,6 +78,13 @@ export function delTemplate(id: Array<string>): Promise<IResponse<any>> {
     method: 'delete',
   });
 }
+export function copyTemplate(ids: string[]): Promise<IResponse<any>> {
+  return http.request({
+    url: `/template/template/copy`,
+    method: 'post',
+    data: ids,
+  });
+}
 export function refOptions(id: string): Promise<IResponse<any>> {
   return http.request({
     url: `/template/template/refOptions`,

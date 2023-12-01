@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-  import { currentStage, stageConfig } from '@/data/bus/stage';
+  import { currentStage, resetScale, stageConfig } from '@/data/bus/stage';
   import { IStage } from '@/interface/shape/IStage';
 
   const selectItem = (item: IStage) => {
