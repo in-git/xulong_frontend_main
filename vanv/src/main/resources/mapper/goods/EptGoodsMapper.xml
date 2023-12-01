@@ -77,36 +77,43 @@
                     and dept_id = NULL
                 </when>
                 <otherwise>
-                    and (
                     <choose>
-                        <!-- 本门店 -->
-                        <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                        <when test="ew.params.scope != null and ew.params.scope.contains('-'.toString())">
                             dept_id = #{ew.deptId}
                         </when>
-                        <!-- 直属子门店 -->
-                        <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
-                            dept_id in (select id from ept_store where parent_id = #{ew.deptId})
-                        </when>
-                        <!-- 本门店及直属 -->
-                        <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
-                            (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
-                            #{ew.deptId}))
-                        </when>
-                        <!-- 所有 -->
                         <otherwise>
-                            (dept_id = #{ew.deptId}
-                            <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
-                                or dept_id in
-                                <foreach item="item" index="index" collection="ew.params.children" open="("
-                                         separator=","
-                                         close=")">
-                                    #{item}
-                                </foreach>
-                            </if>
-                            )
+                            and (
+                            <choose>
+                                <!-- 本门店 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                                    dept_id = #{ew.deptId}
+                                </when>
+                                <!-- 直属子门店 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
+                                    dept_id in (select id from ept_store where parent_id = #{ew.deptId})
+                                </when>
+                                <!-- 本门店及直属 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
+                                    (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
+                                    #{ew.deptId}))
+                                </when>
+                                <!-- 所有 -->
+                                <otherwise>
+                                    (dept_id = #{ew.deptId}
+                                    <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
+                                        or dept_id in
+                                        <foreach item="item" index="index" collection="ew.params.children" open="("
+                                                 separator=","
+                                                 close=")">
+                                            #{item}
+                                        </foreach>
+                                    </if>
+                                    )
+                                </otherwise>
+                            </choose>
+                            or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and share = '1'))
                         </otherwise>
                     </choose>
-                    or (dept_id = (select parent_id from ept_store where id = #{ew.deptId}) and share = '1'))
                 </otherwise>
             </choose>
 

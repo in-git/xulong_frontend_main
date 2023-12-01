@@ -113,6 +113,9 @@ public class EptTemplateController {
     @PreAuthorize("hasAuthority('template:template:export')")
     @GetMapping("/export")
     public void export(HttpServletResponse resp, EptTemplateVo param) {
+        // 仅本门店数据
+        param.setScope("-");
+
         List<EptTemplateVo> list = iEptTemplateService.mList(param);
         try (OutputStream out = resp.getOutputStream()) {
             Class<EptTemplateVo> tClass = ReflectExcelUtils.reflectField(EptTemplateVo.class);

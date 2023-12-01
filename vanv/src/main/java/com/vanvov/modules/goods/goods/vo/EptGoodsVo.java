@@ -195,6 +195,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销开始
      */
+    @Manifest(13)
     @FixedFields
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionBegin")
@@ -204,6 +205,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 促销结束
      */
+    @Manifest(14)
     @FixedFields
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionEnd")
@@ -213,7 +215,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 生产日期
      */
-    @Manifest(13)
+    @Manifest(15)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.promotionDate")
@@ -223,7 +225,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 仓库
      */
-    @Manifest(14)
+    @Manifest(16)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.warehouse")
@@ -233,7 +235,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 仓位
      */
-    @Manifest(15)
+    @Manifest(17)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.freightSpace")
@@ -242,7 +244,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 保质期
      */
-    @Manifest(16)
+    @Manifest(18)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.shelfLife")
@@ -251,7 +253,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 模式
      */
-    @Manifest(17)
+    @Manifest(19)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.mode")
@@ -260,7 +262,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 二维码URL
      */
-    @Manifest(18)
+    @Manifest(20)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.qrcode")
@@ -277,7 +279,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      * 商品图片(多张用分号隔开)
      */
 
-    @Manifest(19)
+    @Manifest(21)
     @ResourceURL
     @ExcelProperty
     @I18n("poi.head.goods.photo")
@@ -287,7 +289,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品类别
      */
-    @Manifest(20)
+    @Manifest(22)
     @FixedFields
     @ExcelProperty
     @I18n("poi.head.goods.category")
@@ -297,6 +299,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 部门
      */
+    @Manifest(23)
     @ExcelProperty
     @I18n("poi.head.goods.department")
     @ColumnWidth(15)
@@ -305,7 +308,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 类型（0私有 1共享）
      */
-    @ExcelProperty
+    @ExcelIgnore
     @I18n("poi.head.goods.share")
     @EasyRewrite(value = "share")
     private String share;
@@ -316,7 +319,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long deptId;
 
-    @Manifest(21)
+    @Manifest(22)
     @ExcelProperty
     @I18n("poi.head.store")
     @ColumnWidth(20)
@@ -326,7 +329,6 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 创建时间
      */
-    @Manifest(22)
     @FieldExecuteAttr(value = 1)
     @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.create.time")

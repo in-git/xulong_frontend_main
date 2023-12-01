@@ -100,6 +100,9 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:export')")
     @GetMapping("/export")
     public void export(HttpServletResponse resp, EptGoodsVo param) {
+        // 仅本门店数据
+        param.setScope("-");
+
         List<EptGoodsVo> list = iEptGoodsService.mList(param);
         try (OutputStream out = resp.getOutputStream()) {
             Class<EptGoodsVo> tClass = ReflectExcelUtils.reflectField(EptGoodsVo.class);
@@ -122,6 +125,9 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
     @GetMapping("/manifest")
     public void manifest(HttpServletResponse resp, EptGoodsVo param) {
+        // 仅本门店数据
+        param.setScope("-");
+
         Locale locale = tokenService.getBrowseLocale();
         // 表头
         List<List<String>> heads = RefUtils.refColumnsList(EptGoodsVo.class, Manifest.class, locale);
