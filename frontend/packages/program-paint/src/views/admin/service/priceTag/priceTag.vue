@@ -14,7 +14,7 @@
               <div class="flex flex-col gr-4" style="width: 140px">
                 <a-button @click="exportFile"> 标签信息 </a-button>
                 <a-button @click="exportManifestFile"> 设备清单 </a-button>
-                <a-button @click="exportRelationsFile"> 设备关系 </a-button>
+                <a-button @click="exportRelationsFile"> 绑定关系 </a-button>
               </div>
             </template>
           </a-popover>

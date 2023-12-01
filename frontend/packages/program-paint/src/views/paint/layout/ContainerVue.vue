@@ -48,6 +48,7 @@
     setStageInfo,
     resetStage,
     setChildCenter,
+    currentStage,
   } from '@/data/bus/stage';
   import { useRoute } from 'vue-router';
   import { DynamicText } from '@/types/TextShape';
@@ -61,6 +62,7 @@
   import PreviewVue from './PreviewVue.vue';
   import HeaderVue from './HeaderVue.vue';
   import PluginVue from './PluginVue.vue';
+  import { directions } from './create-template/create-template';
 
   const left = ref(0.2);
   const right = ref(0.7);
@@ -94,6 +96,13 @@
 
       const { templateName } = templateInfo.data;
       const { templateList, stage } = JSON.parse(templateData);
+      if (!stage.version) {
+        directions[0].split(stage.w, stage.h);
+        stage.alias = 'a';
+        stage.components = templateList;
+        stageConfig.value.subs = [stage];
+        currentStage.value = stage;
+      }
       patchField(templateList);
       const tempConfig: any = stageConfig.value;
 
@@ -121,6 +130,7 @@
   };
 
   onMounted(async () => {
+    stageConfig.value.subs = [];
     window.oncontextmenu = (e) => {
       e.preventDefault();
     };

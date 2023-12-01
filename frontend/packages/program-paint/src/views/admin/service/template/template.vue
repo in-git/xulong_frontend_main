@@ -78,7 +78,7 @@
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
             <a-button
-              v-if="record.share === '0'"
+              v-if="record.share === '1'"
               @click="copy(record.templateId)"
             >
               <IconCopy />

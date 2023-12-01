@@ -97,8 +97,9 @@ export interface IStage {
     2:上下分屏
   */
   split: '0' | '1' | '2';
-  /* 字模板 */
+  /* 子模板 */
   subs: IStage[];
+  /* 组件列表 */
   components: IShapeProps[];
   /* 别名 */
   alias?: 'a' | 'b';

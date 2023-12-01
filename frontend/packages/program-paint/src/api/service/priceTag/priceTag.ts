@@ -132,8 +132,5 @@ export const transportAll = (to: string, from: string) => {
   });
 };
 export const relations = () => {
-  return http.request({
-    url: '/priceTag/priceTag/relations?scope=0',
-    method: 'get',
-  });
+  return fileTemplate('/priceTag/priceTag/relations?scope=0');
 };
