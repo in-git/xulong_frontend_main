@@ -68,7 +68,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 模板Id
      */
     @FieldExecuteAttr(value = 5)
-    @ExcelIgnore
+    @Relations(2)
+    @ExcelProperty
+    @I18n("poi.head.template.id")
+    @ColumnWidth(20)
     private Long templateId;
 
     /**
@@ -237,7 +240,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 位置
      */
-    @Relations(5)
+    @Relations(6)
     @ExcelProperty
     @I18n("poi.head.tag.location")
     @ColumnWidth(20)
@@ -297,7 +300,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ColumnWidth(15)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationNum;
-
     @Relations(4)
     @ExcelProperty
     @I18n("poi.head.goods.name")
@@ -305,7 +307,13 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
-    @Relations(2)
+    @Relations(5)
+    @ExcelProperty
+    @I18n("poi.head.goods.share")
+    @ColumnWidth(10)
+    private String share;
+
+    @Relations(3)
     @ExcelProperty
     @I18n("poi.head.goods.barcode")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
@@ -352,6 +360,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
 
     public String getBarcode() {
         return barcode == null ? goodsVo == null ? "" : goodsVo.getBarCode() : barcode;
+    }
+
+    public String getShare() {
+        return "Y".equals(share) ? share : ("1".equals((share == null ? goodsVo == null ? "" : goodsVo.getShare() : share)) ? "Y" : "");
     }
 
     public String getResolutionDesc() {
