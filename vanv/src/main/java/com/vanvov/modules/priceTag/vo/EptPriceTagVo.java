@@ -22,6 +22,7 @@ import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 
 
 /**
@@ -363,7 +364,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     }
 
     public String getShare() {
-        return "Y".equals(share) ? share : ("1".equals((share == null ? goodsVo == null ? "" : goodsVo.getShare() : share)) ? "Y" : "");
+        if ("Y".equals(share)) return share;
+        if (goodsVo != null && !Objects.equals(goodsVo.getDeptId(), getDeptId()) && "1".equals(goodsVo.getShare()))
+            return "Y";
+        return "";
     }
 
     public String getResolutionDesc() {
