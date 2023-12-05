@@ -218,6 +218,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
         }
+        // 当前门店可用模版ID
+        LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
+        tWrapper.select(EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).last("or dept_id = (select parent_id from ept_store where id = " + deptId + ")");
+        Set<Long> collected = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
+
         // 查询基站
         Map<String, Long> mStation = iEptStationService.lambdaQuery()
                 .eq(EptStation::getDeptId, deptId).list()
@@ -259,11 +264,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
         Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
-            System.out.println("t = " + t);
+
             LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equals(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode()))
+            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode()))
                     .set(EptPriceTag::getStationId, t.getStationNum() == null ? null : mStation.get(t.getStationNum()))
-                    .set(EptPriceTag::getTemplateId, t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : t.getTemplateId())
+                    .set(EptPriceTag::getTemplateId, t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null))
                     .set(EptPriceTag::getBindingTime, LocalDateTime.now())
                     .eq(EptPriceTag::getTagId, id);
 

@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
-import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.LoginUser;
@@ -177,6 +176,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         return string == null ? null : mMap.get(string.strip());
     }
 
+
     /**
      * @param bytes 表格数据
      */
@@ -206,14 +206,25 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         if (!barcodeList.isEmpty()) {
             message = MessageUtils.message(locale, "goods.batch.not.match.barcode", String.join("、", barcodeList));
         }
-        if (updateBatchById(goodsList)) {
-            int integer = list.size();
-            int count = goodsList.size();
-            // 下发
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, goodsList.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
+
+        int count = 0;
+        int integer = list.size();
+        List<EptGoods> objects = new ArrayList<>();
+        LambdaUpdateWrapper<EptGoods> wrapper = new LambdaUpdateWrapper<>();
+        for (EptGoods t : goodsList) {
+            wrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
+
+            if (update(wrapper)) {
+                count++;
+                objects.add(t);
+            }
+            wrapper.clear();
+        }
+        // 下发
+        if (count > 0) {
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).collect(Collectors.toList()));
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
         }
-
         throw new CustomI18nException("goods.batch.error", message);
     }
 
@@ -356,6 +367,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         res.put("suc", "[]");
         if (list == null || list.isEmpty()) return res;
         // 查询已经存在的数据
+
         Set<String> hash = new HashSet<>(lambdaQuery().select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
@@ -427,33 +439,52 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         res.put("msg", "[]");
         res.put("suc", "[]");
         if (list == null || list.isEmpty()) return res;
-        List<String> strings = new ArrayList<>();
-        List<EptGoodsVo> voList = new ArrayList<>();
+
+        List<Long> invalid = new ArrayList<>();
+        List<Long> failed = new ArrayList<>();
+        List<EptGoodsVo> success = new ArrayList<>();
+
         // 查询已经存在的数据
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
         for (EptGoodsVo t : list) {
             if (!hash.contains(t.getGoodsId())) {
-                strings.add(t.getGoodsId() + ": NOT_EXISTS");
+                invalid.add(t.getGoodsId());
                 continue;
             }
-            boolean retail = t.getRetailPrice() == null;
-            boolean member = t.getMemberPrice() == null;
-            boolean sale = t.getSalePrice() == null;
-            if (retail && member && sale) {
-                strings.add(t.getGoodsId() + ": PRICE_ALL_NULL");
-                continue;
-            }
-            LambdaUpdateChainWrapper<EptGoods> wrapper = lambdaUpdate().set(!retail, EptGoods::getRetailPrice, t.getRetailPrice()).set(!member, EptGoods::getMemberPrice, t.getMemberPrice()).set(!sale, EptGoods::getSalePrice, t.getSalePrice());
-            if (!wrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).update()) {
-                strings.add(t.getGoodsId() + ": UPDATE_FAILED");
+
+            LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId())
+                    .set(EptGoods::getRetailPrice, t.getRetailPrice())
+                    .set(EptGoods::getMemberPrice, t.getMemberPrice())
+                    .set(EptGoods::getSalePrice, t.getSalePrice());
+
+            if (update(updateWrapper)) {
+                success.add(t);
             } else {
-                voList.add(t);
+                failed.add(t.getGoodsId());
             }
         }
-        Object[] objects = voList.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
+        Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects);
-        res.put("msg", strings);
-        res.put("suc", voList);
+
+        // 错误消息
+        List<String> message = new ArrayList<>();
+        // 无效商品ID
+        if (!invalid.isEmpty()) {
+            String string = MessageUtils.message("goods.saas.invalid.id");
+            message.add(string + ":" + invalid.stream().map(t -> "" + t).collect(Collectors.joining("、")));
+        }
+        // 更新失败商品ID
+        if (!failed.isEmpty()) {
+            String string = MessageUtils.message("goods.saas.price.error");
+            message.add(string + ":" + failed.stream().map(t -> "" + t).collect(Collectors.joining("、")));
+        }
+        // 无错误
+        if (message.isEmpty()) {
+            message.add("None");
+        }
+        res.put("msg", message);
+        res.put("suc", success);
         return res;
     }
 
