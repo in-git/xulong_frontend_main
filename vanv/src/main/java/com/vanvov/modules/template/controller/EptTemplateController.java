@@ -109,6 +109,17 @@ public class EptTemplateController {
         return iPage;
     }
 
+    @ApiOperation("模版市场")
+    @ResourceURL
+    @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
+    @GetMapping("/market")
+    public Object market(EptTemplateVo param) {
+        IPage<EptTemplateVo> iPage = iEptTemplateService.templateMarket(param);
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> t.setTemplateList(iEptTemplateService.refTemplate(t.getTemplateId()))).collect(Collectors.toList()));
+        return iPage;
+    }
+
+
     /**
      * 导出模版
      */

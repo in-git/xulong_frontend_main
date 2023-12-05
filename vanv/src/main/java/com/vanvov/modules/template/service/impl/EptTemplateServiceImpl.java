@@ -108,6 +108,20 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         return IEptTemplateService.super.editVo(vo, tClass);
     }
 
+    @Override
+    public IPage<EptTemplateVo> templateMarket(EptTemplateVo vo) {
+        IPage<EptTemplateVo> page = new Page<>();
+        if (vo == null) {
+            vo = new EptTemplateVo();
+        }
+        vo.setDeptId(0L);
+        vo.setMajor("0");
+        page.setCurrent(vo.getPageNum());
+        page.setSize(vo.getPageSize());
+        IPage<EptTemplateVo> iPage = baseMapper.mListPage(page, vo);
+        return iPage == null ? page : iPage;
+    }
+
     /**
      * @param vo 多门店参数
      * @param jo 模板数据

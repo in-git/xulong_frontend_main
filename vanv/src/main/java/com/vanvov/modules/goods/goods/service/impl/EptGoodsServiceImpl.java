@@ -481,7 +481,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 无错误
         if (message.isEmpty()) {
-            message.add("None");
+            message.add("NONE");
         }
         res.put("msg", message);
         res.put("suc", success);

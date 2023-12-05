@@ -19,6 +19,11 @@ import java.util.Map;
  */
 public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemplateVo> {
     /**
+     * 模版市场
+     */
+    IPage<EptTemplateVo> templateMarket(EptTemplateVo vo);
+
+    /**
      * 更新/保存模板
      *
      * @param vo          注解获取门店参数
