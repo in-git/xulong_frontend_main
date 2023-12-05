@@ -222,7 +222,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 下发
         if (count > 0) {
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).collect(Collectors.toList()));
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
         }
         throw new CustomI18nException("goods.batch.error", message);
