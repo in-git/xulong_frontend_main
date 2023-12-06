@@ -1,7 +1,7 @@
 package com.vanvov.modules.sendqueue.service.impl;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -166,7 +166,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
 
-        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.NotWriteDefaultValue))) {
+        if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue))) {
             // 设置状态为更新中
             lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
             logger.info("[REISSUE ID] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));

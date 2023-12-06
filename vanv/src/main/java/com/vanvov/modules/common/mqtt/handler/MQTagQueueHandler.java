@@ -1,6 +1,6 @@
 package com.vanvov.modules.common.mqtt.handler;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.modules.common.service.RedisCacheService;

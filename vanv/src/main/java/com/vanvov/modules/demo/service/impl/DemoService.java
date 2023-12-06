@@ -1,7 +1,7 @@
 package com.vanvov.modules.demo.service.impl;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -52,6 +52,6 @@ public class DemoService {
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
         // 返回byte
-        return JSON.toJSONBytes(maps, SerializerFeature.NotWriteDefaultValue);
+        return JSON.toJSONBytes(maps, JSONWriter.Feature.NotWriteDefaultValue);
     }
 }

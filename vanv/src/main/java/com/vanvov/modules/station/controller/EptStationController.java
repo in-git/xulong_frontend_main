@@ -1,7 +1,7 @@
 package com.vanvov.modules.station.controller;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
@@ -201,7 +201,7 @@ public class EptStationController {
             GwApi object = new GwApi();
             object.setStationNum(t.getStationNum());
             object.setReqTarget((byte) 0);
-            log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
+            log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
         });
         return "SUCCESS";
     }
@@ -249,8 +249,8 @@ public class EptStationController {
         upgrade.setStationNum(num);
         upgrade.setBinUrl(object.getUri());
         upgrade.setUpgradeTarget(Byte.parseByte(object.getType()));
-        log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
-        if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+        log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
+        if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
             return upgrade;
         }
         throw new CustomI18nException();
@@ -260,8 +260,8 @@ public class EptStationController {
     @PostMapping("/resp")
     public Object resp(@RequestBody GwApi object) {
         object.setReqTarget((byte) 0);
-        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
-        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
             return object;
         }
         throw new CustomI18nException();
@@ -274,8 +274,8 @@ public class EptStationController {
         String port = object.getPort();
         port = port == null ? "1883" : port;
         object.setPort(port);
-        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
-        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
             return object;
         }
         throw new CustomI18nException();
@@ -285,8 +285,8 @@ public class EptStationController {
     @PostMapping("/state")
     public Object state(@RequestBody GwApi object) {
         object.setReqTarget((byte) 2);
-        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue));
-        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue))) {
+        log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
+        if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
             return object;
         }
         throw new CustomI18nException();

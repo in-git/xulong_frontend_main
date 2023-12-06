@@ -1,7 +1,7 @@
 package com.vanvov.quartz.task;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
@@ -57,8 +57,7 @@ public class SysTaskJob {
         LocalDateTime online = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
 
         // 早于online且状态为在线设置为离线
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE)
-                .and(wr -> wr.lt(EptStation::getUpdateTime, online).or(rt -> rt.isNull(EptStation::getUpdateTime).lt(EptStation::getCreateTime, online))).update();
+        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE).and(wr -> wr.lt(EptStation::getUpdateTime, online).or(rt -> rt.isNull(EptStation::getUpdateTime).lt(EptStation::getCreateTime, online))).update();
         tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).lt(EptPriceTag::getLastOnlineTime, online).update();
 
 
@@ -118,7 +117,7 @@ public class SysTaskJob {
                 GwApi object = new GwApi();
                 object.setStationNum(string);
                 object.setReqTarget((byte) 0);
-                logger.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, SerializerFeature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, SerializerFeature.NotWriteDefaultValue)));
+                logger.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
             }
         }
     }

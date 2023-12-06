@@ -1,6 +1,6 @@
 package com.vanvov.framework.security.handle;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.utils.ServletUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.AuthenticationException;

@@ -1,6 +1,6 @@
 package com.vanvov.modules.jobs.controller;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.SuccessHandle;

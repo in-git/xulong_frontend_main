@@ -1,6 +1,6 @@
 package com.vanvov.modules.common.mqtt.handler;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.service.MqttMessageHandler;

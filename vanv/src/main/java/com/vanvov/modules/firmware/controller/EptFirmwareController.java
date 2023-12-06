@@ -1,7 +1,7 @@
 package com.vanvov.modules.firmware.controller;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -293,10 +293,10 @@ public class EptFirmwareController {
                     }
                 }
             }
-            if (upgradeList.size() > 0) {
+            if (!upgradeList.isEmpty()) {
                 upgrade.setTags(upgradeList.stream().map(t -> new TagUpgrade.TagsCode(t.getTagCode())).collect(Collectors.toList()));
-                log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, SerializerFeature.NotWriteDefaultValue));
-                if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, SerializerFeature.NotWriteDefaultValue))) {
+                log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
+                if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
                     priceTagService.updateBatchById(upgradeList);
                     count += upgradeList.size();
                 }
@@ -307,6 +307,6 @@ public class EptFirmwareController {
         if (i != -1) msg = message.substring(0, i);
         else msg = message.toString();
 
-        return "TOTAL: " + tags.size() + " UPGRADING/DOWNGRADING: " + count + (msg.length() == 0 ? "" : " [" + msg + "]");
+        return "TOTAL: " + tags.size() + " UPGRADING/DOWNGRADING: " + count + (msg.isEmpty() ? "" : " [" + msg + "]");
     }
 }

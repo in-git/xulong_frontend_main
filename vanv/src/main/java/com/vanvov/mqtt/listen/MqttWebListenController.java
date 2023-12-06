@@ -1,6 +1,6 @@
 package com.vanvov.mqtt.listen;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.annotation.AuthIgnore;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.modules.station.domain.EptStation;

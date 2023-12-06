@@ -1,7 +1,7 @@
 package com.vanvov.modules.demo.controller;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.demo.service.impl.DemoService;
@@ -50,7 +50,7 @@ public class DemoController {
             topic.setImageStr(String.format("http://192.168.0.166:9020/epts-api/profile/upload/tag/%s_1.bmp#http://192.168.0.166:9020/epts-api/profile/upload/tag/%s_2.bmp", images[i1], images[i1]));
             topic.setStatus((byte) 0);
             topic.setStationNum(num);
-            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, SerializerFeature.WriteMapNullValue))) {
+            if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.WriteMapNullValue))) {
                 strings.add(format);
             }
         }
@@ -59,6 +59,6 @@ public class DemoController {
 
     @GetMapping("t_redis")
     public Object redis() {
-        return JSON.toJSONString(demoService.redis(), SerializerFeature.PrettyFormat);
+        return JSON.toJSONString(demoService.redis(), JSONWriter.Feature.PrettyFormat);
     }
 }

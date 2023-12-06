@@ -3,8 +3,8 @@ package com.vanvov.modules.common.service;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.context.AnalysisContext;
 import com.alibaba.excel.event.AnalysisEventListener;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.config.VanvConfig;
@@ -255,7 +255,7 @@ public class HomeServiceImpl implements HomeService {
         BufferedOutputStream out;
         for (Map.Entry<String, Map<String, Map<String, String>>> entry : res.entrySet()) {
             out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, entry.getKey(), "json").toPath()));
-            out.write(JSON.toJSONBytes(entry.getValue(), SerializerFeature.PrettyFormat));
+            out.write(JSON.toJSONBytes(entry.getValue(), JSONWriter.Feature.PrettyFormat));
             out.close();
         }
         out = new BufferedOutputStream(Files.newOutputStream(FileUtils.touchFile(dir, Constants.LANGUAGE_MAP_NAME, "json").toPath()));
@@ -264,7 +264,7 @@ public class HomeServiceImpl implements HomeService {
         obj.put("version", System.currentTimeMillis());
         obj.put("data", mLang);
 
-        out.write(JSON.toJSONBytes(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullStringAsEmpty));
+        out.write(JSON.toJSONBytes(obj, JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteNullStringAsEmpty));
         out.close();
         return true;
     }

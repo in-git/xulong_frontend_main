@@ -1,6 +1,6 @@
 package com.vanvov.modules.template.service;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;

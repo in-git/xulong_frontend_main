@@ -1,7 +1,7 @@
 package com.vanvov.modules.store.controller;
 
-import com.alibaba.fastjson.JSONAware;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -103,7 +103,8 @@ public class EptStoreController {
     @PostMapping("details")
     public Object updateDetails(HttpServletRequest request, @RequestBody(required = false) JSONObject jo) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();
-        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, Optional.ofNullable(jo).map(JSONAware::toJSONString).orElse(null)).eq(EptStore::getId, id).update();
+        String details = jo == null ? null : jo.toJSONString(JSONWriter.Feature.NotWriteDefaultValue);
+        return iEptStoreService.lambdaUpdate().set(EptStore::getDetails, details).eq(EptStore::getId, id).update();
     }
 
     @SuccessHandle

@@ -1,7 +1,7 @@
 package com.vanvov.framework.security.handle;
 
 import cn.hutool.core.lang.Validator;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.utils.MessageUtils;

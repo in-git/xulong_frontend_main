@@ -1,6 +1,6 @@
 package com.vanvov.mqtt.service;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 
 /**
  * 根据 不同的主题转发到不同的消息处理器

@@ -1,6 +1,6 @@
 package com.vanvov.framework.interceptor;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.annotation.RepeatSubmit;
 import com.vanvov.common.utils.ServletUtils;
 import org.jetbrains.annotations.NotNull;
