@@ -47,7 +47,7 @@ public class SuccessHandlerAspect {
     /**
      * 查询
      */
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.list(..))")
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.list(..))||execution(public Object com.vanvov.modules..controller.*.market(..))")
     public void list() {
     }
 
