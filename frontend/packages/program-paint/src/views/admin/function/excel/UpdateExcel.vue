@@ -66,8 +66,8 @@
   const t = translate('系统主页');
   const getResult = (result: any) => {
     if (result.code === 200) {
-      const { suc, unknown } = result.data;
-      Message.info(`成功${suc},失败:${unknown}`);
+      const { msg } = result;
+      Message.info(`${msg}`);
     } else {
       Message.warning(result.msg);
     }

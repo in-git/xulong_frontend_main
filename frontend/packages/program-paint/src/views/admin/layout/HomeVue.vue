@@ -129,6 +129,6 @@
     font-weight: 400;
     font-size: 14px;
     background: var(--color-neutral-2);
-    padding: 16px;
+    padding: 8px;
   }
 </style>

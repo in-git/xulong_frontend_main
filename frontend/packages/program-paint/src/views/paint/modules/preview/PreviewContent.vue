@@ -53,7 +53,6 @@
 </template>
 
 <script setup lang="ts">
-  import { shapeList } from '@/data/bus/shapes';
   import { stageConfig } from '@/data/bus/stage';
   import { onMounted, ref } from 'vue';
   import { getBoundCount, previewTpl } from '@/api/service/template/template';
@@ -73,7 +72,7 @@
     loading.value = true;
     const result = await previewTpl({
       stage: stageConfig.value,
-      templateList: shapeList.value,
+      templateList: [],
     });
     previewImageSrc.value = result.data;
     loading.value = false;

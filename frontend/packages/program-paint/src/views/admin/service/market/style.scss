@@ -59,3 +59,8 @@ ul.list {
   gap: 8px;
   grid-template-columns: repeat(4, 1fr);
 }
+.head{
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+}

@@ -1,8 +1,7 @@
 import { ref } from 'vue';
 
 // eslint-disable-next-line import/no-cycle
-import { stageConfig, stageObject } from '@/data/bus/stage';
-import { shapeList } from '@/data/bus/shapes';
+import { currentStage, stageConfig, stageObject } from '@/data/bus/stage';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';
 import { isImage } from '@/utils/reg';
@@ -28,7 +27,7 @@ export const onDrop = async (e: DragEvent) => {
   if (!e.dataTransfer) return;
   try {
     const templateFile = JSON.parse(e.dataTransfer.getData('template-data'));
-    shapeList.value = templateFile.shapeList;
+    currentStage.value.components = templateFile.shapeList;
     stageConfig.value = templateFile.stage;
   } catch (error) {
     // console.log(error);
@@ -42,7 +41,7 @@ export const onDrop = async (e: DragEvent) => {
       const json = await toText(file);
       const data = JSON.parse(json);
 
-      shapeList.value = data.shapeList || data.templateList;
+      currentStage.value.components = data.shapeList || data.templateList;
       stageConfig.value = data.stage;
 
       /* add this code */

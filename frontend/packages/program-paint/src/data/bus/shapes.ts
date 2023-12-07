@@ -6,7 +6,7 @@ import { resetShapeList } from '../../store/events/shape.actions';
 import { IShapeProps } from '../../interface/shape/IShape';
 
 /* 核心列表 */
-export const shapeList = ref<Array<IShapeProps>>([]);
+// export const shapeList = ref<Array<IShapeProps>>([]);
 
 /* 多选 */
 export const mutipleSelectMode = ref(false);

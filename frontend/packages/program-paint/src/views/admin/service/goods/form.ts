@@ -38,6 +38,8 @@ const formObject: Goods = {
   mode: '',
   origin: '',
   model: '',
+
+  disable:true
 };
 export const form = ref<Goods>({
   ...formObject,

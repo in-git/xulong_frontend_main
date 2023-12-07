@@ -1,5 +1,6 @@
 // eslint-disable-next-line import/no-cycle
-import { currentShape, shapeList } from '../data/bus/shapes';
+import { currentShape } from '@/data/bus/shapes';
+import { currentStage } from '@/data/bus/stage';
 
 export class UndoManager {
   history: Array<any>;
@@ -12,7 +13,7 @@ export class UndoManager {
   }
 
   save() {
-    const record = JSON.stringify(shapeList.value);
+    const record = JSON.stringify(currentStage.value.components);
     const isExist = this.history.findIndex((item) => {
       if (record === item) {
         return true;
@@ -30,10 +31,10 @@ export class UndoManager {
     if (this.index > 0) {
       this.index -= 1;
     } else if (this.index === 0) {
-      shapeList.value = [];
+      currentStage.value.components = [];
       return;
     }
-    shapeList.value = JSON.parse(this.history[this.index] || []);
+    currentStage.value.components = JSON.parse(this.history[this.index] || []);
     currentShape.value.id = '';
   }
 
@@ -44,7 +45,7 @@ export class UndoManager {
     } else if (this.index < this.history.length - 1) {
       this.index += 1;
     }
-    shapeList.value = JSON.parse(this.history[this.index] || []);
+    currentStage.value.components = JSON.parse(this.history[this.index] || []);
     currentShape.value.id = '';
   }
 }

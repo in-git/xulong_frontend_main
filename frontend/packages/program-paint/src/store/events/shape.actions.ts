@@ -3,12 +3,7 @@ import { IShapeProps } from '@/interface/shape/IShape';
 // eslint-disable-next-line import/no-cycle
 import { allowPaste, currentStage } from '@/data/bus/stage';
 // eslint-disable-next-line import/no-cycle
-import {
-  copySet,
-  currentShape,
-  selectSet,
-  shapeList,
-} from '../../data/bus/shapes';
+import { copySet, currentShape, selectSet } from '../../data/bus/shapes';
 
 // eslint-disable-next-line import/no-cycle
 import { unredo } from '../undo.redo';
@@ -28,14 +23,13 @@ export const deleteShapeById = (id: string) => {
 };
 
 export const addShape = (item: IShapeProps) => {
-  shapeList.value.unshift(item);
   currentStage.value.components.unshift(item);
   unredo.save();
 };
 
 /* 更新组件的状态 */
 export const updateShape = (item: IShapeProps) => {
-  shapeList.value = shapeList.value.filter((e) => {
+  currentStage.value.components = currentStage.value.components.filter((e) => {
     if (e.id === item.id) {
       e = item;
     }
@@ -48,7 +42,7 @@ export const updateShape = (item: IShapeProps) => {
  *
  * */
 export const findShapeById = (id: string): any => {
-  return shapeList.value.find((e) => {
+  return currentStage.value.components.find((e) => {
     if (e.id === id) {
       return e;
     }
@@ -69,7 +63,7 @@ export const copyShape = () => {
 };
 /* 获取最大的层级 */
 export const getMaxIndex = () => {
-  return shapeList.value.length;
+  return currentStage.value.components.length;
 };
 /* 粘贴一个图形 */
 export const pasteShape = () => {
@@ -89,7 +83,7 @@ export const pasteShape = () => {
  *
  * */
 const findByZ = (z: number) => {
-  return shapeList.value.find((item) => {
+  return currentStage.value.components.find((item) => {
     if (item.z === z) {
       return true;
     }
@@ -102,9 +96,11 @@ const findByZ = (z: number) => {
  *
  * */
 export const resetShapeList = () => {
-  shapeList.value = shapeList.value.sort((a: IShapeProps, b: IShapeProps) => {
-    return b.z - a.z;
-  });
+  currentStage.value.components = currentStage.value.components.sort(
+    (a: IShapeProps, b: IShapeProps) => {
+      return b.z - a.z;
+    }
+  );
   unredo.save();
 };
 const exchangeZ = (z1: number, z2: number) => {
@@ -136,6 +132,6 @@ export const moveToBottom = (z: number) => {
 
 /* 删除所有图形 */
 export const deleteAllShapes = () => {
-  shapeList.value = [];
+  currentStage.value.components = [];
   unredo.save();
 };

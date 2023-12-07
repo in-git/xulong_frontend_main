@@ -15,10 +15,9 @@ import {
   currentShape,
   mouseDirection,
   resetCurrentShape,
-  shapeList,
 } from '../data/bus/shapes';
 
-import { allowPaste, stageConfig } from '../data/bus/stage';
+import { allowPaste, currentStage, stageConfig } from '../data/bus/stage';
 
 const altMap: any = {
   /* 渲染矩形 */
@@ -70,9 +69,11 @@ const ctrlMap: any = {
 const keyMap: any = {
   Delete() {
     Array.from(selectSet.value).forEach((id) => {
-      shapeList.value = shapeList.value.filter((item) => {
-        return item.id !== id;
-      });
+      currentStage.value.components = currentStage.value.components.filter(
+        (item) => {
+          return item.id !== id;
+        }
+      );
     });
     selectSet.value.clear();
     resetCurrentShape();

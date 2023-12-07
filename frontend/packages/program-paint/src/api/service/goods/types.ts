@@ -36,6 +36,7 @@ export interface Goods {
   grade: string;
   mode: string;
   origin: string;
+  disable:boolean
 }
 
 export interface GoodsCategory {

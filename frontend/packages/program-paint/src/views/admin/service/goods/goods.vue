@@ -161,7 +161,7 @@
               {{ tc['编辑'] }}
             </a-button>
 
-            <InDelete @ok="delByIds(record.goodsId)">
+            <InDelete @ok="delByIds(record.goodsId)" v-if="record.disable">
               {{ tc['删除'] }}
             </InDelete>
           </div>
@@ -184,6 +184,7 @@
       :title="tc['操作']"
       :mask-closable="false"
       width="740px"
+      :footer="form.disable"
       :body-style="{ height: '600px' }"
     >
       <a-tabs default-active-key="1" size="medium">
@@ -194,7 +195,7 @@
           <extends-form />
         </a-tab-pane>
       </a-tabs>
-      <template #footer>
+      <template #footer v-if="form.disable">
         <a-button @click="submit">{{ t['保存'] }}</a-button>
       </template>
     </a-modal>

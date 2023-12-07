@@ -1,86 +1,138 @@
 <template>
-  <div>
-    <div class="flex flex-col gr-8">
-      <a-card>
-        <div class="flex justify-between">
-          <div>模板市场</div>
-          <div class="flex gc-4">
-            <a-input-search></a-input-search>
-            <a-popover trigger="click" position="br" title=" 尺寸">
-              <a-button type="text">
-                筛选
-                <icon-down />
-              </a-button>
-              <template #content>
-                <a-card>
-                  <div class="flex gc-4 resolution-list">
-                    <a-button
-                      v-for="item in resolutionList"
-                      :key="item.label"
-                      :value="item.value"
-                      :type="
-                        resolution === item.value ? 'primary' : 'secondary'
-                      "
-                      @click="selectResolution(item.value)"
-                    >
-                      {{ item.label }}
-                    </a-button>
-                  </div>
-                  <a-divider />
-                  <a-button status="warning" @click="clearResolution">
-                    清空
-                  </a-button>
-                </a-card>
-              </template>
-            </a-popover>
-          </div>
+  <div ref="market" class="flex flex-col gr-8 market">
+    <a-card class="head">
+      <div class="flex justify-between">
+        <div class="flex gc-4 align-center">
+          模板市场
+          <a-tag>
+            [{{ cardList.length }}/
+            <template v-if="query.total"> {{ query.total }}] </template>
+          </a-tag>
         </div>
-      </a-card>
-      <a-card
-        :body-style="{ 'max-height': '760px', 'overflow': 'auto' }"
-        :loading="loading"
-      >
-        <ul class="list">
-          <li
-            v-for="item in cardList"
-            :key="item.templateId"
-            class="template-list"
-          >
-            <div class="image-box">
-              <img :src="item.imgSrc" />
+        <div class="flex gc-4">
+          <a-input-search
+            v-model="query.templateName"
+            @search="getList"
+          ></a-input-search>
+          <a-button @click="getList"><icon-refresh /></a-button>
+          <a-popover trigger="click" position="br" title=" 尺寸">
+            <a-button type="text">
+              筛选
+              <icon-down />
+            </a-button>
+            <template #content>
+              <a-card>
+                <div class="flex gc-4 resolution-list">
+                  <a-button
+                    v-for="item in resolutionList"
+                    :key="item.label"
+                    :value="item.value"
+                    :type="
+                      query.resolutionId === item.value
+                        ? 'primary'
+                        : 'secondary'
+                    "
+                    @click="selectResolution(item.value)"
+                  >
+                    {{ item.label }}
+                  </a-button>
+                </div>
+                <a-divider />
+                <a-button status="warning" @click="clearResolution">
+                  清空
+                </a-button>
+              </a-card>
+            </template>
+          </a-popover>
+        </div>
+      </div>
+    </a-card>
+    <a-card
+      :body-style="{ 'max-height': '760px', 'overflow': 'auto' }"
+      :loading="loading"
+    >
+      <ul v-if="cardList.length > 0" class="list">
+        <li
+          v-for="item in cardList"
+          :key="item.templateId"
+          class="template-list"
+        >
+          <div class="image-box">
+            <a-image :src="item.imgSrc" />
+          </div>
+          <div class="mt-12 flex justify-between align-center actions">
+            <div class="flex gc-4 align-center">
+              <div class="title">{{ item.templateName }}</div>
             </div>
-            <div class="mt-12 flex justify-between align-center actions">
-              <div class="flex gc-4 align-center">
-                <div class="title">{{ item.templateName }}</div>
-              </div>
-              <div class="copy">
-                <a-button type="primary">复制</a-button>
-              </div>
+            <div class="copy">
+              <a-button
+                type="primary"
+               
+                @click="copy(item.templateId || '')"
+              >
+                复制
+              </a-button>
             </div>
+          </div>
 
-            <div class="size">
-              <a-tag>{{ item.resolutionDesc }}</a-tag>
-            </div>
-          </li>
-        </ul>
-      </a-card>
-    </div>
+          <div class="size">
+            <a-tag>{{ item.resolutionDesc }}</a-tag>
+          </div>
+        </li>
+      </ul>
+      <a-empty v-else></a-empty>
+    </a-card>
+    <a-modal
+      v-model:visible="visiable"
+      title="复制模板"
+      :footer="false"
+      width="400px"
+    >
+      <div class="my-12">
+        <a-input
+          v-model="newTemplate.rename"
+          size="large"
+          placeholder="请输入模板名称"
+        ></a-input>
+        <a-button
+          size="large"
+          type="primary"
+          class="w-100 mt-12"
+          @click="submit"
+          :disabled="newTemplate.rename.length === 0"
+        >
+          确定
+        </a-button>
+      </div>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
   import { queryResolution } from '@/api/service/device/device';
   import { IResolution } from '@/api/service/resolution/resolution';
-  import { listTemplate } from '@/api/service/template/template';
+  import { copyTemplate, listMarket } from '@/api/service/template/template';
   import { ITemplate } from '@/api/service/template/types';
-  import { SelectOptionData } from '@arco-design/web-vue';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { Message, SelectOptionData } from '@arco-design/web-vue';
   import { ref, onMounted } from 'vue';
 
   const loading = ref(true);
 
-  /* 当前的已选择的尺寸 */
-  const resolution = ref<string>('');
+  const visiable = ref(false);
 
+  const newTemplate = ref({
+    copyList: [''],
+    rename: '',
+  });
+  const market = ref();
+  const query = ref<IQueryParams>({
+    pageSize: 30,
+    pageNum: 1,
+    templateName: '',
+    resolutionId: '',
+    total: 0,
+  });
   const cardList = ref<ITemplate[]>([]);
   /* 分辨率列表 */
   const resolutionList = ref<SelectOptionData[]>([]);
@@ -92,26 +144,40 @@
     }));
   };
   const getList = async () => {
-    const { rows } = await listTemplate({
-      pageSize: 100,
+    const { rows, total } = await listMarket({
+      ...query.value,
     });
     loading.value = false;
     cardList.value = rows;
+    query.value.total = total;
   };
   /* 选择尺寸 */
   const selectResolution = (value: string | any) => {
-    resolution.value = value;
-
+    query.value.resolutionId = value;
     getList();
   };
   const clearResolution = () => {
-    resolution.value = '';
+    query.value.resolutionId = '';
     getList();
   };
   onMounted(async () => {
     await getList();
     getResolution();
   });
+  const submit = async () => {
+    const { code, msg } = await copyTemplate(newTemplate.value);
+    if (code === 200) {
+      Message.success(msg);
+      visiable.value=false
+      newTemplate.value.rename=""
+    } else {
+      Message.warning(msg);
+    }
+  };
+  const copy = (id: string) => {
+    visiable.value = true;
+    newTemplate.value.copyList = [id];
+  };
 </script>
 
 <style lang="scss" scoped>

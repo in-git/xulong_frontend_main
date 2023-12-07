@@ -8,6 +8,11 @@ export const columns: Array<TableColumnData> = [
     width: 50,
   },
   {
+    title: 'id',
+    dataIndex: 'templateId',
+    slotName: 'templateId',
+  },
+  {
     title: '模板名称',
     dataIndex: 'templateName',
   },

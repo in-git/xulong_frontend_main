@@ -109,6 +109,14 @@
             <icon-share-alt style="color: green" />
           </template>
         </template>
+        <template #templateId="{ record }">
+          <a-tooltip :content="record.templateId">
+            <div class="flex align-center" @click="copyText(record.templateId)">
+              <div>{{ record.templateId.slice(10, 18) }}... </div>
+              <IconCopy></IconCopy>
+            </div>
+          </a-tooltip>
+        </template>
       </a-table>
     </a-card>
 
@@ -219,6 +227,7 @@
   // eslint-disable-next-line import/no-cycle
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
+  import { copyText } from '@/utils/utils';
   import InDelete from '../../components/InDelete.vue';
   import {
     form,
@@ -233,7 +242,7 @@
   const router = useRouter();
   const t = translate('模板模块');
   const tc = translate('公共模块');
-  const query = ref<IQueryParams>({
+  const queryObject: IQueryParams = {
     pageSize: 20,
     pageNum: 1,
     templateName: '',
@@ -242,6 +251,9 @@
     orderByColumn: 'template_id',
     isAsc: 'desc',
     scope: '3',
+  };
+  const query = ref<IQueryParams>({
+    ...queryObject,
   });
 
   const tableData = ref();
@@ -250,7 +262,6 @@
   const watchColumn = useTranslateTable('模板模块', columns);
   const ratioList = ref<Array<SelectOptionData>>([]);
   const getTemplateOptions = async (id: string) => {
-    //
     if (form.value.templateId) {
       const { data } = await refOptions(id);
       refTemplateOptions.value = data;
@@ -368,10 +379,13 @@
   };
 
   const copy = async (id: string) => {
-    await copyTemplate([id]);
     Message.success('复制成功');
+    copyTemplate({
+      copyList: [id],
+      rename: '',
+    });
   };
-  resetForm();
+
   const pageSizeChange = (size: number) => {
     query.value.pageSize = size;
     getList();
@@ -382,13 +396,7 @@
    * */
   const resetQuery = () => {
     query.value = {
-      pageSize: 10,
-      pageNum: 1,
-      templateName: '',
-      resolutionId: '',
-      total: 0,
-      orderByColumn: 'template_id',
-      isAsc: 'desc',
+      ...queryObject,
     };
     getList();
   };

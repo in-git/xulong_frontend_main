@@ -26,7 +26,6 @@
 
 <script setup lang="ts">
   import { previewTpl } from '@/api/service/template/template';
-  import { shapeList } from '@/data/bus/shapes';
   import { stageConfig } from '@/data/bus/stage';
   import { onMounted, ref } from 'vue';
   import { listGoods } from '@/api/service/goods/goods';
@@ -57,7 +56,7 @@
     config.goodsId = item.goodsId;
     previewTpl({
       stage: config,
-      templateList: shapeList.value,
+      templateList: [],
     }).then((res) => {
       previewImageSrc.value = res.data;
     });

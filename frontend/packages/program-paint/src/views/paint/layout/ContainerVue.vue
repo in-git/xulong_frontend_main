@@ -41,7 +41,7 @@
   import { onMounted, onUnmounted, ref, watch } from 'vue';
   import { getTheme } from '@/store/modules/system/system.utils';
   import { getTemplate } from '@/api/service/template/template';
-  import { dragBoxConfig, selectSet, shapeList } from '@/data/bus/shapes';
+  import { dragBoxConfig, selectSet } from '@/data/bus/shapes';
   import {
     stageConfig,
     setStageSize,
@@ -67,12 +67,12 @@
   const left = ref(0.2);
   const right = ref(0.7);
   const router = useRoute();
-
+  const { Delete } = useMagicKeys();
   const showTemplateConfig = ref(false);
 
   /* 给字段打补丁，如果缺少某个字段，则加上 */
   const patchField = (templateList: IShapeProps) => {
-    shapeList.value = templateList.map((e: any) => {
+    currentStage.value.components = templateList.map((e: any) => {
       /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
       if (e.type === 'd-text') {
         const object: any = new DynamicText();
@@ -100,9 +100,11 @@
         directions[0].split(stage.w, stage.h);
         stage.alias = 'a';
         stage.components = templateList;
-        stageConfig.value.subs = [stage];
-        currentStage.value = stage;
       }
+      stageConfig.value.subs = [stage];
+      currentStage.value = stage;
+      console.log(stage);
+
       patchField(templateList);
       const tempConfig: any = stageConfig.value;
 
@@ -118,7 +120,7 @@
       setChildCenter();
     } else {
       // /* 加载本地模板 */
-      shapeList.value = [];
+      currentStage.value.components = [];
       // stageConfig.value.id = "";
       resetStage();
       if (resolutionlist.value.length === 0) return;
@@ -134,32 +136,35 @@
     window.oncontextmenu = (e) => {
       e.preventDefault();
     };
+
     initNickname();
     /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
     await loadResolution();
     loadTemplate();
     const theme = getTheme();
     document.body.setAttribute('arco-theme', theme.value || 'dark');
-    const { Delete } = useMagicKeys();
-
-    watch(Delete, (v) => {
-      if (v) {
-        shapeList.value = shapeList.value.filter((e) => {
-          return !selectSet.value.has(e.id);
-        });
-        dragBoxConfig.value.show = false;
-      }
-    });
-
-    /*  */
   });
   onUnmounted(() => {
     window.oncontextmenu = null;
+    currentStage.value.components = [];
   });
+
   // if (storeToRefs(systemStore()).showTips.value) {
   //   showNotepad("快捷键提示", tips);
   //   toggleTips(false);
   // }
+
+  watch(Delete, (v) => {
+    if (v) {
+      console.log(v);
+      currentStage.value.components = currentStage.value.components.filter(
+        (e) => {
+          return !selectSet.value.has(e.id);
+        }
+      );
+      dragBoxConfig.value.show = false;
+    }
+  });
 </script>
 
 <style lang="scss" scoped>

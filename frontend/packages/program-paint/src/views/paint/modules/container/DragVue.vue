@@ -8,7 +8,6 @@
       v-show="
         stageConfig.showSize &&
         !dragBoxConfig.show &&
-        shapeList.length !== 0
       "
     /> -->
     <DynoItem
@@ -58,7 +57,8 @@
         data-shape="rect"
         data-contextmenu
         :style="componentStyle(item)"
-      ></div>
+      >
+      </div>
       <!-- 视频类型 -->
       <div
         v-if="item.type === 'video'"
@@ -73,6 +73,7 @@
           :width="item.w"
           :height="item.h"
           :src="item.src"
+          :controls="true"
         >
           <source :key="item.src" />
         </video>

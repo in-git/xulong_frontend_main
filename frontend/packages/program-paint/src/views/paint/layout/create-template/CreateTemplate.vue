@@ -68,6 +68,7 @@
 
 <script setup lang="ts">
   import {
+    currentStage,
     propMode,
     setGhostHandle,
     setPerfectScale,
@@ -78,7 +79,6 @@
   import { resolutionlist } from '@/views/paint/layout/init';
   import { ref, watch, onMounted, CSSProperties, h } from 'vue';
   import translate from '@/hook/useTranslate';
-  import { shapeList } from '@/data/bus/shapes';
   import { IResolution } from '@/api/service/resolution/resolution';
   import { IDirection, splitScreen, directions } from './create-template';
 
@@ -97,7 +97,7 @@
   }>();
 
   const selectResolution = (id: string) => {
-    shapeList.value = [];
+    currentStage.value.components = [];
     propMode.value = true;
 
     stageConfig.value.resolutionId = id;

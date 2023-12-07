@@ -10,7 +10,7 @@ import { DynamicText, TextShape } from '@/types/TextShape';
 import { DImageShape, ImageShape } from '@/types/ImageShape';
 import { RectShape } from '@/types/RectShape';
 import { addShape, getMaxIndex } from './shape.actions';
-import { currentStage, stageConfig } from '../../data/bus/stage';
+import { currentStage } from '../../data/bus/stage';
 
 import { VideoShape } from '../../types/VideoShape';
 

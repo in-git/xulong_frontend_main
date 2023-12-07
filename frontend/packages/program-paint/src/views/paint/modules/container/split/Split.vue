@@ -2,8 +2,8 @@
   <div class="split">
     <ul class="flex gc-4">
       <li
-        v-for="item in stageConfig.subs"
-        :key="item.id"
+        v-for="(item, key) in stageConfig.subs"
+        :key="key"
         class="flex-s flex"
         :class="{ active: item.alias === currentStage.alias }"
         @click="selectItem(item)"
@@ -15,11 +15,13 @@
 </template>
 
 <script setup lang="ts">
-  import { currentStage, stageConfig } from '@/data/bus/stage';
+  import { currentStage, stageConfig, updateStage } from '@/data/bus/stage';
   import { IStage } from '@/interface/shape/IStage';
 
   const selectItem = (item: IStage) => {
+    currentStage.value.subs = [];
     currentStage.value = item;
+    updateStage.value += 1;
   };
 </script>
 
@@ -28,6 +30,8 @@
     position: absolute;
     left: 0;
     top: 0;
+    z-index: 100;
+
     ul {
       padding: 8px;
 
@@ -38,6 +42,7 @@
         background-color: #eee;
         cursor: pointer;
       }
+
       .active {
         border: 1px solid var(--primary);
       }

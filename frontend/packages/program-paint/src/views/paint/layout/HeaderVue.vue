@@ -84,7 +84,6 @@
   import { stageConfig } from '@/data/bus/stage';
   import { nanoid } from 'nanoid';
   import { useRouter } from 'vue-router';
-  import { shapeList } from '@/data/bus/shapes';
   import translate from '@/hook/useTranslate';
   import { ref } from 'vue';
   import { getBoundCount } from '@/api/service/template/template';
@@ -97,17 +96,10 @@
   const tc = translate('公共模块');
   const router = useRouter();
   const clear = () => {
-    shapeList.value = [];
     router.back();
   };
   const exportJson = () => {
-    downloadText(
-      JSON.stringify({
-        stage: stageConfig.value,
-        shapeList: shapeList.value,
-      }),
-      'json.json'
-    );
+    downloadText(JSON.stringify(stageConfig.value), 'json.json');
   };
   const randomName = () => {
     stageConfig.value.id = '';

@@ -7,7 +7,6 @@ import { IStage } from '@/interface/shape/IStage';
 import { IShapeProps } from '@/interface/shape/IShape';
 import http from '../../config/http';
 import { ITemplate, TemplateStatistics } from './types';
-import { Tag } from '../priceTag/types';
 
 // 查询模板管理列表
 export function listTemplate(
@@ -20,6 +19,14 @@ export function listTemplate(
   });
 }
 
+// 查询模板管理列表
+export function listMarket(query?: IQueryParams) {
+  return http.request({
+    url: '/template/template/market',
+    method: 'get',
+    params: query,
+  });
+}
 // 查询模板管理列表
 export function previewTpl(data: any) {
   return http.request({
@@ -78,11 +85,15 @@ export function delTemplate(id: Array<string>): Promise<IResponse<any>> {
     method: 'delete',
   });
 }
-export function copyTemplate(ids: string[]): Promise<IResponse<any>> {
+type CopyTemplate = {
+  copyList: string[],
+  rename: string
+}
+export function copyTemplate(data: CopyTemplate): Promise<IResponse<any>> {
   return http.request({
     url: `/template/template/copy`,
     method: 'post',
-    data: ids,
+    data,
   });
 }
 export function refOptions(id: string): Promise<IResponse<any>> {

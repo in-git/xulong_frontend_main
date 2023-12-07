@@ -2,8 +2,8 @@
   <div class="sidebar-layers">
     <ul>
       <li
-        v-for="item in comList"
-        :key="item.id"
+        v-for="(item, key) in comList"
+        :key="key"
         class="flex justify-between px-16 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
@@ -35,8 +35,9 @@
     moveUp,
     toggleById,
   } from '@/store/events/shape.actions';
-  import { addIdInSet, selectSet, shapeList } from '@/data/bus/shapes';
+  import { addIdInSet, selectSet } from '@/data/bus/shapes';
   import { computed } from 'vue';
+  import { currentStage } from '@/data/bus/stage';
   /* 从外部引入  */
 
   /**
@@ -49,7 +50,7 @@
   };
 
   const comList = computed(() => {
-    return shapeList.value;
+    return currentStage.value.components;
   });
 </script>
 
