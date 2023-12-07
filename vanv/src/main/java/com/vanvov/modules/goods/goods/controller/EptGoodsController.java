@@ -72,6 +72,7 @@ public class EptGoodsController {
     /**
      * 查询所有商品
      */
+    @Disable
     @ApiOperation("查询商品字段")
     @PreAuthorize("hasAuthority('goods:goods:query')")
     @GetMapping("/query")
@@ -85,6 +86,7 @@ public class EptGoodsController {
     /**
      * 查询商品
      */
+    @Disable
     @ApiOperation("查询商品")
     @ResourceURL
     @PreAuthorize("hasPermission(#baseReq,'goods:goods:list,goods:goods:query')")

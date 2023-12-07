@@ -342,6 +342,14 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @ColumnWidth(25)
     private Date updateTime;
 
+    /**
+     * 禁止编辑
+     */
+    @Disable
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean disable;
+
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long lastUpdate;

@@ -10,6 +10,7 @@ import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.TimeZone;
@@ -94,10 +95,18 @@ public class SuccessHandlerAspect {
         boolean URI = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(ResourceURL.class);
         // 时区转换
         boolean timezone = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(TimeZone.class);
-        if (!records.isEmpty() && (URI || timezone)) {
+        // 禁用编辑
+        boolean disable = ((MethodSignature) jp.getSignature()).getMethod().isAnnotationPresent(Disable.class);
+        if (!records.isEmpty() && (URI || timezone || disable)) {
+            // 用户信息
+            LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(request);
+            Long deptId = loginUser.getUser().getDeptId();
+            Field[] array = Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> "deptId".equals(t.getName())).peek(t -> t.setAccessible(true)).toArray(Field[]::new);
+            Field dField = array.length > 0 ? array[0] : null;
 
             Field[] fields = URI ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(ResourceURL.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
             Field[] timezones = timezone ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(TimeZone.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
+            Field[] disables = disable ? Arrays.stream(records.get(0).getClass().getDeclaredFields()).filter(t -> t.isAnnotationPresent(Disable.class)).peek(t -> t.setAccessible(true)).toArray(Field[]::new) : new Field[0];
 
             // 时区
             String timeZone = request.getHeader("Timezone");
@@ -113,14 +122,22 @@ public class SuccessHandlerAspect {
                         field.set(record, StrUtils.preUrlReplace(baseUrl, string));
                     }
                 }
+
                 for (Field field : timezones) {
                     if (null == field.get(record)) continue;
                     LocalDateTime dateTime = DateTimeUtils.dateToDateTime((Date) field.get(record));
                     LocalDateTime time = DateTimeUtils.browseTime(dateTime, zoneId);
                     field.set(record, DateTimeUtils.dateTimeToDate(time));
                 }
+
+                for (Field field : disables) {
+                    if (null == field.get(record)) continue;
+                    if (dField == null) continue;
+                    field.set(record, !(deptId.equals(dField.get(record))));
+                }
             }
         }
+
         map.put("rows", records);
         // 执行结束
         log.info("查询总耗时: {} ms", (System.currentTimeMillis() - start));

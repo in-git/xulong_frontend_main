@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 /**
  * @author HuangYongLang
  * @version 1.0
@@ -81,6 +83,10 @@ public class EptCanvas {
     @JSONField(name = "goodsId")
     @JsonProperty("goodsId")
     private Long goodsId;
+
+    @JSONField(name = "subs")
+    @JsonProperty("subs")
+    List<EptTemplateSubs> subs;
 
     @Deprecated
     public String getResolutionId() {

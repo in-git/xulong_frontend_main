@@ -3,6 +3,7 @@ package com.vanvov.modules.goods.field.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -48,6 +49,7 @@ public class EptGoodsFieldController {
     /**
      * 查询所有字段
      */
+    @Disable
     @ApiOperation("查询商品字段")
     @PreAuthorize("hasAuthority('goods:field:query')")
     @GetMapping("/query")
@@ -58,6 +60,7 @@ public class EptGoodsFieldController {
     /**
      * 查询商品字段
      */
+    @Disable
     @ApiOperation("查询商品字段")
     @PreAuthorize("hasAuthority('goods:field:list')")
     @GetMapping("/list")

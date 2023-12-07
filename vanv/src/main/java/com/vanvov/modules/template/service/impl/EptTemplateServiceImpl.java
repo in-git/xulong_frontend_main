@@ -26,6 +26,7 @@ import com.vanvov.modules.template.domain.EptTemplateRef;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
@@ -183,17 +184,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     }
 
     @Override
-    public IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo) {
-        vo.setDeptId(vo.getDeptId() == null ? 0L : vo.getDeptId());
-        IPage<EptTemplateVo> page = new Page<>();
-        page.setCurrent(1);
-        page.setSize(Short.MAX_VALUE);
-        IPage<EptTemplateVo> iPage = baseMapper.mListPage(page, vo);
-        return iPage == null ? page : iPage;
-    }
-
-    @Override
-    public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId) {
+    public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId, String rename) {
         int count = 0;
         if (!templates.isEmpty()) {
             for (EptTemplate eptTemplate : templates) {
@@ -210,7 +201,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setTemplateId(tid);
                 template.setDeptId(deptId);
                 template.setScale(canvas.getScale());
-                template.setTemplateName(canvas.getName());
+                template.setTemplateName(rename == null ? canvas.getName() : (count > 0 ? (rename + "_" + count) : rename));
                 template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
                 template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
@@ -230,12 +221,13 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
     @GenParamValue
     @Override
-    public int copyTemplate(EptTemplateVo vo, Serializable... id) {
-        if (id == null || id.length == 0) return 0;
+    public int copyTemplate(EptTemplateCopyVo vo) {
+        if (vo == null || vo.getCopyList() == null || vo.getCopyList().isEmpty()) return 0;
+        Set<Long> copyList = new HashSet<>(vo.getCopyList());
         // 查询共享模版
-        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId)).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id)).list();
+        List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId)).eq(copyList.size() == 1, EptTemplate::getTemplateId, copyList.iterator().next()).in(copyList.size() > 1, EptTemplate::getTemplateId, copyList).list();
 
-        return invokeCopyTemplate(templates, vo.getDeptId());
+        return invokeCopyTemplate(templates, vo.getDeptId(), vo.getRename());
     }
 
     @Override

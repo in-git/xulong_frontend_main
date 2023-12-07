@@ -138,6 +138,13 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String storeName;
 
     /**
+     * 禁止编辑
+     */
+    @Disable
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean disable;
+    /**
      * 关联模版
      */
     @ExcelIgnore

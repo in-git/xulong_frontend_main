@@ -2,6 +2,7 @@ package com.vanvov.modules.goods.category.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
 import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
@@ -35,6 +36,7 @@ public class EptGoodsCategoryController {
     /**
      * 查询所有字段
      */
+    @Disable
     @ApiOperation("查询商品类别")
     @GetMapping("/query")
     public Object query(EptGoodsCategoryVo param) {
@@ -45,6 +47,7 @@ public class EptGoodsCategoryController {
     /**
      * 查询商品类别
      */
+    @Disable
     @ApiOperation("查询商品类别")
     @GetMapping("/list")
     public Object list(EptGoodsCategoryVo param) {

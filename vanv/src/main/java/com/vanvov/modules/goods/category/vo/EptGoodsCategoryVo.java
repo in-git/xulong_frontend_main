@@ -1,6 +1,8 @@
 package com.vanvov.modules.goods.category.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -78,4 +80,12 @@ public class EptGoodsCategoryVo extends PramsVo implements Serializable {
      */
     @ExcelIgnore
     private Date updateTime;
+
+    /**
+     * 禁止编辑
+     */
+    @Disable
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean disable;
 }

@@ -570,6 +570,26 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
+     * @param jo   模版数据
+     * @param func 回调
+     */
+    @Override
+    public <T> T multi(EptTemplateJson jo, Function<BufferedImage, T> func) {
+        // 画布
+        if (jo.getStage() == null) {
+            throw new CustomI18nException("template.config.empty");
+        }
+        // 转换、拼凑、合并
+        // 单屏
+        if (jo.getAttributes().isEmpty()) {
+
+        }
+        // 多屏
+
+        return null;
+    }
+
+    /**
      * @param jo        模版
      * @param tags      价签
      * @param configure 渲染配置

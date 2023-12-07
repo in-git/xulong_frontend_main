@@ -92,6 +92,14 @@ public interface IModuleService {
     <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
 
     /**
+     * 模版渲染
+     *
+     * @param jo   模版数据
+     * @param func 回调
+     */
+    <T> T multi(EptTemplateJson jo, Function<BufferedImage, T> func);
+
+    /**
      * @param configure 渲染配置
      * @param column    查询列
      * @param val       ID

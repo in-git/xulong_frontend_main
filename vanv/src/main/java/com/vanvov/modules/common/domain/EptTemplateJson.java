@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -25,4 +26,8 @@ public class EptTemplateJson {
      */
     @JsonProperty("stage")
     private EptCanvas stage;
+
+    public List<EptAttribute> getAttributes() {
+        return stage.getSubs() == null || stage.getSubs().isEmpty() ? attributes : Collections.emptyList();
+    }
 }

@@ -10,6 +10,7 @@ import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.framework.web.service.TokenService;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -25,6 +26,7 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -69,6 +71,7 @@ public class EptTemplateController {
     /**
      * 查询模版
      */
+    @Disable
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/query")
     public Object query(EptTemplateVo param) {
@@ -99,6 +102,7 @@ public class EptTemplateController {
     /**
      * 查询模版
      */
+    @Disable
     @ApiOperation("查询模版")
     @ResourceURL
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
@@ -308,21 +312,11 @@ public class EptTemplateController {
         }).collect(Collectors.toList());
     }
 
-
-    @GenParamValue
-    @SuccessHandle
-    @ApiOperation("复制列表")
-    @PreAuthorize("hasAuthority('template:template:list')")
-    @GetMapping("copyList")
-    public Object cTemplateList(EptTemplateVo param) {
-        return iEptTemplateService.copyTemplateList(param);
-    }
-
     @SuccessHandle
     @ApiOperation("复制模版")
     @PreAuthorize("hasAuthority('template:template:edit')")
     @PostMapping("copy")
-    public Object copyTemplate(@RequestBody List<String> templateIds) {
-        return iEptTemplateService.copyTemplate(new EptTemplateVo(), templateIds.toArray(String[]::new));
+    public Object copyTemplate(@RequestBody EptTemplateCopyVo vo) {
+        return iEptTemplateService.copyTemplate(vo);
     }
 }

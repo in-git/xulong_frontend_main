@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 
 import java.io.Serializable;
@@ -33,24 +34,18 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
     EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately);
 
     /**
-     * @param vo 查询条件
-     */
-    IPage<EptTemplateVo> copyTemplateList(EptTemplateVo vo);
-
-    /**
      * 执行拷贝并创建预览
      *
      * @param list   模板列表
      * @param deptId 拷贝到目标门店ID
+     * @param rename 重命名
      */
-    int invokeCopyTemplate(List<EptTemplate> list, Long deptId);
+    int invokeCopyTemplate(List<EptTemplate> list, Long deptId, String rename);
 
     /**
      * 拷贝模版
-     *
-     * @param id 待拷贝模版ID集合
      */
-    int copyTemplate(EptTemplateVo vo, Serializable... id);
+    int copyTemplate(EptTemplateCopyVo vo);
 
     /**
      * 获取关联模版

@@ -2,6 +2,7 @@ package com.vanvov.modules.goods.field.vo;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
@@ -66,6 +67,14 @@ public class EptGoodsFieldVo extends PramsVo implements Serializable {
      * 备注
      */
     private String remark;
+
+    /**
+     * 禁止编辑
+     */
+    @Disable
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean disable;
 
     @ExcelIgnore
     private Long deptId;
