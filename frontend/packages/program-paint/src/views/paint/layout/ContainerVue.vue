@@ -96,18 +96,22 @@
 
       const { templateName } = templateInfo.data;
       const { templateList, stage } = JSON.parse(templateData);
+      console.log(stage.version);
+      
       if (!stage.version) {
         directions[0].split(stage.w, stage.h);
         stage.alias = 'a';
         stage.components = templateList;
+      } else {
+        // eslint-disable-next-line prefer-destructuring
+        currentStage.value = stage.subs[0];
+        console.log(currentStage.value.components);
+        
       }
-      stageConfig.value.subs = [stage];
-      currentStage.value = stage;
-      console.log(stage);
 
+      stageConfig.value.subs = [stage];
       patchField(templateList);
       const tempConfig: any = stageConfig.value;
-
       // eslint-disable-next-line no-restricted-syntax
       for (const key in tempConfig) {
         // eslint-disable-next-line no-prototype-builtins
@@ -148,11 +152,6 @@
     window.oncontextmenu = null;
     currentStage.value.components = [];
   });
-
-  // if (storeToRefs(systemStore()).showTips.value) {
-  //   showNotepad("快捷键提示", tips);
-  //   toggleTips(false);
-  // }
 
   watch(Delete, (v) => {
     if (v) {

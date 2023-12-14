@@ -52,7 +52,7 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': 0,
     '@typescript-eslint/no-empty-function': 1,
     '@typescript-eslint/no-explicit-any': 0,
-    'vue/no-template-shadow':'off',
+    // 'vue/no-template-shadow':'off',
     'import/extensions': [
       2,
       'ignorePackages',
