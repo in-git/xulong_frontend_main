@@ -54,6 +54,7 @@
   import { DynamicText } from '@/types/TextShape';
   import { IShapeProps } from '@/interface/shape/IShape';
   import { useMagicKeys } from '@vueuse/core';
+  import { IStage } from '@/interface/shape/IStage';
   import CreateTemplate from './create-template/CreateTemplate.vue';
   import { initNickname, loadResolution, resolutionlist } from './init';
   import { showPreview, onDrop, cancelEvent } from './bus';
@@ -92,25 +93,28 @@
     /* 如果存在模板就加载模板，否则加载本地模板 */
     if (id) {
       const templateInfo = await getTemplate(id);
-      const { templateData } = templateInfo.data;
 
-      const { templateName } = templateInfo.data;
-      const { templateList, stage } = JSON.parse(templateData);
-      console.log(stage.version);
-      
+      const { templateData, templateName } = templateInfo.data;
+
+      const { stage } = JSON.parse(templateData);
+
       if (!stage.version) {
         directions[0].split(stage.w, stage.h);
         stage.alias = 'a';
-        stage.components = templateList;
+        // stage.components = templateList;
       } else {
         // eslint-disable-next-line prefer-destructuring
-        currentStage.value = stage.subs[0];
-        console.log(currentStage.value.components);
-        
+        stage.subs.forEach((m: IStage) => {
+          if (m.alias === 'a') {
+            currentStage.value = m;
+          }
+        });
       }
 
       stageConfig.value.subs = [stage];
-      patchField(templateList);
+
+      // patchField(currentStage.value.components[0]);
+
       const tempConfig: any = stageConfig.value;
       // eslint-disable-next-line no-restricted-syntax
       for (const key in tempConfig) {
