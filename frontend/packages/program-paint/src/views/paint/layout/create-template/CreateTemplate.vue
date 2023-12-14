@@ -19,7 +19,7 @@
               :class="{ active: item.value === stageConfig.deviceColor }"
               @click="selectColor(item.value)"
             >
-              {{ item.title }}
+              {{ item.label }}
             </li>
           </ul>
           <a-divider></a-divider>

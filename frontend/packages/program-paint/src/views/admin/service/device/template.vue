@@ -39,7 +39,6 @@
             @click="selectItem(item)"
           >
             <a-image
-              alt="图片缺失"
               :src="item.imgSrc"
               width="100%"
               height="100px"
@@ -63,7 +62,7 @@
   import { onMounted, onUpdated, ref, watch } from 'vue';
   import { clickTplPreviewWithGoods } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
-  import { form } from './form';
+  import { form, goodsList } from './form';
 
   const t = translate('绑定下发');
   const templateList = ref<Array<ITemplate>>([]);
@@ -108,6 +107,9 @@
 
   const selectItem = async (item: ITemplate) => {
     form.value.templateId = item.templateId;
+    if (item.goodsList) {
+      goodsList.value = item.goodsList
+    }
 
     // if (!form.value.goodsId) {
     //   Message.info(t.value["请选择商品"]);
@@ -120,8 +122,8 @@
       form.value.imgSrc = res.data;
     });
   };
-
-  watch(form, () => {
+  onMounted(() => {
+    query.value.pageNum = 1;
     query.value.resolutionId = form.value.resolutionId ?? '';
     query.value.templateName = '';
     getList();

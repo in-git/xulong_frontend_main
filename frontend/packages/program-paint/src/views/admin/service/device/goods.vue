@@ -3,9 +3,10 @@
     <a-card :title="t['商品列表']" :loading="loading">
       <div class="flex gc-8 align-center">
         <span>选择屏幕</span>
-        <a-radio-group type="button">
-          <a-radio value="a">A</a-radio>
-          <a-radio value="b">B</a-radio>
+        <a-radio-group v-model="currentScreen" type="button">
+          <a-radio v-for="(item, key) in goodsList" :key="key" :value="item.label">
+            {{ item.label }}
+          </a-radio>
         </a-radio-group>
       </div>
       <a-divider />
@@ -60,19 +61,29 @@
   import { clickTplPreviewWithGoods } from '@/api/service/device/device';
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
-  import { form } from './form';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { useCloned } from '@vueuse/core';
+  import { form, goodsList } from './form';
 
   const router = useRouter();
+
+  const currentScreen = ref('a');
+
   const loading = ref(true);
   const t = translate('绑定下发');
-  const query = ref({
+
+  const queryObject: IQueryParams = {
     pageNum: 1,
     pageSize: 20,
     total: 0,
     orderByColumn: 'goods_id',
     goodsName: '',
     isAsc: 'desc',
+  };
+  const query = ref({
+    ...queryObject,
   });
+
   const columns: Array<TableColumnData> = [
     { title: '商品名称', dataIndex: 'goodsName' },
     { title: '零售价', dataIndex: 'retailPrice' },
@@ -90,6 +101,11 @@
   const selectGoods = (item: Goods) => {
     selectedKeys.value = [];
     form.value.goodsId = item.goodsId;
+    goodsList.value.forEach((e) => {
+      if (e.label === currentScreen.value) {
+        e.value = item.goodsId;
+      }
+    });
     selectedKeys.value.push(item.goodsId);
     clickTplPreviewWithGoods({
       goodsId: form.value.goodsId,
@@ -117,6 +133,7 @@
   watch(form, () => {
     query.value.goodsName = '';
     getList();
+    console.log(form.value);
   });
 
   const editGoods = () => {

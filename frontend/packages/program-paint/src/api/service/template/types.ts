@@ -30,6 +30,7 @@ export interface ITemplate {
   templateList: Array<any>;
   /* 是否是主模板 */
   major: EMAJOR;
+  goodsList?: any[]
 }
 export type TemplateStatistics = {
   desc: string;

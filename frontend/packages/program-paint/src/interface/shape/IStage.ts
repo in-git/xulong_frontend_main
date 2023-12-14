@@ -10,9 +10,9 @@ import { IShapeProps } from './IShape';
 
 // eslint-disable-next-line no-shadow
 export enum IDeviceColor {
-  BW = '黑白',
-  BWR = '黑白红',
-  WR = '白红',
+  BW = '0',
+  BWR = '1',
+  BWY = '2',
 }
 /* 颜色合集 */
 // eslint-disable-next-line no-shadow

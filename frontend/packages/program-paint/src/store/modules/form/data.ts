@@ -30,7 +30,7 @@ export const tableConfigData = {
     /* 简单模式 */
     simple: true,
   },
-  height: 690,
+  height: 720,
   pagePosition: 'bottom' as any,
 };
 

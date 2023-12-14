@@ -1,7 +1,6 @@
 import { Tag } from '@/api/service/priceTag/types';
 import { ref } from 'vue';
 
-// eslint-disable-next-line import/prefer-default-export
 export const form = ref<Partial<Tag>>({
   tagId: '',
   tagCode: '',
@@ -32,4 +31,16 @@ export const form = ref<Partial<Tag>>({
   resolutionDesc: '',
   resolutionWidth: 0,
   resolutionHeight: 0,
+  alias: "a"
 });
+
+type KV = {
+  label: string,
+  value: string
+}
+export const goodsList = ref<KV[]>([
+  {
+    label: "a",
+    value: ""
+  }
+])

@@ -156,12 +156,12 @@
           </div>
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gc-4 justify-between">
             <a-button @click="editItem(record)">
               {{ tc['编辑'] }}
             </a-button>
 
-            <InDelete @ok="delByIds(record.goodsId)" v-if="record.disable">
+            <InDelete v-if="!record.disable" @ok="delByIds(record.goodsId)">
               {{ tc['删除'] }}
             </InDelete>
           </div>
@@ -184,7 +184,7 @@
       :title="tc['操作']"
       :mask-closable="false"
       width="740px"
-      :footer="form.disable"
+      :footer="!form.disable"
       :body-style="{ height: '600px' }"
     >
       <a-tabs default-active-key="1" size="medium">
@@ -195,7 +195,7 @@
           <extends-form />
         </a-tab-pane>
       </a-tabs>
-      <template #footer v-if="form.disable">
+      <template v-if="!form.disable" #footer>
         <a-button @click="submit">{{ t['保存'] }}</a-button>
       </template>
     </a-modal>
@@ -258,7 +258,6 @@
     keyword: '',
     // If you need to go through another query, just create a new field here
     // These fields must come from the "./columns" file
-    /* Exmaple: */
     retailPrice: '',
     category: '',
     scope: '3',
@@ -401,6 +400,7 @@
       ...res.data,
       barCode: res.data.barCode,
     };
+    form.value.disable = item.disable;
     fileList.value.push(form.value.goodsPhoto);
   };
   /**

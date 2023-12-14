@@ -63,7 +63,6 @@
                 v-model="lightConfig.color"
                 :options="lightColor"
                 :placeholder="t['颜色']"
-                :field-names="{ label: 'title' }"
               ></a-select>
             </div>
 

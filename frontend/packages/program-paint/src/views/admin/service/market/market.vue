@@ -47,10 +47,7 @@
         </div>
       </div>
     </a-card>
-    <a-card
-      :body-style="{ 'max-height': '760px', 'overflow': 'auto' }"
-      :loading="loading"
-    >
+    <a-card :loading="loading">
       <ul v-if="cardList.length > 0" class="list">
         <li
           v-for="item in cardList"
@@ -65,11 +62,7 @@
               <div class="title">{{ item.templateName }}</div>
             </div>
             <div class="copy">
-              <a-button
-                type="primary"
-               
-                @click="copy(item.templateId || '')"
-              >
+              <a-button type="primary" @click="copy(item.templateId || '')">
                 复制
               </a-button>
             </div>
@@ -98,8 +91,8 @@
           size="large"
           type="primary"
           class="w-100 mt-12"
-          @click="submit"
           :disabled="newTemplate.rename.length === 0"
+          @click="submit"
         >
           确定
         </a-button>
@@ -126,12 +119,14 @@
     rename: '',
   });
   const market = ref();
-  const query = ref<IQueryParams>({
+  const query = ref<Required<IQueryParams>>({
     pageSize: 30,
     pageNum: 1,
     templateName: '',
     resolutionId: '',
     total: 0,
+    isAsc: 'desc',
+    orderByColumn: 'create_time',
   });
   const cardList = ref<ITemplate[]>([]);
   /* 分辨率列表 */
@@ -148,7 +143,9 @@
       ...query.value,
     });
     loading.value = false;
-    cardList.value = rows;
+    rows.forEach((e: ITemplate) => {
+      cardList.value.push(e);
+    });
     query.value.total = total;
   };
   /* 选择尺寸 */
@@ -160,16 +157,35 @@
     query.value.resolutionId = '';
     getList();
   };
+  const scroll = () => {
+    const marketEl = market.value as HTMLElement;
+    marketEl.onscroll = () => {
+      if (
+        marketEl.scrollTop + marketEl.clientHeight ===
+        marketEl.scrollHeight
+      ) {
+        const maxPageNum = query.value.total / cardList.value.length;
+        if (query.value.pageNum >= maxPageNum) {
+          Message.warning('没有更多了');
+          return;
+        }
+        query.value.pageNum += 1;
+        getList();
+      }
+    };
+  };
   onMounted(async () => {
     await getList();
     getResolution();
+    scroll();
   });
+
   const submit = async () => {
     const { code, msg } = await copyTemplate(newTemplate.value);
     if (code === 200) {
       Message.success(msg);
-      visiable.value=false
-      newTemplate.value.rename=""
+      visiable.value = false;
+      newTemplate.value.rename = '';
     } else {
       Message.warning(msg);
     }

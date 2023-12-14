@@ -1,3 +1,7 @@
+.market {
+  overflow-y: auto;
+  height: calc(100vh - 84px);
+}
 ul.list {
   column-count: 5;
   column-gap: 16px;
@@ -59,8 +63,8 @@ ul.list {
   gap: 8px;
   grid-template-columns: repeat(4, 1fr);
 }
-.head{
+.head {
   position: sticky;
-  top: 64px;
   z-index: 10;
+  top: 0;
 }

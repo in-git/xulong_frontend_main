@@ -42,7 +42,7 @@
         </template>
         <template #color="{ record }">
           <a-tag>
-            {{ deviceColorList[record.color].title }}
+            {{ deviceColorList[record.color]?.label }}
           </a-tag>
         </template>
         <template #mode="{ record }">
@@ -195,8 +195,8 @@
   import { onMounted, ref } from 'vue';
   import { getResult } from '@/utils/form';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { filterBoolean } from '@/utils/utils';
   import { deviceColorList } from '@/data/system/selection';
+  import { IQueryParams } from '@/interface/http/IAxios';
   import { formModal, resetForm, rotateOptions, showModal } from './form';
   import columns from './columns';
   import InDelete from '../../components/InDelete.vue';
@@ -208,10 +208,12 @@
   const tableData = ref([] as Array<IResolution>);
   const watchColumn = useTranslateTable('尺寸管理', columns);
   const loading = ref(true);
-  const query = ref({
+  const query = ref<IQueryParams>({
     pageSize: 10,
     pageNum: 1,
     total: 0,
+    orderByColumn: 'create_time',
+    isAsc: 'asc',
   });
   function getList() {
     listResolution({

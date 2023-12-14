@@ -39,8 +39,9 @@ const formObject: Goods = {
   origin: '',
   model: '',
 
-  disable:true
+  disable:false
 };
+
 export const form = ref<Goods>({
   ...formObject,
 });
@@ -50,6 +51,7 @@ export const resetForm = () => {
     ...formObject,
   };
 };
+
 export const keywordOptions = [
   {
     label: t.value['商品名称'],
@@ -60,6 +62,7 @@ export const keywordOptions = [
     value: 'barCode',
   },
 ];
+
 export const orderOptions = [
   {
     label: t.value['会员价'],

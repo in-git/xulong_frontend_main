@@ -25,7 +25,7 @@ export function queryResolution(): Promise<ITableResponse<IResolution>> {
 }
 
 // 保存下发
-export function saveAndSend(data: Partial<Tag>) {
+export function saveAndSend(data: Partial<Tag> & { goodsList: any[] }) {
   return http.request({
     url: '/priceTag/priceTag/saveAndSend',
     method: 'put',

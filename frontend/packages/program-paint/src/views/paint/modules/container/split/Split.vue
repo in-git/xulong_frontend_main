@@ -1,11 +1,11 @@
 <template>
   <div class="split">
-    <ul class="flex gc-4">
+    <ul class="flex gc-4" :class="[`style-${stageConfig.split}`]">
       <li
         v-for="(item, key) in stageConfig.subs"
         :key="key"
         class="flex-s flex"
-        :class="{ active: item.alias === currentStage.alias }"
+        :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >
         {{ item.alias }}
@@ -31,21 +31,26 @@
     left: 0;
     top: 0;
     z-index: 100;
+    $hh: 48px;
 
     ul {
       padding: 8px;
+      display: grid;
 
       li {
-        width: 64px;
-        height: 64px;
+        width: $hh;
+        height: $hh;
         border-radius: 4px;
-        background-color: #eee;
+        background-color: #f8f8f8;
         cursor: pointer;
       }
 
       .active {
         border: 1px solid var(--primary);
       }
+    }
+    .style-1 {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

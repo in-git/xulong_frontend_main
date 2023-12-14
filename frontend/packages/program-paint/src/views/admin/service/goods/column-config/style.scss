@@ -6,6 +6,9 @@
   background-color: #1f1f1f21;
   width: 100%;
   z-index: 10;
+
+  vertical-align: auto;
+
   .head,
   .configured,
   .be-configured {
@@ -114,7 +117,7 @@
         }
       }
       li.active {
-        color:  var(--primary);
+        color: var(--primary);
         border: 1px solid rgb(139, 153, 231);
       }
       .column-title {

@@ -29,7 +29,7 @@
   import { saveAndSend } from '@/api/service/device/device';
   import { Message } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
-  import { form } from './form';
+  import { form, goodsList } from './form';
   import { stationList } from '../priceTag/form';
 
   const loading = ref(false);
@@ -63,6 +63,7 @@
         templateId,
         goodsId,
         stationId: stationId.value,
+        goodsList:goodsList.value
       }).then((res) => {
         if (res.code === 200) {
           Message.success(res.msg);

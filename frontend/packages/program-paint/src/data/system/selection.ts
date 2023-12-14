@@ -4,26 +4,24 @@ import { computed, ref } from 'vue';
 const tc = translate('公共模块');
 const t = translate('模板模块');
 /* 颜色列表 */
-export const colorList = computed(() => {
-  return [
-    {
-      title: tc.value['白色'],
-      value: 'white',
-    },
-    {
-      title: tc.value['黑色'],
-      value: 'black',
-    },
-    {
-      title: tc.value['红色'],
-      value: 'red',
-    },
-    {
-      title: tc.value['透明'],
-      value: 'transparent',
-    },
-  ];
-});
+export const colorList = [
+  {
+    label: tc.value['白色'],
+    value: 'white',
+  },
+  {
+    label: tc.value['黑色'],
+    value: 'black',
+  },
+  {
+    label: tc.value['红色'],
+    value: 'red',
+  },
+  {
+    label: tc.value['透明'],
+    value: 'transparent',
+  },
+];
 /* 闪灯颜色列表 */
 export const lightColor = computed(() => {
   return [
@@ -41,19 +39,20 @@ export const lightColor = computed(() => {
     },
   ];
 });
+
 /* 设备颜色列表 */
 export const deviceColorList = [
   {
-    title: tc.value['黑白'],
-    value: '黑白',
+    label: tc.value['黑白'],
+    value: '0',
   },
   {
-    title: tc.value['黑白红'],
-    value: '黑白红',
+    label: tc.value['黑白红'],
+    value: '1',
   },
   {
-    title: tc.value['黑白黄'],
-    value: '黑白黄',
+    label: tc.value['黑白黄'],
+    value: '2',
   },
 ];
 

@@ -255,7 +255,6 @@
           <a-select
             v-model="form.tagColor"
             :options="deviceColorList"
-            :field-names="{ label: 'title' }"
           ></a-select>
         </a-form-item>
 

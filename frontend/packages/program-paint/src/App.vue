@@ -1,11 +1,6 @@
 <template>
   <a-config-provider :locale="locale" size="mini">
     <RouterView />
-    <!-- <template #empty>
-        <div class="text-center w-100">
-          NULL
-        </div>
-      </template> -->
   </a-config-provider>
 </template>
 

@@ -4,7 +4,7 @@
       <div class="head flex justify-between">
         <div>列配置</div>
         <div>
-          <a-button  @click="close">
+          <a-button @click="close">
             <IconClose />
           </a-button>
         </div>
@@ -137,30 +137,35 @@
     });
   });
   const field = computed(() => {
-    return tableConfig.defaultField.map((e) => {
-      const staticFields = columns.value.find((m) => {
-        return m.dataIndex === e;
-      });
-      const dynamicFields = dynamicList.value.find((m) => {
-        return m.dataIndex === e;
-      });
-      const item = {
-        title: '',
-        sort: -1,
-        dataIndex: '',
-      };
-      if (staticFields) {
-        item.dataIndex = staticFields.dataIndex || '';
-        item.title = (staticFields.title as string) || '';
-        item.sort = 1;
-      } else if (dynamicFields) {
-        item.dataIndex = dynamicFields.dataIndex || '';
-        item.title = (dynamicFields.title as string) || '';
-        item.sort = 2;
-      }
+    return tableConfig.defaultField
+      .map((e) => {
+        const staticFields = columns.value.find((m) => {
+          return m.dataIndex === e;
+        });
+        const dynamicFields = dynamicList.value.find((m) => {
+          return m.dataIndex === e;
+        });
+        const item = {
+          title: '',
+          sort: -1,
+          dataIndex: '',
+        };
+        if (staticFields) {
+          item.dataIndex = staticFields.dataIndex || '';
+          item.title = (staticFields.title as string) || '';
+          item.sort = 1;
+        } else if (dynamicFields) {
+          item.dataIndex = dynamicFields.dataIndex || '';
+          item.title = (dynamicFields.title as string) || '';
+          item.sort = 2;
+        }
 
-      return item;
-    });
+        return item;
+      })
+      .filter((e) => {
+        if (e.title) return e;
+        return null
+      });
   });
 </script>
 
