@@ -114,6 +114,7 @@
 
     preview({
       goodsList: goodsList.value,
+      templateId: form.value.templateId,
     }).then((res) => {
       form.value.imgSrc = res.data;
     });
