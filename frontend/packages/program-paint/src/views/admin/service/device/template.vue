@@ -60,7 +60,7 @@
   import { listTemplate } from '@/api/service/template/template';
   import { EMAJOR, ITemplate } from '@/api/service/template/types';
   import { onMounted, onUpdated, ref, watch } from 'vue';
-  import { clickTplPreviewWithGoods } from '@/api/service/device/device';
+  import { preview } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
   import { form, goodsList } from './form';
 
@@ -115,7 +115,7 @@
     //   Message.info(t.value["请选择商品"]);
     //   return;
     // }
-    clickTplPreviewWithGoods({
+    preview({
       templateId: form.value.templateId,
       goodsId: form.value.goodsId,
     }).then((res) => {
