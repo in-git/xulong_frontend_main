@@ -5,14 +5,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
-
 /**
  * @author HuangYongLang
  * @version 1.0
  * @description
  * @date 2022/12/14
  */
+@Deprecated
 @NoArgsConstructor
 @Data
 public class EptCanvas {
@@ -58,11 +57,6 @@ public class EptCanvas {
     @JsonProperty("resolutionId")
     private String resolutionId;
 
-    @Deprecated
-    @JSONField(name = "templateResolution")
-    @JsonProperty("templateResolution")
-    private String templateResolution;
-
     /**
      * 设备颜色
      */
@@ -83,13 +77,4 @@ public class EptCanvas {
     @JSONField(name = "goodsId")
     @JsonProperty("goodsId")
     private Long goodsId;
-
-    @JSONField(name = "subs")
-    @JsonProperty("subs")
-    List<EptTemplateSubs> subs;
-
-    @Deprecated
-    public String getResolutionId() {
-        return resolutionId == null ? templateResolution : resolutionId;
-    }
 }

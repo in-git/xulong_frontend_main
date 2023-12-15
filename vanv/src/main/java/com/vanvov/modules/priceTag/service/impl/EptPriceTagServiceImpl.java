@@ -26,8 +26,10 @@ import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.DomainShift;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -45,6 +47,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -68,6 +71,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final MqttService mqttService;
     private final IEptStoreService iEptStoreService;
     private final TokenService tokenService;
+    private final EptTagGoodsRefMapper goodsRefMapper;
 
     /**
      * 价签 分页查询接口
@@ -123,6 +127,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     /**
      * @param vo 操作的价签
      */
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void bind(EptPriceTagVo vo) {
         EptPriceTag tag = getById(vo.getTagId());
@@ -132,8 +137,36 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (iEptTemplateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
             throw new CustomI18nException("tag.template.bind.failed", tag.getTagCode());
         }
+
+        Long tagId = tag.getTagId();
+        // 清除原始多绑定关系
+        LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(EptGoodsRef::getTagId, tagId);
+        goodsRefMapper.delete(queryWrapper);
+
+        Set<EptGoodsRef> goodsRefSet = vo.getGoodsList().stream().filter(t -> t.get("value") != null).filter(t -> StrUtils.isInteger(t.get("value"))).map(t -> {
+            EptGoodsRef ref = new EptGoodsRef();
+            ref.setTagId(tagId);
+            ref.setGoodsRefId(Long.parseLong(t.get("value")));
+            ref.setAlias(t.get("label").strip());
+            return ref;
+        }).collect(Collectors.toSet());
+
+        List<Long> multiGoods = new ArrayList<>();
+        for (EptGoodsRef ref : goodsRefSet) {
+            if (goodsRefMapper.insert(ref) == 0) {
+                throw new CustomI18nException("tag.goods.bind.failed");
+            }
+            multiGoods.add(ref.getGoodsRefId());
+        }
+
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
+                .set(!multiGoods.isEmpty(), EptPriceTag::getMultiGoods, multiGoods.stream().map(t -> "" + t).collect(Collectors.joining(",")))
+                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
+                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
+                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
+                .eq(EptPriceTag::getTagId, vo.getTagId());
 
         if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");

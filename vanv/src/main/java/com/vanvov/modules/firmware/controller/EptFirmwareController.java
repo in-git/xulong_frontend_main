@@ -170,7 +170,12 @@ public class EptFirmwareController {
         if (matcher.find()) {
             String size = strings[1];
             String[] split = size.split(size.contains("x") ? "x" : "X");
-            id = resolutionService.lambdaQuery().select(EptResolution::getResolutionId).apply("width=" + split[0] + " and height=" + split[1]).oneOpt().map(EptResolution::getResolutionId).orElse(-1L);
+            String SQL = "width=" + split[0] + " and height=" + split[1];
+            // 款式标识
+            if (Pattern.compile("[RWBYKF]+").matcher(strings[2]).find()) {
+                SQL += " and instr(description,'" + strings[2] + "') > 0";
+            }
+            id = resolutionService.lambdaQuery().select(EptResolution::getResolutionId).apply(SQL).oneOpt().map(EptResolution::getResolutionId).orElse(-1L);
         } else {// 根据尺寸描述查找
             // 固件尺寸
             char[] chars = strings[0].toCharArray();

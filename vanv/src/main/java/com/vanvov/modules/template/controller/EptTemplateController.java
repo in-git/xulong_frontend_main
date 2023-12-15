@@ -15,7 +15,7 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -220,14 +220,14 @@ public class EptTemplateController {
     /**
      * 模板效果预览
      *
-     * @param json 模板原始数据
+     * @param object 模板JSON数据
      */
     @SuccessHandle
     @ApiOperation("模板预览")
     @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/previewTpl")
-    public Object previewTemplate(@RequestBody EptTemplateJson json) {
-        return iModuleService.render(json, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+    public Object previewTemplate(@RequestBody JSONObject object) {
+        return iModuleService.multi(object.getObject("stage", EptTemplateSubs.class), t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**

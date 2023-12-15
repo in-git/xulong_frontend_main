@@ -10,7 +10,7 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.annotation.*;
-import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -256,15 +256,14 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @SuccessHandle
     @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long tplId, @NotNull(message = "form.input.key.empty") @RequestParam(name = "goodsId", required = false) Long goodsId) {
-        EptTemplateJson json = iModuleService.readCacheTemplate(tplId);
-        if (json == null) {
+    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id, @RequestParam(name = "goodsId", required = false) Long goodsId) {
+        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, string -> iModuleService.vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+        if (subs == null) {
             throw new CustomI18nException("request.param.invalid");
         }
-        json.getStage().setGoodsId(goodsId);
-        return iModuleService.render(json, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        subs.setGoodsId(goodsId);
+        return iModuleService.multi(subs, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
-
 
     /**
      * 文件写入

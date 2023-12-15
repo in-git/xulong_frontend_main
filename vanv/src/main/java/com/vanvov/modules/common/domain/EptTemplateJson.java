@@ -1,10 +1,10 @@
 package com.vanvov.modules.common.domain;
 
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -19,15 +19,14 @@ public class EptTemplateJson {
     /**
      * 绘制元素
      */
+    @Deprecated
     @JsonProperty("templateList")
     private List<EptAttribute> attributes;
+
     /**
      * 画布
      */
+    @JSONField(name = "stage")
     @JsonProperty("stage")
-    private EptCanvas stage;
-
-    public List<EptAttribute> getAttributes() {
-        return stage.getSubs() == null || stage.getSubs().isEmpty() ? attributes : Collections.emptyList();
-    }
+    private EptTemplateSubs stage;
 }

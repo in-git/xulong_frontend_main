@@ -12,6 +12,8 @@
         <result property="imgSrc" column="img_src"/>
         <result property="share" column="share"/>
         <result property="major" column="major"/>
+        <result property="split" column="split"/>
+        <result property="alias" column="alias"/>
         <result property="scale" column="scale"/>
         <result property="deptId" column="dept_id"/>
         <result property="createTime" column="create_time"/>
@@ -30,13 +32,13 @@
     <!-- 列表字段 -->
     <sql id="selectEptTemplateVo">
         template_id
-        , template_name , resolution_id , template_color , template_data , img_src , share , major , `scale` , dept_id
-        , create_by , create_time , update_by , update_time
+        , template_name , resolution_id , template_color , template_data , img_src , share , major , `split` , `alias` ,
+        `scale` , dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
-        select template_id, template_name , resolution_id , template_color , img_src , share , major , `scale` ,
-        dept_id, create_time , update_by , update_time
+        select template_id, template_name , resolution_id , template_color , img_src , share , major , `split` ,
+        `alias`, `scale` , dept_id, create_time , update_by , update_time
         from ept_template
         <where>
             <if test="ew.templateName != null  and ew.templateName != ''">
@@ -53,6 +55,9 @@
             </if>
             <if test="ew.major != null and ew.major != ''">
                 and major = #{ew.major}
+            </if>
+            <if test="ew.split != null and ew.split != ''">
+                and split = #{ew.split}
             </if>
             <choose>
                 <when test="ew.deptId == null">

@@ -1,19 +1,21 @@
 package com.vanvov.modules.common.service;
 
 
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.enums.TriggerType;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateBytes;
-import com.vanvov.modules.common.domain.EptTemplateJson;
-import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.common.utils.paint.RGBPixels;
+import com.vanvov.common.utils.paint.ShakeRGB;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * @authoer: HuangYongLang
@@ -21,6 +23,14 @@ import java.util.function.Function;
  * @description: 模块业务处理
  */
 public interface IModuleService {
+    /**
+     * 读取模版数据
+     *
+     * @param id   模版ID
+     * @param func 回调
+     */
+    <T> T readCacheTemplate(Long id, Function<String, T> func);
+
     /**
      * 读取模板数据
      *
@@ -72,8 +82,9 @@ public interface IModuleService {
      * @param bytes 数据源
      * @param cache 图像
      * @param color 颜色混合模式
+     * @param func  回调
      */
-    void mixRGB(List<EptTemplateBytes> bytes, BufferedImage cache, String color);
+    void mixRGB(List<EptTemplateBytes> bytes, BufferedImage cache, ShakeRGB.ShakeColor color, BiConsumer<Integer, RGBPixels> func);
 
     /**
      * 全彩显示效果
@@ -84,20 +95,19 @@ public interface IModuleService {
     void RGB(List<EptTemplateBytes> bytes, BufferedImage cache);
 
     /**
-     * 渲染
+     * 切换模版版本
      *
-     * @param jo   模版
-     * @param func 后续处理函数
+     * @param func1 模版原始字符串数据
      */
-    <T> T render(EptTemplateJson jo, Function<BufferedImage, T> func);
+    <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2);
 
     /**
-     * 模版渲染
+     * 模版多屏渲染
      *
-     * @param jo   模版数据
+     * @param subs 模版数据
      * @param func 回调
      */
-    <T> T multi(EptTemplateJson jo, Function<BufferedImage, T> func);
+    <T> T multi(EptTemplateSubs subs, Function<BufferedImage, T> func);
 
     /**
      * @param configure 渲染配置

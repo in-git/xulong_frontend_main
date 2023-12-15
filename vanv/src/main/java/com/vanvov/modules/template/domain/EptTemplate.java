@@ -67,6 +67,16 @@ public class EptTemplate implements Serializable {
     private String major;
 
     /**
+     * 分屏标识（0单屏 1横向 2纵向）
+     */
+    private String split;
+
+    /**
+     * 分屏别名
+     */
+    private String alias;
+
+    /**
      * 缩放比例
      */
     private Float scale;

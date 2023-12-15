@@ -22,6 +22,8 @@ import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 
@@ -97,6 +99,11 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     private Long stationId;
 
+    /**
+     * 绑定商品列表
+     */
+    @ExcelIgnore
+    private String multiGoods;
     /**
      * 价签颜色
      */
@@ -275,6 +282,13 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String mType;
+
+    /**
+     * 多商品绑定
+     */
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private List<Map<String, String>> goodsList;
 
     @ExcelIgnore
     @JsonIgnore

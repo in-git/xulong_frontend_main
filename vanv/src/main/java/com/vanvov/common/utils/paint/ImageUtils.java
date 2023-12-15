@@ -29,7 +29,9 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.Field;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -602,17 +604,45 @@ public final class ImageUtils {
     }
 
     /**
+     * 读取远程图片
+     *
+     * @param uri 图片地址
+     */
+    private static byte[] remoteImage(String uri) throws IOException {
+        HttpURLConnection connection = null;
+        InputStream inputStream = null;
+        try {
+            URL url = new URL(uri);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setDoOutput(true);
+            connection.setReadTimeout(15 * 1000);
+            connection.setConnectTimeout(5 * 1000);
+            inputStream = connection.getInputStream();
+
+            return inputStream.readAllBytes();
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+            if (inputStream != null) {
+                inputStream.close();
+            }
+        }
+    }
+
+    /**
      * @param src 图片
      */
     public static BufferedImage readImageSrc(String src, final int maxSize) {
         if (src == null || src.isEmpty()) return null;
         try {
             BufferedImage image;
-            if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS)) {
-                image = ImageIO.read(new URL(src));
-            } else if (src.startsWith("/")) {
-                String preURL = VanvConfig.getHttpPre();
-                image = ImageIO.read(new URL(preURL + src));
+            if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS) || src.startsWith("/")) {
+                if (src.startsWith("/")) {
+                    image = ImageIO.read(new ByteArrayInputStream(remoteImage(VanvConfig.getHttpPre() + src)));
+                } else {
+                    image = ImageIO.read(new ByteArrayInputStream(remoteImage(src)));
+                }
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;
                 byte[] bytes = Base64.getDecoder().decode(src);

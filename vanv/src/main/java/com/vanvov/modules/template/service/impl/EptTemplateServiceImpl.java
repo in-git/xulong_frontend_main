@@ -1,7 +1,7 @@
 package com.vanvov.modules.template.service.impl;
 
-import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONPath;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -14,8 +14,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.domain.EptCanvas;
-import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -130,44 +129,44 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @GenParamValue
     @Override
     public EptTemplate saveTemplate(EptTemplateVo vo, JSONObject jo, Boolean immediately) {
-        EptTemplateJson value = jo.toJavaObject(EptTemplateJson.class);
-        // 判断画板属性
-        if (value.getStage() == null) {
+        EptTemplateSubs subs = jo.getObject("stage", EptTemplateSubs.class);
+        // 校验模版数据
+        if (subs == null) {
             throw new CustomI18nException("template.config.empty");
         }
-        // 画布名称校验
-        EptCanvas canvas = value.getStage();
-        if (StringUtils.isBlank(canvas.getName())) {
-            throw new CustomI18nException("template.data.input.name.empty");
-        }
-        // 画布尺寸校验
-        if (!StrUtils.isInteger(canvas.getResolutionId())) {
+        // 校验模版尺寸
+        if (!StrUtils.isInteger(subs.getResolutionId())) {
             throw new CustomI18nException("template.data.input.size.empty");
         }
 
-        Long id = canvas.getId();
+        Long id = subs.getId();
         // 新增校验模版名称的唯一性
-        if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, canvas.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
-            throw new CustomI18nException("form.input.exists", canvas.getName());
+        if (id == null && lambdaQuery().eq(EptTemplate::getTemplateName, subs.getName()).eq(EptTemplate::getDeptId, vo.getDeptId()).count() > 0) {
+            throw new CustomI18nException("form.input.exists", subs.getName());
         } else {
             LoginUser loginUser = SpringUtils.getBean(TokenService.class).getLoginUser(ServletUtils.getRequest());
             permission(loginUser, id);
         }
 
-        value.getStage().setId(id);
+        subs.setId(id);
 
         EptTemplate template = new EptTemplate();
         template.setTemplateId(id == null ? StrUtils.snowId() : id);
         if (id == null) {
             template.setDeptId(vo.getDeptId());
         }
-        template.setScale(canvas.getScale());
-        template.setTemplateName(canvas.getName());
-        template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-        template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
+        // 别名集合
+        String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).collect(Collectors.joining(","));
+        template.setAlias(string);
+        template.setSplit(subs.getSplit());
+        template.setScale(subs.getScale());
+        template.setTemplateName(subs.getName());
+        template.setTemplateColor(Optional.ofNullable(subs.getDeviceColor()).orElse("黑白红"));
+        template.setResolutionId(Long.valueOf(subs.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
 
-        String picture = iModuleService.render(value, t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+        String picture = iModuleService.multi(subs, t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
             throw new CustomI18nException("template.data.save.failed");
@@ -176,7 +175,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         iModuleService.writeCacheTemplate(id, template.getTemplateData());
         // 是否触发渲染
         if (!Boolean.TRUE.equals(immediately)) {
-            log.info("{} 无需即刻渲染", canvas.getName());
+            log.info("{} 无需即刻渲染", subs.getName());
             return template;
         }
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE), EptPriceTag::getTemplateId, id);
@@ -188,31 +187,39 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         int count = 0;
         if (!templates.isEmpty()) {
             for (EptTemplate eptTemplate : templates) {
-                String t = eptTemplate.getTemplateData();
-                JSONObject object = JSON.parseObject(t);
-                JSONObject stage = object.getJSONObject("stage");
-                long tid = StrUtils.snowId();
-                stage.put("id", tid);
+                JSONObject object = iModuleService.vMigrate(eptTemplate::getTemplateData, t -> t);
+                if (object == null) continue;
+                // 设置新ID
+                JSONPath.set(object, "$.stage.id", StrUtils.snowId());
 
-                object.put("stage", stage);
-                EptCanvas canvas = stage.toJavaObject(EptCanvas.class);
+                String name = object.getJSONObject("stage").getString("name");
+                name = StringUtils.isBlank(rename) ? name : (count > 0 ? (rename + "_" + count) : rename);
+                // 设置新名称
+                JSONPath.set(object, "$.stage.name", name);
+
+                EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
 
                 EptTemplate template = new EptTemplate();
-                template.setTemplateId(tid);
+                template.setTemplateId(subs.getId());
                 template.setDeptId(deptId);
-                template.setScale(canvas.getScale());
-                template.setTemplateName(rename == null ? canvas.getName() : (count > 0 ? (rename + "_" + count) : rename));
-                template.setTemplateColor(Optional.ofNullable(canvas.getDeviceColor()).orElse("黑白红"));
-                template.setResolutionId(Long.valueOf(canvas.getResolutionId()));
+                // 别名集合
+                String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).collect(Collectors.joining(","));
+                template.setAlias(string);
+                template.setSplit(subs.getSplit());
+                template.setScale(subs.getScale());
+
+                template.setTemplateName(name);
+                template.setTemplateColor(Optional.ofNullable(subs.getDeviceColor()).orElse("黑白红"));
+                template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
-                String picture = iModuleService.render(object.toJavaObject(EptTemplateJson.class), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "jpg", t1, VanvConfig.getProfile()));
+                String picture = iModuleService.multi(subs, t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 
                 count++;
                 // 缓存模板数据
-                iModuleService.writeCacheTemplate(tid, template.getTemplateData());
+                iModuleService.writeCacheTemplate(template.getTemplateId(), template.getTemplateData());
             }
             return count;
         }

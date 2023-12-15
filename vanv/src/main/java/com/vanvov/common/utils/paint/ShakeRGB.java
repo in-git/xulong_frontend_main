@@ -20,11 +20,11 @@ public final class ShakeRGB {
      */
     public static ShakeColor findShakeColor(String color) {
 
-        if ("黑白红".equals(color)) return ShakeColor.BLACK_WITHE_RED;
+        if ("黑白红".equals(color) || "1".equals(color)) return ShakeColor.BLACK_WITHE_RED;
 
-        if ("黑白黄".equals(color)) return ShakeColor.BLACK_WITHE_YELLOW;
+        if ("黑白黄".equals(color) || "2".equals(color)) return ShakeColor.BLACK_WITHE_YELLOW;
 
-        if ("黑白红黄".equals(color)) return ShakeColor.BLACK_WITHE_RED_YELLOW;
+        if ("黑白红黄".equals(color) || "3".equals(color)) return ShakeColor.BLACK_WITHE_RED_YELLOW;
 
         return ShakeColor.BLACK_WITHE;
     }

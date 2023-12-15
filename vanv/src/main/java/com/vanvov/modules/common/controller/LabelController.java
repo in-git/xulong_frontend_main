@@ -8,8 +8,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.utils.ip.AddressUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptCanvas;
-import com.vanvov.modules.common.domain.EptTemplateJson;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -104,10 +103,9 @@ public class LabelController {
         if (tag != null && !tag.getNLast().equals(nlast)) {
             // URL前缀
             String prefixUrl = VanvConfig.getHttpPre();
-            EptTemplateJson template = moduleService.readCacheTemplate(tag.getTemplateId());
-            EptCanvas canvas = template.getStage();
+            EptTemplateSubs subs = moduleService.readCacheTemplate(tag.getTemplateId(), string -> moduleService.vMigrate(() -> string, t -> t.getObject("stage", EptTemplateSubs.class)));
             // 读取视频控件
-            EptAttribute attr = template.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
+            EptAttribute attr = subs.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
             // 背景图片名称
             String pictureName = "";
             // 背景图链接
@@ -115,7 +113,7 @@ public class LabelController {
             // 背景图MD5
             String pictureMD5 = "";
             // 背景图高度
-            int bgHeight = canvas.getHeight();
+            int bgHeight = subs.getHeight();
             // 背景图纵轴偏移量
             int offsetY = 0;
             // 背景图
@@ -129,7 +127,7 @@ public class LabelController {
                 int bMargin = bgHeight - attr.getY() - attr.getHeight();
                 // 全屏,移除屏幕外
                 if (attr.getY() == 0 && attr.getHeight() >= bgHeight) {
-                    offsetY = canvas.getHeight();
+                    offsetY = subs.getHeight();
                 } else {
                     // 提取图片名称
                     String[] strings = iUrl.split("/");
@@ -186,8 +184,8 @@ public class LabelController {
                     video.put("VideoList", videoList);
                     data.put("LabelVideo", video);
                     // 图片纵轴偏移
-                    if ((attr.getY() + attr.getHeight()) >= canvas.getHeight()) {
-                        offsetY = canvas.getHeight();
+                    if ((attr.getY() + attr.getHeight()) >= subs.getHeight()) {
+                        offsetY = subs.getHeight();
                     }
                 }
             } else if (iUrl != null) {// 仅有背景图
@@ -201,14 +199,14 @@ public class LabelController {
             JSONObject picture = new JSONObject();
             picture.put("X", 0);
             picture.put("Y", offsetY);
-            picture.put("Width", canvas.getWidth());
+            picture.put("Width", subs.getWidth());
             picture.put("Height", bgHeight);
             // 没有图片
             if (pictureUrl.isEmpty()) {
-                pictureName = canvas.getName() + ".jpeg";
+                pictureName = subs.getName() + ".jpeg";
                 File file = new File(VanvConfig.getDownloadPath() + "/" + pictureName);
                 if (!file.exists()) {
-                    BufferedImage cache = new BufferedImage(canvas.getWidth(), canvas.getHeight(), BufferedImage.TYPE_INT_RGB);
+                    BufferedImage cache = new BufferedImage(subs.getWidth(), subs.getHeight(), BufferedImage.TYPE_INT_RGB);
                     ImageIO.write(cache, "jpeg", file);
                 }
                 pictureUrl = FileUtils.relativePath(file.getPath(), VanvConfig.getProfile());

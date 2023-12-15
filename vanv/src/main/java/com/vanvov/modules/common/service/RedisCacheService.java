@@ -42,6 +42,10 @@ public class RedisCacheService {
         return increment(key, 1, 1);
     }
 
+    public boolean increment(String key, int step) {
+        return increment(key, step, 1);
+    }
+
     /**
      * @param expire 超时
      * @param unit   时间单位

@@ -80,4 +80,9 @@ public class RedisKey {
      * 最后下发时间
      */
     public static final String TAG_COUNT_SVR_TM = PREFIX + "tag_count_svr_tm:";
+
+    /**
+     * 价签下发流水计数
+     */
+    public static final String TAG_QUEUE_INCREMENT = PREFIX + "tag_queue_increment:";
 }

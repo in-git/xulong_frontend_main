@@ -453,10 +453,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
 
             LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
-            updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId())
-                    .set(EptGoods::getRetailPrice, t.getRetailPrice())
-                    .set(EptGoods::getMemberPrice, t.getMemberPrice())
-                    .set(EptGoods::getSalePrice, t.getSalePrice());
+            updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
 
             if (update(updateWrapper)) {
                 success.add(t);

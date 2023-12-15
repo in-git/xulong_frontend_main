@@ -1,6 +1,9 @@
 package com.vanvov.modules.common.service;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONPath;
+import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
@@ -12,6 +15,7 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.common.utils.paint.RGBPixels;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.*;
@@ -20,8 +24,10 @@ import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
+import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -33,13 +39,11 @@ import com.vanvov.modules.template.domain.EptTemplateRef;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.validation.constraints.NotNull;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
@@ -50,8 +54,10 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -71,6 +77,8 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final EptPriceTagMapper priceTagMapper;
 
+    private final EptTagGoodsRefMapper tagGoodsRefMapper;
+
     private final EptGoodsMapper goodsMapper;
 
     private final IEptStationService stationService;
@@ -89,7 +97,7 @@ public class ModuleServiceImpl implements IModuleService {
      * @param resolutionId 尺寸ID
      * @return 价签下发旋转的角度
      */
-    private int degree(Serializable resolutionId) {
+    private int degreeImage(Serializable resolutionId) {
         if (resolutionId != null) {
             EptResolution resolution = resolutionService.getById(resolutionId);
             return (resolution == null || resolution.getToRotate() == 0) ? 0 : ImageDrawUtils.IMAGE_DEGREE;
@@ -98,32 +106,56 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param id 模板ID
+     * @param id   模版ID
+     * @param func 回调
      */
     @Override
-    public EptTemplateJson readCacheTemplate(Long id) {
-        String str = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id));
-        if (str == null || str.isEmpty()) {
+    public <T> T readCacheTemplate(Long id, Function<String, T> func) {
+        String string = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, "" + id);
+        // 缓存中不存在模版数据
+        if (string == null || string.isEmpty()) {
+            // 从数据库中读取
             EptTemplate value = templateMapper.selectById(id);
-            str = Optional.ofNullable(value).map(EptTemplate::getTemplateData).filter(JSON::isValidObject).orElse(null);
-            if (str == null) {
+            if (value == null) {
                 throw new CustomI18nException("template.data.not.found", id);
             }
-            writeCacheTemplate(id, str);
+            string = value.getTemplateData();
+            if (!JSON.isValid(string)) {
+                throw new CustomI18nException("template.data.not.found", id);
+            }
+            // 缓存到redis中
+            writeCacheTemplate(id, string);
         }
-        // FIXME
-        str = str.replace("templateResolution", "resolutionId");
-        EptTemplateJson jo = JSON.parseObject(str, EptTemplateJson.class);
-        // 设置ID
-        jo.getStage().setId(id);
-        return jo;
+        return func.apply(string);
     }
 
+    /**
+     * @param id 模板ID
+     */
+    @Deprecated
+    @Override
+    public EptTemplateJson readCacheTemplate(Long id) {
+        return readCacheTemplate(id, string -> {
+            // 兼容旧模版尺寸ID命名
+            string = string.replace("templateResolution", "resolutionId");
+            EptTemplateJson jo = JSON.parseObject(string, EptTemplateJson.class);
+            // 设置ID
+            jo.getStage().setId(id);
+            return jo;
+        });
+    }
+
+    /**
+     * @param id 模版ID
+     */
     @Override
     public void writeCacheTemplate(Long id, String data) {
         redisCacheService.setHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id), data);
     }
 
+    /**
+     * @param serializables 模版ID
+     */
     @Override
     public int deleteCacheTemplate(Long[] serializables) {
         return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
@@ -148,8 +180,18 @@ public class ModuleServiceImpl implements IModuleService {
         // 队列ID
         long queueId = StrUtils.snowId();
         queue.setQueueId(queueId);
+        // 读取流水ID
+        String key = RedisKey.TAG_QUEUE_INCREMENT + t.getTagCode();
+        if (redisCacheService.hashObject(key)) {
+            // 重置流水号
+            int integer = (Integer) redisCacheService.getObjectCache(key) + 2;
+            if ((Short.MAX_VALUE - 1) < integer) {
+                redisCacheService.deleteObject(key);
+            }
+        }
+        redisCacheService.increment(key, 2);
         // 任务ID
-        queue.setPacketSn(StrUtils.shortId());
+        queue.setPacketSn(redisCacheService.getObjectCache(key));
         // 签编码
         queue.setTagCode(t.getTagCode());
         // 设置待更新
@@ -189,7 +231,6 @@ public class ModuleServiceImpl implements IModuleService {
         queueService.issued(queue, photo, "TASK");
     }
 
-    @NotNull
     private static StringBuilder getStringBuilder(String value) {
         String[] arabic = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
         StringBuilder builder = new StringBuilder();
@@ -365,16 +406,14 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param bytes 数据源
-     * @param cache 图像
-     * @param color 颜色混合模式
+     * @param bytes      数据源
+     * @param cache      图像
+     * @param shakeColor 颜色混合模式
      */
     @Override
-    public void mixRGB(List<EptTemplateBytes> bytes, BufferedImage cache, String color) {
+    public void mixRGB(List<EptTemplateBytes> bytes, BufferedImage cache, ShakeRGB.ShakeColor shakeColor, BiConsumer<Integer, RGBPixels> func) {
         int width = cache.getWidth();
         int height = cache.getHeight();
-        // 颜色
-        final ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(color);
         // 查找色
         final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
         // 白色
@@ -408,10 +447,13 @@ public class ModuleServiceImpl implements IModuleService {
                     byte near = ShakeRGB.findNearestColor(new ShakeRGB.RGBTriple(rx, gx, bx), triples);
                     if (near == 0) {
                         cache.setRGB(offsetX, offsetY, black);// 提取黑色
+                        func.accept((int) near, new RGBPixels(offsetX, offsetY, black));
                     } else if (near == 1) {
                         cache.setRGB(offsetX, offsetY, rgb);// 提取红色/黄色
+                        func.accept((int) near, new RGBPixels(offsetX, offsetY, rgb));
                     } else {
                         cache.setRGB(offsetX, offsetY, white);
+                        func.accept((int) near, new RGBPixels(offsetX, offsetY, white));
                     }
                 }
             }
@@ -436,261 +478,345 @@ public class ModuleServiceImpl implements IModuleService {
         g2d.dispose();
     }
 
-    /**
-     * 根据价签查询商品
-     *
-     * @param tags   价签列表
-     * @param type   0原价 1百分比 2数值
-     * @param fields 变价属性
-     */
-    private Map<Long, Map<String, Object>> relationGoodsList(List<EptPriceTag> tags, String type, Map<String, Map<String, String>> fields) {
-        if (tags == null || tags.isEmpty()) return new HashMap<>();
-        // 查询商品
-        Long[] gList = tags.stream().map(EptPriceTag::getGoodsId).filter(Objects::nonNull).toArray(Long[]::new);
-        if (gList.length == 0) return new HashMap<>();
-
-        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(gList.length == 1, EptGoods::getGoodsId, gList[0]).in(gList.length > 1, EptGoods::getGoodsId, Arrays.asList(gList));
-        List<EptGoods> goods = goodsMapper.selectList(wrapper);
-        if (goods == null || goods.isEmpty()) {
-            log.info("[QUEUE] 没有相关的商品 {}", tags);
-            return new HashMap<>();
-        }
-        return goods.parallelStream().collect(Collectors.toMap(EptGoods::getGoodsId, eptGoods -> {
-            Map<String, Object> obj = goodsUtils.refGoods(eptGoods);
-
-            for (Map.Entry<String, Map<String, String>> entry : fields.entrySet()) {
-                BigDecimal zero = new BigDecimal(0).setScale(2, RoundingMode.UP);
-                String key = entry.getKey();
-                if (obj.containsKey(key) && !"0".equals(type)) {
-                    // 值
-                    Object value = obj.get(entry.getKey());
-
-                    Map<String, String> tMap = fields.get(key);
-                    BigDecimal mValue = new BigDecimal(value.toString());
-                    BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
-                    obj.put(key, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
-                }
-            }
-
-            return obj;
-        }, (v1, v2) -> v1));
-    }
-
-    /**
-     * @param goods 商品信息
-     * @param jo    模版信息
-     */
-    private EptTemplateJson refTemplate(EptGoods goods, EptTemplateJson jo) {
-        // 根据商品内容切换模版
-        if (goods != null) {
-            Long id = jo.getStage().getId();
-            // 库存模版
-            if (goods.getStock() != null && goods.getStock() == 0) {
-                LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "stock");
-                EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
-                if (ref != null) {
-                    return readCacheTemplate(ref.getTemplateRefId());
-                }
-                log.warn("{} 库存模版不存在！[{}]", jo.getStage().getName(), id);
-                return jo;
-            }
-            // 促销模版
-            if (goods.getSalePrice() != null) {
-                Date begin = goods.getPromotionBegin();
-                Date end = goods.getPromotionEnd();
-                Date now = new Date();
-                if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
-                    LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                    wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "salePrice");
-                    EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
-                    if (ref != null) {
-                        return readCacheTemplate(ref.getTemplateRefId());
-                    }
-                }
-                log.warn("{} 促销模版不存在！[{}]", jo.getStage().getName(), id);
-                return jo;
-            }
-            // 会员模版
-            if (goods.getMemberPrice() != null) {
-                LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(EptTemplateRef::getTemplateId, id).eq(EptTemplateRef::getTemplateRefName, "memberPrice");
-                EptTemplateRef ref = templateRefMapper.selectOne(wrapper);
-                if (ref != null) {
-                    return readCacheTemplate(ref.getTemplateRefId());
-                }
-                log.warn("{} 会员模版不存在！[{}]", jo.getStage().getName(), id);
-                return jo;
-            }
-        }
-        return jo;
-    }
-
-    /**
-     * @param jo 模版
-     */
     @Override
-    public <T> T render(@NotNull(message = "template.data.empty") EptTemplateJson jo, Function<BufferedImage, T> func) {
-        // 画板属性
-        if (jo.getStage() == null) {
-            throw new CustomI18nException("template.config.empty");
+    public <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2) {
+        String string = func1.get();
+        if (!JSON.isValid(string)) return null;
+
+        JSONObject object = JSON.parseObject(string);
+        // JSON版本切换
+        if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
+
+            JSONPath.set(object, "$.stage.version", "甲");
+            JSONPath.set(object, "$.stage.split", "0");
+            List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
+            });
+            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+            subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
+            subs.setAlias("a");
+
+            JSONPath.set(object, "$.stage.subs", List.of(subs));
         }
-
-        EptGoods goods = goodsMapper.selectById(jo.getStage().getGoodsId());
-
-        jo = refTemplate(goods, jo);
-        EptCanvas stage = jo.getStage();
-
-        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
-        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), ImageUtils.str2color(bg));
-        // 渲染颜色模式
-        boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
-        // 有效组件
-        Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
-        if (mAttr.isEmpty()) return func.apply(cache);
-
-        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
-        Map<String, Object> obj = goodsUtils.refGoods(goods);
-        List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
-        rAttr(dynamic, obj, true);
-        attributes.addAll(dynamic);
-        try {
-            List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
-            if (mode) {
-                mixRGB(templateBytes, cache, stage.getDeviceColor());
-            } else {
-                RGB(templateBytes, cache);
-            }
-        } catch (WriterException e) {
-            log.error("RENDER", e);
-            throw new CustomI18nException("template.render.error");
-        }
-        return func.apply(cache);
+        return func2.apply(object);
     }
 
     /**
-     * @param jo   模版数据
+     * @param ref  绑定商品
+     * @param jo   默认模版
+     * @param func 回调
+     */
+    private <T> T refTemplate(EptGoods ref, EptTemplateSubs jo, Function<EptTemplateSubs, T> func) {
+        // 使用默认模版
+        if (ref == null) return func.apply(jo);
+
+        // 切换模版列表
+        LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptTemplateRef::getTemplateRefId, EptTemplateRef::getTemplateRefName).eq(EptTemplateRef::getTemplateId, jo.getId());
+        Map<String, EptTemplateSubs> rMap = new HashMap<>();
+        for (EptTemplateRef templateRef : templateRefMapper.selectList(wrapper)) {
+            EptTemplateSubs cache = readCacheTemplate(templateRef.getTemplateRefId(), string -> JSON.parseObject(string).getObject("stage", EptTemplateSubs.class));
+            if (cache == null) continue;
+            String refName = templateRef.getTemplateRefName();
+            rMap.put(refName, cache);
+        }
+
+        final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
+        // 库存模版
+        if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
+            return func.apply(rMap.get(STOCK));
+        }
+        // 促销模版
+        if (rMap.containsKey(SALE) && ref.getSalePrice() != null) {
+            Date begin = ref.getPromotionBegin();
+            Date end = ref.getPromotionEnd();
+            Date now = new Date();
+            if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
+                return func.apply(rMap.get(SALE));
+            }
+        }
+        // 会员模版
+        if (rMap.containsKey(MEMBER) && ref.getMemberPrice() != null) {
+            return func.apply(rMap.get(MEMBER));
+        }
+        // 默认模版
+        return func.apply(jo);
+    }
+
+    private Color refColor(String color) {
+        if (color == null || "transparent".equals(color)) {
+            return ImageUtils.str2color("white");
+        }
+        return ImageUtils.str2color(color);
+    }
+
+    /**
+     * @param subs 模版数据
      * @param func 回调
      */
     @Override
-    public <T> T multi(EptTemplateJson jo, Function<BufferedImage, T> func) {
-        // 画布
-        if (jo.getStage() == null) {
+    public <T> T multi(EptTemplateSubs subs, Function<BufferedImage, T> func) {
+        if (subs == null) {
             throw new CustomI18nException("template.config.empty");
         }
-        // 转换、拼凑、合并
-        // 单屏
-        if (jo.getAttributes().isEmpty()) {
 
+        BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
+        // 主绑定商品
+        EptGoods ref = goodsMapper.selectById(subs.getGoodsId());
+        List<EptTemplateSubs> subsLists = subs.getSubs();
+        log.info("MULTI => name: {} id: {} size: {} deviceColor:{} subsSize:{}", subs.getName(), subs.getId(), subs.getBackgroundColor(), subs.getDeviceColor(), subsLists.size());
+
+        if (!subsLists.isEmpty()) {
+            // 模式 (全彩/单色)
+            LambdaQueryWrapper<EptResolution> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptResolution::getMode).eq(EptResolution::getResolutionId, subs.getResolutionId());
+            boolean mode = resolutionService.getOneOpt(wrapper).map(t -> "0".equals(t.getMode())).orElse(false);
+            // 颜色
+            ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
+
+            Graphics2D g2d = image.createGraphics();
+            int width = image.getWidth();
+            int offsetX = 0, offsetY = 0;
+
+            for (EptTemplateSubs tSubs : subsLists) {
+                final String alias = tSubs.getAlias();
+                log.info("alias: {} attributes: {}", alias, tSubs.getAttributes().size());
+                // 转换
+                EptTemplateSubs refSubs;
+                EptGoods refGoods = tSubs.getGoodsId() == null ? ref : (goodsMapper.selectById(tSubs.getGoodsId()));
+                refSubs = refTemplate(refGoods, subs, t -> t.getSubs().stream().filter(t1 -> alias.equals(t1.getAlias())).findFirst().orElse(null));
+
+                if (refSubs == null) continue;
+                // 单面绘制
+                List<EptAttribute> attributes = refSubs.getAttributes();
+                // 有效组件分成动态静态两部分
+                Map<String, List<EptAttribute>> mAttr = attributes.stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
+
+                if (mAttr.isEmpty()) continue;
+                // 背景
+                Color bg = refColor(refSubs.getBackgroundColor());
+                BufferedImage cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+                // 静态绘制
+                List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
+                // 动态替换绘制
+                Map<String, Object> obj = goodsUtils.refGoods(refGoods);
+                List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
+                rAttr(dynamic, obj, true);
+                attributeLists.addAll(dynamic);
+
+                try {
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor());
+                    if (mode) {
+                        mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> log.debug("{} => {}", integer, rgbPixels));
+                    } else {
+                        RGB(templateBytes, cache);
+                    }
+                    if ((offsetX + cache.getWidth()) > width) {
+                        offsetX = 0;
+                        // 纵轴偏移
+                        offsetY += cache.getHeight();
+                    }
+                    // 合并
+                    g2d.drawImage(cache, offsetX, offsetY, cache.getWidth(), cache.getHeight(), null);
+                    // 横轴偏移
+                    offsetX += cache.getWidth();
+                } catch (WriterException e) {
+                    log.error("{} {} RENDER", refSubs.getName(), alias, e);
+                }
+            }
+            g2d.dispose();
         }
-        // 多屏
-
-        return null;
+        return func.apply(image);
     }
 
     /**
-     * @param jo        模版
-     * @param tags      价签
-     * @param configure 渲染配置
+     * 旋转
+     *
+     * @param degree 旋转角度
      */
-    @SneakyThrows
-    private void renderTemplate(EptTemplateJson jo, List<EptPriceTag> tags, ModuleConfigure configure) {
-        if (tags == null || tags.isEmpty()) {
-            log.warn("No tag is bound. {}", jo.getStage().getName());
-            return;
-        }
-        // 渲染开始
-        long sec = System.currentTimeMillis();
-        EptCanvas stage = jo.getStage();
-        String bg = Optional.ofNullable(stage.getBackgroundColor()).filter(t -> !"transparent".equals(t)).orElse("white");
-        final Color bgColor = ImageUtils.str2color(bg);
-        // 渲染颜色模式(0：单色 1：全彩)
-        boolean mode = resolutionService.lambdaQuery().select(EptResolution::getMode).eq(EptResolution::getResolutionId, stage.getResolutionId()).oneOpt().map(t -> "0".equals(t.getMode())).orElse(false);
-        // 有效组件
-        Map<String, List<EptAttribute>> mAttr = jo.getAttributes().stream().filter(t -> StrUtils.isNotBlank(t.getType())).filter(EptAttribute::isShow).peek(t -> t.setKeep(t.isKeep() && mode)).collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
-        if (mAttr.isEmpty()) {
-            log.warn("模版中没有有效的组件: {}", jo);
-            return;
-        }
-        Map<Long, Map<String, Object>> mGoods = relationGoodsList(tags, configure.getType(), configure.getFields());
-        // 公共组件
-        List<EptAttribute> attributes = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
-        List<EptTemplateBytes> bytes = ImageDrawUtils.drawElements(attributes, 1920, stage.getDeviceColor());
-        if (mode) {
-            // 前置URL
-            final String httpPre = VanvConfig.getHttpPre();
-            // 缓存相同的渲染结果
-            ConcurrentHashMap<Long, BufferedImage[]> buffer = new ConcurrentHashMap<>();
-            // 旋转
-            int degree = degree(stage.getResolutionId());
-            tags.parallelStream().forEach(t -> {
-                long sec1 = System.currentTimeMillis();
-                Long key = t.getGoodsId() == null ? 0 : t.getGoodsId();
-                Map<String, Object> obj = Optional.ofNullable(mGoods.get(key)).orElse(new HashMap<>());
-                if (!buffer.containsKey(key)) {
-                    // 拷贝替换
-                    List<EptAttribute> attributeList = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>()).stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
-                    rAttr(attributeList, obj, false);
-                    try {
-                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
-                        templateBytes.addAll(bytes);
+    @SuppressWarnings("SuspiciousNameCombination")
+    private BufferedImage degreeImage(int degree, BufferedImage image) {
+        if (degree == 0) return image;
 
-                        mixRGBPixels(bg, templateBytes, stage.getDeviceColor(), degree, stage.getWidth(), stage.getHeight(), t1 -> buffer.put(key, t1));
-                    } catch (WriterException e) {
-                        log.error("TEMPLATE RENDER MIX_RGB ERROR:", e);
-                        return;
-                    }
-                }
-                BufferedImage[] images = buffer.get(key);
-                if (images == null) {
-                    log.warn("TEMPLATE RENDER MIX_RGB EMPTY {}", stage.getName());
-                    return;
-                }
-                t.setImgSrc(FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_FORMAT, images[0], VanvConfig.getProfile()));
-                StringBuilder builder = new StringBuilder();
-                for (int i = 1; i < images.length; i++) {
-                    String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), String.format("%s_%d", t.getTagId(), i), ImageDrawUtils.IMAGE_FORMAT, images[i], VanvConfig.getProfile());
-                    builder.append(httpPre).append(str);
-                    if (i < images.length - 1) {
-                        builder.append("#");
-                    }
-                }
-                log.info("{} => {} MIX_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, configure.getTrigger(), configure.getBatchName(), builder.toString());
-            });
-        } else {
-            // 缓存相同的渲染结果
-            ConcurrentHashMap<Long, BufferedImage> buffer = new ConcurrentHashMap<>();
-            // 并行执行
-            tags.parallelStream().forEach(t -> {
-                long sec1 = System.currentTimeMillis();
-                Long key = t.getGoodsId() == null ? 0 : t.getGoodsId();
-                Map<String, Object> obj = Optional.ofNullable(mGoods.get(key)).orElse(new HashMap<>());
-                if (!buffer.containsKey(key)) {
-                    // 拷贝替换
-                    List<EptAttribute> attributeList = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(Collections.emptyList()).stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
-                    rAttr(attributeList, obj, false);
-                    try {
-                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeList, 1920, stage.getDeviceColor());
-                        templateBytes.addAll(bytes);
-                        BufferedImage cache = ImageUtils.defaultBufferImage(stage.getWidth(), stage.getHeight(), bgColor);
-                        RGB(templateBytes, cache);
-                        buffer.put(key, cache);
-                    } catch (WriterException e) {
-                        log.error("TEMPLATE RENDER RGB ERROR:", e);
-                        return;
-                    }
-                }
-                String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t.getTagId(), ImageDrawUtils.IMAGE_JPEG_FORMAT, buffer.get(key), VanvConfig.getProfile());
-                int nLast = t.getNLast() + 1;
-                t.setNLast(nLast < 10 ? nLast : 1);
-                t.setImgSrc(imgSrc);
-                log.info("{} => {} RGB_渲染耗时:{}ms", jo.getStage().getName(), t.getTagCode(), (System.currentTimeMillis() - sec1));
-                rQueue(t, obj, configure.getTrigger(), configure.getBatchName(), null);
-            });
+        int width = image.getWidth();
+        int height = image.getHeight();
+        BufferedImage cache = new BufferedImage(height, width, BufferedImage.TYPE_BYTE_BINARY);
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                int rgb = image.getRGB(x, y);
+                cache.setRGB(y, width - x - 1, rgb);
+            }
         }
-        log.info("{} => {} T渲染耗时:{}ms", jo.getStage().getName(), tags.size(), (System.currentTimeMillis() - sec));
+        return cache;
+    }
+
+    /**
+     * 商品价格折扣计算
+     *
+     * @param auto   自动切换
+     * @param type   0原价 1百分比 2数值
+     * @param fields 变价属性
+     * @param obj    商品数据
+     */
+    private Map<String, Object> refGoodsValue(boolean auto, String type, Map<String, Map<String, String>> fields, Map<String, Object> obj) {
+        if (auto || fields == null) return obj;
+
+        for (Map.Entry<String, Map<String, String>> entry : fields.entrySet()) {
+            BigDecimal zero = new BigDecimal(0).setScale(2, RoundingMode.UP);
+            String key = entry.getKey();
+            if (obj.containsKey(key) && !"0".equals(type)) {
+                // 值
+                Object value = obj.get(entry.getKey());
+
+                Map<String, String> tMap = fields.get(key);
+                BigDecimal mValue = new BigDecimal(value.toString());
+                BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
+                obj.put(key, (tValue.compareTo(new BigDecimal(0)) > 0 ? tValue : zero));
+            }
+        }
+        return obj;
+    }
+
+    private void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
+        // 模式 (全彩/单色)
+        LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
+        rWrapper.select(EptResolution::getMode).eq(EptResolution::getResolutionId, subs.getResolutionId());
+        boolean mode = resolutionService.getOneOpt(rWrapper).map(t -> "0".equals(t.getMode())).orElse(false);
+        // 翻转
+        int degree = degreeImage(subs.getResolutionId());
+        // 单色颜色
+        ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
+        // 前置URL
+        final String httpPre = VanvConfig.getHttpPre();
+
+        // 按商品分组
+        executorService.schedule(() -> {
+            final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
+            Map<String, List<EptPriceTag>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
+                LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
+                queryWrapper.eq(EptGoodsRef::getTagId, t.getTagId());
+                List<EptGoodsRef> refs = tagGoodsRefMapper.selectList(queryWrapper);
+
+                String key = "" + t.getGoodsId();
+                if (refs == null || refs.isEmpty()) {
+                    Map<String, Long> map = new HashMap<>();
+                    map.put("none", t.getGoodsId());
+                    tGoods.put(key, map);
+                } else {
+                    key = refs.stream().map(t1 -> "" + t1.getGoodsRefId()).collect(Collectors.joining("_"));
+                    tGoods.put(key, refs.stream().collect(Collectors.toMap(t1 -> t1.getAlias().strip(), EptGoodsRef::getGoodsRefId, (v1, v2) -> v1)));
+                }
+                return key;
+            }));
+
+            collected.entrySet().parallelStream().forEach(t -> {
+                BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
+                Graphics2D g2d = image.createGraphics();
+
+                int width = image.getWidth();
+                int height = image.getHeight();
+                int offsetX = 0, offsetY = 0;
+
+                Map<Integer, BufferedImage> mBuffer = new HashMap<>();
+                if (mode) {
+                    mBuffer.put(0, ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null));
+                    mBuffer.put(1, ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null));
+                }
+
+                Map<String, Long> tMap = tGoods.get(t.getKey());
+                // 分屏渲染
+                for (EptTemplateSubs tSubs : subs.getSubs()) {
+                    final String alias = tSubs.getAlias();
+                    // 转换
+                    EptGoods refGoods = "none".equals(t.getKey()) ? goodsMapper.selectById(tMap.get("none")) : goodsMapper.selectById(tMap.get(alias));
+                    // 根据策略切换模版
+                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : subs;
+                    // 渲染分屏
+                    if (refSubs == null) continue;
+                    // 单面绘制
+                    List<EptAttribute> attributes = refSubs.getAttributes().stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
+                    // 有效组件分成动态静态两部分
+                    Map<String, List<EptAttribute>> mAttr = attributes.stream().filter(t1 -> StrUtils.isNotBlank(t1.getType())).filter(EptAttribute::isShow).peek(t1 -> t1.setKeep(t1.isKeep() && mode)).collect(Collectors.groupingBy(t1 -> t1.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
+
+                    if (mAttr.isEmpty()) continue;
+                    // 背景
+                    Color bg = refColor(refSubs.getBackgroundColor());
+                    BufferedImage cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+                    // 静态绘制
+                    List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
+                    // 动态替换绘制
+                    Map<String, Object> obj = refGoodsValue(auto, configure.getType(), configure.getFields(), goodsUtils.refGoods(refGoods));
+
+                    List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
+                    rAttr(dynamic, obj, false);
+                    attributeLists.addAll(dynamic);
+                    try {
+                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor());
+                        // 纵轴偏移
+                        if ((offsetX + cache.getWidth()) > width) {
+                            offsetX = 0;
+                            offsetY += cache.getHeight();
+                        }
+                        // 纵轴偏移
+                        if (offsetY + cache.getHeight() > height) {
+                            offsetX = cache.getWidth();
+                            offsetY = 0;
+                        }
+
+                        if (mode) {
+                            int cx = offsetX, cy = offsetY;
+                            mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> {
+                                int pixelsX = rgbPixels.getX();
+                                int pixelsY = rgbPixels.getY();
+                                int rgb = rgbPixels.getRgb();
+                                if (integer == 0 || integer == 2) {
+                                    mBuffer.get(0).setRGB(cx + pixelsX, cy + pixelsY, rgb);
+                                } else {
+                                    mBuffer.get(1).setRGB(cx + pixelsX, cy + pixelsY, rgb);
+                                }
+                            });
+                        } else {
+                            RGB(templateBytes, cache);
+                        }
+                        // 合并
+                        g2d.drawImage(cache, offsetX, offsetY, cache.getWidth(), cache.getHeight(), null);
+                        // 横轴偏移
+                        offsetX += cache.getWidth();
+                    } catch (WriterException e) {
+                        log.error("{} {} RENDER", refSubs.getName(), alias, e);
+                    }
+                }
+                // 下发图片,旋转
+                if (mode) {
+                    mBuffer.put(0, degreeImage(degree, mBuffer.get(0)));
+                    mBuffer.put(1, degreeImage(degree, mBuffer.get(1)));
+                }
+                // 绑定的商品
+                EptGoods ref = "none".equals(t.getKey()) ? goodsMapper.selectById(tMap.get("none")) : goodsMapper.selectById(tMap.get("a"));
+                // 设置参数
+                for (EptPriceTag t1 : t.getValue()) {
+                    // 设置预览图
+                    String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode(), ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
+                    t1.setImgSrc(imgSrc);
+
+                    if (mode) {
+                        StringBuilder builder = new StringBuilder();
+                        for (Map.Entry<Integer, BufferedImage> tEntry : mBuffer.entrySet()) {
+                            Integer i = tEntry.getKey();
+                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + (i + 1), ImageDrawUtils.IMAGE_FORMAT, tEntry.getValue(), VanvConfig.getProfile());
+                            builder.append(httpPre).append(str);
+                            if (i < mBuffer.size() - 1) {
+                                builder.append("#");
+                            }
+                        }
+                        rQueue(t1, goodsUtils.refGoods(ref), configure.getTrigger(), configure.getBatchName(), builder.toString());
+                    } else {
+                        int nLast = t1.getNLast() + 1;
+                        t1.setNLast(nLast < 10 ? nLast : 1);
+                        rQueue(t1, goodsUtils.refGoods(ref), configure.getTrigger(), configure.getBatchName(), null);
+                    }
+                }
+            });
+        }, 100, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -705,8 +831,12 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper = wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast);
-        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
+                .eq(val.length == 1, column, val[0])
+                .in(val.length > 1, column, val)
+                .ne(EptPriceTag::getTemplateId, 0)
+                .isNotNull(EptPriceTag::getTemplateId);
+
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         if (tags == null || tags.isEmpty()) {
@@ -715,32 +845,31 @@ public class ModuleServiceImpl implements IModuleService {
         }
         // 延迟500ms执行
         executorService.schedule(() -> {
+            // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
-                // 按商品分组
-                for (Map.Entry<Long, List<EptPriceTag>> entry : tags.stream().collect(Collectors.groupingBy(t -> t.getGoodsId() == null ? -1L : t.getGoodsId())).entrySet()) {
-                    final EptGoods goods = goodsMapper.selectById(entry.getKey());
-                    // 按模版分组
-                    entry.getValue().stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId)).entrySet().parallelStream().forEach(t -> {
-                        EptTemplateJson jo = readCacheTemplate(t.getKey());
-                        if (jo == null || jo.getStage() == null) {
-                            log.warn("No templates related to {} were found.", t.getKey());
-                            return;
-                        }
-                        jo = refTemplate(goods, jo);
-                        renderTemplate(jo, t.getValue(), configure);
-                    });
-                }
-            } else {
-                final Map<Long, Long> mTemplate = configure.getTemplate();
-                // 根据更换模版
-                tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId())).entrySet().parallelStream().forEach(t -> {
-                    EptTemplateJson jo = readCacheTemplate(t.getKey());
-                    if (jo == null || jo.getStage() == null) {
-                        log.warn("No templates related to {} were found.", t.getKey());
-                        return;
+                // 按模版分组
+                Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+                // 新线程执行
+                for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
+                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), string -> vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+                    if (subs == null) {
+                        log.warn("No templates related to {} were found.", entry.getKey());
+                        continue;
                     }
-                    renderTemplate(jo, t.getValue(), configure);
-                });
+                    multi(entry, subs, configure, true);
+                }
+                return;
+            }
+            // 使用指定的模版
+            final Map<Long, Long> mTemplate = configure.getTemplate();
+            Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId()));
+            for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
+                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), string -> vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+                if (subs == null) {
+                    log.warn("No templates related to {} were found.", entry.getKey());
+                    continue;
+                }
+                multi(entry, subs, configure, false);
             }
         }, 500, TimeUnit.MILLISECONDS);
     }

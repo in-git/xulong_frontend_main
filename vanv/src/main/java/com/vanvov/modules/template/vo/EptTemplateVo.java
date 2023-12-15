@@ -7,6 +7,7 @@ import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
+import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
@@ -15,9 +16,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 
 /**
@@ -99,6 +99,18 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String major;
 
     /**
+     * 分屏标识（0单屏 1横向 2纵向）
+     */
+    @ExcelIgnore
+    private String split;
+
+    /**
+     * 分屏别名
+     */
+    @ExcelIgnore
+    private String alias;
+
+    /**
      * 缩放比例
      */
     @ExcelIgnore
@@ -144,11 +156,16 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private boolean disable;
+
     /**
      * 关联模版
      */
     @ExcelIgnore
     private List<Map<String, String>> templateList;
+
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private List<Map<String, String>> goodsList;
 
     @ExcelIgnore
     private EptResolutionVo resolution;
@@ -178,5 +195,17 @@ public class EptTemplateVo extends PramsVo implements Serializable {
 
     public int getResolutionHeight() {
         return resolution == null ? 0 : resolution.getHeight();
+    }
+
+    public List<Map<String, String>> getGoodsList() {
+        if (alias == null || alias.isEmpty()) {
+            alias = "a";
+        }
+        return Arrays.stream(alias.split(",")).map(t -> {
+            Map<String, String> tMap = new HashMap<>();
+            tMap.put("label", t);
+            tMap.put("value", "");
+            return tMap;
+        }).collect(Collectors.toList());
     }
 }
