@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-  import { stageConfig } from '@/data/bus/stage';
+  import { currentStage, stageConfig } from '@/data/bus/stage';
   import { onMounted, ref } from 'vue';
   import { getBoundCount, previewTpl } from '@/api/service/template/template';
   import translate from '@/hook/useTranslate';
@@ -72,7 +72,7 @@
     loading.value = true;
     const result = await previewTpl({
       stage: stageConfig.value,
-      templateList: [],
+      templateList: currentStage.value.components,
     });
     previewImageSrc.value = result.data;
     loading.value = false;

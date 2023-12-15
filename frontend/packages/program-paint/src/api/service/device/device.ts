@@ -34,10 +34,10 @@ export function saveAndSend(data: Partial<Tag> & { goodsList: any[] }) {
 }
 
 // 预览图片
-export function clickTplPreviewWithGoods(query?: Partial<Tag>) {
+export function preview(goodsList: any) {
   return http.request({
-    url: '/priceTag/priceTag/clickTplPreviewWithGoods',
-    method: 'get',
-    params: query,
+    url: '/priceTag/priceTag/preview',
+    method: 'post',
+    data: goodsList,
   });
 }

@@ -12,7 +12,7 @@
         <div class="flex gc-4">
           <a-input-search
             v-model="query.templateName"
-            @search="getList"
+            @search="search"
           ></a-input-search>
           <a-button @click="getList"><icon-refresh /></a-button>
           <a-popover trigger="click" position="br" title=" 尺寸">
@@ -138,6 +138,7 @@
       value: item.resolutionId,
     }));
   };
+
   const getList = async () => {
     const { rows, total } = await listMarket({
       ...query.value,
@@ -148,6 +149,11 @@
     });
     query.value.total = total;
   };
+
+  const search = ()=>{
+    cardList.value=[]
+    getList()
+  }
   /* 选择尺寸 */
   const selectResolution = (value: string | any) => {
     query.value.resolutionId = value;

@@ -4,7 +4,11 @@
       <div class="flex gc-8 align-center">
         <span>选择屏幕</span>
         <a-radio-group v-model="currentScreen" type="button">
-          <a-radio v-for="(item, key) in goodsList" :key="key" :value="item.label">
+          <a-radio
+            v-for="(item, key) in goodsList"
+            :key="key"
+            :value="item.label"
+          >
             {{ item.label }}
           </a-radio>
         </a-radio-group>
@@ -58,7 +62,7 @@
   import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { TableColumnData } from '@arco-design/web-vue';
   import { onMounted, watch, ref } from 'vue';
-  import { clickTplPreviewWithGoods } from '@/api/service/device/device';
+  import { preview } from '@/api/service/device/device';
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
   import { IQueryParams } from '@/interface/http/IAxios';
@@ -107,9 +111,9 @@
       }
     });
     selectedKeys.value.push(item.goodsId);
-    clickTplPreviewWithGoods({
-      goodsId: form.value.goodsId,
-      templateId: form.value.templateId,
+
+    preview({
+      goodsList: goodsList.value,
     }).then((res) => {
       form.value.imgSrc = res.data;
     });

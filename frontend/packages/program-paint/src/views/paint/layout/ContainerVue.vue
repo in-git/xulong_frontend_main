@@ -96,12 +96,13 @@
 
       const { templateData, templateName } = templateInfo.data;
 
-      const { stage } = JSON.parse(templateData);
+      const { stage, templateList } = JSON.parse(templateData);
 
       if (!stage.version) {
         directions[0].split(stage.w, stage.h);
         stage.alias = 'a';
-        // stage.components = templateList;
+        stage.components = templateList;
+        patchField(templateList);
       } else {
         // eslint-disable-next-line prefer-destructuring
         stage.subs.forEach((m: IStage) => {
@@ -112,8 +113,6 @@
       }
 
       stageConfig.value.subs = [stage];
-
-      // patchField(currentStage.value.components[0]);
 
       const tempConfig: any = stageConfig.value;
       // eslint-disable-next-line no-restricted-syntax
