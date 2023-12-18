@@ -611,7 +611,7 @@ public class ModuleServiceImpl implements IModuleService {
                 String key = "" + t.getGoodsId();
                 if (refs == null || refs.isEmpty()) {
                     Map<String, Long> map = new HashMap<>();
-                    map.put("none", t.getGoodsId());
+                    map.put("a", t.getGoodsId());
                     tGoods.put(key, map);
                 } else {
                     key = refs.stream().map(t1 -> "" + t1.getGoodsRefId()).collect(Collectors.joining("_"));
@@ -639,7 +639,7 @@ public class ModuleServiceImpl implements IModuleService {
                 for (EptTemplateSubs tSubs : subs.getSubs()) {
                     final String alias = tSubs.getAlias();
                     // 转换
-                    EptGoods refGoods = "none".equals(t.getKey()) ? goodsMapper.selectById(tMap.get("none")) : goodsMapper.selectById(tMap.get(alias));
+                    EptGoods refGoods = goodsMapper.selectById(tMap.get(alias));
                     // 根据策略切换模版
                     EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : subs;
                     // 渲染分屏
@@ -703,7 +703,7 @@ public class ModuleServiceImpl implements IModuleService {
                     mBuffer.put(1, degreeImage(degree, mBuffer.get(1)));
                 }
                 // 绑定的商品
-                EptGoods ref = "none".equals(t.getKey()) ? goodsMapper.selectById(tMap.get("none")) : goodsMapper.selectById(tMap.get("a"));
+                EptGoods ref = goodsMapper.selectById(tMap.get("a"));
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
                     // 设置预览图

@@ -229,10 +229,7 @@ public class EptTemplateController {
     public Object previewTemplate(@RequestBody JSONObject object) {
         EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
 
-        Long goodsId = object.getLong("goodsId");
-        Map<String, Long> map = new HashMap<>();
-        map.put("a", goodsId);
-
+        Map<String, Long> map = iModuleService.refScreenGoods(object);
         return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
