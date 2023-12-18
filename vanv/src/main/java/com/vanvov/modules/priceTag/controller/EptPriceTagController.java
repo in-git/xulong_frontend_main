@@ -263,7 +263,7 @@ public class EptPriceTagController {
             throw new CustomI18nException("request.param.invalid");
         }
 
-        Map<String, Long> map = iModuleService.refScreenGoods(jo);
+        Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
         return iModuleService.multi(subs, map, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 

@@ -225,11 +225,12 @@ public class EptTemplateController {
     @SuccessHandle
     @ApiOperation("模板预览")
     @PreAuthorize("hasAuthority('template:template:add')")
-    @PostMapping("/previewTpl")
+    @PostMapping(value = {"preview", "/previewTpl"})
     public Object previewTemplate(@RequestBody JSONObject object) {
         EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
 
-        Map<String, Long> map = iModuleService.refScreenGoods(object);
+        Map<String, Long> map = iModuleService.refScreenGoods(object.getJSONObject("stage"), true);
+
         return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 

@@ -394,7 +394,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public Map<String, Long> refScreenGoods(JSONObject jo) {
+    public Map<String, Long> refScreenGoods(JSONObject jo, boolean fill) {
         Map<String, Long> map = new HashMap<>();
         if (jo.containsKey("goodsList")) {
             List<Map<String, String>> goodsList = jo.getObject("goodsList", new TypeReference<>() {
@@ -407,6 +407,12 @@ public class ModuleServiceImpl implements IModuleService {
         } else {
             Long goodsId = jo.getLong("goodsId");
             map.put("a", goodsId);
+            if (fill) {
+                for (int i = 1; i < 8; i++) {
+                    char ch = (char) ('a' + i);
+                    map.put(String.valueOf(ch), goodsId);
+                }
+            }
         }
         return map;
     }
@@ -588,7 +594,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
+    public void issued(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
         // 模式 (全彩/单色)
         LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
         rWrapper.select(EptResolution::getMode).eq(EptResolution::getResolutionId, subs.getResolutionId());
@@ -704,6 +710,7 @@ public class ModuleServiceImpl implements IModuleService {
                 }
                 // 绑定的商品
                 EptGoods ref = goodsMapper.selectById(tMap.get("a"));
+                Map<String, Object> refGoods = goodsUtils.refGoods(ref);
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
                     // 设置预览图
@@ -720,11 +727,11 @@ public class ModuleServiceImpl implements IModuleService {
                                 builder.append("#");
                             }
                         }
-                        rQueue(t1, goodsUtils.refGoods(ref), configure.getTrigger(), configure.getBatchName(), builder.toString());
+                        rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), builder.toString());
                     } else {
                         int nLast = t1.getNLast() + 1;
                         t1.setNLast(nLast < 10 ? nLast : 1);
-                        rQueue(t1, goodsUtils.refGoods(ref), configure.getTrigger(), configure.getBatchName(), null);
+                        rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), null);
                     }
                 }
             });
@@ -742,8 +749,23 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("Missing bound product ID or template ID.");
             return;
         }
+
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
+                .eq(val.length == 1, column, val[0])
+                .in(val.length > 1, column, val)
+                .ne(EptPriceTag::getTemplateId, 0)
+                .isNotNull(EptPriceTag::getTemplateId);
+
+        // 商品更新
+        if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getType())) {
+            LambdaQueryWrapper<EptGoodsRef> refWrapper = new LambdaQueryWrapper<>();
+            refWrapper.eq(val.length == 1, EptGoodsRef::getGoodsRefId, val[0]).in(val.length > 1, EptGoodsRef::getGoodsRefId, val);
+            Set<Long> collected = tagGoodsRefMapper.selectList(refWrapper).stream().map(EptGoodsRef::getTagId).collect(Collectors.toSet());
+            if (!collected.isEmpty()) {
+                wrapper.or().in(EptPriceTag::getTagId, collected);
+            }
+        }
 
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
@@ -764,7 +786,7 @@ public class ModuleServiceImpl implements IModuleService {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
                     }
-                    multi(entry, subs, configure, true);
+                    issued(entry, subs, configure, true);
                 }
                 return;
             }
@@ -777,7 +799,7 @@ public class ModuleServiceImpl implements IModuleService {
                     log.warn("No templates related to {} were found.", entry.getKey());
                     continue;
                 }
-                multi(entry, subs, configure, false);
+                issued(entry, subs, configure, false);
             }
         }, 500, TimeUnit.MILLISECONDS);
     }

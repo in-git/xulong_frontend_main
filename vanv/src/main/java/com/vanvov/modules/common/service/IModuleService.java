@@ -82,21 +82,22 @@ public interface IModuleService {
     void RGB(List<EptTemplateBytes> bytes, BufferedImage cache);
 
     /**
-     * 切换模版版本
+     * 切换模版策略
      *
      * @param func1 模版原始字符串数据
      */
     <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2);
 
     /**
-     * 商品提取转换
+     * 多商品映射多屏
      *
-     * @param jo 原始数据
+     * @param jo   原始数据
+     * @param full 填充其他屏
      */
-    Map<String, Long> refScreenGoods(JSONObject jo);
+    Map<String, Long> refScreenGoods(JSONObject jo, boolean fill);
 
     /**
-     * 模版多屏渲染
+     * 预览
      *
      * @param subs 模版数据
      * @param map  多商品
@@ -108,9 +109,9 @@ public interface IModuleService {
      * @param entry     分组价签
      * @param subs      模版数据
      * @param configure 执行参数
-     * @param auto      自动切换模版
+     * @param auto      自动切换模版策略/使用指定模版
      */
-    void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto);
+    void issued(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto);
 
     /**
      * @param configure 渲染配置

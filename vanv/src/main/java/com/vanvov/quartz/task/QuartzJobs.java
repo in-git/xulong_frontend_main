@@ -299,15 +299,15 @@ public class QuartzJobs {
         }
         jobsMapper.update(new EptJobs(), wrapper);
         // 模版
-        List<Map<String, Long>> mTemplates = object.containsKey("template") ? object.getObject("template", new TypeReference<List<Map<String, Long>>>() {
+        List<Map<String, Long>> mTemplates = object.containsKey("template") ? object.getObject("template", new TypeReference<>() {
         }) : new ArrayList<>();
 
         Map<Long, Long> templates = mTemplates.stream().filter(Objects::nonNull).filter(t -> StrUtils.isInteger(t.get("resolutionId"))).filter(t -> StrUtils.isInteger(t.get("templateId"))).collect(Collectors.toMap(t -> t.get("resolutionId"), t -> t.get("templateId"), (v1, v2) -> v1));
         // 商品
-        String[] strings = object.containsKey("goods") ? object.getObject("goods", new TypeReference<String[]>() {
+        String[] strings = object.containsKey("goods") ? object.getObject("goods", new TypeReference<>() {
         }) : new String[0];
         // 变更字段
-        List<Map<String, Object>> mFields = object.containsKey("fields") ? object.getObject("fields", new TypeReference<List<Map<String, Object>>>() {
+        List<Map<String, Object>> mFields = object.containsKey("fields") ? object.getObject("fields", new TypeReference<>() {
         }) : new ArrayList<>();
 
         Map<String, Map<String, String>> fields = mFields.stream().filter(Objects::nonNull).filter(t -> t.get("label") != null).filter(t -> StrUtils.isFloat(t.get("value"))).collect(Collectors.toMap(t -> (String) t.get("label"), t -> {
