@@ -14,7 +14,7 @@
             v-model="query.templateName"
             @search="search"
           ></a-input-search>
-          <a-button @click="getList"><icon-refresh /></a-button>
+          <a-button @click="search"><icon-refresh /></a-button>
           <a-popover trigger="click" position="br" title=" 尺寸">
             <a-button type="text">
               筛选
@@ -150,13 +150,14 @@
     query.value.total = total;
   };
 
-  const search = ()=>{
-    cardList.value=[]
-    getList()
-  }
+  const search = () => {
+    cardList.value = [];
+    getList();
+  };
   /* 选择尺寸 */
   const selectResolution = (value: string | any) => {
     query.value.resolutionId = value;
+    cardList.value=[]
     getList();
   };
   const clearResolution = () => {

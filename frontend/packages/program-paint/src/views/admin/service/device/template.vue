@@ -78,6 +78,7 @@
   });
   const getList = () => {
     loading.value = true;
+    query.value.resolutionId = form.value.resolutionId || '';
     listTemplate(query.value).then((res) => {
       templateList.value = res.rows.map((item) => {
         item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
@@ -108,7 +109,7 @@
   const selectItem = async (item: ITemplate) => {
     form.value.templateId = item.templateId;
     if (item.goodsList) {
-      goodsList.value = item.goodsList
+      goodsList.value = item.goodsList;
     }
 
     // if (!form.value.goodsId) {
@@ -126,8 +127,11 @@
     query.value.pageNum = 1;
     query.value.resolutionId = form.value.resolutionId ?? '';
     query.value.templateName = '';
-    getList();
+   
   });
+  watch(form,()=>{
+    getList();
+  })
 </script>
 
 <style lang="scss" scoped>
