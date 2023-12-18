@@ -47,7 +47,7 @@
         </div>
 
         <div>
-          <a-button @click="showAssigment = true">分配</a-button>
+          <a-button @click="showAssigment = true">{{ t['分配'] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -185,7 +185,7 @@
             <a-button @click="send(record)">
               {{ t['下发'] }}
             </a-button>
-            <a-button @click="getHistory(record)"> 记录 </a-button>
+            <a-button @click="getHistory(record)"> {{ t['记录'] }} </a-button>
             <a-button @click="editTag(record)">
               {{ t['编辑'] }}
             </a-button>

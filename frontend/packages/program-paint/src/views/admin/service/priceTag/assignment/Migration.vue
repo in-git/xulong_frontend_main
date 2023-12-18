@@ -3,21 +3,21 @@
     <div class="file w-90 h-90 flex flex-s flex-col text-center gr-12">
       <icon-drive-file size="48" />
       <div>
-        <a-button  type="primary" @click="upload">
-          上传文件 <IconUpload />
+        <a-button type="primary" @click="upload">
+          {{ t['上传文件'] }} <IconUpload />
         </a-button>
       </div>
       <div>
         <a-link @click="download">
-          <span class="text-12 text-blue">下载excel模板</span>
+          <span class="text-12 text-blue">{{ t['下载excel'] }}</span>
         </a-link>
       </div>
     </div>
-    <a-modal v-model:visible="visible" title="结果">
+    <a-modal v-model:visible="visible" :title="t['结果']">
       <div class="flex gc-8">
         <a-card class="flex-1">
           <a-statistic
-            title="成功"
+            :title="t['成功']"
             :value="uploadResult.success"
             animation
             :value-style="{ color: '#0fbf60' }"
@@ -26,7 +26,7 @@
         </a-card>
         <a-card class="flex-1">
           <a-statistic
-            title="总数"
+            :title="t['总数']"
             :value="uploadResult.total"
             show-group-separator
           >
@@ -34,7 +34,7 @@
         </a-card>
         <a-card class="flex-1">
           <a-statistic
-            title="失败"
+            :title="t['失败']"
             :value="uploadResult.unknown"
             show-group-separator
             :value-style="{ color: 'red' }"
@@ -43,7 +43,7 @@
         </a-card>
         <a-card class="flex-1">
           <a-statistic
-            title="无权限"
+            :title="t['无权限']"
             :value="uploadResult.unAuths"
             show-group-separator
             :value-style="{ color: 'orange' }"
@@ -51,27 +51,25 @@
           </a-statistic>
         </a-card>
       </div>
-      <a-divider>错误信息</a-divider>
-      <a-table
-
-        :data="uploadResult.tips"
-        :columns="errorColumns"
-      ></a-table>
+      <a-divider>{{ t['错误原因'] }}</a-divider>
+      <a-table :data="uploadResult.tips" :columns="errorColumns"></a-table>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
   import { fileTemplate, updateFile } from '@/api/service/utils';
+  import translate from '@/hook/useTranslate';
   import { useUploadFile } from '@/utils/file';
   import { Message, Modal, TableColumnData } from '@arco-design/web-vue';
   import { ref } from 'vue';
 
+  const t = translate('价签管理');
   const visible = ref(false);
   const errorColumns: TableColumnData[] = [
-    { title: '门店名称', dataIndex: 'name', align: 'center' },
-    { title: '错误原因', dataIndex: 'msg', align: 'center' },
-    { title: '行号', dataIndex: 'index', align: 'center' },
+    { title: t.value['门店名称'], dataIndex: 'name', align: 'center' },
+    { title: t.value['错误原因'], dataIndex: 'msg', align: 'center' },
+    { title: t.value['行号'], dataIndex: 'index', align: 'center' },
   ];
 
   const uploadResult = ref({

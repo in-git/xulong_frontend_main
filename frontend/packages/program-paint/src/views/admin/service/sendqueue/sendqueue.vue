@@ -2,10 +2,10 @@
   <div class="queue">
     <a-card class="mb-16">
       <div class="flex gc-16 justify-between">
-        <div>下发队列</div>
+        <div>{{ t['下发队列'] }}</div>
         <div>
           <a-dropdown>
-            <a-button type="text">按时间补发 <IconDown /></a-button>
+            <a-button type="text">{{ t['按时间补发'] }} <IconDown /></a-button>
             <template #content>
               <a-doption
                 v-for="(item, key) in reissueTimeList"
@@ -51,9 +51,9 @@
         </template>
 
         <template #actions="{ record }">
-          <a-button @click="reissue(record)">补发</a-button>
+          <a-button @click="reissue(record)">{{ t['补发'] }}</a-button>
           <a-button class="mr-8" type="primary" @click="getDetail(record)"
-            >详情
+            >{{ t['详情'] }}
           </a-button>
         </template>
       </a-table>
@@ -61,7 +61,7 @@
     <a-modal
       v-model:visible="modelVisible"
       fullscreen
-      title="下发队列"
+      :title="t['下发队列']"
       @close="reset"
     >
       <DetailsVue ref="detailsRef" :batch-name="batchName"></DetailsVue>
@@ -79,10 +79,12 @@
   } from '@/api/service/sendqueue/sendqueue';
   import { Message } from '@arco-design/web-vue';
   import { IQueryParams } from '@/interface/http/IAxios';
+  import translate from '@/hook/useTranslate';
   import { groupColumns } from './column';
   import DetailsVue from './details/details.vue';
   import { ITime, reissueTimeList } from './sendqueue';
 
+  const t = translate('下发队列');
   const tableData = ref<QueueGroup[]>([]);
 
   const detailsRef = ref();
@@ -159,6 +161,8 @@
     return groupColumns.map((e) => {
       e.align = 'center';
       e.slotName = e.dataIndex;
+      e.title = t.value[e.title as string] || e.title;
+
       return e;
     });
   });

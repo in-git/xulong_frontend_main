@@ -206,6 +206,30 @@
         </a-form-item>
       </a-form>
     </a-modal>
+
+    <a-modal
+      v-model:visible="newTemplate.show"
+      title="复制模板"
+      :footer="false"
+      width="400px"
+    >
+      <div class="my-12">
+        <a-input
+          v-model="newTemplate.rename"
+          size="large"
+          placeholder="请输入模板名称"
+        ></a-input>
+        <a-button
+          size="large"
+          type="primary"
+          class="w-100 mt-12"
+          :disabled="newTemplate.rename.length === 0"
+          @click="submit"
+        >
+          确定
+        </a-button>
+      </div>
+    </a-modal>
   </div>
 </template>
 
@@ -239,6 +263,11 @@
   import { columns } from './columns';
   import { getResolution, resolutionList } from './data';
 
+  const newTemplate = ref({
+    show: false,
+    rename: '',
+    id: '',
+  });
   const router = useRouter();
   const t = translate('模板模块');
   const tc = translate('公共模块');
@@ -291,6 +320,21 @@
         }
       });
     });
+  };
+
+  const rename = async () => {
+    const { code, msg } = await copyTemplate({
+      copyList: [newTemplate.value.id],
+      rename: newTemplate.value.rename,
+    });
+    if (code === 200) {
+      Message.success(msg);
+      newTemplate.value.show = false;
+      newTemplate.value.id = '';
+      newTemplate.value.rename = '';
+    } else {
+      Message.warning(msg);
+    }
   };
   /*  */
   function pageChange(index: number) {
@@ -379,13 +423,20 @@
   };
 
   const copy = async (id: string) => {
-    Message.success('复制成功');
-    copyTemplate({
-      copyList: [id],
-      rename: '',
-    });
+
+    newTemplate.value.id = id;
+    newTemplate.value.show = true;
   };
 
+  const submit =async () => {
+   await copyTemplate({
+      copyList: [newTemplate.value.id],
+      rename: '',
+    });
+    Message.success('复制成功');
+    newTemplate.value.id = "";
+    newTemplate.value.show = false;
+  };
   const pageSizeChange = (size: number) => {
     query.value.pageSize = size;
     getList();

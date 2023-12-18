@@ -3,7 +3,7 @@
     <a-card class="head">
       <div class="flex justify-between">
         <div class="flex gc-4 align-center">
-          模板市场
+          {{ t['模板市场'] }}
           <a-tag>
             [{{ cardList.length }}/
             <template v-if="query.total"> {{ query.total }}] </template>
@@ -15,9 +15,9 @@
             @search="search"
           ></a-input-search>
           <a-button @click="search"><icon-refresh /></a-button>
-          <a-popover trigger="click" position="br" title=" 尺寸">
+          <a-popover trigger="click" position="br" :title="t['分辨率']">
             <a-button type="text">
-              筛选
+              {{ t['筛选'] }}
               <icon-down />
             </a-button>
             <template #content>
@@ -106,9 +106,12 @@
   import { IResolution } from '@/api/service/resolution/resolution';
   import { copyTemplate, listMarket } from '@/api/service/template/template';
   import { ITemplate } from '@/api/service/template/types';
+  import translate from '@/hook/useTranslate';
   import { IQueryParams } from '@/interface/http/IAxios';
   import { Message, SelectOptionData } from '@arco-design/web-vue';
   import { ref, onMounted } from 'vue';
+
+  const t = translate('模板市场');
 
   const loading = ref(true);
 
@@ -157,11 +160,12 @@
   /* 选择尺寸 */
   const selectResolution = (value: string | any) => {
     query.value.resolutionId = value;
-    cardList.value=[]
+    cardList.value = [];
     getList();
   };
   const clearResolution = () => {
     query.value.resolutionId = '';
+    cardList.value = [];
     getList();
   };
   const scroll = () => {

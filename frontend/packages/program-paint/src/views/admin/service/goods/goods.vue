@@ -15,7 +15,7 @@
           >
             <a-button>
               <IconSettings />
-              {{ t['表配置'] }}
+              {{ tc['表配置'] }}
             </a-button>
             <template #content>
               <GlobleTableConfig
@@ -25,7 +25,7 @@
           </a-popover>
 
           <a-button @click="showColumnConfig = true">
-            {{ t['列配置'] }}
+            {{ tc['列配置'] }}
           </a-button>
 
           <div class="relative">
@@ -86,7 +86,7 @@
           </a-popover>
 
           <a-dropdown>
-            <a-button>共享 <IconDown /></a-button>
+            <a-button>{{ t['共享'] }} <IconDown /></a-button>
             <template #content>
               <a-doption
                 v-for="(item, key) in shareOptions"
@@ -196,7 +196,7 @@
         </a-tab-pane>
       </a-tabs>
       <template v-if="!form.disable" #footer>
-        <a-button @click="submit">{{ t['保存'] }}</a-button>
+        <a-button @click="submit">{{ tc['保存'] }}</a-button>
       </template>
     </a-modal>
 
@@ -274,28 +274,28 @@
   /*  */
   const shareOptions = [
     {
-      title: '所有商品公开',
+      title: t.value['所有商品公开'],
       async action() {
         const result = await setGoodsIsPrivate(1);
         getResult(result);
       },
     },
     {
-      title: '所有商品私有',
+      title: t.value['所有商品私有'],
       async action() {
         const result = await setGoodsIsPrivate(0);
         getResult(result);
       },
     },
     {
-      title: '选中商品公开',
+      title: t.value['选中商品公开'],
       async action() {
         const result = await setGoodsIsPrivateBatch(1, selectedKeys.value);
         getResult(result);
       },
     },
     {
-      title: '选中商品私有',
+      title: t.value['选中商品私有'],
       async action() {
         const result = await setGoodsIsPrivateBatch(0, selectedKeys.value);
         getResult(result);

@@ -1,5 +1,4 @@
 import { TableColumnData } from '@arco-design/web-vue';
-
 // eslint-disable-next-line import/prefer-default-export
 export const groupColumns: TableColumnData[] = [
   {

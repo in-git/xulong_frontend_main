@@ -2,7 +2,7 @@
   <div class="goods-list">
     <a-card :title="t['商品列表']" :loading="loading">
       <div class="flex gc-8 align-center">
-        <span>选择屏幕</span>
+        <span>{{ t['选择屏幕'] }}</span>
         <a-radio-group v-model="currentScreen" type="button">
           <a-radio
             v-for="(item, key) in goodsList"
@@ -66,7 +66,6 @@
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { useCloned } from '@vueuse/core';
   import { form, goodsList } from './form';
 
   const router = useRouter();
@@ -84,6 +83,7 @@
     goodsName: '',
     isAsc: 'desc',
   };
+
   const query = ref({
     ...queryObject,
   });
@@ -98,6 +98,7 @@
       align: 'center',
     },
   ];
+
   const { tableConfig, selectedKeys } = useTableConfig(columns);
   const watchColumn = useTranslateTable('商品信息', columns);
   const goodsData = ref<Array<Goods>>([]);
@@ -135,12 +136,6 @@
     getList();
   });
 
-  watch(form, () => {
-    query.value.goodsName = '';
-    getList();
-    console.log(form.value);
-  });
-
   const editGoods = () => {
     router.push({
       path: '/goods',
@@ -160,6 +155,11 @@
     query.value.pageNum = 1;
     getList();
   };
+  watch(form, () => {
+    query.value.goodsName = '';
+    getList();
+    console.log(form.value);
+  });
 </script>
 
 <style lang="scss" scoped>
