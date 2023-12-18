@@ -55,7 +55,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
@@ -127,22 +126,6 @@ public class ModuleServiceImpl implements IModuleService {
             writeCacheTemplate(id, string);
         }
         return func.apply(string);
-    }
-
-    /**
-     * @param id 模板ID
-     */
-    @Deprecated
-    @Override
-    public EptTemplateJson readCacheTemplate(Long id) {
-        return readCacheTemplate(id, string -> {
-            // 兼容旧模版尺寸ID命名
-            string = string.replace("templateResolution", "resolutionId");
-            EptTemplateJson jo = JSON.parseObject(string, EptTemplateJson.class);
-            // 设置ID
-            jo.getStage().setId(id);
-            return jo;
-        });
     }
 
     /**
@@ -316,96 +299,6 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param bgColor 画布背景色
-     * @param bytes   模版数据
-     * @param color   颜色
-     * @param func    消费端
-     */
-    @Override
-    public void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func) {
-        if (bytes == null || bytes.isEmpty()) {
-            return;
-        }
-        // 翻转
-        final boolean rotate = degree != 0;
-        // 颜色
-        final ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(color);
-        // 查找色
-        final ShakeRGB.RGBTriple[] triples = new ShakeRGB.RGBTriple[]{new ShakeRGB.RGBTriple(0, 0, 0), new ShakeRGB.RGBTriple(255, (shakeColor.ordinal() == 1) ? 0 : 255, 0), new ShakeRGB.RGBTriple(255, 255, 255)};
-        // 白色
-        final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
-        // 黑色
-        final int black = 255 << 24;
-
-        // 效果图
-        BufferedImage[] cache = new BufferedImage[3];
-        cache[0] = ImageUtils.defaultBufferImage(width, height, ImageUtils.str2color(bgColor));
-        // 画布
-        for (int i = 1; i < cache.length; i++) {
-            Color bgColour = null;
-            if (i == 1 && "black".equalsIgnoreCase(bgColor)) {
-                bgColour = Color.BLACK;
-            } else if (i == 2 && "red".equalsIgnoreCase(bgColor)) {
-                bgColour = Color.RED;
-            }
-            cache[i] = ImageUtils.createBufferImage(rotate ? height : width, rotate ? width : height, BufferedImage.TYPE_BYTE_BINARY, bgColour == null ? Color.WHITE : bgColour);
-        }
-        bytes.stream().sorted(Comparator.comparingInt(EptTemplateBytes::getZ)).forEach(t -> {
-            BufferedImage buffer = t.getBuffer();
-            int tWidth = buffer.getWidth();
-            int tHeight = buffer.getHeight();
-            // 坐标偏移量
-            int x = t.getX(), y = t.getY();
-
-            for (int i = 0; i < tWidth; i++) {
-                for (int j = 0; j < tHeight; j++) {
-                    int rgb = buffer.getRGB(i, j);
-                    // 透明
-                    if (((rgb >> 24) & 0xff) == 0) continue;
-                    // 红色
-                    int rx = (rgb >> 16) & 0xff;
-                    // 绿色
-                    int gx = (rgb >> 8) & 0xff;
-                    // 蓝色
-                    int bx = rgb & 0xff;
-                    // 颜色近似值
-                    byte near = ShakeRGB.findNearestColor(new ShakeRGB.RGBTriple(rx, gx, bx), triples);
-
-                    // 坐标偏移量
-                    int offsetX_0 = (x + i);
-                    int offsetY_0 = (y + j);
-                    // 预览效果
-                    if (offsetX_0 < width && offsetY_0 < height && offsetX_0 > 0 && offsetY_0 > 0) {
-                        if (near == 0) {
-                            cache[0].setRGB(offsetX_0, offsetY_0, black);// 提取黑色
-                        } else if (near == 1) {
-                            cache[0].setRGB(offsetX_0, offsetY_0, rgb);// 保持颜色
-                        } else {
-                            cache[0].setRGB(offsetX_0, offsetY_0, white);
-                        }
-                    }
-                    int offsetX = rotate ? (y + j) : (x + i);
-                    int offsetY = rotate ? (width - x - i) : (y + j);
-                    // 二值化效果
-                    for (int index = 1; index < cache.length; index++) {
-                        if (offsetX >= cache[index].getWidth() || offsetY >= cache[index].getHeight() || offsetX < 0 || offsetY < 0) {
-                            continue;
-                        }
-                        if (index == 1 && near == 0) {
-                            cache[index].setRGB(offsetX, offsetY, black);// 黑色
-                        } else if (index == 1) {
-                            cache[index].setRGB(offsetX, offsetY, white);// 白色
-                        } else {
-                            cache[index].setRGB(offsetX, offsetY, near == 0 ? white : rgb);// 提取红色/黄色
-                        }
-                    }
-                }
-            }
-        });
-        func.accept(cache);
-    }
-
-    /**
      * @param bytes      数据源
      * @param cache      图像
      * @param shakeColor 颜色混合模式
@@ -500,6 +393,24 @@ public class ModuleServiceImpl implements IModuleService {
         return func2.apply(object);
     }
 
+    @Override
+    public Map<String, Long> refScreenGoods(JSONObject jo) {
+        Map<String, Long> map = new HashMap<>();
+        if (jo.containsKey("goodsList")) {
+            List<Map<String, String>> goodsList = jo.getObject("goodsList", new TypeReference<>() {
+            });
+            for (Map<String, String> t : goodsList) {
+                String string = t.get("value");
+                if (!StrUtils.isInteger(string)) continue;
+                map.put(t.get("label"), Long.parseLong(t.get("value")));
+            }
+        } else {
+            Long goodsId = jo.getLong("goodsId");
+            map.put("a", goodsId);
+        }
+        return map;
+    }
+
     /**
      * @param ref  绑定商品
      * @param jo   默认模版
@@ -551,18 +462,18 @@ public class ModuleServiceImpl implements IModuleService {
 
     /**
      * @param subs 模版数据
+     * @param map  商品
      * @param func 回调
      */
     @Override
-    public <T> T multi(EptTemplateSubs subs, Function<BufferedImage, T> func) {
+    public <T> T multi(EptTemplateSubs subs, Map<String, Long> map, Function<BufferedImage, T> func) {
         if (subs == null) {
             throw new CustomI18nException("template.config.empty");
         }
 
         BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
-        // 主绑定商品
-        EptGoods ref = goodsMapper.selectById(subs.getGoodsId());
         List<EptTemplateSubs> subsLists = subs.getSubs();
+
         log.info("MULTI => name: {} id: {} size: {} deviceColor:{} subsSize:{}", subs.getName(), subs.getId(), subs.getBackgroundColor(), subs.getDeviceColor(), subsLists.size());
 
         if (!subsLists.isEmpty()) {
@@ -582,7 +493,7 @@ public class ModuleServiceImpl implements IModuleService {
                 log.info("alias: {} attributes: {}", alias, tSubs.getAttributes().size());
                 // 转换
                 EptTemplateSubs refSubs;
-                EptGoods refGoods = tSubs.getGoodsId() == null ? ref : (goodsMapper.selectById(tSubs.getGoodsId()));
+                EptGoods refGoods = goodsMapper.selectById(map.get(alias));
                 refSubs = refTemplate(refGoods, subs, t -> t.getSubs().stream().filter(t1 -> alias.equals(t1.getAlias())).findFirst().orElse(null));
 
                 if (refSubs == null) continue;
@@ -676,7 +587,8 @@ public class ModuleServiceImpl implements IModuleService {
         return obj;
     }
 
-    private void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
+    @Override
+    public void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
         // 模式 (全彩/单色)
         LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
         rWrapper.select(EptResolution::getMode).eq(EptResolution::getResolutionId, subs.getResolutionId());
@@ -831,11 +743,7 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
-                .eq(val.length == 1, column, val[0])
-                .in(val.length > 1, column, val)
-                .ne(EptPriceTag::getTemplateId, 0)
-                .isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);

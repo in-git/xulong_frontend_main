@@ -9,7 +9,6 @@
         <result property="templateId" column="template_id"/>
         <result property="mac" column="mac"/>
         <result property="resolutionId" column="resolution_id"/>
-        <result property="multiGoods" column="multi_goods"/>
         <result property="stationId" column="station_id"/>
         <result property="tagColor" column="tag_color"/>
         <result property="tagModel" column="tag_model"/>
@@ -60,10 +59,9 @@
     <!-- 列表字段 -->
     <sql id="selectEptPriceTagVo">
         tag_id
-        , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , multi_goods
-        , binding_time , bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi ,
-        remark , refresh_times , img_src , soc , power, rate , fw_version , fw_target , location, centigrade , n_last ,
-        dept_id
+        , tag_code , goods_id , template_id , mac , resolution_id , station_id , tag_color , tag_model , binding_time
+        , bind_mode , last_update_time , last_online_time , status , create_by , create_time , rssi , remark
+        , refresh_times , img_src , soc , power, rate , fw_version , fw_target , location, centigrade , n_last , dept_id
     </sql>
 
     <!-- 数据范围 -->

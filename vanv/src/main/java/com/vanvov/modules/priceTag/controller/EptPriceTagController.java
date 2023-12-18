@@ -1,6 +1,8 @@
 package com.vanvov.modules.priceTag.controller;
 
 import cn.hutool.core.img.ImgUtil;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.core.domain.LoginUser;
@@ -15,6 +17,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -32,6 +35,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -247,22 +251,36 @@ public class EptPriceTagController {
         return vo;
     }
 
-    /**
-     * 价签绑定效果预览
-     *
-     * @return 预览URL
-     */
-    @ApiOperation("绑定预览")
+    @ApiOperation("预览")
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @SuccessHandle
-    @GetMapping("/clickTplPreviewWithGoods")
-    public Object tplGoodsEPTTie(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id, @RequestParam(name = "goodsId", required = false) Long goodsId) {
+    @PostMapping("preview")
+    public Object preview(@RequestBody JSONObject jo) {
+        Long id = jo.getLong("templateId");
+        if (id == null) {
+            throw new CustomI18nException("form.input.key.empty");
+        }
+
         EptTemplateSubs subs = iModuleService.readCacheTemplate(id, string -> iModuleService.vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
         if (subs == null) {
             throw new CustomI18nException("request.param.invalid");
         }
-        subs.setGoodsId(goodsId);
-        return iModuleService.multi(subs, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+
+
+        if (jo.containsKey("goodsList")) {
+            Map<String, Long> collected = jo.getObject("goodsList", new TypeReference<List<Map<String, String>>>() {
+                    }).stream().filter(t -> StringUtils.isNotBlank(t.get("label")))
+                    .filter(t -> StrUtils.isInteger(t.get("value")))
+                    .collect(Collectors.toMap(t1 -> t1.get("label"), t1 -> Long.parseLong(t1.get("value")), (v1, v2) -> v1));
+
+            return iModuleService.multi(subs, collected, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        }
+
+        Long goodsId = jo.getLong("goodsId");
+        Map<String, Long> map = new HashMap<>();
+        map.put("a", goodsId);
+
+        return iModuleService.multi(subs, map, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**

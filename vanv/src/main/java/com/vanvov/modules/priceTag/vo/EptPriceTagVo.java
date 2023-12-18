@@ -100,11 +100,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private Long stationId;
 
     /**
-     * 绑定商品列表
-     */
-    @ExcelIgnore
-    private String multiGoods;
-    /**
      * 价签颜色
      */
     @Manifest(2)

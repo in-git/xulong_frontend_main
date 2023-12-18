@@ -70,11 +70,6 @@ public class EptTemplateSubs {
     private String deviceColor;
 
     /**
-     * 商品ID
-     */
-    private Long goodsId;
-
-    /**
      * 组件元素
      */
     @JSONField(name = "components")

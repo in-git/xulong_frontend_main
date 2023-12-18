@@ -165,7 +165,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setResolutionId(Long.valueOf(subs.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
 
-        String picture = iModuleService.multi(subs, t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+        String picture = iModuleService.multi(subs, new HashMap<>(), t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
 
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
@@ -213,7 +213,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
-                String picture = iModuleService.multi(subs, t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
+                String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 

@@ -152,21 +152,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return ref;
         }).collect(Collectors.toSet());
 
-        List<Long> multiGoods = new ArrayList<>();
         for (EptGoodsRef ref : goodsRefSet) {
             if (goodsRefMapper.insert(ref) == 0) {
                 throw new CustomI18nException("tag.goods.bind.failed");
             }
-            multiGoods.add(ref.getGoodsRefId());
         }
 
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
-                .set(!multiGoods.isEmpty(), EptPriceTag::getMultiGoods, multiGoods.stream().map(t -> "" + t).collect(Collectors.joining(",")))
-                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
-                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
-                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
-                .eq(EptPriceTag::getTagId, vo.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
 
         if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");

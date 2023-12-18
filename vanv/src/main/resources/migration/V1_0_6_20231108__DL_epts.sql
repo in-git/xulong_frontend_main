@@ -28,7 +28,6 @@ ALTER TABLE `ept_send_queue` ADD `type` char(1) DEFAULT '0' COMMENT '队列类�
 ALTER TABLE `ept_station` ADD KEY `ept_station_index` (`dept_id`,`station_name`) USING BTREE;
 ALTER TABLE `ept_station` ADD KEY `ept_name_index` (`station_name`) USING BTREE;
 -- 价签
-ALTER TABLE `ept_price_tag` ADD `multi_goods` varchar(255) DEFAULT '' COMMENT '多商品ID' AFTER `resolution_id`;
 ALTER TABLE `ept_price_tag` ADD KEY `ept_location_index` (`location`) USING BTREE;
 
 --

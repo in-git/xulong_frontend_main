@@ -6,14 +6,16 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.paint.RGBPixels;
 import com.vanvov.common.utils.paint.ShakeRGB;
-import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.domain.EptAttribute;
+import com.vanvov.modules.common.domain.EptTemplateBytes;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -30,13 +32,6 @@ public interface IModuleService {
      * @param func 回调
      */
     <T> T readCacheTemplate(Long id, Function<String, T> func);
-
-    /**
-     * 读取模板数据
-     *
-     * @param id 模板ID
-     */
-    EptTemplateJson readCacheTemplate(Long id);
 
     /**
      * 将模板缓存到Redis
@@ -69,14 +64,6 @@ public interface IModuleService {
     void rAttr(List<EptAttribute> attributes, Map<String, Object> obj, boolean skip);
 
     /**
-     * @param bgColor 画布背景色
-     * @param bytes   模版数据
-     * @param color   颜色
-     * @param func    消费端
-     */
-    void mixRGBPixels(String bgColor, List<EptTemplateBytes> bytes, String color, int degree, int width, int height, Consumer<BufferedImage[]> func);
-
-    /**
      * 混色效果
      *
      * @param bytes 数据源
@@ -102,12 +89,28 @@ public interface IModuleService {
     <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2);
 
     /**
+     * 商品提取转换
+     *
+     * @param jo 原始数据
+     */
+    Map<String, Long> refScreenGoods(JSONObject jo);
+
+    /**
      * 模版多屏渲染
      *
      * @param subs 模版数据
+     * @param map  多商品
      * @param func 回调
      */
-    <T> T multi(EptTemplateSubs subs, Function<BufferedImage, T> func);
+    <T> T multi(EptTemplateSubs subs, Map<String, Long> map, Function<BufferedImage, T> func);
+
+    /**
+     * @param entry     分组价签
+     * @param subs      模版数据
+     * @param configure 执行参数
+     * @param auto      自动切换模版
+     */
+    void multi(Map.Entry<Long, List<EptPriceTag>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto);
 
     /**
      * @param configure 渲染配置

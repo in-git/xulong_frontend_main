@@ -227,7 +227,13 @@ public class EptTemplateController {
     @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/previewTpl")
     public Object previewTemplate(@RequestBody JSONObject object) {
-        return iModuleService.multi(object.getObject("stage", EptTemplateSubs.class), t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+
+        Long goodsId = object.getLong("goodsId");
+        Map<String, Long> map = new HashMap<>();
+        map.put("a", goodsId);
+
+        return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     /**

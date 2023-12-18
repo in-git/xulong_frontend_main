@@ -79,7 +79,7 @@ public class PramsVo {
     }
 
     public Map<String, Object> getParams() {
-        params.put("scope", scope);
+        params.put("scope", scope == null ? "0" : scope);
         params.put("queryType", queryType);
         return params;
     }

@@ -62,11 +62,6 @@ public class EptPriceTag implements Serializable {
     private Long stationId;
 
     /**
-     * 绑定商品列表
-     */
-    private String multiGoods;
-
-    /**
      * 价签颜色
      */
     private String tagColor;
