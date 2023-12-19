@@ -56,9 +56,12 @@
             <if test="ew.major != null and ew.major != ''">
                 and major = #{ew.major}
             </if>
-            <if test="ew.split != null and ew.split != ''">
+            <!--<if test="ew.split != null and ew.split != ''">
                 and split = #{ew.split}
             </if>
+            <if test="ew.alias != null and ew.alias != ''">
+                and alias = #{ew.alias}
+            </if>-->
             <choose>
                 <when test="ew.deptId == null">
                     and dept_id = NULL

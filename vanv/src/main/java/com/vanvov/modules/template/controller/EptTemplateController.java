@@ -298,7 +298,9 @@ public class EptTemplateController {
     @PreAuthorize("hasAuthority('template:template:add')")
     @GetMapping("refOptions")
     public Object refTemplateList(EptTemplateVo param) {
-        EptTemplate template = iEptTemplateService.getById(param.getTemplateId());
+        LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptTemplate::getResolutionId, EptTemplate::getDeptId, EptTemplate::getSplit, EptTemplate::getAlias).eq(EptTemplate::getTemplateId, param.getTemplateId());
+        EptTemplate template = iEptTemplateService.getOne(wrapper);
         if (template == null) {
             return new ArrayList<>();
         }
@@ -307,6 +309,8 @@ public class EptTemplateController {
         vo.setResolutionId(template.getResolutionId());
         vo.setDeptId(template.getDeptId());
         vo.setMajor("1");
+        vo.setSplit(template.getSplit());
+        vo.setAlias(template.getAlias());
 
         return iEptTemplateService.mList(vo).stream().map(t -> {
             Map<String, Object> tMap = new HashMap<>();

@@ -92,7 +92,7 @@ public interface IModuleService {
      * 多商品映射多屏
      *
      * @param jo   原始数据
-     * @param full 填充其他屏
+     * @param fill 填充其他屏
      */
     Map<String, Long> refScreenGoods(JSONObject jo, boolean fill);
 

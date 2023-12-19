@@ -758,7 +758,7 @@ public class ModuleServiceImpl implements IModuleService {
                 .isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新
-        if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getType())) {
+        if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
             LambdaQueryWrapper<EptGoodsRef> refWrapper = new LambdaQueryWrapper<>();
             refWrapper.eq(val.length == 1, EptGoodsRef::getGoodsRefId, val[0]).in(val.length > 1, EptGoodsRef::getGoodsRefId, val);
             Set<Long> collected = tagGoodsRefMapper.selectList(refWrapper).stream().map(EptGoodsRef::getTagId).collect(Collectors.toSet());
