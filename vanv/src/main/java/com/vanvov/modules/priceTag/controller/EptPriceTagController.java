@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.TimeZone;
@@ -196,6 +197,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptPriceTagVo vo) {
+        iEptPriceTagService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getTagId());
         if (!iEptPriceTagService.editVo(vo, EptPriceTag.class)) {
             throw new CustomI18nException();
         }
@@ -209,6 +211,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:remove')")
     @DeleteMapping("/{tagIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] tagIds) {
+        iEptPriceTagService.permissions(tokenService.getLoginUser(ServletUtils.getRequest()), tagIds);
         if (!iEptPriceTagService.removeByIds(Arrays.asList(tagIds))) {
             throw new CustomI18nException();
         }
@@ -361,6 +364,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @PutMapping("/saveAndSend")
     public Object bind(@RequestBody EptPriceTagVo vo) {
+        iEptPriceTagService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getTagId());
         iEptPriceTagService.bind(vo);
         return "SUCCESS";
     }

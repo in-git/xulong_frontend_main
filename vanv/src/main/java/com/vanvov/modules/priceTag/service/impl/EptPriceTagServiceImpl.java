@@ -41,6 +41,7 @@ import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.mqtt.client.MqttService;
+import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -530,5 +531,37 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) count++;
         }
         return count;
+    }
+
+    @Override
+    public void permission(LoginUser loginUser, Long id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getDeptId).eq(EptPriceTag::getTagId, id);
+            EptPriceTag priceTag = getOne(wrapper);
+            if (priceTag != null) {
+                SysUser sysUser = loginUser.getUser();
+                if (priceTag.getDeptId() == null || !(priceTag.getDeptId().equals(sysUser.getDeptId()))) {
+                    throw new CustomI18nException("sys.no.permission", priceTag.getTagCode());
+                }
+            }
+        }
+    }
+
+    @Override
+    public void permissions(LoginUser loginUser, Long[] id) {
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            Long deptId = loginUser.getUser().getDeptId();
+            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+            // 共享商品
+            wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getDeptId).eq(id.length == 1, EptPriceTag::getTagId, id[0]).in(id.length > 1, EptPriceTag::getTagId, Arrays.asList(id));
+
+            List<EptPriceTag> priceTags = list(wrapper);
+            Set<String> strings = priceTags.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptPriceTag::getTagCode).collect(Collectors.toSet());
+
+            if (!strings.isEmpty()) {
+                throw new CustomI18nException("sys.no.permission", strings);
+            }
+        }
     }
 }

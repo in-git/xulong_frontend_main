@@ -436,8 +436,9 @@ public class ModuleServiceImpl implements IModuleService {
         if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
             return func.apply(rMap.get(STOCK));
         }
+        BigDecimal zero = new BigDecimal("0.00");
         // 促销模版
-        if (rMap.containsKey(SALE) && ref.getSalePrice() != null) {
+        if (rMap.containsKey(SALE) && ref.getSalePrice() != null && !ref.getSalePrice().equals(zero)) {
             Date begin = ref.getPromotionBegin();
             Date end = ref.getPromotionEnd();
             Date now = new Date();
@@ -446,7 +447,7 @@ public class ModuleServiceImpl implements IModuleService {
             }
         }
         // 会员模版
-        if (rMap.containsKey(MEMBER) && ref.getMemberPrice() != null) {
+        if (rMap.containsKey(MEMBER) && ref.getMemberPrice() != null && !ref.getMemberPrice().equals(zero)) {
             return func.apply(rMap.get(MEMBER));
         }
         // 默认模版
