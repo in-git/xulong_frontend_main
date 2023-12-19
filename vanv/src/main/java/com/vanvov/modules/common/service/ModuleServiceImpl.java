@@ -56,7 +56,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -105,11 +104,10 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     /**
-     * @param id   模版ID
-     * @param func 回调
+     * @param id 模版ID
      */
     @Override
-    public <T> T readCacheTemplate(Long id, Function<String, T> func) {
+    public <T> T readCacheTemplate(Long id, Function<JSONObject, T> func) {
         String string = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, "" + id);
         // 缓存中不存在模版数据
         if (string == null || string.isEmpty()) {
@@ -125,7 +123,26 @@ public class ModuleServiceImpl implements IModuleService {
             // 缓存到redis中
             writeCacheTemplate(id, string);
         }
-        return func.apply(string);
+        // JSON格式错误
+        if (!JSON.isValid(string)) return null;
+
+        JSONObject object = JSONObject.parseObject(string);
+        JSONPath.set(object, "$.stage.id", id);
+
+        // JSON版本切换
+        if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
+
+            JSONPath.set(object, "$.stage.version", "甲");
+            JSONPath.set(object, "$.stage.split", "0");
+            List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
+            });
+            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+            subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
+            subs.setAlias("a");
+
+            JSONPath.set(object, "$.stage.subs", List.of(subs));
+        }
+        return func.apply(object);
     }
 
     /**
@@ -372,28 +389,6 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2) {
-        String string = func1.get();
-        if (!JSON.isValid(string)) return null;
-
-        JSONObject object = JSON.parseObject(string);
-        // JSON版本切换
-        if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
-
-            JSONPath.set(object, "$.stage.version", "甲");
-            JSONPath.set(object, "$.stage.split", "0");
-            List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
-            });
-            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
-            subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
-            subs.setAlias("a");
-
-            JSONPath.set(object, "$.stage.subs", List.of(subs));
-        }
-        return func2.apply(object);
-    }
-
-    @Override
     public Map<String, Long> refScreenGoods(JSONObject jo, boolean fill) {
         Map<String, Long> map = new HashMap<>();
         if (jo.containsKey("goodsList")) {
@@ -431,8 +426,7 @@ public class ModuleServiceImpl implements IModuleService {
         wrapper.select(EptTemplateRef::getTemplateRefId, EptTemplateRef::getTemplateRefName).eq(EptTemplateRef::getTemplateId, jo.getId());
         Map<String, EptTemplateSubs> rMap = new HashMap<>();
         for (EptTemplateRef templateRef : templateRefMapper.selectList(wrapper)) {
-            String string = readCacheTemplate(templateRef.getTemplateRefId(), t -> t);
-            EptTemplateSubs cache = vMigrate(() -> string, t -> t.getObject("stage", EptTemplateSubs.class));
+            EptTemplateSubs cache = readCacheTemplate(templateRef.getTemplateRefId(), t -> t.getObject("stage", EptTemplateSubs.class));
             if (cache == null) continue;
             String refName = templateRef.getTemplateRefName();
             rMap.put(refName, cache);
@@ -492,6 +486,7 @@ public class ModuleServiceImpl implements IModuleService {
 
             Graphics2D g2d = image.createGraphics();
             int width = image.getWidth();
+            int height = image.getHeight();
             int offsetX = 0, offsetY = 0;
 
             for (EptTemplateSubs tSubs : subsLists) {
@@ -527,10 +522,15 @@ public class ModuleServiceImpl implements IModuleService {
                     } else {
                         RGB(templateBytes, cache);
                     }
+                    // 纵轴偏移
                     if ((offsetX + cache.getWidth()) > width) {
                         offsetX = 0;
-                        // 纵轴偏移
                         offsetY += cache.getHeight();
+                    }
+                    // 纵轴偏移
+                    if (offsetY + cache.getHeight() > height) {
+                        offsetX = cache.getWidth();
+                        offsetY = 0;
                     }
                     // 合并
                     g2d.drawImage(cache, offsetX, offsetY, cache.getWidth(), cache.getHeight(), null);
@@ -721,7 +721,7 @@ public class ModuleServiceImpl implements IModuleService {
                         StringBuilder builder = new StringBuilder();
                         for (Map.Entry<Integer, BufferedImage> tEntry : mBuffer.entrySet()) {
                             Integer i = tEntry.getKey();
-                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + (i + 1), ImageDrawUtils.IMAGE_FORMAT, tEntry.getValue(), VanvConfig.getProfile());
+                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, tEntry.getValue(), VanvConfig.getProfile());
                             builder.append(httpPre).append(str);
                             if (i < mBuffer.size() - 1) {
                                 builder.append("#");
@@ -777,7 +777,7 @@ public class ModuleServiceImpl implements IModuleService {
                 Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
                 // 新线程执行
                 for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
-                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), string -> vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                     if (subs == null) {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
@@ -790,7 +790,7 @@ public class ModuleServiceImpl implements IModuleService {
             final Map<Long, Long> mTemplate = configure.getTemplate();
             Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId()));
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
-                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), string -> vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {
                     log.warn("No templates related to {} were found.", entry.getKey());
                     continue;

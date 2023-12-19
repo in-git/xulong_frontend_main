@@ -360,10 +360,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
         return stationNum == null ? stationVo == null ? "" : stationVo.getStationNum() : stationNum;
     }
 
-    public String getStoreName() {
-        return storeName == null ? stationVo == null ? "" : stationVo.getStoreName() : storeName;
-    }
-
     public String getGoodsName() {
         return goodsName == null ? goodsVo == null ? "" : goodsVo.getGoodsName() : goodsName;
     }

@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 /**
  * @authoer: HuangYongLang
@@ -31,7 +30,7 @@ public interface IModuleService {
      * @param id   模版ID
      * @param func 回调
      */
-    <T> T readCacheTemplate(Long id, Function<String, T> func);
+    <T> T readCacheTemplate(Long id, Function<JSONObject, T> func);
 
     /**
      * 将模板缓存到Redis
@@ -80,13 +79,6 @@ public interface IModuleService {
      * @param cache 图像
      */
     void RGB(List<EptTemplateBytes> bytes, BufferedImage cache);
-
-    /**
-     * 切换模版策略
-     *
-     * @param func1 模版原始字符串数据
-     */
-    <T> T vMigrate(Supplier<String> func1, Function<JSONObject, T> func2);
 
     /**
      * 多商品映射多屏

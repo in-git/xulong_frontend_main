@@ -258,7 +258,7 @@ public class EptPriceTagController {
             throw new CustomI18nException("form.input.key.empty");
         }
 
-        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, string -> iModuleService.vMigrate(() -> string, object -> null == object ? null : object.getObject("stage", EptTemplateSubs.class)));
+        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
         if (subs == null) {
             throw new CustomI18nException("request.param.invalid");
         }

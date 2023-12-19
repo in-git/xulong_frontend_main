@@ -103,7 +103,8 @@ public class LabelController {
         if (tag != null && !tag.getNLast().equals(nlast)) {
             // URL前缀
             String prefixUrl = VanvConfig.getHttpPre();
-            EptTemplateSubs subs = moduleService.readCacheTemplate(tag.getTemplateId(), string -> moduleService.vMigrate(() -> string, t -> t.getObject("stage", EptTemplateSubs.class)));
+            EptTemplateSubs subs = moduleService.readCacheTemplate(tag.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
+
             // 读取视频控件
             EptAttribute attr = subs.getAttributes().stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
             // 背景图片名称

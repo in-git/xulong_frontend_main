@@ -2,6 +2,7 @@ package com.vanvov.modules.template.service.impl;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSONPath;
+import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -14,6 +15,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
@@ -182,12 +184,31 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         return template;
     }
 
+    private JSONObject vMigrate(String string) {
+        JSONObject object = JSONObject.parseObject(string);
+        // JSON版本切换
+        if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
+
+            JSONPath.set(object, "$.stage.version", "甲");
+            JSONPath.set(object, "$.stage.split", "0");
+            List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
+            });
+            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+            subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
+            subs.setAlias("a");
+
+            JSONPath.set(object, "$.stage.subs", List.of(subs));
+        }
+
+        return object;
+    }
+
     @Override
     public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId, String rename) {
         int count = 0;
         if (!templates.isEmpty()) {
             for (EptTemplate eptTemplate : templates) {
-                JSONObject object = iModuleService.vMigrate(eptTemplate::getTemplateData, t -> t);
+                JSONObject object = vMigrate(eptTemplate.getTemplateData());
                 if (object == null) continue;
                 // 设置新ID
                 JSONPath.set(object, "$.stage.id", StrUtils.snowId());
