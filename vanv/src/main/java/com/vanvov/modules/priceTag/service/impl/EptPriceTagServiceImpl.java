@@ -159,11 +159,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
 
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
-                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
-                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
-                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
-                .eq(EptPriceTag::getTagId, vo.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId()).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
 
         if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
@@ -177,7 +173,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      */
     @Override
     public int refModify(Long to, Long[] serializable) {
-        if (serializable == null) return 0;
+        if (serializable == null || serializable.length == 0) return 0;
         if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true)) {
             // 解除商品绑定
             RefUtils.refObject(this, EptPriceTag::getGoodsId, 0L, EptPriceTag::getTagId, serializable);
@@ -185,6 +181,10 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             RefUtils.refObject(this, EptPriceTag::getTemplateId, 0L, EptPriceTag::getTagId, serializable);
             // 解除基站绑定
             RefUtils.refObject(this, EptPriceTag::getStationId, 0L, EptPriceTag::getTagId, serializable);
+            // 多商品关系解除
+            LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(serializable.length == 1, EptGoodsRef::getTagId, serializable[0]).in(serializable.length > 1, EptGoodsRef::getTagId, Arrays.asList(serializable));
+            goodsRefMapper.delete(wrapper);
             return serializable.length;
         }
         return 0;

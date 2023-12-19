@@ -431,12 +431,12 @@ public class ModuleServiceImpl implements IModuleService {
         wrapper.select(EptTemplateRef::getTemplateRefId, EptTemplateRef::getTemplateRefName).eq(EptTemplateRef::getTemplateId, jo.getId());
         Map<String, EptTemplateSubs> rMap = new HashMap<>();
         for (EptTemplateRef templateRef : templateRefMapper.selectList(wrapper)) {
-            EptTemplateSubs cache = readCacheTemplate(templateRef.getTemplateRefId(), string -> JSON.parseObject(string).getObject("stage", EptTemplateSubs.class));
+            String string = readCacheTemplate(templateRef.getTemplateRefId(), t -> t);
+            EptTemplateSubs cache = vMigrate(() -> string, t -> t.getObject("stage", EptTemplateSubs.class));
             if (cache == null) continue;
             String refName = templateRef.getTemplateRefName();
             rMap.put(refName, cache);
         }
-
         final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
         // 库存模版
         if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
@@ -751,11 +751,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
-                .eq(val.length == 1, column, val[0])
-                .in(val.length > 1, column, val)
-                .ne(EptPriceTag::getTemplateId, 0)
-                .isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新
         if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
