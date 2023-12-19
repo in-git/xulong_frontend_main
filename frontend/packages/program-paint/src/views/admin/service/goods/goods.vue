@@ -79,8 +79,10 @@
             <a-button type="outline"> {{ tc['导出'] }} <IconDown /> </a-button>
             <template #content>
               <div class="flex flex-col gr-4" style="width: 140px">
-                <a-button @click="exportFile"> 商品信息 </a-button>
-                <a-button @click="exportManifestFile"> 商品清单 </a-button>
+                <a-button @click="exportFile"> {{ t['商品信息'] }} </a-button>
+                <a-button @click="exportManifestFile">
+                  {{ t['商品清单'] }}
+                </a-button>
               </div>
             </template>
           </a-popover>
@@ -161,7 +163,7 @@
               {{ tc['编辑'] }}
             </a-button>
 
-            <InDelete v-if="!record.disable" @ok="delByIds(record.goodsId)">
+            <InDelete :disabled="record.disable" @ok="delByIds(record.goodsId)">
               {{ tc['删除'] }}
             </InDelete>
           </div>
@@ -389,7 +391,7 @@
     let config = '';
     if (!item) {
       // eslint-disable-next-line prefer-destructuring
-      config = selectedKeys.value[0];
+      config = selectedKeys.value[0] as any;
     } else {
       config = item.goodsId;
     }

@@ -47,7 +47,7 @@
         </template>
         <template #mode="{ record }">
           <a-tag>
-            {{ modeOptions[record.mode].label }}
+            {{ t[modeOptions[record.mode].label] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
@@ -230,13 +230,13 @@
       });
   }
 
-  const modeOptions = [
+  const modeOptions: any[] = [
     {
-      label: '单色',
+      label: "单色",
       value: 0,
     },
     {
-      label: '全彩',
+      label: "全彩",
       value: 1,
     },
   ];

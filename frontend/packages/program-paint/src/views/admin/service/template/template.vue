@@ -96,8 +96,8 @@
         </template>
 
         <template #major="{ record }">
-          <a-tag v-if="`${record.major}` === EMAJOR.MAIN">主</a-tag>
-          <a-tag v-else>副</a-tag>
+          <a-tag v-if="`${record.major}` === EMAJOR.MAIN">{{ t['主'] }}</a-tag>
+          <a-tag v-else>{{ t['副'] }}</a-tag>
         </template>
 
         <template #share="{ record }">
@@ -423,18 +423,17 @@
   };
 
   const copy = async (id: string) => {
-
     newTemplate.value.id = id;
     newTemplate.value.show = true;
   };
 
-  const submit =async () => {
-   await copyTemplate({
+  const submit = async () => {
+    await copyTemplate({
       copyList: [newTemplate.value.id],
       rename: '',
     });
     Message.success('复制成功');
-    newTemplate.value.id = "";
+    newTemplate.value.id = '';
     newTemplate.value.show = false;
   };
   const pageSizeChange = (size: number) => {

@@ -9,12 +9,12 @@
           <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
           <a-popover trigger="click" position="bl" :title="t['导出']">
-            <a-button> {{ t['导出'] }}<IconDown /> </a-button>
+            <a-button> {{ tc['导出'] }}<IconDown /> </a-button>
             <template #content>
               <div class="flex flex-col gr-4" style="width: 140px">
-                <a-button @click="exportFile"> 标签信息 </a-button>
-                <a-button @click="exportManifestFile"> 设备清单 </a-button>
-                <a-button @click="exportRelationsFile"> 绑定关系 </a-button>
+                <a-button @click="exportFile"> {{ t['标签信息'] }} </a-button>
+                <a-button @click="exportManifestFile"> {{ t['设备清单'] }} </a-button>
+                <a-button @click="exportRelationsFile"> {{ t['绑定关系'] }} </a-button>
               </div>
             </template>
           </a-popover>

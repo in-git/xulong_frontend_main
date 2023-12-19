@@ -138,14 +138,17 @@
 
   const t = translate('定时任务');
   const tc = translate('公共模块');
+  const tt = translate('价签管理');
   const filedList = ref<SelectOptionData[]>([]);
 
   const getFiled = () => {
     queryField({ fieldType: 1, status: 0 }).then((res) => {
       res.data.forEach((item: any) => {
+        console.log(tt.value[item.fieldName]);
+        
         filedList.value.push({
           value: item.fieldCode,
-          label: item.fieldName,
+          label: tt.value[item.fieldName],
         });
       });
     });

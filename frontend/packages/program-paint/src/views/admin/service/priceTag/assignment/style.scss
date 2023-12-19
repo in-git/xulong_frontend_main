@@ -11,6 +11,8 @@
     border-radius: 4px;
     overflow: hidden;
     min-width: 800px;
+    height: fit-content;
+    padding-bottom: 20px;
   }
   .head {
     height: 36px;
@@ -40,6 +42,7 @@
     border-radius: 4px;
   }
 }
-::v-deep(.arco-tabs-pane){
+::v-deep(.arco-tabs-pane) {
   height: 510px;
+  padding: 10px;
 }

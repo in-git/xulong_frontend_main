@@ -220,19 +220,19 @@ export const whiteSpaceList = ref([
 ]);
 export const scopeOptions = [
   {
-    label: '本门店',
+    label: tc.value['本门店'],
     value: '0',
   },
   {
-    label: '子门店',
+    label: tc.value['子门店'],
     value: '1',
   },
   {
-    label: '本门店和子门店',
+    label: tc.value['本门店和子门店'],
     value: '2',
   },
   {
-    label: '所有',
+    label: tc.value['所有'],
     value: '3',
   },
 ];
@@ -247,3 +247,7 @@ export const isList = ref([
     value: '0',
   },
 ]);
+export const aliasOptions = {
+  a: '分屏1',
+  b: '分屏2',
+};

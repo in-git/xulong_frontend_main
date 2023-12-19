@@ -102,5 +102,5 @@ export interface IStage {
   /* 组件列表 */
   components: IShapeProps[];
   /* 别名 */
-  alias?: 'a' | 'b';
+  alias?: 'a' | 'b' 
 }

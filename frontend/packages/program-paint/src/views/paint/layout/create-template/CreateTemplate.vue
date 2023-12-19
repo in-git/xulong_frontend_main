@@ -23,7 +23,7 @@
             </li>
           </ul>
           <a-divider></a-divider>
-          <div class="mb-12">方向</div>
+          <div class="mb-12">{{ t['分屏'] }}</div>
           <ul class="flex w-100 flex-wrap direction">
             <li
               v-for="item in directions"

@@ -1,9 +1,11 @@
 <template>
   <div class="part flex">
     <div class="tags pl-4">
-      <a-card >
+      <a-card>
         <template #title>
-          <span class="text-12">已选择价签【{{ selectedKeys.length }}】</span>
+          <span class="text-12"
+            >{{ t['已选择的标签'] }} 【{{ selectedKeys.length }}】</span
+          >
         </template>
         <ul v-if="selectedList.length > 0">
           <li
@@ -26,10 +28,9 @@
     <a-card class="flex-1 stores">
       <template #title>
         <div class="flex justify-between">
-          <span class="text-12">门店列表{{ storeList.length }}】</span>
+          <span class="text-12">{{ t['门店列表'] }} {{ storeList.length }}】</span>
           <div class="flex justify-between">
             <a-button
-
               type="primary"
               :disabled="!storeId || selectKeys.length > 0"
               @click="finished"
@@ -64,9 +65,11 @@
   import { transportPart } from '@/api/service/priceTag/priceTag';
   import { getResult } from '@/utils/form';
   import { SelectOptionData } from '@arco-design/web-vue';
+  import translate from '@/hook/useTranslate';
   import { selectedKeys, tableData } from '../form';
   import { selectKeys } from '../../goods/category/category';
 
+  const t = translate('价签管理');
   const storeList = ref<SelectOptionData[]>([]);
   const storeId = ref();
   const getStores = async () => {

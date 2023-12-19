@@ -39,7 +39,7 @@
                 </div>
                 <a-divider />
                 <a-button status="warning" @click="clearResolution">
-                  清空
+                  {{ t['清空'] }}
                 </a-button>
               </a-card>
             </template>
@@ -177,7 +177,7 @@
       ) {
         const maxPageNum = query.value.total / cardList.value.length;
         if (query.value.pageNum >= maxPageNum) {
-          Message.warning('没有更多了');
+          Message.warning(t.value['没有更多了']);
           return;
         }
         query.value.pageNum += 1;

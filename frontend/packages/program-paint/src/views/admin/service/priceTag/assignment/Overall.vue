@@ -13,7 +13,7 @@
     <div class="flex gc-4 flex-1">
       <div class="flex-1 source">
         <a-card  :body-style="{ height: '420px' }">
-          <template #title> <span class="text-12">源门店</span></template>
+          <template #title> <span class="text-12">{{ t['源门店'] }}</span></template>
           <ul>
             <li
               v-for="(item, key) in storeList"
@@ -32,7 +32,7 @@
       <div class="flex-1 target">
         <a-card  :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-12">目标门店</span>
+            <span class="text-12">{{ t['目标门店'] }}</span>
           </template>
           <ul>
             <li
@@ -57,6 +57,7 @@
   import { transportAll } from '@/api/service/priceTag/priceTag';
   import { listStore, options } from '@/api/service/store/store';
   import arrowPng from '@/assets/image/arrow-double-right.png';
+import translate from '@/hook/useTranslate';
   import { getResult } from '@/utils/form';
   import { SelectOptionData } from '@arco-design/web-vue';
   import { onMounted, ref } from 'vue';
@@ -64,6 +65,7 @@
   const storeList = ref<SelectOptionData[]>([]);
 
   const targetId = ref();
+  const t= translate("价签管理")
   const sourceId = ref();
   const getStoreList = async () => {
     const { data } = await options();

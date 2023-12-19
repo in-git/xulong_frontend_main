@@ -8,7 +8,7 @@
         :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >
-        {{ item.alias }}
+        {{ t[aliasOptions[item.alias || 'a']] }}
       </li>
     </ul>
   </div>
@@ -16,8 +16,11 @@
 
 <script setup lang="ts">
   import { currentStage, stageConfig, updateStage } from '@/data/bus/stage';
+  import { aliasOptions } from '@/data/system/selection';
+  import translate from '@/hook/useTranslate';
   import { IStage } from '@/interface/shape/IStage';
 
+  const t = translate('价签管理');
   const selectItem = (item: IStage) => {
     currentStage.value.subs = [];
     currentStage.value = item;
@@ -31,7 +34,7 @@
     left: 0;
     top: 0;
     z-index: 100;
-    $hh: 48px;
+    $hh: 64px;
 
     ul {
       padding: 8px;

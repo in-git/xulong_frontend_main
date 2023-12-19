@@ -10,7 +10,7 @@
         </div>
       </div>
       <div class="configured">
-        <div class="title">预览列表</div>
+        <div class="title">{{ t['预览列表'] }}</div>
         <ul>
           <li v-for="(item, key) in field" :key="key">
             {{ item?.title || 'null' }}
@@ -61,11 +61,15 @@
   import { ref, onMounted, computed } from 'vue';
   import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { findGoodsExpandFields } from '@/api/service/goods/goods';
+  import translate from '@/hook/useTranslate';
   import columns, { fixedFields, transferColumns } from '../columns';
   import { extendsFields, form } from '../form';
 
   const tableConfig = getGoodsTableConfig();
   const emit = defineEmits(['update:show']);
+
+  const t = translate('商品信息');
+
   const props = defineProps<{
     show: boolean;
   }>();
@@ -164,7 +168,7 @@
       })
       .filter((e) => {
         if (e.title) return e;
-        return null
+        return null;
       });
   });
 </script>
