@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * @author HuangYongLang
@@ -40,6 +41,11 @@ public class ModuleConfigure {
      * 变价属性
      */
     private Map<String, Map<String, String>> fields;
+
+    /**
+     * 商品触发集合
+     */
+    private Set<Long> sets;
 
     public String getType() {
         return type == null ? "0" : type;

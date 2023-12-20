@@ -20,7 +20,9 @@ import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
@@ -71,6 +73,8 @@ public class EptPriceTagController {
 
     private final IEptGoodsService iEptGoodsService;
 
+    private final EptTagGoodsRefMapper tagGoodsRefMapper;
+
     private final IModuleService iModuleService;
 
     private final TokenService tokenService;
@@ -89,6 +93,17 @@ public class EptPriceTagController {
             t.setSoc(iEptPriceTagService.computeSoc(t.getSoc(), t.getTagId()));
             boolean isUpgraded = iEptPriceTagService.upgraded(t.getFwTarget(), t.getFwVersion());
             t.setUpgraded(isUpgraded ? "Upgraded" : "Upgrading");
+
+            LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(EptGoodsRef::getTagId, t.getTagId());
+            List<Map<String, String>> maps = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
+                Map<String, String> tMap = new HashMap<>();
+                tMap.put("label", t1.getAlias());
+                tMap.put("value", "" + t1.getGoodsRefId());
+                return tMap;
+            }).collect(Collectors.toList());
+            t.setGoodsList(maps);
+
         }).collect(Collectors.toList()));
         return iPage;
     }

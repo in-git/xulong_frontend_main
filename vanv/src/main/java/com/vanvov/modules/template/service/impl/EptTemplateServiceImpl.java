@@ -230,7 +230,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setScale(subs.getScale());
 
                 template.setTemplateName(name);
-                template.setTemplateColor(subs.getDeviceColor());
+                template.setTemplateColor(eptTemplate.getTemplateColor());
                 template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 

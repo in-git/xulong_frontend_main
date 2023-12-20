@@ -78,7 +78,7 @@ public class EptSendQueue implements Serializable {
     private String batchName;
 
     /**
-     * 队列类型（0推送 1下拉 2升级 3闪灯）
+     * 队列类型（0推送 1拉取 2升级 3闪灯）
      */
     private String type;
 

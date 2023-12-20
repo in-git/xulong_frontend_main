@@ -282,7 +282,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 多商品绑定
      */
     @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<Map<String, String>> goodsList;
 
     @ExcelIgnore

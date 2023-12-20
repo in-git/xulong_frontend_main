@@ -218,6 +218,8 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setTimes(1);
         // 下发批次
         queue.setBatchName(batchName);
+        // 队列类型
+        queue.setType("0");
 
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
@@ -634,6 +636,7 @@ public class ModuleServiceImpl implements IModuleService {
                 int width = image.getWidth();
                 int height = image.getHeight();
                 int offsetX = 0, offsetY = 0;
+                Long defId = null;
 
                 List<MixImageCache> bwList = new ArrayList<>();
                 List<MixImageCache> rwList = new ArrayList<>();
@@ -643,7 +646,12 @@ public class ModuleServiceImpl implements IModuleService {
                 for (EptTemplateSubs tSubs : subs.getSubs()) {
                     final String alias = tSubs.getAlias();
                     // 转换
-                    EptGoods refGoods = goodsMapper.selectById(tMap.get(alias));
+                    Long id = tMap.get(alias);
+                    Set<Long> sets = configure.getSets();
+                    if (defId == null && sets != null && sets.contains(id)) {
+                        defId = id;
+                    }
+                    EptGoods refGoods = goodsMapper.selectById(id);
                     // 根据策略切换模版
                     EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : subs;
                     // 渲染分屏
@@ -727,7 +735,7 @@ public class ModuleServiceImpl implements IModuleService {
                     bufferList.add(degreeImage(degree, trwCache));
                 }
                 // 绑定的商品
-                EptGoods ref = goodsMapper.selectById(tMap.get("a"));
+                EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
@@ -768,7 +776,12 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId,
+                        EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
+                .eq(val.length == 1, column, val[0])
+                .in(val.length > 1, column, val)
+                .ne(EptPriceTag::getTemplateId, 0)
+                .isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新触发下发
         if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
@@ -778,6 +791,7 @@ public class ModuleServiceImpl implements IModuleService {
             if (!collected.isEmpty()) {
                 wrapper.or().in(EptPriceTag::getTagId, collected);
             }
+            configure.setSets(Arrays.stream(val).map(t -> (Long) t).collect(Collectors.toSet()));
         }
 
         // 所有相关的价签
