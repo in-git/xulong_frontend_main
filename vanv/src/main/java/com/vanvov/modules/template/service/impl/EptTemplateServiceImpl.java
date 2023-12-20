@@ -163,7 +163,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setSplit(subs.getSplit());
         template.setScale(subs.getScale());
         template.setTemplateName(subs.getName());
-        template.setTemplateColor(Optional.ofNullable(subs.getDeviceColor()).orElse("黑白红"));
+        template.setTemplateColor(subs.getDeviceColor() == null ? "1" : subs.getDeviceColor());
         template.setResolutionId(Long.valueOf(subs.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
 
@@ -230,7 +230,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setScale(subs.getScale());
 
                 template.setTemplateName(name);
-                template.setTemplateColor(Optional.ofNullable(subs.getDeviceColor()).orElse("黑白红"));
+                template.setTemplateColor(subs.getDeviceColor());
                 template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
