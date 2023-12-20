@@ -687,15 +687,18 @@ public class ModuleServiceImpl implements IModuleService {
                         }
 
                         if (mode) {
-                            BufferedImage bwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_BYTE_BINARY, bg.equals(Color.BLACK) ? bg : null);
-                            BufferedImage rwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_BYTE_BINARY, bg.equals(Color.RED) ? bg : null);
+                            // 白色
+                            final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
+                            BufferedImage bwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, Color.WHITE);
+                            BufferedImage rwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, Color.RED.equals(bg) ? bg : Color.WHITE);
                             mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> {
                                 int pixelsX = rgbPixels.getX();
                                 int pixelsY = rgbPixels.getY();
                                 int rgb = rgbPixels.getRgb();
-                                if (integer == 0 || integer == 2) {
+                                if (integer == 0) {
                                     bwCache.setRGB(pixelsX, pixelsY, rgb);
-                                } else {
+                                    rwCache.setRGB(pixelsX, pixelsY, white);
+                                } else if (integer == 2) {
                                     rwCache.setRGB(pixelsX, pixelsY, rgb);
                                 }
                             });
@@ -776,12 +779,7 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId,
-                        EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast)
-                .eq(val.length == 1, column, val[0])
-                .in(val.length > 1, column, val)
-                .ne(EptPriceTag::getTemplateId, 0)
-                .isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新触发下发
         if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
