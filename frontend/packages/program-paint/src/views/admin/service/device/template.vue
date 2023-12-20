@@ -62,7 +62,7 @@
   import { onMounted, onUpdated, ref, watch } from 'vue';
   import { preview } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
-  import { form, goodsList } from './form';
+  import { form, goodsList, selectedKeys } from './form';
 
   const t = translate('绑定下发');
   const templateList = ref<Array<ITemplate>>([]);
@@ -108,6 +108,8 @@
 
   const selectItem = async (item: ITemplate) => {
     form.value.templateId = item.templateId;
+    console.log(item.goodsList);
+    
     if (item.goodsList) {
       goodsList.value = item.goodsList;
     }
@@ -115,6 +117,8 @@
       templateId: form.value.templateId,
       goodsList: goodsList.value,
     }).then((res) => {
+      console.log(res);
+      
       form.value.imgSrc = res.data;
     });
   };

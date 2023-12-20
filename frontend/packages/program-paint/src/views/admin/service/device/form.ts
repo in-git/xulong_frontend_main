@@ -31,7 +31,7 @@ export const form = ref<Partial<Tag>>({
   resolutionDesc: '',
   resolutionWidth: 0,
   resolutionHeight: 0,
-  alias: "a"
+  alias: "a",
 });
 
 type KV = {
@@ -44,3 +44,4 @@ export const goodsList = ref<KV[]>([
     value: ""
   }
 ])
+export const selectedKeys = ref<string[]>()

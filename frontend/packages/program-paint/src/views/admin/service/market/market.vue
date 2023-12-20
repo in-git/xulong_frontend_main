@@ -14,7 +14,6 @@
             v-model="query.templateName"
             @search="search"
           ></a-input-search>
-          <a-button @click="search"><icon-refresh /></a-button>
           <a-popover trigger="click" position="br" :title="t['分辨率']">
             <a-button type="text">
               {{ t['筛选'] }}

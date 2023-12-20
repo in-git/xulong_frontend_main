@@ -35,7 +35,7 @@
               <icon-edit />
             </a-button>
             <a-button
-              :status="record.goodsId !== form.goodsId ? 'normal' : 'success'"
+              :status="status(record.goodsId)"
               shape="circle"
               @click="selectGoods(record)"
             >
@@ -66,7 +66,8 @@
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { form, goodsList } from './form';
+  import { listTemplate } from '@/api/service/template/template';
+  import { form, goodsList, selectedKeys } from './form';
 
   const router = useRouter();
 
@@ -100,10 +101,10 @@
     },
   ];
 
-  const { tableConfig, selectedKeys } = useTableConfig(columns);
-  
-  const watchColumn = useTranslateTable('商品信息', columns);
 
+  const { tableConfig } = useTableConfig(columns);
+
+  const watchColumn = useTranslateTable('商品信息', columns);
   const goodsData = ref<Array<Goods>>([]);
 
   const selectGoods = (item: Goods) => {
@@ -123,6 +124,7 @@
       form.value.imgSrc = res.data;
     });
   };
+  console.log(form.value.goodsId);
 
   const cellClick = (object: any) => {
     selectGoods(object);
@@ -136,7 +138,7 @@
     loading.value = false;
   };
 
-  onMounted(() => {
+  onMounted(async () => {
     getList();
   });
 
@@ -160,10 +162,27 @@
     getList();
   };
 
-  watch(form, () => {
-    query.value.goodsName = '';
-    getList();
-  });
+  watch(
+    form,
+     () => {
+      query.value.goodsName = '';
+      getList();
+      console.log(form.value);
+    },
+  
+  );
+
+  const status = (
+    goodsId: string
+  ): 'normal' | 'success' | 'warning' | 'danger' | undefined => {
+    let result;
+    goodsList.value.forEach((e) => {
+      if (e.value === goodsId) {
+        result = 'success';
+      }
+    });
+    return result;
+  };
 </script>
 
 <style lang="scss" scoped>

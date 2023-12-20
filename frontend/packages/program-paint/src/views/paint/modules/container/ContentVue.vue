@@ -62,7 +62,6 @@
   import Split from './split/Split.vue';
   import '@/event/event.keydown';
 
-
   const offset = ref({
     ox: 0,
     oy: 0,

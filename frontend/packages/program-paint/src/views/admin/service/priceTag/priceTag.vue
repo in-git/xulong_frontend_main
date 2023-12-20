@@ -337,12 +337,7 @@
     manifestFile,
     relations,
   } from '@/api/service/priceTag/priceTag';
-  import {
-    Message,
-    SelectOption,
-    TableColumnData,
-    TableData,
-  } from '@arco-design/web-vue';
+  import { Message, SelectOption, TableColumnData } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
   import { queryResolution } from '@/api/service/device/device';
   import { queryStation } from '@/api/service/station/station';

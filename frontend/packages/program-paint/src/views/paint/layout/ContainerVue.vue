@@ -102,17 +102,15 @@
         directions[0]?.split(stage.w, stage.h);
         stage.alias = 'a';
         stage.components = templateList;
+        currentStage.value = stage;
         patchField(templateList);
       } else {
-        // eslint-disable-next-line prefer-destructuring
         stage.subs.forEach((m: IStage) => {
           if (m.alias === 'a') {
             currentStage.value = m;
           }
         });
       }
-
-      stageConfig.value.subs = [stage];
 
       const tempConfig: any = stageConfig.value;
       // eslint-disable-next-line no-restricted-syntax
@@ -155,7 +153,7 @@
     window.oncontextmenu = null;
     currentStage.value.components = [];
   });
-  watch(Delete, (v) => {
+  watch(Delete!, (v) => {
     if (v) {
       console.log(v);
       currentStage.value.components = currentStage.value.components.filter(
