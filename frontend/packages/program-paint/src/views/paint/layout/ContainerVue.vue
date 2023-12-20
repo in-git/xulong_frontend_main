@@ -99,7 +99,7 @@
       const { stage, templateList } = JSON.parse(templateData);
 
       if (!stage.version) {
-        directions[0].split(stage.w, stage.h);
+        directions[0]?.split(stage.w, stage.h);
         stage.alias = 'a';
         stage.components = templateList;
         patchField(templateList);
@@ -131,7 +131,7 @@
       // stageConfig.value.id = "";
       resetStage();
       if (resolutionlist.value.length === 0) return;
-      const { width, height, scale, resolutionId } = resolutionlist.value[0];
+      const { width, height, scale, resolutionId } = resolutionlist.value[0]!;
       setStageSize(width, height, Number(scale));
       setStageInfo(resolutionId);
       showTemplateConfig.value = true;
@@ -155,7 +155,6 @@
     window.oncontextmenu = null;
     currentStage.value.components = [];
   });
-
   watch(Delete, (v) => {
     if (v) {
       console.log(v);

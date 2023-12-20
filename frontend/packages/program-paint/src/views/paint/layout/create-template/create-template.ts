@@ -24,7 +24,7 @@ const split = (arr: IRatio[]) => {
     stageConfig.value.subs.push(obj);
   });
   // eslint-disable-next-line prefer-destructuring
-  currentStage.value = stageConfig.value.subs[0];
+  currentStage.value = stageConfig.value.subs[0]!;
 };
 export const directions: IDirection[] = [
   {
@@ -80,5 +80,5 @@ export const directions: IDirection[] = [
   },
 ];
 export const splitScreen = (w: number, h: number) => {
-  directions[stageConfig.value.split].split(w, h);
+  directions[stageConfig.value.split]?.split(w, h);
 };

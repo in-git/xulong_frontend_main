@@ -72,7 +72,8 @@
     loading.value = true;
     const result = await previewTpl({
       stage: stageConfig.value,
-      templateList: currentStage.value.components,
+      // templateList: currentStage.value.components,
+      templateList: [],
     });
     previewImageSrc.value = result.data;
     loading.value = false;

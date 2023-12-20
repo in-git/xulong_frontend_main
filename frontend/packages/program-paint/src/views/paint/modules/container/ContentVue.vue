@@ -4,7 +4,6 @@
     data-contextmenu
     @mousedown.left="mousedown"
     @wheel="wheel"
-    @contextmenu.capture="contextmenu"
   >
     <div :style="style" class="canvas relative">
       <!--  -->
@@ -52,26 +51,17 @@
     setHandleScale,
     setStageMode,
     currentStage,
-    stageContextmenu,
     toggleHandle,
     updateStage,
   } from '@/data/bus/stage';
   import { collide, range } from '@/utils/utils';
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-  import { setMenuData } from '@/plugins/contextmenu/contextmenu';
   import DragVue from './DragVue.vue';
   import HorizontalRule from './rules/HorizontalRule.vue';
   import VerticalRule from './rules/VerticalRule.vue';
   import Split from './split/Split.vue';
   import '@/event/event.keydown';
 
-  /**
-   * 注释: 鼠标右键菜单
-   *
-   * */
-  const contextmenu = (e: MouseEvent) => {
-    setMenuData(stageContextmenu.value);
-  };
 
   const offset = ref({
     ox: 0,
@@ -327,7 +317,7 @@
    * */
   const containerMousedown = (event: MouseEvent) => {
     const { left, width, height, top } = dragBoxConfig.value;
-    const offsetList = Array.from(selectSet.value).map((id) => {
+    const offsetList: any[] = Array.from(selectSet.value).map((id) => {
       const item = findShapeById(id) as any;
       return {
         x: item.x,

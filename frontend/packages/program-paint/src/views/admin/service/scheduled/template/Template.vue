@@ -101,17 +101,18 @@
       }
       return e;
     });
-    const details = {
+    const details: any = {
       goods: productKeys.value,
       fields: form.value.fields,
       work: [] as string[],
       template: templateIdList,
     };
-    let rangeTime: string[] = [];
+    let rangeTime: any[] = [];
     if (form.value.type === '0' || form.value.type === '2') {
-      details.work = form.value.rangDate.map((item) => {
-        return item.split(' ')[0];
-      });
+      details.work =
+        form.value.rangDate.map((item) => {
+          return item.split(' ')[0];
+        }) || [];
     } else if (form.value.type === '3') {
       details.work = form.value.work;
     }
@@ -119,9 +120,10 @@
     if (form.value.type === '1' || form.value.type === '3') {
       rangeTime = form.value.rangeTime;
     } else {
-      rangeTime = form.value.rangDate.map((item) => {
-        return item.split(' ')[1];
-      });
+      rangeTime =
+        form.value.rangDate.map((item) => {
+          return item.split(' ')[1];
+        }) || [];
     }
     if (!rangeTime[0] || !rangeTime[1]) {
       Message.warning(t.value['开始时间或者结束时间不能为空']);
