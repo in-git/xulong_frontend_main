@@ -32,5 +32,6 @@ export interface Tag {
   vlast: number;
   light?: boolean;
   location: string;
-  alias: "a" | "b" | "c"
+  alias: "a" | "b" | "c",
+  goodsList:any[]
 }

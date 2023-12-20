@@ -44,7 +44,6 @@ export const directions: IDirection[] = [
     image: lrPng,
     direction: '1',
     split(w: number, h: number) {
-  
       
       split([
         {

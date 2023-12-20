@@ -9,7 +9,7 @@
             :key="key"
             :value="item.label"
           >
-            {{ item.label }}
+            {{ t[aliasOptions[item.label]] }}
           </a-radio>
         </a-radio-group>
       </div>
@@ -66,8 +66,8 @@
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { listTemplate } from '@/api/service/template/template';
-  import { form, goodsList, selectedKeys } from './form';
+  import { aliasOptions } from '@/data/system/selection';
+  import { form, goodsList, selectedKeys, showDispatch } from './form';
 
   const router = useRouter();
 
@@ -75,7 +75,7 @@
 
   const loading = ref(true);
 
-  const t = translate('绑定下发');
+  const t = translate('价签管理');
 
   const queryObject: IQueryParams = {
     pageNum: 1,
@@ -100,7 +100,6 @@
       align: 'center',
     },
   ];
-
 
   const { tableConfig } = useTableConfig(columns);
 
@@ -162,16 +161,13 @@
     getList();
   };
 
-  watch(
-    form,
-     () => {
-      query.value.goodsName = '';
-      getList();
-      console.log(form.value);
-    },
-  
-  );
-
+  watch(showDispatch, () => {
+    query.value.goodsName = '';
+    getList();
+    if (form.value.goodsList) {
+      goodsList.value = form.value.goodsList!;
+    }
+  });
   const status = (
     goodsId: string
   ): 'normal' | 'success' | 'warning' | 'danger' | undefined => {

@@ -247,7 +247,7 @@ export const isList = ref([
     value: '0',
   },
 ]);
-export const aliasOptions = {
+export const aliasOptions: any = {
   a: '分屏1',
   b: '分屏2',
 };

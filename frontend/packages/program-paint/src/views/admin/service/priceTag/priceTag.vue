@@ -352,7 +352,7 @@
   import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
-  import { form as deviceForm } from '../device/form';
+  import { form as deviceForm,showDispatch } from '../device/form';
   import Device from '../device/device.vue';
   import { getColumns } from '../../utils/form';
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
@@ -404,7 +404,7 @@
     tagCode: '',
     id: '',
   });
-  const showDispatch = ref(false);
+
 
   const getHistory = (record: { tagCode: string }) => {
     copyText(record.tagCode);
