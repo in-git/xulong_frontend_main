@@ -13,8 +13,12 @@
             <template #content>
               <div class="flex flex-col gr-4" style="width: 140px">
                 <a-button @click="exportFile"> {{ t['标签信息'] }} </a-button>
-                <a-button @click="exportManifestFile"> {{ t['设备清单'] }} </a-button>
-                <a-button @click="exportRelationsFile"> {{ t['绑定关系'] }} </a-button>
+                <a-button @click="exportManifestFile">
+                  {{ t['设备清单'] }}
+                </a-button>
+                <a-button @click="exportRelationsFile">
+                  {{ t['绑定关系'] }}
+                </a-button>
               </div>
             </template>
           </a-popover>
@@ -144,15 +148,15 @@
         </template>
         <template #imgSrc="{ record }">
           <div style="height: 60px" class="flex flex-s">
-            <a-image
+            <img
               v-if="record.imgSrc"
               :src="record.imgSrc"
               :preview="false"
-              :fit="'contain'"
+              class="image"
+              height="60"
               width="100"
               @error="onError(record)"
-            >
-            </a-image>
+            />
           </div>
         </template>
         <template #rssi="{ record }">

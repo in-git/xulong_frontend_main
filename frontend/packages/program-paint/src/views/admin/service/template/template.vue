@@ -430,7 +430,7 @@
   const submit = async () => {
     await copyTemplate({
       copyList: [newTemplate.value.id],
-      rename: '',
+      rename: newTemplate.value.rename,
     });
     Message.success('复制成功');
     newTemplate.value.id = '';

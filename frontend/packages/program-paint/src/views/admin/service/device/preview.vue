@@ -9,7 +9,7 @@
               v-model="stationId"
               :options="stationList"
               style="width: 160px"
-              placeholder="请选择基站"
+              :placeholder="t['请选择基站']"
             ></a-select>
             <a-button :loading="loading" type="primary" @click="save">
               {{ t['下发'] }}

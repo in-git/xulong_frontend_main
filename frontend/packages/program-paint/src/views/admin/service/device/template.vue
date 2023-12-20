@@ -111,27 +111,23 @@
     if (item.goodsList) {
       goodsList.value = item.goodsList;
     }
-
-    // if (!form.value.goodsId) {
-    //   Message.info(t.value["请选择商品"]);
-    //   return;
-    // }
     preview({
       templateId: form.value.templateId,
-      goodsId: form.value.goodsId,
+      goodsList: goodsList.value,
     }).then((res) => {
       form.value.imgSrc = res.data;
     });
   };
+  
   onMounted(() => {
-    query.value.pageNum = 1;
     query.value.resolutionId = form.value.resolutionId ?? '';
     query.value.templateName = '';
-   
   });
-  watch(form,()=>{
+
+  watch(form, () => {
+    query.value.pageNum = 1;
     getList();
-  })
+  });
 </script>
 
 <style lang="scss" scoped>

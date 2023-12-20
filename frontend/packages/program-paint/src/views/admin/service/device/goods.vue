@@ -73,6 +73,7 @@
   const currentScreen = ref('a');
 
   const loading = ref(true);
+
   const t = translate('绑定下发');
 
   const queryObject: IQueryParams = {
@@ -100,7 +101,9 @@
   ];
 
   const { tableConfig, selectedKeys } = useTableConfig(columns);
+  
   const watchColumn = useTranslateTable('商品信息', columns);
+
   const goodsData = ref<Array<Goods>>([]);
 
   const selectGoods = (item: Goods) => {
@@ -120,16 +123,17 @@
       form.value.imgSrc = res.data;
     });
   };
+
   const cellClick = (object: any) => {
     selectGoods(object);
   };
-  const getList = () => {
+
+  const getList = async () => {
     loading.value = true;
-    listGoods(query.value).then((res) => {
-      goodsData.value = res.rows;
-      query.value.total = res.total;
-      loading.value = false;
-    });
+    const { rows, total } = await listGoods(query.value);
+    goodsData.value = rows;
+    query.value.total = total;
+    loading.value = false;
   };
 
   onMounted(() => {
@@ -155,10 +159,10 @@
     query.value.pageNum = 1;
     getList();
   };
+
   watch(form, () => {
     query.value.goodsName = '';
     getList();
-    console.log(form.value);
   });
 </script>
 

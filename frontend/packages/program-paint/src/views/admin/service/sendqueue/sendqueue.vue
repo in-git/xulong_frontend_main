@@ -12,7 +12,7 @@
                 :key="key"
                 @click="reissueWithTime(item.value)"
               >
-                {{ item.label }}
+                {{ t[item.label] }}
               </a-doption>
             </template>
           </a-dropdown>

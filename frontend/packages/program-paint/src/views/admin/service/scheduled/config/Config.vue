@@ -17,7 +17,7 @@
                 </a-form-item>
               </div>
             </a-card>
-            <a-card class="mb-8" title="t['选择时间']">
+            <a-card class="mb-8" :title="t['选择时间']">
               <a-form-item field="type" required :label="t['类型']">
                 <a-radio-group
                   v-model="form.type"
