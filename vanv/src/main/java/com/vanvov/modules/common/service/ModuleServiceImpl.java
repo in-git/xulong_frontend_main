@@ -635,11 +635,8 @@ public class ModuleServiceImpl implements IModuleService {
                 int height = image.getHeight();
                 int offsetX = 0, offsetY = 0;
 
-                Map<Integer, BufferedImage> mBuffer = new HashMap<>();
-                if (mode) {
-                    mBuffer.put(0, ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null));
-                    mBuffer.put(1, ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null));
-                }
+                List<MixImageCache> bwList = new ArrayList<>();
+                List<MixImageCache> rwList = new ArrayList<>();
 
                 Map<String, Long> tMap = tGoods.get(t.getKey());
                 // 分屏渲染
@@ -682,17 +679,20 @@ public class ModuleServiceImpl implements IModuleService {
                         }
 
                         if (mode) {
-                            int cx = offsetX, cy = offsetY;
+                            BufferedImage bwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_BYTE_BINARY, bg.equals(Color.BLACK) ? bg : null);
+                            BufferedImage rwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_BYTE_BINARY, bg.equals(Color.RED) ? bg : null);
                             mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> {
                                 int pixelsX = rgbPixels.getX();
                                 int pixelsY = rgbPixels.getY();
                                 int rgb = rgbPixels.getRgb();
                                 if (integer == 0 || integer == 2) {
-                                    mBuffer.get(0).setRGB(cx + pixelsX, cy + pixelsY, rgb);
+                                    bwCache.setRGB(pixelsX, pixelsY, rgb);
                                 } else {
-                                    mBuffer.get(1).setRGB(cx + pixelsX, cy + pixelsY, rgb);
+                                    rwCache.setRGB(pixelsX, pixelsY, rgb);
                                 }
                             });
+                            bwList.add(new MixImageCache(offsetX, offsetY, bwCache));
+                            rwList.add(new MixImageCache(offsetX, offsetY, rwCache));
                         } else {
                             RGB(templateBytes, cache);
                         }
@@ -704,10 +704,27 @@ public class ModuleServiceImpl implements IModuleService {
                         log.error("{} {} RENDER", refSubs.getName(), alias, e);
                     }
                 }
+
                 // 下发图片,旋转
+                List<BufferedImage> bufferList = new ArrayList<>();
                 if (mode) {
-                    mBuffer.put(0, degreeImage(degree, mBuffer.get(0)));
-                    mBuffer.put(1, degreeImage(degree, mBuffer.get(1)));
+                    bufferList = new ArrayList<>();
+                    BufferedImage tbwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
+                    Graphics2D graphics = tbwCache.createGraphics();
+                    for (MixImageCache cache : bwList) {
+                        graphics.drawImage(cache.getCache(), cache.getX(), cache.getY(), null);
+                    }
+                    graphics.dispose();
+
+                    bufferList.add(degreeImage(degree, tbwCache));
+
+                    BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
+                    graphics = trwCache.createGraphics();
+                    for (MixImageCache cache : rwList) {
+                        graphics.drawImage(cache.getCache(), cache.getX(), cache.getY(), null);
+                    }
+                    graphics.dispose();
+                    bufferList.add(degreeImage(degree, trwCache));
                 }
                 // 绑定的商品
                 EptGoods ref = goodsMapper.selectById(tMap.get("a"));
@@ -720,11 +737,10 @@ public class ModuleServiceImpl implements IModuleService {
 
                     if (mode) {
                         StringBuilder builder = new StringBuilder();
-                        for (Map.Entry<Integer, BufferedImage> tEntry : mBuffer.entrySet()) {
-                            Integer i = tEntry.getKey();
-                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, tEntry.getValue(), VanvConfig.getProfile());
+                        for (int i = 0; i < bufferList.size(); i++) {
+                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i), VanvConfig.getProfile());
                             builder.append(httpPre).append(str);
-                            if (i < mBuffer.size() - 1) {
+                            if (i < bufferList.size() - 1) {
                                 builder.append("#");
                             }
                         }
@@ -754,7 +770,7 @@ public class ModuleServiceImpl implements IModuleService {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
-        // 商品更新
+        // 商品更新触发下发
         if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
             LambdaQueryWrapper<EptGoodsRef> refWrapper = new LambdaQueryWrapper<>();
             refWrapper.eq(val.length == 1, EptGoodsRef::getGoodsRefId, val[0]).in(val.length > 1, EptGoodsRef::getGoodsRefId, val);
