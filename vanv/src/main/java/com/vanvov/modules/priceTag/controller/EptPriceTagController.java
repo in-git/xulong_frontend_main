@@ -263,6 +263,18 @@ public class EptPriceTagController {
         if (vo.getGoodsId() != null) {
             iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId()).oneOpt().ifPresent(t -> vo.setGoodsName(t.getGoodsName()));
         }
+
+        LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptGoodsRef::getTagId, tag.getTagId());
+        List<Map<String, String>> maps = tagGoodsRefMapper.selectList(wrapper).stream()
+                .map(t1 -> {
+                    Map<String, String> tMap = new HashMap<>();
+                    tMap.put("label", t1.getAlias());
+                    tMap.put("value", "" + t1.getGoodsRefId());
+                    return tMap;
+                }).collect(Collectors.toList());
+        vo.setGoodsList(maps);
+
         return vo;
     }
 
