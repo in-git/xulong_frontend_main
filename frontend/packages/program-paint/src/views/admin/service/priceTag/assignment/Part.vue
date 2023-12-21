@@ -18,7 +18,7 @@
           </li>
         </ul>
         <div v-else class="text-center text-999 empty">
-          <a-empty> 没有选择任何价签 </a-empty>
+          <a-empty> {{ t['没有选择任何价签'] }} </a-empty>
         </div>
       </a-card>
     </div>
@@ -28,13 +28,15 @@
     <a-card class="flex-1 stores">
       <template #title>
         <div class="flex justify-between">
-          <span class="text-12">{{ t['门店列表'] }} {{ storeList.length }}】</span>
+          <span class="text-12"
+            >{{ t['门店列表'] }} {{ storeList.length }}】
+          </span>
           <div class="flex justify-between">
             <a-button
               type="primary"
               :disabled="!storeId || selectKeys.length > 0"
               @click="finished"
-              >完成
+              >{{ tc['完成'] }}
             </a-button>
           </div>
         </div>
@@ -70,6 +72,7 @@
   import { selectKeys } from '../../goods/category/category';
 
   const t = translate('价签管理');
+  const tc = translate('公共模块');
   const storeList = ref<SelectOptionData[]>([]);
   const storeId = ref();
   const getStores = async () => {

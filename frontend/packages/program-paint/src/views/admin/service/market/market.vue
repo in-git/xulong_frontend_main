@@ -13,6 +13,7 @@
           <a-input-search
             v-model="query.templateName"
             @search="search"
+            @keydown.enter="search"
           ></a-input-search>
           <a-popover trigger="click" position="br" :title="t['分辨率']">
             <a-button type="text">
@@ -58,11 +59,11 @@
           </div>
           <div class="mt-12 flex justify-between align-center actions">
             <div class="flex gc-4 align-center">
-              <div class="title">{{ item.templateName }}</div>
+              <div class="title">{{ item.templateName.slice(0,16) }}</div>
             </div>
             <div class="copy">
               <a-button type="primary" @click="copy(item.templateId || '')">
-                复制
+                {{ t['复制'] }}
               </a-button>
             </div>
           </div>
@@ -76,7 +77,7 @@
     </a-card>
     <a-modal
       v-model:visible="visiable"
-      title="复制模板"
+      :title="t['复制模板']"
       :footer="false"
       width="400px"
     >
@@ -84,7 +85,7 @@
         <a-input
           v-model="newTemplate.rename"
           size="large"
-          placeholder="请输入模板名称"
+          :placeholder="t['请输入模板名称']"
         ></a-input>
         <a-button
           size="large"

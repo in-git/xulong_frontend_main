@@ -10,7 +10,7 @@
       <a-popover v-model:popup-visible="popover" position="bl" trigger="click">
         <a-button> {{ tc['新增'] }} <IconPlus /></a-button>
         <template #content>
-          <a-input v-model="categoryName" placeholder="请输入分类名"></a-input>
+          <a-input v-model="categoryName" :placeholder="t['请输入分类名']"></a-input>
           <div class="text-right">
             <a-button class="mt-8 w-100" type="primary" @click="newItem">
               {{ tc['确定'] }}

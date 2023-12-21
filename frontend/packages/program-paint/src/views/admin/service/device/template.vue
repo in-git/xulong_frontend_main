@@ -108,22 +108,29 @@
 
   const selectItem = async (item: ITemplate) => {
     form.value.templateId = item.templateId;
-    if (goodsList.value.length === 0) {
-      goodsList.value = [
+    console.log(form.value.goodsList);
+
+    goodsList.value = item.goodsList!;
+
+    let test = [];
+    if (form.value.goodsList?.length === 0) {
+      test = [
         {
           label: 'a',
-          value: form.value.goodsId!,
+          value: form.value.goodsId,
         },
       ];
+    }else{
+      test=goodsList.value
     }
     preview({
       templateId: form.value.templateId,
-      goodsList: goodsList.value,
+      goodsList:test,
     }).then((res) => {
       form.value.imgSrc = res.data;
     });
   };
-  
+
   onMounted(() => {
     query.value.resolutionId = form.value.resolutionId ?? '';
     query.value.templateName = '';

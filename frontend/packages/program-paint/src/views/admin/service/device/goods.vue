@@ -115,14 +115,6 @@
       }
     });
     selectedKeys.value.push(item.goodsId);
-    if (goodsList.value.length === 0) {
-      goodsList.value = [
-        {
-          label: 'a',
-          value: form.value.goodsId,
-        },
-      ];
-    }
     preview({
       goodsList: goodsList.value,
       templateId: form.value.templateId,

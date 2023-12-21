@@ -2,7 +2,7 @@
   <div v-if="show" class="column-config flex flex-s">
     <div class="flex flex-col w-60 h-70 gr-4 inner">
       <div class="head flex justify-between">
-        <div>列配置</div>
+        <div>{{ t['列配置'] }}</div>
         <div>
           <a-button @click="close">
             <IconClose />
@@ -20,7 +20,7 @@
 
       <div class="be-configured flex-1 flex gc-4">
         <div class="static-list">
-          <div class="title">静态列表</div>
+          <div class="title">{{ t['静态字段列表'] }}</div>
           <ul class="list flex flex-col">
             <li
               v-for="(item, key) in staticColumns"
@@ -38,7 +38,7 @@
           </ul>
         </div>
         <div class="dynamic-list flex-1">
-          <div class="title">动态</div>
+          <div class="title">{{ t['动态字段列表'] }}</div>
           <ul v-if="dynamicList.length > 0">
             <li
               v-for="(item, key) in dynamicList"
@@ -50,7 +50,7 @@
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>
-          <div v-else class="text-center"> 没有记录 </div>
+          <div v-else class="text-center"> {{ tc["空"] }} </div>
         </div>
       </div>
     </div>
@@ -69,6 +69,7 @@
   const emit = defineEmits(['update:show']);
 
   const t = translate('商品信息');
+  const tc = translate('公共模块');
 
   const props = defineProps<{
     show: boolean;

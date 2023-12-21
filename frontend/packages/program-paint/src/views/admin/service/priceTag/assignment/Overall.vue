@@ -1,19 +1,20 @@
 <template>
   <div class="overall flex gc-4 flex-col gr-4">
     <div class="flex justify-between align-center head">
-      <span>门店列表【{{ storeList.length }}】</span>
+      <span>{{ t['门店列表'] }} 【{{ storeList.length }}】</span>
       <a-button
-
         type="primary"
         :disabled="!targetId || !sourceId"
         @click="comfirm"
-        >确定</a-button
-      >
+        >{{ tc['确定'] }}
+      </a-button>
     </div>
     <div class="flex gc-4 flex-1">
       <div class="flex-1 source">
-        <a-card  :body-style="{ height: '420px' }">
-          <template #title> <span class="text-12">{{ t['源门店'] }}</span></template>
+        <a-card :body-style="{ height: '420px' }">
+          <template #title>
+            <span class="text-12">{{ t['源门店'] }}</span></template
+          >
           <ul>
             <li
               v-for="(item, key) in storeList"
@@ -30,7 +31,7 @@
         <img :src="arrowPng" width="24" />
       </div>
       <div class="flex-1 target">
-        <a-card  :body-style="{ height: '420px' }">
+        <a-card :body-style="{ height: '420px' }">
           <template #title>
             <span class="text-12">{{ t['目标门店'] }}</span>
           </template>
@@ -55,9 +56,9 @@
 
 <script setup lang="ts">
   import { transportAll } from '@/api/service/priceTag/priceTag';
-  import { listStore, options } from '@/api/service/store/store';
+  import { options } from '@/api/service/store/store';
   import arrowPng from '@/assets/image/arrow-double-right.png';
-import translate from '@/hook/useTranslate';
+  import translate from '@/hook/useTranslate';
   import { getResult } from '@/utils/form';
   import { SelectOptionData } from '@arco-design/web-vue';
   import { onMounted, ref } from 'vue';
@@ -65,7 +66,8 @@ import translate from '@/hook/useTranslate';
   const storeList = ref<SelectOptionData[]>([]);
 
   const targetId = ref();
-  const t= translate("价签管理")
+  const t = translate('价签管理');
+  const tc = translate('公共模块');
   const sourceId = ref();
   const getStoreList = async () => {
     const { data } = await options();

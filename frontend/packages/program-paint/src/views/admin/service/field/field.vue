@@ -3,7 +3,7 @@
     <a-card class="mb-12" :bordered="false">
       <div class="flex justify-between">
         <a-button type="primary" @click="addNew">
-          {{ t['新增'] }}
+          {{ tc['新增'] }}
         </a-button>
         <div class="flex">
           <div class="flex gc-4">
@@ -97,18 +97,6 @@
         size="large"
         @submit="submit"
       >
-        <!-- <a-form-item
-          field="fieldCode"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['字段名']"
-        >
-          <a-input
-            allow-clear
-            :max-length="250"
-            v-model="form.fieldCode"
-            show-word-limit
-          />
-        </a-form-item> -->
         <a-form-item
           field="fieldName"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -128,8 +116,8 @@
           :label="t['使用状态']"
         >
           <a-radio-group v-model="form.status">
-            <a-radio value="0">{{ t['是'] }}</a-radio>
-            <a-radio value="1">{{ t['否'] }}</a-radio>
+            <a-radio value="0">{{ tc['是'] }}</a-radio>
+            <a-radio value="1">{{ tc['否'] }}</a-radio>
           </a-radio-group>
         </a-form-item>
 
@@ -143,7 +131,7 @@
         </a-form-item>
         <a-form-item>
           <a-button type="primary" html-type="submit">
-            {{ t['保存'] }}
+            {{ tc['保存'] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -170,8 +158,9 @@
   const watchColumn = useTranslateTable('商品字段', columns);
   const t = translate('商品字段');
   const tc = translate('公共模块');
-  const { rowSelection, selectedKeys, comTableConfig } =
-    useTableConfig(columns);
+
+  const selectedKeys = ref([]);
+  const { rowSelection, comTableConfig } = useTableConfig(columns);
   const tableData = ref([] as Array<Field>);
 
   const queryConfig = {

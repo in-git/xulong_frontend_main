@@ -556,6 +556,8 @@
   }
 
   function editTag(tag: Tag) {
+    console.log(tag);
+    
     form.value = { ...tag };
     showForm.value = true;
   }

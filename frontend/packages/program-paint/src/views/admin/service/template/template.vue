@@ -112,7 +112,7 @@
         <template #templateId="{ record }">
           <a-tooltip :content="record.templateId">
             <div class="flex align-center" @click="copyText(record.templateId)">
-              <div>{{ record.templateId.slice(10, 18) }}... </div>
+              <div>...{{ record.templateId.slice(10, 18) }} </div>
               <IconCopy></IconCopy>
             </div>
           </a-tooltip>
@@ -145,14 +145,19 @@
           <a-input :model-value="t[form.templateColor]" :disabled="true" />
         </a-form-item>
 
-        <a-form-item field="mojor" label="t['模式']">
-          <a-radio-group
-            v-model="form.major"
-            :options="mojorList"
-          ></a-radio-group>
+        <a-form-item field="mojor" :label="t['模式']">
+          <a-radio-group v-model="form.major">
+            <a-radio
+              v-for="(item, key) in mojorList"
+              :key="key"
+              :value="item.value"
+            >
+              {{ t[item.label] }}
+            </a-radio>
+          </a-radio-group>
         </a-form-item>
 
-        <a-form-item field="templateColor" label="t['是否共享']">
+        <a-form-item field="templateColor" :label="tc['是否共享']">
           <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
         </a-form-item>
 
@@ -175,7 +180,7 @@
         <a-form-item
           v-if="form.major === EMAJOR.MAIN"
           field="templateColor"
-          label="关联模板"
+          :label="t['关联模板']"
         >
           <div class="flex gr-8 flex-col">
             <div
@@ -185,13 +190,16 @@
             >
               <a-select
                 v-model="item.param"
-                placeholder="选择字段"
-                :options="paramOptions"
+                :placeholder="t['选择字段']"
                 style="width: 160px"
-              ></a-select>
+              >
+                <template v-for="(item, key) in paramOptions" :key="key">
+                  <a-option :value="item.value">{{ ts[item.label] }}</a-option>
+                </template>
+              </a-select>
               <a-select
                 v-model="item.template"
-                placeholder="选择模板"
+                :placeholder="t['选择模板']"
                 style="width: 160px"
                 :options="refTemplateOptions"
               ></a-select>
@@ -209,7 +217,7 @@
 
     <a-modal
       v-model:visible="newTemplate.show"
-      title="复制模板"
+      :title="t['复制模板']"
       :footer="false"
       width="400px"
     >
@@ -217,7 +225,7 @@
         <a-input
           v-model="newTemplate.rename"
           size="large"
-          placeholder="请输入模板名称"
+          :placeholder="t['请输入模板名称']"
         ></a-input>
         <a-button
           size="large"
@@ -226,7 +234,7 @@
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
-          确定
+          {{ tc['确定'] }}
         </a-button>
       </div>
     </a-modal>
@@ -247,7 +255,6 @@
   import { EMAJOR, ITemplate } from '@/api/service/template/types';
   import { IQueryParams } from '@/interface/http/IAxios';
   import { listResolution } from '@/api/service/resolution/resolution';
-  import { getResult } from '@/utils/form';
   // eslint-disable-next-line import/no-cycle
   import { useRouter } from 'vue-router';
   import { isList, scopeOptions } from '@/data/system/selection';
@@ -271,6 +278,7 @@
   const router = useRouter();
   const t = translate('模板模块');
   const tc = translate('公共模块');
+  const ts = translate('商品信息');
   const queryObject: IQueryParams = {
     pageSize: 20,
     pageNum: 1,
@@ -290,6 +298,17 @@
   const refTemplateOptions = ref<SelectOptionData[]>([]);
   const watchColumn = useTranslateTable('模板模块', columns);
   const ratioList = ref<Array<SelectOptionData>>([]);
+
+  const getResult = (code: number, msg: string) => {
+    if (code === 200) {
+      Message.success(msg);
+      newTemplate.value.show = false;
+      newTemplate.value.id = '';
+      newTemplate.value.rename = '';
+    } else {
+      Message.warning(msg);
+    }
+  };
   const getTemplateOptions = async (id: string) => {
     if (form.value.templateId) {
       const { data } = await refOptions(id);
@@ -390,8 +409,8 @@
       return;
     }
     const result = await updateTemplate(form.value);
-    getResult(result, getList, null);
     modelBox.value = false;
+    getResult(result.code, result.msg);
     resetForm();
   }
 
@@ -404,7 +423,8 @@
       list = selectedKeys.value;
     }
     const result = await delTemplate(list);
-    getResult(result, getList, form.value);
+    getResult(result.code, result.msg);
+    resetForm();
   }
 
   const draw = (item?: ITemplate) => {
@@ -428,11 +448,12 @@
   };
 
   const submit = async () => {
-    await copyTemplate({
+    const result = await copyTemplate({
       copyList: [newTemplate.value.id],
       rename: newTemplate.value.rename,
     });
-    Message.success('复制成功');
+    getResult(result.code, result.msg);
+    resetForm();
     newTemplate.value.id = '';
     newTemplate.value.show = false;
   };

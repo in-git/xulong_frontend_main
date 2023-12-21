@@ -75,18 +75,9 @@
             url="/goods/goods/xlsx"
           />
 
-          <a-popover trigger="click" position="bl" :title="t['导出']">
-            <a-button type="outline"> {{ tc['导出'] }} <IconDown /> </a-button>
-            <template #content>
-              <div class="flex flex-col gr-4" style="width: 140px">
-                <a-button @click="exportFile"> {{ t['商品信息'] }} </a-button>
-                <a-button @click="exportManifestFile">
-                  {{ t['商品清单'] }}
-                </a-button>
-              </div>
-            </template>
-          </a-popover>
-
+          <a-button @click="exportManifestFile">
+            {{ t['导出商品清单'] }}
+          </a-button>
           <a-dropdown>
             <a-button>{{ t['共享'] }} <IconDown /></a-button>
             <template #content>

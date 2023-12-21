@@ -43,7 +43,7 @@ export const goodsList = ref<KV[]>([
   {
     label: "a",
     value: ""
-  }
+  },
 ])
 export const selectedKeys = ref<string[]>()
 export const showDispatch = ref(false);

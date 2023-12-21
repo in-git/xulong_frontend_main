@@ -109,7 +109,7 @@
             v-if="currentShape.type === 'd-text'"
             class="flex justify-between"
           >
-            <div class="text-12 title text-nowrap text-999 mr-8">显示小数</div>
+            <div class="text-12 title text-nowrap text-999 mr-8">{{ t['显示小数'] }}</div>
             <a-switch
               v-model="currentShape.decimal.hasDecimal"
 
@@ -127,7 +127,7 @@
     </div>
   </x-collapse>
 
-  <x-collapse expand title="字体位置">
+  <x-collapse expand :title="t['字体位置']">
     <TextPosition v-model:value="currentShape.textPosition" />
   </x-collapse>
 </template>
@@ -177,7 +177,7 @@
       if (char === '.') {
         result += '.';
       } else {
-        const digit = parseInt(char, 10);
+        const digit = parseInt(char!, 10);
         result += easternArabicNumbers[digit];
       }
     }
