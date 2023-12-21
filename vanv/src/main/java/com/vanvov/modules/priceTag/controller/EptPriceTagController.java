@@ -98,20 +98,25 @@ public class EptPriceTagController {
 
             LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(EptGoodsRef::getTagId, t.getTagId());
-            List<EptTagRefGoods> goodsList = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
+            List<EptTagRefGoods> goodsRefs = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
                 EptTagRefGoods ref = new EptTagRefGoods();
                 ref.setLabel(t1.getAlias());
                 ref.setValue(t1.getGoodsRefId());
                 return ref;
             }).collect(Collectors.toList());
 
-            if (goodsList.isEmpty() && t.getGoodsId() != null) {
-                EptTagRefGoods ref = new EptTagRefGoods();
-                ref.setLabel("a");
-                ref.setValue(t.getGoodsId());
+            if (t.getGoodsId() != null) {
+                Set<Long> collected = goodsRefs.stream().map(EptTagRefGoods::getValue).collect(Collectors.toSet());
+                if (!collected.contains(t.getGoodsId())) {
+                    EptTagRefGoods ref = new EptTagRefGoods();
+                    ref.setLabel("a");
+                    ref.setValue(t.getGoodsId());
+
+                    goodsRefs.add(ref);
+                }
             }
 
-            t.setRefGoods(goodsList);
+            t.setRefGoods(goodsRefs);
 
         }).collect(Collectors.toList()));
         return iPage;

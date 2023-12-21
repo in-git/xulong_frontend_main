@@ -153,6 +153,18 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return ref;
         }).collect(Collectors.toList());
 
+        if (vo.getGoodsId() != null) {
+            Set<Long> collected = goodsRefs.stream().map(EptGoodsRef::getGoodsRefId).collect(Collectors.toSet());
+            if (!collected.contains(vo.getGoodsId())) {
+                EptGoodsRef ref = new EptGoodsRef();
+                ref.setTagId(tagId);
+                ref.setGoodsRefId(vo.getGoodsId());
+                ref.setAlias("a");
+
+                goodsRefs.add(ref);
+            }
+        }
+
         for (EptGoodsRef ref : goodsRefs) {
             if (goodsRefMapper.insert(ref) == 0) {
                 throw new CustomI18nException("tag.goods.bind.failed");
@@ -160,11 +172,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
 
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, goodsRefs.isEmpty() ? null : goodsRefs.get(0).getGoodsRefId())
-                .set(EptPriceTag::getTemplateId, vo.getTemplateId())
-                .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
-                .set(EptPriceTag::getBindingTime, LocalDateTime.now())
-                .eq(EptPriceTag::getTagId, vo.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
 
         if (!update(wrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");

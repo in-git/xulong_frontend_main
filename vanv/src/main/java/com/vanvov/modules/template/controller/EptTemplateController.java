@@ -110,7 +110,10 @@ public class EptTemplateController {
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
         IPage<EptTemplateVo> iPage = iEptTemplateService.mListPage(param);
-        iPage.setRecords(iPage.getRecords().stream().peek(t -> t.setTemplateList(iEptTemplateService.refTemplate(t.getTemplateId()))).collect(Collectors.toList()));
+        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
+            t.setAlias(StringUtils.isBlank(t.getAlias()) ? "a" : t.getAlias());
+            t.setTemplateList(iEptTemplateService.refTemplate(t.getTemplateId()));
+        }).collect(Collectors.toList()));
         return iPage;
     }
 
