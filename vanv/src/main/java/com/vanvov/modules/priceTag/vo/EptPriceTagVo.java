@@ -351,6 +351,23 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionHeight;
 
+    @Deprecated
+    public String getTagColor() {
+        if ("黑白".equals(tagColor)) {
+            return "0";
+        }
+        if ("黑白红".equals(tagColor)) {
+            return "1";
+        }
+        if ("黑白黄".equals(tagColor)) {
+            return "2";
+        }
+        if ("黑白红黄".equals(tagColor)) {
+            return "3";
+        }
+        return tagColor;
+    }
+
     public String getStationName() {
         return stationName == null ? (stationVo == null ? "" : stationVo.getStationName()) : stationName;
     }

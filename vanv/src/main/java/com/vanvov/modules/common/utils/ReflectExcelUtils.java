@@ -98,13 +98,13 @@ public final class ReflectExcelUtils {
                     IEptPriceTagService tagService = SpringUtils.getBean(IEptPriceTagService.class);
                     field.set(t, tagService.computeSoc((Integer) value, 0L));
                 } else if ("color".equals(tValue)) {
-                    if ("黑白".equals(value)) {
+                    if ("黑白".equals(value) || "0".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.bw"));
-                    } else if ("黑白红".equals(value)) {
+                    } else if ("黑白红".equals(value) || "1".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.bwr"));
-                    } else if ("黑白黄".equals(value)) {
+                    } else if ("黑白黄".equals(value) || "2".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.bwy"));
-                    } else if ("黑白红黄".equals(value)) {
+                    } else if ("黑白红黄".equals(value) || "3".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.bwry"));
                     }
                 } else if ("mode".equals(tValue)) {

@@ -199,6 +199,23 @@ public class EptTemplateVo extends PramsVo implements Serializable {
         return resolution == null ? 0 : resolution.getHeight();
     }
 
+    @Deprecated
+    public String getTemplateColor() {
+        if ("黑白".equals(templateColor)) {
+            return "0";
+        }
+        if ("黑白红".equals(templateColor)) {
+            return "1";
+        }
+        if ("黑白黄".equals(templateColor)) {
+            return "2";
+        }
+        if ("黑白红黄".equals(templateColor)) {
+            return "3";
+        }
+        return templateColor;
+    }
+
     public List<EptTagRefGoods> getGoodsList() {
         List<EptTagRefGoods> refList = new ArrayList<>();
         if (alias == null || alias.isEmpty()) {
