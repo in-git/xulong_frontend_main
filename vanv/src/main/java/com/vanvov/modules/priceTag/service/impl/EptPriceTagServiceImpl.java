@@ -107,9 +107,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list()
-                    .stream().filter(t -> StringUtils.isNotBlank(t.getCode()))
-                    .collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
             String key = vo.getTagCode().substring(3, 6);
             r = mMap.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
@@ -145,26 +143,24 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 清除原始多绑定关系
         LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(EptGoodsRef::getTagId, tagId);
-        goodsRefMapper.delete(queryWrapper);
+        log.info("deleted: {}", goodsRefMapper.delete(queryWrapper));
 
-        Set<EptGoodsRef> goodsRefSet = vo.getGoodsList()
-                .stream().filter(t -> t.get("value") != null)
-                .filter(t -> StrUtils.isInteger(t.get("value"))).map(t -> {
-                    EptGoodsRef ref = new EptGoodsRef();
-                    ref.setTagId(tagId);
-                    ref.setGoodsRefId(Long.parseLong(t.get("value")));
-                    ref.setAlias(t.get("label").strip());
-                    return ref;
-                }).collect(Collectors.toSet());
+        List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream().filter(t -> t.getValue() != null).map(t -> {
+            EptGoodsRef ref = new EptGoodsRef();
+            ref.setTagId(tagId);
+            ref.setGoodsRefId(t.getValue());
+            ref.setAlias(t.getLabel());
+            return ref;
+        }).collect(Collectors.toList());
 
-        for (EptGoodsRef ref : goodsRefSet) {
+        for (EptGoodsRef ref : goodsRefs) {
             if (goodsRefMapper.insert(ref) == 0) {
                 throw new CustomI18nException("tag.goods.bind.failed");
             }
         }
 
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, vo.getGoodsId())
+        wrapper.set(EptPriceTag::getGoodsId, goodsRefs.isEmpty() ? null : goodsRefs.get(0).getGoodsRefId())
                 .set(EptPriceTag::getTemplateId, vo.getTemplateId())
                 .set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId())
                 .set(EptPriceTag::getBindingTime, LocalDateTime.now())

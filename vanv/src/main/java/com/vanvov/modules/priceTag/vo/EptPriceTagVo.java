@@ -23,7 +23,6 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 
@@ -281,8 +280,9 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 多商品绑定
      */
+    @JsonProperty("goodsList")
     @ExcelIgnore
-    private List<Map<String, String>> goodsList;
+    private List<EptTagRefGoods> refGoods;
 
     @ExcelIgnore
     @JsonIgnore

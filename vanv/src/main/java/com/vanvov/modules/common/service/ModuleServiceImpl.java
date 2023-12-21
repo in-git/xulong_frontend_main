@@ -662,9 +662,11 @@ public class ModuleServiceImpl implements IModuleService {
                     Map<String, List<EptAttribute>> mAttr = attributes.stream().filter(t1 -> StrUtils.isNotBlank(t1.getType())).filter(EptAttribute::isShow).peek(t1 -> t1.setKeep(t1.isKeep() && mode)).collect(Collectors.groupingBy(t1 -> t1.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
 
                     if (mAttr.isEmpty()) continue;
+
                     // 背景
                     Color bg = refColor(refSubs.getBackgroundColor());
                     BufferedImage cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+
                     // 静态绘制
                     List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
                     // 动态替换绘制
@@ -687,18 +689,24 @@ public class ModuleServiceImpl implements IModuleService {
                         }
 
                         if (mode) {
+                            String bgColor = refSubs.getBackgroundColor();
                             // 白色
                             final int white = (255 << 24) + (255 << 16) + (255 << 8) + 255;
-                            BufferedImage bwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, Color.WHITE);
-                            BufferedImage rwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, Color.RED.equals(bg) ? bg : Color.WHITE);
-                            mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> {
-                                int pixelsX = rgbPixels.getX();
-                                int pixelsY = rgbPixels.getY();
-                                int rgb = rgbPixels.getRgb();
+
+                            BufferedImage bwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, "black".equals(bgColor) ? Color.BLACK : null);
+                            BufferedImage rwCache = ImageUtils.createBufferImage(cache.getWidth(), cache.getHeight(), BufferedImage.TYPE_INT_RGB, "red".equals(bgColor) ? Color.RED : null);
+                            mixRGB(templateBytes, cache, shakeColor, (integer, pixels) -> {
+                                int pixelsX = pixels.getX();
+                                int pixelsY = pixels.getY();
+                                int rgb = pixels.getRgb();
                                 if (integer == 0) {
                                     bwCache.setRGB(pixelsX, pixelsY, rgb);
                                     rwCache.setRGB(pixelsX, pixelsY, white);
-                                } else if (integer == 2) {
+                                } else if (integer == 1) {
+                                    bwCache.setRGB(pixelsX, pixelsY, white);
+                                    rwCache.setRGB(pixelsX, pixelsY, rgb);
+                                } else {
+                                    bwCache.setRGB(pixelsX, pixelsY, rgb);
                                     rwCache.setRGB(pixelsX, pixelsY, rgb);
                                 }
                             });
@@ -714,6 +722,7 @@ public class ModuleServiceImpl implements IModuleService {
                     } catch (WriterException e) {
                         log.error("{} {} RENDER", refSubs.getName(), alias, e);
                     }
+
                 }
 
                 // 下发图片,旋转

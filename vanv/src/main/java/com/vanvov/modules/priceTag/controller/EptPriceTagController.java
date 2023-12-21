@@ -26,6 +26,7 @@ import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
+import com.vanvov.modules.priceTag.vo.EptTagRefGoods;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
@@ -96,13 +97,20 @@ public class EptPriceTagController {
 
             LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(EptGoodsRef::getTagId, t.getTagId());
-            List<Map<String, String>> maps = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
-                Map<String, String> tMap = new HashMap<>();
-                tMap.put("label", t1.getAlias());
-                tMap.put("value", "" + t1.getGoodsRefId());
-                return tMap;
+            List<EptTagRefGoods> goodsList = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
+                EptTagRefGoods ref = new EptTagRefGoods();
+                ref.setLabel(t1.getAlias());
+                ref.setValue(t1.getGoodsRefId());
+                return ref;
             }).collect(Collectors.toList());
-            t.setGoodsList(maps);
+
+            if (goodsList.isEmpty() && t.getGoodsId() != null) {
+                EptTagRefGoods ref = new EptTagRefGoods();
+                ref.setLabel("a");
+                ref.setValue(t.getGoodsId());
+            }
+
+            t.setRefGoods(goodsList);
 
         }).collect(Collectors.toList()));
         return iPage;
@@ -253,7 +261,6 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
     public Object getTagInfoByCode(@NotNull(message = "tag.code.empty") String tagCode) {
-
         EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
         if (tag == null) {
             throw new CustomI18nException("data.queue.empty", tagCode);
@@ -261,19 +268,29 @@ public class EptPriceTagController {
         EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
 
         if (vo.getGoodsId() != null) {
-            iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId()).oneOpt().ifPresent(t -> vo.setGoodsName(t.getGoodsName()));
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId());
+            EptGoods goods = iEptGoodsService.getOne(wrapper);
+            if (goods != null) {
+                vo.setGoodsName(goods.getGoodsName());
+            }
         }
 
-        LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(EptGoodsRef::getTagId, tag.getTagId());
-        List<Map<String, String>> maps = tagGoodsRefMapper.selectList(wrapper).stream()
-                .map(t1 -> {
-                    Map<String, String> tMap = new HashMap<>();
-                    tMap.put("label", t1.getAlias());
-                    tMap.put("value", "" + t1.getGoodsRefId());
-                    return tMap;
-                }).collect(Collectors.toList());
-        vo.setGoodsList(maps);
+        LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(EptGoodsRef::getTagId, tag.getTagId());
+        List<EptTagRefGoods> goodsList = tagGoodsRefMapper.selectList(queryWrapper).stream().map(t1 -> {
+            EptTagRefGoods ref = new EptTagRefGoods();
+            ref.setLabel(t1.getAlias());
+            ref.setValue(t1.getGoodsRefId());
+            return ref;
+        }).collect(Collectors.toList());
+
+        if (goodsList.isEmpty() && tag.getGoodsId() != null) {
+            EptTagRefGoods ref = new EptTagRefGoods();
+            ref.setLabel("a");
+            ref.setValue(tag.getGoodsId());
+        }
+        vo.setRefGoods(goodsList);
 
         return vo;
     }
