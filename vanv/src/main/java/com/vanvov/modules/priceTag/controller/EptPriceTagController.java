@@ -290,6 +290,24 @@ public class EptPriceTagController {
             ref.setLabel("a");
             ref.setValue(tag.getGoodsId());
         }
+
+        if (tag.getTemplateId() != null) {
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, tag.getTemplateId());
+            EptTemplate template = iEptTemplateService.getOne(wrapper);
+            if (template != null && template.getAlias() != null) {
+                Set<String> strings = Arrays.stream(template.getAlias().split(",")).collect(Collectors.toSet());
+                Set<String> collected = goodsList.stream().map(EptTagRefGoods::getLabel).collect(Collectors.toSet());
+                for (String string : strings) {
+                    if (!collected.contains(string)) {
+                        EptTagRefGoods ref = new EptTagRefGoods();
+                        ref.setLabel(string);
+                        goodsList.add(ref);
+                    }
+                }
+            }
+        }
+
         vo.setRefGoods(goodsList);
 
         return vo;
