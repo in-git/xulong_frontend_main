@@ -352,7 +352,7 @@
   import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
-  import { form as deviceForm,showDispatch } from '../device/form';
+  import { form as deviceForm, goodsList, showDispatch } from '../device/form';
   import Device from '../device/device.vue';
   import { getColumns } from '../../utils/form';
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
@@ -404,7 +404,6 @@
     tagCode: '',
     id: '',
   });
-
 
   const getHistory = (record: { tagCode: string }) => {
     copyText(record.tagCode);
@@ -648,6 +647,9 @@
   const send = (item: Tag) => {
     showDispatch.value = true;
     deviceForm.value = item;
+    goodsList.value = item.goodsList;
+    console.log(item.goodsList);
+    
   };
 
   const copy = (text: string) => {

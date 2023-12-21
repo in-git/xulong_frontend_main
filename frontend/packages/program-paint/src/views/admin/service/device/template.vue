@@ -108,17 +108,18 @@
 
   const selectItem = async (item: ITemplate) => {
     form.value.templateId = item.templateId;
-    console.log(item.goodsList);
-    
-    if (item.goodsList) {
-      goodsList.value = item.goodsList;
+    if (goodsList.value.length === 0) {
+      goodsList.value = [
+        {
+          label: 'a',
+          value: form.value.goodsId!,
+        },
+      ];
     }
     preview({
       templateId: form.value.templateId,
       goodsList: goodsList.value,
     }).then((res) => {
-      console.log(res);
-      
       form.value.imgSrc = res.data;
     });
   };
