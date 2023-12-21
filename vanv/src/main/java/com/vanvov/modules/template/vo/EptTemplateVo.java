@@ -7,17 +7,19 @@ import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
-import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
+import com.vanvov.modules.priceTag.vo.EptTagRefGoods;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -165,7 +167,7 @@ public class EptTemplateVo extends PramsVo implements Serializable {
 
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private List<Map<String, String>> goodsList;
+    private List<EptTagRefGoods> goodsList;
 
     @ExcelIgnore
     private EptResolutionVo resolution;
@@ -197,15 +199,19 @@ public class EptTemplateVo extends PramsVo implements Serializable {
         return resolution == null ? 0 : resolution.getHeight();
     }
 
-    public List<Map<String, String>> getGoodsList() {
+    public List<EptTagRefGoods> getGoodsList() {
+        List<EptTagRefGoods> refList = new ArrayList<>();
         if (alias == null || alias.isEmpty()) {
-            alias = "a";
+            EptTagRefGoods ref = new EptTagRefGoods();
+            ref.setLabel("a");
+            refList.add(ref);
+        } else {
+            for (String string : alias.split(",")) {
+                EptTagRefGoods ref = new EptTagRefGoods();
+                ref.setLabel(string);
+                refList.add(ref);
+            }
         }
-        return Arrays.stream(alias.split(",")).map(t -> {
-            Map<String, String> tMap = new HashMap<>();
-            tMap.put("label", t);
-            tMap.put("value", "");
-            return tMap;
-        }).collect(Collectors.toList());
+        return refList;
     }
 }

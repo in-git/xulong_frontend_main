@@ -37,6 +37,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -289,6 +290,7 @@ public class EptPriceTagController {
             EptTagRefGoods ref = new EptTagRefGoods();
             ref.setLabel("a");
             ref.setValue(tag.getGoodsId());
+            goodsList.add(ref);
         }
 
         if (tag.getTemplateId() != null) {
@@ -296,7 +298,7 @@ public class EptPriceTagController {
             wrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, tag.getTemplateId());
             EptTemplate template = iEptTemplateService.getOne(wrapper);
             if (template != null && template.getAlias() != null) {
-                Set<String> strings = Arrays.stream(template.getAlias().split(",")).collect(Collectors.toSet());
+                Set<String> strings = Arrays.stream(template.getAlias().split(",")).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
                 Set<String> collected = goodsList.stream().map(EptTagRefGoods::getLabel).collect(Collectors.toSet());
                 for (String string : strings) {
                     if (!collected.contains(string)) {

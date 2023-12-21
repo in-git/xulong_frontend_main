@@ -32,6 +32,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -309,8 +310,8 @@ public class EptTemplateController {
         vo.setResolutionId(template.getResolutionId());
         vo.setDeptId(template.getDeptId());
         vo.setMajor("1");
-        vo.setSplit(template.getSplit());
-        vo.setAlias(template.getAlias());
+        vo.setSplit(StringUtils.isBlank(template.getSplit()) ? "0" : template.getSplit());
+        vo.setAlias(StringUtils.isBlank(template.getAlias()) ? "a" : template.getAlias());
 
         return iEptTemplateService.mList(vo).stream().map(t -> {
             Map<String, Object> tMap = new HashMap<>();

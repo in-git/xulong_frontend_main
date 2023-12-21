@@ -158,7 +158,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             template.setDeptId(vo.getDeptId());
         }
         // 别名集合
-        String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).collect(Collectors.joining(","));
+        String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).sorted().collect(Collectors.joining(","));
         template.setAlias(string);
         template.setSplit(subs.getSplit());
         template.setScale(subs.getScale());
@@ -224,7 +224,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setTemplateId(subs.getId());
                 template.setDeptId(deptId);
                 // 别名集合
-                String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).collect(Collectors.joining(","));
+                String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).sorted().collect(Collectors.joining(","));
                 template.setAlias(string);
                 template.setSplit(subs.getSplit());
                 template.setScale(subs.getScale());

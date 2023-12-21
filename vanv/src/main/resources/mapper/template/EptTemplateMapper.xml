@@ -56,12 +56,26 @@
             <if test="ew.major != null and ew.major != ''">
                 and major = #{ew.major}
             </if>
-            <!--<if test="ew.split != null and ew.split != ''">
-                and split = #{ew.split}
+            <if test="ew.split != null and ew.split != ''">
+                <choose>
+                    <when test="ew.split.contains('0'.toString())">
+                        and (split = #{ew.split} or split = '')
+                    </when>
+                    <otherwise>
+                        and split = #{ew.split}
+                    </otherwise>
+                </choose>
             </if>
             <if test="ew.alias != null and ew.alias != ''">
-                and alias = #{ew.alias}
-            </if>-->
+                <choose>
+                    <when test="ew.alias.contains('a'.toString())">
+                        and (alias = #{ew.alias} or alias = '')
+                    </when>
+                    <otherwise>
+                        and alias = #{ew.alias}
+                    </otherwise>
+                </choose>
+            </if>
             <choose>
                 <when test="ew.deptId == null">
                     and dept_id = NULL
