@@ -93,7 +93,7 @@
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
-          确定
+          {{ tc['确定'] }}
         </a-button>
       </div>
     </a-modal>
@@ -111,6 +111,7 @@
   import { ref, onMounted } from 'vue';
 
   const t = translate('模板市场');
+  const tc = translate('公共模块');
 
   const loading = ref(true);
 
@@ -167,6 +168,7 @@
     cardList.value = [];
     getList();
   };
+  
   const scroll = () => {
     const marketEl = market.value as HTMLElement;
     marketEl.onscroll = () => {
@@ -184,6 +186,7 @@
       }
     };
   };
+
   onMounted(async () => {
     await getList();
     getResolution();

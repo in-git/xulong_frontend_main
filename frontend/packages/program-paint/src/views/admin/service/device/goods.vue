@@ -123,7 +123,6 @@
       form.value.imgSrc = res.data;
     });
   };
-  console.log(form.value.goodsId);
 
   const cellClick = (object: any) => {
     selectGoods(object);
@@ -164,14 +163,18 @@
   watch(showDispatch, () => {
     query.value.goodsName = '';
     getList();
-    if (form.value.goodsList) {
-      goodsList.value = form.value.goodsList!;
-    }
   });
   const status = (
     goodsId: string
   ): 'normal' | 'success' | 'warning' | 'danger' | undefined => {
     let result;
+    if (form.value.goodsList!.length === 0) {
+      console.log("但商品");
+      
+      return goodsId === form.value.goodsId ? 'success' : 'normal';
+    }
+    console.log("多商品",form.value.goodsList);
+    goodsList.value =form.value.goodsList!;
     goodsList.value.forEach((e) => {
       if (e.value === goodsId) {
         result = 'success';
