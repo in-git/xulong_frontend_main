@@ -112,9 +112,13 @@ public class EptGoodsController {
         try (OutputStream out = resp.getOutputStream()) {
             Class<EptGoodsVo> tClass = ReflectExcelUtils.reflectField(EptGoodsVo.class);
             ReflectExcelUtils.makeFieldValue(tClass, list);
+
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("filename.goods.export", locale);
+
             byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();
@@ -169,9 +173,11 @@ public class EptGoodsController {
         });
 
         try (OutputStream out = resp.getOutputStream()) {
+            String name = MessageUtils.message("filename.goods.manifest", locale);
+
             byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();
@@ -327,7 +333,7 @@ public class EptGoodsController {
         SysUser sysUser = tokenService.getLoginUser(request).getUser();
         try (OutputStream out = resp.getOutputStream()) {
             final Locale locale = tokenService.getBrowseLocale();
-            String name = MessageUtils.message("goods.batch.file", locale);
+            String name = MessageUtils.message("filename.goods.batch", locale);
             byte[] bytes;
             // 商品模版
             if ("0".equals(type)) {
@@ -343,12 +349,12 @@ public class EptGoodsController {
 
                 bytes = EasyExcelUtils.exportExcel(name, heads, null);
             } else {
-                name = MessageUtils.message("goods.batch.price.file", locale);
+                name = MessageUtils.message("filename.goods.price.batch", locale);
                 List<List<String>> strings = RefUtils.refColumnsList(EptGoodsVo.class, GoodsPriceXls.class, locale);
                 bytes = EasyExcelUtils.exportExcel(name, strings, null);
             }
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();

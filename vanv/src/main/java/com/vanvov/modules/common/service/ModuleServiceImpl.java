@@ -812,7 +812,7 @@ public class ModuleServiceImpl implements IModuleService {
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
                 // 按模版分组
-                Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+                Map<Long, List<EptPriceTag>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
                 // 新线程执行
                 for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
                     EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
@@ -826,7 +826,11 @@ public class ModuleServiceImpl implements IModuleService {
             }
             // 使用指定的模版
             final Map<Long, Long> mTemplate = configure.getTemplate();
-            Map<Long, List<EptPriceTag>> groups = tags.stream().collect(Collectors.groupingBy(t -> mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId()));
+            Map<Long, List<EptPriceTag>> groups = tags.stream().peek(t -> {
+                        Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
+                        t.setTemplateId(templateId);
+                    }).filter(t -> t.getTemplateId() != null)
+                    .collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
                 EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {

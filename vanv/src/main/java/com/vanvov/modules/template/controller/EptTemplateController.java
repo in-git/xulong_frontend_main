@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -142,9 +143,13 @@ public class EptTemplateController {
         try (OutputStream out = resp.getOutputStream()) {
             Class<EptTemplateVo> tClass = ReflectExcelUtils.reflectField(EptTemplateVo.class);
             ReflectExcelUtils.makeFieldValue(tClass, list);
+
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("filename.template.export", locale);
+
             byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();

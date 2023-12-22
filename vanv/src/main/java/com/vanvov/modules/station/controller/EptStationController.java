@@ -6,7 +6,9 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.annotation.TimeZone;
@@ -69,6 +71,7 @@ public class EptStationController {
     private final RedisCache redisCache;
     private final IEptSendQueueService sendQueueService;
     private final MqttService mqttService;
+    private final TokenService tokenService;
     private final IEptPriceTagService iEptPriceTagService;
 
     /**
@@ -104,8 +107,12 @@ public class EptStationController {
             Class<EptStationVo> tClass = ReflectExcelUtils.reflectField(EptStationVo.class);
             ReflectExcelUtils.makeFieldValue(tClass, list);
             byte[] bytes = EasyExcelUtils.exportExcel(list, tClass, "Sheet", null);
+
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("filename.station.export", locale);
+
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
             out.flush();

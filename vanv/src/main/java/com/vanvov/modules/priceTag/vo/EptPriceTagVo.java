@@ -70,7 +70,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      * 模板Id
      */
     @FieldExecuteAttr(value = 5)
-    @Relations(2)
+    @Relations(3)
     @ExcelProperty
     @I18n("poi.head.template.id")
     @ColumnWidth(20)
@@ -242,7 +242,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     /**
      * 位置
      */
-    @Relations(6)
     @ExcelProperty
     @I18n("poi.head.tag.location")
     @ColumnWidth(20)
@@ -303,7 +302,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationName;
 
-    @Relations(3)
+    @Relations(4)
     @ExcelProperty
     @I18n("poi.head.station.num")
     @ColumnWidth(15)
@@ -322,13 +321,13 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ColumnWidth(10)
     private String share;
 
-    @Relations(3)
+    @Relations(1)
     @ExcelProperty
     @I18n("poi.head.goods.barcode")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String barcode;
 
-    @Relations(1)
+    @Relations(2)
     @ExcelProperty
     @I18n("poi.head.template.name")
     @ColumnWidth(20)
