@@ -47,7 +47,7 @@
         </template>
         <template #mode="{ record }">
           <a-tag>
-            {{ t[modeOptions[record.mode].label] }}
+            {{ t[modeOptions[record.mode]?.label] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
@@ -126,11 +126,11 @@
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['设备']"
             >
-              <a-select
-                v-model="formModal.mode"
-                :options="modeOptions"
-                :min="50"
-              />
+              <a-select v-model="formModal.mode" :min="50">
+                <a-option v-for="(item, key) in modeOptions" :key="key" :value="item.value">
+                  {{ t[item.label] }}
+                </a-option>
+              </a-select>
             </a-form-item>
           </a-col>
 
@@ -233,11 +233,11 @@
   const modeOptions: any[] = [
     {
       label: '单色',
-      value: 0,
+      value: '0',
     },
     {
       label: '全彩',
-      value: 1,
+      value: '1',
     },
   ];
   onMounted(() => {
@@ -251,7 +251,7 @@
   async function delByIds(id: string) {
     const ids = id ? [id] : selectedKeys.value;
     const result = await delResolution(ids);
-    getResult(result, getList, formModal.value);
+    getResult(result, getList, null);
     selectedKeys.value = [];
   }
 
