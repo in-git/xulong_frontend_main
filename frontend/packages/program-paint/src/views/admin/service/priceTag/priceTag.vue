@@ -74,7 +74,7 @@
           <a-divider margin="8px" />
           <div class="flex flex-col gr-12">
             <div class="flex align-center justify-between">
-              <div class="text-nowrap">范围</div>
+              <div class="text-nowrap">{{ t['范围'] }}</div>
               <select
                 v-model="query.scope"
                 style="width: 120px"
@@ -193,9 +193,9 @@
             <a-button @click="editTag(record)">
               {{ t['编辑'] }}
             </a-button>
-            <InDelete status="danger" @ok="delByIds(record.tagId)">
+            <!-- <InDelete status="danger" @ok="delByIds(record.tagId)">
               <IconDelete />
-            </InDelete>
+            </InDelete> -->
           </div>
         </template>
         <template #tagColor="{ record }">
@@ -352,7 +352,7 @@
   import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
-  import {  goodsList, showDispatch } from '../device/form';
+  import { goodsList, showDispatch } from '../device/form';
   import Device from '../device/device.vue';
   import { getColumns } from '../../utils/form';
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
@@ -556,7 +556,6 @@
   }
 
   function editTag(tag: Tag) {
-    
     form.value = tag;
     showForm.value = true;
   }
@@ -647,7 +646,7 @@
    * */
   const send = (item: Tag) => {
     console.log(item);
-    
+
     form.value = item;
     goodsList.value = item.goodsList;
     showDispatch.value = true;

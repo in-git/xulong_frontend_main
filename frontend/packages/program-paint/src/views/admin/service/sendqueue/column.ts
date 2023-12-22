@@ -18,6 +18,10 @@ export const groupColumns: TableColumnData[] = [
     dataIndex: 'storeName',
   },
   {
+    title: '下发时间',
+    dataIndex: 'createTime',
+  },
+  {
     title: '总数',
     dataIndex: 'total',
   },

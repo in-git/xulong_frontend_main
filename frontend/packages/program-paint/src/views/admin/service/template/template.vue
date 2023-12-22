@@ -340,21 +340,6 @@
       });
     });
   };
-
-  const rename = async () => {
-    const { code, msg } = await copyTemplate({
-      copyList: [newTemplate.value.id],
-      rename: newTemplate.value.rename,
-    });
-    if (code === 200) {
-      Message.success(msg);
-      newTemplate.value.show = false;
-      newTemplate.value.id = '';
-      newTemplate.value.rename = '';
-    } else {
-      Message.warning(msg);
-    }
-  };
   /*  */
   function pageChange(index: number) {
     query.value.pageNum = index;
@@ -425,6 +410,7 @@
     const result = await delTemplate(list);
     getResult(result.code, result.msg);
     resetForm();
+    getList()
   }
 
   const draw = (item?: ITemplate) => {

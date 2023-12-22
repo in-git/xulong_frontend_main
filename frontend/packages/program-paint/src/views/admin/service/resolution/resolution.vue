@@ -111,7 +111,7 @@
             <a-form-item
               field="color"
               :rules="{ required: true, message: tc['校验失败'] }"
-              label="颜色"
+              :label="t['颜色']"
             >
               <a-select
                 v-model="formModal.color"
@@ -124,7 +124,7 @@
             <a-form-item
               field="color"
               :rules="{ required: true, message: tc['校验失败'] }"
-              label="设备"
+              :label="t['设备']"
             >
               <a-select
                 v-model="formModal.mode"
@@ -232,11 +232,11 @@
 
   const modeOptions: any[] = [
     {
-      label: "单色",
+      label: '单色',
       value: 0,
     },
     {
-      label: "全彩",
+      label: '全彩',
       value: 1,
     },
   ];
