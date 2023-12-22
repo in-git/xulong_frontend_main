@@ -12,7 +12,7 @@ ALTER TABLE `ept_goods_field` ADD KEY `ept_field_code_index` (`field_code`) USIN
 ALTER TABLE `ept_goods_category` ADD `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）' AFTER `category_name`;
 ALTER TABLE `ept_goods_category` ADD `is_del` char(1)  DEFAULT 'Y' COMMENT '可删除（N代表不可删 Y代表可删）' AFTER `share`;
 -- 模版
-ALTER TABLE `ept_template` ADD `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）' AFTER `field_id`;
+ALTER TABLE `ept_template` ADD `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）' AFTER `img_src`;
 ALTER TABLE `ept_template` ADD `major` char(1) DEFAULT '0' COMMENT '标识（0主体 1关联）' AFTER `share`;
 ALTER TABLE `ept_template` ADD `split` char(1) DEFAULT '0' COMMENT '分屏标识（0单屏 1横向 2纵向）' AFTER `major`;
 ALTER TABLE `ept_template` ADD `alias` varchar(20) DEFAULT '' COMMENT '分屏别名' AFTER `split`;
