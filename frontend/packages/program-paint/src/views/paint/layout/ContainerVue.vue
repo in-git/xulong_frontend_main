@@ -97,16 +97,17 @@
       const { templateData, templateName } = templateInfo.data;
 
       const { stage, templateList } = JSON.parse(templateData);
-    
+      
       if (!stage.version) {
-        console.log("run");
         directions[0]?.split(stage.w, stage.h);
-        currentStage.value.subs = [{
-          alias: 'a',
-          ...stage,
-        }];
-        console.log(currentStage.value);
-        
+        currentStage.value=stage
+        currentStage.value.subs = [
+          {
+            alias: 'a',
+            ...stage,
+          },
+        ];
+
         patchField(templateList);
       } else {
         stage.subs.forEach((m: IStage) => {
@@ -159,7 +160,6 @@
   });
   watch(Delete!, (v) => {
     if (v) {
-      console.log(v);
       currentStage.value.components = currentStage.value.components.filter(
         (e) => {
           return !selectSet.value.has(e.id);

@@ -61,13 +61,14 @@
   import { Goods } from '@/api/service/goods/types';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { TableColumnData } from '@arco-design/web-vue';
-  import { onMounted, watch, ref } from 'vue';
+  import { onMounted, watch, ref,computed } from 'vue';
   import { preview } from '@/api/service/device/device';
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
   import { IQueryParams } from '@/interface/http/IAxios';
   import { aliasOptions } from '@/data/system/selection';
-  import { form, goodsList, selectedKeys, showDispatch } from './form';
+  import { goodsList, selectedKeys, showDispatch } from './form';
+  import { form } from '../priceTag/form';
 
   const router = useRouter();
 
@@ -109,11 +110,13 @@
   const selectGoods = (item: Goods) => {
     selectedKeys.value = [];
     form.value.goodsId = item.goodsId;
-    goodsList.value.forEach((e) => {
+    goodsList.value = goodsList.value.map((e) => {
       if (e.label === currentScreen.value) {
         e.value = item.goodsId;
       }
+      return e;
     });
+
     selectedKeys.value.push(item.goodsId);
     preview({
       goodsList: goodsList.value,
@@ -162,14 +165,13 @@
   watch(showDispatch, () => {
     query.value.goodsName = '';
     getList();
+    goodsList.value = form.value.goodsList!;
+    currentScreen.value = 'a';
   });
   const status = (
     goodsId: string
   ): 'normal' | 'success' | 'warning' | 'danger' | undefined => {
     let result;
-    if (form.value.goodsList!.length === 0) {
-      return goodsId === form.value.goodsId ? 'success' : 'normal';
-    }
     goodsList.value = form.value.goodsList!;
     goodsList.value.forEach((e) => {
       if (e.value === goodsId) {

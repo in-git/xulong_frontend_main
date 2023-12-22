@@ -352,7 +352,7 @@
   import AssigmentVue from './assignment/Assignment.vue';
   import Upgrade from './upgrade.vue';
   import Dispatch from '../device/dispatch.vue';
-  import { form as deviceForm, goodsList, showDispatch } from '../device/form';
+  import {  goodsList, showDispatch } from '../device/form';
   import Device from '../device/device.vue';
   import { getColumns } from '../../utils/form';
   import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
@@ -556,9 +556,8 @@
   }
 
   function editTag(tag: Tag) {
-    console.log(tag);
     
-    form.value = { ...tag };
+    form.value = tag;
     showForm.value = true;
   }
 
@@ -647,11 +646,11 @@
    *
    * */
   const send = (item: Tag) => {
-    showDispatch.value = true;
-    deviceForm.value = item;
-    goodsList.value = item.goodsList;
-    console.log(item.goodsList);
+    console.log(item);
     
+    form.value = item;
+    goodsList.value = item.goodsList;
+    showDispatch.value = true;
   };
 
   const copy = (text: string) => {

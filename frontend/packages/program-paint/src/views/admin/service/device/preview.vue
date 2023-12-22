@@ -25,12 +25,12 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue';
+  import { computed, ref,watch } from 'vue';
   import { saveAndSend } from '@/api/service/device/device';
   import { Message } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
-  import { form, goodsList } from './form';
-  import { stationList } from '../priceTag/form';
+  import {  goodsList } from './form';
+  import { form, stationList } from '../priceTag/form';
 
   const loading = ref(false);
   const t = translate('绑定下发');
@@ -40,7 +40,6 @@
   const image = computed(() => {
     return form.value.imgSrc;
   });
-
   const onWheel = (e: WheelEvent) => {
     if (e.deltaY > 0) {
       scale.value += 0.2;
@@ -48,7 +47,6 @@
       scale.value -= 0.2;
     }
   };
-
   /**
    * 注释: 保存下发
    *

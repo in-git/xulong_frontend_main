@@ -5,7 +5,7 @@
         <div class="frame-body flex flex-col h-100">
           <div class="main-content flex-1">
             <div class="flex justify-between mb-16">
-              <div> 定时任务 </div>
+              <div> {{ t['定时任务'] }} </div>
               <a-button status="danger" @click="onClose">
                 <icon-close></icon-close>
               </a-button>
@@ -19,8 +19,10 @@
 </template>
 
 <script setup lang="ts">
+  import translate from '@/hook/useTranslate';
   import { currentStep } from './step';
 
+  const t = translate('定时任务');
   const emit = defineEmits(['onClose']);
 
   const onClose = () => {

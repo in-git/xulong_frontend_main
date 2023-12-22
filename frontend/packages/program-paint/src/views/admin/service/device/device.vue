@@ -141,8 +141,8 @@
   import { listResolution } from '@/api/service/resolution/resolution';
   import { SelectOptionData } from '@arco-design/web-vue';
   import Dispatch from './dispatch.vue';
-  import { form } from './form';
   import GlobalSearch from '../../components/GlobalSearch.vue';
+import { form } from '../priceTag/form';
 
   const ratioList = ref<Array<SelectOptionData>>([]);
   const t = translate('绑定下发');

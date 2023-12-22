@@ -62,7 +62,8 @@
   import { onMounted, onUpdated, ref, watch } from 'vue';
   import { preview } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
-  import { form, goodsList, selectedKeys } from './form';
+  import { goodsList, selectedKeys, showDispatch } from './form';
+  import { form } from '../priceTag/form';
 
   const t = translate('绑定下发');
   const templateList = ref<Array<ITemplate>>([]);
@@ -78,6 +79,7 @@
   });
   const getList = () => {
     loading.value = true;
+
     query.value.resolutionId = form.value.resolutionId || '';
     listTemplate(query.value).then((res) => {
       templateList.value = res.rows.map((item) => {
@@ -107,28 +109,27 @@
   };
 
   const selectItem = async (item: ITemplate) => {
-    form.value.templateId = item.templateId;
-    console.log(form.value.goodsList);
+    form.value.templateId = item.templateId!;
 
     goodsList.value = item.goodsList!;
+    const params = item.goodsList!.map((e) => {
+      console.log(form.value.goodsList);
+      
+      form.value.goodsList.forEach((v) => {
+        if (v.label === e.label) {
+          e.value = v.value;
+        }
+      });
 
-    let test = [];
-    if (form.value.goodsList?.length === 0) {
-      test = [
-        {
-          label: 'a',
-          value: form.value.goodsId,
-        },
-      ];
-    }else{
-      test=goodsList.value
-    }
-    preview({
-      templateId: form.value.templateId,
-      goodsList:test,
-    }).then((res) => {
-      form.value.imgSrc = res.data;
+      return e;
     });
+    console.log(params);
+
+    const { data } = await preview({
+      templateId: form.value.templateId,
+      goodsList: params,
+    });
+    form.value.imgSrc = data;
   };
 
   onMounted(() => {
@@ -136,7 +137,7 @@
     query.value.templateName = '';
   });
 
-  watch(form, () => {
+  watch(showDispatch, () => {
     query.value.pageNum = 1;
     getList();
   });

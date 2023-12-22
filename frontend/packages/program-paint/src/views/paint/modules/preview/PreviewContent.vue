@@ -23,7 +23,7 @@
                 <div class="flex align-center text-12 gc-4">
                   {{ t['模板颜色'] }}
                   <a-tag>
-                    {{ tc[stageConfig.deviceColor] }}
+                    {{ deviceColorList[stageConfig.deviceColor]!.label }}
                   </a-tag>
                 </div>
                 <div class="text-12">
@@ -57,6 +57,7 @@
   import { onMounted, ref } from 'vue';
   import { getBoundCount, previewTpl } from '@/api/service/template/template';
   import translate from '@/hook/useTranslate';
+  import { deviceColorList } from '@/data/system/selection';
   import { previewImageSrc } from './bus';
 
   const t = translate('模板模块');

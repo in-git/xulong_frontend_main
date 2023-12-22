@@ -185,7 +185,6 @@
     return result;
   }
   const setWhiteSpace = () => {
-    console.log(currentShape.value);
     currentShape.value.wrap = wrap.value ? 'pre' : 'normal';
   };
   const toArabic = () => {
