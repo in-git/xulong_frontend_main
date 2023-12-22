@@ -71,7 +71,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
      */
     @FieldExecuteAttr(value = 5)
     @Relations(3)
-    @ExcelProperty
+    @ExcelIgnore
     @I18n("poi.head.template.id")
     @ColumnWidth(20)
     private Long templateId;
