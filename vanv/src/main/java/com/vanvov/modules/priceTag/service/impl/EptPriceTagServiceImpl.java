@@ -107,7 +107,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode()))
+                    .collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+
             String key = vo.getTagCode().substring(3, 6);
             r = mMap.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
@@ -131,27 +133,30 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Transactional(rollbackFor = Exception.class)
     @Override
     public void bind(EptPriceTagVo vo) {
-        EptPriceTag tag = getById(vo.getTagId());
+        Long tagId = vo.getTagId();
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptPriceTag::getTagId, tagId);
+        EptPriceTag tag = baseMapper.selectOne(wrapper);
+
         if (tag == null) {
-            throw new CustomI18nException("data.queue.empty", vo.getTagId());
-        }
-        if (iEptTemplateService.lambdaQuery().eq(EptTemplate::getTemplateId, vo.getTemplateId()).count() == 0) {
-            throw new CustomI18nException("tag.template.bind.failed", tag.getTagCode());
+            throw new CustomI18nException("data.queue.empty", tagId);
         }
 
-        Long tagId = tag.getTagId();
-        // 清除原始多绑定关系
+        // 清除原始多商品绑定关系
         LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(EptGoodsRef::getTagId, tagId);
         log.info("deleted: {}", goodsRefMapper.delete(queryWrapper));
 
-        List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream().filter(t -> t.getValue() != null).map(t -> {
-            EptGoodsRef ref = new EptGoodsRef();
-            ref.setTagId(tagId);
-            ref.setGoodsRefId(t.getValue());
-            ref.setAlias(t.getLabel());
-            return ref;
-        }).collect(Collectors.toList());
+        List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream()
+                .filter(t -> StringUtils.isBlank(t.getLabel()))
+                .filter(t -> t.getValue() != null)
+                .map(t -> {
+                    EptGoodsRef ref = new EptGoodsRef();
+                    ref.setTagId(tagId);
+                    ref.setGoodsRefId(t.getValue());
+                    ref.setAlias(t.getLabel().strip());
+                    return ref;
+                }).collect(Collectors.toList());
 
         if (vo.getGoodsId() != null) {
             Set<Long> collected = goodsRefs.stream().map(EptGoodsRef::getGoodsRefId).collect(Collectors.toSet());
@@ -170,14 +175,31 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 throw new CustomI18nException("tag.goods.bind.failed");
             }
         }
+        // 更新价签
+        LambdaUpdateWrapper<EptPriceTag> uWrapper = new LambdaUpdateWrapper<>();
+        // 移除旧版单商品绑定
+        uWrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, tagId);
+        // 未绑定基站,选择当前门店第一个基站
+        if (tag.getStationId() == null) {
+            List<EptStation> stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().select(EptStation::getStationId, EptStation::getCreateTime).eq(EptStation::getDeptId, vo.getDeptId()));
+            Long stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
+            uWrapper.set(EptPriceTag::getStationId, stationId);
+        } else {
+            uWrapper.set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId());
+        }
+        // 未绑定模版
+        if (tag.getTemplateId() == null) {
+            List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, vo.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, vo.getDeptId()));
+            Long templateId = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
+            uWrapper.set(EptPriceTag::getTemplateId, templateId);
+        } else {
+            uWrapper.set(vo.getTemplateId() != null, EptPriceTag::getTemplateId, vo.getTemplateId());
+        }
 
-        LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getTemplateId, vo.getTemplateId()).set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId()).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, vo.getTagId());
-
-        if (!update(wrapper)) {
+        if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, vo.getTagId());
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tagId);
     }
 
     /**
@@ -189,11 +211,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (serializable == null || serializable.length == 0) return 0;
         if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true)) {
             // 解除商品绑定
-            RefUtils.refObject(this, EptPriceTag::getGoodsId, 0L, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getGoodsId, null, EptPriceTag::getTagId, serializable);
             // 解除模版绑定
-            RefUtils.refObject(this, EptPriceTag::getTemplateId, 0L, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getTemplateId, null, EptPriceTag::getTagId, serializable);
             // 解除基站绑定
-            RefUtils.refObject(this, EptPriceTag::getStationId, 0L, EptPriceTag::getTagId, serializable);
+            RefUtils.refObject(this, EptPriceTag::getStationId, null, EptPriceTag::getTagId, serializable);
             // 多商品关系解除
             LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(serializable.length == 1, EptGoodsRef::getTagId, serializable[0]).in(serializable.length > 1, EptGoodsRef::getTagId, Arrays.asList(serializable));
@@ -252,7 +274,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         final Map<String, Long> mTemplate = new HashMap<>();
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templates.length > 0) {
-            Map<String, Long> collected = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list().stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list();
+            Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
         }
@@ -262,7 +285,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Set<Long> collected = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
 
         // 查询基站
-        Map<String, Long> mStation = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list().stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
+        List<EptStation> stations = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list();
+        Map<String, Long> mStation = stations.stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
         // 查询商品
         Map<String, Long> mGoods;
         // 共享商品
@@ -290,7 +314,21 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             Long id = mTags.get(t.getTagCode());
 
             LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode())).set(EptPriceTag::getStationId, t.getStationNum() == null ? null : mStation.get(t.getStationNum())).set(EptPriceTag::getTemplateId, t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null)).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
+            Long templateId = t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null);
+            // 指定有模版ID但未找到模版,通过模版名称查找
+            if (templateId == null && t.getTemplateId() != null && t.getTemplateName() != null) {
+                templateId = mTemplate.get(t.getTemplateName().strip());
+            }
+            // 没有基站使用最新添加的基站
+            Long stationId = t.getStationNum() == null ? null : mStation.get(t.getStationNum());
+            if (stationId == null && !stations.isEmpty()) {
+                stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
+            }
+            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode()))
+                    .set(stationId != null, EptPriceTag::getStationId, stationId)
+                    .set(templateId != null, EptPriceTag::getTemplateId, templateId)
+                    .set(EptPriceTag::getBindingTime, LocalDateTime.now())
+                    .eq(EptPriceTag::getTagId, id);
 
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
