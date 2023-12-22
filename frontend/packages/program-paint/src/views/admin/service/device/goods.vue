@@ -172,7 +172,6 @@
     goodsId: string
   ): 'normal' | 'success' | 'warning' | 'danger' | undefined => {
     let result;
-    goodsList.value = form.value.goodsList!;
     goodsList.value.forEach((e) => {
       if (e.value === goodsId) {
         result = 'success';

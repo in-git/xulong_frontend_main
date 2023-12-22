@@ -112,18 +112,15 @@
     form.value.templateId = item.templateId!;
 
     goodsList.value = item.goodsList!;
+
     const params = item.goodsList!.map((e) => {
-      console.log(form.value.goodsList);
-      
       form.value.goodsList.forEach((v) => {
         if (v.label === e.label) {
           e.value = v.value;
         }
       });
-
       return e;
     });
-    console.log(params);
 
     const { data } = await preview({
       templateId: form.value.templateId,
