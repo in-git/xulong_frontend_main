@@ -107,8 +107,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode()))
-                    .collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
 
             String key = vo.getTagCode().substring(3, 6);
             r = mMap.get(key);
@@ -147,16 +146,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         queryWrapper.eq(EptGoodsRef::getTagId, tagId);
         log.info("deleted: {}", goodsRefMapper.delete(queryWrapper));
 
-        List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream()
-                .filter(t -> StringUtils.isNotBlank(t.getLabel()))
-                .filter(t -> t.getValue() != null)
-                .map(t -> {
-                    EptGoodsRef ref = new EptGoodsRef();
-                    ref.setTagId(tagId);
-                    ref.setGoodsRefId(t.getValue());
-                    ref.setAlias(t.getLabel().strip());
-                    return ref;
-                }).collect(Collectors.toList());
+        List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream().filter(t -> StringUtils.isNotBlank(t.getLabel())).filter(t -> t.getValue() != null).map(t -> {
+            EptGoodsRef ref = new EptGoodsRef();
+            ref.setTagId(tagId);
+            ref.setGoodsRefId(t.getValue());
+            ref.setAlias(t.getLabel().strip());
+            return ref;
+        }).collect(Collectors.toList());
 
         if (vo.getGoodsId() != null) {
             Set<Long> collected = goodsRefs.stream().map(EptGoodsRef::getGoodsRefId).collect(Collectors.toSet());
@@ -180,7 +176,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 移除旧版单商品绑定
         uWrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, tagId);
         // 未绑定基站,选择当前门店第一个基站
-        if (tag.getStationId() == null) {
+        if (tag.getStationId() == null && vo.getStationId() == null) {
             List<EptStation> stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().select(EptStation::getStationId, EptStation::getCreateTime).eq(EptStation::getDeptId, vo.getDeptId()));
             Long stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
             uWrapper.set(EptPriceTag::getStationId, stationId);
@@ -188,7 +184,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             uWrapper.set(vo.getStationId() != null, EptPriceTag::getStationId, vo.getStationId());
         }
         // 未绑定模版
-        if (tag.getTemplateId() == null) {
+        if (tag.getTemplateId() == null && vo.getTemplateId() == null) {
             List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, vo.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, vo.getDeptId()));
             Long templateId = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
             uWrapper.set(EptPriceTag::getTemplateId, templateId);
@@ -324,11 +320,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (stationId == null && !stations.isEmpty()) {
                 stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
             }
-            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode()))
-                    .set(stationId != null, EptPriceTag::getStationId, stationId)
-                    .set(templateId != null, EptPriceTag::getTemplateId, templateId)
-                    .set(EptPriceTag::getBindingTime, LocalDateTime.now())
-                    .eq(EptPriceTag::getTagId, id);
+            wrapper.set(EptPriceTag::getGoodsId, t.getBarcode() == null ? null : "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(t.getBarcode()) : mGoods.get(t.getBarcode())).set(stationId != null, EptPriceTag::getStationId, stationId).set(templateId != null, EptPriceTag::getTemplateId, templateId).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, id);
 
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
