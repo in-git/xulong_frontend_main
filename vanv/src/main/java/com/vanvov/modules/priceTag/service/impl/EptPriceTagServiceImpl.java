@@ -177,7 +177,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         uWrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getBindingTime, LocalDateTime.now()).eq(EptPriceTag::getTagId, tagId);
         // 未绑定基站,选择当前门店第一个基站
         if (tag.getStationId() == null && vo.getStationId() == null) {
-            List<EptStation> stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().select(EptStation::getStationId, EptStation::getCreateTime).eq(EptStation::getDeptId, vo.getDeptId()));
+            List<EptStation> stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().select(EptStation::getStationId, EptStation::getCreateTime).eq(EptStation::getDeptId, tag.getDeptId()));
             Long stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
             uWrapper.set(EptPriceTag::getStationId, stationId);
         } else {
@@ -185,7 +185,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
         // 未绑定模版
         if (tag.getTemplateId() == null && vo.getTemplateId() == null) {
-            List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, vo.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, vo.getDeptId()));
+            List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, tag.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, tag.getDeptId()));
             Long templateId = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
             uWrapper.set(EptPriceTag::getTemplateId, templateId);
         } else {
