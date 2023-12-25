@@ -148,7 +148,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         log.info("deleted: {}", goodsRefMapper.delete(queryWrapper));
 
         List<EptGoodsRef> goodsRefs = vo.getRefGoods().stream()
-                .filter(t -> StringUtils.isBlank(t.getLabel()))
+                .filter(t -> StringUtils.isNotBlank(t.getLabel()))
                 .filter(t -> t.getValue() != null)
                 .map(t -> {
                     EptGoodsRef ref = new EptGoodsRef();
