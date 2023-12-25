@@ -113,11 +113,15 @@
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['颜色']"
             >
-              <a-select
-                v-model="formModal.color"
-                :options="deviceColorList"
-                :min="50"
-              />
+              <a-select v-model="formModal.color" :min="50">
+                <a-option
+                  v-for="(item, key) in deviceColorList"
+                  :key="key"
+                  :value="item.value"
+                >
+                  {{ tc[item.label] }}
+                </a-option>
+              </a-select>
             </a-form-item>
           </a-col>
           <a-col :span="12">
@@ -127,7 +131,11 @@
               :label="t['设备']"
             >
               <a-select v-model="formModal.mode" :min="50">
-                <a-option v-for="(item, key) in modeOptions" :key="key" :value="item.value">
+                <a-option
+                  v-for="(item, key) in modeOptions"
+                  :key="key"
+                  :value="item.value"
+                >
                   {{ t[item.label] }}
                 </a-option>
               </a-select>

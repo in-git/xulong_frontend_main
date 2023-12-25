@@ -61,7 +61,7 @@
   import { Goods } from '@/api/service/goods/types';
   import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { TableColumnData } from '@arco-design/web-vue';
-  import { onMounted, watch, ref,computed } from 'vue';
+  import { onMounted, watch, ref, computed } from 'vue';
   import { preview } from '@/api/service/device/device';
   import useTableConfig from '@/hook/useTableConfig';
   import { useRouter } from 'vue-router';
@@ -107,23 +107,29 @@
   const watchColumn = useTranslateTable('商品信息', columns);
   const goodsData = ref<Array<Goods>>([]);
 
-  const selectGoods = (item: Goods) => {
+  const selectGoods = async (item: Goods) => {
     selectedKeys.value = [];
-    form.value.goodsId = item.goodsId;
+    if (goodsList.value.length === 0) {
+      goodsList.value = [
+        {
+          label: 'a',
+          value: '',
+        },
+      ];
+    }
     goodsList.value = goodsList.value.map((e) => {
       if (e.label === currentScreen.value) {
         e.value = item.goodsId;
       }
       return e;
     });
-
+    form.value.goodsList = goodsList.value;
     selectedKeys.value.push(item.goodsId);
-    preview({
+    const { data } = await preview({
       goodsList: goodsList.value,
       templateId: form.value.templateId,
-    }).then((res) => {
-      form.value.imgSrc = res.data;
     });
+    form.value.imgSrc = data;
   };
 
   const cellClick = (object: any) => {
