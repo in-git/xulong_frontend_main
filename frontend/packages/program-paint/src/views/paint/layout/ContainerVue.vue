@@ -97,19 +97,21 @@
       const { templateData, templateName } = templateInfo.data;
 
       const { stage, templateList } = JSON.parse(templateData);
-      
       if (!stage.version) {
         directions[0]?.split(stage.w, stage.h);
+       
         currentStage.value=stage
         currentStage.value.subs = [
           {
             alias: 'a',
             ...stage,
+            components:templateList
           },
         ];
-
         patchField(templateList);
       } else {
+     
+        
         stage.subs.forEach((m: IStage) => {
           if (m.alias === 'a') {
             currentStage.value = m;

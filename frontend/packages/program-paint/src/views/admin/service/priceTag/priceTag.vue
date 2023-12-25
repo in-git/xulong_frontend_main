@@ -111,7 +111,7 @@
       <a-table
         v-bind="tagTableConfig.tableConfig"
         v-model:selectedKeys="selectedKeys"
-        size="medium"
+        :size="tagTableConfig.tableConfig.size"
         :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
         :columns="columnsData"
         :page-position="tagTableConfig.tableConfig.pagePosition"

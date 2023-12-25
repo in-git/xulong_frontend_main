@@ -126,6 +126,7 @@
       :footer="false"
       :title="t['操作']"
       @close="resetForm"
+      width="600px"
     >
       <a-form :model="form" auto-label-width @submit="saveOrUpdate">
         <a-form-item
@@ -138,7 +139,7 @@
             message: tc['校验失败'],
           }"
         >
-          <a-input v-model.trim="form.templateName" />
+          <a-input v-model.trim="form.templateName"/>
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['模板颜色']">
@@ -203,6 +204,7 @@
                 style="width: 160px"
                 :options="refTemplateOptions"
               ></a-select>
+              <a-button @click="form.templateList[key].template=''">{{ tc['取消'] }}</a-button>
             </div>
           </div>
         </a-form-item>

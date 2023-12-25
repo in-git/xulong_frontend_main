@@ -71,6 +71,7 @@
    * */
   const previewImage = async () => {
     loading.value = true;
+    stageConfig.value.components=[]
     const result = await previewTpl({
       stage: stageConfig.value,
       // templateList: currentStage.value.components,
