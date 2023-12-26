@@ -1,24 +1,28 @@
 <template>
   <a-dropdown :popup-max-height="false">
-    <a-button  type="primary">
-      {{ t['批量操作'] }} <IconCaretDown />
-    </a-button>
+    <a-button type="primary"> {{ t['批量操作'] }} <IconCaretDown /> </a-button>
     <template #content>
-      <a-doption
-        v-for="item in downloadArray"
-        :key="item.type"
-        @click="download(item)"
-      >
-        <a-button > <IconDownload /> {{ item.text }} </a-button>
-      </a-doption>
-      <a-divider class="my-8" />
-      <a-doption
-        v-for="item in uploadArray"
-        :key="item.type"
-        @click="upload(item)"
-      >
-        <a-button > <IconUpload /> {{ item.text }} </a-button>
-      </a-doption>
+      <a-card :title="t['批量操作']" :bordered="false">
+        <div class="flex gc-4">
+          <a-button
+            v-for="item in downloadArray"
+            :key="item.type"
+            @click="download(item)"
+          >
+            <IconDownload /> {{ item.text }}
+          </a-button>
+        </div>
+        <a-divider class="my-12" />
+        <div class="flex gc-4">
+          <a-button
+            v-for="item in uploadArray"
+            :key="item.type"
+            @click="upload(item)"
+          >
+            <IconUpload /> {{ item.text }}
+          </a-button>
+        </div>
+      </a-card>
     </template>
   </a-dropdown>
 </template>

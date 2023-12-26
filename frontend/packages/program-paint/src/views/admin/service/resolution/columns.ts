@@ -9,5 +9,5 @@ export default [
   { title: 'Code', dataIndex: 'code' },
   { title: '旋转', dataIndex: 'toRotate' },
   { title: 'ID', dataIndex: 'resolutionId' },
-  { title: '操作', dataIndex: 'optional', width: 150, fixed: 'right' },
+  { title: '操作', dataIndex: 'optional', width: 180, fixed: 'right' },
 ] as any[];

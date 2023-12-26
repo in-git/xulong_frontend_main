@@ -52,9 +52,9 @@
         </template>
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button @click="editItem(record)">
+            <a-link @click="editItem(record)">
               {{ tc['编辑'] }}
-            </a-button>
+            </a-link>
             <InDelete @ok="delByIds(record.resolutionId)">
               {{ tc['删除'] }}
             </InDelete>

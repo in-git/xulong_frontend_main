@@ -62,13 +62,14 @@
   import { onMounted, onUpdated, ref, watch } from 'vue';
   import { preview } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
-  import { goodsList, selectedKeys, showDispatch } from './form';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { goodsList,  showDispatch } from './form';
   import { form } from '../priceTag/form';
 
   const t = translate('绑定下发');
   const templateList = ref<Array<ITemplate>>([]);
   const loading = ref(true);
-  const query = ref({
+  const query = ref<Required<IQueryParams>>({
     pageSize: 20,
     templateId: '',
     pageNum: 1,
@@ -76,6 +77,8 @@
     resolutionId: '',
     templateName: '',
     major: EMAJOR.MAIN,
+    orderByColumn: 'create_time',
+    isAsc: 'desc',
   });
   const getList = () => {
     loading.value = true;

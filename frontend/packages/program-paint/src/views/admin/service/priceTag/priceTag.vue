@@ -186,13 +186,13 @@
         </template>
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button @click="send(record)">
+            <a-link @click="send(record)">
               {{ t['下发'] }}
-            </a-button>
-            <a-button @click="getHistory(record)"> {{ t['记录'] }} </a-button>
-            <a-button @click="editTag(record)">
-              {{ t['编辑'] }}
-            </a-button>
+            </a-link>
+            <a-link @click="getHistory(record)"> {{ t['记录'] }} </a-link>
+            <a-link @click="editTag(record)" >
+             <IconEdit/> {{ t['编辑'] }}
+            </a-link>
             <!-- <InDelete status="danger" @ok="delByIds(record.tagId)">
               <IconDelete />
             </InDelete> -->

@@ -19,7 +19,7 @@
         </div>
       </div>
     </a-card>
-    <a-card :loading="tableConfig.loading">
+    <a-card>
       <a-table
         :pagination="{
           pageSize: tableConfig.pageSize,
@@ -51,10 +51,10 @@
         </template>
 
         <template #actions="{ record }">
-          <a-button @click="reissue(record)">{{ t['补发'] }}</a-button>
-          <a-button class="mr-8" type="primary" @click="getDetail(record)"
+          <a-link @click="reissue(record)">{{ t['补发'] }}</a-link>
+          <a-tag class="mr-8" type="primary" @click="getDetail(record)"
             >{{ t['详情'] }}
-          </a-button>
+          </a-tag>
         </template>
       </a-table>
     </a-card>

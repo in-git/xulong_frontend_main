@@ -9,7 +9,7 @@
             position="right"
             :title="t['警告']"
           >
-            <a-button shape="circle" type="secondary">
+            <a-button type="outline">
               <IconHome />
             </a-button>
             <template #content>
@@ -60,9 +60,9 @@
           </div>
           <UserInfo v-model:show="showUserInfo" />
         </div> -->
-        <a-button shape="circle" @click="exportJson">
+        <!-- <a-button @click="exportJson">
           <IconExport></IconExport>
-        </a-button>
+        </a-button> -->
       </div>
     </div>
   </div>

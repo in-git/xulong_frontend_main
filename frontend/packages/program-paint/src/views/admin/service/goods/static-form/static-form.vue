@@ -18,7 +18,7 @@
               <div class="text-center">
                 <a-button
                   status="danger"
-                  shape="circle"
+                  
                   @click="form.goodsPhoto = ''"
                 >
                   <icon-close />

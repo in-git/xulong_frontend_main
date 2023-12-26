@@ -31,7 +31,7 @@
         </div> -->
         <div class="justify-between flex align-center">
           <div class="text-999 text-12">{{ t['删除图片'] }}</div>
-          <a-button shape="circle" @click="deleteImage">
+          <a-button  @click="deleteImage">
             <icon-delete />
           </a-button>
         </div>

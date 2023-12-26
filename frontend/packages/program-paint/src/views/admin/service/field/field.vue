@@ -64,20 +64,15 @@
           <IconClose v-else style="color: red"></IconClose>
         </template>
         <template #optional="{ record }">
-          <a-space>
-            <a-button
-              :disabled="record.isDel === 'N'"
-              @click="editItem(record)"
-            >
-              {{ tc['编辑'] }}
-            </a-button>
-            <InDelete
-              :disabled="record.isDel === 'N'"
-              @ok="delByIds(record.fieldId)"
-            >
-              {{ tc['删除'] }}
-            </InDelete>
-          </a-space>
+          <a-link :disabled="record.isDel === 'N'" @click="editItem(record)">
+            {{ tc['编辑'] }}
+          </a-link>
+          <InDelete
+            :disabled="record.isDel === 'N'"
+            @ok="delByIds(record.fieldId)"
+          >
+            {{ tc['删除'] }}
+          </InDelete>
         </template>
       </a-table>
     </a-card>

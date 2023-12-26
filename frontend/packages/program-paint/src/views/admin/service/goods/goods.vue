@@ -61,7 +61,7 @@
 
           <a-select
             v-model="query.scope"
-            style="width: 120px"
+            style="width: 160px"
             :options="scopeOptions"
             @change="getList"
           >
@@ -149,10 +149,10 @@
           </div>
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-between">
-            <a-button @click="editItem(record)">
+          <div>
+            <a-link @click="editItem(record)">
               {{ tc['编辑'] }}
-            </a-button>
+            </a-link>
 
             <InDelete :disabled="record.disable" @ok="delByIds(record.goodsId)">
               {{ tc['删除'] }}

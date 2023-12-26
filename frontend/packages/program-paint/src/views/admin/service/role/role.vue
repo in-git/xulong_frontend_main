@@ -29,10 +29,10 @@
       >
         <template #actions="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button shape="circle" @click="editRole(record)">
+            <a-link  @click="editRole(record)">
               <IconEdit />
-            </a-button>
-            <InDelete shape="circle" @ok="delByIds(record.roleId)">
+            </a-link>
+            <InDelete  @ok="delByIds(record.roleId)">
               <IconDelete />
             </InDelete>
           </div>

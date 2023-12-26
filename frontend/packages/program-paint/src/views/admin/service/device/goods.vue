@@ -31,12 +31,12 @@
       >
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button shape="circle" @click="editGoods()">
+            <a-button  @click="editGoods()">
               <icon-edit />
             </a-button>
             <a-button
               :status="status(record.goodsId)"
-              shape="circle"
+              
               @click="selectGoods(record)"
             >
               <icon-check />

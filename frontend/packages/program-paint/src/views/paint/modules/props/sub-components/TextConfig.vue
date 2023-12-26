@@ -98,7 +98,7 @@
             <span class="text-nowrap text-12">{{ t['字体大小'] }}</span>
             <a-input-number
               v-model="currentShape.fontSize"
-              :max="100"
+              :max="200"
               style="width: 100px"
               :min="12"
             >

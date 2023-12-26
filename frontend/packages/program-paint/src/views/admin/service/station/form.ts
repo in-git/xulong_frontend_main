@@ -17,7 +17,7 @@ export const columns = [
     dataIndex: 'optional',
     slotName: 'optional',
     fixed: 'right',
-    width: 150,
+    width: 180,
   },
 ];
 

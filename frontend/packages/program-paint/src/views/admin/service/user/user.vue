@@ -6,7 +6,7 @@
           <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
         </div>
         <div class="flex gc-4">
-          <a-button shape="circle" @click="getList">
+          <a-button  @click="getList">
             <IconRefresh />
           </a-button>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
@@ -35,10 +35,10 @@
       >
         <template #more="{ record }">
           <div class="flex justify-center gc-4">
-            <a-button shape="circle" @click="editUser(record)">
+            <a-link  @click="editUser(record)">
               <IconEdit></IconEdit>
-            </a-button>
-            <InDelete shape="circle" @ok="delByIds(record.userId)">
+            </a-link>
+            <InDelete  @ok="delByIds(record.userId)">
               <IconDelete />
             </InDelete>
           </div>

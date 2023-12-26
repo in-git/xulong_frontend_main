@@ -86,7 +86,6 @@
       const result = await getBoundCount(tempalteId);
       number.value = parseInt(result.data, 10);
     }
-
     previewImage();
   });
 </script>

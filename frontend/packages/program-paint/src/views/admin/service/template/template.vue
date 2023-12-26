@@ -77,18 +77,18 @@
         </template>
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-button
+            <a-link
               v-if="record.share === '1'"
               @click="copy(record.templateId)"
             >
               <IconCopy />
-            </a-button>
-            <a-button @click="draw(record)">
+            </a-link>
+            <a-link @click="draw(record)">
               {{ t['绘制'] }}
-            </a-button>
-            <a-button @click="editTemplate(record)">
-              {{ tc['编辑'] }}
-            </a-button>
+            </a-link>
+            <a-link @click="editTemplate(record)">
+              <IconEdit /> {{ tc['编辑'] }}
+            </a-link>
             <InDelete @ok="delSelectItems(record.templateId)">
               <IconDelete />
             </InDelete>
@@ -125,8 +125,8 @@
       draggable
       :footer="false"
       :title="t['操作']"
-      @close="resetForm"
       width="600px"
+      @close="resetForm"
     >
       <a-form :model="form" auto-label-width @submit="saveOrUpdate">
         <a-form-item
@@ -139,7 +139,7 @@
             message: tc['校验失败'],
           }"
         >
-          <a-input v-model.trim="form.templateName"/>
+          <a-input v-model.trim="form.templateName" />
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['模板颜色']">
@@ -204,7 +204,9 @@
                 style="width: 160px"
                 :options="refTemplateOptions"
               ></a-select>
-              <a-button @click="form.templateList[key].template=''">{{ tc['取消'] }}</a-button>
+              <a-button @click="form.templateList[key].template = ''">{{
+                tc['取消']
+              }}</a-button>
             </div>
           </div>
         </a-form-item>
@@ -412,7 +414,7 @@
     const result = await delTemplate(list);
     getResult(result.code, result.msg);
     resetForm();
-    getList()
+    getList();
   }
 
   const draw = (item?: ITemplate) => {

@@ -22,6 +22,13 @@
         </template>
         <a-form-item
           field="nickName"
+          label="id"
+          :rules="[{ required: true, message: '' }]"
+        >
+          <a-input disabled v-model="userinfo.deptId" />
+        </a-form-item>
+        <a-form-item
+          field="nickName"
           :label="t['昵称']"
           :rules="[{ required: true, message: '' }]"
         >

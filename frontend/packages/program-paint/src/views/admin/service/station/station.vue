@@ -51,9 +51,9 @@
         </template>
         <template #optional="{ record }">
           <div class="flex justify-center gc-4">
-            <a-button @click="editItem(record)">
+            <a-link @click="editItem(record)">
               {{ tc['编辑'] }}
-            </a-button>
+            </a-link>
             <InDelete @ok="delByIds(record.stationId)">
               {{ tc['删除'] }}
             </InDelete>
@@ -83,7 +83,7 @@
               :data="newStationList"
             >
               <template #option="{ record }">
-                <a-button shape="circle" @click="selectNewStation(record)">
+                <a-button  @click="selectNewStation(record)">
                   <IconCheck />
                 </a-button>
               </template>

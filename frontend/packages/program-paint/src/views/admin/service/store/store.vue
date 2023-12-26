@@ -15,6 +15,7 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
+        :loading="loading"
         :bordered="false"
         size="medium"
         page-position="bottom"
@@ -47,9 +48,9 @@
         </template>
         <template #actions="{ record }">
           <div class="flex justify-center gc-4">
-            <a-button @click="edititem(record)">
-              {{ tc['编辑'] }}
-            </a-button>
+            <a-link @click="edititem(record)">
+            <IconEdit/>  {{ tc['编辑'] }}
+            </a-link>
             <InDelete @ok="delByIds(record.id)"> {{ tc['删除'] }}</InDelete>
           </div>
         </template>
@@ -138,6 +139,8 @@
   const { rowSelection, selectedKeys, comTableConfig } =
     useTableConfig(columns);
   const tableData = ref([] as Array<Tag>);
+
+  const loading = ref(true);
   const tc = translate('公共模块');
   const watchColumn = useTranslateTable('门店管理', columns);
   const query = ref<IQueryParams>({
@@ -149,12 +152,14 @@
   });
 
   function getList() {
+    loading.value=true
     listStore({
       pageNum: query.value.pageNum,
       pageSize: query.value.pageSize,
     }).then((res) => {
       tableData.value = res.rows;
       query.value.total = res.total;
+      loading.value=false
     });
   }
   onMounted(() => {

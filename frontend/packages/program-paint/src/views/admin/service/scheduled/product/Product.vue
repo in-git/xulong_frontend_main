@@ -44,7 +44,7 @@
         @page-change="pageChange"
       >
         <template #actions>
-          <a-button  shape="circle">
+          <a-button  >
             <IconCheck />
           </a-button>
         </template>

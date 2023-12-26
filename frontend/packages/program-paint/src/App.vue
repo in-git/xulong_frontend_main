@@ -1,5 +1,5 @@
 <template>
-  <a-config-provider :locale="locale" size="mini">
+  <a-config-provider :locale="locale" size="large">
     <RouterView />
   </a-config-provider>
 </template>

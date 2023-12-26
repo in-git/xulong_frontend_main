@@ -4,7 +4,7 @@
       <div>
         <span>{{ title }}</span>
       </div>
-      <a-button shape="circle" @click="close">
+      <a-button  @click="close">
         <IconClose />
       </a-button>
     </div>
