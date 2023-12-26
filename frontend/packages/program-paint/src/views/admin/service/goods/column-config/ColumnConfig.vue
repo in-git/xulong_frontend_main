@@ -4,9 +4,9 @@
       <div class="head flex justify-between">
         <div>{{ t['列配置'] }}</div>
         <div>
-          <a-button @click="close">
+          <a-tag color="red" @click="close">
             <IconClose />
-          </a-button>
+          </a-tag>
         </div>
       </div>
       <div class="configured">

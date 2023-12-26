@@ -51,7 +51,7 @@
         </div>
 
         <div>
-          <a-button @click="showAssigment = true">{{ t['分配'] }}</a-button>
+          <a-link @click="showAssigment = true">{{ t['分配'] }}</a-link>
         </div>
       </div>
     </a-card>
