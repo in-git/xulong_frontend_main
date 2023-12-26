@@ -256,12 +256,22 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, Relations.class, bytes, locale);
         // 查询模板
         final Map<String, Long> mTemplate = new HashMap<>();
+        // 模版屏数
+        final Map<Long, String> mAlias = new HashMap<>();
+
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list();
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery()
+                    .select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
+                    .eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId)
+                    .eq(templates.length == 1, EptTemplate::getTemplateName, templates[0])
+                    .in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))
+                    .list();
             Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
+            // 所有模版屏数
+            mAlias.putAll(eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> StrUtils.isBlank(t.getAlias()) ? "a" : t.getAlias(), (v1, v2) -> v1)));
         }
         // 当前门店可用模版ID
         LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
@@ -305,9 +315,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             msGoods = new HashMap<>();
         }
         // 门店所有价签
-        Map<String, Long> mTags = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode)
+        List<EptPriceTag> priceTags = lambdaQuery()
+                .select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId)
                 .eq(EptPriceTag::getDeptId, deptId)
-                .list().stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
+                .list();
+
+        Map<String, Long> mTags = priceTags.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
+        Map<String, Long> mTagsTemplate = priceTags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTemplateId, (v1, v2) -> v1));
 
         Object[] tags = list.parallelStream().filter(t -> mTags.containsKey(t.getTagCode())).map(t -> {
             Long id = mTags.get(t.getTagCode());
@@ -330,20 +344,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     .set(EptPriceTag::getGoodsId, null)
                     .eq(EptPriceTag::getTagId, id);
             // 多商品绑定
-            if (StrUtils.isBlank(t.getBarcode())) {
-                wrapper.set(EptPriceTag::getRef, null);
-            } else {
-                List<JSONObject> ref = new ArrayList<>();
-                char ch = 'a';
-                for (String string : t.getBarcode().split(",")) {
-                    JSONObject object = new JSONObject();
-                    object.put("label", ch);
-                    object.put("value", "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(string) : mGoods.get(string));
+            if (templateId != null || mTagsTemplate.containsKey(t.getTagCode())) {
+                // 通过ID查询模版屏数
+                String string = mAlias.get(templateId != null ? templateId : mTagsTemplate.get(t.getTagCode()));
+                if (StrUtils.isNotBlank(string)) {
+                    String[] strings = string.split(",");
+                    String[] barcode = t.getBarcode() == null ? new String[0] : t.getBarcode().split(",");
 
-                    ref.add(object);
-                    ch += 1;
+                    List<JSONObject> ref = new ArrayList<>();
+                    for (int i = 0; i < strings.length; i++) {
+                        String value = "";
+                        if (barcode.length > 0 && i < barcode.length) {
+                            value = barcode[i];
+                        }
+                        JSONObject object = new JSONObject();
+                        object.put("label", strings[i]);
+                        object.put("value", "Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(value) : mGoods.get(value));
+                        ref.add(object);
+                    }
+                    wrapper.set(EptPriceTag::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty));
                 }
-                wrapper.set(EptPriceTag::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty));
+            } else {
+                wrapper.set(EptPriceTag::getRef, null);
             }
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);

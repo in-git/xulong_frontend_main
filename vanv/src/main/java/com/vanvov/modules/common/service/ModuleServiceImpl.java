@@ -785,10 +785,16 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId,
+                        EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef)
+                .eq(val.length == 1, column, val[0])
+                .in(val.length > 1, column, val)
+                .ne(EptPriceTag::getTemplateId, 0)
+                .isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新触发下发
-        if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
+        String value = configure.getTrigger().getValue();
+        if (TriggerType.GOODS_UPDATE.getValue().equals(value) || TriggerType.TIMER_UPDATE.getValue().equals(value)) {
             for (Object o : val) {
                 wrapper.or().apply("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY({0}))", String.valueOf(o));
             }
