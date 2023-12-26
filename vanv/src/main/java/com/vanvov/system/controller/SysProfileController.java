@@ -1,5 +1,6 @@
 package com.vanvov.system.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
@@ -10,6 +11,8 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.store.domain.EptStore;
+import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.system.domain.SysRole;
 import com.vanvov.system.domain.SysUser;
 import com.vanvov.system.service.ISysMenuService;
@@ -41,6 +44,7 @@ public class SysProfileController {
     private final ISysUserService userService;
     private final TokenService tokenService;
     private final ISysMenuService menuService;
+    private final IEptStoreService storeService;
 
     /**
      * 个人信息
@@ -53,6 +57,12 @@ public class SysProfileController {
         Map<String, Object> ajax = new HashMap<>();
         SysUserVo target = new SysUserVo();
         CglibBeanCopierUtils.copyProperties(sysUser, target);
+        // 门店用户
+        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
+            LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptStore::getStoreNo).eq(EptStore::getId, sysUser.getDeptId());
+            ajax.put("storeNo", storeService.getOneOpt(wrapper).map(EptStore::getStoreNo).orElse(null));
+        }
         ajax.put("user", target);
         ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));

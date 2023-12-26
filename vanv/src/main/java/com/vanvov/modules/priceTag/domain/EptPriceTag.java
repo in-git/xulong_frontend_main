@@ -1,9 +1,8 @@
 package com.vanvov.modules.priceTag.domain;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.alibaba.fastjson2.JSONArray;
+import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -19,7 +18,7 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@TableName("ept_price_tag")
+@TableName(value = "ept_price_tag", autoResultMap = true)
 public class EptPriceTag implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -149,6 +148,12 @@ public class EptPriceTag implements Serializable {
      * 位置
      */
     private String location;
+
+    /**
+     * 多商品绑定
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray ref;
 
     /**
      * 最后刷新版本

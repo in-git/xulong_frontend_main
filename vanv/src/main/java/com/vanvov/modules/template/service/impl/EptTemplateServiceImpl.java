@@ -23,9 +23,7 @@ import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.domain.EptTemplateRef;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
@@ -37,7 +35,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.Serializable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -52,8 +49,6 @@ import java.util.stream.Collectors;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final IModuleService iModuleService;
-
-    private final EptTemplateRefMapper refMapper;
 
     /**
      * 模版 分页查询接口
@@ -87,8 +82,11 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean editVo(EptTemplateVo vo, Class<EptTemplate> tClass) {
-        List<Map<String, String>> templateList = vo.getTemplateList();
-        if ("0".equals(vo.getMajor()) && templateList != null && !templateList.isEmpty()) {
+        if (!"0".equals(vo.getMajor())) {
+            vo.setRef(null);
+        }
+        /*if ("0".equals(vo.getMajor()) && templateList != null && !templateList.isEmpty()) {
+            vo.setRef(objects);
             List<EptTemplateRef> refs = templateList.stream().filter(t -> StringUtils.isNotBlank(t.get("param"))).filter(t -> StringUtils.isNotBlank(t.get("template")) && StrUtils.isInteger(t.get("template"))).map(t -> {
                 EptTemplateRef ref = new EptTemplateRef();
                 ref.setTemplateId(vo.getTemplateId());
@@ -104,9 +102,10 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 }
             }
         } else {
+            vo.setRef(null);
             // 清除旧关联
             refMapper.delete(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, vo.getTemplateId()));
-        }
+        }*/
         return IEptTemplateService.super.editVo(vo, tClass);
     }
 
@@ -256,16 +255,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId)).eq(copyList.size() == 1, EptTemplate::getTemplateId, copyList.iterator().next()).in(copyList.size() > 1, EptTemplate::getTemplateId, copyList).list();
 
         return invokeCopyTemplate(templates, vo.getDeptId(), vo.getRename());
-    }
-
-    @Override
-    public List<Map<String, String>> refTemplate(Serializable id) {
-        return refMapper.selectList(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, id)).stream().map(t -> {
-            Map<String, String> tMap = new HashMap<>();
-            tMap.put("param", t.getTemplateRefName());
-            tMap.put("template", "" + t.getTemplateRefId());
-            return tMap;
-        }).collect(Collectors.toList());
     }
 
     @Override

@@ -1,9 +1,6 @@
 package com.vanvov.modules.common.service;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
-import com.alibaba.fastjson2.JSONPath;
-import com.alibaba.fastjson2.TypeReference;
+import com.alibaba.fastjson2.*;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
@@ -24,10 +21,8 @@ import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
-import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
-import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -35,9 +30,7 @@ import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.domain.EptTemplateRef;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.modules.template.mapper.EptTemplateRefMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -71,11 +64,7 @@ import java.util.stream.Collectors;
 public class ModuleServiceImpl implements IModuleService {
     private final EptTemplateMapper templateMapper;
 
-    private final EptTemplateRefMapper templateRefMapper;
-
     private final EptPriceTagMapper priceTagMapper;
-
-    private final EptTagGoodsRefMapper tagGoodsRefMapper;
 
     private final EptGoodsMapper goodsMapper;
 
@@ -424,15 +413,23 @@ public class ModuleServiceImpl implements IModuleService {
         if (ref == null) return func.apply(jo);
 
         // 切换模版列表
-        LambdaQueryWrapper<EptTemplateRef> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptTemplateRef::getTemplateRefId, EptTemplateRef::getTemplateRefName).eq(EptTemplateRef::getTemplateId, jo.getId());
         Map<String, EptTemplateSubs> rMap = new HashMap<>();
-        for (EptTemplateRef templateRef : templateRefMapper.selectList(wrapper)) {
-            EptTemplateSubs cache = readCacheTemplate(templateRef.getTemplateRefId(), t -> t.getObject("stage", EptTemplateSubs.class));
-            if (cache == null) continue;
-            String refName = templateRef.getTemplateRefName();
-            rMap.put(refName, cache);
+
+        LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptTemplate::getRef).eq(EptTemplate::getTemplateId, jo.getId());
+        EptTemplate one = templateMapper.selectOne(wrapper);
+
+        if (one != null && one.getRef() != null) {
+            List<JSONObject> list = one.getRef().toJavaList(JSONObject.class);
+            for (JSONObject object : list) {
+                Long id = object.getLong("template");
+                if (id == null) continue;
+                EptTemplateSubs cache = readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
+                if (cache == null) continue;
+                rMap.put(object.getString("param"), cache);
+            }
         }
+
         final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
         // 库存模版
         if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
@@ -613,18 +610,18 @@ public class ModuleServiceImpl implements IModuleService {
         executorService.schedule(() -> {
             final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
             Map<String, List<EptPriceTag>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
-                LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
-                queryWrapper.eq(EptGoodsRef::getTagId, t.getTagId());
-                List<EptGoodsRef> refs = tagGoodsRefMapper.selectList(queryWrapper);
+
+                JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
 
                 String key = "" + t.getGoodsId();
-                if (refs == null || refs.isEmpty()) {
+                if (refs.isEmpty()) {
                     Map<String, Long> map = new HashMap<>();
                     map.put("a", t.getGoodsId());
                     tGoods.put(key, map);
                 } else {
-                    key = refs.stream().map(t1 -> "" + t1.getGoodsRefId()).collect(Collectors.joining("_"));
-                    tGoods.put(key, refs.stream().collect(Collectors.toMap(t1 -> t1.getAlias().strip(), EptGoodsRef::getGoodsRefId, (v1, v2) -> v1)));
+                    key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
+                    Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
+                    tGoods.put(key, map);
                 }
                 return key;
             }));
@@ -788,15 +785,12 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef).eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新触发下发
         if (TriggerType.GOODS_UPDATE.getValue().equals(configure.getTrigger().getValue())) {
-            LambdaQueryWrapper<EptGoodsRef> refWrapper = new LambdaQueryWrapper<>();
-            refWrapper.eq(val.length == 1, EptGoodsRef::getGoodsRefId, val[0]).in(val.length > 1, EptGoodsRef::getGoodsRefId, val);
-            Set<Long> collected = tagGoodsRefMapper.selectList(refWrapper).stream().map(EptGoodsRef::getTagId).collect(Collectors.toSet());
-            if (!collected.isEmpty()) {
-                wrapper.or().in(EptPriceTag::getTagId, collected);
+            for (Object o : val) {
+                wrapper.or().apply("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY({0}))", String.valueOf(o));
             }
             configure.setSets(Arrays.stream(val).map(t -> (Long) t).collect(Collectors.toSet()));
         }
@@ -807,6 +801,7 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("No associated tags found.");
             return;
         }
+
         // 延迟500ms执行
         executorService.schedule(() -> {
             // 使用绑定、自动切换模版
@@ -827,10 +822,9 @@ public class ModuleServiceImpl implements IModuleService {
             // 使用指定的模版
             final Map<Long, Long> mTemplate = configure.getTemplate();
             Map<Long, List<EptPriceTag>> groups = tags.stream().peek(t -> {
-                        Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
-                        t.setTemplateId(templateId);
-                    }).filter(t -> t.getTemplateId() != null)
-                    .collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+                Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
+                t.setTemplateId(templateId);
+            }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
                 EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {

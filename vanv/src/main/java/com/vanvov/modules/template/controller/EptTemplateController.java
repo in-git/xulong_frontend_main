@@ -3,7 +3,6 @@ package com.vanvov.modules.template.controller;
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.zxing.WriterException;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -110,12 +109,7 @@ public class EptTemplateController {
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/list")
     public Object list(EptTemplateVo param) {
-        IPage<EptTemplateVo> iPage = iEptTemplateService.mListPage(param);
-        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
-            t.setAlias(StringUtils.isBlank(t.getAlias()) ? "a" : t.getAlias());
-            t.setTemplateList(iEptTemplateService.refTemplate(t.getTemplateId()));
-        }).collect(Collectors.toList()));
-        return iPage;
+        return iEptTemplateService.mListPage(param);
     }
 
     @ApiOperation("模版市场")
@@ -123,9 +117,7 @@ public class EptTemplateController {
     @PreAuthorize("hasPermission(#baseReq,'template:template:list,template:template:query')")
     @GetMapping("/market")
     public Object market(EptTemplateVo param) {
-        IPage<EptTemplateVo> iPage = iEptTemplateService.templateMarket(param);
-        iPage.setRecords(iPage.getRecords().stream().peek(t -> t.setTemplateList(iEptTemplateService.refTemplate(t.getTemplateId()))).collect(Collectors.toList()));
-        return iPage;
+        return iEptTemplateService.templateMarket(param);
     }
 
 

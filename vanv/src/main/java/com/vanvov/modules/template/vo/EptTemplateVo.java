@@ -5,21 +5,20 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
-import com.vanvov.modules.priceTag.vo.EptTagRefGoods;
 import com.vanvov.modules.resolution.vo.EptResolutionVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
-import java.util.Map;
 
 
 /**
@@ -113,6 +112,13 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private String alias;
 
     /**
+     * 关联模版
+     */
+    @JSONField(name = "templateList")
+    @JsonProperty("templateList")
+    private JSONArray ref;
+
+    /**
      * 缩放比例
      */
     @ExcelIgnore
@@ -159,15 +165,9 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private boolean disable;
 
-    /**
-     * 关联模版
-     */
-    @ExcelIgnore
-    private List<Map<String, String>> templateList;
-
     @ExcelIgnore
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private List<EptTagRefGoods> goodsList;
+    private JSONArray goodsList;
 
     @ExcelIgnore
     private EptResolutionVo resolution;
@@ -216,16 +216,18 @@ public class EptTemplateVo extends PramsVo implements Serializable {
         return templateColor;
     }
 
-    public List<EptTagRefGoods> getGoodsList() {
-        List<EptTagRefGoods> refList = new ArrayList<>();
+    public JSONArray getGoodsList() {
+        JSONArray refList = new JSONArray();
         if (alias == null || alias.isEmpty()) {
-            EptTagRefGoods ref = new EptTagRefGoods();
-            ref.setLabel("a");
+            JSONObject ref = new JSONObject();
+            ref.put("label", "a");
+            ref.put("value", null);
             refList.add(ref);
         } else {
             for (String string : alias.split(",")) {
-                EptTagRefGoods ref = new EptTagRefGoods();
-                ref.setLabel(string);
+                JSONObject ref = new JSONObject();
+                ref.put("label", string);
+                ref.put("value", null);
                 refList.add(ref);
             }
         }

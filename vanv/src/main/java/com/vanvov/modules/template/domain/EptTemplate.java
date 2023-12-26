@@ -1,9 +1,8 @@
 package com.vanvov.modules.template.domain;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.alibaba.fastjson2.JSONArray;
+import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -18,7 +17,7 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@TableName("ept_template")
+@TableName(value = "ept_template", autoResultMap = true)
 public class EptTemplate implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -75,6 +74,12 @@ public class EptTemplate implements Serializable {
      * 分屏别名
      */
     private String alias;
+
+    /**
+     * 关联模版
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray ref;
 
     /**
      * 缩放比例

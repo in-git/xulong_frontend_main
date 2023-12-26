@@ -1,6 +1,7 @@
 package com.vanvov.modules.priceTag.controller;
 
 import cn.hutool.core.img.ImgUtil;
+import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -17,16 +18,14 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
-import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
-import com.vanvov.modules.priceTag.vo.EptTagRefGoods;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
@@ -37,7 +36,6 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -75,8 +73,6 @@ public class EptPriceTagController {
 
     private final IEptGoodsService iEptGoodsService;
 
-    private final EptTagGoodsRefMapper tagGoodsRefMapper;
-
     private final IModuleService iModuleService;
 
     private final TokenService tokenService;
@@ -96,27 +92,15 @@ public class EptPriceTagController {
             boolean isUpgraded = iEptPriceTagService.upgraded(t.getFwTarget(), t.getFwVersion());
             t.setUpgraded(isUpgraded ? "Upgraded" : "Upgrading");
 
-            LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(EptGoodsRef::getTagId, t.getTagId());
-            List<EptTagRefGoods> goodsRefs = tagGoodsRefMapper.selectList(wrapper).stream().map(t1 -> {
-                EptTagRefGoods ref = new EptTagRefGoods();
-                ref.setLabel(t1.getAlias());
-                ref.setValue(t1.getGoodsRefId());
-                return ref;
-            }).collect(Collectors.toList());
-
-            if (t.getGoodsId() != null) {
-                Set<Long> collected = goodsRefs.stream().map(EptTagRefGoods::getValue).collect(Collectors.toSet());
-                if (!collected.contains(t.getGoodsId())) {
-                    EptTagRefGoods ref = new EptTagRefGoods();
-                    ref.setLabel("a");
-                    ref.setValue(t.getGoodsId());
-
-                    goodsRefs.add(ref);
-                }
+            // 处理旧版商品绑定关系
+            if (t.getRef() == null || t.getRef().isEmpty()) {
+                JSONArray refs = new JSONArray();
+                JSONObject ref = new JSONObject();
+                ref.put("label", "a");
+                ref.put("value", t.getGoodsId());
+                refs.add(ref);
+                t.setRef(refs);
             }
-
-            t.setRefGoods(goodsRefs);
 
         }).collect(Collectors.toList()));
         return iPage;
@@ -182,8 +166,32 @@ public class EptPriceTagController {
         Locale locale = tokenService.getBrowseLocale();
         // 表头
         List<List<String>> heads = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
+
         // 数据项
-        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), iEptPriceTagService.mList(param));
+        List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
+        if (!list.isEmpty()) {
+            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+            Long deptId = loginUser.getUser().getDeptId();
+            // 查询商品
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId)
+                    .eq(EptGoods::getDeptId, deptId)
+                    .or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+
+            Map<Long, String> keys = iEptGoodsService.list(wrapper).stream().filter(t -> StrUtils.isNotBlank(t.getBarCode())).collect(Collectors.toMap(EptGoods::getGoodsId, EptGoods::getBarCode));
+
+            list = list.stream().peek(t -> {
+                if (t.getRef() != null && !t.getRef().isEmpty()) {
+                    String string = t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).map(t1 -> {
+                        Long value = t1.getLong("value");
+                        return keys.getOrDefault(value, "");
+                    }).collect(Collectors.joining(","));
+                    t.setBarcode(string);
+                }
+            }).collect(Collectors.toList());
+        }
+
+        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), list);
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
 
@@ -210,6 +218,15 @@ public class EptPriceTagController {
         EptPriceTag obj = iEptPriceTagService.getById(tagId);
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", tagId);
+        }
+        // 处理旧版商品绑定关系
+        if (obj.getRef() == null || obj.getRef().isEmpty()) {
+            JSONArray refs = new JSONArray();
+            JSONObject ref = new JSONObject();
+            ref.put("label", "a");
+            ref.put("value", obj.getGoodsId());
+            refs.add(ref);
+            obj.setRef(refs);
         }
         return obj;
     }
@@ -281,53 +298,18 @@ public class EptPriceTagController {
         if (tag == null) {
             throw new CustomI18nException("data.queue.empty", tagCode);
         }
-        EptPriceTagVo vo = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
+        EptPriceTagVo obj = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
 
-        if (vo.getGoodsId() != null) {
-            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptGoods::getGoodsName).eq(EptGoods::getGoodsId, vo.getGoodsId());
-            EptGoods goods = iEptGoodsService.getOne(wrapper);
-            if (goods != null) {
-                vo.setGoodsName(goods.getGoodsName());
-            }
+        // 处理旧版商品绑定关系
+        if (obj.getRef() == null || obj.getRef().isEmpty()) {
+            JSONArray refs = new JSONArray();
+            JSONObject ref = new JSONObject();
+            ref.put("label", "a");
+            ref.put("value", obj.getGoodsId());
+            refs.add(ref);
+            obj.setRef(refs);
         }
-
-        LambdaQueryWrapper<EptGoodsRef> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(EptGoodsRef::getTagId, tag.getTagId());
-        List<EptTagRefGoods> goodsList = tagGoodsRefMapper.selectList(queryWrapper).stream().map(t1 -> {
-            EptTagRefGoods ref = new EptTagRefGoods();
-            ref.setLabel(t1.getAlias());
-            ref.setValue(t1.getGoodsRefId());
-            return ref;
-        }).collect(Collectors.toList());
-
-        if (goodsList.isEmpty() && tag.getGoodsId() != null) {
-            EptTagRefGoods ref = new EptTagRefGoods();
-            ref.setLabel("a");
-            ref.setValue(tag.getGoodsId());
-            goodsList.add(ref);
-        }
-
-        if (tag.getTemplateId() != null) {
-            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, tag.getTemplateId());
-            EptTemplate template = iEptTemplateService.getOne(wrapper);
-            if (template != null && template.getAlias() != null) {
-                Set<String> strings = Arrays.stream(template.getAlias().split(",")).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
-                Set<String> collected = goodsList.stream().map(EptTagRefGoods::getLabel).collect(Collectors.toSet());
-                for (String string : strings) {
-                    if (!collected.contains(string)) {
-                        EptTagRefGoods ref = new EptTagRefGoods();
-                        ref.setLabel(string);
-                        goodsList.add(ref);
-                    }
-                }
-            }
-        }
-
-        vo.setRefGoods(goodsList);
-
-        return vo;
+        return obj;
     }
 
     @ApiOperation("预览")
@@ -413,8 +395,8 @@ public class EptPriceTagController {
             // 表头
             List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
             Map<Integer, String[]> map = new HashMap<>();
-            map.put(1, templates);
-            map.put(3, stations);
+            map.put(2, templates);
+            map.put(4, stations);
             byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
 
             resp.setContentType("application/octet-stream;charset=utf-8");

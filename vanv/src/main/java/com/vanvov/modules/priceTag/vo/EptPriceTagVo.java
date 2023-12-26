@@ -6,6 +6,8 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
@@ -22,7 +24,6 @@ import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 import java.util.Objects;
 
 
@@ -248,6 +249,14 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     private String location;
 
     /**
+     * 关联模版
+     */
+    @ExcelIgnore
+    @JSONField(name = "goodsList")
+    @JsonProperty("goodsList")
+    private JSONArray ref;
+
+    /**
      * 最后刷新版本
      */
     @ExcelIgnore
@@ -276,13 +285,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String mType;
 
-    /**
-     * 多商品绑定
-     */
-    @JsonProperty("goodsList")
-    @ExcelIgnore
-    private List<EptTagRefGoods> refGoods;
-
     @ExcelIgnore
     @JsonIgnore
     private EptStationVo stationVo;
@@ -308,7 +310,7 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @ColumnWidth(15)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String stationNum;
-    @Relations(4)
+
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)

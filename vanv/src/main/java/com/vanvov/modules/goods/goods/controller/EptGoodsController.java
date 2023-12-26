@@ -8,7 +8,6 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.domain.ModuleConfigure;
@@ -24,9 +23,7 @@ import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.priceTag.domain.EptGoodsRef;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.priceTag.mapper.EptTagGoodsRefMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
@@ -278,10 +275,6 @@ public class EptGoodsController {
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, Arrays.asList(goodsIds)));
         // 解绑商品
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getGoodsId, goodsIds);
-        // 多商品解绑
-        LambdaQueryWrapper<EptGoodsRef> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(goodsIds.length == 1, EptGoodsRef::getGoodsRefId, goodsIds[0]).in(goodsIds.length > 1, EptGoodsRef::getGoodsRefId, Arrays.asList(goodsIds));
-        SpringUtils.getBean(EptTagGoodsRefMapper.class).delete(wrapper);
         return "SUCCESS";
     }
 
@@ -316,8 +309,9 @@ public class EptGoodsController {
     @ApiOperation("根据商品条码查询商品信息")
     @PreAuthorize("hasAuthority('goods:goods:query')")
     @GetMapping("/findGoodsByBarcode")
-    public Object findGoodsByBarcode(@NotNull(message = "goods.input.barcode.empty") String barCode) {
-        EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode));
+    public Object findGoodsByBarcode(HttpServletRequest request, @NotNull(message = "goods.input.barcode.empty") String barCode) {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        EptGoods goods = iEptGoodsService.getOne(new LambdaQueryWrapper<EptGoods>().eq(EptGoods::getBarCode, barCode).eq(EptGoods::getDeptId, sysUser.getDeptId()));
         if (goods == null) {
             throw new CustomI18nException("data.queue.empty", barCode);
         }

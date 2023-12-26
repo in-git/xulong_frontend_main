@@ -8,9 +8,7 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
 
-import java.io.Serializable;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author vanv
@@ -46,13 +44,6 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * 拷贝模版
      */
     int copyTemplate(EptTemplateCopyVo vo);
-
-    /**
-     * 获取关联模版
-     *
-     * @param id 主模版ID
-     */
-    List<Map<String, String>> refTemplate(Serializable id);
 
     /**
      * @param id 商品ID
