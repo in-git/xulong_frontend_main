@@ -25,11 +25,11 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref,watch } from 'vue';
+  import { computed, ref, watch } from 'vue';
   import { saveAndSend } from '@/api/service/device/device';
   import { Message } from '@arco-design/web-vue';
   import translate from '@/hook/useTranslate';
-  import {  goodsList } from './form';
+  import { goodsList } from './form';
   import { form, stationList } from '../priceTag/form';
 
   const loading = ref(false);
@@ -61,7 +61,7 @@
         templateId,
         goodsId,
         stationId: stationId.value,
-        goodsList:goodsList.value
+        goodsList: goodsList.value,
       }).then((res) => {
         if (res.code === 200) {
           Message.success(res.msg);

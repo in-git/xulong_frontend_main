@@ -2,7 +2,6 @@
   <div class="base-setting p-16">
     <a-form
       :model="form"
-
       :wrapper-col-props="{
         span: 8,
       }"
@@ -16,16 +15,16 @@
           <div class="text-bold">{{ t['个人配置'] }}</div>
         </template>
         <template #extra>
-          <a-button  type="outline" html-type="submit">
+          <a-button type="outline" html-type="submit">
             {{ tc['保存'] }}
           </a-button>
         </template>
         <a-form-item
           field="nickName"
-          label="id"
+          label="No"
           :rules="[{ required: true, message: '' }]"
         >
-          <a-input disabled v-model="userinfo.deptId" />
+          <a-input disabled v-model="userinfo.storeNo" />
         </a-form-item>
         <a-form-item
           field="nickName"

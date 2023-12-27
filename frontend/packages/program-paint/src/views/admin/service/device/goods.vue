@@ -31,12 +31,11 @@
       >
         <template #optional="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-link  @click="editGoods()">
+            <a-link @click="editGoods()">
               <icon-edit />
             </a-link>
             <a-link
               :status="status(record.goodsId)"
-              
               @click="selectGoods(record)"
             >
               <icon-check />
@@ -128,6 +127,7 @@
     const { data } = await preview({
       goodsList: goodsList.value,
       templateId: form.value.templateId,
+      tagCode: form.value.tagCode,
     });
     form.value.imgSrc = data;
   };

@@ -63,7 +63,7 @@
   import { preview } from '@/api/service/device/device';
   import translate from '@/hook/useTranslate';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { goodsList,  showDispatch } from './form';
+  import { goodsList, showDispatch } from './form';
   import { form } from '../priceTag/form';
 
   const t = translate('绑定下发');
@@ -80,18 +80,17 @@
     orderByColumn: 'create_time',
     isAsc: 'desc',
   });
-  const getList = () => {
+  const getList = async () => {
     loading.value = true;
 
     query.value.resolutionId = form.value.resolutionId || '';
-    listTemplate(query.value).then((res) => {
-      templateList.value = res.rows.map((item) => {
-        item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
-        return item;
-      });
-      query.value.total = res.total;
-      loading.value = false;
+    const { total, rows } = await listTemplate(query.value);
+    templateList.value = rows.map((item) => {
+      item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
+      return item;
     });
+    query.value.total = total;
+    loading.value = false;
   };
 
   const prePage = () => {
@@ -128,6 +127,7 @@
     const { data } = await preview({
       templateId: form.value.templateId,
       goodsList: params,
+      tagCode: form.value.tagCode,
     });
     form.value.imgSrc = data;
   };

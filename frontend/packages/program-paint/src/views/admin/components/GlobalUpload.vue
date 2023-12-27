@@ -9,7 +9,7 @@
             :key="item.type"
             @click="download(item)"
           >
-            <IconDownload /> {{ item.text }}
+            {{ item.text }}
           </a-button>
         </div>
         <a-divider class="my-12" />
@@ -19,7 +19,7 @@
             :key="item.type"
             @click="upload(item)"
           >
-            <IconUpload /> {{ item.text }}
+            {{ item.text }}
           </a-button>
         </div>
       </a-card>

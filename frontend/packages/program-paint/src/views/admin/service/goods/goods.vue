@@ -79,14 +79,14 @@
         </div>
 
         <div class="flex align-center gc-4">
-          <GlobalUpload
+          <!-- <GlobalUpload
             :download-array="downloadArray"
             :upload-array="uploadArray"
             url="/goods/goods/xlsx"
-          />
+          /> -->
 
-          <a-button @click="exportManifestFile">
-            {{ t['导出商品清单'] }}
+          <a-button @click="exportManifestFile" type="outline">
+            {{ t['导出商品清单'] }} <IconExport />
           </a-button>
           <a-dropdown>
             <a-button>{{ t['共享'] }} <IconDown /></a-button>
@@ -340,15 +340,15 @@
       type: 0,
     },
     {
-      text: t.value['商品改价模板'],
-      type: 1,
+      text: t.value['商品批量新增'],
+      type: 0,
     },
   ];
 
   const uploadArray = [
     {
-      text: t.value['商品批量新增'],
-      type: 0,
+      text: t.value['商品改价模板'],
+      type: 1,
     },
     {
       text: t.value['商品批量改价'],

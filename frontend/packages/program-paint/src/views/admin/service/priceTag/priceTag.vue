@@ -179,6 +179,31 @@
         <template #bindMode="{ record }">
           <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
         </template>
+        <template #goodsName="{ record }">
+          <div class="flex gc-4 justify-center">
+            <template
+              v-for="(item, key) in getTags(record.goodsName)"
+              :key="key"
+            >
+              <a-tooltip :content="item">
+                <a-tag>
+                  {{ item.slice(0, 6) }}
+                </a-tag>
+              </a-tooltip>
+            </template>
+          </div>
+        </template>
+        <template #barcode="{ record }">
+          <div class="flex gc-4 justify-center">
+            <template v-for="(item, key) in getTags(record.barcode)" :key="key">
+              <a-tooltip :content="item">
+                <a-tag>
+                  {{ item.slice(0, 6) }}
+                </a-tag>
+              </a-tooltip>
+            </template>
+          </div>
+        </template>
         <!-- 状态 -->
         <template #status="{ record }">
           <a-tag :color="record.status === '1' ? 'red' : 'green'">
@@ -560,7 +585,15 @@
     form.value = tag;
     showForm.value = true;
   }
-
+  const getTags = (tagName: string): string[] => {
+    if (!tagName) {
+      return [];
+    }
+    if (tagName.includes(',')) {
+      return tagName.split(',');
+    }
+    return [tagName];
+  };
   const setColumns = () => {
     if (tagTableConfig.value.defaultField.length === 0) {
       tagTableConfig.value.defaultField = [

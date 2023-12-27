@@ -35,8 +35,9 @@ export function saveAndSend(data: Partial<Tag> & { goodsList: any[] }) {
 
 // 预览图片
 export function preview(params: {
-  goodsList: any[],
-  templateId?: string,
+  goodsList: any[];
+  templateId?: string;
+  tagCode: string;
 }) {
   return http.request({
     url: '/priceTag/priceTag/preview',

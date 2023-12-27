@@ -5,7 +5,7 @@
         <div>
           {{ t['列表'] }}
         </div>
-        <a-button  @click="$emit('update:mode', !mode)">
+        <a-button @click="$emit('update:mode', !mode)">
           {{ t['表格'] }}
         </a-button>
       </div>
@@ -33,7 +33,7 @@
         />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button-group >
+        <a-button-group>
           <a-button @click="prePage">
             <IconLeft />
           </a-button>
@@ -66,7 +66,7 @@
           </a-typography-paragraph>
         </template>
         <template #extra>
-          <a-button  type="outline" @click="bind(item)">
+          <a-button type="outline" @click="bind(item)">
             {{ t['绑定'] }}
           </a-button>
         </template>
@@ -142,7 +142,7 @@
   import { SelectOptionData } from '@arco-design/web-vue';
   import Dispatch from './dispatch.vue';
   import GlobalSearch from '../../components/GlobalSearch.vue';
-import { form } from '../priceTag/form';
+  import { form } from '../priceTag/form';
 
   const ratioList = ref<Array<SelectOptionData>>([]);
   const t = translate('绑定下发');

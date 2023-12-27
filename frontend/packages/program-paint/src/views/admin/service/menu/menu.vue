@@ -164,8 +164,6 @@
    *
    * */
   const editMenu = (item: IMenu) => {
-    console.log(item);
-
     formData.value = {
       ...item,
     };
