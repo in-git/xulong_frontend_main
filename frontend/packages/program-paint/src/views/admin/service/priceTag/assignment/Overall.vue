@@ -87,7 +87,7 @@
 
 <style lang="scss" scoped>
   .overall {
-    background-color: #f5f2f3;
+    background: var(--color-bg-3);
     height: 100%;
     font-size: 12px;
     ul {
@@ -96,17 +96,22 @@
       gap: 8px;
       overflow-y: auto;
       height: 100%;
-      background-color: #eee;
+      background: var(--color-bg-3);
       padding: 8px;
       li {
-        background-color: white;
+        background: var(--color-bg-3);
         height: 32px;
         line-height: 32px;
         border-radius: 4px;
         padding: 0 12px;
         cursor: pointer;
         font-size: 12px;
+        border-bottom: 1px solid #eee;
+        &:hover {
+          background: #eee;
+        }
       }
+
       li.active {
         background-color: #2c9ef4;
         color: white;
@@ -119,7 +124,7 @@
       }
     }
     .head {
-      background-color: #f8f8f8;
+      background: var(--color-bg-3);
       line-height: 42px;
       padding: 0 16px;
     }

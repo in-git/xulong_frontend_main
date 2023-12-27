@@ -8,7 +8,7 @@
           search-button
           :button-text="tc['搜索']"
           :placeholder="t['价签编码']"
-          @click="search"
+          @search="search"
           @keydown.enter="search"
         />
         <a-button status="danger" @click="resetQuery">

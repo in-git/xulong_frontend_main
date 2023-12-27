@@ -15,6 +15,7 @@
     <a-card :bordered="false">
       <a-table
         v-model:expandedKeys="expandedKeys"
+        :loading="loading"
         :columns="watchColumn"
         size="medium"
         :pagination="{
@@ -119,6 +120,8 @@
   const td = translate('菜单');
   const treeData = ref();
   const expandedKeys = ref([]);
+
+  const loading = ref(true);
   function buildTree(data: Array<any>, parentId = '0') {
     const result = [];
     // eslint-disable-next-line no-restricted-syntax
@@ -139,10 +142,11 @@
    * 注释: 获取列表
    *
    * */
-  const getList = () => {
-    listMenu().then((res) => {
-      treeData.value = buildTree(res.data);
-    });
+  const getList = async () => {
+    loading.value = true;
+    const { data } = await listMenu();
+    treeData.value = buildTree(data);
+    loading.value = false;
   };
 
   const deleteById = async (id: string) => {

@@ -111,22 +111,23 @@
   }
   .tags {
     width: 280px;
-    background-color: #f8f8f8;
+    background: var(--color-bg-3);
     ul {
       display: grid;
       overflow-y: auto;
       grid-template-columns: 1fr 1fr;
       max-height: $max-height;
       padding: 8px;
-      background-color: #f5f2f3;
+      background: var(--color-bg-3);
       gap: 8px;
       li {
         color: #666;
         height: 42px;
         padding: 0 8px;
-        background-color: white;
+        background: var(--color-bg-3);
         border-radius: 4px;
         font-size: 12px;
+        color: var(--color-text-1);
       }
     }
   }
@@ -137,7 +138,7 @@
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       flex-wrap: wrap;
       overflow-y: auto;
-      background-color: #f5f2f3;
+      background: var(--color-bg-3);
       max-height: $max-height;
     }
     %active {
@@ -147,7 +148,7 @@
     li {
       font-size: 12px;
       height: fit-content;
-      background-color: white;
+      background: var(--color-bg-3);
       border-radius: 4px;
       padding: 8px;
       border: 1px solid transparent;

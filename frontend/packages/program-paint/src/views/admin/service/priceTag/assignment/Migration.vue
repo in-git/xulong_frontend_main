@@ -111,11 +111,11 @@
 
 <style lang="scss" scoped>
   .migration {
-    background-color: #eee;
+    background: var(--color-bg-3);
     height: calc(100%);
     .file {
       border: 2px dashed #aaa;
-      background-color: white;
+      background: var(--color-bg-3);
     }
   }
 </style>

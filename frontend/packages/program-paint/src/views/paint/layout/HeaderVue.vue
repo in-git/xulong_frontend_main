@@ -98,9 +98,6 @@
   const clear = () => {
     router.back();
   };
-  const exportJson = () => {
-    downloadText(JSON.stringify(stageConfig.value), 'json.json');
-  };
   const randomName = () => {
     stageConfig.value.id = '';
     stageConfig.value.name = nanoid().slice(0, 5);

@@ -19,7 +19,7 @@
 
     <a-popover position="br" trigger="click">
       <a-button type="outline">
-        <icon-translate :size="14" />
+        <icon-translate :size="18" />
         <icon-caret-down />
       </a-button>
       <template #content>

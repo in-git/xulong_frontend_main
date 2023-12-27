@@ -7,17 +7,18 @@
   left: 0;
   z-index: 120;
   .inner {
-    background-color: white;
+    background: var(--color-bg-3);
     border-radius: 4px;
     overflow: hidden;
     min-width: 800px;
     height: fit-content;
     padding-bottom: 20px;
+    color: var(--color-text-1);
   }
   .head {
     height: 36px;
     padding: 0 12px;
-    background-color: #f8f8f8;
+    background: var(--color-bg-3);
     min-height: 36px;
   }
 }

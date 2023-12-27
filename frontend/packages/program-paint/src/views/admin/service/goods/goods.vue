@@ -30,29 +30,39 @@
 
           <div class="relative">
             <a-dropdown-button @click="showCategory = true">
-              <div class="text-12">{{ t['分类'] }}</div>
+              {{ t['分类'] }}
 
               <template #icon>
                 <icon-down />
               </template>
               <template #content>
-                <div style="width: 120px">
-                  <template v-if="categoryList.length > 0">
-                    <a-doption
+                <a-card
+                  :bordered="false"
+                  :title="t['分类']"
+                  style="width: 260px"
+                >
+                  <div v-if="categoryList.length > 0" class="tags">
+                    <a-tag
                       v-for="item in categoryList"
                       :key="item.categoryId"
+                      class="cursor-pointer"
+                      :color="
+                        query.category === item.categoryName ? '#108ee9' : ''
+                      "
                       @click="selectByCategory(item.categoryName)"
                     >
                       {{ item.categoryName }}
-                    </a-doption>
-                  </template>
+                    </a-tag>
+                  </div>
                   <template v-else>
                     <a-empty></a-empty>
                   </template>
-                  <a-button class="w-100" status="danger" @click="resetQuery">
-                    {{ t['清空'] }}
-                  </a-button>
-                </div>
+                  <template #extra>
+                    <a-tag color="red" @click="resetQuery">
+                      {{ t['清空'] }}
+                    </a-tag>
+                  </template>
+                </a-card>
               </template>
             </a-dropdown-button>
 
@@ -493,5 +503,10 @@
       border: none;
       width: 60px;
     }
+  }
+  .tags {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, 40px);
   }
 </style>

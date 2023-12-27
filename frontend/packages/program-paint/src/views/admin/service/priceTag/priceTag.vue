@@ -107,10 +107,11 @@
         </div>
       </div>
     </div>
-    <a-card :loading="loading">
+    <a-card>
       <a-table
         v-bind="tagTableConfig.tableConfig"
         v-model:selectedKeys="selectedKeys"
+        :loading="loading"
         :size="tagTableConfig.tableConfig.size"
         :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
         :columns="columnsData"
@@ -190,8 +191,8 @@
               {{ t['下发'] }}
             </a-link>
             <a-link @click="getHistory(record)"> {{ t['记录'] }} </a-link>
-            <a-link @click="editTag(record)" >
-             <IconEdit/> {{ t['编辑'] }}
+            <a-link @click="editTag(record)">
+              <IconEdit /> {{ t['编辑'] }}
             </a-link>
             <!-- <InDelete status="danger" @ok="delByIds(record.tagId)">
               <IconDelete />
