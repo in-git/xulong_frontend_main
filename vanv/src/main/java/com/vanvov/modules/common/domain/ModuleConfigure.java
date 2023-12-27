@@ -47,6 +47,11 @@ public class ModuleConfigure {
      */
     private Set<Long> sets;
 
+    /**
+     * 商品更新触发下发
+     */
+    private boolean isProduct;
+
     public String getType() {
         return type == null ? "0" : type;
     }
@@ -58,5 +63,9 @@ public class ModuleConfigure {
     public ModuleConfigure(TriggerType trigger) {
         this.trigger = trigger;
         this.batchName = snowflake.nextIdStr();
+    }
+
+    public boolean isProduct() {
+        return TriggerType.GOODS_UPDATE.equals(trigger) || TriggerType.TIMER_UPDATE.equals(trigger);
     }
 }
