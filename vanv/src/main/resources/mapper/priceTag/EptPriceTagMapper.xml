@@ -56,7 +56,7 @@
             </if>
             <if test="ew.keyword != null  and ew.keyword != ''">
                 <choose>
-                    <when test="ew.mType != null">
+                    <when test="ew.mType != null and ew.mType !=''">
                         and (
                         <trim prefixOverrides="or">
                             <!-- 商品名称 -->

@@ -1,5 +1,7 @@
 package com.vanvov.system.controller;
 
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONPath;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
@@ -57,13 +59,15 @@ public class SysProfileController {
         Map<String, Object> ajax = new HashMap<>();
         SysUserVo target = new SysUserVo();
         CglibBeanCopierUtils.copyProperties(sysUser, target);
+        Object jo = JSON.toJSON(target);
         // 门店用户
         if (!loginUser.hasAnyRole("admin", "common", "manager")) {
             LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptStore::getStoreNo).eq(EptStore::getId, sysUser.getDeptId());
-            ajax.put("storeNo", storeService.getOneOpt(wrapper).map(EptStore::getStoreNo).orElse(null));
+            JSONPath.set(jo, "$.storeNo", storeService.getOneOpt(wrapper).map(EptStore::getStoreNo).orElse(null));
         }
-        ajax.put("user", target);
+
+        ajax.put("user", jo);
         ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));
         return ajax;

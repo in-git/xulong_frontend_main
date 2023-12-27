@@ -466,9 +466,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, Long> parents = iEptStoreService.parents(user);
         Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
         // 标签ID
-        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId)
-                .in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet()))
-                .list();
+        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId).in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet())).list();
         Map<String, Long> tMap = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
         // 标签归属
         Map<String, String> tDept = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> {
@@ -639,9 +637,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<Long, String> markets = new HashMap<>();
         if (array.length > 0) {
             LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptStore::getId, EptStore::getStoreName, EptStore::getStoreNo)
-                    .eq(array.length == 1, EptStore::getId, array[0])
-                    .in(array.length > 1, EptStore::getId, Arrays.asList(array));
+            wrapper.select(EptStore::getId, EptStore::getStoreName, EptStore::getStoreNo).eq(array.length == 1, EptStore::getId, array[0]).in(array.length > 1, EptStore::getId, Arrays.asList(array));
             Map<Long, String> collect = iEptStoreService.list(wrapper).stream().collect(Collectors.toMap(EptStore::getId, EptStore::getStoreName));
             markets.putAll(collect);
         }
@@ -649,21 +645,16 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<Long, EptResolution> rMap = iEptResolutionService.list().stream().collect(Collectors.toMap(EptResolution::getResolutionId, t -> t));
         // 基站
         LambdaQueryWrapper<EptStation> sWrapper = new LambdaQueryWrapper<>();
-        sWrapper.select(EptStation::getStationName, EptStation::getStationNum, EptStation::getStationId)
-                .eq(EptStation::getDeptId, deptId).isNotNull(EptStation::getStationId);
+        sWrapper.select(EptStation::getStationName, EptStation::getStationNum, EptStation::getStationId).eq(EptStation::getDeptId, deptId).isNotNull(EptStation::getStationId);
         Map<Long, EptStation> sMap = iEptStationService.list(sWrapper).stream().collect(Collectors.toMap(EptStation::getStationId, t -> t));
 
         // 模版
         LambdaQueryWrapper<EptTemplate> templateWrapper = new LambdaQueryWrapper<>();
-        templateWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId)
-                .eq(EptTemplate::getDeptId, deptId).eq(EptTemplate::getMajor, "0").isNotNull(EptTemplate::getTemplateId)
-                .or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+        templateWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).eq(EptTemplate::getMajor, "0").isNotNull(EptTemplate::getTemplateId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
         Map<Long, String> templates = iEptTemplateService.list(templateWrapper).stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
         // 商品
         LambdaQueryWrapper<EptGoods> goodsWrapper = new LambdaQueryWrapper<>();
-        goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare)
-                .eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or()
-                .apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+        goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare).eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
         Map<Long, EptGoods> tMap = iEptGoodsService.list(goodsWrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t));
 
         return list.stream().map(t -> {

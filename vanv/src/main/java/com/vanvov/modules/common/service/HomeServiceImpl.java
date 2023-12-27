@@ -84,15 +84,6 @@ public class HomeServiceImpl implements HomeService {
         // 当前用户
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
-        List<Long> deptList = new ArrayList<>();
-        if (!sysUser.isAdmin()) {
-            /*if (sysUser.getRoles().stream().anyMatch(t -> "major".equals(t.getRoleKey()))) {
-                deptList = storeService.lambdaQuery().select(EptStore::getId).eq(EptStore::getParentId, sysUser.getDeptId()).list().stream().map(EptStore::getId).collect(Collectors.toList());
-            }*/
-            deptList.add(sysUser.getDeptId());
-            //deptList = deptList.stream().distinct().collect(Collectors.toList());
-        }
-
         Map<String, Object> map = new HashMap<>();
         LocalDateTime tTime = null;
         if ("1".equals(type)) {
@@ -106,10 +97,11 @@ public class HomeServiceImpl implements HomeService {
             tTime = LocalDateTime.now().minusHours(24);
         }
         // 下发队列
-        LambdaQueryWrapper<EptSendQueue> sendWrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT)).ge(tTime != null, EptSendQueue::getSendTime, tTime);
-        settingDept(deptList, sendWrapper, EptSendQueue::getDeptId);
+        LambdaQueryWrapper<EptSendQueue> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(EptSendQueue::getStatus, EptSendQueue::getSendTime).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.UPDATING).or().eq(EptSendQueue::getStatus, QueueStatus.UPDATED).or().eq(EptSendQueue::getStatus, QueueStatus.TIMEOUT)).eq(!sysUser.isAdmin(), EptSendQueue::getDeptId, sysUser.getDeptId()).ge(tTime != null, EptSendQueue::getSendTime, tTime);
+
         // 所有状态
-        List<EptSendQueue> queues = sendQueueService.list(sendWrapper);
+        List<EptSendQueue> queues = sendQueueService.list(queryWrapper);
         Map<QueueStatus, List<EptSendQueue>> mQueue = queues.stream().collect(Collectors.groupingBy(EptSendQueue::getStatus));
         Map<String, Integer> mQueueValue = new HashMap<>();
         // 待更新
@@ -121,8 +113,8 @@ public class HomeServiceImpl implements HomeService {
         map.put("queue", mQueueValue);
 
         // 价签状态
-        LambdaQueryWrapper<EptPriceTag> tagWrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getStatus);
-        settingDept(deptList, tagWrapper, EptPriceTag::getDeptId);
+        LambdaQueryWrapper<EptPriceTag> tagWrapper = new LambdaQueryWrapper<EptPriceTag>();
+        tagWrapper.select(EptPriceTag::getStatus).eq(!sysUser.isAdmin(), EptPriceTag::getDeptId, sysUser.getDeptId());
         Map<String, List<EptPriceTag>> mTag = tagService.list(tagWrapper).stream().collect(Collectors.groupingBy(EptPriceTag::getStatus));
         Map<String, Integer> mTagValue = new HashMap<>();
         // 在线
@@ -132,8 +124,8 @@ public class HomeServiceImpl implements HomeService {
         map.put("tag", mTagValue);
 
         // 基站状态
-        LambdaQueryWrapper<EptStation> stWrapper = new LambdaQueryWrapper<EptStation>().select(EptStation::getStatus);
-        settingDept(deptList, stWrapper, EptStation::getDeptId);
+        LambdaQueryWrapper<EptStation> stWrapper = new LambdaQueryWrapper<EptStation>();
+        stWrapper.select(EptStation::getStatus).eq(!sysUser.isAdmin(), EptStation::getDeptId, sysUser.getDeptId());
         Map<String, List<EptStation>> mStation = stationService.list(stWrapper).stream().collect(Collectors.groupingBy(EptStation::getStatus));
         Map<String, Integer> mStationValue = new HashMap<>();
         // 在线
@@ -155,8 +147,8 @@ public class HomeServiceImpl implements HomeService {
                 val = redisCache.getCacheObject(key);
             }
             if (val == null) {
-                LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<EptSendQueue>().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStatus, QueueStatus.UPDATED).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
-                settingDept(deptList, wrapper, EptSendQueue::getDeptId);
+                LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
+                wrapper.select(EptSendQueue::getQueueId).eq(!sysUser.isAdmin(), EptSendQueue::getDeptId, sysUser.getDeptId()).eq(EptSendQueue::getStatus, QueueStatus.UPDATED).between(EptSendQueue::getDoneTime, format + " 00:00:00", format + " 23:59:59");
                 List<EptSendQueue> list = sendQueueService.list(wrapper);
                 if (list == null || list.isEmpty()) {
                     val = "0";

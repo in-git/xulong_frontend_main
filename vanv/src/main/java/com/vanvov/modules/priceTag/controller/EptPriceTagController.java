@@ -48,6 +48,7 @@ import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -81,7 +82,17 @@ public class EptPriceTagController {
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
-        List<EptPriceTagVo> list = iEptPriceTagService.refResultMap(param.getDeptId(), iPage.getRecords());
+        List<EptPriceTagVo> list = iEptPriceTagService.refResultMap(param.getDeptId(), iPage.getRecords()).stream().peek(t -> {
+            if ("黑白".equals(t.getTagColor())) {
+                t.setTagColor("1");
+            } else if ("黑白红".equals(t.getTagColor())) {
+                t.setTagColor("1");
+            } else if ("黑白黄".equals(t.getTagColor())) {
+                t.setTagColor("2");
+            } else if ("黑白红黄".equals(t.getTagColor())) {
+                t.setTagColor("3");
+            }
+        }).collect(Collectors.toList());
         iPage.setRecords(list);
         return iPage;
     }
@@ -125,7 +136,13 @@ public class EptPriceTagController {
         // 表头
         List<List<String>> heads = RefUtils.refColumnsList(EptPriceTagVo.class, Manifest.class, locale);
         // 数据项
-        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), iEptPriceTagService.mList(param));
+        List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
+        list = iEptPriceTagService.refResultMap(param.getDeptId(), list);
+
+        Class<EptPriceTagVo> tClass = ReflectExcelUtils.reflectField(EptPriceTagVo.class);
+        ReflectExcelUtils.makeFieldValue(tClass, list);
+
+        List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), list);
         try (OutputStream out = resp.getOutputStream()) {
             byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
 
@@ -152,6 +169,9 @@ public class EptPriceTagController {
         // 数据项
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
         list = iEptPriceTagService.refResultMap(param.getDeptId(), list);
+
+        Class<EptPriceTagVo> tClass = ReflectExcelUtils.reflectField(EptPriceTagVo.class);
+        ReflectExcelUtils.makeFieldValue(tClass, list);
 
         List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), list);
         try (OutputStream out = resp.getOutputStream()) {
