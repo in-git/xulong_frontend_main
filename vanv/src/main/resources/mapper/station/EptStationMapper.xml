@@ -79,11 +79,4 @@
             <if test="ew.isAsc =='desc'">desc</if>
         </if>
     </select>
-
-    <select id="getStation" resultMap="VoResultMap" useCache="true">
-        select
-        <include refid="EptStation_Column_List"/>
-        from ept_station where station_id = #{station_id}
-    </select>
-
 </mapper>

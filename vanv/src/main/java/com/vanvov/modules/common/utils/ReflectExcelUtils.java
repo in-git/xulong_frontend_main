@@ -10,7 +10,6 @@ import com.vanvov.modules.common.annotation.EasyRewrite;
 import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.TimeZone;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.SneakyThrows;
 
 import java.lang.reflect.Field;
@@ -93,11 +92,9 @@ public final class ReflectExcelUtils {
                 field.setAccessible(true);
                 Object value = field.get(t);
                 if (null == value) continue;
+
                 String tValue = field.getAnnotation(EasyRewrite.class).value();
-                if ("soc".equals(tValue)) {
-                    IEptPriceTagService tagService = SpringUtils.getBean(IEptPriceTagService.class);
-                    field.set(t, tagService.computeSoc((Integer) value, 0L));
-                } else if ("color".equals(tValue)) {
+                if ("color".equals(tValue)) {
                     if ("黑白".equals(value) || "0".equals(value)) {
                         field.set(t, MessageUtils.message(locale, "poi.transform.bw"));
                     } else if ("黑白红".equals(value) || "1".equals(value)) {

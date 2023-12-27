@@ -126,11 +126,4 @@
             <if test="ew.isAsc =='desc'">desc</if>
         </if>
     </select>
-
-    <select id="getGoods" resultMap="VoResultMap" useCache="true">
-        select
-        <include refid="selectEptGoodsVo"/>
-        from ept_goods
-        where goods_id = #{goods_id}
-    </select>
 </mapper>

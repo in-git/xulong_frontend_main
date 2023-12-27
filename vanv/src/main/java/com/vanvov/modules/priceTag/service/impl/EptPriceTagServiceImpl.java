@@ -68,7 +68,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final IEptResolutionService iEptResolutionService;
     private final IEptStationService iEptStationService;
     private final IEptTemplateService iEptTemplateService;
-    private final IEptGoodsService goodsService;
+    private final IEptGoodsService iEptGoodsService;
     private final IModuleService iModuleService;
     private final MqttService mqttService;
     private final IEptStoreService iEptStoreService;
@@ -131,7 +131,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      */
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public void bind(EptPriceTagVo vo) {
+    public void bound(EptPriceTagVo vo) {
         Long tagId = vo.getTagId();
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptPriceTag::getTagId, tagId);
@@ -247,7 +247,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param bytes 字节流
      */
     @Override
-    public int bachBind(byte[] bytes, String file) {
+    public int multiBound(byte[] bytes, String file) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
         final Locale locale = tokenService.getBrowseLocale();
@@ -284,13 +284,13 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }).distinct().toArray(String[]::new);
 
         if (goods.length > 0) {
-            mGoods = goodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode)
+            mGoods = iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode)
                     // 本门店商品
                     .eq(EptGoods::getDeptId, deptId).eq(goods.length == 1, EptGoods::getBarCode, goods[0]).in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods)).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
 
             LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
-            msGoods = goodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode)
+            msGoods = iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode)
                     // 上级层门店商品
                     .eq(EptGoods::getDeptId, iEptStoreService.getOneOpt(wrapper).map(EptStore::getParentId).orElse(0L))
                     // 共享类型
@@ -376,12 +376,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
         mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
-        // 颜色
-        Map<String, String> color = new HashMap<>();
-        color.put("0", "黑白");
-        color.put("1", "黑白红");
-        color.put("2", "黑白黄");
-        color.put("3", "黑白红黄");
 
         int index = 2, exists = 0, unknown = 0;
 
@@ -419,7 +413,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 型号
             priceTag.setTagModel(r.getCode());
             // 颜色
-            priceTag.setTagColor(color.get(r.getColor()));
+            priceTag.setTagColor(r.getColor());
+            // 标识
+            priceTag.setDeptId(0L);
 
             tagList.add(priceTag);
         }
@@ -470,7 +466,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<String, Long> parents = iEptStoreService.parents(user);
         Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
         // 标签ID
-        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId).in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet())).list();
+        List<EptPriceTag> tagList = lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getDeptId)
+                .in(EptPriceTag::getTagCode, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet()))
+                .list();
         Map<String, Long> tMap = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, EptPriceTag::getTagId, (v1, v2) -> v1));
         // 标签归属
         Map<String, String> tDept = tagList.stream().collect(Collectors.toMap(EptPriceTag::getTagCode, t -> {
@@ -631,5 +629,99 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 throw new CustomI18nException("sys.no.permission", strings);
             }
         }
+    }
+
+    @Override
+    public List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list) {
+        if (list == null || list.isEmpty()) return list;
+        // 门店
+        Long[] array = list.stream().map(EptPriceTagVo::getDeptId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
+        Map<Long, String> markets = new HashMap<>();
+        if (array.length > 0) {
+            LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptStore::getId, EptStore::getStoreName, EptStore::getStoreNo)
+                    .eq(array.length == 1, EptStore::getId, array[0])
+                    .in(array.length > 1, EptStore::getId, Arrays.asList(array));
+            Map<Long, String> collect = iEptStoreService.list(wrapper).stream().collect(Collectors.toMap(EptStore::getId, EptStore::getStoreName));
+            markets.putAll(collect);
+        }
+        // 尺寸
+        Map<Long, EptResolution> rMap = iEptResolutionService.list().stream().collect(Collectors.toMap(EptResolution::getResolutionId, t -> t));
+        // 基站
+        LambdaQueryWrapper<EptStation> sWrapper = new LambdaQueryWrapper<>();
+        sWrapper.select(EptStation::getStationName, EptStation::getStationNum, EptStation::getStationId)
+                .eq(EptStation::getDeptId, deptId).isNotNull(EptStation::getStationId);
+        Map<Long, EptStation> sMap = iEptStationService.list(sWrapper).stream().collect(Collectors.toMap(EptStation::getStationId, t -> t));
+
+        // 模版
+        LambdaQueryWrapper<EptTemplate> templateWrapper = new LambdaQueryWrapper<>();
+        templateWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId)
+                .eq(EptTemplate::getDeptId, deptId).eq(EptTemplate::getMajor, "0").isNotNull(EptTemplate::getTemplateId)
+                .or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+        Map<Long, String> templates = iEptTemplateService.list(templateWrapper).stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
+        // 商品
+        LambdaQueryWrapper<EptGoods> goodsWrapper = new LambdaQueryWrapper<>();
+        goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare)
+                .eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or()
+                .apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+        Map<Long, EptGoods> tMap = iEptGoodsService.list(goodsWrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t));
+
+        return list.stream().map(t -> {
+            // 电压转换电量百分比
+            int soc = computeSoc(t.getSoc(), t.getTagId());
+            t.setSoc(soc);
+            // 更新标识
+            t.setUpgraded(upgraded(t.getFwTarget(), t.getFwVersion()) ? "Upgraded" : "Upgrading");
+            // 门店
+            t.setStoreName(markets.get(t.getDeptId()));
+            // 尺寸
+            EptResolution resolution = rMap.get(t.getResolutionId());
+            if (resolution != null) {
+                t.setResolutionWidth(resolution.getWidth());
+                t.setResolutionHeight(resolution.getHeight());
+                t.setResolutionDesc(resolution.getDescription());
+            }
+            // 基站
+            EptStation station = sMap.get(t.getStationId());
+            if (station != null) {
+                t.setStationNum(station.getStationNum());
+                t.setStationName(station.getStationName());
+            }
+            // 模版
+            t.setTemplateName(templates.get(t.getTemplateId()));
+            // TODO 商品导出标识
+            // 处理商品绑定
+            JSONArray tRef = t.getRef();
+            if (tRef == null || tRef.isEmpty()) {
+                // 处理旧版商品绑定关系
+                t.setRef(JSONArray.parse("[{\"label\":\"a\",\"value\":" + t.getGoodsId() + "}]"));
+                EptGoods value = tMap.get(t.getGoodsId());
+                if (value == null) return t;
+
+                t.setBarcode(value.getBarCode() == null ? "" : value.getBarCode());
+                t.setGoodsName(value.getGoodsName() == null ? "" : value.getGoodsName());
+                return t;
+            }
+
+            List<JSONObject> objects = t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).collect(Collectors.toList());
+            // 商品名称
+            List<String> names = new ArrayList<>();
+            // 条形码
+            List<String> barcode = new ArrayList<>();
+
+            for (JSONObject object : objects) {
+                EptGoods value = tMap.get(object.getLong("value"));
+                if (value == null) {
+                    names.add("");
+                    barcode.add("");
+                    continue;
+                }
+                names.add(value.getGoodsName() == null ? "" : value.getGoodsName());
+                barcode.add(value.getBarCode() == null ? "" : value.getBarCode());
+            }
+            t.setGoodsName(String.join(",", names));
+            t.setBarcode(String.join(",", barcode));
+            return t;
+        }).collect(Collectors.toList());
     }
 }

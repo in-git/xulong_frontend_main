@@ -18,10 +18,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
-import com.vanvov.modules.goods.goods.domain.EptGoods;
-import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
@@ -51,7 +48,6 @@ import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -71,8 +67,6 @@ public class EptPriceTagController {
 
     private final IEptTemplateService iEptTemplateService;
 
-    private final IEptGoodsService iEptGoodsService;
-
     private final IModuleService iModuleService;
 
     private final TokenService tokenService;
@@ -87,22 +81,8 @@ public class EptPriceTagController {
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
-        iPage.setRecords(iPage.getRecords().stream().peek(t -> {
-            t.setSoc(iEptPriceTagService.computeSoc(t.getSoc(), t.getTagId()));
-            boolean isUpgraded = iEptPriceTagService.upgraded(t.getFwTarget(), t.getFwVersion());
-            t.setUpgraded(isUpgraded ? "Upgraded" : "Upgrading");
-
-            // 处理旧版商品绑定关系
-            if (t.getRef() == null || t.getRef().isEmpty()) {
-                JSONArray refs = new JSONArray();
-                JSONObject ref = new JSONObject();
-                ref.put("label", "a");
-                ref.put("value", t.getGoodsId());
-                refs.add(ref);
-                t.setRef(refs);
-            }
-
-        }).collect(Collectors.toList()));
+        List<EptPriceTagVo> list = iEptPriceTagService.refResultMap(param.getDeptId(), iPage.getRecords());
+        iPage.setRecords(list);
         return iPage;
     }
 
@@ -114,6 +94,8 @@ public class EptPriceTagController {
     @GetMapping("/export")
     public void export(HttpServletResponse resp, EptPriceTagVo param) {
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
+        list = iEptPriceTagService.refResultMap(param.getDeptId(), list);
+
         try (OutputStream out = resp.getOutputStream()) {
             Class<EptPriceTagVo> tClass = ReflectExcelUtils.reflectField(EptPriceTagVo.class);
             ReflectExcelUtils.makeFieldValue(tClass, list);
@@ -169,27 +151,7 @@ public class EptPriceTagController {
 
         // 数据项
         List<EptPriceTagVo> list = iEptPriceTagService.mList(param);
-        if (!list.isEmpty()) {
-            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-            Long deptId = loginUser.getUser().getDeptId();
-            // 查询商品
-            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId)
-                    .eq(EptGoods::getDeptId, deptId)
-                    .or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
-
-            Map<Long, String> keys = iEptGoodsService.list(wrapper).stream().filter(t -> StrUtils.isNotBlank(t.getBarCode())).collect(Collectors.toMap(EptGoods::getGoodsId, EptGoods::getBarCode));
-
-            list = list.stream().peek(t -> {
-                if (t.getRef() != null && !t.getRef().isEmpty()) {
-                    String string = t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).map(t1 -> {
-                        Long value = t1.getLong("value");
-                        return keys.getOrDefault(value, "");
-                    }).collect(Collectors.joining(","));
-                    t.setBarcode(string);
-                }
-            }).collect(Collectors.toList());
-        }
+        list = iEptPriceTagService.refResultMap(param.getDeptId(), list);
 
         List<List<String>> values = RefUtils.refAnnotData(EptPriceTagVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), list);
         try (OutputStream out = resp.getOutputStream()) {
@@ -415,7 +377,7 @@ public class EptPriceTagController {
     @SuccessHandle(false)
     @PostMapping("xlsx")
     public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
-        int i = iEptPriceTagService.bachBind(file.getBytes(), file.getOriginalFilename());
+        int i = iEptPriceTagService.multiBound(file.getBytes(), file.getOriginalFilename());
         return MessageUtils.message("tag.batch.bind.success", i);
     }
 
@@ -423,10 +385,10 @@ public class EptPriceTagController {
     @SuccessHandle(false)
     @ApiOperation("价签保存与下发")
     @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
-    @PutMapping("/saveAndSend")
-    public Object bind(@RequestBody EptPriceTagVo vo) {
+    @PutMapping(value = {"/saveAndSend", "bound"})
+    public Object bound(@RequestBody EptPriceTagVo vo) {
         iEptPriceTagService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getTagId());
-        iEptPriceTagService.bind(vo);
+        iEptPriceTagService.bound(vo);
         return "SUCCESS";
     }
 

@@ -45,7 +45,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param vo 操作的价签
      */
-    void bind(EptPriceTagVo vo);
+    void bound(EptPriceTagVo vo);
 
     /**
      * @param to           转入门店
@@ -79,7 +79,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param bytes 字节流
      */
-    int bachBind(byte[] bytes, String file) throws IOException;
+    int multiBound(byte[] bytes, String file) throws IOException;
 
     /**
      * 入库
@@ -120,4 +120,12 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * 无权限操作列表
      */
     void permissions(LoginUser loginUser, Long[] id);
+
+    /**
+     * 多商品映射
+     *
+     * @param deptId 当前门店ID
+     * @param list   当前价签列表
+     */
+    List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list);
 }

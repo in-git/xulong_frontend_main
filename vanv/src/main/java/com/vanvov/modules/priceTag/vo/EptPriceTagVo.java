@@ -8,14 +8,10 @@ import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.vo.PramsVo;
-import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
-import com.vanvov.modules.resolution.vo.EptResolutionVo;
-import com.vanvov.modules.station.vo.EptStationVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -24,7 +20,6 @@ import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.Objects;
 
 
 /**
@@ -192,7 +187,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     @ExcelProperty
     @I18n("poi.head.tag.soc")
-    @EasyRewrite(value = "soc")
     @ColumnWidth(20)
     @ContentStyle(dataFormat = 2)
     private Integer soc;
@@ -285,19 +279,6 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String mType;
 
-    @ExcelIgnore
-    @JsonIgnore
-    private EptStationVo stationVo;
-
-    @ExcelIgnore
-    @JsonIgnore
-    private EptResolutionVo resolution;
-
-    @ExcelIgnore
-    @JsonIgnore
-    private EptGoodsVo goodsVo;
-
-
     @ExcelProperty
     @I18n("poi.head.station.name")
     @ColumnWidth(20)
@@ -368,39 +349,10 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
         }
         return tagColor;
     }
-
-    public String getStationName() {
-        return stationName == null ? (stationVo == null ? "" : stationVo.getStationName()) : stationName;
-    }
-
-    public String getStationNum() {
-        return stationNum == null ? stationVo == null ? "" : stationVo.getStationNum() : stationNum;
-    }
-
-    public String getGoodsName() {
-        return goodsName == null ? goodsVo == null ? "" : goodsVo.getGoodsName() : goodsName;
-    }
-
-    public String getBarcode() {
-        return barcode == null ? goodsVo == null ? "" : goodsVo.getBarCode() : barcode;
-    }
-
-    public String getShare() {
+    /*public String getShare() {
         if ("Y".equals(share)) return share;
         if (goodsVo != null && !Objects.equals(goodsVo.getDeptId(), getDeptId()) && "1".equals(goodsVo.getShare()))
             return "Y";
         return "";
-    }
-
-    public String getResolutionDesc() {
-        return resolutionDesc == null ? resolution == null ? "" : resolution.getDescription() : resolutionDesc;
-    }
-
-    public int getResolutionWidth() {
-        return resolution == null ? 0 : resolution.getWidth();
-    }
-
-    public int getResolutionHeight() {
-        return resolution == null ? 0 : resolution.getHeight();
-    }
+    }*/
 }
