@@ -754,6 +754,8 @@ public class ModuleServiceImpl implements IModuleService {
                     // 设置预览图
                     String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode(), ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
                     t1.setImgSrc(imgSrc);
+                    // 移除模版更新
+                    t1.setTemplateId(null);
 
                     if (mode) {
                         StringBuilder builder = new StringBuilder();

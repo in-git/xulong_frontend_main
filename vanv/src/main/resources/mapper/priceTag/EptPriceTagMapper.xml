@@ -43,8 +43,6 @@
         , dept_id
     </sql>
 
-    <!-- 数据范围 -->
-
     <!-- 列表查询-->
     <select id="mListPage" resultMap="VoResultMap">
         select
