@@ -61,7 +61,7 @@
   import { fileTemplate, updateFile } from '@/api/service/utils';
   import translate from '@/hook/useTranslate';
   import { useUploadFile } from '@/utils/file';
-  import { Message, Modal, TableColumnData } from '@arco-design/web-vue';
+  import { Message, TableColumnData } from '@arco-design/web-vue';
   import { ref } from 'vue';
 
   const t = translate('价签管理');

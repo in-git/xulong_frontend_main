@@ -11,5 +11,3 @@
   import GoodsVue from './goods.vue';
   import PreviewVue from './preview.vue';
 </script>
-
-<style lang="scss" scoped></style>

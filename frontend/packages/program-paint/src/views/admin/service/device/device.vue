@@ -119,13 +119,7 @@
       fullscreen
       :footer="false"
       body-class="p-0"
-      style="
-        width: 94%;
-        height: 94%;
-        left: 3%;
-        top: 3%;
-        box-shadow: 0 0 125px #3a3a3a8e;
-      "
+      style="width: 94%; height: 94%; left: 3%; top: 3%"
     >
       <Dispatch />
     </a-modal>
@@ -149,7 +143,7 @@
   const showDispatchUI = ref(false);
   const tagList = ref<Array<Tag>>([]);
 
-  const props = defineProps<{
+  defineProps<{
     mode: boolean;
   }>();
   const query = ref({
@@ -206,16 +200,6 @@
     showDispatchUI.value = true;
     form.value = { ...item };
   };
-
-  const resetQuery = () => {
-    query.value = {
-      tagCode: '',
-      pageSize: 20,
-      pageNum: 1,
-      total: 0,
-    };
-    getList();
-  };
 </script>
 
 <style lang="scss" scoped>
@@ -226,7 +210,6 @@
     padding: 0 10px;
   }
   .tag-header {
-    box-shadow: 0 0 25px #8080802a;
     position: sticky;
     top: 64px;
     z-index: 10;

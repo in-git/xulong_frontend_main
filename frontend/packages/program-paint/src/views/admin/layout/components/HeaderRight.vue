@@ -125,7 +125,7 @@
   });
 
   /**
-   * 注释:退出登陆
+   * 注释:退出登录
    *
    * */
   const langList = ref([] as Array<any>);

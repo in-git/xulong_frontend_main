@@ -58,7 +58,11 @@
                     <a-empty></a-empty>
                   </template>
                   <template #extra>
-                    <a-tag color="red" @click="resetQuery">
+                    <a-tag
+                      color="red"
+                      class="cursor-pointer"
+                      @click="resetQuery"
+                    >
                       {{ t['清空'] }}
                     </a-tag>
                   </template>
@@ -85,7 +89,7 @@
             url="/goods/goods/xlsx"
           /> -->
 
-          <a-button @click="exportManifestFile" type="outline">
+          <a-button type="outline" @click="exportManifestFile">
             {{ t['导出商品清单'] }} <IconExport />
           </a-button>
           <a-dropdown>

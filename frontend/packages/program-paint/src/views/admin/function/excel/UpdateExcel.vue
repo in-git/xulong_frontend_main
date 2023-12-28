@@ -1,8 +1,15 @@
 <template>
   <div v-show="showExcel" class="update-excel flex-s flex">
     <div class="inner flex flex-col">
-      <div class="text-32 text-center mb-12 text-bold">
-        {{ t['批量更新'] }}
+      <div class="mb-12 flex justify-between">
+        <div class="text-center text-bold">
+          {{ t['批量更新'] }}
+        </div>
+        <div>
+          <div class="close" @click="showExcel = false">
+            <IconClose :size="16" />
+          </div>
+        </div>
       </div>
       <a-divider></a-divider>
       <div class="flex-1">
@@ -29,11 +36,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="flex flex-s">
-        <div class="close" @click="showExcel = false">
-          <IconClose :size="32" />
         </div>
       </div>
     </div>

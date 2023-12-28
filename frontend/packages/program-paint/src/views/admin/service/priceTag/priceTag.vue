@@ -237,6 +237,7 @@
       :title="tc['操作']"
       :footer="false"
       :mask-closable="false"
+      width="700px"
     >
       <a-form :model="form" layout="vertical" @submit="updateTag">
         <a-form-item
@@ -319,11 +320,10 @@
       :footer="false"
       body-class="p-0 modal-class"
       :style="{
-        'width': '94%',
-        'height': '94%',
-        'left': '3%',
-        'top': '3%',
-        'box-shadow': '0 0 125px #3a3a3a8e',
+        width: '94%',
+        height: '94%',
+        left: '3%',
+        top: '3%',
       }"
     >
       <Dispatch />
@@ -338,11 +338,10 @@
     fullscreen
     body-class="p-16 modal-class"
     :style="{
-      'width': '94%',
-      'height': '94%',
-      'left': '3%',
-      'top': '3%',
-      'box-shadow': '0 0 125px #3a3a3a8e',
+      width: '94%',
+      height: '94%',
+      left: '3%',
+      top: '3%',
     }"
     :title="t['下发队列']"
   >
@@ -485,7 +484,7 @@
     // 创建匹配关键字的正则表达式，忽略大小写
     const regex = new RegExp(keyword.value, 'gi');
     // 用 <span> 标签包裹匹配到的关键字
-    const highlightedText = text.replace(
+    const highlightedText = text?.replace(
       regex,
       (match) => `<span style='color:red'>${match}</span>`
     );
@@ -609,21 +608,6 @@
     }
   };
 
-  async function delByIds(id: string) {
-    let ids = [];
-    if (id) {
-      ids = [id];
-    } else {
-      ids = selectedKeys.value;
-    }
-    const result = await delPriceTag(ids);
-    if (result.code === 200) {
-      Message.success(result.msg);
-      getList();
-    }
-    selectedKeys.value = [];
-  }
-
   const updateTag = async (val: any) => {
     if (val.errors) return;
     if (form.value.tagId) {
@@ -679,8 +663,6 @@
    *
    * */
   const send = (item: Tag) => {
-    console.log(item);
-
     form.value = item;
     goodsList.value = item.goodsList;
     showDispatch.value = true;

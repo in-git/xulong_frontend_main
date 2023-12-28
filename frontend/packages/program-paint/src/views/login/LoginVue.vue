@@ -1,13 +1,11 @@
 <template>
   <div class="login-container flex flex-d">
     <div class="background"></div>
-    <div class="login-form flex flex-s">
-      <div class="form">
-        <h3 class="text-bold text-32 mb-4" style="color: #030303">
+    <div class="login-form">
+      <div class="form h-100">
+        <div class="text-24 mb-24" style="color: #030303">
           {{ lang.logo }}
-        </h3>
-
-        <a-divider></a-divider>
+        </div>
 
         <a-form
           :model="formState"
@@ -16,33 +14,33 @@
           size="large"
           @submit="onFinish"
         >
-          <a-form-item
-            field="username"
-            :label="lang.username"
-            :rules="[{ required: true, message: '', maxLength: 16 }]"
-          >
-            <a-input v-model="formState.username" />
-          </a-form-item>
+          <a-space direction="vertical" fill :size="16">
+            <a-form-item
+              field="username"
+              :label="lang.username"
+              :rules="[{ required: true, message: '', maxLength: 16 }]"
+            >
+              <a-input v-model="formState.username" />
+            </a-form-item>
 
-          <a-form-item
-            name="password"
-            :label="lang.password"
-            :rules="[{ required: true, message: '' }]"
-          >
-            <a-input-password v-model="formState.password" />
-          </a-form-item>
-
-          <div class="my-16">
+            <a-form-item
+              name="password"
+              :label="lang.password"
+              :rules="[{ required: true, message: '' }]"
+            >
+              <a-input-password v-model="formState.password" />
+            </a-form-item>
             <a-button
-              style="background-color: #030303; color: white"
               long
               html-type="submit"
               :loading="loading"
               size="large"
+              type="primary"
+              class="mt-24"
             >
               {{ lang.login }}
             </a-button>
-          </div>
+          </a-space>
         </a-form>
       </div>
     </div>
@@ -72,14 +70,14 @@
 
   const lang = ref({
     logo: 'ESL管理系统',
-    login: '登陆',
+    login: '登录',
     username: '用户名',
     password: '密码',
   });
 
   const zh = {
     logo: 'ESL管理系统',
-    login: '登陆',
+    login: '登录',
     username: '用户名',
     password: '密码',
   };
@@ -173,7 +171,7 @@
   };
 
   const onFinishFailed = (errorInfo: any) => {
-    Message.warning('登陆失败');
+    Message.warning('登录失败');
   };
 </script>
 
@@ -194,15 +192,14 @@
     width: 100vw;
     height: 100vh;
     position: relative;
-
     .login-form {
       background-color: white;
       backdrop-filter: blur(2px);
-      width: 500px;
       margin: auto;
-      padding: 20px 0;
-      box-shadow: 0 0 25px #80808085;
+      padding: 40px;
       border-radius: 12px;
+      height: 500px;
+      box-shadow: 0 4px 20px #00368014;
     }
     .form {
       width: 400px;

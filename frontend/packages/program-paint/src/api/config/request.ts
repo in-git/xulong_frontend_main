@@ -72,7 +72,7 @@ export class Interceptors {
         let code = -110;
         if (error && error.response && error.response.status) {
           code = error.response.status;
-          // 登陆过期
+          // 登录过期
           if (code === 401 || code === -3) {
             deleteUserInfo();
             window.location.href = '/';
