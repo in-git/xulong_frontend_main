@@ -332,11 +332,4 @@ public class EptPriceTagVo extends PramsVo implements Serializable {
     @I18n("poi.head.template.height")
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private int resolutionHeight;
-
-    /*public String getShare() {
-        if ("Y".equals(share)) return share;
-        if (goodsVo != null && !Objects.equals(goodsVo.getDeptId(), getDeptId()) && "1".equals(goodsVo.getShare()))
-            return "Y";
-        return "";
-    }*/
 }
