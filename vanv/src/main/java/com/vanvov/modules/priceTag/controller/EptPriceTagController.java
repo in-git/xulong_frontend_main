@@ -1,9 +1,7 @@
 package com.vanvov.modules.priceTag.controller;
 
-import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
@@ -11,10 +9,7 @@ import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.common.annotation.TimeZone;
 import com.vanvov.modules.common.annotation.*;
-import com.vanvov.modules.common.domain.EptTemplateSubs;
-import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
@@ -23,11 +18,6 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.priceTag.vo.EptTagLight;
-import com.vanvov.modules.station.domain.EptStation;
-import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.template.domain.EptTemplate;
-import com.vanvov.modules.template.service.IEptTemplateService;
-import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -47,7 +37,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
@@ -63,12 +56,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/priceTag/priceTag")
 public class EptPriceTagController {
     private final IEptPriceTagService iEptPriceTagService;
-
-    private final IEptStationService iEptStationService;
-
-    private final IEptTemplateService iEptTemplateService;
-
-    private final IModuleService iModuleService;
 
     private final TokenService tokenService;
 
@@ -299,18 +286,7 @@ public class EptPriceTagController {
     @SuccessHandle
     @PostMapping("preview")
     public Object preview(@RequestBody JSONObject jo) {
-        Long id = jo.getLong("templateId");
-        if (id == null) {
-            throw new CustomI18nException("form.input.key.empty");
-        }
-
-        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
-        if (subs == null) {
-            throw new CustomI18nException("request.param.invalid");
-        }
-
-        Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
-        return iModuleService.multi(subs, map, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        return iEptPriceTagService.preview(jo);
     }
 
     /**
@@ -368,27 +344,7 @@ public class EptPriceTagController {
     @ApiOperation("价签批量绑定模板下载")
     @GetMapping("xlsx")
     public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp) {
-        SysUser sysUser = tokenService.getLoginUser(request).getUser();
-        try (OutputStream out = resp.getOutputStream()) {
-            final Locale locale = tokenService.getBrowseLocale();
-            String name = MessageUtils.message("tag.batch.bind.file", locale);
-            String[] templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
-            String[] stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
-            // 表头
-            List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
-            Map<Integer, String[]> map = new HashMap<>();
-            map.put(2, templates);
-            map.put(4, stations);
-            byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
-
-            resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
-            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
-            out.write(bytes);
-            out.flush();
-        } catch (IOException e) {
-            throw new CustomI18nException("poi.sheet.write.err", e);
-        }
+        iEptPriceTagService.boundTemplate(request, resp);
     }
 
     /**
@@ -397,7 +353,7 @@ public class EptPriceTagController {
     @SuccessHandle(false)
     @PostMapping("xlsx")
     public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
-        int i = iEptPriceTagService.multiBound(file.getBytes(), file.getOriginalFilename());
+        int i = iEptPriceTagService.multi(file.getBytes(), file.getOriginalFilename());
         return MessageUtils.message("tag.batch.bind.success", i);
     }
 

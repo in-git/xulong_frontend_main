@@ -85,27 +85,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (!"0".equals(vo.getMajor())) {
             vo.setRef(null);
         }
-        /*if ("0".equals(vo.getMajor()) && templateList != null && !templateList.isEmpty()) {
-            vo.setRef(objects);
-            List<EptTemplateRef> refs = templateList.stream().filter(t -> StringUtils.isNotBlank(t.get("param"))).filter(t -> StringUtils.isNotBlank(t.get("template")) && StrUtils.isInteger(t.get("template"))).map(t -> {
-                EptTemplateRef ref = new EptTemplateRef();
-                ref.setTemplateId(vo.getTemplateId());
-                ref.setTemplateRefName(t.get("param"));
-                ref.setTemplateRefId(Long.valueOf(t.get("template")));
-                return ref;
-            }).collect(Collectors.toList());
-            // 清除旧关联
-            refMapper.delete(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, vo.getTemplateId()));
-            for (EptTemplateRef ref : refs) {
-                if (refMapper.insert(ref) == 0) {
-                    throw new CustomI18nException("sql.execute.err");
-                }
-            }
-        } else {
-            vo.setRef(null);
-            // 清除旧关联
-            refMapper.delete(new LambdaQueryWrapper<EptTemplateRef>().eq(EptTemplateRef::getTemplateId, vo.getTemplateId()));
-        }*/
         return IEptTemplateService.super.editVo(vo, tClass);
     }
 

@@ -1,5 +1,6 @@
 package com.vanvov.modules.priceTag.service.impl;
 
+import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
@@ -18,6 +19,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
@@ -44,11 +46,18 @@ import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.Function;
@@ -124,6 +133,61 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         vo.setTagColor(TargetColor.findColor(r.getColor()));
 
         return IEptPriceTagService.super.addVo(vo, eptPriceTagClass);
+    }
+
+    @Override
+    public String preview(JSONObject jo) {
+        Long id = jo.getLong("templateId");
+        if (id == null) {
+            String tagCode = jo.getString("tagCode");
+            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptPriceTag::getResolutionId, EptPriceTag::getTemplateId).eq(EptPriceTag::getTagCode, tagCode);
+            EptPriceTag tag = baseMapper.selectOne(wrapper);
+
+            if (tag == null || (tag.getTemplateId() == null && tag.getResolutionId() == null)) {
+                throw new CustomI18nException("request.param.invalid");
+            }
+            // 已绑定的模版
+            if (tag.getTemplateId() != null) {
+                id = tag.getTemplateId();
+            } else {
+                List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, tag.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, tag.getDeptId()));
+                id = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
+            }
+        }
+
+        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
+        if (subs == null) {
+            throw new CustomI18nException("request.param.invalid");
+        }
+
+        Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
+        return iModuleService.multi(subs, map, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+    }
+
+    @Override
+    public void boundTemplate(HttpServletRequest request, HttpServletResponse resp) {
+        try (OutputStream out = resp.getOutputStream()) {
+            SysUser sysUser = tokenService.getLoginUser(request).getUser();
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("tag.batch.bind.file", locale);
+            String[] templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+            String[] stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
+            // 表头
+            List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
+            Map<Integer, String[]> map = new HashMap<>();
+            map.put(2, templates);
+            map.put(4, stations);
+            byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
+
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("poi.sheet.write.err", e);
+        }
     }
 
     /**
@@ -247,7 +311,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param bytes 字节流
      */
     @Override
-    public int multiBound(byte[] bytes, String file) {
+    public int multi(byte[] bytes, String file) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
         final Locale locale = tokenService.getBrowseLocale();
@@ -256,16 +320,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         final Map<String, Long> mTemplate = new HashMap<>();
         // 模版屏数
         final Map<Long, String> mAlias = new HashMap<>();
-
+        // 模版ID
+        Long[] templateIds = list.stream().map(EptPriceTagVo::getTemplateId).distinct().toArray(Long[]::new);
+        // 模版名称
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
-        if (templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId).eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)).list();
+        if (templateIds.length > 0 || templates.length > 0) {
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery()
+                    .select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
+                    .eq(EptTemplate::getMajor, "0")
+                    .eq(EptTemplate::getDeptId, deptId)
+                    .and(wr -> wr.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0])
+                            .in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))
+                    .or()
+                    .eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0])
+                    .in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds))
+                    .list();
             Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
             // 所有模版屏数
             mAlias.putAll(eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> StrUtils.isBlank(t.getAlias()) ? "a" : t.getAlias(), (v1, v2) -> v1)));
         }
+
         // 当前门店可用模版ID
         LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).last("or dept_id = (select parent_id from ept_store where id = " + deptId + ")");

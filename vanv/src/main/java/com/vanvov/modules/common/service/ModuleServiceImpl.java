@@ -583,7 +583,10 @@ public class ModuleServiceImpl implements IModuleService {
             if (obj.containsKey(key) && !"0".equals(type)) {
                 // 值
                 Object value = obj.get(entry.getKey());
-
+                if (value == null) {
+                    obj.put(key, "");
+                    continue;
+                }
                 Map<String, String> tMap = fields.get(key);
                 BigDecimal mValue = new BigDecimal(value.toString());
                 BigDecimal tValue = ("0".equals(tMap.get("type")) ? mValue.multiply(new BigDecimal(tMap.get("value"))) : mValue.subtract(new BigDecimal(tMap.get("value")))).setScale(2, RoundingMode.UP);
@@ -650,7 +653,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     EptGoods refGoods = goodsMapper.selectById(id);
                     // 根据策略切换模版
-                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : subs;
+                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : tSubs;
                     // 渲染分屏
                     if (refSubs == null) continue;
                     // 单面绘制
@@ -785,24 +788,21 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef)
-                .ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
+        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
 
         // 商品更新触发下发
         if (configure.isProduct()) {
-            Set<Long> collected = Arrays.stream(val).map(t -> (Long) t).collect(Collectors.toSet());
+            Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
             configure.setSets(collected);
 
-            if (val.length == 1) {
-                wrapper.and(wr -> wr.eq(column, val[0]).or().apply("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY({0}))", "" + val[0]));
-            } else {
-                wrapper.and(wr -> {
-                    wr.in(column, val);
-                    for (Long id : collected) {
-                        wr.or().apply("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY({0}))", "" + id);
-                    }
-                });
+            StringBuilder builder = new StringBuilder();
+            for (Long id : collected) {
+                if (builder.length() > 0) {
+                    builder.append(" OR ");
+                }
+                builder.append("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY('").append(id).append("'))");
             }
+            wrapper.and(wr -> wr.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).or().apply(builder.toString()));
         } else {
             wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val);
         }

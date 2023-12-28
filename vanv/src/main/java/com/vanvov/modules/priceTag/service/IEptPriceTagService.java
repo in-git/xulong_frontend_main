@@ -1,5 +1,6 @@
 package com.vanvov.modules.priceTag.service;
 
+import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
@@ -7,6 +8,8 @@ import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import org.apache.commons.lang3.StringUtils;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -39,6 +42,18 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     default boolean upgraded(String version, String target) {
         return StringUtils.isBlank(target) || (target.equals(version));
     }
+
+    /**
+     * 预览
+     *
+     * @param jo 预览参数
+     */
+    String preview(JSONObject jo);
+
+    /**
+     * 批量板顶模版下载
+     */
+    void boundTemplate(HttpServletRequest request, HttpServletResponse resp);
 
     /**
      * 绑定与下发
@@ -79,7 +94,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param bytes 字节流
      */
-    int multiBound(byte[] bytes, String file) throws IOException;
+    int multi(byte[] bytes, String file) throws IOException;
 
     /**
      * 入库
