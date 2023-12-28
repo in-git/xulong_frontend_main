@@ -629,6 +629,9 @@ public class ModuleServiceImpl implements IModuleService {
                 return key;
             }));
 
+            // 商品/定时触发下发集合
+            Set<Long> sets = configure.getSets();
+
             collected.entrySet().parallelStream().forEach(t -> {
                 BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
                 Graphics2D g2d = image.createGraphics();
@@ -647,16 +650,15 @@ public class ModuleServiceImpl implements IModuleService {
                     final String alias = tSubs.getAlias();
                     // 转换
                     Long id = tMap.get(alias);
-                    Set<Long> sets = configure.getSets();
                     if (defId == null && sets != null && sets.contains(id)) {
                         defId = id;
                     }
                     EptGoods refGoods = goodsMapper.selectById(id);
                     // 根据策略切换模版
-                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : tSubs;
+                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : CglibBeanCopierUtils.copyProperties(tSubs, EptTemplateSubs.class);
                     // 渲染分屏
                     if (refSubs == null) continue;
-                    // 单面绘制
+                    // 绘制单屏
                     List<EptAttribute> attributes = refSubs.getAttributes().stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
                     // 有效组件分成动态静态两部分
                     Map<String, List<EptAttribute>> mAttr = attributes.stream().filter(t1 -> StrUtils.isNotBlank(t1.getType())).filter(EptAttribute::isShow).peek(t1 -> t1.setKeep(t1.isKeep() && mode)).collect(Collectors.groupingBy(t1 -> t1.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
@@ -756,6 +758,8 @@ public class ModuleServiceImpl implements IModuleService {
                     t1.setImgSrc(imgSrc);
                     // 移除模版更新
                     t1.setTemplateId(null);
+                    // 移除商品更新
+                    t1.setGoodsId(null);
 
                     if (mode) {
                         StringBuilder builder = new StringBuilder();
@@ -788,26 +792,14 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("Missing bound product ID or template ID.");
             return;
         }
-
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getTemplateId, EptPriceTag::getStationId, EptPriceTag::getGoodsId, EptPriceTag::getDeptId, EptPriceTag::getResolutionId, EptPriceTag::getNLast, EptPriceTag::getRef).ne(EptPriceTag::getTemplateId, 0).isNotNull(EptPriceTag::getTemplateId);
-
-        // 商品更新触发下发
-        if (configure.isProduct()) {
-            Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
-            configure.setSets(collected);
-
-            StringBuilder builder = new StringBuilder();
-            for (Long id : collected) {
-                if (builder.length() > 0) {
-                    builder.append(" OR ");
-                }
-                builder.append("JSON_CONTAINS(`ref`->>'$[*].value',JSON_ARRAY('").append(id).append("'))");
-            }
-            wrapper.and(wr -> wr.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).or().apply(builder.toString()));
-        } else {
-            wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val);
-        }
+        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val)
+                // 非模板市场模版
+                .ne(EptPriceTag::getTemplateId, 0)
+                // 模版ID不能为NULL
+                .isNotNull(EptPriceTag::getTemplateId)
+                // JSON交集
+                .or().apply(configure.isProduct(), "JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
@@ -815,7 +807,11 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("No associated tags found.");
             return;
         }
-
+        // 触发下发商品集合
+        if (configure.isProduct()) {
+            Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
+            configure.setSets(collected);
+        }
         // 延迟500ms执行
         executorService.schedule(() -> {
             // 使用绑定、自动切换模版

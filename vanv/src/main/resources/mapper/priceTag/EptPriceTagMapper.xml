@@ -69,7 +69,17 @@
                                         or bar_code = #{ew.keyword}
                                     </if>
                                 </where>
-                                )
+                                )<!--or JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY(select GROUP_CONCAT(goods_id)
+                                from ept_goods
+                                <where>
+                                    <if test="ew.mType.contains('0'.toString())">
+                                        instr(goods_name,#{ew.keyword}) > 0
+                                    </if>
+                                    <if test="ew.mType.contains('5'.toString())">
+                                        or bar_code = #{ew.keyword}
+                                    </if>
+                                </where>
+                                ))-->
                             </if>
                             <!-- 模版名称 -->
                             <if test="ew.mType.contains('1'.toString())">

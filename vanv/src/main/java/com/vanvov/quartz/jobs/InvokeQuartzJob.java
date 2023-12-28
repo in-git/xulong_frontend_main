@@ -51,9 +51,6 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
 
     @Override
     protected void doComplete(JobExecutionContext context, long timestamp, Exception... exceptions) {
-        if (exceptions != null && exceptions.length > 0) {
-            log.debug("QuartJob error ", exceptions[0]);
-        }
         Object o = getObject(context);
         if (o == null) return;
         // 解析待执行的方法
