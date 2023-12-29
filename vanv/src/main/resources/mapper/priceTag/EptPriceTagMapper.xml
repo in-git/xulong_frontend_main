@@ -72,7 +72,7 @@
                                     <foreach item="item" index="index" collection="ew.params.products" open="("
                                              separator=","
                                              close=")">
-                                        concat('"',#{item},'"')
+                                        #{item}
                                     </foreach>)
                                 </if>
                             </if>

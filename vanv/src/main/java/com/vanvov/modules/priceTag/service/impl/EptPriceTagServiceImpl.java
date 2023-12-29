@@ -93,7 +93,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             wrapper.select(EptGoods::getGoodsId).eq(mType.contains("5"), EptGoods::getBarCode, vo.getKeyword()).or().apply(mType.contains("0"), "instr(goods_name,{0}) > 0", vo.getKeyword());
 
             List<EptGoods> goods = iEptGoodsService.list(wrapper);
-            Long[] product = goods.stream().map(EptGoods::getGoodsId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
+            String[] product = goods.stream().map(EptGoods::getGoodsId).filter(Objects::nonNull).distinct().map(String::valueOf).toArray(String[]::new);
             Map<String, Object> params = vo.getParams();
             params.put("products", product);
             vo.setParams(params);
@@ -125,7 +125,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @GenParamValue(children = true)
     @Override
     public List<EptPriceTagVo> mList(EptPriceTagVo vo) {
-        if (vo == null) new EptPriceTagVo();
+        if (vo == null) {
+            vo = new EptPriceTagVo();
+        }
         invokeGoods(vo);
         List<EptPriceTagVo> list = baseMapper.mListPage(vo);
         return list == null ? new ArrayList<>() : list;
@@ -421,7 +423,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 if (string == null || string.isEmpty()) {
                     LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
                     queryWrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, mTemplateId);
-                    string = iEptTemplateService.getOneOpt(queryWrapper).map(EptTemplate::getAlias).orElse(null);
+                    string = iEptTemplateService.getOneOpt(queryWrapper).map(t1 -> StrUtils.isBlank(t1.getAlias()) ? "a" : t1.getAlias()).orElse(null);
                 }
                 if (string != null && !string.isEmpty()) {
                     String[] strings = string.split(",");
@@ -440,7 +442,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         object.put("value", goodsId == null ? null : "" + goodsId);
                         ref.add(object);
                     }
-                    log.info("==> {}", ref);
                     wrapper.set(EptPriceTag::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty));
                 }
             } else {
