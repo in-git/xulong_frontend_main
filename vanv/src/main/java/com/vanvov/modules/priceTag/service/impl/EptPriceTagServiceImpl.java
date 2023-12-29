@@ -344,7 +344,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 模版名称
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templateIds.length > 0 || templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))).or().eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds)).list();
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
+                    .eq(EptTemplate::getMajor, "0")
+                    .eq(EptTemplate::getDeptId, deptId)
+                    .and(wr -> wr.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))
+                    .or().eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds))
+                    .list();
             Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
@@ -411,8 +416,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             // 多商品绑定
             if (templateId != null || mTagsTemplate.containsKey(t.getTagCode())) {
                 // 通过ID查询模版屏数
-                String string = mAlias.get(templateId != null ? templateId : mTagsTemplate.get(t.getTagCode()));
-                if (StrUtils.isNotBlank(string)) {
+                Long mTemplateId = mTagsTemplate.get(t.getTagCode());
+                String string = mAlias.get(templateId != null ? templateId : mTemplateId);
+                if (string == null || string.isEmpty()) {
+                    LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
+                    queryWrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, mTemplateId);
+                    string = iEptTemplateService.getOneOpt(queryWrapper).map(EptTemplate::getAlias).orElse(null);
+                }
+                if (string != null && !string.isEmpty()) {
                     String[] strings = string.split(",");
                     String[] barcode = t.getBarcode() == null ? new String[0] : t.getBarcode().split(",");
 
@@ -429,6 +440,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         object.put("value", goodsId == null ? null : "" + goodsId);
                         ref.add(object);
                     }
+                    log.info("==> {}", ref);
                     wrapper.set(EptPriceTag::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty));
                 }
             } else {
