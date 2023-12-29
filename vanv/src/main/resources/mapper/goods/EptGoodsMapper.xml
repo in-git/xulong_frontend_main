@@ -100,7 +100,7 @@
                                 <!-- 所有 -->
                                 <otherwise>
                                     (dept_id = #{ew.deptId}
-                                    <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
+                                    <if test="ew.params.children != null and ew.params.children.length &gt; 0">
                                         or dept_id in
                                         <foreach item="item" index="index" collection="ew.params.children" open="("
                                                  separator=","

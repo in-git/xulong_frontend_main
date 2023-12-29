@@ -58,28 +58,23 @@
                         and (
                         <trim prefixOverrides="or">
                             <!-- 商品名称 -->
-                            <if test="ew.mType.contains('0'.toString()) or ew.mType.contains('5'.toString())">
-                                or goods_id in(select goods_id
-                                from ept_goods
-                                <where>
-                                    <if test="ew.mType.contains('0'.toString())">
-                                        instr(goods_name,#{ew.keyword}) > 0
-                                    </if>
-                                    <if test="ew.mType.contains('5'.toString())">
-                                        or bar_code = #{ew.keyword}
-                                    </if>
-                                </where>
-                                )<!--or JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY(select GROUP_CONCAT(goods_id)
-                                from ept_goods
-                                <where>
-                                    <if test="ew.mType.contains('0'.toString())">
-                                        instr(goods_name,#{ew.keyword}) > 0
-                                    </if>
-                                    <if test="ew.mType.contains('5'.toString())">
-                                        or bar_code = #{ew.keyword}
-                                    </if>
-                                </where>
-                                ))-->
+                            <if test="ew.params.products.length &gt; 0">
+                                <if test="ew.mType.contains('0'.toString())">
+                                    or goods_id in
+                                    <foreach item="item" index="index" collection="ew.params.products" open="("
+                                             separator=","
+                                             close=")">
+                                        #{item}
+                                    </foreach>
+                                </if>
+                                <if test="ew.mType.contains('5'.toString())">
+                                    or JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY
+                                    <foreach item="item" index="index" collection="ew.params.products" open="("
+                                             separator=","
+                                             close=")">
+                                        concat('"',#{item},'"')
+                                    </foreach>)
+                                </if>
                             </if>
                             <!-- 模版名称 -->
                             <if test="ew.mType.contains('1'.toString())">
