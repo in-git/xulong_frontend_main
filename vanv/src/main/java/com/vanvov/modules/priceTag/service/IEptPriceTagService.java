@@ -63,6 +63,13 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     void bound(EptPriceTagVo vo);
 
     /**
+     * 解除绑定
+     *
+     * @param vo 价签
+     */
+    void unbound(EptPriceTagVo vo);
+
+    /**
      * @param to           转入门店
      * @param serializable 转入标签
      */

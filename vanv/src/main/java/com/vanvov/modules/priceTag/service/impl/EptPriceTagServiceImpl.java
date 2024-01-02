@@ -270,6 +270,30 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tagId);
     }
 
+    @GenParamValue
+    @Override
+    public void unbound(EptPriceTagVo vo) {
+        EptPriceTag priceTag = baseMapper.selectOne(new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTagCode, vo.getTagCode()));
+        if (priceTag == null) {
+            throw new CustomI18nException("tag.unknown.id", vo.getTagCode());
+        }
+
+        if (!Objects.equals(vo.getDeptId(), priceTag.getDeptId())) {
+            throw new CustomI18nException("sys.no.permission", vo.getTagCode());
+        }
+
+        LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(EptPriceTag::getGoodsId, null)
+                .set(EptPriceTag::getTemplateId, null)
+                .set(EptPriceTag::getStationId, null)
+                .set(EptPriceTag::getRef, null)
+                .eq(EptPriceTag::getTagId, priceTag.getTagId());
+
+        if (baseMapper.update(wrapper) == 0) {
+            throw new CustomI18nException();
+        }
+    }
+
     /**
      * @param to           目标
      * @param serializable 数据
@@ -346,12 +370,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 模版名称
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templateIds.length > 0 || templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
-                    .eq(EptTemplate::getMajor, "0")
-                    .eq(EptTemplate::getDeptId, deptId)
-                    .and(wr -> wr.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))
-                    .or().eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds))
-                    .list();
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))).or().eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds)).list();
             Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);

@@ -368,6 +368,15 @@ public class EptPriceTagController {
         return "SUCCESS";
     }
 
+    @SuccessHandle(false)
+    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
+    @PostMapping("unbound")
+    public Object unbound(@RequestBody EptPriceTagVo vo) {
+        iEptPriceTagService.unbound(vo);
+        return "SUCCESS";
+    }
+
+
     @ApiOperation("价签电量提醒")
     @SuccessHandle
     @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
