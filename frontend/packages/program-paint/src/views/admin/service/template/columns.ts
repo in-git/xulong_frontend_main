@@ -68,7 +68,7 @@ export const columns: Array<TableColumnData> = [
   {
     title: '操作',
     dataIndex: 'optional',
-    width: 320,
+    width: 280,
   },
 ];
 

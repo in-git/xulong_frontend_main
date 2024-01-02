@@ -28,6 +28,7 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
+        :loading="loading"
         :bordered="false"
         size="medium"
         :columns="watchColumn"
@@ -155,6 +156,7 @@
   const tc = translate('公共模块');
 
   const selectedKeys = ref([]);
+  const loading = ref(true);
   const { rowSelection, comTableConfig } = useTableConfig(columns);
   const tableData = ref([] as Array<Field>);
 
@@ -172,9 +174,11 @@
   });
 
   function getList() {
+    loading.value = true;
     listField(query.value).then((res) => {
       tableData.value = res.rows;
       query.value.total = res.total;
+      loading.value = false;
     });
   }
   onMounted(() => {

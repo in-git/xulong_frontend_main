@@ -6,6 +6,9 @@
           <a-button type="primary" @click="openModal">
             {{ tc['新增'] }}
           </a-button>
+          <a-button @click="getList">
+            {{ tc['刷新'] }}
+          </a-button>
           <div class="flex align-center">
             <a-select
               v-model="query.scope"
@@ -26,6 +29,7 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
+        :loading="loading"
         page-position="bottom"
         :bordered="false"
         size="small"
@@ -83,7 +87,7 @@
               :data="newStationList"
             >
               <template #option="{ record }">
-                <a-button  @click="selectNewStation(record)">
+                <a-button @click="selectNewStation(record)">
                   <IconCheck />
                 </a-button>
               </template>
@@ -200,6 +204,7 @@
   const IPData = ['192.168.0.164'];
   const MacData = ['46:90:52:5D:32:1E'];
   const newStationList = ref<Array<NewStation>>();
+  const loading = ref(true);
 
   const queryObject = {
     pageNum: 1,
@@ -230,18 +235,25 @@
     uri: null,
     id: '',
   });
-  function getList() {
-    listStation({
-      pageNum: query.value.pageNum,
-      pageSize: query.value.pageSize,
-      orderByColumn: 'create_time',
-      isAsc: 'desc',
-      scope: query.value.scope,
-    }).then((res) => {
-      tableData.value = res.rows;
-      query.value.total = res.total;
-    });
-  }
+  const getList = async () => {
+    loading.value = true;
+    console.log('==');
+
+    try {
+      const { rows, total } = await listStation({
+        pageNum: query.value.pageNum,
+        pageSize: query.value.pageSize,
+        orderByColumn: 'create_time',
+        isAsc: 'desc',
+        scope: query.value.scope,
+      });
+      tableData.value = rows;
+      query.value.total = total;
+      loading.value = false;
+    } catch (error) {
+      loading.value = false;
+    }
+  };
   /**
    * 注释:编辑模块
    *

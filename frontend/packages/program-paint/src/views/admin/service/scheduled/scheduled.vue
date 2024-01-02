@@ -100,6 +100,7 @@
   const t = translate('定时任务');
   const tc = translate('公共模块');
   const selectedKeys = ref<string[]>([]);
+  const loading = ref(true);
 
   const query = ref<IQueryParams>({
     name: '',
@@ -110,12 +111,13 @@
     isAsc: 'desc',
   });
 
-  function getList() {
-    jobsList(query.value).then((res) => {
-      tableData.value = res.rows;
-      query.value.total = res.total;
-    });
-  }
+  const getList = async () => {
+    loading.value = true;
+    const { rows, total } = await jobsList(query.value);
+    tableData.value = rows;
+    query.value.total = total;
+    loading.value = false;
+  };
   bus.on(() => {
     getList();
   });

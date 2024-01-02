@@ -6,6 +6,9 @@
           <a-button type="primary" @click="draw()">
             {{ t['新增'] }}
           </a-button>
+          <a-button @click="getList">
+            {{ tc['刷新'] }}
+          </a-button>
         </div>
         <div class="flex">
           <div class="flex gc-4">
@@ -41,6 +44,7 @@
         page-position="bottom"
         :columns="watchColumn"
         :data="tableData"
+        :loading="loading"
         :scroll="{ y: '720px', x: '100%' }"
         :row-selection="{
           type: 'checkbox',
@@ -76,19 +80,22 @@
           />
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
-            <a-link
-              v-if="record.share === '1'"
-              @click="copy(record.templateId)"
-            >
-              <IconCopy />
-            </a-link>
+          <div class="flex gc-4 w-100 align-center">
+            <template v-if="record.share === '1'">
+              <a-link @click="copy(record.templateId)">
+                {{ t['复制'] }}
+              </a-link>
+              <a-divider direction="vertical" />
+            </template>
+
             <a-link @click="draw(record)">
               {{ t['绘制'] }}
             </a-link>
+            <a-divider direction="vertical" />
             <a-link @click="editTemplate(record)">
-              <IconEdit /> {{ tc['编辑'] }}
+              {{ tc['编辑'] }}
             </a-link>
+            <a-divider direction="vertical" />
             <InDelete @ok="delSelectItems(record.templateId)">
               <IconDelete />
             </InDelete>
@@ -283,6 +290,7 @@
   const t = translate('模板模块');
   const tc = translate('公共模块');
   const ts = translate('商品信息');
+  const loading = ref(true);
   const queryObject: IQueryParams = {
     pageSize: 20,
     pageNum: 1,
@@ -321,8 +329,10 @@
   };
 
   const getList = () => {
+    loading.value = true;
     listTemplate(query.value).then((res) => {
       query.value.total = res.total;
+      loading.value = false;
       tableData.value = res.rows.map((e) => {
         e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
         if (!e.templateList) {
@@ -435,6 +445,7 @@
   const copy = async (id: string) => {
     newTemplate.value.id = id;
     newTemplate.value.show = true;
+    getList();
   };
 
   const submit = async () => {
@@ -444,6 +455,7 @@
     });
     getResult(result.code, result.msg);
     resetForm();
+    getList();
     newTemplate.value.id = '';
     newTemplate.value.show = false;
   };

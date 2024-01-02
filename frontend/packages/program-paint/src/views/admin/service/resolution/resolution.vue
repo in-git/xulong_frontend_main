@@ -224,6 +224,7 @@
     isAsc: 'asc',
   });
   function getList() {
+    loading.value = true;
     listResolution({
       pageNum: query.value.pageNum,
       pageSize: query.value.pageSize,
