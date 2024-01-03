@@ -59,7 +59,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if (userId == null) return func.apply(Stream.empty());
 
         List<SysUserRole> roles = userRoleMapper.selectList(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, userId));
-        if (roles.size() == 0) return func.apply(Stream.empty());
+        if (roles.isEmpty()) return func.apply(Stream.empty());
 
         Long[] roleIds = roles.stream().map(SysUserRole::getRoleId).distinct().toArray(Long[]::new);
         LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<>();
@@ -118,7 +118,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         role.setCreateBy(SecurityUtils.getUsername());
         if (!addVo(role, SysRole.class)) throw new CustomI18nException();
 
-        System.out.println(resetRoleMenu(role.getRoleId(), null));
+        System.out.println(resetRoleMenu(role.getRoleId(), role.getMenuIds()));
     }
 
     /**
@@ -144,7 +144,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         Set<Long> list = Arrays.stream(Optional.ofNullable(role.getMenuIds()).orElse(new Long[0])).filter(Objects::nonNull).collect(Collectors.toSet());
         // 删除
         Set<Long> delete = menus.stream().filter(t -> !list.contains(t)).collect(Collectors.toSet());
-        if (delete.size() > 0) {
+        if (!delete.isEmpty()) {
             roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, roleId).in(SysRoleMenu::getMenuId, delete));
         }
         // 新增
