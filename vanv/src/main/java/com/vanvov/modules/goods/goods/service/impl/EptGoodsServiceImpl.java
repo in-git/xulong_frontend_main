@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
@@ -21,6 +22,7 @@ import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
 import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
@@ -154,7 +156,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             return vo;
         });
         goods.setExpands(stream.collect(Collectors.toList()));
-
+        String photo = obj.getGoodsPhoto();
+        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
+            goods.setGoodsPhoto(null);
+        } else {
+            goods.setGoodsPhoto(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
+        }
         return goods;
     }
 

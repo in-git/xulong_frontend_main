@@ -1,7 +1,6 @@
 package com.vanvov.modules.goods.goods.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
@@ -15,7 +14,6 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -193,12 +191,6 @@ public class EptGoodsController {
         EptGoods obj = iEptGoodsService.getById(goodsId);
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", goodsId);
-        }
-        String photo = obj.getGoodsPhoto();
-        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
-            obj.setGoodsPhoto(null);
-        } else {
-            obj.setGoodsPhoto(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         }
         return iEptGoodsService.getGoods(obj);
     }
