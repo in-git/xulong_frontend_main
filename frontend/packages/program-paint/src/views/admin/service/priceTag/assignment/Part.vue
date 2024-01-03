@@ -14,7 +14,7 @@
             class="flex align-center gc-6"
           >
             <img :src="devicePng" width="20" />
-            <div> {{ item }} </div>
+            <div> {{ item.slice(10, 18) }} </div>
           </li>
         </ul>
         <div v-else class="text-center text-999 empty">
