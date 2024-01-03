@@ -14,7 +14,7 @@
             class="flex align-center gc-6"
           >
             <img :src="devicePng" width="20" />
-            <div> {{ item.slice(10, -1) }} </div>
+            <div> {{ item }} </div>
           </li>
         </ul>
         <div v-else class="text-center text-999 empty">
@@ -60,16 +60,16 @@
 </template>
 
 <script setup lang="ts">
-  import devicePng from '@/assets/image/device.png';
-  import { computed, ref, onMounted } from 'vue';
-  import { listStore, options } from '@/api/service/store/store';
-  import arrowPng from '@/assets/image/arrow-double-right.png';
   import { transportPart } from '@/api/service/priceTag/priceTag';
+  import { options } from '@/api/service/store/store';
+  import arrowPng from '@/assets/image/arrow-double-right.png';
+  import devicePng from '@/assets/image/device.png';
+  import translate from '@/hook/useTranslate';
   import { getResult } from '@/utils/form';
   import { SelectOptionData } from '@arco-design/web-vue';
-  import translate from '@/hook/useTranslate';
-  import { selectedKeys, tableData } from '../form';
+  import { computed, onMounted, ref } from 'vue';
   import { selectKeys } from '../../goods/category/category';
+  import { selectedKeys, tableData } from '../form';
 
   const t = translate('价签管理');
   const tc = translate('公共模块');

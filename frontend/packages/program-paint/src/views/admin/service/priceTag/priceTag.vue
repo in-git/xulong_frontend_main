@@ -51,7 +51,7 @@
         </div>
 
         <div>
-          <a-link @click="showAssigment = true">{{ t['分配'] }}</a-link>
+          <a-link @click="showAssignment = true">{{ t['分配'] }}</a-link>
         </div>
       </div>
     </a-card>
@@ -347,55 +347,53 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
-  <AssigmentVue></AssigmentVue>
+  <AssignmentVue></AssignmentVue>
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref, onUnmounted, watch } from 'vue';
-  import { Tag } from '@/api/service/priceTag/types';
+  import { queryResolution } from '@/api/service/device/device';
   import {
-    listPriceTag,
-    delPriceTag,
-    updatePriceTag,
     addPriceTag,
     downloadFile,
+    listPriceTag,
     manifestFile,
     relations,
+    updatePriceTag,
   } from '@/api/service/priceTag/priceTag';
-  import { Message, SelectOption, TableColumnData } from '@arco-design/web-vue';
-  import translate from '@/hook/useTranslate';
-  import { queryResolution } from '@/api/service/device/device';
+  import { Tag } from '@/api/service/priceTag/types';
   import { queryStation } from '@/api/service/station/station';
-  import { getResult } from '@/utils/form';
   import { deviceColorList, scopeOptions } from '@/data/system/selection';
   import { getBindMode, isOnline } from '@/data/system/status';
+  import translate from '@/hook/useTranslate';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { camelToUnderline } from '@/utils/reg';
-  import { copyText, importAssets } from '@/utils/utils';
   import { getTagTableConfig } from '@/store/modules/form/form.utils';
   import { getUserInfo } from '@/store/modules/user/utils';
-  import AssigmentVue from './assignment/Assignment.vue';
-  import Upgrade from './upgrade.vue';
+  import { getResult } from '@/utils/form';
+  import { camelToUnderline } from '@/utils/reg';
+  import { copyText, importAssets } from '@/utils/utils';
+  import { SelectOption, TableColumnData } from '@arco-design/web-vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+  import GlobalSearch from '../../components/GlobalSearch.vue';
+  import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
+  import { getColumns } from '../../utils/form';
+  import Device from '../device/device.vue';
   import Dispatch from '../device/dispatch.vue';
   import { goodsList, showDispatch } from '../device/form';
-  import Device from '../device/device.vue';
-  import { getColumns } from '../../utils/form';
-  import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
-  import GlobalSearch from '../../components/GlobalSearch.vue';
-  import { columns } from './columns';
   import HistoryVue from '../sendqueue/details/details.vue';
-  import InDelete from '../../components/InDelete.vue';
+  import AssignmentVue from './assignment/Assignment.vue';
+  import { columns } from './columns';
   import {
     form,
     resetForm,
-    transferColumns,
-    showAssigment,
     selectedKeys,
-    tableData,
+    showAssignment,
     showForm,
     stationList,
+    tableData,
+    transferColumns,
   } from './form';
   import { conditionOptions } from './options';
+  import Upgrade from './upgrade.vue';
 
   const queryObject = {
     pageNum: 1,

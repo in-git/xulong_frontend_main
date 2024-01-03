@@ -1,8 +1,8 @@
 import { Tag } from '@/api/service/priceTag/types';
 import translate from '@/hook/useTranslate';
+import { SelectOption } from '@arco-design/web-vue';
 import { TransferItem } from '@arco-design/web-vue/es/transfer/interface';
 import { computed, ref } from 'vue';
-import { SelectOption, TableData } from '@arco-design/web-vue';
 import { columns } from './columns';
 
 const t = translate('价签管理');
@@ -42,7 +42,7 @@ const formData: Tag = {
   vlast: 0,
   location: '',
   alias: 'a',
-  goodsList: []
+  goodsList: [],
 };
 export const form = ref(formData);
 export const resetForm = () => {
@@ -80,7 +80,7 @@ export const transferColumns = computed((): TransferItem[] => {
   });
 });
 
-export const showAssigment = ref(false);
+export const showAssignment = ref(false);
 export const selectedKeys = ref<string[]>([]);
 export const tableData = ref([] as Array<Tag>);
 export const stationList = ref<Array<SelectOption>>([]);

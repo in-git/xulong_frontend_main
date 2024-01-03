@@ -5,7 +5,7 @@
       <a-button
         type="primary"
         :disabled="!targetId || !sourceId"
-        @click="comfirm"
+        @click="confirm"
         >{{ tc['确定'] }}
       </a-button>
     </div>
@@ -73,7 +73,7 @@
     const { data } = await options();
     storeList.value = data;
   };
-  const comfirm = async () => {
+  const confirm = async () => {
     const result = await transportAll(
       targetId.value || '',
       sourceId.value || ''
