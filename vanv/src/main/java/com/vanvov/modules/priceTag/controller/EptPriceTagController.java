@@ -3,6 +3,7 @@ package com.vanvov.modules.priceTag.controller;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -13,6 +14,7 @@ import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -277,6 +279,12 @@ public class EptPriceTagController {
             ref.put("value", obj.getGoodsId());
             refs.add(ref);
             obj.setRef(refs);
+        }
+        String photo = obj.getImgSrc();
+        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
+            obj.setImgSrc(null);
+        } else {
+            obj.setImgSrc(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         }
         return obj;
     }

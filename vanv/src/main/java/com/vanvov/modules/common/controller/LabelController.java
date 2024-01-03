@@ -115,7 +115,7 @@ public class LabelController {
                     // 模版数据
                     EptTemplateSubs subs = moduleService.readCacheTemplate(tag.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
                     // 处理视频
-                    List<EptAttribute> attributes = subs.getAttributes() == null ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
+                    List<EptAttribute> attributes = (subs.getAttributes() == null || subs.getAttributes().isEmpty()) ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
                     EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
                     // 背景图片名称
                     String pictureName = "";

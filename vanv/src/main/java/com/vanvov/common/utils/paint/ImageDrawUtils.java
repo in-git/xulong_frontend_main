@@ -197,7 +197,7 @@ public final class ImageDrawUtils {
 
                                 try (FFmpegFrameGrabber t = new FFmpegFrameGrabber(tFile); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, width, height, t.getAudioChannels())) {
                                     t.start();
-                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H265);
+                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
                                     recorder.setFormat(format);
                                     recorder.setFrameRate(t.getFrameRate());
                                     recorder.setVideoBitrate(Math.min(t.getVideoBitrate(), rate));
@@ -221,7 +221,7 @@ public final class ImageDrawUtils {
                                 }
                             } else {
                                 try (FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, width, height, ff.getAudioChannels())) {
-                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H265);
+                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
                                     recorder.setFormat(format);
                                     recorder.setFrameRate(ff.getFrameRate());
                                     recorder.setVideoBitrate(Math.min(ff.getVideoBitrate(), rate));
@@ -244,7 +244,7 @@ public final class ImageDrawUtils {
                                 ff.release();
                             }
                         } catch (IOException e) {
-                            log.error("READ VIDEO:", e);
+                            log.error("JAVACV:", e);
                         }
                     }, 500, TimeUnit.MILLISECONDS);
                 }
