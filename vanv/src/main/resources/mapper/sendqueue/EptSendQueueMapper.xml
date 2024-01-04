@@ -84,8 +84,7 @@
     <!-- 分批次查询 -->
     <select id="groupsList" resultType="com.vanvov.modules.sendqueue.vo.SendQueueGroup">
         select COUNT(queue_id) as total , SUM(IF(status='3',1,0)) as suc,SUM(if(status='4',1,if(status='5',1,0))) as
-        timeout , ANY_VALUE(create_time) as create_time , batch_name , ANY_VALUE(trigger_type) as trigger_type ,
-        ANY_VALUE(dept_id) as dept_id from ept_send_queue
+        timeout , MIN(create_time) AS create_time, batch_name , trigger_type, dept_id from ept_send_queue
         <where>
             <choose>
                 <when test="ew.deptId == null">
