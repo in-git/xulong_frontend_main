@@ -50,7 +50,7 @@
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>
-          <div v-else class="text-center"> {{ tc["空"] }} </div>
+          <div v-else class="text-center"> {{ tc['空'] }} </div>
         </div>
       </div>
     </div>
@@ -58,10 +58,10 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted, computed } from 'vue';
-  import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
   import { findGoodsExpandFields } from '@/api/service/goods/goods';
   import translate from '@/hook/useTranslate';
+  import { getGoodsTableConfig } from '@/store/modules/form/form.utils';
+  import { computed, onMounted, ref } from 'vue';
   import columns, { fixedFields, transferColumns } from '../columns';
   import { extendsFields, form } from '../form';
 
@@ -99,7 +99,7 @@
     });
     columns.value = columns.value.concat(fixedFields);
 
-    if (!form.value.expands.length) {
+    if (!form.value.expands) {
       form.value.expands = [];
     }
     dynamicList.value = extendsFields.value.map((e) => {

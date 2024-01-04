@@ -37,13 +37,13 @@
           <HeaderRight />
         </div>
       </a-layout-header>
-      <a-layout>
-        <a-layout-content>
-          <KeepAlive>
+      <KeepAlive>
+        <a-layout>
+          <a-layout-content>
             <router-view></router-view>
-          </KeepAlive>
-        </a-layout-content>
-      </a-layout>
+          </a-layout-content>
+        </a-layout>
+      </KeepAlive>
     </a-layout>
   </a-layout>
   <!-- 用户设置 -->
