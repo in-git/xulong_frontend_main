@@ -37,6 +37,8 @@ import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.store.domain.EptStore;
+import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -62,6 +64,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     private final IEptGoodsCategoryService iEptGoodsCategoryService;
+
+    private final EptStoreMapper storeMapper;
 
     private final IModuleService iModuleService;
 
@@ -156,12 +160,18 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             return vo;
         });
         goods.setExpands(stream.collect(Collectors.toList()));
+        // 处理图片
         String photo = obj.getGoodsPhoto();
         if (photo == null || photo.isEmpty() || "#".equals(photo)) {
             goods.setGoodsPhoto(null);
         } else {
             goods.setGoodsPhoto(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         }
+        // 写入门店名称
+        LambdaQueryWrapper<EptStore> tWrapper = new LambdaQueryWrapper<>();
+        tWrapper.select(EptStore::getStoreNo, EptStore::getStoreName).eq(EptStore::getId, goods.getDeptId());
+        EptStore one = storeMapper.selectOne(tWrapper);
+        goods.setStoreName(one == null ? null : one.getStoreName());
         return goods;
     }
 

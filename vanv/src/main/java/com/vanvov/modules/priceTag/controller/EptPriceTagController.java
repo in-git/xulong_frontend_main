@@ -261,11 +261,12 @@ public class EptPriceTagController {
      * @param tagCode 价签编码
      */
     @SuccessHandle
-    @ApiOperation("获取价签管理详细信息（根据价签编码）")
+    @ApiOperation("价签详细")
     @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
-    public Object getTagInfoByCode(@NotNull(message = "tag.code.empty") String tagCode) {
-        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).one();
+    public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "tag.code.empty") String tagCode) {
+        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
+        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).one();
         if (tag == null) {
             throw new CustomI18nException("data.queue.empty", tagCode);
         }
