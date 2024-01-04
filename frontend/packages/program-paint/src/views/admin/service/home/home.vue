@@ -32,19 +32,19 @@
 </template>
 
 <script setup lang="ts">
-  import * as echarts from 'echarts/core';
+  import { getHomePageState } from '@/api/service/home';
+  import translate from '@/hook/useTranslate';
+  import { LineChart, PieChart } from 'echarts/charts';
   import {
+    GridComponent,
+    LegendComponent,
     TitleComponent,
     TooltipComponent,
-    LegendComponent,
-    GridComponent,
   } from 'echarts/components';
-  import { UniversalTransition, LabelLayout } from 'echarts/features';
-  import { LineChart, PieChart } from 'echarts/charts';
+  import * as echarts from 'echarts/core';
+  import { LabelLayout, UniversalTransition } from 'echarts/features';
   import { CanvasRenderer } from 'echarts/renderers';
   import { onMounted, watch } from 'vue';
-  import translate from '@/hook/useTranslate';
-  import { getHomePageState } from '@/api/service/home';
   import { useRouter } from 'vue-router';
   import { deviceData, queueData, stationData, tagData } from './data';
   import {
@@ -93,21 +93,21 @@
     getHomePageState().then((res) => {
       const { tag, hz, queue, station } = res.data;
       tagData.value.series.forEach((item) => {
-        item.data[0].value = tag.offline;
-        item.data[1].value = tag.online;
+        item.data[0]!.value = tag.offline;
+        item.data[1]!.value = tag.online;
       });
       queueData.value.series.forEach((item) => {
-        item.data[2].value = queue.timeout;
-        item.data[1].value = queue.updated;
-        item.data[0].value = queue.updating;
+        item.data[2]!.value = queue.timeout;
+        item.data[1]!.value = queue.updated;
+        item.data[0]!.value = queue.updating;
       });
       deviceData.value.series.forEach((item) => {
         item.data = Object.values(hz).map((e: any) => parseInt(e, 10));
       });
       deviceData.value.xAxis.data = Object.keys(hz).map((e: any) => e);
       stationData.value.series.forEach((item) => {
-        item.data[0].value = station.offline;
-        item.data[1].value = station.online;
+        item.data[0]!.value = station.offline;
+        item.data[1]!.value = station.online;
       });
 
       echartsList.forEach((item) => {

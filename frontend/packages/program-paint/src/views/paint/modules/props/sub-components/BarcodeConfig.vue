@@ -2,7 +2,7 @@
   <div>
     <x-collapse expand :title="t['私有配置']">
       <div class="flex flex-col gr-8">
-        <a-row>
+        <a-row v-if="currentShape.type !== 'd-barcode'">
           <a-col :span="12">
             <span class="text-999 text-12">
               {{ t['文字'] }}

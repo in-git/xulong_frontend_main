@@ -70,19 +70,19 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted, computed, nextTick } from 'vue';
-  import { QueueGroup } from '@/api/service/sendqueue/types';
   import {
-    batchReissue,
-    groupsList,
-    reissueByTime,
-  } from '@/api/service/sendqueue/sendqueue';
-  import { Message } from '@arco-design/web-vue';
-  import { IQueryParams } from '@/interface/http/IAxios';
-  import translate from '@/hook/useTranslate';
-  import { groupColumns } from './column';
-  import DetailsVue from './details/details.vue';
-  import { ITime, reissueTimeList } from './sendqueue';
+batchReissue,
+groupsList,
+reissueByTime,
+} from '@/api/service/sendqueue/sendqueue';
+import { QueueGroup } from '@/api/service/sendqueue/types';
+import translate from '@/hook/useTranslate';
+import { IQueryParams } from '@/interface/http/IAxios';
+import { Message } from '@arco-design/web-vue';
+import { computed, onMounted, ref } from 'vue';
+import { groupColumns } from './column';
+import DetailsVue from './details/details.vue';
+import { ITime, reissueTimeList } from './sendqueue';
 
   const t = translate('下发队列');
   const tableData = ref<QueueGroup[]>([]);

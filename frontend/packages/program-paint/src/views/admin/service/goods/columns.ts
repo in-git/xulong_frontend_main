@@ -18,10 +18,11 @@ export const fixedFields: Array<TableColumnData> = [
   { title: '促销价', dataIndex: 'salePrice' },
   { title: '二维码', dataIndex: 'qrcodeUrl' },
   { title: '计价单位', dataIndex: 'salesUnit' },
+  { title: '等级', dataIndex: 'grade' },
+  { title: '产地', dataIndex: 'origin' },
 
   { title: '保质期', dataIndex: 'shelf_life' },
   { title: '规格', dataIndex: 'specif' },
-  { title: '商品SKU', dataIndex: 'sku' },
   { title: '库存', dataIndex: 'stock' },
   { title: '货号', dataIndex: 'item_no' },
   { title: '促销开始', dataIndex: 'promotion_begin' },

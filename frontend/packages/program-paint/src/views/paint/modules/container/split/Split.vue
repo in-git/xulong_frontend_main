@@ -8,7 +8,21 @@
         :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >
-        {{ t[aliasOptions[item.alias || 'a']] }}
+        {{ item.alias }}
+        <div class="dropdown">
+          <a-dropdown>
+            <div @click.stop="">
+              {{ t['操作'] }}
+              <IconDown />
+            </div>
+            <template #content>
+              <div style="width: 84px">
+                <a-doption>{{ t['复制'] }}</a-doption>
+                <a-doption>{{ t['粘贴'] }}</a-doption>
+              </div>
+            </template>
+          </a-dropdown>
+        </div>
       </li>
     </ul>
   </div>
@@ -16,11 +30,10 @@
 
 <script setup lang="ts">
   import { currentStage, stageConfig, updateStage } from '@/data/bus/stage';
-  import { aliasOptions } from '@/data/system/selection';
   import translate from '@/hook/useTranslate';
   import { IStage } from '@/interface/shape/IStage';
 
-  const t = translate('价签管理');
+  const t = translate('模板模块');
   const selectItem = (item: IStage) => {
     currentStage.value.subs = [];
     currentStage.value = item;
@@ -34,10 +47,9 @@
     left: 0;
     top: 0;
     z-index: 100;
-    $hh: 64px;
+    $hh: 84px;
 
     ul {
-      padding: 8px;
       display: grid;
 
       li {
@@ -46,14 +58,36 @@
         border-radius: 4px;
         background-color: #f8f8f8;
         cursor: pointer;
+        text-transform: uppercase;
+        &:hover {
+          .dropdown {
+            opacity: 1;
+          }
+        }
       }
 
       .active {
-        border: 1px solid var(--primary);
+        background: var(--primary);
+        &:hover {
+          color: white;
+        }
       }
     }
+
     .style-1 {
       grid-template-columns: 1fr 1fr;
     }
+  }
+
+  .dropdown {
+    background-color: none;
+    position: absolute;
+    bottom: 0;
+    width: 84px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 24px;
+    cursor: pointer;
+    opacity: 0;
   }
 </style>

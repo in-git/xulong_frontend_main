@@ -38,11 +38,11 @@
         </div>
         <div class="device-size flex-1">
           <div class="mb-12">
-            {{ t['价签尺寸'] }} 【{{ resolutionlist.length }}】
+            {{ t['价签尺寸'] }} 【{{ resolutionList.length }}】
           </div>
           <ul class="flex">
             <li
-              v-for="(item, key) in resolutionlist"
+              v-for="(item, key) in resolutionList"
               :key="key"
               :class="{
                 active: stageConfig.resolutionId === item.resolutionId,
@@ -60,27 +60,27 @@
       </div>
 
       <div class="text-center">
-        <div class="comfirm" @click="confirm">{{ t['确定'] }}</div>
+        <div class="confirm" @click="confirm">{{ t['确定'] }}</div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import {
-    currentStage,
-    propMode,
-    setGhostHandle,
-    setPerfectScale,
-    setStageSize,
-    stageConfig,
-  } from '@/data/bus/stage';
-  import { deviceColorList } from '@/data/system/selection';
-  import { resolutionlist } from '@/views/paint/layout/init';
-  import { ref, watch, onMounted, CSSProperties, h } from 'vue';
-  import translate from '@/hook/useTranslate';
   import { IResolution } from '@/api/service/resolution/resolution';
-  import { IDirection, splitScreen, directions } from './create-template';
+import {
+currentStage,
+propMode,
+setGhostHandle,
+setPerfectScale,
+setStageSize,
+stageConfig,
+} from '@/data/bus/stage';
+import { deviceColorList } from '@/data/system/selection';
+import translate from '@/hook/useTranslate';
+import { resolutionList } from '@/views/paint/layout/init';
+import { CSSProperties, onMounted, ref, watch } from 'vue';
+import { IDirection, directions, splitScreen } from './create-template';
 
   const t = translate('模板模块');
 
@@ -121,7 +121,7 @@
 
   const confirm = () => {
     emit('update:show', !props.show);
-    const res = resolutionlist.value.find((e) => {
+    const res = resolutionList.value.find((e) => {
       if (e.resolutionId === stageConfig.value.resolutionId) {
         return e;
       }
@@ -198,7 +198,7 @@
         border: 1px solid #eee;
       }
     }
-    div.comfirm {
+    div.confirm {
       background-color: var(--primary);
       display: inline-block;
       width: 200px;

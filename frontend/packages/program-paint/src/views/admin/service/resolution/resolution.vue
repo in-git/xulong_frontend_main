@@ -34,7 +34,7 @@
         <template #toRotate="{ record }">
           <div>
             <IconCheck
-              v-if="record.toRotate == '0'"
+              v-if="record.toRotate == '1'"
               style="color: green"
             ></IconCheck>
             <IconClose v-else style="color: red"></IconClose>
@@ -113,15 +113,15 @@
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['颜色']"
             >
-              <a-select v-model="formModal.color" :min="50">
-                <a-option
+              <a-radio-group v-model="formModal.color" :min="50">
+                <a-radio
                   v-for="(item, key) in deviceColorList"
                   :key="key"
                   :value="item.value"
                 >
                   {{ tc[item.label] }}
-                </a-option>
-              </a-select>
+                </a-radio>
+              </a-radio-group>
             </a-form-item>
           </a-col>
           <a-col :span="12">
@@ -163,11 +163,11 @@
               :label="t['旋转']"
               :rules="{ required: true, message: tc['校验失败'] }"
             >
-              <a-select
+              <a-radio-group
                 v-model="formModal.toRotate"
                 :options="rotateOptions"
-              ></a-select>
-            </a-form-item>
+              ></a-radio-group>
+            </a-form-item >
           </a-col>
           <a-col :span="24">
             <a-form-item field="description" :label="t['描述']">
@@ -193,21 +193,21 @@
 
 <script setup lang="ts">
   import {
-    IResolution,
-    delResolution,
-    listResolution,
-    addResolution,
-    updateResolution,
-  } from '@/api/service/resolution/resolution';
-  import useTableConfig from '@/hook/useTableConfig';
-  import { onMounted, ref } from 'vue';
-  import { getResult } from '@/utils/form';
-  import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { deviceColorList } from '@/data/system/selection';
-  import { IQueryParams } from '@/interface/http/IAxios';
-  import { formModal, resetForm, rotateOptions, showModal } from './form';
-  import columns from './columns';
-  import InDelete from '../../components/InDelete.vue';
+IResolution,
+addResolution,
+delResolution,
+listResolution,
+updateResolution,
+} from '@/api/service/resolution/resolution';
+import { deviceColorList } from '@/data/system/selection';
+import useTableConfig from '@/hook/useTableConfig';
+import translate, { useTranslateTable } from '@/hook/useTranslate';
+import { IQueryParams } from '@/interface/http/IAxios';
+import { getResult } from '@/utils/form';
+import { onMounted, ref } from 'vue';
+import InDelete from '../../components/InDelete.vue';
+import columns from './columns';
+import { formModal, resetForm, rotateOptions, showModal } from './form';
 
   const { rowSelection, selectedKeys, comTableConfig } =
     useTableConfig(columns);

@@ -20,7 +20,7 @@
 
       <div class="be-configured flex-1 flex gc-4">
         <div class="static-list">
-          <div class="title">{{ t['静态字段列表'] }}</div>
+          <div class="title">{{ t['固定字段'] }}</div>
           <ul class="list flex flex-col">
             <li
               v-for="(item, key) in staticColumns"
@@ -38,7 +38,7 @@
           </ul>
         </div>
         <div class="dynamic-list flex-1">
-          <div class="title">{{ t['动态字段列表'] }}</div>
+          <div class="title">{{ t['自定义字段'] }}</div>
           <ul v-if="dynamicList.length > 0">
             <li
               v-for="(item, key) in dynamicList"

@@ -9,7 +9,7 @@ import { IShapeProps } from '../../interface/shape/IShape';
 // export const shapeList = ref<Array<IShapeProps>>([]);
 
 /* 多选 */
-export const mutipleSelectMode = ref(false);
+export const multipleSelectMode = ref(false);
 
 /* 多选列表 */
 export const selectSet = ref(new Set<string>());
@@ -19,7 +19,7 @@ export const selectSet = ref(new Set<string>());
  *
  * */
 export const addIdInSet = (item: IShapeProps) => {
-  if (!mutipleSelectMode.value) {
+  if (!multipleSelectMode.value) {
     selectSet.value.clear();
   }
   selectSet.value.add(item.id);

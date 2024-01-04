@@ -248,6 +248,6 @@ export const isList = ref([
   },
 ]);
 export const aliasOptions: any = {
-  a: '分屏1',
-  b: '分屏2',
+  a: '分屏A',
+  b: '分屏B',
 };

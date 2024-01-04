@@ -42,25 +42,25 @@
   import {
     dragBoxConfig,
     mouseDirection,
-    mutipleSelectMode,
+    multipleSelectMode,
     selectSet,
   } from '@/data/bus/shapes';
   import {
+    currentStage,
     offsetDom,
     setChildCenter,
     setHandleScale,
     setStageMode,
-    currentStage,
     toggleHandle,
     updateStage,
   } from '@/data/bus/stage';
+  import '@/event/event.keydown';
   import { collide, range } from '@/utils/utils';
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
   import DragVue from './DragVue.vue';
   import HorizontalRule from './rules/HorizontalRule.vue';
   import VerticalRule from './rules/VerticalRule.vue';
   import Split from './split/Split.vue';
-  import '@/event/event.keydown';
 
   const offset = ref({
     ox: 0,
@@ -159,7 +159,7 @@
     /* 如果是点在图形里面就取消框选 */
     if (!currentStage.value.draggable) {
       /* 框选逻辑 */
-      mutipleSelectMode.value = true; // 打开多选,鼠标抬起关闭多选
+      multipleSelectMode.value = true; // 打开多选,鼠标抬起关闭多选
 
       /* 当没有点击到框选容器上，就关闭框选容器 */
       if (!allowToSelect) {
@@ -263,7 +263,7 @@
       selectionConfig.value.width = 0;
       selectionConfig.value.height = 0;
       selectionConfig.value.show = false; /* 隐藏框选框 */
-      mutipleSelectMode.value = false; /* 释放多选 */
+      multipleSelectMode.value = false; /* 释放多选 */
 
       const selectItems = Array.from(selectSet.value);
       const attrList: Array<IShapeProps> = [];

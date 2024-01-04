@@ -1,7 +1,9 @@
 <template>
   <div v-if="show" class="modal flex flex-col px-8">
     <div class="head flex justify-between align-center">
-      <div class="text-16 text-bold py-8" style="font-size: 14px">{{ t['角色分配'] }}</div>
+      <div class="text-16 text-bold py-8" style="font-size: 14px">{{
+        t['角色分配']
+      }}</div>
       <div>
         <a-button @click="close">
           <IconClose />
@@ -91,12 +93,12 @@
 </template>
 
 <script setup lang="ts">
-  import translate from '@/hook/useTranslate';
-  import { ref, onMounted, computed } from 'vue';
   import { listMenu } from '@/api/service/system/menu';
   import { addRole, updateRole } from '@/api/service/user/roles';
+  import translate from '@/hook/useTranslate';
   import { getResult } from '@/utils/form';
-  import { formModal, resetForm, Tree, treeData } from '../form';
+  import { computed, onMounted } from 'vue';
+  import { Tree, formModal, resetForm, treeData } from '../form';
 
   const t = translate('角色管理');
   const tc = translate('公共模块');
@@ -108,9 +110,9 @@
   }>();
 
   const selectParent = (item: Tree) => {
-    const isExsit = formModal.value.menuIds.has(item.key);
+    const isExist = formModal.value.menuIds.has(item.key);
 
-    if (!isExsit) {
+    if (!isExist) {
       formModal.value.menuIds.add(item.key);
       if (item.children) {
         item.children.forEach((m) => {
@@ -129,8 +131,8 @@
     }
   };
   const selectChild = (item: Tree) => {
-    const isExsit = formModal.value.menuIds.has(item.key);
-    if (isExsit) {
+    const isExist = formModal.value.menuIds.has(item.key);
+    if (isExist) {
       formModal.value.menuIds.delete(item.key);
       item.children.forEach((v) => {
         if (v.key === item.key) {
@@ -177,7 +179,6 @@
   const save = async (validate: any) => {
     if (!validate.errors) {
       formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
-
       let result;
       if (formModal.value.roleId) {
         result = await updateRole(formModal.value);

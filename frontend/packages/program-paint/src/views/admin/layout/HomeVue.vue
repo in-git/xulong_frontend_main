@@ -39,7 +39,9 @@
       </a-layout-header>
       <a-layout>
         <a-layout-content>
-          <router-view></router-view>
+          <KeepAlive>
+            <router-view></router-view>
+          </KeepAlive>
         </a-layout-content>
       </a-layout>
     </a-layout>
@@ -50,19 +52,19 @@
 </template>
 
 <script lang="ts" setup>
-  import { IconCaretRight, IconCaretLeft } from '@arco-design/web-vue/es/icon';
-  import { currentNavigation } from '@/data/bus/system';
-  import { ref, watch, onMounted } from 'vue';
-  import translate from '@/hook/useTranslate';
+  import { getDetails } from '@/api/service/store/store';
   import { getUserProfile } from '@/api/service/user';
+  import { currentNavigation } from '@/data/bus/system';
+  import translate from '@/hook/useTranslate';
   import { setLang } from '@/i18n';
   import { setUserInfo } from '@/store/modules/user/utils';
-  import { getDetails } from '@/api/service/store/store';
-  import HeaderRight from './components/HeaderRight.vue';
-  import UserSetting from './user-setting/UserSetting.vue';
+  import { IconCaretLeft, IconCaretRight } from '@arco-design/web-vue/es/icon';
+  import { onMounted, ref } from 'vue';
+  import UpdateExcel from '../function/excel/UpdateExcel.vue';
   import SidebarVue from './SidebarVue.vue';
   import { pageSetting } from './bus';
-  import UpdateExcel from '../function/excel/UpdateExcel.vue';
+  import HeaderRight from './components/HeaderRight.vue';
+  import UserSetting from './user-setting/UserSetting.vue';
 
   const t = translate('菜单');
   const collapsed = ref(true);

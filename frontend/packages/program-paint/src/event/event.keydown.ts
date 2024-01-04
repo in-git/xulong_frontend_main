@@ -10,7 +10,7 @@ import { unredo } from '@/store/undo.redo';
 import { dynamicShapeConfig } from '@/plugins/dynamic-shape';
 import { mediaPlugin } from '@/plugins/media';
 import {
-  mutipleSelectMode,
+  multipleSelectMode,
   selectSet,
   currentShape,
   mouseDirection,
@@ -111,8 +111,8 @@ const keyMap: any = {
 const keydown = (e: KeyboardEvent) => {
   if (e.ctrlKey) {
     /* 多选模式 */
-    if (!mutipleSelectMode.value) {
-      mutipleSelectMode.value = !mutipleSelectMode.value;
+    if (!multipleSelectMode.value) {
+      multipleSelectMode.value = !multipleSelectMode.value;
     }
 
     // eslint-disable-next-line no-unused-expressions
@@ -142,9 +142,9 @@ const keydown = (e: KeyboardEvent) => {
 const keyup = (e: KeyboardEvent) => {
   currentShape.value.lockAspectRatio = false;
   /* ctrlKey键多选 */
-  if (!e.ctrlKey && mutipleSelectMode.value) {
+  if (!e.ctrlKey && multipleSelectMode.value) {
     /* 多选模式 */
-    mutipleSelectMode.value = false;
+    multipleSelectMode.value = false;
   }
   currentShape.value.axis = 'both';
   if (

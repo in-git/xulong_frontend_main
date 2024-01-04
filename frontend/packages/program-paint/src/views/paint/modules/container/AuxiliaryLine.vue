@@ -1,5 +1,5 @@
 <template>
-  <div class="subline absolute">
+  <div class="auxiliaryLine absolute">
     <div class="horizontal" :style="horizontalStyle">
       <span class="text-12">{{
         Math.ceil(currentShape.x + currentShape.w / 2)
@@ -33,7 +33,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .subline {
+  .auxiliaryLine {
     z-index: 20;
     pointer-events: none;
     span {

@@ -16,11 +16,7 @@
                 @click="uploadImage"
               ></a-image>
               <div class="text-center">
-                <a-button
-                  status="danger"
-                  
-                  @click="form.goodsPhoto = ''"
-                >
+                <a-button status="danger" @click="form.goodsPhoto = ''">
                   <icon-close />
                 </a-button>
               </div>
@@ -117,7 +113,7 @@
           <a-input v-model="form.department" allow-clear show-word-limit />
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
-          <a-select v-model="form.category" :options="categorys"> </a-select>
+          <a-select v-model="form.category" :options="category"> </a-select>
         </a-form-item>
         <a-form-item field="shelfLife" :label="t['保质期']">
           <a-input v-model="form.shelfLife" allow-clear show-word-limit />
@@ -125,9 +121,9 @@
         <a-form-item field="specif" :label="t['规格']">
           <a-input v-model="form.specif" allow-clear show-word-limit />
         </a-form-item>
-        <a-form-item field="sku" :label="t['商品SKU']">
+        <!-- <a-form-item field="sku" :label="t['商品SKU']">
           <a-input v-model="form.sku" allow-clear show-word-limit />
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="itemNo" :label="t['货号']">
           <a-input v-model="form.itemNo" allow-clear show-word-limit />
         </a-form-item>
@@ -175,25 +171,25 @@
 </template>
 
 <script setup lang="ts">
-  import translate from '@/hook/useTranslate';
-  import { ref, watch } from 'vue';
-  import { getToken } from '@/store/modules/user/utils';
   import { updateFile } from '@/api/service/utils';
+  import translate from '@/hook/useTranslate';
+  import { getToken } from '@/store/modules/user/utils';
   import { useUploadFile } from '@/utils/file';
+  import { ref, watch } from 'vue';
 
-  import { useEventBus } from '@vueuse/core';
-  import { addGoods, listGoods, updateGoods } from '@/api/service/goods/goods';
-  import { getResult } from '@/utils/form';
   import { queryCategory } from '@/api/service/goods/category';
+  import { addGoods, listGoods, updateGoods } from '@/api/service/goods/goods';
   import { GoodsCategory } from '@/api/service/goods/types';
-  import { FieldRule } from '@arco-design/web-vue/es/form/interface';
   import { isList } from '@/data/system/selection';
+  import { getResult } from '@/utils/form';
+  import { FieldRule } from '@arco-design/web-vue/es/form/interface';
+  import { useEventBus } from '@vueuse/core';
   import { categoryList } from '../category/category';
   import { form, showGoods } from '../form';
 
   const staticForm = ref();
 
-  const categorys = ref();
+  const category = ref();
   const props = defineProps<{
     getList: any;
   }>();
@@ -231,9 +227,10 @@
       required: true,
     },
   ];
-  const getCategorys = async () => {
+
+  const getCategory = async () => {
     const data = await queryCategory();
-    categorys.value = data.data.map((item: GoodsCategory) => {
+    category.value = data.data.map((item: GoodsCategory) => {
       return {
         label: item.categoryName,
         value: item.categoryName,
@@ -270,7 +267,7 @@
     },
   });
   // onMounted(() => {
-  //   getCategorys();
+  //   getCategory();
   // });
 
   const uploadImage = async () => {
@@ -280,7 +277,7 @@
   };
 
   watch(categoryList, () => {
-    getCategorys();
+    getCategory();
   });
 </script>
 

@@ -5,7 +5,7 @@
     class="confirm flex flex-s"
     @click.self="$emit('update:show', false)"
   >
-    <div class="comfirm-wrap p-2">
+    <div class="confirm-wrap p-2">
       <div class="text-12 flex align-center">
         <IconInfo></IconInfo>
         <span class="text-999 text-12">{{ title }}</span>
@@ -15,10 +15,10 @@
         {{ desc }}
       </div>
       <div class="flex flex justify-right mt-8">
-        <div class="comfirm-button action-cancle mr-2" @click.stop="cancle">
+        <div class="confirm-button action-cancle mr-2" @click.stop="cancle">
           取消
         </div>
-        <div class="action-comfirm comfirm-button" @click.stop="comfirm">
+        <div class="action-confirm confirm-button" @click.stop="confirm">
           确定
         </div>
       </div>
@@ -33,13 +33,13 @@
       default: '提示',
     },
     desc: String,
-    comfirm: Function,
+    confirm: Function,
     show: Boolean,
   });
   const emits = defineEmits(['onConfirm', 'onCancel', 'update:show']);
 
-  const comfirm = () => {
-    if (props.comfirm) props.comfirm();
+  const confirm = () => {
+    if (props.confirm) props.confirm();
     emits('onConfirm');
     emits('update:show', false);
   };
@@ -57,19 +57,19 @@
     background-color: #11111167;
     top: 0;
     left: 0;
-    .comfirm-wrap {
+    .confirm-wrap {
       background-color: white;
       width: 60%;
       border-radius: $radius-small;
     }
 
-    .comfirm-button {
+    .confirm-button {
       padding: 4px 6px;
       cursor: pointer;
       border-radius: $radius-small;
       font-size: 12px;
     }
-    .action-comfirm {
+    .action-confirm {
       color: $pink;
       border: 1px solid $pink;
       &:hover {

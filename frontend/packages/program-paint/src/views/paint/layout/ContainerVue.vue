@@ -37,33 +37,33 @@
 </template>
 
 <script setup lang="ts">
-  import ContentVue from '@/views/paint/modules/container/ContentVue.vue';
-  import { onMounted, onUnmounted, ref, watch } from 'vue';
-  import { getTheme } from '@/store/modules/system/system.utils';
   import { getTemplate } from '@/api/service/template/template';
-  import { dragBoxConfig, selectSet } from '@/data/bus/shapes';
-  import {
-    stageConfig,
-    setStageSize,
-    setStageInfo,
-    resetStage,
-    setChildCenter,
-    currentStage,
-  } from '@/data/bus/stage';
-  import { useRoute } from 'vue-router';
-  import { DynamicText } from '@/types/TextShape';
-  import { IShapeProps } from '@/interface/shape/IShape';
-  import { useMagicKeys } from '@vueuse/core';
-  import { IStage } from '@/interface/shape/IStage';
-  import CreateTemplate from './create-template/CreateTemplate.vue';
-  import { initNickname, loadResolution, resolutionlist } from './init';
-  import { showPreview, onDrop, cancelEvent } from './bus';
-  import PropsVue from './PropsVue.vue';
-  import SidebarVue from './SidebarVue.vue';
-  import PreviewVue from './PreviewVue.vue';
-  import HeaderVue from './HeaderVue.vue';
-  import PluginVue from './PluginVue.vue';
-  import { directions } from './create-template/create-template';
+import { dragBoxConfig, selectSet } from '@/data/bus/shapes';
+import {
+currentStage,
+resetStage,
+setChildCenter,
+setStageInfo,
+setStageSize,
+stageConfig,
+} from '@/data/bus/stage';
+import { IShapeProps } from '@/interface/shape/IShape';
+import { IStage } from '@/interface/shape/IStage';
+import { getTheme } from '@/store/modules/system/system.utils';
+import { DynamicText } from '@/types/TextShape';
+import ContentVue from '@/views/paint/modules/container/ContentVue.vue';
+import { useMagicKeys } from '@vueuse/core';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import HeaderVue from './HeaderVue.vue';
+import PluginVue from './PluginVue.vue';
+import PreviewVue from './PreviewVue.vue';
+import PropsVue from './PropsVue.vue';
+import SidebarVue from './SidebarVue.vue';
+import { cancelEvent, onDrop, showPreview } from './bus';
+import CreateTemplate from './create-template/CreateTemplate.vue';
+import { directions } from './create-template/create-template';
+import { initNickname, loadResolution, resolutionList } from './init';
 
   const left = ref(0.2);
   const right = ref(0.7);
@@ -135,8 +135,8 @@
       currentStage.value.components = [];
       // stageConfig.value.id = "";
       resetStage();
-      if (resolutionlist.value.length === 0) return;
-      const { width, height, scale, resolutionId } = resolutionlist.value[0]!;
+      if (resolutionList.value.length === 0) return;
+      const { width, height, scale, resolutionId } = resolutionList.value[0]!;
       setStageSize(width, height, Number(scale));
       setStageInfo(resolutionId);
       showTemplateConfig.value = true;

@@ -248,8 +248,8 @@
     </DynoItem>
     <!-- position -->
 
-    <!-- subline -->
-    <SublineVue
+    <!-- auxiliaryLine -->
+    <AuxiliaryLine
       v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
     />
   </div>
@@ -259,36 +259,36 @@
   import { DynoItem } from '@/components/drag-vue/index';
 
   import {
+    addIdInSet,
+    currentShape,
+    dragBoxConfig,
+    selectSet,
+  } from '@/data/bus/shapes';
+  import {
     currentStage,
     propMode,
     setComponentMode,
     setHandleScale,
     stageConfig,
   } from '@/data/bus/stage';
-  import {
-    dragBoxConfig,
-    addIdInSet,
-    currentShape,
-    selectSet,
-  } from '@/data/bus/shapes';
-  import { IShapeProps } from '@/interface/shape/IShape';
-  import { updateShape } from '@/store/events/shape.actions';
-  import { CSSProperties, nextTick } from 'vue';
-  import { setMenuData } from '@/plugins/contextmenu/contextmenu';
   import { shapeContextmenu } from '@/data/shapes/contextmenu';
   import translate from '@/hook/useTranslate';
+  import { IShapeProps } from '@/interface/shape/IShape';
+  import { setMenuData } from '@/plugins/contextmenu/contextmenu';
+  import { updateShape } from '@/store/events/shape.actions';
+  import { CSSProperties, nextTick } from 'vue';
+  import AuxiliaryLine from './AuxiliaryLine.vue';
   import SvgContainer from './SvgContainer.vue';
-  import SublineVue from './SublineVue.vue';
   import { uploadFile } from './shape-config/image.event';
-  import { uploadVideo } from './shape-config/video.event';
   import { svgStyle } from './shape-config/svg.event';
   import {
     getTextStyle,
-    onTextBlur,
     onDblClick,
-    onTextKeyDown,
+    onTextBlur,
     onTextFocus,
+    onTextKeyDown,
   } from './shape-config/text.event';
+  import { uploadVideo } from './shape-config/video.event';
 
   const t = translate('模板模块');
   /**
@@ -403,7 +403,7 @@
   export default {
     components: {
       DynoItem,
-      SublineVue,
+      AuxiliaryLine,
       SvgContainer,
     },
   };

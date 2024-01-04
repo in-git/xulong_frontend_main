@@ -2,7 +2,11 @@
   <div>
     <x-collapse expand :title="t['私有配置']">
       <a-space fill direction="vertical">
-        <a-space class="flex justify-between px-16" fill>
+        <a-space
+          class="flex justify-between px-16"
+          fill
+          v-if="currentShape.type !== 'd-qrcode'"
+        >
           <div class="text-12 text-999 text-nowrap">{{ t['文字'] }}</div>
           <a-input
             v-model="currentShape.text"
@@ -41,11 +45,11 @@
 
 <script setup lang="ts">
   import { previewQrCode } from '@/api/service/utils';
-  import { colorList } from '@/data/system/selection';
+  import XCollapse from '@/components/collapse/index.vue';
   import { currentShape } from '@/data/bus/shapes';
+  import { colorList } from '@/data/system/selection';
   import translate from '@/hook/useTranslate';
   import { watch } from 'vue';
-  import XCollapse from '@/components/collapse/index.vue';
   import ColorPicker from '../../components/color-picker/ColorPicker.vue';
 
   const t = translate('模板模块');

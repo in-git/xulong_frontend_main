@@ -1,8 +1,8 @@
-import { ref, nextTick } from 'vue';
-import { IStage, IColor, IDeviceColor } from '@/interface/shape/IStage';
+import { IColor, IDeviceColor, IStage } from '@/interface/shape/IStage';
 import { nanoid } from 'nanoid';
+import { nextTick, ref } from 'vue';
 // eslint-disable-next-line import/no-cycle
-import { resolutionlist } from '@/views/paint/layout/init';
+import { resolutionList } from '@/views/paint/layout/init';
 import { Message } from '@arco-design/web-vue';
 
 /* 切换侧边栏模式 */
@@ -150,7 +150,7 @@ export const setStageInfo = (resolutionId: string) => {
 };
 /* 计算合适的尺寸 */
 export const setPerfectScale = () => {
-  const target = resolutionlist.value.find((e) => {
+  const target = resolutionList.value.find((e) => {
     if (e.resolutionId === stageConfig.value.resolutionId) {
       return e;
     }
