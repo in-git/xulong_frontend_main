@@ -74,7 +74,7 @@ export const createStyle = (code: string) => {
   style.appendChild(document.createTextNode(code));
   // for IE
   // style.styleSheet.cssText = code;
-  const head = document.getElementsByTagName('head')[0];
+  const head = document.getElementsByTagName('head')[0]!;
   head.appendChild(style);
 };
 export const openLink = (href: string) => {

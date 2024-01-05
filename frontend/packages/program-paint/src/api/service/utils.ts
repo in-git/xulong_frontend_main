@@ -4,8 +4,8 @@ import Axios, { AxiosResponse } from 'axios';
 import { IColor } from '@/interface/shape/IStage';
 import { getToken } from '@/store/modules/user/utils';
 // eslint-disable-next-line import/no-cycle
-import http from '../config/http';
 import { IResponse } from '../../interface/http/IAxios';
+import http from '../config/http';
 
 const BASE_URL = import.meta.env.VITE_BASEURL;
 type qrcode = {
@@ -84,7 +84,7 @@ export function updateFile(
 
 // 批量绑定模板接口
 export async function fileTemplate(url: string, type?: number) {
-  const res = await Axios.get(BASE_URL + url, {
+  const res: any = await Axios.get(BASE_URL + url, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
       ContentType: 'multipart/form-data',

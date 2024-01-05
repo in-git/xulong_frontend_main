@@ -94,7 +94,7 @@ export default function useResize(params: ParamsType) {
       }
     } else if (handleFiltered.value.includes('t')) {
       topTmp = restrictToBounds(
-        mouseClickPosition.value.top - deltaY,
+        mouseClickPosition.value.top - deltaY!,
         domRect.bounds.minTop,
         domRect.bounds.maxTop
       );
@@ -114,7 +114,7 @@ export default function useResize(params: ParamsType) {
       }
     } else if (handleFiltered.value.includes('l')) {
       leftTmp = restrictToBounds(
-        mouseClickPosition.value.left - deltaX,
+        mouseClickPosition.value.left - deltaX!,
         domRect.bounds.minLeft,
         domRect.bounds.maxLeft
       );

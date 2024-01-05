@@ -1,11 +1,11 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { calcDragLimits, restrictToBounds, snapToGrid } from '../utils/bounds';
-import events from '../utils/events';
 import {
   addEvent,
   matchesSelectorToParentElements,
   removeEvent,
 } from '../utils/dom';
+import events from '../utils/events';
 
 type ParamsType = {
   props: any;
@@ -64,12 +64,12 @@ export default function useDrag(params: ParamsType) {
       props.scale
     );
     const leftTmp = restrictToBounds(
-      mouseClickPosition.value.left - deltaX,
+      mouseClickPosition.value.left - deltaX!,
       domRect.bounds.minLeft,
       domRect.bounds.maxLeft
     );
     const topTmp = restrictToBounds(
-      mouseClickPosition.value.top - deltaY,
+      mouseClickPosition.value.top - deltaY!,
       domRect.bounds.minTop,
       domRect.bounds.maxTop
     );

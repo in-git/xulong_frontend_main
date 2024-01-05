@@ -97,7 +97,7 @@ export default function useTransform(params: ParamsType) {
     // eslint-disable-next-line no-unused-vars
     const [newWidth, _] = snapToGrid(props.grid, newVal, 0, 1);
     const rightTmp = restrictToBounds(
-      parentWidth.value - newWidth - domRect.left,
+      parentWidth.value - newWidth! - domRect.left,
       domRect.bounds.minRight,
       domRect.bounds.maxRight
     );
@@ -122,6 +122,7 @@ export default function useTransform(params: ParamsType) {
     // eslint-disable-next-line no-unused-vars
     const [_, newHeight] = snapToGrid(props.grid, 0, Number(newVal), 1);
     const bottomTmp = restrictToBounds(
+      //  @ts-ignore
       parentHeight.value - newHeight - domRect.top,
       domRect.bounds.minBottom,
       domRect.bounds.maxBottom

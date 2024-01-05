@@ -11,16 +11,14 @@
     @onClose="pageSetting = false"
   >
     <a-card :bordered="false" :body-style="{ padding: '8px 16px' }">
-      <Development />
     </a-card>
   </x-drag>
 </template>
 
 <script setup lang="ts">
-  import { getUserInfo } from '@/store/modules/user/utils';
   import XDrag from '@/components/drag/index.vue';
-  import { pageSetting } from '.';
-  import Development from './pagesetting/Development.vue';
+import { getUserInfo } from '@/store/modules/user/utils';
+import { pageSetting } from '.';
 
   const userInfo = getUserInfo();
 </script>

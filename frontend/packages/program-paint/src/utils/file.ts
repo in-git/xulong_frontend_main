@@ -8,7 +8,7 @@ export const useUploadFile = (accept?: string) => {
     input.onchange = () => {
       const { files } = input;
       if (files?.length === 1) {
-        res(files[0]);
+        res(files[0]!);
       }
     };
   });
