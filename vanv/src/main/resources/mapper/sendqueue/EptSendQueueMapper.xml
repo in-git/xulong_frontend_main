@@ -55,7 +55,10 @@
                 and goods_id = #{ew.goodsId}
             </if>
             <if test="ew.status != null  and ew.status != ''">
-                and status = #{ew.status}
+                and status in
+                <foreach item="item" index="index" collection="ew.status.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
             </if>
             <if test="ew.batchName != null and ew.batchName !=''">
                 and batch_name = #{ew.batchName}
