@@ -67,6 +67,22 @@ public class MQPriceTagInfo extends MQBody {
          * 速率
          */
         private short value3;
+        /**
+         * 新协议
+         */
+        private boolean nProto;
+        /**
+         * 固件版本
+         */
+        private String version;
+        /**
+         * 电压
+         */
+        private short soc;
+        /**
+         * 温度
+         */
+        private int celsius;
 
         public String getTagCode() {
             if (!StrUtils.isInteger(tagCode)) return tagCode;

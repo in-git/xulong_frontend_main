@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.mqtt.handler;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONPath;
+import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
@@ -27,6 +29,7 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * @description: 基站连接后按间隔 10s 周期上报
@@ -50,6 +53,33 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
+        // 新协议转换
+        if ("test01MoreAp".equals(jo.getString("stationNum")) || "test02MoreAp".equals(jo.getString("stationNum"))) {
+            List<JSONObject> tags = jo.getObject("tags", new TypeReference<>() {
+            });
+            List<JSONObject> objects = tags.stream().peek(t -> {
+                if (t.containsKey("stateWordSum")) {
+                    Integer word0 = t.getInteger("word0");
+                    byte i1 = (byte) ((word0 >> 16) & 0xff);
+                    byte i2 = (byte) ((word0 >> 8) & 0xff);
+                    byte i3 = (byte) (word0 & 0xff);
+                    // 版本
+                    String version = i1 + "." + i2 + "." + i3;
+                    t.put("version", version);
+                    Integer word1 = t.getInteger("word1");
+                    // 电压
+                    int soc = ((word1 >> 16) & 0xffff);
+                    t.put("soc", soc);
+                    // 温度
+                    int c = ((word1 >> 8) & 0xff);
+                    t.put("celsius", c);
+                    t.put("nProto", true);
+                }
+            }).collect(Collectors.toList());
+            // 重写数据
+            JSONPath.set(jo, "$.tags", objects);
+        }
+
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
         String count = object.getRangeTag();
         if (StringUtils.isBlank(count)) {
@@ -144,31 +174,42 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         params += 1;
                         wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
                     }
-                    // 电量+温度+功率+速率
-                    if (((byte) 1) == t.getFlag()) {
-                        // 温度
-                        wrapper.set(EptPriceTag::getCentigrade, t.getValue1());
-                        // 电量
-                        short soc;
-                        if (0xff == t.getValue0()) {
-                            soc = (short) (((t.getValue2() & 0xff) << 8) | t.getValue3());
-                        } else {
-                            soc = t.getValue0();
-                            // 速率功率
-                            wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
+                    if (t.isNProto()) {
+                        wrapper
+                                // 温度
+                                .set(EptPriceTag::getCentigrade, t.getCelsius())
+                                // 电压
+                                .set(EptPriceTag::getSoc, t.getSoc())
+                                // 版本
+                                .set(EptPriceTag::getFwVersion, t.getVersion());
+                    } else {
+                        // 电量+温度+功率+速率
+                        if (((byte) 1) == t.getFlag()) {
+                            // 温度
+                            wrapper.set(EptPriceTag::getCentigrade, t.getValue1());
+                            // 电量
+                            short soc;
+                            if (0xff == t.getValue0()) {
+                                soc = (short) (((t.getValue2() & 0xff) << 8) | t.getValue3());
+                            } else {
+                                soc = t.getValue0();
+                                // 速率功率
+                                wrapper.set(EptPriceTag::getPower, t.getValue2()).set(EptPriceTag::getRate, t.getValue3());
+                            }
+                            params += 1;
+                            wrapper.set(EptPriceTag::getSoc, soc);
+                        } else if (((byte) 2) == t.getFlag() && t.getValue0() <= 0) {
+                            params += 1;
+                            // 固件版本
+                            wrapper.set(EptPriceTag::getFwVersion, t.getValue1() + "." + t.getValue2() + "." + t.getValue3());
+                        } else if (((byte) 3) == t.getFlag()) {// 屏参数（尺寸+IC+颜色+温度）
+                            log.debug("屏参数: {}", tags);
+                        } else if (((byte) 4) == t.getFlag()) {// 硬件参数（IC+NFC+灯颜色）
+                            log.debug("硬件参数: {}", tags);
                         }
-                        params += 1;
-                        wrapper.set(EptPriceTag::getSoc, soc);
-                    } else if (((byte) 2) == t.getFlag() && t.getValue0() <= 0) {
-                        params += 1;
-                        // 固件版本
-                        wrapper.set(EptPriceTag::getFwVersion, t.getValue1() + "." + t.getValue2() + "." + t.getValue3());
-                    } else if (((byte) 3) == t.getFlag()) {// 屏参数（尺寸+IC+颜色+温度）
-                        log.debug("屏参数: {}", tags);
-                    } else if (((byte) 4) == t.getFlag()) {// 硬件参数（IC+NFC+灯颜色）
-                        log.debug("硬件参数: {}", tags);
                     }
-                    if (params > 0) {
+
+                    if (t.isNProto() || params > 0) {
                         wrapper.update();
                     }
                 }
