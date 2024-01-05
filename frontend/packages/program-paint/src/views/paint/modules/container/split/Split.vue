@@ -37,6 +37,7 @@
   import { copyScreen } from '@/views/paint/layout/bus';
   import { Message } from '@arco-design/web-vue';
   import { useCloned } from '@vueuse/core';
+  import { onUnmounted } from 'vue';
 
   const t = translate('模板模块');
   const selectItem = (item: IStage) => {
@@ -54,6 +55,9 @@
       currentStage.value.components = copyScreen.value;
     }
   };
+  onUnmounted(() => {
+    copyScreen.value = undefined;
+  });
 </script>
 
 <style lang="scss" scoped>
