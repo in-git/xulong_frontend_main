@@ -1,11 +1,11 @@
 import { ref } from 'vue';
 
 // eslint-disable-next-line import/no-cycle
-import { currentStage, stageConfig, stageObject } from '@/data/bus/stage';
+import { currentStage, stageConfig } from '@/data/bus/stage';
+import { IShapeProps } from '@/interface/shape/IShape';
 import { createImage } from '@/store/events/shape.create';
 import { toBase64, toText } from '@/utils/file';
 import { isImage } from '@/utils/reg';
-import { useCloned } from '@vueuse/core';
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
 
@@ -17,6 +17,7 @@ export const showUserInfo = ref(false);
 export const forbiddenPaster = ref(false);
 export const tipsModal = ref(false);
 
+export const copyScreen = ref<IShapeProps[]>();
 /**
  * 注释: 导入文件或者图片
  *
@@ -38,7 +39,7 @@ export const onDrop = async (e: DragEvent) => {
   if (files.length === 1) {
     try {
       const file = files[0];
-      const json = await toText(file);
+      const json = await toText(file!);
       const data = JSON.parse(json);
 
       currentStage.value.components = data.shapeList || data.templateList;

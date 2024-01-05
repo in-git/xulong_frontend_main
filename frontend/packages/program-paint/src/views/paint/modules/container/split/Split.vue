@@ -11,14 +11,16 @@
         {{ item.alias }}
         <div class="dropdown">
           <a-dropdown>
-            <div @click.stop="">
+            <div>
               {{ t['操作'] }}
               <IconDown />
             </div>
             <template #content>
               <div style="width: 84px">
-                <a-doption>{{ t['复制'] }}</a-doption>
-                <a-doption>{{ t['粘贴'] }}</a-doption>
+                <a-doption @click="copy(item)">{{ t['复制'] }}</a-doption>
+                <a-doption @click="paste" v-if="copyScreen">{{
+                  t['粘贴']
+                }}</a-doption>
               </div>
             </template>
           </a-dropdown>
@@ -32,12 +34,24 @@
   import { currentStage, stageConfig, updateStage } from '@/data/bus/stage';
   import translate from '@/hook/useTranslate';
   import { IStage } from '@/interface/shape/IStage';
+  import { copyScreen } from '@/views/paint/layout/bus';
+  import { Message } from '@arco-design/web-vue';
 
   const t = translate('模板模块');
   const selectItem = (item: IStage) => {
     currentStage.value.subs = [];
     currentStage.value = item;
     updateStage.value += 1;
+  };
+
+  const copy = (item: IStage) => {
+    copyScreen.value = item.components;
+    Message.success('success');
+  };
+  const paste = () => {
+    if (copyScreen.value) {
+      currentStage.value.components = copyScreen.value;
+    }
   };
 </script>
 
@@ -57,6 +71,7 @@
         height: $hh;
         border-radius: 4px;
         background-color: #f8f8f8;
+
         cursor: pointer;
         text-transform: uppercase;
         &:hover {
@@ -67,10 +82,8 @@
       }
 
       .active {
+        color: white;
         background: var(--primary);
-        &:hover {
-          color: white;
-        }
       }
     }
 
