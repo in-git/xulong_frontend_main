@@ -9,7 +9,7 @@
             :key="key"
             :value="item.label"
           >
-            {{ t[aliasOptions[item.label]] }}
+            <span class="label"> {{ item.label }}</span>
           </a-radio>
         </a-radio-group>
       </div>
@@ -56,18 +56,17 @@
 </template>
 
 <script setup lang="ts">
+  import { preview } from '@/api/service/device/device';
   import { listGoods } from '@/api/service/goods/goods';
   import { Goods } from '@/api/service/goods/types';
-  import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import { TableColumnData } from '@arco-design/web-vue';
-  import { onMounted, watch, ref, computed } from 'vue';
-  import { preview } from '@/api/service/device/device';
   import useTableConfig from '@/hook/useTableConfig';
-  import { useRouter } from 'vue-router';
+  import translate, { useTranslateTable } from '@/hook/useTranslate';
   import { IQueryParams } from '@/interface/http/IAxios';
-  import { aliasOptions } from '@/data/system/selection';
-  import { goodsList, selectedKeys, showDispatch } from './form';
+  import { TableColumnData } from '@arco-design/web-vue';
+  import { onMounted, ref, watch } from 'vue';
+  import { useRouter } from 'vue-router';
   import { form } from '../priceTag/form';
+  import { goodsList, selectedKeys, showDispatch } from './form';
 
   const router = useRouter();
 
@@ -193,5 +192,8 @@
     height: 100%;
     overflow: hidden;
     overflow-y: auto;
+  }
+  .label {
+    text-transform: uppercase;
   }
 </style>

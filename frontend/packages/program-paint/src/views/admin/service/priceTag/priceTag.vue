@@ -237,81 +237,96 @@
       :title="tc['操作']"
       :footer="false"
       :mask-closable="false"
-      width="700px"
+      width="500px"
     >
-      <a-form :model="form" layout="vertical" @submit="updateTag">
-        <a-form-item
-          field="tagCode"
-          :rules="{
-            required: true,
-            maxLength: 18,
-            minLength: 16,
-            message: tc['校验失败'],
-          }"
-          :label="t['价签编码']"
+      <a-card :bordered="false">
+        <a-form
+          :model="form"
+          @submit="updateTag"
+          :wrapper-col-props="{ span: 16 }"
         >
-          <a-input
-            v-model="form.tagCode"
-            :min-length="16"
-            :max-length="18"
-            allow-clear
-            show-word-limit
-          />
-        </a-form-item>
+          <a-form-item
+            field="tagCode"
+            :rules="{
+              required: true,
+              maxLength: 18,
+              minLength: 16,
+              message: tc['校验失败'],
+            }"
+            :label="t['价签编码']"
+          >
+            <a-input
+              v-model="form.tagCode"
+              :min-length="16"
+              :max-length="18"
+              allow-clear
+              show-word-limit
+            />
+          </a-form-item>
 
-        <a-form-item
-          field="location"
-          :rules="{
-            message: tc['校验失败'],
-          }"
-          :label="t['区域']"
-        >
-          <a-input v-model="form.location" allow-clear show-word-limit />
-        </a-form-item>
+          <a-form-item
+            field="location"
+            :rules="{
+              message: tc['校验失败'],
+            }"
+            :label="t['区域']"
+          >
+            <a-input v-model="form.location" allow-clear show-word-limit />
+          </a-form-item>
 
-        <!--  -->
-        <a-form-item
-          field="resolutionId"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['价签尺寸']"
-        >
-          <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
-        </a-form-item>
-        <!--  -->
-        <a-form-item
-          field="tagColor"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['价签颜色']"
-        >
-          <a-select
-            v-model="form.tagColor"
-            :options="deviceColorList"
-          ></a-select>
-        </a-form-item>
+          <!--  -->
+          <a-form-item
+            field="resolutionId"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['价签尺寸']"
+          >
+            <a-select
+              v-model="form.resolutionId"
+              :options="ratioList"
+            ></a-select>
+          </a-form-item>
+          <!--  -->
+          <a-form-item
+            field="tagColor"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['价签颜色']"
+          >
+            <a-select
+              v-model="form.tagColor"
+              :options="deviceColorList"
+            ></a-select>
+          </a-form-item>
 
-        <a-form-item
-          field="stationId"
-          :rules="{ message: tc['校验失败'] }"
-          :label="t['选取基站']"
-        >
-          <a-select v-model="form.stationId" :options="stationList"></a-select>
-        </a-form-item>
+          <a-form-item
+            field="stationId"
+            :rules="{ message: tc['校验失败'] }"
+            :label="t['选取基站']"
+          >
+            <a-select
+              v-model="form.stationId"
+              :options="stationList"
+            ></a-select>
+          </a-form-item>
 
-        <!-- <a-form-item field="mac" :label="t['mac']">
+          <!-- <a-form-item field="mac" :label="t['mac']">
           <a-auto-complete v-model="form.mac" :data="macData" />
         </a-form-item> -->
-        <a-form-item field="bindMode" :label="t['绑定模式']">
-          <a-radio-group v-model="form.bindMode">
-            <a-radio value="1">{{ t['手动'] }}</a-radio>
-            <a-radio value="0">{{ t['自动'] }}</a-radio>
-          </a-radio-group>
-        </a-form-item>
-        <a-form-item>
-          <a-button html-type="submit" type="primary">
-            {{ t['保存'] }}
-          </a-button>
-        </a-form-item>
-      </a-form>
+          <a-form-item field="bindMode" :label="t['绑定模式']">
+            <a-radio-group v-model="form.bindMode">
+              <a-radio value="1">{{ t['手动'] }}</a-radio>
+              <a-radio value="0">{{ t['自动'] }}</a-radio>
+            </a-radio-group>
+          </a-form-item>
+          <a-form-item>
+            <div class="w-100 text-right">
+              <a-button class="mr-4" @click="showForm = false">取消 </a-button>
+              <a-button html-type="submit" type="primary">
+                {{ t['保存'] }}
+              </a-button>
+            </div>
+          </a-form-item>
+        </a-form></a-card
+      >
     </a-modal>
     <a-modal
       v-model:visible="showDispatch"
@@ -352,48 +367,48 @@
 
 <script setup lang="ts">
   import { queryResolution } from '@/api/service/device/device';
-import {
-addPriceTag,
-downloadFile,
-listPriceTag,
-manifestFile,
-relations,
-updatePriceTag,
-} from '@/api/service/priceTag/priceTag';
-import { Tag } from '@/api/service/priceTag/types';
-import { queryStation } from '@/api/service/station/station';
-import { deviceColorList, scopeOptions } from '@/data/system/selection';
-import { getBindMode, isOnline } from '@/data/system/status';
-import translate from '@/hook/useTranslate';
-import { IQueryParams } from '@/interface/http/IAxios';
-import { getTagTableConfig } from '@/store/modules/form/form.utils';
-import { getUserInfo } from '@/store/modules/user/utils';
-import { getResult } from '@/utils/form';
-import { camelToUnderline } from '@/utils/reg';
-import { copyText, importAssets } from '@/utils/utils';
-import { SelectOption, TableColumnData } from '@arco-design/web-vue';
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import GlobalSearch from '../../components/GlobalSearch.vue';
-import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
-import { getColumns } from '../../utils/form';
-import Device from '../device/device.vue';
-import Dispatch from '../device/dispatch.vue';
-import { goodsList, showDispatch } from '../device/form';
-import HistoryVue from '../sendqueue/details/details.vue';
-import AssignmentVue from './assignment/Assignment.vue';
-import { columns } from './columns';
-import {
-form,
-resetForm,
-selectedKeys,
-showAssignment,
-showForm,
-stationList,
-tableData,
-transferColumns,
-} from './form';
-import { conditionOptions } from './options';
-import Upgrade from './upgrade.vue';
+  import {
+    addPriceTag,
+    downloadFile,
+    listPriceTag,
+    manifestFile,
+    relations,
+    updatePriceTag,
+  } from '@/api/service/priceTag/priceTag';
+  import { Tag } from '@/api/service/priceTag/types';
+  import { queryStation } from '@/api/service/station/station';
+  import { deviceColorList, scopeOptions } from '@/data/system/selection';
+  import { getBindMode, isOnline } from '@/data/system/status';
+  import translate from '@/hook/useTranslate';
+  import { IQueryParams } from '@/interface/http/IAxios';
+  import { getTagTableConfig } from '@/store/modules/form/form.utils';
+  import { getUserInfo } from '@/store/modules/user/utils';
+  import { getResult } from '@/utils/form';
+  import { camelToUnderline } from '@/utils/reg';
+  import { copyText, importAssets } from '@/utils/utils';
+  import { SelectOption, TableColumnData } from '@arco-design/web-vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+  import GlobalSearch from '../../components/GlobalSearch.vue';
+  import GlobleTableConfig from '../../components/GlobleTableConfig.vue';
+  import { getColumns } from '../../utils/form';
+  import Device from '../device/device.vue';
+  import Dispatch from '../device/dispatch.vue';
+  import { goodsList, showDispatch } from '../device/form';
+  import HistoryVue from '../sendqueue/details/details.vue';
+  import AssignmentVue from './assignment/Assignment.vue';
+  import { columns } from './columns';
+  import {
+    form,
+    resetForm,
+    selectedKeys,
+    showAssignment,
+    showForm,
+    stationList,
+    tableData,
+    transferColumns,
+  } from './form';
+  import { conditionOptions } from './options';
+  import Upgrade from './upgrade.vue';
 
   const queryObject = {
     pageNum: 1,
@@ -559,7 +574,19 @@ import Upgrade from './upgrade.vue';
     },
     { deep: true }
   );
+
+  const getStations = () => {
+    queryStation().then((res) => {
+      stationList.value = res.data.map((item: any) => {
+        return {
+          label: item.stationNum,
+          value: item.stationId,
+        };
+      });
+    });
+  };
   onMounted(async () => {
+    await getStations();
     await getResolutions();
     await getList();
     setColumnsData();
@@ -571,16 +598,6 @@ import Upgrade from './upgrade.vue';
   }
 
   async function editTag(tag: Tag) {
-    await queryStation().then((res) => {
-      stationList.value = res.data.map((item: any) => {
-        return {
-          label: item.stationNum,
-          value: item.stationId,
-        };
-      });
-      console.log(stationList.value);
-      
-    });
     form.value = tag;
     showForm.value = true;
   }

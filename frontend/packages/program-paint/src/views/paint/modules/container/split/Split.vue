@@ -4,7 +4,7 @@
       <li
         v-for="(item, key) in stageConfig.subs"
         :key="key"
-        class="flex-s flex"
+        class="flex-s flex relative"
         :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >
@@ -66,7 +66,7 @@
 
     ul {
       display: grid;
-
+      gap: 12px;
       li {
         width: $hh;
         height: $hh;
@@ -103,5 +103,6 @@
     line-height: 24px;
     cursor: pointer;
     opacity: 0;
+    z-index: 10;
   }
 </style>
