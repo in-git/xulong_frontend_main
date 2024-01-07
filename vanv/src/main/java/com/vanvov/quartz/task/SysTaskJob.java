@@ -98,7 +98,7 @@ public class SysTaskJob {
             String string = entry.getKey();
             Map<String, Integer> value = entry.getValue();
 
-            int times = value.get("times") == null ? 0 : value.get("times");
+            int times = value.getOrDefault("times", 0);
             // 超过次数,移除出列表
             if (times > 30) {
                 logger.info("已超过30次，移除出通知列表 {}", string);

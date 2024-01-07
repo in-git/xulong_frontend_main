@@ -1,6 +1,7 @@
 package com.vanvov.modules.goods.goods.service.impl;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -76,10 +77,25 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Stream<EptGoodsVo> stream = iPage.getRecords().stream();
         // 已绑定各个尺寸的数量
         if ("0".equals(vo.getParams().get("queryType"))) {
-            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().select(EptPriceTag::getGoodsId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs);
+            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptPriceTag::getGoodsId, EptPriceTag::getRef, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs)
+                    // JSON交集
+                    .or().apply("JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY(" + longs.stream().map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+
             List<EptPriceTag> priceTags = SpringUtils.getBean(EptPriceTagMapper.class).selectList(wrapper);
             if (priceTags != null && !priceTags.isEmpty()) {
-                Map<Long, List<EptPriceTag>> mTags = priceTags.stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
+
+                Map<Long, List<EptPriceTag>> mTags = priceTags.stream().map(t -> {
+                    if (t.getGoodsId() == null) {
+                        return t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> {
+                            EptPriceTag copied = CglibBeanCopierUtils.copyProperties(t, EptPriceTag.class);
+                            copied.setGoodsId(t1.getLong("value"));
+                            return copied;
+                        });
+                    }
+                    return Stream.of(t);
+                }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList())).orElse(new ArrayList<>()).stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
+
                 iPage.setRecords(stream.peek(t -> {
                     if (mTags.containsKey(t.getGoodsId())) {
 
