@@ -1,14 +1,7 @@
 <template>
   <div>
     <div class="text-center p-8">
-      <img
-        fit="fill"
-        :preview="false"
-        :src="comLogo"
-        class="w-100"
-        height="80"
-        @load="load"
-      />
+      <img fit="fill" :preview="false" :src="comLogo" class="w-100" height="80" @load="load" />
     </div>
     <a-menu :selected-keys="useKeys">
       <div v-for="(item, key) in menuList" :key="key">
@@ -52,62 +45,61 @@
 </template>
 
 <script setup lang="ts">
-  import { getRouters } from '@/api/service/system/menu';
-  import { navItem } from '@/api/service/system/types';
-  import { currentNavigation } from '@/data/bus/system';
-  import translate from '@/hook/useTranslate';
-  import { deleteUserInfo } from '@/store/modules/user/utils';
-  import { computed, onMounted, ref, watch } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { pageSetting } from './bus';
-  import iconMap from './icons';
-  import logo from './logo';
+import { getRouters } from "@/api/service/system/menu";
+import { navItem } from "@/api/service/system/types";
+import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
+import { computed, onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
+import { pageSetting } from "./bus";
+import iconMap from "./icons";
+import logo from "./logo";
 
-  const t = translate('菜单');
-  const router = useRouter();
-  const loading = ref(false);
+const t = translate("菜单");
+const router = useRouter();
+const loading = ref(false);
 
-  const comLogo = computed(() => {
-    return pageSetting.value.logo || logo;
-  });
-  const load = () => {
-    loading.value = false;
-  };
-  const useKeys = ref<string[]>([]);
-  const menuList = ref([] as Array<any>);
+const comLogo = computed(() => {
+  return pageSetting.value.logo || logo;
+});
+const load = () => {
+  loading.value = false;
+};
+const useKeys = ref<string[]>([]);
+const menuList = ref([] as Array<any>);
 
-  onMounted(() => {
-    getRouters().then((res) => {
-      if (res.code === 200) {
-        menuList.value = res.data.filter((item: any) => item.path);
-      }
-    });
-  });
-
-  const onClickMenuItem = async (item: navItem) => {
-    currentNavigation.value = item;
-    router.push({
-      path: `/${item.component}/`,
-    });
-  };
-
-  const getPath = (item: any) => {
-    return item.children[0].component;
-  };
-  const getIcon = (icon: string) => {
-    return iconMap[icon];
-  };
-  watch(
-    router.currentRoute,
-    () => {
-      useKeys.value = [];
-      useKeys.value.push(router.currentRoute.value.name?.toString() || '');
-    },
-    {
-      deep: true,
-      immediate: true,
+onMounted(() => {
+  getRouters().then((res) => {
+    if (res.code === 200) {
+      menuList.value = res.data.filter((item: any) => item.path);
     }
-  );
+  });
+});
+
+const onClickMenuItem = async (item: navItem) => {
+  currentNavigation.value = item;
+  router.push({
+    path: `/${item.component}/`
+  });
+};
+
+const getPath = (item: any) => {
+  return item.children[0].component;
+};
+const getIcon = (icon: string) => {
+  return iconMap[icon];
+};
+watch(
+  router.currentRoute,
+  () => {
+    useKeys.value = [];
+    useKeys.value.push(router.currentRoute.value.name?.toString() || "");
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 </script>
 
 <style></style>

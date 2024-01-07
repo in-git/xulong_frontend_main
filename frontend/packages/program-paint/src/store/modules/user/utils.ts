@@ -1,5 +1,5 @@
-import { storeToRefs } from 'pinia';
 import { IUser } from '@/api/service/user/types';
+import { storeToRefs } from 'pinia';
 import { userStore } from './user';
 
 /**

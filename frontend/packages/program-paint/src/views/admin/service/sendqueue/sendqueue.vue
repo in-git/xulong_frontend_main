@@ -49,6 +49,9 @@
         <template #index="{ rowIndex }">
           {{ rowIndex + 1 }}
         </template>
+        <template #triggerType="{record}">
+          <a-tag>{{ t[record.triggerType] }}</a-tag>
+        </template>
 
         <template #actions="{ record }">
           <a-link @click="reissue(record)">{{ t['补发'] }}</a-link>

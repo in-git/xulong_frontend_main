@@ -1,12 +1,12 @@
 import { App } from 'vue';
-import { focus } from './foucs';
+import { auth } from './auth';
 import { copy } from './copy';
+import './directives.scss';
 import { draggable } from './draggable';
 import { ellipsis } from './ellipsis';
-import { tooltip } from './tooltip';
-import { auth } from './auth';
+import { focus } from './focus';
 import { noPaste } from './no-paste';
-import './directives.scss';
+import { tooltip } from './tooltip';
 
 export default {
   install(app: App) {

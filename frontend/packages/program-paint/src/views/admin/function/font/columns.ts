@@ -1,4 +1,3 @@
-import { ref } from 'vue';
 
 import { TableColumnData } from '@arco-design/web-vue';
 

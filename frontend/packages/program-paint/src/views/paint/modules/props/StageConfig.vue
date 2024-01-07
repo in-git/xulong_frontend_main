@@ -2,18 +2,18 @@
   <div>
     <x-collapse expand :title="t['画布配置']" class="px-16">
       <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t['背景颜色'] }}</div>
+        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <ColorPicker v-model="currentStage.backgroundColor"></ColorPicker>
       </a-space>
 
       <a-space class="mt-8" size="medium">
-        <a-button  @click="setPerfectScale">
+        <a-button @click="setPerfectScale">
           <icon-paste />
         </a-button>
-        <a-button  @click="stageConfig.scale = 1">
+        <a-button @click="stageConfig.scale = 1">
           <icon-original-size />
         </a-button>
-        <a-button  @click="setChildCenter">
+        <a-button @click="setChildCenter">
           <icon-refresh />
         </a-button>
       </a-space>
@@ -23,15 +23,15 @@
       <div class="flex justify-between flex-wrap">
         <!-- 是否显示标尺 -->
         <a-checkbox v-model="stageConfig.showRule">
-          <span class="text-12 text-999">{{ t['标尺'] }}</span>
+          <span class="text-12 text-999">{{ t["标尺"] }}</span>
         </a-checkbox>
         <!-- 显示坐标信息 -->
         <a-checkbox v-model="stageConfig.showSubline">
-          <span class="text-12 text-999">{{ t['辅助线'] }}</span>
+          <span class="text-12 text-999">{{ t["辅助线"] }}</span>
         </a-checkbox>
         <!-- 镂空手柄 -->
         <a-checkbox v-model="stageConfig.ghostHandle">
-          <span class="text-12 text-999">{{ t['镂空手柄'] }}</span>
+          <span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
         </a-checkbox>
         <a-checkbox v-model="stageConfig.showOutline">
           <span class="text-12 text-999">dashed</span>
@@ -39,7 +39,7 @@
       </div>
     </x-collapse>
     <!-- <a-modal
-      v-model:visible="modal.visiable"
+      v-model:visible="modal.visible"
       @ok="clear"
       :title="t['警告']"
       :ok-text="t['确定']"
@@ -51,21 +51,21 @@
 </template>
 
 <script lang="ts" setup>
-  import {
-    currentStage,
-    setChildCenter,
-    setGhostHandle,
-    setPerfectScale,
-    stageConfig,
-  } from '@/data/bus/stage';
-  import XCollapse from '@/components/collapse/index.vue';
-  import { watch } from 'vue';
-  import translate from '@/hook/useTranslate';
-  import ColorPicker from '../components/color-picker/ColorPicker.vue';
+import XCollapse from "@/components/collapse/index.vue";
+import {
+  currentStage,
+  setChildCenter,
+  setGhostHandle,
+  setPerfectScale,
+  stageConfig
+} from "@/data/bus/stage";
+import translate from "@/hook/useTranslate";
+import { watch } from "vue";
+import ColorPicker from "../components/color-picker/ColorPicker.vue";
 
-  const t = translate('模板模块');
+const t = translate("模板模块");
 
-  watch(stageConfig.value, () => {
-    setGhostHandle(stageConfig.value.ghostHandle);
-  });
+watch(stageConfig.value, () => {
+  setGhostHandle(stageConfig.value.ghostHandle);
+});
 </script>

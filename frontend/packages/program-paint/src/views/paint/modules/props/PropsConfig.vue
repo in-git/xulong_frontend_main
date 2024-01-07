@@ -13,24 +13,24 @@
 </template>
 
 <script setup lang="ts">
-  import { currentShape, dragBoxConfig } from '@/data/bus/shapes';
-  import { computed } from 'vue';
-  import translate from '@/hook/useTranslate';
-  import XCollapse from '@/components/collapse/index.vue';
-  import BaseInfo from './sub-components/BaseInfo.vue';
-  import DynamicComponent from './sub-components/DynamicComponent.vue';
-  import Selection from './selection/SelectionConfig.vue';
+import XCollapse from "@/components/collapse/index.vue";
+import { currentShape, dragBoxConfig } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
+import { computed } from "vue";
+import Selection from "./selection/SelectionConfig.vue";
+import BaseInfo from "./sub-components/BaseInfo.vue";
+import DynamicComponent from "./sub-components/DynamicComponent.vue";
 
-  const t = translate('模板模块');
+const t = translate("模板模块");
 
-  const mode = computed(() => {
-    return dragBoxConfig.value.show;
-  });
+const mode = computed(() => {
+  return dragBoxConfig.value.show;
+});
 </script>
 
 <style lang="scss" scoped>
-  .overflow {
-    max-height: 860px;
-    overflow-y: auto;
-  }
+.overflow {
+  max-height: 860px;
+  overflow-y: auto;
+}
 </style>
