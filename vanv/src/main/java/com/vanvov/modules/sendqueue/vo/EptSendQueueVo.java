@@ -143,12 +143,18 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(value = 1)
     private Long deptId;
 
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String err;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String errDesc;
+
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String statusDesc;
 
-    @FieldExecuteAttr(value = 1)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private String err;
+    private String triggerDesc;
 
     @ExcelIgnore
     @JsonIgnore

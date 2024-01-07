@@ -1,12 +1,7 @@
 package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
-import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.framework.web.service.TokenService;
 import lombok.Getter;
-
-import java.util.Locale;
 
 /**
  * @author HuangYongLang
@@ -15,15 +10,15 @@ import java.util.Locale;
  * @date 2023/6/14
  */
 public enum TriggerType implements IEnum<String> {
-    // "绑定下发", "模版更新", "商品更新", "计划任务", "解绑下发"
-    BIND("0", "queue.trigger.bind"), TEMPLATE_UPDATE("1", "queue.trigger.template"), GOODS_UPDATE("2", "queue.trigger.goods"), TIMER_UPDATE("3", "queue.trigger.timer"), UNBIND("4", "queue.trigger.unbind");
+    // "绑定下发", "模版更新", "商品更新", "定时任务", "解绑下发"
+    BIND("0", "绑定下发"), TEMPLATE_UPDATE("1", "模版更新"), GOODS_UPDATE("2", "商品更新"), TIMER_UPDATE("3", "定时任务"), UNBIND("4", "解绑下发");
     private final String value;
     @Getter
-    private final String i18n;
+    private final String desc;
 
-    TriggerType(String value, String i18n) {
+    TriggerType(String value, String desc) {
         this.value = value;
-        this.i18n = i18n;
+        this.desc = desc;
     }
 
     @Override
@@ -35,12 +30,11 @@ public enum TriggerType implements IEnum<String> {
      * @param value 类型
      */
     public static String findTrigger(String value) {
-        if (value == null) return MessageUtils.message(BIND.getI18n());
+        if (value == null) return "Unknown";
 
-        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
         for (TriggerType enums : TriggerType.values()) {
-            if (enums.getValue().equals(value)) return MessageUtils.message(locale, enums.getI18n());
+            if (enums.getValue().equals(value)) return enums.getDesc();
         }
-        return MessageUtils.message(locale, BIND.getI18n());
+        return "Unknown";
     }
 }

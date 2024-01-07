@@ -1,7 +1,6 @@
 package com.vanvov.modules.common.mqtt.handler;
 
 import com.alibaba.fastjson2.JSONObject;
-import com.alibaba.fastjson2.JSONPath;
 import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.constant.RedisKey;
@@ -53,33 +52,6 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
-        // 新协议转换
-        if ("test01MoreAp".equals(jo.getString("stationNum")) || "test02MoreAp".equals(jo.getString("stationNum"))) {
-            List<JSONObject> tags = jo.getObject("tags", new TypeReference<>() {
-            });
-            List<JSONObject> objects = tags.stream().peek(t -> {
-                if (t.containsKey("stateWordSum")) {
-                    Integer word0 = t.getInteger("word0");
-                    byte i1 = (byte) ((word0 >> 16) & 0xff);
-                    byte i2 = (byte) ((word0 >> 8) & 0xff);
-                    byte i3 = (byte) (word0 & 0xff);
-                    // 版本
-                    String version = i1 + "." + i2 + "." + i3;
-                    t.put("version", version);
-                    Integer word1 = t.getInteger("word1");
-                    // 电压
-                    int soc = ((word1 >> 16) & 0xffff);
-                    t.put("soc", soc);
-                    // 温度
-                    int c = ((word1 >> 8) & 0xff);
-                    t.put("celsius", c);
-                    t.put("nProto", true);
-                }
-            }).collect(Collectors.toList());
-            // 重写数据
-            JSONPath.set(jo, "$.tags", objects);
-        }
-
         MQPriceTagInfo object = jo.toJavaObject(MQPriceTagInfo.class);
         String count = object.getRangeTag();
         if (StringUtils.isBlank(count)) {
@@ -99,8 +71,30 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         // 更新基站信号范围内价签个数与基站的状态
         long range = object.getTags().stream().map(MQPriceTagInfo.TagInfo::getTagCode).distinct().count();
         stationService.lambdaUpdate().set(EptStation::getRangeTag, range).set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationId, id).update();
+        // 新协议转换
+        List<JSONObject> tags = jo.getObject("tags", new TypeReference<>() {
+        });
+        List<MQPriceTagInfo.TagInfo> objects = tags.stream().peek(t -> {
+            if (t.containsKey("stateWordSum") && t.containsKey("word0")) {
+                Integer word0 = t.getInteger("word0");
+                byte i1 = (byte) ((word0 >> 16) & 0xff);
+                byte i2 = (byte) ((word0 >> 8) & 0xff);
+                byte i3 = (byte) (word0 & 0xff);
+                // 版本
+                String version = i1 + "." + i2 + "." + i3;
+                t.put("version", version);
+                Integer word1 = t.getInteger("word1");
+                // 电压
+                int soc = ((word1 >> 16) & 0xffff);
+                t.put("soc", soc);
+                // 温度
+                int c = ((word1 >> 8) & 0xff);
+                t.put("celsius", c);
+                t.put("nProto", true);
+            }
+        }).map(t -> t.toJavaObject(MQPriceTagInfo.TagInfo.class)).collect(Collectors.toList());
         // 处理数据
-        handler(station, object.getTags());
+        handler(station, objects);
     }
 
     /**

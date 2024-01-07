@@ -1,13 +1,8 @@
 package com.vanvov.common.enums;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
-import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.framework.web.service.TokenService;
 import lombok.Getter;
 import lombok.ToString;
-
-import java.util.Locale;
 
 /**
  * @authoer: HuangYongLang
@@ -18,15 +13,15 @@ import java.util.Locale;
 @ToString
 public enum QueueStatus implements IEnum<String> {
     // 待下发、已下发、更新中、已更新、任务超时、已取消
-    READY("0", "queue.state.ready"), SENDING("1", "queue.state.send"), UPDATING("2", "queue.state.updating"), UPDATED("3", "queue.state.updated"), TIMEOUT("4", "queue.state.timeout"), CANCEL("5", "queue.state.cancel");
+    READY("0", "加入队列"), SENDING("1", "待更新"), UPDATING("2", "更新中"), UPDATED("3", "已更新"), TIMEOUT("4", "任务超时"), CANCEL("5", "已取消");
 
     private final String value;
     @Getter
-    private final String i18n;
+    private final String desc;
 
-    QueueStatus(String value, String i18n) {
+    QueueStatus(String value, String desc) {
         this.value = value;
-        this.i18n = i18n;
+        this.desc = desc;
     }
 
     @Override
@@ -38,12 +33,11 @@ public enum QueueStatus implements IEnum<String> {
      * @param value 类型
      */
     public static String findDesc(String value) {
-        if (value == null) return MessageUtils.message("queue.state.unknown");
+        if (value == null) return "Unknown";
 
-        final Locale locale = SpringUtils.getBean(TokenService.class).getBrowseLocale();
-        for (QueueStatus status : QueueStatus.values()) {
-            if (status.getValue().equals(value)) return MessageUtils.message(locale, status.getI18n());
+        for (QueueStatus enums : QueueStatus.values()) {
+            if (enums.getValue().equals(value)) return enums.getDesc();
         }
-        return MessageUtils.message(locale, "queue.state.unknown");
+        return "Unknown";
     }
 }
