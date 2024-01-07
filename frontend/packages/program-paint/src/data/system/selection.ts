@@ -153,29 +153,6 @@ export const positionMap = ref([
   },
 ]);
 
-export const smartDevice = ref([
-  {
-    title: '手机',
-    value: '手机',
-    width: 414,
-    height: 710,
-    scale: 1,
-  },
-  {
-    title: '笔记本',
-    value: '笔记本',
-    width: 1220,
-    height: 710,
-    scale: 0.75,
-  },
-  {
-    title: '台式电脑',
-    value: '台式电脑',
-    width: 1920,
-    height: 976,
-    scale: 0.3,
-  },
-]);
 
 export const verticalAlignList = ref([
   {

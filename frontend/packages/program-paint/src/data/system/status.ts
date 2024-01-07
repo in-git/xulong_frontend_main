@@ -45,3 +45,13 @@ export const getQueueStatus = (status: number) => {
   };
   return statusList[status];
 };
+
+export const errOptions:{
+  [key in string]: string
+} = {
+  0:"价签不在线",
+  1:"无法发送主题",
+  2:"网关未响应",
+  3:"缓存已过期",
+  4:"未绑定基站"
+}
