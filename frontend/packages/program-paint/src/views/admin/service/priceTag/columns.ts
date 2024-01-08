@@ -1,5 +1,5 @@
-import { TableColumnData } from '@arco-design/web-vue';
 import translate from '@/hook/useTranslate';
+import { TableColumnData } from '@arco-design/web-vue';
 
 const t = translate('价签管理');
 // eslint-disable-next-line import/prefer-default-export

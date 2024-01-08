@@ -31,9 +31,9 @@
           >
             <a-button>{{ t["表配置"] }}</a-button>
             <template #content>
-              <GlobleTableConfig
+              <GlobalTableConfig
                 :table-config="getTagTableConfig().tableConfig"
-              ></GlobleTableConfig>
+              ></GlobalTableConfig>
             </template>
           </a-popover>
 
@@ -358,6 +358,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
+import GlobalTableConfig from "@/views/admin/components/GlobalTableConfig.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";

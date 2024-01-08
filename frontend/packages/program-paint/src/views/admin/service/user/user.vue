@@ -3,10 +3,10 @@
     <a-card :bordered="false" class="mb-12">
       <div class="flex justify-between">
         <div class="flex gc-4">
-          <a-button type="primary" @click="newItem">{{ t['新增'] }}</a-button>
+          <a-button type="primary" @click="newItem">{{ t["新增"] }}</a-button>
         </div>
         <div class="flex gc-4">
-          <a-button  @click="getList">
+          <a-button @click="getList">
             <IconRefresh />
           </a-button>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
@@ -29,16 +29,16 @@
           current: tableConfig.current,
           showJumper: true,
           showPageSize: true,
-          showTotal: true,
+          showTotal: true
         }"
         @page-change="pageChange"
       >
         <template #more="{ record }">
           <div class="flex justify-center gc-4">
-            <a-link  @click="editUser(record)">
+            <a-link @click="editUser(record)">
               <IconEdit></IconEdit>
             </a-link>
-            <InDelete  @ok="delByIds(record.userId)">
+            <InDelete @ok="delByIds(record.userId)">
               <IconDelete />
             </InDelete>
           </div>
@@ -89,18 +89,12 @@
         </a-form-item>
 
         <a-form-item field="roleIds" :label="t['角色']">
-          <a-select
-            v-model="formModal.roleIds"
-            multiple
-            :options="roleOptions"
-          ></a-select>
+          <a-select v-model="formModal.roleIds" multiple :options="roleOptions"></a-select>
         </a-form-item>
 
         <a-form-item>
           <div class="flex w-100">
-            <a-button type="primary" html-type="submit">{{
-              t['保存']
-            }}</a-button>
+            <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
           </div>
         </a-form-item>
       </a-form>
@@ -109,110 +103,103 @@
 </template>
 
 <script setup lang="ts">
-  import useTableConfig from '@/hook/useTableConfig';
-  import { onMounted, ref } from 'vue';
-  import translate, { useTranslateTable } from '@/hook/useTranslate';
-  import {
-    addUser,
-    listUser,
-    delUser,
-    updateUser,
-    getUser,
-  } from '@/api/service/user/user';
-  import { IUser } from '@/api/service/user/types';
-  import { getResult } from '@/utils/form';
-  import { listRole } from '@/api/service/user/roles';
-  import { formModal, resetForm } from './form';
-  import columns from './columns';
-  import InDelete from '../../components/InDelete.vue';
+import { listRole } from "@/api/service/user/roles";
+import { IUser } from "@/api/service/user/types";
+import { addUser, delUser, getUser, listUser, updateUser } from "@/api/service/user/user";
+import useTableConfig from "@/hook/useTableConfig";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
+import { onMounted, ref } from "vue";
+import InDelete from "../../components/InDelete.vue";
+import columns from "./columns";
+import { formModal, resetForm } from "./form";
 
-  const tc = translate('公共模块');
-  const watchColumn = useTranslateTable('用户管理', columns);
-  const t = translate('用户管理');
-  const tr = translate('角色管理');
-  const roleOptions = ref([] as Array<any>);
+const tc = translate("公共模块");
+const watchColumn = useTranslateTable("用户管理", columns);
+const t = translate("用户管理");
+const tr = translate("角色管理");
+const roleOptions = ref([] as Array<any>);
 
-  const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-    useTableConfig(columns);
+const { tableConfig, rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 
-  const tableData = ref([] as Array<IUser>);
+const tableData = ref([] as Array<IUser>);
 
-  function getList() {
-    listUser({
-      pageNum: tableConfig.value.current,
-      pageSize: tableConfig.value.pageSize,
-      orderByColumn: 'create_time',
-      isAsc: 'desc',
-    }).then((res) => {
-      tableData.value = res.rows;
-      tableConfig.value.total = res.total;
-    });
-  }
-
-  onMounted(() => {
-    getList();
+function getList() {
+  listUser({
+    pageNum: tableConfig.value.current,
+    pageSize: tableConfig.value.pageSize,
+    orderByColumn: "create_time",
+    isAsc: "desc"
+  }).then((res) => {
+    tableData.value = res.rows;
+    tableConfig.value.total = res.total;
   });
+}
 
-  function pageChange(index: number) {
-    tableConfig.value.current = index;
-    getList();
-  }
+onMounted(() => {
+  getList();
+});
 
-  async function editUser(user: IUser) {
-    const result = await getUser(user.userId as string);
+function pageChange(index: number) {
+  tableConfig.value.current = index;
+  getList();
+}
 
-    const { data } = result;
-    formModal.value = {
-      ...data.user,
+async function editUser(user: IUser) {
+  const result = await getUser(user.userId as string);
+
+  const { data } = result;
+  formModal.value = {
+    ...data.user
+  };
+  roleOptions.value = data.roles.map((pres: any) => {
+    return {
+      label: tr.value[pres.roleName] || pres.roleName,
+      value: pres.roleId,
+      disabled: pres.disable
     };
-    roleOptions.value = data.roles.map((pres: any) => {
-      return {
-        label: tr.value[pres.roleName] || pres.roleName,
-        value: pres.roleId,
-        disabled: pres.disable,
-      };
-    });
-    formModal.value.roleIds = [];
-    formModal.value.show = true;
-    data.roleIds.forEach((role: any) => {
-      formModal.value.roleIds?.push(role);
-    });
+  });
+  formModal.value.roleIds = [];
+  formModal.value.show = true;
+  data.roleIds.forEach((role: any) => {
+    formModal.value.roleIds?.push(role);
+  });
+}
+
+async function delByIds(id?: string) {
+  let ids = [];
+  if (id) {
+    ids = [id];
+  } else {
+    ids = selectedKeys.value;
   }
+  const result = await delUser(ids);
+  getResult(result, getList, formModal.value);
+  selectedKeys.value = [];
+}
 
-  async function delByIds(id?: string) {
-    let ids = [];
-    if (id) {
-      ids = [id];
-    } else {
-      ids = selectedKeys.value;
-    }
-    const result = await delUser(ids);
-    getResult(result, getList, formModal.value);
-    selectedKeys.value = [];
+/**
+ * 注释: 上传
+ *
+ * */
+const save = async () => {
+  let result;
+  if (formModal.value.userId) {
+    result = await updateUser(formModal.value);
+  } else {
+    result = await addUser(formModal.value);
   }
+  getResult(result, getList, formModal.value);
+};
 
-  /**
-   * 注释: 上传
-   *
-   * */
-  const save = async () => {
-    let result;
-    if (formModal.value.userId) {
-      result = await updateUser(formModal.value);
-    } else {
-      result = await addUser(formModal.value);
-    }
-    getResult(result, getList, formModal.value);
-  };
-
-  const newItem = async () => {
-    resetForm();
-    formModal.value.show = true;
-    roleOptions.value = (await listRole()).data.map((e: any) => {
-      return {
-        label: e.roleName,
-        value: e.roleId,
-      };
-    });
-  };
+const newItem = async () => {
+  resetForm();
+  formModal.value.show = true;
+  roleOptions.value = (await listRole()).data.map((e: any) => {
+    return {
+      label: e.roleName,
+      value: e.roleId
+    };
+  });
+};
 </script>

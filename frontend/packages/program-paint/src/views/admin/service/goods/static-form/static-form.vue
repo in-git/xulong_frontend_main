@@ -4,10 +4,7 @@
       <div class="upload flex flex-s">
         <div>
           <a-form-item field="goodsPhoto">
-            <div
-              v-if="form.goodsPhoto"
-              class="cursor-pointer flex flex-col gr-12"
-            >
+            <div v-if="form.goodsPhoto" class="cursor-pointer flex flex-col gr-12">
               <a-image
                 v-if="!!form.goodsPhoto"
                 height="100"
@@ -23,22 +20,17 @@
             </div>
             <div v-else class="text-center">
               <a-button type="primary" @click="uploadImage">
-                {{ t['点击上传'] }}
+                {{ t["点击上传"] }}
                 <icon-upload />
               </a-button>
-              <div class="text-999 mt-12">{{ t['商品图片'] }}</div>
+              <div class="text-999 mt-12">{{ t["商品图片"] }}</div>
             </div>
           </a-form-item>
         </div>
       </div>
       <!--  -->
       <div class="grid">
-        <a-form-item
-          field="barCode"
-          required
-          :rules="barcodeRules"
-          :label="t['条形码']"
-        >
+        <a-form-item field="barCode" required :rules="barcodeRules" :label="t['条形码']">
           <a-input v-model="form.barCode" allow-clear :max-length="120" />
           <!-- <input type="number" v-model="form.barCode" class="w-100" /> -->
         </a-form-item>
@@ -48,12 +40,7 @@
           :label="t['商品名称']"
           :rules="{ required: true, message: t['必填'] }"
         >
-          <a-input
-            v-model="form.goodsName"
-            :max-length="100"
-            allow-clear
-            show-word-limit
-          />
+          <a-input v-model="form.goodsName" :max-length="100" allow-clear show-word-limit />
         </a-form-item>
 
         <!--  -->
@@ -102,12 +89,7 @@
 
         <!--  -->
         <a-form-item field="salesUnit" :label="t['计价单位']">
-          <a-input
-            v-model="form.salesUnit"
-            allow-clear
-            :max-length="10"
-            show-word-limit
-          />
+          <a-input v-model="form.salesUnit" allow-clear :max-length="10" show-word-limit />
         </a-form-item>
         <a-form-item field="department" :label="t['部门']">
           <a-input v-model="form.department" allow-clear show-word-limit />
@@ -158,12 +140,7 @@
           <a-input v-model="form.warehouse" allow-clear show-word-limit />
         </a-form-item>
         <a-form-item field="share" :label="t['是否共享']">
-          <a-select
-            v-model="form.share"
-            allow-clear
-            show-word-limit
-            :options="isList"
-          />
+          <a-select v-model="form.share" allow-clear show-word-limit :options="isList" />
         </a-form-item>
       </div>
     </a-form>
@@ -171,116 +148,116 @@
 </template>
 
 <script setup lang="ts">
-  import { updateFile } from '@/api/service/utils';
-  import translate from '@/hook/useTranslate';
-  import { getToken } from '@/store/modules/user/utils';
-  import { useUploadFile } from '@/utils/file';
-  import { ref, watch } from 'vue';
+import { updateFile } from "@/api/service/utils";
+import translate from "@/hook/useTranslate";
+import { getToken } from "@/store/modules/user/utils";
+import { useUploadFile } from "@/utils/file";
+import { ref, watch } from "vue";
 
-  import { queryCategory } from '@/api/service/goods/category';
-  import { addGoods, listGoods, updateGoods } from '@/api/service/goods/goods';
-  import { GoodsCategory } from '@/api/service/goods/types';
-  import { isList } from '@/data/system/selection';
-  import { getResult } from '@/utils/form';
-  import { FieldRule } from '@arco-design/web-vue/es/form/interface';
-  import { useEventBus } from '@vueuse/core';
-  import { categoryList } from '../category/category';
-  import { form, showGoods } from '../form';
+import { queryCategory } from "@/api/service/goods/category";
+import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
+import { GoodsCategory } from "@/api/service/goods/types";
+import { isList } from "@/data/system/selection";
+import { getResult } from "@/utils/form";
+import { FieldRule } from "@arco-design/web-vue/es/form/interface";
+import { useEventBus } from "@vueuse/core";
+import { categoryList } from "../category/category";
+import { form, showGoods } from "../form";
 
-  const staticForm = ref();
+const staticForm = ref();
 
-  const category = ref();
-  const props = defineProps<{
-    getList: any;
-  }>();
+const category = ref();
+const props = defineProps<{
+  getList: any;
+}>();
 
-  const t = translate('商品信息');
+const t = translate("商品信息");
 
-  const bus = useEventBus('submit');
-  const barcodeRules: FieldRule[] = [
-    {
-      validator: (value: any, cb: any) => {
-        return new Promise<void>((resolve) => {
-          if (form.value.goodsId) {
-            if (!value) {
-              cb(t.value['不能为空']);
-            }
+const bus = useEventBus("submit");
+const barcodeRules: FieldRule[] = [
+  {
+    validator: (value: any, cb: any) => {
+      return new Promise<void>((resolve) => {
+        if (form.value.goodsId) {
+          if (!value) {
+            cb(t.value["不能为空"]);
+          }
+          resolve();
+          return;
+        }
+        listGoods({ barCode: form.value.barCode }).then(async (res) => {
+          if (!value) {
+            cb(t.value["不能为空"]);
             resolve();
             return;
           }
-          listGoods({ barCode: form.value.barCode }).then(async (res) => {
-            if (!value) {
-              cb(t.value['不能为空']);
-              resolve();
-              return;
-            }
-            if (res.rows.length > 0) {
-              cb(t.value['已存在']);
-              resolve();
-              return;
-            }
+          if (res.rows.length > 0) {
+            cb(t.value["已存在"]);
             resolve();
-          });
+            return;
+          }
+          resolve();
         });
-      },
-      maxLength: 32,
-      required: true,
+      });
     },
-  ];
+    maxLength: 32,
+    required: true
+  }
+];
 
-  const getCategory = async () => {
-    const data = await queryCategory();
-    category.value = data.data.map((item: GoodsCategory) => {
-      return {
-        label: item.categoryName,
-        value: item.categoryName,
-      };
-    });
-  };
-  const validate = async () => {
-    try {
-      const result = await staticForm.value.validate();
-      if (!result) {
-        if (form.value.goodsId) {
-          const res = await updateGoods(form.value);
-          getResult(res, null, form.value);
-        } else {
-          const res = await addGoods(form.value);
-          getResult(res, null, form.value);
-        }
-        showGoods.value = false;
-        props.getList();
+const getCategory = async () => {
+  const data = await queryCategory();
+  category.value = data.data.map((item: GoodsCategory) => {
+    return {
+      label: item.categoryName,
+      value: item.categoryName
+    };
+  });
+};
+const validate = async () => {
+  try {
+    const result = await staticForm.value.validate();
+    if (!result) {
+      if (form.value.goodsId) {
+        const res = await updateGoods(form.value);
+        getResult(res, null, form.value);
+      } else {
+        const res = await addGoods(form.value);
+        getResult(res, null, form.value);
       }
-    } catch (error) {
-      // console.log(error);
+      showGoods.value = false;
+      props.getList();
     }
-  };
-  // .then(async(res) => {
-  // });
-  bus.on(() => {
-    validate();
-  });
-  const uploadConfig = ref({
-    host: '/v2/sys/api/upload',
-    headers: {
-      Authorization: `Bearer ${getToken()}`,
-    },
-  });
-  // onMounted(() => {
-  //   getCategory();
-  // });
+  } catch (error) {
+    // console.log(error);
+  }
+};
+// .then(async(res) => {
+// });
+bus.on(() => {
+  validate();
+});
+const uploadConfig = ref({
+  host: "/v2/sys/api/upload",
+  headers: {
+    Authorization: `Bearer ${getToken()}`
+  }
+});
+// onMounted(() => {
+//   getCategory();
+// });
 
-  const uploadImage = async () => {
-    const file = await useUploadFile('image/*');
-    const result = await updateFile(file, uploadConfig.value.host);
-    form.value.goodsPhoto = result.data.data;
-  };
+const uploadImage = async () => {
+  const file = await useUploadFile("image/*");
+  const result = await updateFile(file, uploadConfig.value.host);
+  form.value.goodsPhoto = result.data.data;
+};
 
-  watch(categoryList, () => {
-    getCategory();
-  });
+watch(categoryList, () => {
+  getCategory();
+});
 </script>
 
 <style lang="scss" scoped>
-  @import './style';
+@import "./style";
 </style>
