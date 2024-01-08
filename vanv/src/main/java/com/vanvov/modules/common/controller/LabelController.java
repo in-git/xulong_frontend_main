@@ -8,7 +8,6 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.utils.ip.AddressUtils;
-import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.service.IModuleService;
@@ -161,7 +160,7 @@ public class LabelController {
                             }
                             pictureUrl = iUrl.replace(pictureName, "NEW_" + pictureName);
                             pictureName = "NEW_" + pictureName;
-                            ImageIO.write(cache, ImageDrawUtils.IMAGE_JPEG_FORMAT, new File(VanvConfig.getProfile() + pictureUrl));
+                            ImageIO.write(cache, "jpeg", new File(VanvConfig.getProfile() + pictureUrl));
                             // 计算背景图片的MD5
                             pictureMD5 = DigestUtils.md5Hex(new FileInputStream(VanvConfig.getProfile() + pictureUrl));
                         }
@@ -195,8 +194,8 @@ public class LabelController {
                             video.put("VideoList", videoList);
                             data.put("LabelVideo", video);
                             // 图片纵轴偏移
-                            if ((attr.getY() + attr.getHeight()) >= subs.getHeight()) {
-                                offsetY = subs.getHeight();
+                            if (bMargin >= tMargin) {
+                                offsetY = attr.getY() + attr.getHeight();
                             }
                         }
                     } else if (iUrl != null) {// 仅有背景图

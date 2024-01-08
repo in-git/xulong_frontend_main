@@ -754,7 +754,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
                     // 设置预览图
-                    String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode(), ImageDrawUtils.IMAGE_FORMAT, image, VanvConfig.getProfile());
+                    String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image, VanvConfig.getProfile());
                     t1.setImgSrc(imgSrc);
                     // 移除模版更新
                     t1.setTemplateId(null);

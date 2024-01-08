@@ -520,7 +520,7 @@
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
                 <mqtt.num>5</mqtt.num>
-                <conf.sso>true</conf.sso>
+                <conf.sso>false</conf.sso>
                 <platform>windows-x86_64</platform>
             </properties>
         </profile>
@@ -535,7 +535,7 @@
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
                 <mqtt.num>10</mqtt.num>
-                <conf.sso>true</conf.sso>
+                <conf.sso>false</conf.sso>
                 <platform>linux-x86_64</platform>
             </properties>
         </profile>
