@@ -43,7 +43,6 @@
       @ok="clear"
       :title="t['警告']"
       :ok-text="t['确定']"
-      :cancel-text="t['取消']"
     >
       {{ t["将会清空画布"] }}
     </a-modal> -->

@@ -47,7 +47,7 @@
           {{ rowIndex + 1 }}
         </template>
         <template #triggerType="{ record }">
-          <a-tag>{{ t[record.triggerType] }}</a-tag>
+          <a-tag>{{ t[record.triggerType] }} </a-tag>
         </template>
 
         <template #actions="{ record }">
