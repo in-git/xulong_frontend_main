@@ -579,13 +579,10 @@ public final class ImageUtils {
      */
     public static BufferedImage imageScale(BufferedImage image, int width, int height, int scaleType) {
         if (image == null || (image.getWidth() == width && image.getHeight() == height)) return image;
-        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Image scale = image.getScaledInstance(width, height, scaleType);
+        // 使用透明背景PNG
+        BufferedImage cache = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = cache.createGraphics();
-        // 填充背景色
-        g2d.setBackground(Color.WHITE);
-        g2d.fillRect(0, 0, width, height);
-        // 绘制缩放的图像
         g2d.drawImage(scale, 0, 0, null);
         g2d.dispose();
         log.info("[SCALE] complete! w: {} -> {}    h: {} -> {}", image.getWidth(), width, image.getHeight(), height);
