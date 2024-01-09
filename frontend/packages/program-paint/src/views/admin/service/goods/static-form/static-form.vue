@@ -30,7 +30,7 @@
       </div>
       <!--  -->
       <div class="grid">
-        <a-form-item field="barCode" required :rules="barcodeRules" :label="t['条形码']">
+        <a-form-item field="barCode" required :label="t['条形码']">
           <a-input v-model="form.barCode" allow-clear :max-length="120" />
           <!-- <input type="number" v-model="form.barCode" class="w-100" /> -->
         </a-form-item>
@@ -155,11 +155,10 @@ import { useUploadFile } from "@/utils/file";
 import { ref, watch } from "vue";
 
 import { queryCategory } from "@/api/service/goods/category";
-import { addGoods, listGoods, updateGoods } from "@/api/service/goods/goods";
+import { addGoods, updateGoods } from "@/api/service/goods/goods";
 import { GoodsCategory } from "@/api/service/goods/types";
 import { isList } from "@/data/system/selection";
-import { getResult } from "@/utils/form";
-import { FieldRule } from "@arco-design/web-vue/es/form/interface";
+import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { categoryList } from "../category/category";
 import { form, showGoods } from "../form";
@@ -174,36 +173,6 @@ const props = defineProps<{
 const t = translate("商品信息");
 
 const bus = useEventBus("submit");
-const barcodeRules: FieldRule[] = [
-  {
-    validator: (value: any, cb: any) => {
-      return new Promise<void>((resolve) => {
-        if (form.value.goodsId) {
-          if (!value) {
-            cb(t.value["不能为空"]);
-          }
-          resolve();
-          return;
-        }
-        listGoods({ barCode: form.value.barCode }).then(async (res) => {
-          if (!value) {
-            cb(t.value["不能为空"]);
-            resolve();
-            return;
-          }
-          if (res.rows.length > 0) {
-            cb(t.value["已存在"]);
-            resolve();
-            return;
-          }
-          resolve();
-        });
-      });
-    },
-    maxLength: 32,
-    required: true
-  }
-];
 
 const getCategory = async () => {
   const data = await queryCategory();
@@ -217,14 +186,20 @@ const getCategory = async () => {
 const validate = async () => {
   try {
     const result = await staticForm.value.validate();
+    let res: any;
     if (!result) {
       if (form.value.goodsId) {
-        const res = await updateGoods(form.value);
-        getResult(res, null, form.value);
+        res = await updateGoods(form.value);
       } else {
-        const res = await addGoods(form.value);
-        getResult(res, null, form.value);
+        res = await addGoods(form.value);
       }
+      if (!res.code) {
+        form.value.barCode = "";
+        form.value.goodsName = "";
+        Message.warning(res.msg);
+        return;
+      }
+      Message.success(res.msg);
       showGoods.value = false;
       props.getList();
     }

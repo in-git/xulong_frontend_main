@@ -189,7 +189,7 @@
         </a-tab-pane>
       </a-tabs>
       <template v-if="!form.disable" #footer>
-        <a-button @click="submit">{{ tc["保存"] }}</a-button>
+        <a-button type="primary" @click="submit">{{ tc["保存"] }}</a-button>
       </template>
     </a-modal>
 
@@ -201,7 +201,6 @@
 import { queryField } from "@/api/service/field/field";
 import {
   delGoods,
-  downloadFile,
   getGoods,
   listGoods,
   manifestFile,
@@ -447,9 +446,6 @@ const resetQuery = () => {
   getList();
 };
 
-const exportFile = async () => {
-  await downloadFile();
-};
 const exportManifestFile = async () => {
   await manifestFile();
 };
