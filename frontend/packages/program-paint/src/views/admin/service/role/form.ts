@@ -1,5 +1,4 @@
-import { useCloned } from '@vueuse/core';
-import { ref } from 'vue';
+import { ref } from "vue";
 
 export interface Tree {
   title: string;
@@ -9,34 +8,34 @@ export interface Tree {
 }
 /* 表格对象 */
 const obj = {
-  roleName: '',
-  roleKey: '',
+  roleName: "",
+  roleKey: "",
   roleSort: null as any,
-  dataScope: '',
+  dataScope: "",
   menuCheckStrictly: true,
   deptCheckStrictly: true,
-  status: '0',
+  status: "0",
   createBy: null,
-  createTime: '',
+  createTime: "",
   updateBy: null,
   updateTime: null,
-  remark: '',
+  remark: "",
   params: {},
   flag: false,
   menuIds: new Set(),
   deptIds: null,
   admin: true,
-  roleId: '',
+  roleId: ""
 };
 export const formModal = ref({
-  ...obj,
+  ...obj
 });
 
 export const treeData = ref<Tree[]>([]);
 /* 重置表格 */
 export const resetForm = () => {
   formModal.value = {
-    ...obj,
+    ...obj
   };
   formModal.value.menuIds = new Set();
   treeData.value.forEach((e) => {

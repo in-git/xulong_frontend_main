@@ -1,37 +1,37 @@
-import { IMenu } from '@/api/service/menu/types';
-import { ref } from 'vue';
+import { IMenu } from "@/api/service/menu/types";
+import { ref } from "vue";
 
 export const showForm = ref(false);
 
 const formObject: IMenu = {
-  menuId: '',
-  menuName: '',
+  menuId: "",
+  menuName: "",
   parentName: null,
-  parentId: '0',
+  parentId: "0",
   orderNum: undefined as any,
-  path: '',
-  component: '',
-  isFrame: '1',
-  isCache: '1',
-  menuType: '目录',
-  visible: '0',
-  status: '0',
+  path: "",
+  component: "",
+  isFrame: "1",
+  isCache: "1",
+  menuType: "目录",
+  visible: "0",
+  status: "0",
   perms: null,
-  icon: '#',
-  createBy: '',
-  createTime: '',
-  updateBy: '',
-  updateTime: '',
-  remark: '',
+  icon: "#",
+  createBy: "",
+  createTime: "",
+  updateBy: "",
+  updateTime: "",
+  remark: "",
   params: {},
-  children: [],
+  children: []
 };
 // eslint-disable-next-line import/prefer-default-export
 export const formData = ref({
-  ...formObject,
+  ...formObject
 });
 export const resetForm = () => {
   formData.value = {
-    ...formObject,
+    ...formObject
   };
 };

@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-cycle
-import { currentShape } from '@/data/bus/shapes';
-import { currentStage } from '@/data/bus/stage';
+import { currentShape } from "@/data/bus/shapes";
+import { currentStage } from "@/data/bus/stage";
 
 export class UndoManager {
   history: Array<any>;
@@ -35,7 +35,7 @@ export class UndoManager {
       return;
     }
     currentStage.value.components = JSON.parse(this.history[this.index] || []);
-    currentShape.value.id = '';
+    currentShape.value.id = "";
   }
 
   undo() {
@@ -46,7 +46,7 @@ export class UndoManager {
       this.index += 1;
     }
     currentStage.value.components = JSON.parse(this.history[this.index] || []);
-    currentShape.value.id = '';
+    currentShape.value.id = "";
   }
 }
 

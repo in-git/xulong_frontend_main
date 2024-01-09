@@ -3,7 +3,7 @@
  *
  * */
 export const getFileName = (path: string) => {
-  return path.replace(/(.*\/)*([^.]+).*/gi, '$2');
+  return path.replace(/(.*\/)*([^.]+).*/gi, "$2");
 };
 
 export function isImage(fileName: string) {
@@ -19,5 +19,5 @@ export function isMp4(fileName: string) {
 }
 
 export function camelToUnderline(str: string) {
-  return str.replace(/([A-Z])/g, '_$1').toLowerCase();
+  return str.replace(/([A-Z])/g, "_$1").toLowerCase();
 }

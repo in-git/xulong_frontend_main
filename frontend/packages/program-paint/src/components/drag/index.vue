@@ -14,31 +14,31 @@
 </template>
 
 <script setup lang="ts">
-  import { nanoid } from 'nanoid';
-  import { ref } from 'vue';
-  import { dragActive } from '.';
-  import DragHeader from './header.vue';
+import { nanoid } from "nanoid";
+import { ref } from "vue";
+import { dragActive } from ".";
+import DragHeader from "./header.vue";
 
-  const id = ref(nanoid());
-  const props = defineProps({
-    title: String,
-  });
+const id = ref(nanoid());
+defineProps({
+  title: String
+});
 </script>
 
 <style lang="scss" scoped>
-  .x-drag {
-    position: absolute;
-    box-shadow: 0 0 25px #80808065;
-    border-radius: $radius-small;
-    background-color: white;
-    border: 1px solid transparent;
-    .drag-content {
-      border-bottom-left-radius: $radius-small;
-      border-bottom-right-radius: $radius-small;
-      height: calc(100% - $header-height);
-    }
+.x-drag {
+  position: absolute;
+  box-shadow: 0 0 25px #80808065;
+  border-radius: $radius-small;
+  background-color: white;
+  border: 1px solid transparent;
+  .drag-content {
+    border-bottom-left-radius: $radius-small;
+    border-bottom-right-radius: $radius-small;
+    height: calc(100% - $header-height);
   }
-  .active {
-    z-index: 100;
-  }
+}
+.active {
+  z-index: 100;
+}
 </style>

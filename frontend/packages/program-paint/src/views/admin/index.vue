@@ -3,5 +3,5 @@
 </template>
 
 <script setup lang="ts">
-  import LoginVue from '../login/LoginVue.vue';
+import LoginVue from "../login/LoginVue.vue";
 </script>

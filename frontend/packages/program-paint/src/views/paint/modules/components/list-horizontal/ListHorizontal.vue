@@ -15,46 +15,46 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, watch } from 'vue';
+import { ref, watch } from "vue";
 
-  const emits = defineEmits(['update:modelValue', 'change', 'before-change']);
-  const props = defineProps<{
-    list: any[];
-    modelValue: string;
-  }>();
-  const currentValue = ref();
-  const selectItem = (item: any) => {
-    currentValue.value = item.value;
-    emits('update:modelValue', item.value);
-    emits('change', item.value);
-  };
+const emits = defineEmits(["update:modelValue", "change", "before-change"]);
+const props = defineProps<{
+  list: any[];
+  modelValue: string;
+}>();
+const currentValue = ref();
+const selectItem = (item: any) => {
+  currentValue.value = item.value;
+  emits("update:modelValue", item.value);
+  emits("change", item.value);
+};
 
-  watch(
-    props,
-    () => {
-      currentValue.value = props.modelValue;
-    },
-    {
-      immediate: true,
-      deep: true,
-    }
-  );
+watch(
+  props,
+  () => {
+    currentValue.value = props.modelValue;
+  },
+  {
+    immediate: true,
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped>
-  .list-horizontal {
-    ul {
-      li {
-        background-color: #f2f3f5;
-        width: 140px;
-        border-radius: 4px;
-        cursor: pointer;
-        color: #666;
-      }
-      .active {
-        background-color: $primary;
-        color: white;
-      }
+.list-horizontal {
+  ul {
+    li {
+      background-color: #f2f3f5;
+      width: 140px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #666;
+    }
+    .active {
+      background-color: $primary;
+      color: white;
     }
   }
+}
 </style>

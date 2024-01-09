@@ -1,6 +1,6 @@
-import { IUser } from '@/api/service/user/types';
-import { storeToRefs } from 'pinia';
-import { userStore } from './user';
+import { IUser } from "@/api/service/user/types";
+import { storeToRefs } from "pinia";
+import { userStore } from "./user";
 
 /**
  * 注释: 存储用户信息
@@ -25,7 +25,7 @@ export const getUserInfo = (): IUser => {
  * */
 export const clearToken = () => {
   const store = storeToRefs(userStore());
-  store.token.value = '';
+  store.token.value = "";
 };
 /**
  * 注释: 清空所有用户数据

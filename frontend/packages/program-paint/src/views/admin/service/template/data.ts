@@ -1,16 +1,13 @@
-import {
-  IResolution,
-  listResolution,
-} from '@/api/service/resolution/resolution';
-import { ITemplate } from '@/api/service/template/types';
-import { ref } from 'vue';
+import { IResolution, listResolution } from "@/api/service/resolution/resolution";
+import { ITemplate } from "@/api/service/template/types";
+import { ref } from "vue";
 
 export const resolutionList = ref();
 export const tableConfig = ref({
   data: [] as Array<ITemplate>,
   pageSize: 10,
   total: 0,
-  current: 1,
+  current: 1
 });
 export const getResolution = () => {
   listResolution().then((res) => {
@@ -19,7 +16,7 @@ export const getResolution = () => {
     resolutionList.value = rows.map((item: IResolution) => {
       return {
         value: item.resolutionId,
-        label: item.description,
+        label: item.description
       };
     });
   });

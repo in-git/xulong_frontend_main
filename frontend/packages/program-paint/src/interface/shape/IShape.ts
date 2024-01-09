@@ -1,7 +1,24 @@
-import { IType } from './IStage';
+// eslint-disable-next-line import/no-cycle
+/* 所有能创建的类型的集合 */
+// eslint-disable-next-line no-shadow
+export enum IType {
+  RECT = "rect",
+  TEXT = "text",
+  SVG = "svg",
+  CANVAS = "canvas",
+  QRCODE = "qrcode",
+  BARCODE = "barcode",
+  DTEXT = "d-text",
+  DQRCODE = "d-qrcode",
+  DBARCODE = "d-barcode",
+  DIMAGE = "d-image",
+  NULL = "",
+  IMAGE = "image",
+  VIDEO = "video"
+}
 
 /* 控制手柄的名称 */
-export type handlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br';
+export type handlesType = "tl" | "tm" | "tr" | "ml" | "mr" | "bl" | "bm" | "br";
 export interface IShapeProps {
   /* ID,用于增删改查 */
   id: string;
@@ -11,7 +28,7 @@ export interface IShapeProps {
   y: number;
   z: number;
   /* 控制水平|垂直移动 */
-  axis: 'x' | 'y' | 'both';
+  axis: "x" | "y" | "both";
   /* 步进，[x,y]轴 */
   grid: [number, number];
   /* 禁止用户选择里面的内容 */

@@ -9,23 +9,23 @@ export const randomColor = () => {
 };
 
 export const uuid = () => {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
     // eslint-disable-next-line no-bitwise
     const r = (Math.random() * 16) | 0;
     // eslint-disable-next-line no-bitwise
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
     return v.toString(16);
   });
 };
 
 export const copyText = (text: string) => {
   // 添加一个input元素放置需要的文本内容
-  const copyContent = document.createElement('input');
+  const copyContent = document.createElement("input");
   copyContent.value = text;
   document.body.appendChild(copyContent);
   // 选中并复制文本到剪切板
   copyContent.select();
-  document.execCommand('copy');
+  document.execCommand("copy");
   // 移除input元素
   document.body.removeChild(copyContent);
 };
@@ -35,23 +35,17 @@ export const copyText = (text: string) => {
  * type              事件名称attachEvent监听的事件前边的加上“on”比如“onclick”和“onmouseover”addEventListener与之相反。
  * listener          要绑定的事件监听函数
  */
-type eventType = 'mousedown' | 'mousemove' | 'contextmenu' | string;
-export const addEvent = function (
-  element: any,
-  type: eventType,
-  callback: any
-) {
+type eventType = "mousedown" | "mousemove" | "contextmenu" | string;
+export const addEvent = function (element: any, type: eventType, callback: any) {
   if (element.addEventListener) {
-    if (type.slice(0, 2) === 'on') type = type.slice(2);
+    if (type.slice(0, 2) === "on") type = type.slice(2);
     element.addEventListener(type, callback);
   } else if (element.attachEvent) {
-    if (type.slice(0, 2) !== 'on') type = `on${type}`;
+    if (type.slice(0, 2) !== "on") type = `on${type}`;
     element.attachEvent(type, callback);
   } else {
     // eslint-disable-next-line no-unused-expressions
-    type.slice(0, 2) !== 'on'
-      ? (element[`on${type}`] = callback)
-      : (element[type] = callback);
+    type.slice(0, 2) !== "on" ? (element[`on${type}`] = callback) : (element[type] = callback);
   }
 };
 /**
@@ -64,23 +58,23 @@ export const copyDomText = (node: HTMLElement) => {
   const selection = document.getSelection() as Selection;
   selection.removeAllRanges();
   selection.addRange(createRange);
-  document.execCommand('Copy');
+  document.execCommand("Copy");
   selection.removeAllRanges();
 };
 
 export const createStyle = (code: string) => {
-  const style = document.createElement('style');
+  const style = document.createElement("style");
   // for Chrome Firefox Opera Safari
   style.appendChild(document.createTextNode(code));
   // for IE
   // style.styleSheet.cssText = code;
-  const head = document.getElementsByTagName('head')[0]!;
+  const head = document.getElementsByTagName("head")[0]!;
   head.appendChild(style);
 };
 export const openLink = (href: string) => {
-  const link = document.createElement('a') as HTMLAnchorElement;
+  const link = document.createElement("a") as HTMLAnchorElement;
   link.href = href;
-  link.target = '_blank';
+  link.target = "_blank";
   document.body.append(link);
   link.click();
   setTimeout(() => link.parentNode?.removeChild(link));
@@ -101,15 +95,12 @@ export function removeEvent(el: any, event: string, handler: Function) {
   }
 }
 
-export const downloadText = (text: string, filename = 'text') => {
-  const element = document.createElement('a');
-  element.setAttribute(
-    'href',
-    `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`
-  );
-  element.setAttribute('download', filename);
+export const downloadText = (text: string, filename = "text") => {
+  const element = document.createElement("a");
+  element.setAttribute("href", `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`);
+  element.setAttribute("download", filename);
 
-  element.style.display = 'none';
+  element.style.display = "none";
   document.body.appendChild(element);
   element.click();
   document.body.removeChild(element);
@@ -135,7 +126,7 @@ export function range(loc: number, min: number, max: number) {
 /**
  * 描述:过滤布尔值
  *  */
-export const filterBoolean = (bool: boolean, _true = '', _false = '') => {
+export const filterBoolean = (bool: boolean, _true = "", _false = "") => {
   return bool ? _true : _false;
 };
 
@@ -188,9 +179,7 @@ export const collide = function (rect1: position, rect2: position) {
   let minY;
   // eslint-disable-next-line prefer-const
   maxX =
-    rect1.x + rect1.width >= rect2.x + rect2.width
-      ? rect1.x + rect1.width
-      : rect2.x + rect2.width;
+    rect1.x + rect1.width >= rect2.x + rect2.width ? rect1.x + rect1.width : rect2.x + rect2.width;
   // eslint-disable-next-line prefer-const
   maxY =
     rect1.y + rect1.height >= rect2.y + rect2.height
@@ -201,10 +190,7 @@ export const collide = function (rect1: position, rect2: position) {
   // eslint-disable-next-line prefer-const
   minY = rect1.y <= rect2.y ? rect1.y : rect2.y;
 
-  if (
-    maxX - minX <= rect1.width + rect2.width &&
-    maxY - minY <= rect1.height + rect2.height
-  ) {
+  if (maxX - minX <= rect1.width + rect2.width && maxY - minY <= rect1.height + rect2.height) {
     return true;
   }
   return false;
@@ -218,8 +204,8 @@ export function getAngle(x1: number, y1: number, x2: number, y2: number) {
 }
 
 export function praseStrEmpty(str: string) {
-  if (!str || str === 'undefined' || str === 'null') {
-    return '';
+  if (!str || str === "undefined" || str === "null") {
+    return "";
   }
   return str;
 }

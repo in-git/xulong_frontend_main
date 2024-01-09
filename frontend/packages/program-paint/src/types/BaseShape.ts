@@ -1,7 +1,7 @@
-import { IColor, IType } from '@/interface/shape/IStage';
-import { IShapeProps } from '../interface/shape/IShape';
+import { IColor } from "@/interface/shape/IStage";
+import { IShapeProps, IType } from "../interface/shape/IShape";
 
-export type Handles = 'tl' | 'tm' | 'tr' | 'mr' | 'br' | 'bm' | 'bl' | 'ml';
+export type Handles = "tl" | "tm" | "tr" | "mr" | "br" | "bm" | "bl" | "ml";
 export class BaseShape implements IShapeProps {
   x: number;
 
@@ -21,7 +21,7 @@ export class BaseShape implements IShapeProps {
 
   lock: boolean;
 
-  axis: 'both' | 'y' | 'x';
+  axis: "both" | "y" | "x";
 
   grid: [number, number];
 
@@ -72,9 +72,9 @@ export class BaseShape implements IShapeProps {
     this.disableUserSelect = true;
     this.preventDeactivation = false;
     this.lock = false;
-    this.axis = 'both';
+    this.axis = "both";
     this.grid = [1, 1];
-    this.id = '';
+    this.id = "";
     this.z = 0;
     this.minWidth = 1;
     this.minHeight = 1;
@@ -83,16 +83,16 @@ export class BaseShape implements IShapeProps {
     this.lockAspectRatio = false;
     this.resizable = true;
     this.parent = true;
-    this.handles = ['tl', 'tm', 'tr', 'mr', 'br', 'bm', 'bl', 'ml'];
-    this.classNameDraggable = '';
-    this.classNameResizable = '';
-    this.classNameDragging = '';
-    this.classNameActive = '';
-    this.classNameHandle = '';
-    this.classNameResizing = '';
+    this.handles = ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"];
+    this.classNameDraggable = "";
+    this.classNameResizable = "";
+    this.classNameDragging = "";
+    this.classNameActive = "";
+    this.classNameHandle = "";
+    this.classNameResizing = "";
     this.hasBorder = false;
     this.type = type;
-    this.icon = '';
+    this.icon = "";
     this.borderColor = IColor.BLACK;
   }
 }

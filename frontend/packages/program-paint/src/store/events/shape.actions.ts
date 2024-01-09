@@ -1,24 +1,22 @@
-import { nanoid } from 'nanoid';
-import { IShapeProps } from '@/interface/shape/IShape';
+import { IShapeProps } from "@/interface/shape/IShape";
+import { nanoid } from "nanoid";
 // eslint-disable-next-line import/no-cycle
-import { allowPaste, currentStage } from '@/data/bus/stage';
+import { allowPaste, currentStage } from "@/data/bus/stage";
 // eslint-disable-next-line import/no-cycle
-import { copySet, currentShape, selectSet } from '../../data/bus/shapes';
+import { copySet, currentShape, selectSet } from "../../data/bus/shapes";
 
 // eslint-disable-next-line import/no-cycle
-import { unredo } from '../undo.redo';
+import { unredo } from "../undo.redo";
 
 /**
  * 注释: 根据ID删除一个图形
  *
  * */
 export const deleteShapeById = (id: string) => {
-  currentStage.value.components = currentStage.value.components.filter(
-    (item) => {
-      return item.id !== id;
-    }
-  );
-  currentShape.value.id = '';
+  currentStage.value.components = currentStage.value.components.filter((item) => {
+    return item.id !== id;
+  });
+  currentShape.value.id = "";
   unredo.save();
 };
 

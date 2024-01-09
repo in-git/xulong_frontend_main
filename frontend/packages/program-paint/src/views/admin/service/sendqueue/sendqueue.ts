@@ -1,7 +1,7 @@
-import { ref } from 'vue';
+import { ref } from "vue";
 
 export type ITime = {
-  time: 'day' | 'hour' | 'min';
+  time: "day" | "hour" | "min";
   value: number;
 };
 export type ITimeList = {
@@ -10,31 +10,31 @@ export type ITimeList = {
 };
 export const reissueTimeList = ref<ITimeList[]>([
   {
-    label: '1小时内',
+    label: "1小时内",
     value: {
-      time: 'hour',
-      value: 1,
-    },
+      time: "hour",
+      value: 1
+    }
   },
   {
-    label: '3小时内',
+    label: "3小时内",
     value: {
-      time: 'hour',
-      value: 3,
-    },
+      time: "hour",
+      value: 3
+    }
   },
   {
-    label: '1天内',
+    label: "1天内",
     value: {
-      time: 'day',
-      value: 1,
-    },
+      time: "day",
+      value: 1
+    }
   },
   {
-    label: '7天内',
+    label: "7天内",
     value: {
-      time: 'day',
-      value: 7,
-    },
-  },
+      time: "day",
+      value: 7
+    }
+  }
 ]);

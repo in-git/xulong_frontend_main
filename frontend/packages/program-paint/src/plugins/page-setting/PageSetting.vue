@@ -8,48 +8,47 @@
     id="setting-page"
     class="setting-page shadow"
     icon="gear"
-    @onClose="pageSetting = false"
+    @on-close="pageSetting = false"
   >
-    <a-card :bordered="false" :body-style="{ padding: '8px 16px' }">
-    </a-card>
+    <a-card :bordered="false" :body-style="{ padding: '8px 16px' }"> </a-card>
   </x-drag>
 </template>
 
 <script setup lang="ts">
-  import XDrag from '@/components/drag/index.vue';
-import { getUserInfo } from '@/store/modules/user/utils';
-import { pageSetting } from '.';
+import XDrag from "@/components/drag/index.vue";
+import { getUserInfo } from "@/store/modules/user/utils";
+import { pageSetting } from ".";
 
-  const userInfo = getUserInfo();
+const userInfo = getUserInfo();
 </script>
 
 <style lang="scss" scoped>
-  %position {
-    right: 80px;
-    position: fixed;
-    z-index: 140;
-  }
-  .setting-logo {
-    @extend %position;
-    height: 48px;
-    bottom: 72px;
-  }
-  .setting-page {
-    @extend %position;
-    width: 300px;
-    height: 400px;
-    bottom: 140px;
-    background-color: white;
-    border-radius: $radius-small;
-  }
-  .card {
-    border: 1px solid #eee;
-  }
-  .page-header {
-    background-color: #333;
-    line-height: 42px;
-    color: white;
-    border-top-left-radius: $radius-small;
-    border-top-right-radius: $radius-small;
-  }
+%position {
+  right: 80px;
+  position: fixed;
+  z-index: 140;
+}
+.setting-logo {
+  @extend %position;
+  height: 48px;
+  bottom: 72px;
+}
+.setting-page {
+  @extend %position;
+  width: 300px;
+  height: 400px;
+  bottom: 140px;
+  background-color: white;
+  border-radius: $radius-small;
+}
+.card {
+  border: 1px solid #eee;
+}
+.page-header {
+  background-color: #333;
+  line-height: 42px;
+  color: white;
+  border-top-left-radius: $radius-small;
+  border-top-right-radius: $radius-small;
+}
 </style>

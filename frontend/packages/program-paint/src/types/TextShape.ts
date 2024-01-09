@@ -1,6 +1,7 @@
 // eslint-disable-next-line max-classes-per-file
-import { IColor, IType } from '@/interface/shape/IStage';
-import { BaseShape } from './BaseShape';
+import { IType } from "@/interface/shape/IShape";
+import { IColor } from "@/interface/shape/IStage";
+import { BaseShape } from "./BaseShape";
 
 /* 动态文本配置，设置整数和小数的样式 */
 export interface DynamicTextConfig {
@@ -10,7 +11,7 @@ export interface DynamicTextConfig {
   /* 保留的小数位 */
   toFixed: number;
   /* 对齐，上标，下标 */
-  align: 'superscript' | 'subscript' | 'normal';
+  align: "superscript" | "subscript" | "normal";
   /* 是否具有小数点 */
   includeDecimal: boolean;
   /* 是否显示小数位 */
@@ -42,47 +43,41 @@ export class TextShape extends BaseShape {
   overflow: boolean;
 
   /* 是否换行 */
-  wrap: 'break-spaces' | 'normal' | 'pre' | 'pre-line' | 'pre-wrap' | 'nowrap';
+  wrap: "break-spaces" | "normal" | "pre" | "pre-line" | "pre-wrap" | "nowrap";
 
   /* 是否加粗 */
   bold: boolean;
 
   /* 文本位置 */
   textPosition:
-    | 'flex-q'
-    | 'flex-s'
-    | 'flex-w'
-    | 'flex-e'
-    | 'flex-a'
-    | 'flex-s'
-    | 'flex-d'
-    | 'flex-z'
-    | 'flex-x'
-    | 'flex-c'
-    | '';
+    | "flex-q"
+    | "flex-s"
+    | "flex-w"
+    | "flex-e"
+    | "flex-a"
+    | "flex-s"
+    | "flex-d"
+    | "flex-z"
+    | "flex-x"
+    | "flex-c"
+    | "";
 
   /* 装饰线 */
   decoration:
-    | 'dashed'
-    | 'dotted'
-    | 'line-through'
-    | 'overline'
-    | 'underline'
-    | 'wavy'
-    | ''
-    | 'none';
+    | "dashed"
+    | "dotted"
+    | "line-through"
+    | "overline"
+    | "underline"
+    | "wavy"
+    | ""
+    | "none";
 
   /* 倾斜 */
-  fontStyle: 'italic' | 'normal' | 'oblique';
+  fontStyle: "italic" | "normal" | "oblique";
 
   /* 垂直对齐 */
-  verticalAlign:
-    | 'baseline'
-    | 'bottom'
-    | 'middle'
-    | 'sub'
-    | 'text-bottom'
-    | 'top';
+  verticalAlign: "baseline" | "bottom" | "middle" | "sub" | "text-bottom" | "top";
 
   /* 单词间距 */
   letterSpacing: number;
@@ -95,7 +90,7 @@ export class TextShape extends BaseShape {
 
   constructor() {
     super(IType.TEXT);
-    this.text = 'TEXT';
+    this.text = "TEXT";
     this.bgcolor = IColor.TRASNPARENT;
     this.fontSize = 12;
     this.textColor = IColor.BLACK;
@@ -103,14 +98,14 @@ export class TextShape extends BaseShape {
     this.lineHeight = 14;
     this.overflow = true;
     this.hasBorder = false;
-    this.wrap = 'normal';
-    this.fontStyle = 'normal';
-    this.decoration = '';
-    this.textPosition = 'flex-q';
+    this.wrap = "normal";
+    this.fontStyle = "normal";
+    this.decoration = "";
+    this.textPosition = "flex-q";
     this.bold = false;
-    this.fontFamily = 'Microsoft Yahei';
-    this.verticalAlign = 'baseline';
-    this.icon = 'fonts';
+    this.fontFamily = "Microsoft Yahei";
+    this.verticalAlign = "baseline";
+    this.icon = "fonts";
     this.wordBreak = false;
     this.letterSpacing = 0;
     this.wordSpacing = 0;
@@ -135,21 +130,21 @@ export class DynamicText extends TextShape {
   constructor() {
     const textFormat: DynamicTextConfig = {
       fontSize: 12,
-      color: '',
+      color: "",
       toFixed: 0,
-      align: 'normal',
+      align: "normal",
       includeDecimal: true,
-      hasDecimal: true,
+      hasDecimal: true
     };
     super();
     this.type = IType.DTEXT;
-    this.fieldId = '';
-    this.fieldCode = '';
+    this.fieldId = "";
+    this.fieldCode = "";
 
     this.format = false;
     this.fieldType = 0;
     /* 动态字段默认不换行 */
-    this.wrap = 'nowrap';
+    this.wrap = "nowrap";
     this.decimal = textFormat;
   }
 }

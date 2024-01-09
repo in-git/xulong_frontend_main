@@ -1,7 +1,7 @@
-import { filterBoolean } from '@/utils/utils';
-import { IShapeProps } from '@/interface/shape/IShape';
-import { CSSProperties } from 'vue';
-import { allowPaste } from '@/data/bus/stage';
+import { allowPaste } from "@/data/bus/stage";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { filterBoolean } from "@/utils/utils";
+import { CSSProperties } from "vue";
 
 /**
  * 注释: 字体组件失焦触发
@@ -36,7 +36,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     fontSize: `${item.fontSize}px`,
     color: item.textColor,
     // lineHeight: item.lineHeight + "px",
-    overflow: filterBoolean(item.overflow, 'hidden'),
+    overflow: filterBoolean(item.overflow, "hidden"),
     whiteSpace: item.wrap,
     fontStyle: item.fontStyle,
     fontWeight: item.bold ? 600 : 400,
@@ -44,11 +44,9 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     verticalAlign: item.verticalAlign,
     letterSpacing: `${item.letterSpacing}px`,
     wordSpacing: `${item.wordSpacing}px`,
-    wordBreak: !item.wordWrap ? 'break-all' : 'normal',
+    wordBreak: !item.wordWrap ? "break-all" : "normal",
     fontFamily: item.fontFamily,
-    border: item.hasBorder
-      ? `1px solid ${item.borderColor} !important`
-      : 'none',
+    border: item.hasBorder ? `1px solid ${item.borderColor} !important` : "none"
   };
 };
 

@@ -1,9 +1,5 @@
 <template>
-  <svg
-    :viewBox="`0 0 ${width} ${height}`"
-    :fill="child.fill"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+  <svg :viewBox="`0 0 ${width} ${height}`" :fill="child.fill" xmlns="http://www.w3.org/2000/svg">
     <rect
       v-if="type === SvgEnumType.RECT"
       :width="width"
@@ -31,31 +27,31 @@
 </template>
 
 <script setup lang="ts">
-  import { SvgEnumType } from '@/types/SvgShape';
+import { SvgEnumType } from "@/types/SvgShape";
 
-  const props = defineProps({
-    type: String,
-    stroke: String,
-    strokeWidth: [Number, String],
-    width: {
-      type: Number,
-      default: 0,
-    },
-    height: {
-      type: Number,
-      default: 0,
-    },
-    child: {
-      type: Object as any,
-    },
-  });
+const props = defineProps({
+  type: String,
+  stroke: String,
+  strokeWidth: [Number, String],
+  width: {
+    type: Number,
+    default: 0
+  },
+  height: {
+    type: Number,
+    default: 0
+  },
+  child: {
+    type: Object as any
+  }
+});
 </script>
 
 <style lang="scss" scoped>
-  svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border: none;
-  }
+svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+}
 </style>

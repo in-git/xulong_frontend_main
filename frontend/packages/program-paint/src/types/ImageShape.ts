@@ -1,6 +1,6 @@
 // eslint-disable-next-line max-classes-per-file
-import { IType } from '@/interface/shape/IStage';
-import { BaseShape } from './BaseShape';
+import { IType } from "@/interface/shape/IShape";
+import { BaseShape } from "./BaseShape";
 
 export class ImageShape extends BaseShape {
   /* 原图，需要存储到服务器上 */
@@ -19,16 +19,16 @@ export class ImageShape extends BaseShape {
 
   constructor() {
     super(IType.IMAGE);
-    this.src = '';
+    this.src = "";
     this.keep = false;
     this.bw = false;
-    this.cacheSrc = '';
+    this.cacheSrc = "";
     this.w = 60;
     this.h = 60;
     // this.minWidth = 10;
     this.rotate = 0;
     // this.minHeight = 10;
-    this.icon = 'image-alt';
+    this.icon = "image-alt";
   }
 }
 

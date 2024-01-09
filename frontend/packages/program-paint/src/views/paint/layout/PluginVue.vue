@@ -7,10 +7,7 @@
     </div>
 
     <!-- 右键菜单 -->
-    <ContextmenuPlugin
-      v-model:show="contextmenu.show"
-      :data="contextmenu.data"
-    />
+    <ContextmenuPlugin v-model:show="contextmenu.show" :data="contextmenu.data" />
     <!-- 全局提示框 -->
     <!-- 动态组件 -->
     <DynamicShape />
@@ -18,20 +15,20 @@
 </template>
 
 <script setup lang="ts">
-  import ContextmenuPlugin from '@/plugins/contextmenu/ContextmenuPlugin.vue';
-  import { contextmenu } from '@/plugins/contextmenu/contextmenu';
-  import DynamicShape from '@/plugins/dynamic-shape/DynamicShape.vue';
-  import MediaShape from '@/plugins/media/MediaShape.vue';
+import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
+import { contextmenu } from "@/plugins/contextmenu/contextmenu";
+import DynamicShape from "@/plugins/dynamic-shape/DynamicShape.vue";
+import MediaShape from "@/plugins/media/MediaShape.vue";
 </script>
 
 <style lang="scss" scoped>
-  .x-plugin {
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 1000;
-    * {
-      pointer-events: initial;
-    }
+.x-plugin {
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+  * {
+    pointer-events: initial;
   }
+}
 </style>

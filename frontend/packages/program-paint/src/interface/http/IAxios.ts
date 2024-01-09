@@ -1,14 +1,14 @@
 export interface IQueryParams {
   pageNum?: number;
   pageSize?: number;
-  isAsc?: "desc" | "asc" |string;
+  isAsc?: "desc" | "asc" | string;
   orderByColumn?: string;
-  total?:number
+  total?: number;
   [key: string]: any;
 }
 /*  */
 export interface ITableResponse<T> {
-[x: string]: any;
+  [x: string]: any;
   code: number;
   msg: string;
   rows: Array<T>;

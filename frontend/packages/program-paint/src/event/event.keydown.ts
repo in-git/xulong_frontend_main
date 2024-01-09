@@ -1,23 +1,23 @@
-import { copyShape, pasteShape } from '@/store/events/shape.actions';
+import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
+import { mediaPlugin } from "@/plugins/media";
+import { copyShape, pasteShape } from "@/store/events/shape.actions";
 import {
-  createRect,
-  createText,
-  createQrcode,
   createBarcode,
   createImage,
-} from '@/store/events/shape.create';
-import { unredo } from '@/store/undo.redo';
-import { dynamicShapeConfig } from '@/plugins/dynamic-shape';
-import { mediaPlugin } from '@/plugins/media';
+  createQrcode,
+  createRect,
+  createText
+} from "@/store/events/shape.create";
+import { unredo } from "@/store/undo.redo";
 import {
-  multipleSelectMode,
-  selectSet,
   currentShape,
   mouseDirection,
+  multipleSelectMode,
   resetCurrentShape,
-} from '../data/bus/shapes';
+  selectSet
+} from "../data/bus/shapes";
 
-import { allowPaste, currentStage, stageConfig } from '../data/bus/stage';
+import { allowPaste, currentStage, stageConfig } from "../data/bus/stage";
 
 const altMap: any = {
   /* 渲染矩形 */
@@ -43,7 +43,7 @@ const altMap: any = {
     dynamicShapeConfig.value = true;
     // eslint-disable-next-line no-restricted-globals
     event?.preventDefault();
-  },
+  }
 };
 
 /* 带ctrl的快捷键 */
@@ -63,17 +63,15 @@ const ctrlMap: any = {
   },
   c() {
     copyShape();
-  },
+  }
 };
 /* 全局响应的快捷键 */
 const keyMap: any = {
   Delete() {
     Array.from(selectSet.value).forEach((id) => {
-      currentStage.value.components = currentStage.value.components.filter(
-        (item) => {
-          return item.id !== id;
-        }
-      );
+      currentStage.value.components = currentStage.value.components.filter((item) => {
+        return item.id !== id;
+      });
     });
     selectSet.value.clear();
     resetCurrentShape();
@@ -85,8 +83,7 @@ const keyMap: any = {
     currentShape.value.y -= 1;
   },
   ArrowRight() {
-    if (currentShape.value.x + currentShape.value.w >= stageConfig.value.w)
-      return;
+    if (currentShape.value.x + currentShape.value.w >= stageConfig.value.w) return;
     currentShape.value.x += 1;
   },
   ArrowLeft() {
@@ -94,14 +91,13 @@ const keyMap: any = {
     currentShape.value.x -= 1;
   },
   ArrowDown() {
-    if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h)
-      return;
+    if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h) return;
     currentShape.value.y += 1;
   },
   /* 取消 */
   Escape() {
     selectSet.value.clear();
-  },
+  }
 };
 /**
  * 注释:全局快捷键
@@ -127,9 +123,9 @@ const keydown = (e: KeyboardEvent) => {
     if (allowPaste.value) keyMap[e.key]();
   }
   if (e.shiftKey && mouseDirection.value) {
-    currentShape.value.axis = 'y';
+    currentShape.value.axis = "y";
   } else if (e.shiftKey) {
-    currentShape.value.axis = 'x';
+    currentShape.value.axis = "x";
   }
   if (e.shiftKey) {
     currentShape.value.lockAspectRatio = true;
@@ -146,17 +142,14 @@ const keyup = (e: KeyboardEvent) => {
     /* 多选模式 */
     multipleSelectMode.value = false;
   }
-  currentShape.value.axis = 'both';
-  if (
-    currentShape.value.type === 'qrcode' ||
-    currentShape.value.type === 'd-qrcode'
-  ) {
+  currentShape.value.axis = "both";
+  if (currentShape.value.type === "qrcode" || currentShape.value.type === "d-qrcode") {
     currentShape.value.lockAspectRatio = true;
   }
 };
 /* 键盘按下的快捷键 */
-window.addEventListener('keydown', keydown);
-window.addEventListener('keyup', keyup);
-window.addEventListener('blur', () => {
-  currentShape.value.axis = 'both';
+window.addEventListener("keydown", keydown);
+window.addEventListener("keyup", keyup);
+window.addEventListener("blur", () => {
+  currentShape.value.axis = "both";
 });

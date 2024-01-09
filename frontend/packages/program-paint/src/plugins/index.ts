@@ -1,7 +1,7 @@
-import { App, defineAsyncComponent } from 'vue';
-import { getFileName } from '../utils/reg';
+import { App, defineAsyncComponent } from "vue";
+import { getFileName } from "../utils/reg";
 
-const components = import.meta.glob('../plugins/*/**.vue');
+const components = import.meta.glob("../plugins/*/**.vue");
 /**
  * 注释: 导出所有组件
  *
@@ -13,5 +13,5 @@ export default {
       const name = getFileName(key);
       app.component(name, defineAsyncComponent(value as any));
     }
-  },
+  }
 };

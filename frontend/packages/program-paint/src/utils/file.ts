@@ -1,8 +1,8 @@
 export const useUploadFile = (accept?: string) => {
-  const input = document.createElement('input');
+  const input = document.createElement("input");
   input.hidden = true;
-  input.type = 'file';
-  input.accept = accept ?? '*';
+  input.type = "file";
+  input.accept = accept ?? "*";
   input.click();
   return new Promise<File>((res) => {
     input.onchange = () => {
@@ -39,7 +39,7 @@ export const isJson = (str: string): boolean => {
   try {
     const obj = JSON.parse(str);
     // 等于这个条件说明就是JSON字符串 会返回true
-    if (typeof obj === 'object' && obj) {
+    if (typeof obj === "object" && obj) {
       return true;
     }
     // 不是就返回false

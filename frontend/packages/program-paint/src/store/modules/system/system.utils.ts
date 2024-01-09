@@ -1,6 +1,6 @@
-import { INavType } from '@/interface/component/ITabbar';
-import { storeToRefs } from 'pinia';
-import { systemStore } from './system';
+import { INavType } from "@/interface/component/ITabbar";
+import { storeToRefs } from "pinia";
+import { systemStore } from "./system";
 
 /**
  * 注释: 交换位置

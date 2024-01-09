@@ -58,8 +58,7 @@
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import XCollapse from "@/components/collapse/index.vue";
 import translate from "@/hook/useTranslate";
-import { IShapeNavConfigProps } from "@/interface/shape/IShape";
-import { IType } from "@/interface/shape/IStage";
+import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,

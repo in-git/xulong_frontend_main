@@ -1,9 +1,9 @@
-import { getNickname, getToken, setNickname } from '@/store/modules/user/utils';
-import { ref } from 'vue';
+import { getNickname, getToken, setNickname } from "@/store/modules/user/utils";
+import { ref } from "vue";
 // eslint-disable-next-line import/no-cycle
-import { listResolution } from '@/api/service/device/device';
-import { IResolution } from '@/api/service/resolution/resolution';
-import { nanoid } from 'nanoid';
+import { listResolution } from "@/api/service/device/device";
+import { IResolution } from "@/api/service/resolution/resolution";
+import { nanoid } from "nanoid";
 
 export const resolutionList = ref([] as Array<IResolution>);
 /**
@@ -21,7 +21,7 @@ export const loadResolution = async () => {
       resolutionList.value.push({
         title: item.description,
         ...item,
-        value: item.resolutionId,
+        value: item.resolutionId
       });
     });
   }

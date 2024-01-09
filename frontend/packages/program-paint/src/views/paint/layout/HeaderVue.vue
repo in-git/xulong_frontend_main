@@ -13,14 +13,14 @@
               <IconHome />
             </a-button>
             <template #content>
-              {{ t['请保存内容后再退出'] }}
+              {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
                 <a-button status="danger" @click="clear">
-                  {{ tc['确定'] }}
+                  {{ tc["确定"] }}
                 </a-button>
                 <a-button status="success" @click="modal = false">
-                  {{ tc['取消'] }}
+                  {{ tc["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -30,23 +30,19 @@
         <!-- 顶部图形工具栏 -->
       </div>
       <div class="flex align-center gc-4">
-        {{ t['模板名称'] }}
+        {{ t["模板名称"] }}
         <span>
           <input v-model.trim="stageConfig.name" v-noPaste type="text" />
         </span>
         <div class="flex align-center gc-4">
           <a-button class="random">
-            <IconRefresh
-              class="cursor-pointer"
-              :size="20"
-              @click="randomName"
-            />
+            <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
           </a-button>
           <a-button type="outline" @click="save">
-            {{ t['保存'] }}
+            {{ t["保存"] }}
           </a-button>
           <a-button type="primary" @click="preview">
-            {{ t['预览'] }}
+            {{ t["预览"] }}
           </a-button>
         </div>
       </div>
@@ -76,83 +72,82 @@
     :closable="false"
     @ok="send"
   >
-    {{ t['立即下发'] }}
+    {{ t["立即下发"] }}
   </a-modal>
 </template>
 
 <script setup lang="ts">
-  import { stageConfig } from '@/data/bus/stage';
-  import { nanoid } from 'nanoid';
-  import { useRouter } from 'vue-router';
-  import translate from '@/hook/useTranslate';
-  import { ref } from 'vue';
-  import { getBoundCount } from '@/api/service/template/template';
-  import { downloadText } from '@/utils/utils';
-  import { saveTemplate, send } from '../modules/preview/bus';
-  import { showPreview, tipsModal } from './bus';
+import { getBoundCount } from "@/api/service/template/template";
+import { stageConfig } from "@/data/bus/stage";
+import translate from "@/hook/useTranslate";
+import { nanoid } from "nanoid";
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { saveTemplate, send } from "../modules/preview/bus";
+import { showPreview, tipsModal } from "./bus";
 
-  const modal = ref(false);
-  const t = translate('模板模块');
-  const tc = translate('公共模块');
-  const router = useRouter();
-  const clear = () => {
-    router.back();
-  };
-  const randomName = () => {
-    stageConfig.value.id = '';
-    stageConfig.value.name = nanoid().slice(0, 5);
-  };
+const modal = ref(false);
+const t = translate("模板模块");
+const tc = translate("公共模块");
+const router = useRouter();
+const clear = () => {
+  router.back();
+};
+const randomName = () => {
+  stageConfig.value.id = "";
+  stageConfig.value.name = nanoid().slice(0, 5);
+};
 
-  const save = async () => {
-    /* 如果ID为空则保存新的模板 */
-    if (stageConfig.value.id) {
-      const result = await getBoundCount(stageConfig.value.id);
-      if (parseInt(result.data, 10) > 0) {
-        tipsModal.value = true;
-      }
+const save = async () => {
+  /* 如果ID为空则保存新的模板 */
+  if (stageConfig.value.id) {
+    const result = await getBoundCount(stageConfig.value.id);
+    if (parseInt(result.data, 10) > 0) {
+      tipsModal.value = true;
     }
-    saveTemplate();
-  };
-  const preview = () => {
-    showPreview.value = true;
-  };
+  }
+  saveTemplate();
+};
+const preview = () => {
+  showPreview.value = true;
+};
 </script>
 
 <style lang="scss" scoped>
-  .layout-header {
-    line-height: 48px;
-    height: 48px;
-    background-color: #333;
-    color: white;
+.layout-header {
+  line-height: 48px;
+  height: 48px;
+  background-color: #333;
+  color: white;
 
-    .user {
-      width: 28px;
-      height: 28px;
+  .user {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    padding: 2px;
+    border: 1px solid #eee;
+    img {
       border-radius: 50%;
-      padding: 2px;
-      border: 1px solid #eee;
-      img {
-        border-radius: 50%;
-        width: 100%;
-        height: 100%;
-      }
+      width: 100%;
+      height: 100%;
     }
+  }
 
-    input {
-      color: white;
-      text-align: center;
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 24px;
-      border-radius: $radius-small;
-      background-color: #999;
-    }
+  input {
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 24px;
+    border-radius: $radius-small;
+    background-color: #999;
   }
-  .random {
-    background-color: transparent;
-    &:hover {
-      background-color: #eeeeee38;
-      color: white;
-    }
+}
+.random {
+  background-color: transparent;
+  &:hover {
+    background-color: #eeeeee38;
+    color: white;
   }
+}
 </style>

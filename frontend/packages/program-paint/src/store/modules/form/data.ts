@@ -6,7 +6,7 @@ export const tableConfigData = {
     wrapper: false,
     cell: true,
     headerCell: false,
-    bodyCell: false,
+    bodyCell: false
   },
   /* 是否显示选中效果 */
   hoverable: true,
@@ -14,7 +14,7 @@ export const tableConfigData = {
   /* 固定宽高 */
   tableLayoutFixed: false,
   /* 尺寸 */
-  size: 'small' as any,
+  size: "small" as any,
   /* 是否显示表头 */
   showHeader: true,
   stripe: false,
@@ -28,10 +28,10 @@ export const tableConfigData = {
     /* 显示更多 */
     showMore: true,
     /* 简单模式 */
-    simple: true,
+    simple: true
   },
   height: 720,
-  pagePosition: 'bottom' as any,
+  pagePosition: "bottom" as any
 };
 
 export const getTableConfig = () => {
@@ -40,27 +40,27 @@ export const getTableConfig = () => {
 
 export const productField = [
   {
-    dataIndex: 'optional',
-    title: '操作',
+    dataIndex: "optional",
+    title: "操作"
   },
   {
-    dataIndex: 'index',
-    title: '索引',
+    dataIndex: "index",
+    title: "索引"
   },
   {
-    dataIndex: 'goodsName',
-    title: '商品名',
+    dataIndex: "goodsName",
+    title: "商品名"
   },
   {
-    dataIndex: 'storeName',
-    title: '门店名',
+    dataIndex: "storeName",
+    title: "门店名"
   },
   {
-    dataIndex: 'barCode',
-    title: '条形码',
+    dataIndex: "barCode",
+    title: "条形码"
   },
   {
-    dataIndex: 'retailPrice',
-    title: '零售价',
-  },
+    dataIndex: "retailPrice",
+    title: "零售价"
+  }
 ];

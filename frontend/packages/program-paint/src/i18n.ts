@@ -1,6 +1,6 @@
-import axois from 'axios';
-import { getLanguage, setLanguage } from './store/modules/system/system.utils';
-import { updateLang } from './api/service/user';
+import axois from "axios";
+import { updateLang } from "./api/service/user";
+import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
 
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */

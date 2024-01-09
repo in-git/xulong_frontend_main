@@ -1,6 +1,7 @@
 // eslint-disable-next-line max-classes-per-file
-import { IColor, IType } from '@/interface/shape/IStage';
-import { BaseShape } from './BaseShape';
+import { IType } from "@/interface/shape/IShape";
+import { IColor } from "@/interface/shape/IStage";
+import { BaseShape } from "./BaseShape";
 
 export class Qrcode extends BaseShape {
   /* 预览图片,在上传的时候需要删除 */
@@ -25,20 +26,20 @@ export class Qrcode extends BaseShape {
 
   constructor() {
     super(IType.QRCODE);
-    this.src = '';
-    this.text = '1010';
+    this.src = "";
+    this.text = "1010";
     this.size = 40;
     this.bgcolor = IColor.WHITE;
     this.textColor = IColor.BLACK;
     this.margin = 0;
-    this.errorCorrectionLevel = 'H';
-    this.icon = '';
+    this.errorCorrectionLevel = "H";
+    this.icon = "";
     this.w = this.size;
     this.h = this.size;
     this.type = IType.QRCODE;
     this.lockAspectRatio = true;
-    this.icon = 'qr-code';
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.icon = "qr-code";
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }
 
@@ -50,6 +51,6 @@ export class DQrcode extends Qrcode {
     super();
     this.size = 40;
     this.type = IType.DQRCODE;
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }

@@ -1,10 +1,10 @@
-import { reactive } from 'vue';
+import { reactive } from "vue";
 
 export const notepadConfig = reactive({
   show: false,
-  content: '',
-  title: '便捷记事本',
-  to: '',
+  content: "",
+  title: "便捷记事本",
+  to: ""
 });
 
 export const showNotepad = (title: string, content: string) => {

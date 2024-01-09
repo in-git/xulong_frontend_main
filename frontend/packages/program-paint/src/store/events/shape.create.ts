@@ -1,18 +1,17 @@
-import { IShapeProps } from '@/interface/shape/IShape';
-import { nanoid } from 'nanoid';
-import { IType } from '@/interface/shape/IStage';
-import { getTextDomRect } from '@/utils/dom.utils';
+import { IShapeProps, IType } from "@/interface/shape/IShape";
+import { getTextDomRect } from "@/utils/dom.utils";
+import { nanoid } from "nanoid";
 // eslint-disable-next-line import/no-cycle
-import { previewBarCode, previewQrCode } from '@/api/service/utils';
-import { DQrcode, Qrcode } from '@/types/Qrcode';
-import { Barcode, DBarcode } from '@/types/Barcode';
-import { DynamicText, TextShape } from '@/types/TextShape';
-import { DImageShape, ImageShape } from '@/types/ImageShape';
-import { RectShape } from '@/types/RectShape';
-import { addShape, getMaxIndex } from './shape.actions';
-import { currentStage } from '../../data/bus/stage';
+import { previewBarCode, previewQrCode } from "@/api/service/utils";
+import { Barcode, DBarcode } from "@/types/Barcode";
+import { DImageShape, ImageShape } from "@/types/ImageShape";
+import { DQrcode, Qrcode } from "@/types/Qrcode";
+import { RectShape } from "@/types/RectShape";
+import { DynamicText, TextShape } from "@/types/TextShape";
+import { currentStage } from "../../data/bus/stage";
+import { addShape, getMaxIndex } from "./shape.actions";
 
-import { VideoShape } from '../../types/VideoShape';
+import { VideoShape } from "../../types/VideoShape";
 
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
@@ -40,7 +39,7 @@ export const createText = () => {
   // var rect = getTextDomRect(textConfig);
   // textConfig.w = Math.round(rect.width);
   // textConfig.h = Math.round(rect.height);
-  textConfig.text = 'text';
+  textConfig.text = "text";
   createShape(textConfig);
 };
 
@@ -55,7 +54,7 @@ export const createQrcode = async () => {
     size: qrconfig.size,
     bgcolor: qrconfig.bgcolor,
     textColor: qrconfig.textColor,
-    margin: qrconfig.margin,
+    margin: qrconfig.margin
   });
   if (qrcode.code === 200) {
     qrconfig.src = qrcode.data;
@@ -81,7 +80,7 @@ export const createBarcode = async () => {
     textColor: barcode.textColor,
     w: barcode.w,
     h: barcode.h,
-    margin: barcode.margin,
+    margin: barcode.margin
   });
   if (qrcode.code === 200) {
     barcode.src = qrcode.data;

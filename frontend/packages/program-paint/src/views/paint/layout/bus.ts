@@ -1,11 +1,11 @@
-import { ref } from 'vue';
+import { ref } from "vue";
 
 // eslint-disable-next-line import/no-cycle
-import { currentStage, stageConfig } from '@/data/bus/stage';
-import { IShapeProps } from '@/interface/shape/IShape';
-import { createImage } from '@/store/events/shape.create';
-import { toBase64, toText } from '@/utils/file';
-import { isImage } from '@/utils/reg';
+import { currentStage, stageConfig } from "@/data/bus/stage";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { createImage } from "@/store/events/shape.create";
+import { toBase64, toText } from "@/utils/file";
+import { isImage } from "@/utils/reg";
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
 
@@ -27,7 +27,7 @@ export const onDrop = async (e: DragEvent) => {
   /* 处理导入的文件 */
   if (!e.dataTransfer) return;
   try {
-    const templateFile = JSON.parse(e.dataTransfer.getData('template-data'));
+    const templateFile = JSON.parse(e.dataTransfer.getData("template-data"));
     currentStage.value.components = templateFile.shapeList;
     stageConfig.value = templateFile.stage;
   } catch (error) {
@@ -46,7 +46,7 @@ export const onDrop = async (e: DragEvent) => {
       stageConfig.value = data.stage;
 
       /* add this code */
-      stageConfig.value.id = '';
+      stageConfig.value.id = "";
     } catch (error) {
       // 没有导入正确的数据
     }

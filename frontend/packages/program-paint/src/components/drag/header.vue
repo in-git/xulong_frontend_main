@@ -4,7 +4,7 @@
       <div>
         <span>{{ title }}</span>
       </div>
-      <a-button  @click="close">
+      <a-button @click="close">
         <IconClose />
       </a-button>
     </div>
@@ -12,23 +12,23 @@
 </template>
 
 <script setup lang="ts">
-  defineProps({
-    title: String,
-    icon: String,
-  });
+defineProps({
+  title: String,
+  icon: String
+});
 
-  const emit = defineEmits(['onClose']);
+const emit = defineEmits(["onClose"]);
 
-  const close = () => {
-    emit('onClose');
-  };
+const close = () => {
+  emit("onClose");
+};
 </script>
 
 <style lang="scss" scoped>
-  .x-drag-header {
-    background-color: #333;
-    border-top-left-radius: $radius-small;
-    border-top-right-radius: $radius-small;
-    color: white;
-  }
+.x-drag-header {
+  background-color: #333;
+  border-top-left-radius: $radius-small;
+  border-top-right-radius: $radius-small;
+  color: white;
+}
 </style>

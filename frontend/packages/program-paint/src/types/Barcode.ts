@@ -1,6 +1,7 @@
 // eslint-disable-next-line max-classes-per-file
-import { IColor, IType } from '@/interface/shape/IStage';
-import { BaseShape } from './BaseShape';
+import { IType } from "@/interface/shape/IShape";
+import { IColor } from "@/interface/shape/IStage";
+import { BaseShape } from "./BaseShape";
 
 export class Barcode extends BaseShape {
   /* 背景颜色 */
@@ -25,15 +26,15 @@ export class Barcode extends BaseShape {
     super(IType.BARCODE);
     this.bgcolor = IColor.WHITE;
     this.showText = false;
-    this.text = '1010';
+    this.text = "1010";
     this.textColor = IColor.BLACK;
     this.margin = 0;
-    this.src = '';
+    this.src = "";
     this.w = 80;
     this.h = 20;
     // this.lockAspectRatio = true;
-    this.icon = 'upc-scan';
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.icon = "upc-scan";
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }
 /* 动态条形码 */
@@ -41,6 +42,6 @@ export class DBarcode extends Barcode {
   constructor() {
     super();
     this.type = IType.DBARCODE;
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.handles = ["tr", "tl", "bl", "br"];
   }
 }

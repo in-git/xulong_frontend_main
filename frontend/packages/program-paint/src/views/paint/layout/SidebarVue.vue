@@ -13,26 +13,26 @@
 </template>
 
 <script setup lang="ts">
-  import SidebarLayer from '@/views/paint/modules/sidebar/SidebarLayer.vue';
-  import DynamicShapeContainer from '@/views/paint/modules/sidebar/DynamicShapeContainer.vue';
-  import translate from '@/hook/useTranslate';
+import translate from "@/hook/useTranslate";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
+import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
 
-  const t = translate('模板模块');
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>
-  .layout-sidebar {
-    color: var(--color-text-1);
-    background: var(--color-bg-3);
-    .left-divider {
-      height: 100%;
+.layout-sidebar {
+  color: var(--color-text-1);
+  background: var(--color-bg-3);
+  .left-divider {
+    height: 100%;
 
-      width: 4px;
-      cursor: ew-resize;
-      position: absolute;
-      top: 0;
-      left: 100%;
-      z-index: 10;
-    }
+    width: 4px;
+    cursor: ew-resize;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    z-index: 10;
   }
+}
 </style>

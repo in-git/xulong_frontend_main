@@ -1,9 +1,7 @@
 <template>
   <div v-if="show" class="modal flex flex-col px-8">
     <div class="head flex justify-between align-center">
-      <div class="text-16 text-bold py-8" style="font-size: 14px">{{
-        t['角色分配']
-      }}</div>
+      <div class="text-16 text-bold py-8" style="font-size: 14px">{{ t["角色分配"] }}</div>
       <div>
         <a-button @click="close">
           <IconClose />
@@ -30,12 +28,7 @@
             <li v-for="(m, n) in item.children" :key="n">
               <label :for="m.key" class="flex gc-2 align-center">
                 <span>{{ m.title }}</span>
-                <input
-                  :id="m.key"
-                  v-model="m.selected"
-                  type="checkbox"
-                  @change="selectChild(m)"
-                />
+                <input :id="m.key" v-model="m.selected" type="checkbox" @change="selectChild(m)" />
               </label>
             </li>
           </ul>
@@ -43,12 +36,7 @@
       </div>
       <div class="base-info">
         <a-card class="w-100" :bordered="false" :title="t['基本信息']">
-          <a-form
-            :model="formModal"
-            auto-label-width
-            :layout="'vertical'"
-            @submit="save"
-          >
+          <a-form :model="formModal" auto-label-width :layout="'vertical'" @submit="save">
             <a-form-item
               :label="t['角色名称']"
               field="roleName"
@@ -56,7 +44,7 @@
                 required: true,
                 minLength: 2,
                 maxLength: 50,
-                message: tc['校验失败'],
+                message: tc['校验失败']
               }"
             >
               <a-input
@@ -82,7 +70,7 @@
                 </a-form-item> -->
             <a-form-item>
               <a-button html-type="submit" type="primary">
-                {{ t['保存'] }}
+                {{ t["保存"] }}
               </a-button>
             </a-form-item>
           </a-form>
@@ -93,115 +81,115 @@
 </template>
 
 <script setup lang="ts">
-  import { listMenu } from '@/api/service/system/menu';
-  import { addRole, updateRole } from '@/api/service/user/roles';
-  import translate from '@/hook/useTranslate';
-  import { getResult } from '@/utils/form';
-  import { computed, onMounted } from 'vue';
-  import { Tree, formModal, resetForm, treeData } from '../form';
+import { listMenu } from "@/api/service/system/menu";
+import { addRole, updateRole } from "@/api/service/user/roles";
+import translate from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
+import { computed, onMounted } from "vue";
+import { Tree, formModal, resetForm, treeData } from "../form";
 
-  const t = translate('角色管理');
-  const tc = translate('公共模块');
-  const td = translate('菜单');
+const t = translate("角色管理");
+const tc = translate("公共模块");
+const td = translate("菜单");
 
-  const emit = defineEmits(['update:show', 'refresh']);
-  const props = defineProps<{
-    show: boolean;
-  }>();
+const emit = defineEmits(["update:show", "refresh"]);
+const props = defineProps<{
+  show: boolean;
+}>();
 
-  const selectParent = (item: Tree) => {
-    const isExist = formModal.value.menuIds.has(item.key);
+const selectParent = (item: Tree) => {
+  const isExist = formModal.value.menuIds.has(item.key);
 
-    if (!isExist) {
-      formModal.value.menuIds.add(item.key);
-      if (item.children) {
-        item.children.forEach((m) => {
-          formModal.value.menuIds.add(m.key);
-          m.selected = true;
-        });
-      }
-    } else {
-      formModal.value.menuIds.delete(item.key);
-      if (item.children) {
-        item.children.forEach((m) => {
-          formModal.value.menuIds.delete(m.key);
-          m.selected = false;
-        });
-      }
-    }
-  };
-  const selectChild = (item: Tree) => {
-    const isExist = formModal.value.menuIds.has(item.key);
-    if (isExist) {
-      formModal.value.menuIds.delete(item.key);
-      item.children.forEach((v) => {
-        if (v.key === item.key) {
-          v.selected = false;
-        }
-      });
-    } else {
-      formModal.value.menuIds.add(item.key);
-
-      item.children.forEach((v) => {
-        if (v.key === item.key) {
-          v.selected = true;
-        }
+  if (!isExist) {
+    formModal.value.menuIds.add(item.key);
+    if (item.children) {
+      item.children.forEach((m) => {
+        formModal.value.menuIds.add(m.key);
+        m.selected = true;
       });
     }
-  };
-  function buildTree(data: Array<any>, parentId = '0'): any[] {
-    const result = [];
-    // eslint-disable-next-line no-restricted-syntax
-    for (const item of data) {
-      if (item.parentId === parentId) {
-        item.children = buildTree(data, item.menuId);
-        if (item.children.length === 0) {
-          delete item.children;
-        }
-        result.push({
-          key: item.menuId,
-          title: td.value[item.menuName],
-          children: item.children || [],
-          selected: false,
-        });
-      }
+  } else {
+    formModal.value.menuIds.delete(item.key);
+    if (item.children) {
+      item.children.forEach((m) => {
+        formModal.value.menuIds.delete(m.key);
+        m.selected = false;
+      });
     }
-    return result;
   }
-  const getMenuList = async () => {
-    const { data } = await listMenu();
-    treeData.value = buildTree(data);
-  };
-
-  const close = () => {
-    emit('update:show', !props.show);
-  };
-  const save = async (validate: any) => {
-    if (!validate.errors) {
-      formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
-      let result;
-      if (formModal.value.roleId) {
-        result = await updateRole(formModal.value);
-      } else {
-        /* 新增 */
-        result = await addRole(formModal.value);
+};
+const selectChild = (item: Tree) => {
+  const isExist = formModal.value.menuIds.has(item.key);
+  if (isExist) {
+    formModal.value.menuIds.delete(item.key);
+    item.children.forEach((v) => {
+      if (v.key === item.key) {
+        v.selected = false;
       }
-      getResult(result, null, formModal.value);
-      resetForm();
-      close();
-      emit('refresh');
+    });
+  } else {
+    formModal.value.menuIds.add(item.key);
+
+    item.children.forEach((v) => {
+      if (v.key === item.key) {
+        v.selected = true;
+      }
+    });
+  }
+};
+function buildTree(data: Array<any>, parentId = "0"): any[] {
+  const result = [];
+  // eslint-disable-next-line no-restricted-syntax
+  for (const item of data) {
+    if (item.parentId === parentId) {
+      item.children = buildTree(data, item.menuId);
+      if (item.children.length === 0) {
+        delete item.children;
+      }
+      result.push({
+        key: item.menuId,
+        title: td.value[item.menuName],
+        children: item.children || [],
+        selected: false
+      });
     }
-  };
+  }
+  return result;
+}
+const getMenuList = async () => {
+  const { data } = await listMenu();
+  treeData.value = buildTree(data);
+};
 
-  onMounted(() => {
-    getMenuList();
-  });
+const close = () => {
+  emit("update:show", !props.show);
+};
+const save = async (validate: any) => {
+  if (!validate.errors) {
+    formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
+    let result;
+    if (formModal.value.roleId) {
+      result = await updateRole(formModal.value);
+    } else {
+      /* 新增 */
+      result = await addRole(formModal.value);
+    }
+    getResult(result, null, formModal.value);
+    resetForm();
+    close();
+    emit("refresh");
+  }
+};
 
-  const treeList = computed(() => {
-    return treeData.value;
-  });
+onMounted(() => {
+  getMenuList();
+});
+
+const treeList = computed(() => {
+  return treeData.value;
+});
 </script>
 
 <style lang="scss" scoped>
-  @import './style.scss';
+@import "./style.scss";
 </style>

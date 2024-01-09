@@ -323,28 +323,6 @@ async function getList() {
   });
 }
 
-const downloadArray = [
-  {
-    text: t.value["商品新增模版"],
-    type: 0
-  },
-  {
-    text: t.value["商品批量新增"],
-    type: 0
-  }
-];
-
-const uploadArray = [
-  {
-    text: t.value["商品改价模板"],
-    type: 1
-  },
-  {
-    text: t.value["商品批量改价"],
-    type: 1
-  }
-];
-
 onMounted(async () => {
   await getList();
 });

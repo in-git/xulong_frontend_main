@@ -1,14 +1,14 @@
-import { stageConfig } from '@/data/bus/stage';
-import { Message, Modal } from '@arco-design/web-vue';
-import { ref } from 'vue';
-import { saveTpl } from '@/api/service/template/template';
+import { saveTpl } from "@/api/service/template/template";
+import { stageConfig } from "@/data/bus/stage";
+import { Message } from "@arco-design/web-vue";
+import { ref } from "vue";
 
 export const previewImageSrc = ref();
 
 export const send = async () => {
   const params = {
     stage: stageConfig.value,
-    templateList: [],
+    templateList: []
   };
   const result = await saveTpl(params, true);
   if (result.code === 200) {
@@ -20,7 +20,7 @@ export const send = async () => {
 export const saveTemplate = async () => {
   const params = {
     stage: stageConfig.value,
-    templateList: [],
+    templateList: []
   };
   let flag = false;
   if (stageConfig.value.templateId) {
@@ -28,7 +28,7 @@ export const saveTemplate = async () => {
   }
   const result = await saveTpl(params, flag);
   if (result.code === 200) {
-    Message.success('success');
+    Message.success("success");
     stageConfig.value.id = result.data.templateId;
     // Message.success(result.msg);
   }
