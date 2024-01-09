@@ -225,7 +225,7 @@
       width="500px"
     >
       <a-card :bordered="false">
-        <a-form :model="form" @submit="updateTag" :wrapper-col-props="{ span: 16 }">
+        <a-form :model="form" :wrapper-col-props="{ span: 16 }" @submit="updateTag">
           <a-form-item
             field="tagCode"
             :rules="{
@@ -522,6 +522,7 @@ document.onmousedown = (e) => {
 onUnmounted(() => {
   document.onmousedown = null;
   selectedKeys.value = [];
+  showDispatch.value = false;
 });
 
 const setColumnsData = () => {
@@ -544,14 +545,13 @@ watch(
   { deep: true }
 );
 
-const getStations = () => {
-  queryStation().then((res) => {
-    stationList.value = res.data.map((item: any) => {
-      return {
-        label: item.stationNum,
-        value: item.stationId
-      };
-    });
+const getStations = async () => {
+  const { data } = await queryStation();
+  stationList.value = data.map((item: any) => {
+    return {
+      label: item.stationNum,
+      value: item.stationId
+    };
   });
 };
 onMounted(async () => {

@@ -29,9 +29,7 @@
               :size="18"
               @click="collapsed = !collapsed"
             />
-            {{
-              t[currentNavigation.meta.title] || currentNavigation.meta.title
-            }}
+            {{ t[currentNavigation.meta.title] || currentNavigation.meta.title }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />
@@ -52,85 +50,85 @@
 </template>
 
 <script lang="ts" setup>
-  import { getDetails } from '@/api/service/store/store';
-import { getUserProfile } from '@/api/service/user';
-import { currentNavigation } from '@/data/bus/system';
-import translate from '@/hook/useTranslate';
-import { setLang } from '@/i18n';
-import { setUserInfo } from '@/store/modules/user/utils';
-import { IconCaretLeft, IconCaretRight } from '@arco-design/web-vue/es/icon';
-import { onMounted, ref } from 'vue';
-import UpdateExcel from '../function/excel/UpdateExcel.vue';
-import SidebarVue from './SidebarVue.vue';
-import { pageSetting } from './bus';
-import HeaderRight from './components/HeaderRight.vue';
-import UserSetting from './user-setting/UserSetting.vue';
+import { getDetails } from "@/api/service/store/store";
+import { getUserProfile } from "@/api/service/user";
+import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
+import { setLang } from "@/i18n";
+import { setUserInfo } from "@/store/modules/user/utils";
+import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
+import { onMounted, ref } from "vue";
+import UpdateExcel from "../function/excel/UpdateExcel.vue";
+import SidebarVue from "./SidebarVue.vue";
+import { pageSetting } from "./bus";
+import HeaderRight from "./components/HeaderRight.vue";
+import UserSetting from "./user-setting/UserSetting.vue";
 
-  const t = translate('菜单');
-  const collapsed = ref(true);
+const t = translate("菜单");
+const collapsed = ref(true);
 
-  /**
-   * 注释: 初始化语言
-   *
-   * */
-  const initLang = async () => {
-    const userInfo = await getUserProfile();
-    const { lang } = userInfo.data.user;
-    setUserInfo(userInfo.data.user);
-    setLang(lang);
-  };
-  /**
-   * 注释:初始化页面设置
-   *
-   * */
-  const getPageSetting = async () => {
-    const result = await getDetails();
-    if (!result.data) return;
-    const { logo, title } = JSON.parse(result.data);
+/**
+ * 注释: 初始化语言
+ *
+ * */
+const initLang = async () => {
+  const userInfo = await getUserProfile();
+  const { lang } = userInfo.data.user;
+  setUserInfo(userInfo.data.user);
+  setLang(lang);
+};
+/**
+ * 注释:初始化页面设置
+ *
+ * */
+const getPageSetting = async () => {
+  const result = await getDetails();
+  if (!result.data) return;
+  const { logo, title } = JSON.parse(result.data);
 
-    pageSetting.value.logo = logo;
-    pageSetting.value.title = title ?? 'ESL';
-    document.title = title || 'ESL';
-  };
+  pageSetting.value.logo = logo;
+  pageSetting.value.title = title ?? "ESL";
+  document.title = title || "ESL";
+};
 
-  onMounted(async () => {
-    await initLang();
-    getPageSetting();
-  });
+onMounted(async () => {
+  await initLang();
+  getPageSetting();
+});
 </script>
 
 <style scoped lang="scss">
-  .main-layout {
-    height: 100vh;
-    background: var(--color-fill-2);
-    border: 1px solid var(--color-border);
-    .layout-header {
-      // background-color: #232324 !important;
-      // color: white;
-      color: var(--color-text-1);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+.main-layout {
+  height: 100vh;
+  background: var(--color-fill-2);
+  border: 1px solid var(--color-border);
+  .layout-header {
+    // background-color: #232324 !important;
+    // color: white;
+    color: var(--color-text-1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
-  .main-layout v:deep(.arco-layout-sider) .logo {
-    height: 32px;
-  }
-  .main-layout :deep(.arco-layout-header) {
-    height: 64px;
-    line-height: 64px;
-    background: var(--color-bg-3);
-  }
-  .main-layout :deep(.arco-layout-footer) {
-    height: 48px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 48px;
-  }
-  .main-layout :deep(.arco-layout-content) {
-    font-weight: 400;
-    font-size: 14px;
-    background: var(--color-neutral-2);
-    padding: 8px;
-  }
+}
+.main-layout v:deep(.arco-layout-sider) .logo {
+  height: 32px;
+}
+.main-layout :deep(.arco-layout-header) {
+  height: 64px;
+  line-height: 64px;
+  background: var(--color-bg-3);
+}
+.main-layout :deep(.arco-layout-footer) {
+  height: 48px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 48px;
+}
+.main-layout :deep(.arco-layout-content) {
+  font-weight: 400;
+  font-size: 14px;
+  background: var(--color-neutral-2);
+  padding: 8px;
+}
 </style>

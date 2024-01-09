@@ -12,8 +12,8 @@
     <a-button type="text" @click="showExcel = true">
       {{ t["批量更新"] }}
     </a-button>
-    <!-- <a-button  @click="showFontModal=true">{{ tc['字体'] }}</a-button> -->
-    <a-button v-auth="userInfo" type="text" @click="audit.visiable = true"> 审核 </a-button>
+    <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
+    <a-button v-auth="userInfo" type="text" @click="audit.visible = true"> 审核 </a-button>
 
     <a-popover position="br" trigger="click">
       <a-button type="outline">
@@ -71,7 +71,7 @@
       </template>
     </a-dropdown>
 
-    <a-modal v-if="userInfo?.admin" v-model:visible="audit.visiable" width="800px" title="操作">
+    <a-modal v-if="userInfo?.admin" v-model:visible="audit.visible" width="800px" title="操作">
       <Audit />
     </a-modal>
 
@@ -101,8 +101,9 @@ const userInfo = computed(() => {
 });
 const router = useRouter();
 const t = translate("系统主页");
+const tc = translate("公共模块");
 const audit = ref({
-  visiable: false
+  visible: false
 });
 
 /**
