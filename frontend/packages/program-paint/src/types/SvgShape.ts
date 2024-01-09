@@ -1,19 +1,20 @@
-import { IColor, IType } from '@/interface/shape/IStage';
-import { BaseShape } from './BaseShape';
+import { IType } from "@/interface/shape/IShape";
+import { IColor } from "@/interface/shape/IStage";
+import { BaseShape } from "./BaseShape";
 // eslint-disable-next-line import/no-cycle
-import { LineSvgShape } from './svg-children/LineSvgShape';
+import { LineSvgShape } from "./svg-children/LineSvgShape";
 // eslint-disable-next-line import/no-cycle
-import { PathSvgShape } from './svg-children/PathSvgShape';
+import { PathSvgShape } from "./svg-children/PathSvgShape";
 // eslint-disable-next-line import/no-cycle
-import { RectSvgShape } from './svg-children/RectSvgShape';
+import { RectSvgShape } from "./svg-children/RectSvgShape";
 
 /* 可创建的SVG的枚举 */
 // eslint-disable-next-line no-shadow
 export enum SvgEnumType {
-  RECT = 'RECT',
-  CIRCLE = 'CIRCLE',
-  PATH = 'PATH',
-  LINE = 'LINE',
+  RECT = "RECT",
+  CIRCLE = "CIRCLE",
+  PATH = "PATH",
+  LINE = "LINE"
 }
 /* 可设置的子元素的类型 */
 export type SvgChildType = PathSvgShape | LineSvgShape | RectSvgShape | null;
@@ -39,7 +40,7 @@ export class SvgShape extends BaseShape {
     this.strokeWidth = 1;
     this.stroke = IColor.BLACK;
     this.child = null;
-    this.icon = 'filetype-svg';
+    this.icon = "filetype-svg";
     if (!config) return;
     this.setShape(config);
   }

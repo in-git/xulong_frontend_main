@@ -1,9 +1,9 @@
-import { ref } from 'vue';
-import { IType } from '@/interface/shape/IStage';
-import { BaseShape } from '../../types/BaseShape';
+import { BaseShape } from "@/types/BaseShape";
+import { ref } from "vue";
+
+import { IShapeProps, IType } from "@/interface/shape/IShape";
 // eslint-disable-next-line import/no-cycle
-import { resetShapeList } from '../../store/events/shape.actions';
-import { IShapeProps } from '../../interface/shape/IShape';
+import { resetShapeList } from "@/store/events/shape.actions";
 
 /* 核心列表 */
 // export const shapeList = ref<Array<IShapeProps>>([]);
@@ -37,7 +37,7 @@ export const dragBoxConfig = ref({
   top: 0,
   width: 0,
   height: 0,
-  show: false,
+  show: false
 });
 
 /* 鼠标方向:true水平,false:垂直 */
