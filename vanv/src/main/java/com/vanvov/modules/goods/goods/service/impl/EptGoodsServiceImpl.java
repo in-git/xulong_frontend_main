@@ -43,6 +43,7 @@ import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -57,6 +58,7 @@ import java.util.stream.Stream;
  * @description 商品业务层处理
  * @date 2022-12-23
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> implements IEptGoodsService {
@@ -69,6 +71,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final EptStoreMapper storeMapper;
 
     private final IModuleService iModuleService;
+
+    private final TokenService tokenService;
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
         if (iPage == null || iPage.getRecords() == null || iPage.getRecords().isEmpty()) return new Page<>();
@@ -334,6 +338,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 goods.setUpdateBy(sysUser.getUserName());
             }
 
+            if (StrUtils.isBlank(t.getGoodsName()) || StrUtils.isBlank(t.getBarCode())) {
+                log.warn("product name or barcode is empty! {}", t);
+                if (StrUtils.isNotBlank(t.getGoodsName())) {
+                    failList.add(t.getGoodsName());
+                } else if (StrUtils.isNotBlank(t.getBarCode())) {
+                    failList.add(t.getBarCode());
+                }
+                continue;
+            }
+
             if (!saveOrUpdate(goods)) {
                 failList.add(goods.getGoodsName());
                 continue;
@@ -404,14 +418,20 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Set<String> hash = new HashSet<>(lambdaQuery().select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
+
+        Locale locale = tokenService.getBrowseLocale();
         // 写入数据
         for (EptGoodsVo t : list) {
+            if (StrUtils.isBlank(t.getGoodsName())) {
+                log.warn("product name is empty! {}", t);
+                continue;
+            }
             if (StringUtils.isBlank(t.getBarCode())) {
-                strings.add(t.getGoodsName() + ": barcode is null");
+                strings.add(MessageUtils.message(locale, "goods.saas.barcode.empty", t.getGoodsName()));
                 continue;
             }
             if (hash.contains(t.getBarCode())) {
-                strings.add(t.getGoodsName() + ": barcode already exists");
+                strings.add(MessageUtils.message(locale, "goods.saas.barcode.exist", t.getGoodsName()));
                 continue;
             }
             EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
@@ -421,7 +441,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, eptGoods.getGoodsId()));
             try {
                 if (!save(eptGoods)) {
-                    strings.add(t.getGoodsName() + ": insert error");
+                    strings.add(MessageUtils.message(locale, "goods.saas.failed", t.getGoodsName()));
                     continue;
                 }
                 voList.add(CglibBeanCopierUtils.copyProperties(eptGoods, EptGoodsVo.class));

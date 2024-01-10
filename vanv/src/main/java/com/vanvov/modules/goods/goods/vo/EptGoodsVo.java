@@ -19,6 +19,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.Digits;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -53,6 +54,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 商品名称
      */
+    @NotBlank(message = "goods.input.name.empty")
     @Manifest
     @FixedFields
     @ExcelProperty
@@ -74,7 +76,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     /**
      * 条形码
      */
-    @Pattern(regexp = "^[\\x00-\\xff]{0,120}", message = "goods.input.barcode.regex")
+    @Pattern(regexp = "^[\\x00-\\xff]{1,120}", message = "goods.input.barcode.regex")
     @Manifest(1)
     @FixedFields
     @GoodsPriceXls

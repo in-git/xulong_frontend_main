@@ -6,6 +6,7 @@ import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.write.metadata.style.WriteCellStyle;
 import com.alibaba.excel.write.style.HorizontalCellStyleStrategy;
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
@@ -32,7 +33,9 @@ import com.vanvov.modules.saas.domain.EptSaasMap;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.saas.service.IEptSaasService;
 import com.vanvov.modules.saas.vo.EptSaasMapVo;
+import com.vanvov.system.domain.SysConfig;
 import com.vanvov.system.domain.SysUser;
+import com.vanvov.system.mapper.SysConfigMapper;
 import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -83,6 +86,7 @@ public class EptSysController {
     private final IEptSaasMapService iEptSaasMapService;
     private final IEptFontsService iEptFontsService;
     private final AuthenticationManager provider;
+    private final SysConfigMapper configMapper;
 
     @PreAuthorize("hasRole('admin')")
     @SuccessHandle
@@ -239,7 +243,7 @@ public class EptSysController {
         Map<String, Object> ajax = new HashMap<>();
         ajax.put("token", token);
         ajax.put("type", tokenProperties.getPrefix());
-        ajax.put("expire", tokenProperties.getExpireTime());
+        ajax.put("expire", 24 * 60);
         return ajax;
     }
 
@@ -370,16 +374,44 @@ public class EptSysController {
     }
 
     /**
+     * 重置 价签起始号
+     */
+    @SuccessHandle
+    @PreAuthorize("hasRole('admin')")
+    @GetMapping("auto/reset")
+    public Object reAutoId(@RequestParam(required = false, name = "type") String type, @RequestParam("num") Long id) {
+        SysConfig config = configMapper.selectOne(new LambdaQueryWrapper<SysConfig>().eq(SysConfig::getConfigKey, "product.record.num.tag"));
+        if (config == null) {
+            config = new SysConfig();
+            config.setId(0L);
+            config.setConfigKey("product.record.num.tag");
+            config.setConfigName("电子价签产品设备编码");
+            config.setConfigType("N");
+            config.setConfigValue("" + (id > 0 ? (id < 9999999999L ? id : 1L) : 1));
+            config.setCreateBy("admin");
+            return configMapper.insert(config) > 0;
+        } else {
+            config.setConfigValue("" + id);
+            return configMapper.updateById(config) > 0;
+        }
+    }
+
+    /**
      * ID自动
      **/
+    @PreAuthorize("hasRole('admin')")
     @GetMapping("auto/id")
-    public void autoId(@RequestParam("model") Integer model, @RequestParam("count") Integer count, @RequestParam(value = "index", required = false) Long index, HttpServletResponse resp) {
+    public void autoId(@RequestParam("model") Integer model, @RequestParam("count") Integer count, HttpServletResponse resp) {
         if (model == null || count == null) throw new CustomI18nException();
+
+        SysConfig config = configMapper.selectOne(new LambdaQueryWrapper<SysConfig>().eq(SysConfig::getConfigKey, "product.record.num.tag"));
+        if (config == null || !StrUtils.isInteger(config.getConfigValue())) throw new CustomI18nException();
+
+        long index = Long.parseLong(config.getConfigValue());
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
         LocalDate now = LocalDate.now();
         String prefix = now.format(formatter).substring(3) + String.format("%03d", model);
-        index = index == null ? 32068171 : index;
 
         List<AutoIdModel> data = new ArrayList<>();
         for (int i = 0; i < count; i++) {
@@ -393,7 +425,7 @@ public class EptSysController {
         HorizontalCellStyleStrategy horizontalCellStyleStrategy = new HorizontalCellStyleStrategy(styles.get("header"), styles.get("data"));
         try (OutputStream out = resp.getOutputStream()) {
             resp.setContentType("application/octet-stream;charset=utf-8");
-            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(prefix + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode("电子价签编码" + prefix + ".xlsx", StandardCharsets.UTF_8));
             resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
 
             EasyExcel.write(out, AutoIdModel.class).registerWriteHandler(horizontalCellStyleStrategy).sheet("Sheet").doWrite(data);
@@ -401,5 +433,7 @@ public class EptSysController {
         } catch (IOException e) {
             throw new CustomI18nException("data.output.error");
         }
+        config.setConfigValue("" + (index + data.size()));
+        configMapper.updateById(config);
     }
 }

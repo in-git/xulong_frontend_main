@@ -30,4 +30,6 @@ ALTER TABLE `ept_station` ADD KEY `ept_station_index` (`dept_id`,`station_name`)
 ALTER TABLE `ept_station` ADD KEY `ept_name_index` (`station_name`) USING BTREE;
 -- 价签
 ALTER TABLE `ept_price_tag` ADD `ref` json DEFAULT NULL COMMENT '多商品绑定' AFTER `location`;
+ALTER TABLE `ept_price_tag` ADD `t_last` BIGINT DEFAULT 0 NULL COMMENT '待刷新版本' AFTER `ref`;
 ALTER TABLE `ept_price_tag` ADD KEY `ept_location_index` (`location`) USING BTREE;
+
