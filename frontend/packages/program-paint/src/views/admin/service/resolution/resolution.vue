@@ -2,9 +2,32 @@
   <div class="table-container">
     <a-card :bordered="false" class="mb-12">
       <div class="flex justify-between">
-        <a-button type="primary" @click="newItem">
-          {{ tc["新增"] }}
-        </a-button>
+        <div>
+          <a-button type="primary" @click="newItem">
+            {{ tc["新增"] }}
+          </a-button>
+          <a-popover trigger="click">
+            <a-button
+              v-auth="userInfo"
+              class="ml-4 px-6"
+              type="text"
+              :disabled="selectedKeys.length !== 1"
+            >
+              导出编码
+              <template #icon> <IconExport /> </template>
+            </a-button>
+            <template #content>
+              <a-input-number
+                v-model="exportConfig.count"
+                :max="1000000"
+                placeholder="请输入数量"
+                class="mb-8"
+              >
+              </a-input-number>
+              <a-button long type="primary" @click="exportCodes">确定</a-button>
+            </template>
+          </a-popover>
+        </div>
         <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
     </a-card>
@@ -28,6 +51,7 @@
           showPageSize: true,
           showTotal: true
         }"
+        @cell-click="selectItem"
         @page-change="pageChange"
         @page-size-change="pageSizeChange"
       >
@@ -165,6 +189,7 @@ import {
   IResolution,
   addResolution,
   delResolution,
+  exportCode,
   listResolution,
   updateResolution
 } from "@/api/service/resolution/resolution";
@@ -172,12 +197,19 @@ import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
+import { TableData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { formModal, resetForm, rotateOptions, showModal } from "./form";
 
+const exportConfig = ref({
+  model: "",
+  count: 100
+});
+const userInfo = getUserInfo();
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const t = translate("尺寸管理");
 const tc = translate("公共模块");
@@ -191,6 +223,12 @@ const query = ref<IQueryParams>({
   orderByColumn: "create_time",
   isAsc: "asc"
 });
+
+const selectItem = (record: TableData) => {
+  exportConfig.value.model = record.code;
+  selectedKeys.value = [record.resolutionId];
+};
+
 function getList() {
   loading.value = true;
   listResolution({
@@ -207,6 +245,12 @@ function getList() {
     });
 }
 
+const exportCodes = () => {
+  exportCode({
+    model: exportConfig.value.model,
+    count: exportConfig.value.count
+  });
+};
 const modeOptions: any[] = [
   {
     label: "单色",

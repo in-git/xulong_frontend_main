@@ -144,7 +144,7 @@
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['模板颜色']">
-          <a-input :model-value="t[form.templateColor]" :disabled="true" />
+          <a-select v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
         </a-form-item>
 
         <a-form-item field="mojor" :label="t['模式']">
@@ -239,7 +239,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 // eslint-disable-next-line import/no-cycle
-import { isList, scopeOptions } from "@/data/system/selection";
+import { deviceColorList, isList, scopeOptions } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";

@@ -23,7 +23,9 @@
                 <div class="flex align-center text-12 gc-4">
                   {{ t["模板颜色"] }}
                   <a-tag>
-                    {{ deviceColorList[stageConfig.deviceColor]!.label }}
+                    {{
+                      deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor]
+                    }}
                   </a-tag>
                 </div>
                 <div class="text-12">

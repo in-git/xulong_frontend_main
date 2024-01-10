@@ -1,11 +1,11 @@
 /* eslint-disable camelcase */
-import Axios, { AxiosResponse } from 'axios';
+import Axios, { AxiosResponse } from "axios";
 // 生成条形码
-import { IColor } from '@/interface/shape/IStage';
-import { getToken } from '@/store/modules/user/utils';
+import { IColor } from "@/interface/shape/IStage";
+import { getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
-import { IResponse } from '../../interface/http/IAxios';
-import http from '../config/http';
+import { IResponse } from "../../interface/http/IAxios";
+import http from "../config/http";
 
 const BASE_URL = import.meta.env.VITE_BASEURL;
 type qrcode = {
@@ -20,9 +20,9 @@ type qrcode = {
 /* 预览二维码 */
 export function previewQrCode(data: qrcode) {
   return http.request({
-    url: '/template/template/previewQrCode',
-    method: 'post',
-    data,
+    url: "/template/template/previewQrCode",
+    method: "post",
+    data
   });
 }
 
@@ -39,9 +39,9 @@ type barcode = {
 /* 预览条形码 */
 export function previewBarCode(data: barcode) {
   return http.request({
-    url: '/template/template/previewBarCode',
-    method: 'post',
-    data,
+    url: "/template/template/previewBarCode",
+    method: "post",
+    data
   });
 }
 
@@ -55,9 +55,9 @@ type dithered = {
 /* 图片防抖 */
 export function dithered(data: dithered) {
   return http.request({
-    url: '/v2/sys/api/floyd',
-    method: 'post',
-    data,
+    url: "/v2/sys/api/floyd",
+    method: "post",
+    data
   });
 }
 const uploadURL = `/v2/sys/api/upload`;
@@ -69,39 +69,37 @@ export function updateFile(
   type?: string
 ): Promise<AxiosResponse<IResponse<any>>> {
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append("file", file);
 
   if (type) {
-    formData.append('type', type.toString());
+    formData.append("type", type.toString());
   }
 
   return Axios.post(BASE_URL + url, formData, {
     headers: {
-      Authorization: getToken(),
-    },
+      Authorization: getToken()
+    }
   });
 }
 
 // 批量绑定模板接口
-export async function fileTemplate(url: string, type?: number) {
+export async function fileTemplate(url: string, params?: any) {
   const res: any = await Axios.get(BASE_URL + url, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
-      ContentType: 'multipart/form-data',
+      ContentType: "multipart/form-data"
     },
-    responseType: 'arraybuffer',
-    params: {
-      type,
-    },
+    responseType: "arraybuffer",
+    params
   });
   const blob = new Blob([res.data], {
-    type: 'application/vnd.ms-excel',
+    type: "application/vnd.ms-excel"
   }); // 2.获取请求返回的response对象中的blob 设置文件类型，这里以excel为例
   const url_3 = window.URL.createObjectURL(blob); // 3.创建一个临时的url指向blob对象
 
-  const fileName = decodeURI(res.headers['content-disposition'].split('=')[1]);
+  const fileName = decodeURI(res.headers["content-disposition"].split("=")[1]);
   // 4.创建url之后可以模拟对此文件对象的一系列操作，例如：预览、下载
-  const a = document.createElement('a');
+  const a = document.createElement("a");
   a.href = url_3;
   a.download = fileName;
   a.click();
@@ -111,23 +109,21 @@ export async function fileTemplate(url: string, type?: number) {
 
 // 通用下载方法
 export function downloadSystemFile(fileName: string) {
-  window.location.href = `${BASE_URL}/common/xlsx?fileName=${encodeURI(
-    fileName
-  )}&delete=${true}`;
+  window.location.href = `${BASE_URL}/common/xlsx?fileName=${encodeURI(fileName)}&delete=${true}`;
 }
 
 /* 获取版本信息 */
 export function getVersion() {
   return http.request({
-    url: '/common/version',
-    method: 'get',
+    url: "/common/version",
+    method: "get"
   });
 }
 
 export const compressImage = (data: { str: string; max: number }) => {
   return http.request({
-    url: '/v2/sys/api/image/compress',
-    method: 'post',
-    data,
+    url: "/v2/sys/api/image/compress",
+    method: "post",
+    data
   });
 };
