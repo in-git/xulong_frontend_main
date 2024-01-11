@@ -58,7 +58,7 @@
                         and (
                         <trim prefixOverrides="or">
                             <!-- 商品名称 -->
-                            <if test="ew.params.products.length &gt; 0">
+                            <if test="ew.params.products !=null and ew.params.products.length &gt; 0">
                                 <if test="ew.mType.contains('0'.toString())">
                                     or goods_id in
                                     <foreach item="item" index="index" collection="ew.params.products" open="("
@@ -94,6 +94,7 @@
                             <if test="ew.mType.contains('4'.toString())">
                                 or instr(location,#{ew.keyword}) > 0
                             </if>
+                            or 0
                         </trim>
                         )
                     </when>
@@ -116,12 +117,6 @@
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
-            </if>
-            <if test="ew.rssi != null ">
-                and rssi = #{ew.rssi}
-            </if>
-            <if test="ew.soc != null ">
-                and soc = #{ew.soc}
             </if>
             <if test="ew.deptId != null">
                 <choose>
