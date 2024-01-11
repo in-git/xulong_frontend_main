@@ -1,20 +1,20 @@
-import http from '@/api/config/http';
-import { IQueryParams } from '@/interface/http/IAxios';
+import http from "@/api/config/http";
+import { IQueryParams } from "@/interface/http/IAxios";
 
 // 查询菜单列表
 export function listMenu(query?: IQueryParams) {
   return http.request({
-    url: '/system/menu/list',
-    method: 'get',
-    params: query,
+    url: "/system/menu/list",
+    method: "get",
+    params: query
   });
 }
 
 // 查询菜单下拉树结构
 export function treeselect() {
   return http.request({
-    url: '/system/menu/treeselect',
-    method: 'get',
+    url: "/system/menu/treeselect",
+    method: "get"
   });
 }
 
@@ -22,7 +22,7 @@ export function treeselect() {
 export function getMenu(menuId: string) {
   return http.request({
     url: `/system/menu/${menuId}`,
-    method: 'get',
+    method: "get"
   });
 }
 
@@ -30,14 +30,14 @@ export function getMenu(menuId: string) {
 export function roleMenuTreeselect(roleId: string) {
   return http.request({
     url: `/system/menu/roleMenuTreeselect/${roleId}`,
-    method: 'get',
+    method: "get"
   });
 }
 
 // 获取路由
 export const getRouters = () => {
   return http.request({
-    url: '/getRouters',
-    method: 'get',
+    url: "/getRouters",
+    method: "get"
   });
 };

@@ -20,4 +20,5 @@ export interface IMenu {
   remark: string;
   params: Record<string, unknown>;
   children: IMenu[];
+  meta: any;
 }

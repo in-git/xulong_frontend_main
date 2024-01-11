@@ -3,43 +3,22 @@
     <div class="text-center p-8">
       <img fit="fill" :preview="false" :src="comLogo" class="w-100" height="80" @load="load" />
     </div>
-    <a-menu :selected-keys="useKeys">
-      <div v-for="(item, key) in menuList" :key="key">
-        <a-sub-menu
-          v-if="item.name"
-          v-show="!item.hidden"
-          :key="item.meta.path"
-          :title="t[item.meta.title] || item.meta.title"
+    <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
+      <template v-for="item in menuList" :key="item.id">
+        <a-menu-item
+          v-if="item.children.length === 1"
+          :key="`${item.component}`"
+          :title="item.children[0].meta.title"
         >
-          <template #icon>
-            <component :is="getIcon(item.meta.icon)"></component>
-          </template>
-          <a-menu-item
-            v-for="m in item.children"
-            v-show="!m.hidden"
-            :key="m.component"
-            @click="onClickMenuItem(m)"
-          >
-            <template #icon>
-              <div class="icon">
-                <component :is="getIcon(m.meta.icon)"></component>
-              </div>
-            </template>
-            {{ t[m.meta.title] || m.meta.title }}
+          {{ item.children[0].meta.title }}
+        </a-menu-item>
+
+        <a-sub-menu v-else :key="item.component" :title="item.meta.title">
+          <a-menu-item v-for="v in item.children" :key="`${v.component}`">
+            {{ v.meta?.title }}
           </a-menu-item>
         </a-sub-menu>
-        <a-menu-item
-          v-if="!item.name"
-          v-show="!item.hidden"
-          :key="getPath(item)"
-          @click="onClickMenuItem(item.children[0])"
-        >
-          <template #icon>
-            <component :is="getIcon(item.children[0].meta.icon)"></component>
-          </template>
-          {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
-        </a-menu-item>
-      </div>
+      </template>
     </a-menu>
   </div>
 </template>
@@ -47,7 +26,6 @@
 <script setup lang="ts">
 import { getRouters } from "@/api/service/system/menu";
 import { navItem } from "@/api/service/system/types";
-import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
@@ -55,6 +33,21 @@ import { pageSetting } from "./bus";
 import iconMap from "./icons";
 import logo from "./logo";
 
+interface Meta {
+  title: string;
+  icon: string;
+  noCache: boolean;
+}
+interface Routers {
+  id: string;
+  path: string;
+  hidden: boolean;
+  component: string;
+  children: Routers[];
+  meta: Meta;
+}
+
+const openKeys = ref([]);
 const t = translate("菜单");
 const router = useRouter();
 const loading = ref(false);
@@ -66,21 +59,23 @@ const load = () => {
   loading.value = false;
 };
 const useKeys = ref<string[]>([]);
-const menuList = ref([] as Array<any>);
+const menuList = ref<Routers[]>([]);
 
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
-      menuList.value = res.data.filter((item: any) => item.path);
+      menuList.value = res.data;
     }
   });
 });
 
 const onClickMenuItem = async (item: navItem) => {
-  currentNavigation.value = item;
-  router.push({
-    path: `/${item.component}/`
-  });
+  console.log(item);
+
+  // currentNavigation.value = item;
+  // router.push({
+  //   path: `/${item.component}/`
+  // });
 };
 
 const getPath = (item: any) => {

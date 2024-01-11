@@ -25,7 +25,7 @@
         row-key="menuId"
       >
         <!-- <template #visible="{ record }">
-        <a-radio-group v-model="record.visible" disabled>
+        <a-radio-group v-model="record.visible" >
           <a-radio value="1">否</a-radio>
           <a-radio value="0">是</a-radio>
         </a-radio-group>
@@ -47,36 +47,50 @@
     </a-card>
 
     <a-modal v-model:visible="showForm" :title="t['操作']" :footer="false" draggable>
-      <a-form :model="formData" auto-label-width layout="vertical" size="medium" @submit="save">
-        <a-form-item :label="t['菜单名称']" field="menuName">
+      <a-form
+        :model="formData"
+        auto-label-width
+        layout="vertical"
+        size="medium"
+        required
+        @submit="save"
+      >
+        <a-form-item :label="t['菜单名称']" field="menuName" required>
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <!-- <a-form-item label="父级">
-          <a-tree
-            :expanded-keys="[]"
+        <a-form-item label="父级">
+          <a-tree-select
             v-model="formData.parentId"
+            :expanded-keys="[]"
             class="w-100"
-            style="height: 200px; overflow-y: auto"
             tree-checked-strategy="parent"
-            :data="selectedTree"
-          ></a-tree>
-        </a-form-item> -->
+            :data="root"
+            :field-names="{
+              title: 'menuName',
+              key: 'menuId',
+              icon: 'none'
+            }"
+          ></a-tree-select>
+        </a-form-item>
         <!-- <a-form-item>
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
         </a-form-item> -->
-        <a-form-item field="orderNum" :label="t['排序']">
+        <a-form-item field="orderNum" :label="t['排序']" required>
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
-        <a-form-item :label="t['路径']" field="path">
+        <!-- <a-form-item :label="t['路径']" field="path">
           <a-input v-model="formData.path"></a-input>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="component" :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
         <a-form-item field="icon" :label="t['图标']">
           <a-input v-model="formData.icon"></a-input>
         </a-form-item>
-        <a-form-item field="visible" :label="t['是否显示']">
+        <a-form-item field="menuType" label="菜单类型">
+          <a-input v-model="formData.menuType"></a-input>
+        </a-form-item>
+        <a-form-item field="visible" label="是否显示">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
@@ -91,15 +105,16 @@
 </template>
 
 <script setup lang="ts">
-import { listMenu } from "@/api/service/system/menu";
-import { ref, onMounted } from "vue";
 import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
-import { getResult } from "@/utils/form";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IMenu } from "@/api/service/menu/types";
+import { listMenu } from "@/api/service/system/menu";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
+import { buildTree } from "@/utils/tree";
+import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { formData, resetForm, showForm } from "./form";
 import { columns } from "./columns";
+import { formData, resetForm, showForm } from "./form";
 /**
  * 注释:构造递归结构
  *
@@ -110,23 +125,13 @@ const td = translate("菜单");
 const treeData = ref();
 const expandedKeys = ref([]);
 
+const root = ref();
 const loading = ref(true);
-function buildTree(data: Array<any>, parentId = "0") {
-  const result = [];
-  // eslint-disable-next-line no-restricted-syntax
-  for (const item of data) {
-    if (item.parentId === parentId) {
-      // item.menuName
-      item.menuName = td.value[item.menuName] || item.menuName;
-      item.children = buildTree(data, item.menuId);
-      if (item.children.length === 0) {
-        delete item.children;
-      }
-      result.push(item);
-    }
-  }
-  return result;
-}
+
+// treeselect().then((res) => {
+//   console.log(res);
+// });
+
 /**
  * 注释: 获取列表
  *
@@ -136,6 +141,16 @@ const getList = async () => {
   const { data } = await listMenu();
   treeData.value = buildTree(data);
   loading.value = false;
+
+  const parentMenu = [
+    {
+      menuId: "0",
+      menuName: "主页",
+      children: treeData.value
+    }
+  ];
+
+  root.value = parentMenu;
 };
 
 const deleteById = async (id: string) => {
