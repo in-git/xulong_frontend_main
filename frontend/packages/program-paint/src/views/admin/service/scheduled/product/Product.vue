@@ -3,13 +3,16 @@
     <a-card class="w-100">
       <div class="text-16 px-12 flex justify-between align-center">
         <span>{{ t["选择商品"] }}</span>
-        <a-input-search
-          style="width: 200px"
-          size="mini"
-          v-model="goodsQuery.goodsName"
-          @search="search"
-          @keydown.enter="search"
-        ></a-input-search>
+        <div class="flex">
+          <a-select v-model="goodsQuery.category" style="width: 100px" :options="categoryList">
+          </a-select>
+          <a-input-search
+            v-model="goodsQuery.goodsName"
+            style="width: 200px"
+            @search="search"
+            @keydown.enter="search"
+          ></a-input-search>
+        </div>
       </div>
     </a-card>
 
@@ -20,22 +23,21 @@
         :row-selection="{
           type: 'checkbox',
           showCheckedAll: true,
-          onlyCurrent: false,
+          onlyCurrent: false
         }"
-        size="small"
         :columns="goodColumns"
         :data="goodsList"
         row-key="goodsId"
-        @page-size-change="pageChange"
-        @page-change="pageChange"
         :pagination="{
           total: goodsQuery.total,
           current: goodsQuery.pageNum,
-          pageSize: goodsQuery.pageSize,
+          pageSize: goodsQuery.pageSize
         }"
+        @page-size-change="pageChange"
+        @page-change="pageChange"
       >
         <template #actions>
-          <a-button size="mini" shape="circle">
+          <a-button>
             <IconCheck />
           </a-button>
         </template>
@@ -50,24 +52,47 @@
 </template>
 
 <script setup lang="ts">
+import { listCategory } from "@/api/service/goods/category";
 import { listGoods } from "@/api/service/goods/goods";
+import { templateQuery } from "@/api/service/template/template";
 import translate from "@/hook/useTranslate";
+import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
+// eslint-disable-next-line import/no-cycle
 import { form, goodsList, productKeys } from "../index";
+// eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
-import { templateQuery } from "@/api/service/template/template";
 import { statisticsList, templateList } from "../template/data";
 
+const categoryList = ref<SelectOptionData[]>([]);
 const t = translate("定时任务");
-
-const goodsQuery = ref({
+const query = {
   total: 0,
   pageNum: 1,
   pageSize: 15,
   goodsName: "",
   queryType: 0,
+  category: ""
+};
+const goodsQuery = ref({
+  ...query
 });
+
+const getCategory = async () => {
+  if (categoryList.value.length === 0) {
+    const data = await listCategory({
+      orderByColumn: "create_time",
+      isAsc: "desc"
+    });
+    categoryList.value = data.rows.map((e) => {
+      return {
+        label: e.categoryName,
+        value: e.categoryName
+      };
+    });
+  }
+};
 
 const getTemplateList = async () => {
   templateList.value = [];
@@ -80,15 +105,14 @@ const getTemplateList = async () => {
       statisticsList.value.push({
         desc: e.desc,
         resolutionId: e.resolutionId,
-        count: 0,
+        count: 0
       });
     }
   });
 };
 onMounted(() => {
-  console.log(productKeys);
-
   getTemplateList();
+  getCategory();
 });
 /* to next step */
 const nexStep = () => {
@@ -125,11 +149,7 @@ onMounted(() => {
 });
 watch(form, () => {
   goodsQuery.value = {
-    total: 0,
-    pageNum: 1,
-    pageSize: 17,
-    goodsName: "",
-    queryType: 0,
+    ...query
   };
   getGoods();
 });

@@ -1,10 +1,10 @@
 <template>
   <div class="weekpick gc-4 w-100">
     <div
-      class="week flex flex-s flex-wrap text-999"
-      :class="{ active: selectedKeys.has(item.value) }"
       v-for="item in weeks"
       :key="item.value"
+      class="week flex flex-s flex-wrap text-999"
+      :class="{ active: selectedKeys.has(item.value) }"
       @click="selectItem(item.value)"
     >
       {{ item.lable }}
@@ -13,9 +13,10 @@
 </template>
 
 <script setup lang="ts">
-import translate from '@/hook/useTranslate';
-import { onMounted, ref, watch } from "vue";
-var props = defineProps<{
+import translate from "@/hook/useTranslate";
+import { ref, watch } from "vue";
+
+const props = defineProps<{
   modelValue: any[];
 }>();
 const selectedKeys = ref(new Set());
@@ -32,7 +33,7 @@ watch(
   },
   {
     deep: true,
-    immediate: true,
+    immediate: true
   }
 );
 const selectItem = (week: number) => {
@@ -46,32 +47,32 @@ const selectItem = (week: number) => {
 const weeks = ref([
   {
     lable: t.value["一"],
-    value: 2,
+    value: 2
   },
   {
     lable: t.value["二"],
-    value: 3,
+    value: 3
   },
   {
     lable: t.value["三"],
-    value: 4,
+    value: 4
   },
   {
     lable: t.value["四"],
-    value: 5,
+    value: 5
   },
   {
     lable: t.value["五"],
-    value: 6,
+    value: 6
   },
   {
     lable: t.value["六"],
-    value: 7,
+    value: 7
   },
   {
     lable: t.value["日"],
-    value: 1,
-  },
+    value: 1
+  }
 ]);
 </script>
 

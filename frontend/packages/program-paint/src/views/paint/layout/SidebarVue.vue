@@ -13,10 +13,10 @@
 </template>
 
 <script setup lang="ts">
-import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
-import SidebarAsstes from "@/views/paint/modules/sidebar/SidebarAsstes.vue";
-import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import translate from "@/hook/useTranslate";
+import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
+import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
+
 const t = translate("模板模块");
 </script>
 

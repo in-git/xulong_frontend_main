@@ -1,35 +1,30 @@
-import { createApp } from "vue";
-import App from "./App.vue";
+import ArcoVue from "@arco-design/web-vue/es/arco-vue";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import { createApp } from "vue";
+import App from "./App.vue";
 import directives from "./directives/index";
-import MyComponents from "@/components/index";
 import plugins from "./plugins";
 import router from "./router/index";
-import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import ArcoVue from "@arco-design/web-vue/es/arco-vue";
+
+import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";
 import "in-less";
-import "@/assets/style/index.scss";
-import "normalize.css/normalize.css";
-import "@/event/index";
-import "@/api/service/index";
 
 const pinia = createPinia();
-var app = createApp(App);
-/* 全局错误 */
-// app.config.errorHandler = (err: any) => {
-//   setCommand(err);
-// };
+const app = createApp(App);
 
 pinia.use(piniaPluginPersistedstate);
 
-app.use(MyComponents);
 app.use(router);
 app.use(plugins);
 app.use(directives);
+// @ts-ignore
+
 app.use(ArcoVue);
 app.use(pinia);
+// @ts-ignore
 app.use(ArcoVueIcon);
 
 app.mount("#app");

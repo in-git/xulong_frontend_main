@@ -1,33 +1,34 @@
-import { setNickname } from "@/store/modules/user/utils";
+import { getNickname, getToken, setNickname } from "@/store/modules/user/utils";
 import { ref } from "vue";
+// eslint-disable-next-line import/no-cycle
 import { listResolution } from "@/api/service/device/device";
-import { getNickname, getToken } from "@/store/modules/user/utils";
-import { nanoid } from "nanoid";
 import { IResolution } from "@/api/service/resolution/resolution";
-export const resolutionlist = ref([] as Array<IResolution>);
+import { nanoid } from "nanoid";
+
+export const resolutionList = ref([] as Array<IResolution>);
 /**
  * 注释: 加载价签尺寸列表
  *
  * */
 export const loadResolution = async () => {
-  var token = getToken();
+  const token = getToken();
   if (!token) return;
-  var list = await listResolution();
+  const list = await listResolution();
 
   if (list.code === 200) {
-    resolutionlist.value = [];
+    resolutionList.value = [];
     list.rows.forEach((item: any) => {
-      resolutionlist.value.push({
+      resolutionList.value.push({
         title: item.description,
         ...item,
-        value: item.resolutionId,
+        value: item.resolutionId
       });
     });
   }
 };
 
 export const initNickname = () => {
-  var nickname = getNickname();
+  const nickname = getNickname();
   if (!nickname) {
     setNickname(nanoid().slice(0, 8));
   }

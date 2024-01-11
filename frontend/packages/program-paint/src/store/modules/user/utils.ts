@@ -1,14 +1,13 @@
+import { IUser } from "@/api/service/user/types";
 import { storeToRefs } from "pinia";
 import { userStore } from "./user";
-import { setLanguage } from "./../system/system.utils";
-import { IUser } from '@/api/service/user/types';
 
 /**
  * 注释: 存储用户信息
  *
  * */
 export const setUserInfo = (userInfo: any) => {
-  var store = storeToRefs(userStore());
+  const store = storeToRefs(userStore());
   store.userInfo.value = userInfo;
 };
 
@@ -16,17 +15,24 @@ export const setUserInfo = (userInfo: any) => {
  * 注释: 获取用户信息
  *
  * */
-export const getUserInfo = ():IUser => {
-  var store = storeToRefs(userStore());
+export const getUserInfo = (): IUser => {
+  const store = storeToRefs(userStore());
   return store.userInfo.value;
 };
-
+/**
+ * 注释: 清空token
+ *
+ * */
+export const clearToken = () => {
+  const store = storeToRefs(userStore());
+  store.token.value = "";
+};
 /**
  * 注释: 清空所有用户数据
  *
  * */
 export const deleteUserInfo = () => {
-  var store = storeToRefs(userStore());
+  const store = storeToRefs(userStore());
   // setLanguage("", "");
   clearToken();
   store.userInfo.value = null;
@@ -37,7 +43,7 @@ export const deleteUserInfo = () => {
  *
  * */
 export const setToken = (token: string) => {
-  var store = storeToRefs(userStore());
+  const store = storeToRefs(userStore());
   store.token.value = token;
 };
 
@@ -47,15 +53,6 @@ export const setToken = (token: string) => {
  * */
 export const getToken = () => {
   return storeToRefs(userStore()).token.value;
-};
-
-/**
- * 注释: 清空token
- *
- * */
-export const clearToken = () => {
-  var store = storeToRefs(userStore());
-  store.token.value = "";
 };
 
 /**

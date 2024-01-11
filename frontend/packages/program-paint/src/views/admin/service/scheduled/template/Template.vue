@@ -12,19 +12,11 @@
         <div class="flex-1">
           <a-card>
             <ul class="list flex flex-col gr-4">
-              <li
-                v-for="(item, key) in templateList"
-                :key="key"
-                class="flex"
-                v-show="item.options"
-              >
+              <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
                 <div class="text-nowrap">
                   {{ item.desc }}
                 </div>
-                <a-select
-                  v-model="item.templateId"
-                  :options="item.options"
-                ></a-select>
+                <a-select v-model="item.templateId" :options="item.options"></a-select>
               </li>
             </ul>
           </a-card>
@@ -39,28 +31,30 @@
 </template>
 
 <script setup lang="ts">
-import { Message, TableColumnData } from "@arco-design/web-vue";
-import { templateList, statisticsList } from "./data";
-import { setStep } from "../step";
-import { updateJobs, addJobs } from "@/api/service/scheduled/scheduled";
-import { getUserInfo } from "@/store/modules/user/utils";
-import { form, productKeys, resetForm } from "..";
+import { addJobs, updateJobs } from "@/api/service/scheduled/scheduled";
 import translate from "@/hook/useTranslate";
+import { getUserInfo } from "@/store/modules/user/utils";
+import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { onMounted } from "vue";
+// eslint-disable-next-line import/no-cycle
+import { form, productKeys, resetForm } from "..";
+// eslint-disable-next-line import/no-cycle
+import { setStep } from "../step";
+import { statisticsList, templateList } from "./data";
 
 const t = translate("定时任务");
 const bus = useEventBus("refresh");
 const tagColumns: TableColumnData[] = [
   {
     title: t.value["价签尺寸"],
-    dataIndex: "desc",
+    dataIndex: "desc"
   },
   {
     title: t.value["数量"],
     dataIndex: "count",
-    slotName: "count",
-  },
+    slotName: "count"
+  }
 ];
 
 const back = () => {
@@ -84,7 +78,7 @@ const finished = async () => {
   const templateIdList = templateList.value.map((e) => {
     return {
       resolutionId: e.resolutionId,
-      templateId: e.templateId,
+      templateId: e.templateId
     };
   });
 
@@ -95,21 +89,22 @@ const finished = async () => {
   }
   form.value.fields = form.value.fields.map((e) => {
     if (e.type === 0) {
-      e.value = e.value / 100;
+      e.value /= 100;
     }
     return e;
   });
-  let details = {
+  const details: any = {
     goods: productKeys.value,
     fields: form.value.fields,
     work: [] as string[],
-    template: templateIdList,
+    template: templateIdList
   };
-  let rangeTime: string[] = [];
+  let rangeTime: any[] = [];
   if (form.value.type === "0" || form.value.type === "2") {
-    details.work = form.value.rangDate.map((item) => {
-      return item.split(" ")[0];
-    });
+    details.work =
+      form.value.rangDate.map((item) => {
+        return item.split(" ")[0];
+      }) || [];
   } else if (form.value.type === "3") {
     details.work = form.value.work;
   }
@@ -117,9 +112,10 @@ const finished = async () => {
   if (form.value.type === "1" || form.value.type === "3") {
     rangeTime = form.value.rangeTime;
   } else {
-    rangeTime = form.value.rangDate.map((item) => {
-      return item.split(" ")[1];
-    });
+    rangeTime =
+      form.value.rangDate.map((item) => {
+        return item.split(" ")[1];
+      }) || [];
   }
   if (!rangeTime[0] || !rangeTime[1]) {
     Message.warning(t.value["开始时间或者结束时间不能为空"]);
@@ -135,10 +131,10 @@ const finished = async () => {
     status: form.value.status,
     deptId: userinfo.deptId,
     id: form.value.id,
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };
 
-  let result = undefined;
+  let result;
 
   if (form.value.id.length > 0) {
     result = await updateJobs(post);

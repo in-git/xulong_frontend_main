@@ -3,5 +3,5 @@ export default [
   { title: "手机号", dataIndex: "telephone" },
   // { title: "ID", dataIndex: "userId" },
   { title: "昵称", dataIndex: "nickName" },
-  { title: "更多", dataIndex: "more" },
+  { title: "更多", dataIndex: "more" }
 ];

@@ -2,31 +2,21 @@
   <div class="sidebar-layers">
     <ul>
       <li
-        v-for="item in comList"
+        v-for="(item, key) in comList"
+        :key="key"
         class="flex justify-between px-16 cursor-pointer align-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
-        :key="item.id"
         @mouseenter="item.showIcon = true"
         @mouseleave="item.showIcon = false"
       >
-        <div>
-          <x-icon :name="item.icon" class="mr-1"></x-icon>
-          {{ item.type }}-{{ item.z }}
-        </div>
-        <div v-show="item.showIcon" class="flex">
-          <x-icon
-            name="arrow-bar-up"
-            @click="moveUp(item.z)"
-            :v-show="getMaxIndex() !== item.z"
-          ></x-icon>
-          <x-icon name="arrow-bar-down" @click="moveDown(item.z)"></x-icon>
+        <div>{{ item.type }}-{{ item.z }}</div>
+        <div v-show="item.showIcon" class="flex align-center gc-4">
+          <IconUp :v-show="getMaxIndex() !== item.z" @click="moveUp(item.z)"></IconUp>
+          <IconDown @click="moveDown(item.z)"> </IconDown>
 
-          <x-icon
-            :name="item.show ? 'eye' : 'eye-slash'"
-            @click="toggleById(item.id)"
-          ></x-icon>
-          <x-icon name="trash" @click="deleteShapeById(item.id)"></x-icon>
+          <IconEye @click="toggleById(item.id)"></IconEye>
+          <IconDelete @click="deleteShapeById(item.id)"></IconDelete>
         </div>
       </li>
     </ul>
@@ -34,30 +24,30 @@
 </template>
 
 <script setup lang="ts">
+import { addIdInSet, selectSet } from "@/data/bus/shapes";
+import { currentStage } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import {
   deleteShapeById,
   getMaxIndex,
   moveDown,
   moveUp,
-  toggleById,
+  toggleById
 } from "@/store/events/shape.actions";
-import { addIdInSet, selectSet, shapeList } from "@/data/bus/shapes";
 import { computed } from "vue";
-
 /* 从外部引入  */
 
 /**
  * 注释: 选择图层时触发，点击需要激活对应的组件
  *
  * */
-type ShapConfigType = IShapeProps & { [key: string]: any };
-const selectItem = (item: ShapConfigType) => {
+type ShapeConfigType = IShapeProps & { [key: string]: any };
+const selectItem = (item: ShapeConfigType) => {
   addIdInSet(item);
 };
 
 const comList = computed(() => {
-  return shapeList.value;
+  return currentStage.value.components;
 });
 </script>
 

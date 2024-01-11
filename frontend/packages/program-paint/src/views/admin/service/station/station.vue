@@ -1,56 +1,73 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <div class="flex gc-4">
-        <a-button type="primary" @click="openModal" size="mini">
-          {{ tc["新增"] }}
-        </a-button>
-      </div>
-      <div>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      size="small"
-      v-bind="comTableConfig"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      column-resizable
-      :data="tableData"
-      :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      row-key="stationId"
-      :scroll="{ x: '100%', y: '740px' }"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showTotal: true,
-      }"
-    >
-      <template #status="{ record }">
-        <a-tag :color="record.status === '0' ? 'green' : 'red'">
-          {{ isOnline(record.status) }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <div class="flex justify-center gc-4">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc["编辑"] }}
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="openModal">
+            {{ tc["新增"] }}
           </a-button>
-          <InDelete size="mini" @ok="delByIds(record.stationId)">
-            {{ tc["删除"] }}
-          </InDelete>
+          <a-button @click="getList">
+            {{ tc["刷新"] }}
+          </a-button>
+          <div class="flex align-center">
+            <a-select
+              v-model="query.scope"
+              placeholder="请选择"
+              style="width: 120px"
+              :options="scopeOptions"
+              @change="getList"
+            >
+            </a-select>
+          </div>
         </div>
-      </template>
-    </a-table>
+        <div>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        :loading="loading"
+        page-position="bottom"
+        :bordered="false"
+        size="small"
+        :columns="watchColumn"
+        column-resizable
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="stationId"
+        :scroll="{ x: '100%', y: '740px' }"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showTotal: true
+        }"
+        @page-change="pageChange"
+      >
+        <template #status="{ record }">
+          <a-tag :color="record.status === '0' ? 'green' : 'red'">
+            {{ isOnline(record.status) }}
+          </a-tag>
+        </template>
+        <template #optional="{ record }">
+          <div class="flex justify-center gc-4">
+            <a-link @click="editItem(record)">
+              {{ tc["编辑"] }}
+            </a-link>
+            <InDelete @ok="delByIds(record.stationId)">
+              {{ tc["删除"] }}
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
     <a-modal
-      v-model:visible="form.model"
+      v-model:visible="showStation"
       :draggable="true"
       :title="t['操作']"
       :footer="false"
@@ -59,22 +76,10 @@
     >
       <a-row :gutter="24">
         <a-col :span="12">
-          <a-card
-            :title="t['基站列表']"
-            :bordered="false"
-            :body-style="{ padding: `10px 0` }"
-          >
-            <a-table
-              v-bind="comTableConfig"
-              :columns="newColumns"
-              :data="newStationList"
-            >
+          <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
+            <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationList">
               <template #option="{ record }">
-                <a-button
-                  shape="circle"
-                  size="small"
-                  @click="selectNewStation(record)"
-                >
+                <a-button @click="selectNewStation(record)">
                   <IconCheck />
                 </a-button>
               </template>
@@ -82,11 +87,7 @@
           </a-card>
         </a-col>
         <a-col :span="12">
-          <a-form
-            @submit-success="handleSubmit"
-            :model="form"
-            layout="vertical"
-          >
+          <a-form :model="form" layout="vertical" @submit-success="handleSubmit">
             <a-form-item
               field="stationName"
               :rules="{ required: true, message: tc['校验失败'] }"
@@ -103,18 +104,18 @@
               <a-input v-model="form.stationNum" />
             </a-form-item>
             <a-form-item field="stationIp" :label="t['基站IP']">
-              <a-auto-complete :data="IPData" v-model="form.stationIp" />
+              <a-auto-complete v-model="form.stationIp" :data="IPData" />
             </a-form-item>
             <a-form-item
               field="mac"
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['MAC地址']"
             >
-              <a-auto-complete :data="MacData" v-model="form.mac" />
+              <a-auto-complete v-model="form.mac" :data="MacData" />
             </a-form-item>
             <a-form-item>
               <div class="flex justify-between w-100">
-                <a-button type="outline" size="mini" html-type="submit">
+                <a-button type="outline" html-type="submit">
                   {{ t["确定"] }}
                 </a-button>
                 <a-popover trigger="click" position="tr">
@@ -122,12 +123,8 @@
                     <div style="width: 300px">
                       <div class="flex flex-col gr-4">
                         <h3>{{ t["更新基站"] }}</h3>
-                        <a-select
-                          v-model="upgradeConfig.type"
-                          :options="updateOptions"
-                          size="mini"
-                        ></a-select>
-                        <a-button size="mini" @click="upload">
+                        <a-select v-model="upgradeConfig.type" :options="updateOptions"></a-select>
+                        <a-button @click="upload">
                           {{ tc["上传文件"] }}
                           <IconUpload />
                         </a-button>
@@ -138,15 +135,13 @@
                           </a-tag>
                         </div>
 
-                        <a-button type="primary" size="mini" @click="upgrade">
+                        <a-button type="primary" @click="upgrade">
                           {{ t["上传"] }}
                         </a-button>
                       </div>
                     </div>
                   </template>
-                  <a-button size="mini" v-if="form.stationId">
-                    {{ tc["更新"] }}<IconCaretUp />
-                  </a-button>
+                  <a-button v-if="form.stationId"> {{ tc["更新"] }}<IconCaretUp /> </a-button>
                 </a-popover>
               </div>
             </a-form-item>
@@ -159,25 +154,26 @@
 
 <script setup lang="ts">
 import {
-  listStation,
-  delStation,
   addStation,
-  updateStation,
+  delStation,
   getStationNews,
-  upgradeStation,
+  listStation,
+  updateStation,
+  upgradeStation
 } from "@/api/service/station/station";
+import { NewStation, Station } from "@/api/service/station/types";
+import { updateFile } from "@/api/service/utils";
+import { scopeOptions } from "@/data/system/selection";
+import { isOnline } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { useUploadFile } from "@/utils/file";
+import { getResult } from "@/utils/form";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { columns, form, newStationColumns } from "./form";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
-import { resetForm } from "@/utils/form";
-import { NewStation, Station } from "@/api/service/station/types";
-import { isOnline } from "@/data/system/status";
-import { useUploadFile } from "@/utils/file";
-import { updateFile } from "@/api/service/utils";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { columns, form, newStationColumns, resetForm, showStation } from "./form";
+
 const watchColumn = useTranslateTable("基站管理", columns);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
@@ -185,41 +181,65 @@ const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
-const query = ref<IQueryParams>({
+const loading = ref(true);
+
+const queryObject = {
   pageNum: 1,
   total: 0,
   pageSize: 10,
+  scope: "3"
+};
+const query = ref<IQueryParams>({
+  ...queryObject
 });
 const updateOptions = [
   {
     label: t.value["网关应用"],
-    value: 0,
+    value: 0
   },
   {
     label: t.value["基站射频"],
-    value: 1,
+    value: 1
   },
   {
     label: "webSocket",
-    value: 2,
-  },
+    value: 2
+  }
 ];
-
+const tableData = ref([] as Array<Station>);
 const upgradeConfig = ref({
   type: 0,
   uri: null,
-  id: "",
+  id: ""
 });
+const getList = async () => {
+  loading.value = true;
+  console.log("==");
 
+  try {
+    const { rows, total } = await listStation({
+      pageNum: query.value.pageNum,
+      pageSize: query.value.pageSize,
+      orderByColumn: "create_time",
+      isAsc: "desc",
+      scope: query.value.scope
+    });
+    tableData.value = rows;
+    query.value.total = total;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
+};
 /**
  * 注释:编辑模块
  *
  * */
 const editItem = (item: Station) => {
   form.value = {
-    ...item,
-    model: true,
+    ...item
   };
+  showStation.value = true;
 };
 /**
  * 注释:提交校验
@@ -233,27 +253,14 @@ const handleSubmit = async (val: any) => {
     const res = await addStation(form.value);
     getResult(res, getList, form.value);
   }
+  showStation.value = false;
 };
 
 const openModal = () => {
-  resetForm(form.value);
-  form.value.model = true;
+  resetForm();
+  showStation.value = true;
 };
-const { tableConfig, rowSelection, selectedKeys, comTableConfig } =
-  useTableConfig(columns);
-const tableData = ref([] as Array<Station>);
-
-function getList() {
-  listStation({
-    pageNum: query.value.pageNum,
-    pageSize: query.value.pageSize,
-    orderByColumn: "create_time",
-    isAsc: "desc",
-  }).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
-  });
-}
+const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 
 function pageChange(index: number) {
   query.value.pageNum = index;

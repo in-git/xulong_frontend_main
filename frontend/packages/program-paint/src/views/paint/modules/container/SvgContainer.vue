@@ -1,9 +1,5 @@
 <template>
-  <svg
-    :viewBox="`0 0 ${width} ${height}`"
-    :fill="child.fill"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+  <svg :viewBox="`0 0 ${width} ${height}`" :fill="child.fill" xmlns="http://www.w3.org/2000/svg">
     <rect
       v-if="type === SvgEnumType.RECT"
       :width="width"
@@ -22,8 +18,8 @@
     />
 
     <g
-      :transform="`scale(${width / child.w} ${height / child.h})`"
       v-if="type === SvgEnumType.PATH"
+      :transform="`scale(${width / child.w} ${height / child.h})`"
     >
       <path :d="child.d" :stroke="stroke" :stroke-width="strokeWidth" />
     </g>
@@ -33,21 +29,21 @@
 <script setup lang="ts">
 import { SvgEnumType } from "@/types/SvgShape";
 
-var props = defineProps({
+const props = defineProps({
   type: String,
   stroke: String,
   strokeWidth: [Number, String],
   width: {
     type: Number,
-    default: 0,
+    default: 0
   },
   height: {
     type: Number,
-    default: 0,
+    default: 0
   },
   child: {
-    type: Object as any,
-  },
+    type: Object as any
+  }
 });
 </script>
 

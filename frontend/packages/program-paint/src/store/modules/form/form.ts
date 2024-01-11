@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { getTableConfig } from "./data";
 
+// eslint-disable-next-line import/prefer-default-export
 export const formStore = defineStore("form", {
   state: () => {
     return {
@@ -9,13 +10,14 @@ export const formStore = defineStore("form", {
           "index",
           "tagCode",
           "storeName",
-          "refreshTimes",
           "resolutionDesc",
-          "centigrade",
-          "soc",
           "optional",
+          "templateName",
+          "goodsName",
+          "stationName",
+          "barcode"
         ],
-        tableConfig: getTableConfig(),
+        tableConfig: getTableConfig()
       },
       goods: {
         defaultField: [
@@ -25,21 +27,15 @@ export const formStore = defineStore("form", {
           "storeName",
           "barCode",
           "retailPrice",
+          "specif",
+          "salesUnit"
         ],
-        tableConfig: getTableConfig(),
+        tableConfig: getTableConfig()
       },
       queue: {
-        defaultField: [
-          "tagCode",
-          "goodsName",
-          "status",
-          "err",
-          "sendTime",
-          "index",
-          "optional",
-        ],
-      },
+        defaultField: ["tagCode", "goodsName", "status", "err", "sendTime", "index", "optional"]
+      }
     };
   },
-  persist: true,
+  persist: true
 });

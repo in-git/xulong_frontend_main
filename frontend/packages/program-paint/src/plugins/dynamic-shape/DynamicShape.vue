@@ -1,9 +1,9 @@
 <template>
   <x-drag
+    v-if="dynamicShapeConfig"
     class="dynamic-text"
     title="动态字段"
-    v-if="dynamicShapeConfig"
-    @onClose="dynamicShapeConfig = false"
+    @on-close="dynamicShapeConfig = false"
   >
     <DynamicShapeContainer />
   </x-drag>
@@ -12,12 +12,13 @@
 <script setup lang="ts">
 import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import { onMounted, ref } from "vue";
-import { dynamicShapeConfig } from ".";
 import { listField } from "@/api/service/field/field";
+import XDrag from "@/components/drag/index.vue";
+import { dynamicShapeConfig } from ".";
 
 const filedList = ref([] as Array<any>);
 onMounted(async () => {
-  var fields = await listField();
+  const fields = await listField();
   if (fields.code === 200) {
     filedList.value = fields.rows;
   }

@@ -1,9 +1,9 @@
 export interface Tag {
   tagId: string;
   tagCode: string;
-  goodsId: string ;
+  goodsId: string;
   templateId: string;
-  mac: null|string;
+  mac: null | string;
   resolutionId: string;
   stationId: string;
   tagColor: string;
@@ -30,6 +30,8 @@ export interface Tag {
   resolutionWidth: number;
   resolutionHeight: number;
   vlast: number;
-  light?:boolean
-  location:string
+  light?: boolean;
+  location: string;
+  alias: "a" | "b" | "c",
+  goodsList:any[]
 }

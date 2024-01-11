@@ -1,46 +1,46 @@
-import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
-import { IUser } from "./types";
-import { praseStrEmpty } from "@/utils/utils";
+import http from '@/api/config/http';
+import { IQueryParams, ITableResponse } from '@/interface/http/IAxios';
+import { praseStrEmpty } from '@/utils/utils';
+import { IUser } from './types';
 
 // 查询用户列表
 export function listUser(query: IQueryParams): Promise<ITableResponse<IUser>> {
   return http.request({
-    url: "/system/user/list",
-    method: "get",
+    url: '/system/user/list',
+    method: 'get',
     params: query,
   });
 }
 // 新增用户
 export function addUser(data: Partial<IUser>) {
   return http.request({
-    url: "/system/user",
-    method: "post",
-    data: data,
+    url: '/system/user',
+    method: 'post',
+    data,
   });
 }
 
 // 删除用户
 export function delUser(userId: string[]) {
   return http.request({
-    url: "/system/user/" + userId,
-    method: "delete",
+    url: `/system/user/${userId}`,
+    method: 'delete',
   });
 }
 
 // 修改用户
 export function updateUser(data: Partial<IUser>) {
   return http.request({
-    url: "/system/user",
-    method: "put",
-    data: data,
+    url: '/system/user',
+    method: 'put',
+    data,
   });
 }
 // 查询用户详细
 export function getUser(userId: string) {
   return http.request({
-    url: "/system/user/" + praseStrEmpty(userId),
-    method: "get",
+    url: `/system/user/${praseStrEmpty(userId)}`,
+    method: 'get',
   });
 }
 // 用户密码重置
@@ -50,8 +50,8 @@ export function updateUserPwd(oldPassword: string, newPassword: string) {
     newPassword,
   };
   return http.request({
-    url: "/system/user/profile/updatePwd",
-    method: "put",
+    url: '/system/user/profile/updatePwd',
+    method: 'put',
     params: data,
   });
 }
@@ -59,8 +59,8 @@ export function updateUserPwd(oldPassword: string, newPassword: string) {
 // 修改用户个人信息
 export function updateUserProfile(data: IUser) {
   return http.request({
-    url: "/system/user/profile",
-    method: "put",
-    data: data,
+    url: '/system/user/profile',
+    method: 'put',
+    data,
   });
 }

@@ -1,34 +1,32 @@
 <template>
-  <div class="setting-logo" @click="pageSetting = true"  v-auth="userInfo">
-    <x-icon name="gear-fill" pointer size="24px"></x-icon>
+  <div v-auth="userInfo" class="setting-logo" @click="pageSetting = true">
+    <IconSettings :size="24"></IconSettings>
   </div>
 
   <x-drag
-    class="setting-page shadow"
-    id="setting-page"
-    icon="gear"
-    @onClose="pageSetting = false"
     v-if="pageSetting"
+    id="setting-page"
+    class="setting-page shadow"
+    icon="gear"
+    @on-close="pageSetting = false"
   >
-    <a-card :bordered="false" :bodyStyle="{ padding: '8px 16px' }">
-      <Development />
-    </a-card>
+    <a-card :bordered="false" :body-style="{ padding: '8px 16px' }"> </a-card>
   </x-drag>
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from '@/store/modules/user/utils';
+import XDrag from "@/components/drag/index.vue";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { pageSetting } from ".";
-import Development from "./pagesetting/Development.vue";
 
-const userInfo = getUserInfo()
+const userInfo = getUserInfo();
 </script>
 
 <style lang="scss" scoped>
 %position {
   right: 80px;
-  position: absolute;
-  z-index: 40;
+  position: fixed;
+  z-index: 140;
 }
 .setting-logo {
   @extend %position;

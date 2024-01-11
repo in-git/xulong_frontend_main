@@ -9,7 +9,7 @@ const app = new Vue({
 })
 app.$mount()
 // #endif
-import "in-less"
+import "./in-less.css"
 // #ifdef VUE3
 import { createSSRApp } from 'vue'
 export function createApp() {

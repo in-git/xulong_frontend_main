@@ -8,7 +8,7 @@ export interface TableConfig {
   bordered: TableBorder;
   /* 是否显示选中效果 */
   hoverable: boolean;
-  stripe:boolean,
+  stripe: boolean;
   /* 固定宽高 */
   tableLayoutFixed: boolean;
   /* 尺寸 */
@@ -19,5 +19,5 @@ export interface TableConfig {
   pagePosition: TablePagePosition;
   /* 分页配置 */
   pagination: PaginationProps;
-  height:number
+  height: number;
 }

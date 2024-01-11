@@ -2,8 +2,8 @@
   <div class="vertical-rules py-1" :style="style">
     <div
       v-for="(item, key) in comH"
-      class="scales"
       :key="item"
+      class="scales"
       :style="{ top: key * 10 + 'px' }"
       :class="{ 'high-line': key % 5 === 0 }"
     >
@@ -16,18 +16,20 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+
 const props = defineProps({
   height: {
-    type: Number,
-  },
+    type: Number
+  }
 });
 const style = computed(() => {
   return {
-    height: props.height + "px",
+    height: `${props.height}px`
   };
 });
 const comH = computed(() => {
   if (props.height) return Math.ceil(props.height / 10);
+  return 0;
 });
 </script>
 

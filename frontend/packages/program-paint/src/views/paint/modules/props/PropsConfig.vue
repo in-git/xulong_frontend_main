@@ -1,10 +1,10 @@
 <template>
-  <div class="px-16" v-if="currentShape.id">
+  <div v-if="currentShape.id" class="px-16 overflow">
     <!-- 多选对齐 -->
     <!-- 动态组件 -->
     <DynamicComponent />
     <Selection v-if="mode" />
-    <div v-else class="overflow">
+    <div v-else>
       <x-collapse :title="t['基本配置']" :expand="true">
         <BaseInfo />
       </x-collapse>
@@ -13,13 +13,16 @@
 </template>
 
 <script setup lang="ts">
-import BaseInfo from "./sub-components/BaseInfo.vue";
+import XCollapse from "@/components/collapse/index.vue";
 import { currentShape, dragBoxConfig } from "@/data/bus/shapes";
-const t = translate("模板模块");
-import DynamicComponent from "./sub-components/DynamicComponent.vue";
+import translate from "@/hook/useTranslate";
 import { computed } from "vue";
 import Selection from "./selection/SelectionConfig.vue";
-import translate from "@/hook/useTranslate";
+import BaseInfo from "./sub-components/BaseInfo.vue";
+import DynamicComponent from "./sub-components/DynamicComponent.vue";
+
+const t = translate("模板模块");
+
 const mode = computed(() => {
   return dragBoxConfig.value.show;
 });

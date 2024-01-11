@@ -1,47 +1,43 @@
 <template>
   <div class="goods-list flex flex-col">
-    <div
-      class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16"
-    >
+    <div class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16">
       <div class="flex align-center">
-        <x-icon name="list"></x-icon>
-        <span>{{ t['商品列表'] }} [{{ goods.total }}]</span>
+        <IconList></IconList>
+        <span>{{ t["商品列表"] }} [{{ goods.total }}]</span>
       </div>
     </div>
-    <ul class="mt-8 list-container px-16 flex-1">
+    <ul class="mt-8 list-container px-6 flex-1 flex flex-col gr-2">
       <li
-        class="px-16 mb-4 py-2"
         v-for="item in goods.list"
+        :key="item"
+        class="px-16 py-2"
         :class="{ active: active == item }"
         @click="selectItem(item)"
-        :key="item"
       >
-        <x-text-image
-          :active="active == item"
-          :text="item.goodsName"
-        ></x-text-image>
+        <div>
+          {{ item.goodsName }}
+        </div>
       </li>
     </ul>
   </div>
 </template>
 
 <script setup lang="ts">
+import { listGoods } from "@/api/service/goods/goods";
 import { previewTpl } from "@/api/service/template/template";
-import { shapeList } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
+import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
 import { previewImageSrc } from "./bus";
-import { listGoods } from '@/api/service/goods/goods';
-import translate from '@/hook/useTranslate';
 
 const t = translate("模板模块");
-var goods = ref({
+const goods = ref({
   list: [] as any,
-  total: 0,
+  total: 0
 });
 onMounted(() => {
   listGoods({
-    pageSize: 20,
+    pageSize: 20
   }).then((res) => {
     goods.value.list = res.rows;
     goods.value.total = res.total;
@@ -54,11 +50,11 @@ const active = ref(-1);
  * */
 const selectItem = async (item: any) => {
   active.value = item;
-  var config = { ...stageConfig.value };
+  const config = { ...stageConfig.value };
   config.goodsId = item.goodsId;
   previewTpl({
     stage: config,
-    templateList: shapeList.value,
+    templateList: []
   }).then((res) => {
     previewImageSrc.value = res.data;
   });

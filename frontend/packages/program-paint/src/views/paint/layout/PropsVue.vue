@@ -11,14 +11,14 @@
 </template>
 
 <script setup lang="ts">
-import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
-import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
-import translate from "@/hook/useTranslate";
-import { onMounted, ref, watch } from "vue";
 import { propMode } from "@/data/bus/stage";
+import translate from "@/hook/useTranslate";
+import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
+import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
+import { ref, watch } from "vue";
+
 const t = translate("模板模块");
 const mode = ref("1");
-
 
 const change = (index: any) => {
   mode.value = index;
@@ -31,7 +31,7 @@ watch(
   },
   {
     deep: true,
-    immediate: true,
+    immediate: true
   }
 );
 </script>

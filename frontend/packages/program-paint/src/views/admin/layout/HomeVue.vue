@@ -1,11 +1,10 @@
 <template>
   <a-layout class="main-layout">
     <a-layout-sider
+      v-show="collapsed"
       :collapsible="false"
       :width="280"
-      :resize-directions="['right']"
       style="max-width: 600px; min-width: 150px"
-      v-show="collapsed"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -21,58 +20,52 @@
             <icon-menu-fold
               v-if="collapsed"
               class="cursor-pointer"
-              @click="collapsed = !collapsed"
               :size="18"
+              @click="collapsed = !collapsed"
             />
             <icon-menu-unfold
               v-else
               class="cursor-pointer"
-              @click="collapsed = !collapsed"
               :size="18"
+              @click="collapsed = !collapsed"
             />
-            {{ t[currentNavigation.meta.title] }}
+            {{ t[currentNavigation.meta.title] || currentNavigation.meta.title }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />
         </div>
       </a-layout-header>
-      <a-layout>
-        <a-layout-content>
-          <a-card :bordered="false">
-            <!-- <component :is="realComponent"></component> -->
+      <KeepAlive>
+        <a-layout>
+          <a-layout-content>
             <router-view></router-view>
-          </a-card>
-        </a-layout-content>
-      </a-layout>
+          </a-layout-content>
+        </a-layout>
+      </KeepAlive>
     </a-layout>
   </a-layout>
   <!-- 用户设置 -->
   <user-setting />
   <UpdateExcel></UpdateExcel>
 </template>
+
 <script lang="ts" setup>
-import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
-import SidebarVue from "./SidebarVue.vue";
-import { currentNavigation } from "@/data/bus/system";
-import { defineAsyncComponent, markRaw, ref } from "vue";
-import { watch } from "vue";
-import HeaderRight from "./components/HeaderRight.vue";
-import { onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import translate from "@/hook/useTranslate";
+import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
+import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
-import UserSetting from "./user-setting/UserSetting.vue";
-import { getDetails } from "@/api/service/store/store";
-import { pageSetting } from "./bus";
+import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
+import { onMounted, ref } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
+import SidebarVue from "./SidebarVue.vue";
+import { pageSetting } from "./bus";
+import HeaderRight from "./components/HeaderRight.vue";
+import UserSetting from "./user-setting/UserSetting.vue";
 
 const t = translate("菜单");
-const route = useRoute();
-const router = useRouter();
 const collapsed = ref(true);
-
 
 /**
  * 注释: 初始化语言
@@ -98,12 +91,12 @@ const getPageSetting = async () => {
   document.title = title || "ESL";
 };
 
-onMounted(() => {
-  initLang();
+onMounted(async () => {
+  await initLang();
   getPageSetting();
 });
-
 </script>
+
 <style scoped lang="scss">
 .main-layout {
   height: 100vh;
@@ -136,6 +129,6 @@ onMounted(() => {
   font-weight: 400;
   font-size: 14px;
   background: var(--color-neutral-2);
-  padding: 16px;
+  padding: 8px;
 }
 </style>

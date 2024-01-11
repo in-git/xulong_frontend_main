@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-popover trigger="click" position="bl" :title="t['筛选']">
-      <a-button size="mini">
+      <a-button>
         <IconFilter />
       </a-button>
       <template #content>
@@ -10,22 +10,20 @@
           <a-space v-if="!orderList">
             <div class="filter-title">{{ t["排序"] }}</div>
             <a-radio-group
-              size="mini"
               v-model="queryConfig.orderByColumn"
               direction="horizontal"
-              @change="ok"
               :options="orderList"
+              @change="ok"
             >
             </a-radio-group>
           </a-space>
           <a-space>
             <div class="filter-title">{{ t["排序规则"] }}</div>
             <a-radio-group
-              size="mini"
               v-model="queryConfig.isAsc"
               direction="horizontal"
-              @change="ok"
               :options="orderRuleOptions"
+              @change="ok"
             >
             </a-radio-group>
           </a-space>
@@ -38,18 +36,17 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { onMounted } from "vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 const t = translate("公共模块");
 const queryConfig = ref({
   pageSize: 10,
   orderByColumn: "",
-  isAsc: "asc",
+  isAsc: "asc"
 });
-var props = defineProps<{
+const props = defineProps<{
   query: any;
-  /*排序字段的列表 */
+  /* 排序字段的列表 */
   orderList?: Array<any>;
   /* 根据字段排序 */
   orderByColumn?: string;
@@ -65,12 +62,12 @@ const ok = () => {
 const orderRuleOptions = [
   {
     label: t.value["升序"],
-    value: "desc",
+    value: "desc"
   },
   {
     label: t.value["降序"],
-    value: "asc",
-  },
+    value: "asc"
+  }
 ];
 </script>
 

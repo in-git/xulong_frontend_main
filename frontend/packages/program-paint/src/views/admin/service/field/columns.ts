@@ -1,5 +1,6 @@
 import { TableColumnData } from "@arco-design/web-vue";
 
+// eslint-disable-next-line import/prefer-default-export
 export const columns: Array<TableColumnData> = [
   // { title: "字段代码", dataIndex: "fieldCode" },
   { title: "字段名", dataIndex: "fieldName" },
@@ -13,6 +14,6 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width:160
-  },
+    width: 160
+  }
 ];

@@ -1,8 +1,11 @@
+import { watch } from 'vue';
 import {
-  calcDragLimits, calcResizeLimits, restrictToBounds, snapToGrid,
+  calcDragLimits,
+  calcResizeLimits,
+  restrictToBounds,
+  snapToGrid,
 } from '../utils/bounds';
 import { computeHeight, computeWidth, getBoundSize } from '../utils/dom';
-import { watch } from 'vue';
 
 /**
  *
@@ -22,25 +25,48 @@ import { watch } from 'vue';
  * @param parentHeight
  * @param content
  */
-export default function useTransform({
-  props,
-  resizing,
-  dragging,
-  domRect,
-  aspectFactor,
-  parentWidth,
-  parentHeight,
-  content,
-}) {
+
+type ParamsType = {
+  props: any;
+  resizing: any;
+  dragging: any;
+  domRect: any;
+  aspectFactor: any;
+  parentWidth: any;
+  parentHeight: any;
+  content: any;
+};
+export default function useTransform(params: ParamsType) {
+  const {
+    props,
+    resizing,
+    dragging,
+    domRect,
+    aspectFactor,
+    parentWidth,
+    parentHeight,
+    content,
+  } = params;
   const updateBounds = () => {
     if (props.parent) {
       // eslint-disable-next-line no-param-reassign
       domRect.bounds = calcResizeLimits(
-        props.minWidth, props.minHeight, props.maxWidth, props.maxHeight, props.grid,
-        domRect.width, domRect.height, domRect.top, domRect.bottom, domRect.left, domRect.right,
-        props.lockAspectRatio, aspectFactor.value, props.parent,
+        props.minWidth,
+        props.minHeight,
+        props.maxWidth,
+        props.maxHeight,
+        props.grid,
+        domRect.width,
+        domRect.height,
+        domRect.top,
+        domRect.bottom,
+        domRect.left,
+        domRect.right,
+        props.lockAspectRatio,
+        aspectFactor.value,
+        props.parent,
         parentWidth.value,
-        parentHeight.value,
+        parentHeight.value
       );
     }
   };
@@ -71,13 +97,14 @@ export default function useTransform({
     // eslint-disable-next-line no-unused-vars
     const [newWidth, _] = snapToGrid(props.grid, newVal, 0, 1);
     const rightTmp = restrictToBounds(
-      (parentWidth.value - newWidth - domRect.left),
+      parentWidth.value - newWidth! - domRect.left,
       domRect.bounds.minRight,
-      domRect.bounds.maxRight,
+      domRect.bounds.maxRight
     );
     let bottomTmp = domRect.bottom;
     if (props.lockAspectRatio) {
-      bottomTmp = domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
+      bottomTmp =
+        domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
     }
     updateDomRect(rightTmp, bottomTmp);
   };
@@ -95,13 +122,15 @@ export default function useTransform({
     // eslint-disable-next-line no-unused-vars
     const [_, newHeight] = snapToGrid(props.grid, 0, Number(newVal), 1);
     const bottomTmp = restrictToBounds(
-      (parentHeight.value - newHeight - domRect.top),
+      //  @ts-ignore
+      parentHeight.value - newHeight - domRect.top,
       domRect.bounds.minBottom,
-      domRect.bounds.maxBottom,
+      domRect.bounds.maxBottom
     );
     let rightTmp = domRect.right;
     if (props.lockAspectRatio) {
-      rightTmp = domRect.right - (domRect.bottom - bottomTmp) * aspectFactor.value;
+      rightTmp =
+        domRect.right - (domRect.bottom - bottomTmp) * aspectFactor.value;
     }
     updateDomRect(rightTmp, bottomTmp);
   };
@@ -116,14 +145,18 @@ export default function useTransform({
         domRect,
         parentHeight.value,
         parentWidth.value,
-        props.grid,
+        props.grid
       );
     }
     // should calculate with scale 1.
     // eslint-disable-next-line no-unused-vars
     const [deltaX, _] = snapToGrid(props.grid, val, domRect.top, 1);
     // eslint-disable-next-line no-param-reassign
-    domRect.left = restrictToBounds(deltaX, domRect.bounds.minLeft, domRect.bounds.maxLeft);
+    domRect.left = restrictToBounds(
+      deltaX,
+      domRect.bounds.minLeft,
+      domRect.bounds.maxLeft
+    );
     // eslint-disable-next-line no-param-reassign
     domRect.right = parentWidth.value - domRect.width - domRect.left;
   };
@@ -138,30 +171,46 @@ export default function useTransform({
         domRect,
         parentHeight.value,
         parentWidth.value,
-        props.grid,
+        props.grid
       );
     }
     // should calculate with scale 1.
     // eslint-disable-next-line no-unused-vars
     const [_, deltaY] = snapToGrid(props.grid, domRect.left, val, 1);
     // eslint-disable-next-line no-param-reassign
-    domRect.top = restrictToBounds(deltaY, domRect.bounds.minTop, domRect.bounds.maxTop);
+    domRect.top = restrictToBounds(
+      deltaY,
+      domRect.bounds.minTop,
+      domRect.bounds.maxTop
+    );
     // eslint-disable-next-line no-param-reassign
     domRect.bottom = parentHeight.value - domRect.height - domRect.top;
   };
 
   // Transformations
 
-  watch(() => props.y, (y) => {
-    moveVertically(y);
-  });
-  watch(() => props.x, (x) => {
-    moveHorizontally(x);
-  });
-  watch(() => props.w, (newW) => {
-    changeWidth(newW);
-  });
-  watch(() => props.h, (newH) => {
-    changeHeight(newH);
-  });
+  watch(
+    () => props.y,
+    (y) => {
+      moveVertically(y);
+    }
+  );
+  watch(
+    () => props.x,
+    (x) => {
+      moveHorizontally(x);
+    }
+  );
+  watch(
+    () => props.w,
+    (newW) => {
+      changeWidth(newW);
+    }
+  );
+  watch(
+    () => props.h,
+    (newH) => {
+      changeHeight(newH);
+    }
+  );
 }

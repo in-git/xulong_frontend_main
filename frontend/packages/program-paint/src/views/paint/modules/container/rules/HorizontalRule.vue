@@ -1,11 +1,11 @@
 <template>
   <div class="horizontal-rules py-1" :style="style">
     <div
-      class="scales"
       v-for="(item, key) in comW"
+      :key="key"
+      class="scales"
       :style="{ left: (item - 1) * 10 + 'px' }"
       :class="{ 'high-line': (item - 1) % 5 === 0 }"
-      :key="key"
     >
       <span v-if="(item - 1) % 5 === 0">{{ item - 1 }}</span>
     </div>
@@ -13,21 +13,21 @@
 </template>
 
 <script setup lang="ts">
-import { shapeList } from "@/data/bus/shapes";
 import { computed } from "vue";
 
 const props = defineProps({
   width: {
-    type: Number,
-  },
+    type: Number
+  }
 });
 const style = computed(() => {
   return {
-    width: props.width + "px",
+    width: `${props.width}px`
   };
 });
 const comW = computed(() => {
   if (props.width) return Math.ceil(props.width / 10);
+  return 0;
 });
 </script>
 

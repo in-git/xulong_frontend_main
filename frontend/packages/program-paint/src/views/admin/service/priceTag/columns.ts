@@ -1,6 +1,8 @@
-import { TableColumnData } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
+import { TableColumnData } from "@arco-design/web-vue";
+
 const t = translate("价签管理");
+// eslint-disable-next-line import/prefer-default-export
 export const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {
@@ -8,15 +10,14 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "imgSrc",
     slotName: "imgSrc",
     width: 120,
-    tooltip: false,
+    tooltip: false
   },
   {
     title: "价签编码",
     dataIndex: "tagCode",
     width: 240,
-    slotName: "tagCode",
+    slotName: "tagCode"
   },
-
 
   { title: "店名", dataIndex: "storeName" },
   {
@@ -27,15 +28,15 @@ export const columns: Array<TableColumnData> = [
       filters: [
         {
           text: t.value["在线"],
-          value: "0",
+          value: "0"
         },
         {
           text: t.value["离线"],
-          value: "1",
-        },
+          value: "1"
+        }
       ],
-      filter: null as any,
-    },
+      filter: null as any
+    }
   },
   {
     title: "价签尺寸",
@@ -47,10 +48,10 @@ export const columns: Array<TableColumnData> = [
       },
       multiple: false,
       triggerProps: {
-        showArrow: true,
-      },
+        showArrow: true
+      }
     },
-    width: 120,
+    width: 120
   },
   {
     title: "信号",
@@ -58,22 +59,22 @@ export const columns: Array<TableColumnData> = [
     width: 100,
     sortable: {
       sortDirections: ["ascend", "descend"],
-      sorter: true,
-    },
+      sorter: true
+    }
   },
   {
     title: "刷新次数",
     dataIndex: "refreshTimes",
     sortable: {
       sortDirections: ["ascend", "descend"],
-      sorter: true,
+      sorter: true
     },
-    width: 120,
+    width: 120
   },
   {
     title: "剩余电量",
     dataIndex: "soc",
-    width: 120,
+    width: 120
     // sortable: {
     //   sortDirections: ["ascend", "descend"],
     //   sorter: true,
@@ -82,11 +83,8 @@ export const columns: Array<TableColumnData> = [
   { title: "绑定时间", dataIndex: "bindingTime" },
   { title: "价签颜色", dataIndex: "tagColor" },
   { title: "绑定模式", dataIndex: "bindMode", slotName: "bindMode" },
-
   { title: "区域", dataIndex: "location", slotName: "location" },
-
   // { title: "价签ID", dataIndex: "tagId" },
-
   // { title: "剩余电量", dataIndex: "power" },
   { title: "基站名称", dataIndex: "stationName" },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
@@ -94,7 +92,8 @@ export const columns: Array<TableColumnData> = [
   // { title: "模板ID", dataIndex: "templateId" },
   // { title: "价签ID", dataIndex: "stationId" },
   // { title: "价签尺寸", dataIndex: "resolutionId" },
-  { title: "商品", dataIndex: "goodsName" },
+  { title: "商品", dataIndex: "goodsName", width: 180 },
+  { title: "条形码", dataIndex: "barcode", width: 180 },
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },
@@ -105,13 +104,13 @@ export const columns: Array<TableColumnData> = [
     title: "摄氏温度",
     dataIndex: "centigrade",
     slotName: "centigrade",
-    width: 120,
+    width: 120
   },
   {
     title: "升级状态",
     dataIndex: "upgraded",
     width: 120,
-    slotName: "upgraded",
+    slotName: "upgraded"
   },
   { title: "固件版本", dataIndex: "fwVersion" },
   {
@@ -119,7 +118,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "optional",
     slotName: "optional",
     fixed: "right",
-    width: 180,
-    align: "center",
-  },
+    width: 240,
+    align: "center"
+  }
 ];

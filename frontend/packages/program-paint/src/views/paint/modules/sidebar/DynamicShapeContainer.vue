@@ -1,5 +1,5 @@
 <template>
-  <div class="dynamic-tempalte">
+  <div class="dynamic-template">
     <x-collapse expand :title="t['静态模板']" class="px-16">
       <ul class="item-list">
         <template v-for="item in allShapeNav" :key="item.title">
@@ -10,7 +10,7 @@
               @mouseenter="item.showSubItems = true"
             >
               <!-- 底部导航 -->
-              <x-icon :name="item.icon" size="20px"></x-icon>
+              <component :is="item.icon" :size="20"></component>
               <div class="text-999 text-12 item-desc">{{ item.title }}</div>
             </li>
           </a-tooltip>
@@ -20,12 +20,12 @@
     <x-collapse expand :title="t['动态模板']" class="px-16">
       <ul class="flex gc-4 item-list mt-8">
         <li
-          class="text-center cursor-pointer"
           v-for="(item, key) in dynamicImageList"
-          @click="item.event"
           :key="key"
+          class="text-center cursor-pointer"
+          @click="item.event"
         >
-          <x-icon :name="item.icon" size="18px"></x-icon>
+          <component :is="item.icon" :size="20"></component>
           <div class="text-12 text-999 item-desc">{{ item.text }}</div>
         </li>
       </ul>
@@ -34,9 +34,9 @@
       <ul class="filed-list gc-2 gr-2">
         <li
           v-for="(item, key) in filedList"
-          @click="createDText(item)"
           :key="key"
           class="flex flex-s cursor-pointer"
+          @click="createDText(item)"
         >
           <div class="text-button text-wrap cursor-pointer text-12 text-666">
             {{ item.fieldName }}
@@ -44,9 +44,9 @@
         </li>
       </ul>
       <div
+        v-if="query.pageSize !== query.total"
         class="load-more text-999 text-center cursor-pointer"
         @click="loadMore"
-        v-if="query.pageSize !== query.total"
       >
         {{ t["加载全部"] }}
       </div>
@@ -56,10 +56,10 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
+import XCollapse from "@/components/collapse/index.vue";
 import translate from "@/hook/useTranslate";
-import { IShapeNavConfigProps } from "@/interface/shape/IShape";
-import { IType } from "@/interface/shape/IStage";
-import { mediaPlugin } from '@/plugins/media';
+import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
+import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
   createDynamicBarcode,
@@ -69,45 +69,51 @@ import {
   createImage,
   createQrcode,
   createRect,
-  createText,
+  createText
 } from "@/store/events/shape.create";
-
-import { onMounted, reactive, ref } from "vue";
+import {
+  IconFontColors,
+  IconImage,
+  IconPaste,
+  IconPlayArrowFill,
+  IconQrcode,
+  IconScan
+} from "@arco-design/web-vue/es/icon";
+import { markRaw, onMounted, reactive, ref } from "vue";
 
 const t = translate("模板模块");
 const query = ref({
   total: 0,
   pageSize: 10,
-  loadAll: true,
+  loadAll: true
 });
 
 const dynamicImageList = ref([
   {
     text: t.value["条形码"],
-    icon: "upc-scan",
+    icon: markRaw(IconScan),
     event() {
       createDynamicBarcode();
-    },
+    }
   },
   {
     text: t.value["二维码"],
-    icon: "qr-code",
+    icon: markRaw(IconQrcode),
     event() {
       createDynamicQrcode();
-    },
+    }
   },
   {
     text: t.value["图片"],
-    icon: "image-alt",
+    icon: markRaw(IconImage),
     event() {
       createDynamicImage();
-    },
-  },
+    }
+  }
 ]);
-
 const allShapeNav = reactive([
   {
-    icon: "camera-video",
+    icon: markRaw(IconPlayArrowFill),
     title: t.value["多媒体"],
     showIcon: false,
     type: IType.SVG,
@@ -115,10 +121,10 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       mediaPlugin.value = true;
-    },
+    }
   },
   {
-    icon: "upc-scan",
+    icon: markRaw(IconScan),
     title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
@@ -126,10 +132,10 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createBarcode();
-    },
+    }
   },
   {
-    icon: "image-alt",
+    icon: markRaw(IconImage),
     title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
@@ -137,10 +143,10 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createImage();
-    },
+    }
   },
   {
-    icon: "qr-code",
+    icon: markRaw(IconQrcode),
     title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
@@ -148,10 +154,10 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createQrcode();
-    },
+    }
   },
   {
-    icon: "fonts",
+    icon: markRaw(IconFontColors),
     title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
@@ -159,10 +165,10 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createText();
-    },
+    }
   },
   {
-    icon: "square",
+    icon: markRaw(IconPaste),
     title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
@@ -170,14 +176,14 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createRect();
-    },
-  },
+    }
+  }
 ]);
 
 const filedList = ref([] as Array<any>);
 
 const getList = async () => {
-  var fields = await findGoodsExpandFields(query.value);
+  const fields = await findGoodsExpandFields(true);
   if (fields.code === 200) {
     query.value.total = fields.data.length;
     filedList.value = fields.data;
@@ -199,6 +205,7 @@ const loadMore = () => {
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
+  // eslint-disable-next-line no-unused-expressions
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };
@@ -207,17 +214,12 @@ const selectNav = (item: IShapeNavConfigProps) => {
  *
  * */
 const createDText = (item: any) => {
-  createDynamicText(
-    `{{${item.fieldName}}}`,
-    item.fieldCode,
-    item.fieldId,
-    item.fieldType
-  );
+  createDynamicText(`{{${item.fieldName}}}`, item.fieldCode, item.fieldId, item.fieldType);
 };
 </script>
 
 <style lang="scss" scoped>
-.dynamic-tempalte {
+.dynamic-template {
   width: 100%;
   color: var(--color-text-1);
   background: var(--color-bg-3);
@@ -235,9 +237,9 @@ const createDText = (item: any) => {
   }
   .item-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(58px, 0.25fr));
+    grid-template-columns: repeat(auto-fit, minmax(58px, 0.3fr));
     flex-wrap: wrap;
-    column-gap: 10px;
+    column-gap: 8px;
     .item-desc {
       line-height: 16px;
     }

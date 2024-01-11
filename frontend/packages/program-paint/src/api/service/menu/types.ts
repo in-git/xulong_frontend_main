@@ -3,7 +3,7 @@ export interface IMenu {
   menuName: string;
   parentName: string | null;
   parentId: string;
-  orderNum: string;
+  orderNum: number;
   path: string;
   component: string;
   isFrame: string;

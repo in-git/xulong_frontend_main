@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-popover trigger="click" position="bl" :title="t['筛选']">
-      <a-button size="mini">
+      <a-button>
         <IconFilter />
       </a-button>
       <template #content>
@@ -12,7 +12,6 @@
               <a-select
                 v-model="queryConfig.resolutionId"
                 :options="ratioList"
-                size="mini"
                 @change="ok"
               ></a-select>
             </a-col>
@@ -20,12 +19,7 @@
           <a-row :align="'center'">
             <a-col :span="8"> {{ t["状态"] }}</a-col>
             <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="queryConfig.status"
-                direction="horizontal"
-                @change="ok"
-              >
+              <a-radio-group v-model="queryConfig.status" direction="horizontal" @change="ok">
                 <a-radio :value="'1'">{{ t["离线"] }}</a-radio>
                 <a-radio :value="'0'">{{ t["在线"] }}</a-radio>
                 <a-radio :value="''">{{ t["全部"] }}</a-radio>
@@ -33,19 +27,10 @@
             </a-col>
           </a-row>
           <a-row :align="'center'">
-            <a-col :span="8"> {{ t['页数'] }}</a-col>
+            <a-col :span="8"> {{ t["页数"] }}</a-col>
             <a-col :span="16">
-              <a-radio-group
-                size="mini"
-                v-model="queryConfig.pageSize"
-                direction="horizontal"
-                @change="ok"
-              >
-                <a-radio
-                  v-for="item in [1, 5, 10]"
-                  :key="item"
-                  :value="item * 10"
-                >
+              <a-radio-group v-model="queryConfig.pageSize" direction="horizontal" @change="ok">
+                <a-radio v-for="item in [1, 5, 10]" :key="item" :value="item * 10">
                   {{ item * 10 }}
                 </a-radio>
               </a-radio-group>
@@ -60,16 +45,15 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { SelectOption } from "@arco-design/web-vue";
-import { onMounted } from "vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 const t = translate("价签管理");
 const queryConfig = ref({
   resolutionId: "",
   status: "",
-  pageSize: 10,
+  pageSize: 10
 });
-var props = defineProps<{
+const props = defineProps<{
   ratioList: Array<SelectOption>;
   query: any;
 }>();

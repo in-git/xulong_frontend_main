@@ -1,0 +1,53 @@
+.category {
+  position: absolute;
+  top: calc(100% + 10px);
+  z-index: 100;
+  width: 600px;
+  background-color: #eee;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: 0 0 25px #8080807a;
+  .list {
+    background-color: #f8f8f8;
+    min-height: 200px;
+    border-radius: 4px;
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 0.2fr));
+      height: 100%;
+      gap: 8px;
+      li {
+        font-size: 12px;
+        width: 100%;
+        .tag {
+          background-color: #eee;
+          padding: 8px;
+          border-radius: 4px;
+        }
+        &:hover {
+          .delete-icon {
+            opacity: 1;
+          }
+        }
+      }
+      .delete-icon {
+        opacity: 0;
+      }
+    }
+    input {
+      height: 24px;
+      line-height: 24px;
+      width: 100%;
+      background-color: #eee;
+      margin: 0;
+      padding: 0;
+      border: none;
+      text-align: center;
+    }
+  }
+  .toolbar {
+    padding: 4px;
+    font-size: 12px;
+  }
+
+}

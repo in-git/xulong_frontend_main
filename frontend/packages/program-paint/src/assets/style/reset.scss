@@ -6,7 +6,7 @@ body,
     box-sizing: border-box !important;
     margin: 0;
     padding: 0;
-    transition: none !important;
+    // transition: none !important;
 }
 ul {
     margin-bottom: 0 !important;
@@ -23,9 +23,9 @@ hr {
     display: block;
     background-color: #999;
 }
-div {
-    font-size: 14px;
-}
+// div {
+//     font-size: 14px;
+// }
 *::-webkit-scrollbar {
     width: 6px;
     height: 2px;
@@ -36,7 +36,7 @@ div {
 }
 
 *::-webkit-scrollbar-thumb {
-    background: #4e4e4e;
+    background: #999;
     border-radius: 2px;
 }
 input {

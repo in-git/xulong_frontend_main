@@ -1,81 +1,50 @@
 <template>
-  <div class="flex dynamic-config gr-4 flex-col">
-    <a-radio-group type="button" v-model="type">
-      <a-radio value="decimal">整数</a-radio>
-      <a-radio value="integer">小数</a-radio>
-    </a-radio-group>
+  <a-card class="dynamic-config" :body-style="{ padding: '10px' }">
+    <div class="flex flex-col gr-8">
+      <div>{{ t["小数"] }}</div>
+      <div class="w-100 flex justify-between">
+        <div class="text-12 title text-nowrap text-999">{{ t["对齐"] }}</div>
 
-    <div class="content">
-      <div class="w-100 flex align-center mb-4">
-        <div class="text-12 title text-nowrap text-999">对齐</div>
-        <ul class="flex gc-2 config">
-          <li
-            v-for="(item, key) in textFormats"
-            :key="key"
-            class="flex-1 text-center"
-            @click="currentShape[type].align = item.value"
-            :class="{
-              'text-format-active': currentShape[type].align === item.value,
-            }"
-          >
-            {{ item.label }}
-          </li>
-        </ul>
+        <div>
+          <a-radio-group v-model="currentShape.decimal.align" type="button" size="mini">
+            <a-radio value="superscript">{{ t["上标"] }}</a-radio>
+            <a-radio value="normal">{{ t["正常"] }}</a-radio>
+            <a-radio value="subscript">{{ t["下标"] }}</a-radio>
+          </a-radio-group>
+        </div>
       </div>
-      <div class="w-100 flex align-center">
-        <div class="text-12 title text-nowrap text-999">字体大小</div>
+
+      <div class="w-100 flex align-center gc-4">
+        <div class="text-12 title text-nowrap text-999">
+          {{ t["字体大小"] }}
+        </div>
         <a-input-number
-          size="mini"
+          v-model="currentShape.decimal.fontSize"
+          style="width: 100px"
           :min="12"
-          v-model="currentShape[type].fontSize"
         ></a-input-number>
       </div>
+
+      <div class="w-100 flex align-center gc-4">
+        <div class="text-12 title text-nowrap text-999">{{ t["显示小数点"] }}</div>
+        <a-switch v-model="currentShape.decimal.includeDecimal"></a-switch>
+      </div>
     </div>
-  </div>
+  </a-card>
 </template>
 
 <script setup lang="ts">
-
-const type = ref("integer");
-
-const textFormats = [
-  {
-    label: "上标",
-    value: "superscript",
-  },
-  {
-    label: "下标",
-    value: "subscript",
-  },
-];
-
 import { currentShape } from "@/data/bus/shapes";
-console.log(currentShape.value);
+import translate from "@/hook/useTranslate";
 
-import { ref } from "vue";
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>
 .dynamic-config {
-  * {
-    font-size: 12px;
-  }
-  border: 1px solid #eee;
-  padding: 4px;
-  border-radius: 2px;
+  white-space: nowrap;
   .title {
     width: 80px;
   }
-}
-.config {
-  padding: 4px;
-  background-color: #f6f4f8;
-  width: 100%;
-}
-.content {
-
-}
-.text-format-active {
-  color: var(--primary);
 }
 </style>

@@ -1,79 +1,77 @@
 <template>
   <div class="table-container">
-    <div class="flex justify-between">
-      <a-button size="mini" @click="addNew" type="primary">
-        {{ t["新增"] }}
-      </a-button>
-      <div class="flex gc-4">
-        <a-input-search
-          v-model="query.fieldName"
-          search-button
-          size="mini"
-          @search="search"
-          :placeholder="t['请输入字段名']"
-          @keydown.enter="search"
-          :button-text="tc['搜索']"
-        ></a-input-search>
-        <a-button size="mini" status="danger" @click="resetQuery">
-          {{ tc["重置"] }}
+    <a-card class="mb-12" :bordered="false">
+      <div class="flex justify-between">
+        <a-button type="primary" @click="addNew">
+          {{ tc["新增"] }}
         </a-button>
+        <div class="flex">
+          <div class="flex gc-4">
+            <a-input-search
+              v-model="query.fieldName"
+              search-button
+              :placeholder="t['请输入字段名']"
+              :button-text="tc['搜索']"
+              @search="search"
+              @keydown.enter="search"
+            ></a-input-search>
+            <a-button status="warning" @click="resetQuery">
+              <IconClose />
+            </a-button>
+          </div>
+          <a-divider :direction="'vertical'" class="h-100"></a-divider>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        </div>
       </div>
-      <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      v-bind="comTableConfig"
-      :bordered="{ cell: true }"
-      :columns="watchColumn"
-      :data="tableData"
-      :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      :scroll="{ y: '760px' }"
-      @page-size-change="pageSizeChange"
-      page-position="bottom"
-      row-key="fieldId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-    >
-      <template #fieldName="{ record }">
-        <!-- <span v-if="record.isDel === 'N'">
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        :loading="loading"
+        :bordered="false"
+        size="medium"
+        :columns="watchColumn"
+        :data="tableData"
+        table-layout-fixed
+        :row-selection="rowSelection"
+        :scroll="{ y: '760px' }"
+        page-position="bottom"
+        row-key="fieldId"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true
+        }"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #fieldName="{ record }">
+          <!-- <span v-if="record.isDel === 'N'">
           {{ tm[record.fieldName] }}
         </span> -->
-        <span>
-          {{ record.fieldName }}
-        </span>
-      </template>
-      <template #status="{ record }">
-        <a-tag :color="record.status === '1' ? 'red' : 'green'">
-          {{ getBoolean(record.status) }}
-        </a-tag>
-      </template>
-      <template #optional="{ record }">
-        <a-space>
-          <a-button
-            size="mini"
-            @click="editItem(record)"
-            :disabled="record.isDel === 'N'"
-          >
+          <span>
+            {{ record.fieldName }}
+          </span>
+        </template>
+        <template #status="{ record }">
+          <IconCheck v-if="record.status === '0'" style="color: green"></IconCheck>
+          <IconClose v-else style="color: red"></IconClose>
+        </template>
+        <template #optional="{ record }">
+          <a-link :disabled="record.isDel === 'N'" @click="editItem(record)">
             {{ tc["编辑"] }}
-          </a-button>
-          <InDelete
-            :disabled="record.isDel === 'N'"
-            @ok="delByIds(record.fieldId)"
-            size="mini"
-          >
+          </a-link>
+          <InDelete :disabled="record.isDel === 'N'" @ok="delByIds(record.fieldId)">
             {{ tc["删除"] }}
           </InDelete>
-        </a-space>
-      </template>
-    </a-table>
+        </template>
+      </a-table>
+    </a-card>
+
     <a-modal
       v-model:visible="form.modal"
       :draggable="true"
@@ -83,34 +81,18 @@
     >
       <a-form
         :model="form"
-        @submit="submit"
-        size="small"
         :wrapper-col-props="{ span: 16 }"
         :label-col-props="{ span: 8 }"
+        layout="vertical"
+        size="large"
+        @submit="submit"
       >
-        <!-- <a-form-item
-          field="fieldCode"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['字段名']"
-        >
-          <a-input
-            allow-clear
-            :max-length="250"
-            v-model="form.fieldCode"
-            show-word-limit
-          />
-        </a-form-item> -->
         <a-form-item
           field="fieldName"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['字段名']"
         >
-          <a-input
-            allow-clear
-            :max-length="100"
-            v-model="form.fieldName"
-            show-word-limit
-          />
+          <a-input v-model="form.fieldName" allow-clear :max-length="100" show-word-limit />
         </a-form-item>
 
         <a-form-item
@@ -119,8 +101,8 @@
           :label="t['使用状态']"
         >
           <a-radio-group v-model="form.status">
-            <a-radio value="0">{{ t["是"] }}</a-radio>
-            <a-radio value="1">{{ t["否"] }}</a-radio>
+            <a-radio value="0">{{ tc["是"] }}</a-radio>
+            <a-radio value="1">{{ tc["否"] }}</a-radio>
           </a-radio-group>
         </a-form-item>
 
@@ -129,12 +111,11 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['类型']"
         >
-          <a-radio-group v-model="form.fieldType" :options="filedOptions">
-          </a-radio-group>
+          <a-radio-group v-model="form.fieldType" :options="filedOptions"> </a-radio-group>
         </a-form-item>
         <a-form-item>
-          <a-button size="mini" type="primary" html-type="submit">
-            {{ t["保存"] }}
+          <a-button type="primary" html-type="submit">
+            {{ tc["保存"] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -143,42 +124,44 @@
 </template>
 
 <script setup lang="ts">
+import { addField, delField, listField, updateField } from "@/api/service/field/field";
+import { Field } from "@/api/service/field/type";
 import useTableConfig from "@/hook/useTableConfig";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
-import {
-  addField,
-  delField,
-  listField,
-  updateField,
-} from "@/api/service/field/field";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { form,resetForm } from "./form";
-import { Field } from "@/api/service/field/type";
-import { getResult } from "@/utils/form";
-import { getBoolean } from "@/data/system/status";
-import { RadioOption } from "@arco-design/web-vue/es/radio/interface";
+import { form, resetForm } from "./form";
+
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
-const tm = translate("商品信息");
 const tc = translate("公共模块");
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
+
+const selectedKeys = ref([]);
+const loading = ref(true);
+const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<Field>);
-const query = ref({
+
+const queryConfig = {
   orderByColumn: "field_id",
   pageNum: 1,
   pageSize: 20,
   total: 0,
   isAsc: "desc",
   status: "",
-  fieldName: "",
+  fieldName: ""
+};
+const query = ref({
+  ...queryConfig
 });
 
 function getList() {
+  loading.value = true;
   listField(query.value).then((res) => {
     tableData.value = res.rows;
     query.value.total = res.total;
+    loading.value = false;
   });
 }
 onMounted(() => {
@@ -203,12 +186,12 @@ async function delByIds(id: string) {
 const filedOptions = [
   {
     label: t.value["文本"],
-    value: 0,
+    value: 0
   },
   {
     label: t.value["数字"],
-    value: 1,
-  },
+    value: 1
+  }
   // {
   //   label: t.value["图片"],
   //   value: 2,
@@ -224,7 +207,7 @@ const pageSizeChange = (size: number) => {
 };
 
 const addNew = () => {
-  resetForm()
+  resetForm();
   form.value.status = "0";
   form.value.modal = true;
 };
@@ -250,13 +233,7 @@ const submit = async (validate: any) => {
  * */
 const resetQuery = () => {
   query.value = {
-    orderByColumn: "field_id",
-    pageNum: 1,
-    pageSize: 10,
-    total: 0,
-    isAsc: "desc",
-    status: "",
-    fieldName: "",
+    ...queryConfig
   };
   selectedKeys.value = [];
   getList();
@@ -273,7 +250,7 @@ const editItem = (item: Field) => {
   form.value = {
     ...item,
     modal: true,
-    fieldType:Number(item.fieldType)
+    fieldType: Number(item.fieldType)
   };
 };
 </script>

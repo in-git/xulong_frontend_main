@@ -6,7 +6,7 @@ export const tableConfigData = {
     wrapper: false,
     cell: true,
     headerCell: false,
-    bodyCell: false,
+    bodyCell: false
   },
   /* 是否显示选中效果 */
   hoverable: true,
@@ -28,12 +28,39 @@ export const tableConfigData = {
     /* 显示更多 */
     showMore: true,
     /* 简单模式 */
-    simple: true,
+    simple: true
   },
-  height: 690,
-  pagePosition: "bottom" as any,
+  height: 720,
+  pagePosition: "bottom" as any
 };
 
-export const getTableConfig = ()=>{
-  return JSON.parse(JSON.stringify(tableConfigData))
-}
+export const getTableConfig = () => {
+  return JSON.parse(JSON.stringify(tableConfigData));
+};
+
+export const productField = [
+  {
+    dataIndex: "optional",
+    title: "操作"
+  },
+  {
+    dataIndex: "index",
+    title: "索引"
+  },
+  {
+    dataIndex: "goodsName",
+    title: "商品名"
+  },
+  {
+    dataIndex: "storeName",
+    title: "门店名"
+  },
+  {
+    dataIndex: "barCode",
+    title: "条形码"
+  },
+  {
+    dataIndex: "retailPrice",
+    title: "零售价"
+  }
+];

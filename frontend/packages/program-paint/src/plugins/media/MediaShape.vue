@@ -1,15 +1,15 @@
 <template>
   <x-drag
+    v-if="mediaPlugin"
     class="media-panel"
     :title="t['多媒体']"
-    v-if="mediaPlugin"
-    @onClose="mediaPlugin = false"
+    @on-close="mediaPlugin = false"
   >
     <div class="media-list">
       <a-tabs default-active-key="1">
         <a-tab-pane key="1" :title="t['视频']">
           <div class="new-video flex-s flex" @click="newVideo">
-            <x-icon name="plus" size="32px"></x-icon>
+            <icon-plus :size="32" />
           </div>
         </a-tab-pane>
         <a-tab-pane key="2" title="SVG">
@@ -31,70 +31,67 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { mediaPlugin } from ".";
+import { ref } from "vue";
 import { importImage } from "@/utils/utils";
-import {
-  createSvgCircle,
-  createSvgPath,
-  createSvgRect,
-} from "@/store/events/svg.create";
+import { createSvgCircle, createSvgPath, createSvgRect } from "@/store/events/svg.create";
 import { arrow, star, triangle } from "@/data/shapes/svg.path";
 import { SvgShape } from "@/types/SvgShape";
 import { PathSvgShape } from "@/types/svg-children/PathSvgShape";
 import { createShape, createVideo } from "@/store/events/shape.create";
 import translate from "@/hook/useTranslate";
+import XDrag from "@/components/drag/index.vue";
+import { mediaPlugin } from ".";
+
 const t = translate("模板模块");
-let svgList = ref([
+const svgList = ref([
   {
     title: t.value["矩形"],
     src: importImage(`/src/assets/svg/rect.svg`),
     event() {
       createSvgRect();
-    },
+    }
   },
   {
     title: t.value["圆形"],
     src: importImage(`/src/assets/svg/circle.svg`),
     event() {
       createSvgCircle();
-    },
+    }
   },
   {
     title: t.value["星星"],
     src: importImage(`/src/assets/svg/star.svg`),
     event() {
-      var svgConfig = new SvgShape({
+      const svgConfig = new SvgShape({
         w: 30,
-        h: 30,
+        h: 30
       });
 
-      var pathSvg = new PathSvgShape({
+      const pathSvg = new PathSvgShape({
         d: star,
         w: 40,
-        h: 40,
+        h: 40
       });
       svgConfig.setChild(pathSvg);
 
       createShape(svgConfig);
-    },
+    }
   },
   {
     title: t.value["箭头"],
     src: importImage(`/src/assets/svg/arrow.svg`),
     event() {
       createSvgPath({ d: arrow, w: 45, h: 25 }, 45, 25, false);
-    },
+    }
   },
   {
     title: t.value["三角形"],
     src: importImage(`/src/assets/svg/triangle.svg`),
     event() {
       createSvgPath({ d: triangle, w: 36, h: 34 });
-    },
-  },
+    }
+  }
 ] as any);
-
 
 const newVideo = () => {
   createVideo();

@@ -1,7 +1,7 @@
 <template>
   <div class="shpae-position" :style="style">
     <div class="shape-info px-16">
-      {{ Math.ceil(currentShape.w) }}x{{Math.ceil( currentShape.h) }}
+      {{ Math.ceil(currentShape.w) }}x{{ Math.ceil(currentShape.h) }}
     </div>
   </div>
 </template>
@@ -9,10 +9,11 @@
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
 import { computed } from "vue";
+
 const style = computed(() => {
   return {
-    left: currentShape.value.x + currentShape.value.w / 2 + "px",
-    top: currentShape.value.y + currentShape.value.h + "px",
+    left: `${currentShape.value.x + currentShape.value.w / 2}px`,
+    top: `${currentShape.value.y + currentShape.value.h}px`
   };
 });
 </script>

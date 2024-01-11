@@ -2,37 +2,31 @@
   <div class="base-setting p-16">
     <a-form
       :model="form"
-      size="mini"
-      @submit="submit"
       :wrapper-col-props="{
-        span: 8,
+        span: 8
       }"
       :label-col-props="{
-        span: 6,
+        span: 6
       }"
+      @submit="submit"
     >
       <a-card :bordered="false" class="mb-12">
         <template #title>
           <div class="text-bold">{{ t["个人配置"] }}</div>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" html-type="submit">
+          <a-button type="outline" html-type="submit">
             {{ tc["保存"] }}
           </a-button>
         </template>
-        <a-form-item
-          field="nickName"
-          :label="t['昵称']"
-          :rules="[{ required: true, message: '' }]"
-        >
+        <a-form-item field="nickName" label="No" :rules="[{ required: true, message: '' }]">
+          <a-input v-model="userinfo.storeNo" disabled />
+        </a-form-item>
+        <a-form-item field="nickName" :label="t['昵称']" :rules="[{ required: true, message: '' }]">
           <a-input v-model="form.nickName" />
         </a-form-item>
 
-        <a-form-item
-          field="nickName"
-          :label="t['头像']"
-          :rules="[{ required: true, message: '' }]"
-        >
+        <a-form-item field="nickName" :label="t['头像']" :rules="[{ required: true, message: '' }]">
           <a-avatar :image-url="userinfo.avatar" @click="upload"></a-avatar>
         </a-form-item>
       </a-card>
@@ -41,11 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  getUserProfile,
-  updateUserProfile,
-  uploadAvatar,
-} from "@/api/service/user";
+import { getUserProfile, updateUserProfile, uploadAvatar } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
@@ -64,7 +54,7 @@ const form = ref({
   oldPassword: "",
   nickName: "",
   newPassword: "",
-  userId: "",
+  userId: ""
 });
 /* Get userinfo */
 getUserProfile().then((res) => {

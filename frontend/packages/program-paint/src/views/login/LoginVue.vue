@@ -1,46 +1,46 @@
 <template>
   <div class="login-container flex flex-d">
     <div class="background"></div>
-    <div class="login-form flex flex-s">
-      <div class="form">
-        <h3 class="text-bold text-32 mb-4" style="color: #030303">
+    <div class="login-form">
+      <div class="form h-100">
+        <div class="text-24 mb-24" style="color: #030303">
           {{ lang.logo }}
-        </h3>
-
-        <a-divider></a-divider>
+        </div>
 
         <a-form
           :model="formState"
           autocomplete="off"
-          @submit="onFinish"
           layout="vertical"
+          size="large"
+          @submit="onFinish"
         >
-          <a-form-item
-            field="username"
-            :label="lang.username"
-            :rules="[{ required: true, message: '', maxLength: 16 }]"
-          >
-            <a-input v-model="formState.username" />
-          </a-form-item>
+          <a-space direction="vertical" fill :size="16">
+            <a-form-item
+              field="username"
+              :label="lang.username"
+              :rules="[{ required: true, message: '', maxLength: 16 }]"
+            >
+              <a-input v-model="formState.username" />
+            </a-form-item>
 
-          <a-form-item
-            name="password"
-            :label="lang.password"
-            :rules="[{ required: true, message: '' }]"
-          >
-            <a-input-password v-model="formState.password" />
-          </a-form-item>
-          <a-divider />
-          <div>
+            <a-form-item
+              name="password"
+              :label="lang.password"
+              :rules="[{ required: true, message: '' }]"
+            >
+              <a-input-password v-model="formState.password" />
+            </a-form-item>
             <a-button
-              style="background-color: #030303; color: white"
               long
               html-type="submit"
               :loading="loading"
+              size="large"
+              type="primary"
+              class="mt-24"
             >
               {{ lang.login }}
             </a-button>
-          </div>
+          </a-space>
         </a-form>
       </div>
     </div>
@@ -50,15 +50,9 @@
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
-import {
-  clearToken,
-  getToken,
-  setToken,
-  setUserInfo,
-} from "@/store/modules/user/utils";
+import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/user/utils";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 interface FormState {
@@ -71,23 +65,23 @@ const mode = import.meta.env.MODE;
 
 const lang = ref({
   logo: "ESL管理系统",
-  login: "登陆",
+  login: "登录",
   username: "用户名",
-  password: "密码",
+  password: "密码"
 });
 
 const zh = {
   logo: "ESL管理系统",
-  login: "登陆",
+  login: "登录",
   username: "用户名",
-  password: "密码",
+  password: "密码"
 };
 
 const eng = {
   logo: "ESL Management System",
   login: "Login",
   username: "Username",
-  password: "Password",
+  password: "Password"
 };
 
 if (mode === "eng") {
@@ -96,7 +90,7 @@ if (mode === "eng") {
   lang.value = zh;
 }
 
-var router = useRouter();
+const router = useRouter();
 const route = useRoute();
 const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
@@ -106,10 +100,7 @@ const isProduction = import.meta.env.VITE_APP_MODE === "development";
  * */
 const gotoHome = () => {
   router.push({
-    path: "/home",
-    query: {
-      module: "home",
-    },
+    path: "/home"
   });
 };
 
@@ -126,13 +117,12 @@ onMounted(async () => {
     setUserInfo(userInfo.data.user);
     setLang(userInfo.data.user.lang);
     gotoHome();
-    return;
   }
 });
-let formState = ref<FormState>({
+const formState = ref<FormState>({
   username: "",
   password: "",
-  remember: true,
+  remember: true
 });
 /* 开发环境不显示密码 */
 
@@ -140,13 +130,13 @@ if (!isProduction) {
   formState.value = {
     username: "",
     password: "",
-    remember: true,
+    remember: true
   };
 } else {
   formState.value = {
     username: "gz001",
     password: "430490",
-    remember: true,
+    remember: true
   };
 }
 
@@ -156,10 +146,7 @@ const onFinish = async (val: any) => {
   }
   loading.value = true;
   try {
-    let result = await login(
-      formState.value.username,
-      formState.value.password
-    );
+    const result = await login(formState.value.username, formState.value.password);
 
     if (result.code === 200) {
       clearToken();
@@ -176,7 +163,7 @@ const onFinish = async (val: any) => {
 };
 
 const onFinishFailed = (errorInfo: any) => {
-  Message.warning("登陆失败");
+  Message.warning("登录失败");
 };
 </script>
 
@@ -187,24 +174,24 @@ const onFinishFailed = (errorInfo: any) => {
   height: 100%;
   left: 0;
   top: 0;
-  background: url("../../assets/image/background.jpg");
+  background: url("../../assets/image/background.webp");
   background-repeat: no-repeat;
   background-size: cover;
   filter: brightness(90%);
+  z-index: -1;
 }
 .login-container {
   width: 100vw;
   height: 100vh;
   position: relative;
-
   .login-form {
-    background-color: #ffffff73;
-    backdrop-filter: blur(1px);
-    width: 500px;
-    height: 400px;
+    background-color: white;
+    backdrop-filter: blur(2px);
     margin: auto;
-    box-shadow: 0 0 25px #80808085;
+    padding: 40px;
     border-radius: 12px;
+    height: 500px;
+    box-shadow: 0 4px 20px #00368014;
   }
   .form {
     width: 400px;

@@ -1,7 +1,9 @@
+import { IMenu } from "@/api/service/menu/types";
 import { ref } from "vue";
 
-export const formData = ref({
-  show: false,
+export const showForm = ref(false);
+
+const formObject: IMenu = {
   menuId: "",
   menuName: "",
   parentName: null,
@@ -9,17 +11,27 @@ export const formData = ref({
   orderNum: undefined as any,
   path: "",
   component: "",
-  isFrame: 1,
-  isCache: 1,
+  isFrame: "1",
+  isCache: "1",
   menuType: "目录",
   visible: "0",
-  status: 0,
-  perms: [],
+  status: "0",
+  perms: null,
   icon: "#",
   createBy: "",
   createTime: "",
-  updateBy: null,
-  updateTime: null,
+  updateBy: "",
+  updateTime: "",
   remark: "",
   params: {},
+  children: []
+};
+// eslint-disable-next-line import/prefer-default-export
+export const formData = ref({
+  ...formObject
 });
+export const resetForm = () => {
+  formData.value = {
+    ...formObject
+  };
+};

@@ -1,7 +1,6 @@
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
-export const getColumns = (
-  columns: Array<TableColumnData>
-): Array<TableColumnData> => {
+// eslint-disable-next-line import/prefer-default-export
+export const getColumns = (columns: Array<TableColumnData>): Array<TableColumnData> => {
   return JSON.parse(JSON.stringify(columns));
 };

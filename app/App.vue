@@ -14,4 +14,9 @@
 
 <style>
 	/*每个页面公共css */
+	ul{
+		padding: 0;
+		list-style: none;
+		margin: 0;
+	}
 </style>

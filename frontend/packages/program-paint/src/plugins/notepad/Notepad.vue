@@ -1,21 +1,21 @@
 <template>
   <x-drag
-    class="notepad"
     v-if="notepadConfig.show"
-    @onClose="notepadConfig.show = false"
+    class="notepad"
     :title="notepadConfig.title"
+    @on-close="notepadConfig.show = false"
   >
     <div class="notepad-menu border-bottom">
       <ul class="flex">
         <li
+          v-for="(item, key) in menuList"
+          :key="key"
           class="text-12 relative"
-          v-for="item in menuList"
           @click="item.showDropdown = true"
-          v-clickoutside="closeMenu"
         >
           <div class="menu-title">{{ item.title }}</div>
-          <ul class="dropdown" v-if="item.showDropdown">
-            <li v-for="v in item.children" class="px-16" @click="v.event">
+          <ul v-if="item.showDropdown" class="dropdown">
+            <li v-for="(v, k) in item.children" :key="k" class="px-16" @click="v.event">
               {{ v.title }}
             </li>
           </ul>
@@ -24,18 +24,20 @@
     </div>
     <!-- 记事本 -->
     <pre
+      ref="textContent"
       class="flex-1 p-2 notepad-content"
       contenteditable="true"
       v-html="notepadConfig.content"
-      ref="textContent"
     ></pre>
   </x-drag>
 </template>
 
 <script setup lang="ts">
+import XDrag from "@/components/drag/index.vue";
 import { downloadText } from "@/utils/utils";
 import { ref } from "vue";
 import { notepadConfig } from ".";
+
 const textContent = ref();
 const menuList = ref([
   {
@@ -45,26 +47,22 @@ const menuList = ref([
       {
         title: "下载",
         event() {
-          var dom = textContent.value as HTMLElement;
+          const dom = textContent.value as HTMLElement;
           downloadText(dom.innerText);
+          // eslint-disable-next-line no-use-before-define
           closeMenu();
-        },
-      },
+        }
+      }
     ],
     event(item: any) {
       item.showDropdown = false;
-    },
-  },
+    }
+  }
 ]);
 
 const closeMenu = () => {
+  // eslint-disable-next-line no-return-assign
   menuList.value.forEach((e) => (e.showDropdown = false));
-};
-</script>
-<script lang="ts">
-
-export default {
-  name: "Notepad",
 };
 </script>
 
@@ -128,7 +126,7 @@ export default {
     }
   }
 }
-pre{
-  white-space:pre-wrap;
+pre {
+  white-space: pre-wrap;
 }
 </style>

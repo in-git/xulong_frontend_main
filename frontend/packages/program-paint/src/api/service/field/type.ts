@@ -4,5 +4,5 @@ export interface Field {
   status: string;
   isDel: string;
   fieldType: number;
-  modal?:boolean
+  modal?: boolean;
 }

@@ -1,15 +1,15 @@
 <template>
-  <div class="text-advance" v-draggable="true" v-if="textPlugin">
+  <div v-if="textPlugin" v-draggable="true" class="text-advance">
     <div class="flex flex-col h-100">
       <x-drag-header
         :title="t['高级配置']"
         icon="fonts"
-        @onClose="textPlugin = false"
+        @on-close="textPlugin = false"
       ></x-drag-header>
       <!-- 当前是字体组件 -->
       <div
-        class="type-content flex-1 h-100 p-2"
         v-if="currentShape.type == 'text' || currentShape.type == 'd-text'"
+        class="type-content flex-1 h-100 p-2"
       >
         <div class="tab-content">
           <!-- 基础配置 -->
@@ -17,16 +17,18 @@
         </div>
       </div>
       <!-- 当前不是字体组件 -->
-      <div class="no-content flex-1 flex-s" v-else></div>
+      <div v-else class="no-content flex-1 flex-s"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import XDragHeader from "@/components/drag/header.vue";
 import { currentShape } from "@/data/bus/shapes";
+import translate from "@/hook/useTranslate";
 import { textPlugin } from ".";
 import TextBaseConfig from "./text-advance/TextBaseConfig.vue";
-import translate from "@/hook/useTranslate";
+
 const t = translate("模板模块");
 </script>
 

@@ -1,16 +1,17 @@
-import { currentShape } from "@/data/bus/shapes";
 import { updateFile } from "@/api/service/utils";
+import { currentShape } from "@/data/bus/shapes";
 import { useUploadFile } from "@/utils/file";
 import { isMp4 } from "@/utils/reg";
 /* 点击上传文件 */
+// eslint-disable-next-line import/prefer-default-export
 export const uploadVideo = async () => {
-  var file = await useUploadFile();
+  const file = await useUploadFile();
   if (isMp4(file.name)) {
     try {
-      var result = await updateFile(file);
+      const result = await updateFile(file);
       currentShape.value.src = result.data.data;
     } catch (error) {
-      console.log("error==", error);
+      // console.log(error);
     }
   }
 };

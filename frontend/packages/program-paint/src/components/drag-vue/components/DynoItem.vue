@@ -1,7 +1,7 @@
 <template>
   <div
-    data-test="root"
     ref="root"
+    data-test="root"
     :style="style"
     :class="[
       {
@@ -9,9 +9,9 @@
         [classNameDragging]: dragging,
         [classNameDraggable]: draggable,
         [classNameResizing]: resizing,
-        [classNameResizable]: resizable,
+        [classNameResizable]: resizable
       },
-      className,
+      className
     ]"
     @mousedown="elementMouseDown"
     @touchstart="elementTouchDown"
@@ -33,26 +33,14 @@
     </div>
   </div>
 </template>
+
 <script lang="ts">
-import {
-  ref,
-  computed,
-  onMounted,
-  onBeforeUnmount,
-  watch,
-  reactive,
-  defineComponent,
-} from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch, reactive, defineComponent } from "vue";
 import events from "../utils/events";
 import useDrag from "../hooks/drag";
 import useTransform from "../hooks/transform";
 import useResize from "../hooks/resize";
-import {
-  addEvent,
-  removeEvent,
-  getBoundSize,
-  getParentSize,
-} from "../utils/dom";
+import { addEvent, removeEvent, getBoundSize, getParentSize } from "../utils/dom";
 import classProps from "./classProps";
 import transformProps from "./transformProps";
 
@@ -60,27 +48,17 @@ const userSelectNone = {
   userSelect: "none",
   MozUserSelect: "none",
   WebkitUserSelect: "none",
-  MsUserSelect: "none",
+  MsUserSelect: "none"
 };
 const userSelectAuto = {
   userSelect: "auto",
   MozUserSelect: "auto",
   WebkitUserSelect: "auto",
-  MsUserSelect: "auto",
+  MsUserSelect: "auto"
 };
 
 export default /* #__PURE__ */ defineComponent({
-  name: "dyno-item",
-  emits: [
-    "activated",
-    "touchstart",
-    "dragging",
-    "drag-stop",
-    "deactivated",
-    "resizing",
-    "resize-stop",
-    "onContextmenu",
-  ],
+  name: "DynoItem",
   props: {
     // custom class params
     ...classProps,
@@ -91,65 +69,65 @@ export default /* #__PURE__ */ defineComponent({
      */
     active: {
       type: Boolean,
-      default: false,
+      default: false
     },
     /**
      * Draggable state for the component.
      */
     draggable: {
       type: Boolean,
-      default: true,
+      default: true
     },
     /**
      * UserSelect state for the component.
      */
     disableUserSelect: {
       type: Boolean,
-      default: true,
+      default: true
     },
     /**
      * Keep the component ever active
      */
     preventDeactivation: {
       type: Boolean,
-      default: false,
+      default: false
     },
     /**
      * Enable native drag inside the component
      */
     enableNativeDrag: {
       type: Boolean,
-      default: false,
+      default: false
     },
     /**
      * Restrict size and movement to parent element
      */
     parent: {
       type: Boolean,
-      default: false,
+      default: false
     },
     /**
      * Enable or disable element resize
      */
     resizable: {
       type: Boolean,
-      default: true,
+      default: true
     },
     dragCancel: {
       type: String,
-      default: null,
+      default: null
     },
     dragHandle: {
       type: String,
-      default: null,
+      default: null
     },
     onResizeStart: {
       type: Function,
-      default: () => true,
+      default: () => true
     },
     onResize: {
       type: Function,
-      default: () => true,
+      default: () => true
     },
     scale: {
       type: [Number, Array],
@@ -159,15 +137,15 @@ export default /* #__PURE__ */ defineComponent({
           return val > 0;
         }
         return val.length === 2 && val[0] > 0 && val[1] > 0;
-      },
+      }
     },
     onDragStart: {
       type: Function,
-      default: () => true,
+      default: () => true
     },
     onDrag: {
       type: Function,
-      default: () => true,
+      default: () => true
     },
     handles: {
       type: Array,
@@ -175,26 +153,32 @@ export default /* #__PURE__ */ defineComponent({
       validator: (val: any) => {
         const s = new Set(["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"]);
         return new Set(val.filter((h: any) => s.has(h))).size === val.length;
-      },
+      }
     },
     grid: {
       type: Array,
-      default: () => [1, 1],
-    },
+      default: () => [1, 1]
+    }
   },
+  emits: [
+    "activated",
+    "touchstart",
+    "dragging",
+    "drag-stop",
+    "deactivated",
+    "resizing",
+    "resize-stop",
+    "onContextmenu"
+  ],
   setup(props, context) {
     // Check win and height
     // eslint-disable-next-line
     if (props.maxWidth && props.minWidth > props.maxWidth) {
-      console.warn(
-        "[warn]: Invalid prop: minWidth cannot be greater than maxWidth"
-      );
+      console.warn("[warn]: Invalid prop: minWidth cannot be greater than maxWidth");
     }
     // eslint-disable-next-line
     if (props.maxWidth && props.minHeight > props.maxHeight) {
-      console.warn(
-        "[warn]: Invalid prop: minHeight cannot be greater than maxHeight"
-      );
+      console.warn("[warn]: Invalid prop: minHeight cannot be greater than maxHeight");
     }
     const onContextmenu = () => {
       context.emit("onContextmenu");
@@ -208,14 +192,14 @@ export default /* #__PURE__ */ defineComponent({
         minTop: null,
         maxTop: null,
         minBottom: null,
-        maxBottom: null,
+        maxBottom: null
       },
       width: null,
       height: null,
       left: props.x,
       top: props.y,
       right: 0,
-      bottom: 0,
+      bottom: 0
     });
     const mouseClickPosition = ref({});
     const root: any = ref({});
@@ -238,7 +222,7 @@ export default /* #__PURE__ */ defineComponent({
         x: 0,
         y: 0,
         w: 0,
-        h: 0,
+        h: 0
       };
       domRect.bounds = {
         minLeft: null,
@@ -248,7 +232,7 @@ export default /* #__PURE__ */ defineComponent({
         minTop: null,
         maxTop: null,
         minBottom: null,
-        maxBottom: null,
+        maxBottom: null
       };
     };
     resetBoundsAndMouseState();
@@ -262,16 +246,10 @@ export default /* #__PURE__ */ defineComponent({
       enabled,
       parentHeight,
       parentWidth,
-      resetBoundsAndMouseState,
+      resetBoundsAndMouseState
     });
 
-    const {
-      handleResize,
-      handleDown,
-      handleTouchDown,
-      actualHandles,
-      resizing,
-    } = useResize({
+    const { handleResize, handleDown, handleTouchDown, actualHandles, resizing } = useResize({
       context,
       props,
       domRect,
@@ -281,6 +259,8 @@ export default /* #__PURE__ */ defineComponent({
       parentHeight,
       eventsFor,
       resetBoundsAndMouseState,
+      root: undefined,
+      enabled: undefined
     });
     /**
      * Enable transformations for props x,y and w,h
@@ -293,7 +273,7 @@ export default /* #__PURE__ */ defineComponent({
       aspectFactor,
       parentWidth,
       parentHeight,
-      content,
+      content
     });
     const deselect = (e: any) => {
       const { target } = e;
@@ -304,31 +284,21 @@ export default /* #__PURE__ */ defineComponent({
           context.emit("deactivated");
         }
         if (eventsFor.value) {
-          removeEvent(
-            document.documentElement,
-            eventsFor.value.move,
-            handleResize
-          );
+          removeEvent(document.documentElement, eventsFor.value.move, handleResize);
         }
       }
       resetBoundsAndMouseState();
     };
     const checkParentSize = () => {
       if (props.parent) {
-        [parentWidth.value, parentHeight.value] = getParentSize(
-          root.value,
-          props.parent
-        );
+        [parentWidth.value, parentHeight.value] = getParentSize(root.value, props.parent);
         domRect.right = parentWidth.value - domRect.width - domRect.left;
         domRect.bottom = parentHeight.value - domRect.height - domRect.top;
       }
     };
     onMounted(() => {
       setNativeDrag(props.enableNativeDrag);
-      [parentWidth.value, parentHeight.value] = getParentSize(
-        root.value,
-        props.parent
-      );
+      [parentWidth.value, parentHeight.value] = getParentSize(root.value, props.parent);
       [domRect.width, domRect.height] = getBoundSize(content.value.children);
       aspectFactor.value =
         (props.w !== "auto" ? props.w : domRect.width) /
@@ -345,7 +315,7 @@ export default /* #__PURE__ */ defineComponent({
       addEvent(window, "resize", checkParentSize);
     });
     const handleStyle = computed(() => ({
-      display: enabled.value ? "block" : "none",
+      display: enabled.value ? "block" : "none"
     }));
     const style: any = computed(() => ({
       transform: `translate(${domRect.left}px, ${domRect.top}px)`,
@@ -354,18 +324,14 @@ export default /* #__PURE__ */ defineComponent({
       height: `${domRect.height}px`,
       zIndex: props.z,
       position: "absolute",
-      ...(dragging.value && props.disableUserSelect
-        ? userSelectNone
-        : userSelectAuto),
+      ...(dragging.value && props.disableUserSelect ? userSelectNone : userSelectAuto)
     }));
     const contentStyle: any = computed(() => ({
       width: `${domRect.width}px`,
       height: `${domRect.height}px`,
       position: "absolute",
       // overflow: "auto",
-      ...(dragging.value && props.disableUserSelect
-        ? userSelectNone
-        : userSelectAuto),
+      ...(dragging.value && props.disableUserSelect ? userSelectNone : userSelectAuto)
     }));
     onBeforeUnmount(() => {
       removeEvent(document.documentElement, "mousedown", deselect);
@@ -425,8 +391,8 @@ export default /* #__PURE__ */ defineComponent({
       enabled,
       content,
       aspectFactor,
-      onContextmenu,
+      onContextmenu
     };
-  },
+  }
 });
 </script>

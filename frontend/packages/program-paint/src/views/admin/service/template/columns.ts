@@ -1,24 +1,38 @@
-import { TableColumnData, TableRowSelection } from "@arco-design/web-vue";
+import { TableColumnData } from "@arco-design/web-vue";
 
 export const columns: Array<TableColumnData> = [
   {
     title: "index",
     dataIndex: "index",
     slotName: "index",
-    width: 50,
+    width: 50
+  },
+  {
+    title: "id",
+    dataIndex: "templateId",
+    slotName: "templateId"
   },
   {
     title: "模板名称",
-    dataIndex: "templateName",
+    dataIndex: "templateName"
   },
   {
     title: "预览图",
     dataIndex: "imgSrc",
-    slotName: "imgSrc",
+    slotName: "imgSrc"
   },
   {
     title: "店名",
-    dataIndex: "storeName",
+    dataIndex: "storeName"
+  },
+  {
+    title: "主/副",
+    dataIndex: "major",
+    slotName: "major"
+  },
+  {
+    title: "是否共享",
+    dataIndex: "share"
   },
   // {
   //   title: "缩放",
@@ -34,10 +48,10 @@ export const columns: Array<TableColumnData> = [
       },
       multiple: false,
       triggerProps: {
-        showArrow: true,
-      },
+        showArrow: true
+      }
     },
-    width: 120,
+    width: 120
   },
   // {
   //   title: "宽",
@@ -54,9 +68,8 @@ export const columns: Array<TableColumnData> = [
   {
     title: "操作",
     dataIndex: "optional",
-    fixed: "right",
-    width: 200,
-  },
+    width: 280
+  }
 ];
 
 export const initColums = (): Array<any> => {
@@ -68,7 +81,7 @@ export const initColums = (): Array<any> => {
       align: "center",
       width: 100,
       slotName: item.dataIndex,
-      ...item,
+      ...item
     };
   });
 };

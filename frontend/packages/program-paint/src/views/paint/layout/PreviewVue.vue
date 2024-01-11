@@ -1,13 +1,13 @@
 <template>
   <div class="preview-container flex flex-s">
-    <div class="preview flex flex-col" v-draggable="true">
+    <div v-draggable="true" class="preview flex flex-col">
       <div data-drag class="flex justify-between align-center header px-16">
         <div class="text-bold">{{ t["预览"] }}</div>
-        <a-button size="mini" @click="showPreview = false" shape="circle">
+        <a-button @click="showPreview = false">
           <icon-close />
         </a-button>
       </div>
-      <div class=" h-100 flex">
+      <div class="h-100 flex">
         <div class="h-100 border-right">
           <goods-list></goods-list>
         </div>
@@ -18,10 +18,11 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import GoodsList from "@/views/paint/modules/preview/GoodsList.vue";
 import PreviewContent from "@/views/paint/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";
-import translate from "@/hook/useTranslate";
+
 const t = translate("模板模块");
 </script>
 

@@ -4,8 +4,9 @@
       <div class="frame-bg">
         <div class="frame-body flex flex-col h-100">
           <div class="main-content flex-1">
-            <div class="close">
-              <a-button size="small" status="danger" @click="onClose">
+            <div class="flex justify-between mb-16">
+              <div>{{ t["定时任务"] }}</div>
+              <a-button status="danger" @click="onClose">
                 <icon-close></icon-close>
               </a-button>
             </div>
@@ -18,8 +19,10 @@
 </template>
 
 <script setup lang="ts">
-
+import translate from "@/hook/useTranslate";
 import { currentStep } from "./step";
+
+const t = translate("定时任务");
 const emit = defineEmits(["onClose"]);
 
 const onClose = () => {
@@ -41,13 +44,13 @@ const onClose = () => {
     min-width: 1000px;
     height: 96%;
     background-color: white;
+    overflow-y: auto;
   }
 }
 
 .frame-bg {
-  padding: 40px;
+  padding: 16px;
   height: 100%;
-  background: var(--color-fill-2);
 }
 
 .main-content {
@@ -55,7 +58,6 @@ const onClose = () => {
   height: 100%;
 }
 .close {
-  position: absolute;
   top: 0;
   right: 0;
 }

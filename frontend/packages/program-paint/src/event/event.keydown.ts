@@ -1,23 +1,25 @@
+import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
+import { mediaPlugin } from "@/plugins/media";
+import { copyShape, pasteShape } from "@/store/events/shape.actions";
 import {
-  createText,
-  createQrcode,
   createBarcode,
   createImage,
-} from "./../store/events/shape.create";
-import { allowPaste, stageConfig } from "../data/bus/stage";
+  createQrcode,
+  createRect,
+  createText
+} from "@/store/events/shape.create";
+import { unredo } from "@/store/undo.redo";
 import {
   currentShape,
   mouseDirection,
+  multipleSelectMode,
   resetCurrentShape,
-  shapeList,
+  selectSet
 } from "../data/bus/shapes";
-import { copyShape, pasteShape } from "@/store/events/shape.actions";
-import { createRect } from "@/store/events/shape.create";
-import { unredo } from "@/store/undo.redo";
-import { mutipleSelectMode, selectSet } from "../data/bus/shapes";
-import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
-import { mediaPlugin } from "@/plugins/media";
-let altMap: any = {
+
+import { allowPaste, currentStage, stageConfig } from "../data/bus/stage";
+
+const altMap: any = {
   /* 渲染矩形 */
   1() {
     mediaPlugin.value = true;
@@ -39,12 +41,13 @@ let altMap: any = {
   },
   e() {
     dynamicShapeConfig.value = true;
+    // eslint-disable-next-line no-restricted-globals
     event?.preventDefault();
-  },
+  }
 };
 
 /* 带ctrl的快捷键 */
-let ctrlMap: any = {
+const ctrlMap: any = {
   /* 撤销 */
   z() {
     unredo.redo();
@@ -60,13 +63,13 @@ let ctrlMap: any = {
   },
   c() {
     copyShape();
-  },
+  }
 };
 /* 全局响应的快捷键 */
-let keyMap: any = {
+const keyMap: any = {
   Delete() {
     Array.from(selectSet.value).forEach((id) => {
-      shapeList.value = shapeList.value.filter((item) => {
+      currentStage.value.components = currentStage.value.components.filter((item) => {
         return item.id !== id;
       });
     });
@@ -77,48 +80,47 @@ let keyMap: any = {
   /* 向上移动 */
   ArrowUp() {
     if (currentShape.value.y <= 0) return;
-    currentShape.value.y--;
+    currentShape.value.y -= 1;
   },
   ArrowRight() {
-    if (currentShape.value.x + currentShape.value.w >= stageConfig.value.w)
-      return;
-    currentShape.value.x++;
+    if (currentShape.value.x + currentShape.value.w >= stageConfig.value.w) return;
+    currentShape.value.x += 1;
   },
   ArrowLeft() {
     if (currentShape.value.x <= 0) return;
-    currentShape.value.x--;
+    currentShape.value.x -= 1;
   },
   ArrowDown() {
-    if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h)
-      return;
-    currentShape.value.y++;
+    if (currentShape.value.y + currentShape.value.h >= stageConfig.value.h) return;
+    currentShape.value.y += 1;
   },
   /* 取消 */
   Escape() {
     selectSet.value.clear();
-  },
+  }
 };
 /**
  * 注释:全局快捷键
  *
  * */
 
-var keydown = (e: KeyboardEvent) => {
+const keydown = (e: KeyboardEvent) => {
   if (e.ctrlKey) {
     /* 多选模式 */
-    if (!mutipleSelectMode.value) {
-      mutipleSelectMode.value = !mutipleSelectMode.value;
+    if (!multipleSelectMode.value) {
+      multipleSelectMode.value = !multipleSelectMode.value;
     }
 
+    // eslint-disable-next-line no-unused-expressions
     !!ctrlMap[e.key] && ctrlMap[e.key]();
   }
   if (e.altKey) {
+    // eslint-disable-next-line no-unused-expressions
     !!altMap[e.key] && altMap[e.key]();
   }
   /* 直接响应的按键 */
-  if (!!keyMap[e.key]) {
-    if(allowPaste.value)
-    keyMap[e.key]();
+  if (keyMap[e.key]) {
+    if (allowPaste.value) keyMap[e.key]();
   }
   if (e.shiftKey && mouseDirection.value) {
     currentShape.value.axis = "y";
@@ -135,16 +137,13 @@ var keydown = (e: KeyboardEvent) => {
  * */
 const keyup = (e: KeyboardEvent) => {
   currentShape.value.lockAspectRatio = false;
-  /*ctrlKey键多选 */
-  if (!e.ctrlKey && mutipleSelectMode.value) {
+  /* ctrlKey键多选 */
+  if (!e.ctrlKey && multipleSelectMode.value) {
     /* 多选模式 */
-    mutipleSelectMode.value = false;
+    multipleSelectMode.value = false;
   }
   currentShape.value.axis = "both";
-  if (
-    currentShape.value.type === "qrcode" ||
-    currentShape.value.type === "d-qrcode"
-  ) {
+  if (currentShape.value.type === "qrcode" || currentShape.value.type === "d-qrcode") {
     currentShape.value.lockAspectRatio = true;
   }
 };

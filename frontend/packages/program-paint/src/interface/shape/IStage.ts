@@ -1,44 +1,36 @@
 /**
+import { IShapeProps } from '@/interface/shape/IShape';
  * 注释: 价签属性
  *
  * */
 /* 设备属性颜色 */
+
+// eslint-disable-next-line import/no-cycle
+import { IShapeProps } from "./IShape";
+
+// eslint-disable-next-line no-shadow
 export enum IDeviceColor {
-  BW = "黑白",
-  BWR = "黑白红",
-  WR = "白红",
+  BW = "0",
+  BWR = "1",
+  BWY = "2"
 }
 /* 颜色合集 */
+// eslint-disable-next-line no-shadow
 export enum IColor {
   WHITE = "white",
   BLACK = "black",
   RED = "red",
-  TRASNPARENT = "transparent",
-}
-/* 所有能创建的类型的集合 */
-export enum IType {
-  RECT = "rect",
-  TEXT = "text",
-  SVG = "svg",
-  CANVAS = "canvas",
-  QRCODE = "qrcode",
-  BARCODE = "barcode",
-  DTEXT = "d-text",
-  DQRCODE = "d-qrcode",
-  DBARCODE = "d-barcode",
-  DIMAGE = "d-image",
-  NULL = "",
-  IMAGE = "image",
-  VIDEO = "video",
+  TRASNPARENT = "transparent"
 }
 
+// eslint-disable-next-line no-shadow
 export enum IBorderStyle {
   DASHED = "dashed",
   DOTTED = "dotted",
   DOUBLE = "double",
   GROOVE = "groove",
   OUTSET = "outset",
-  SOLID = "solid",
+  SOLID = "solid"
 }
 export interface IStage {
   /* 价签的宽度 */
@@ -80,4 +72,18 @@ export interface IStage {
   type: 0 | 1;
   /* 是否显示虚线 */
   showOutline: boolean;
+  /* 版本号 */
+  version: string;
+  /*
+    0:不分屏
+    1:左右分屏
+    2:上下分屏
+  */
+  split: "0" | "1" | "2";
+  /* 子模板 */
+  subs: IStage[];
+  /* 组件列表 */
+  components: IShapeProps[];
+  /* 别名 */
+  alias?: "a" | "b";
 }

@@ -1,73 +1,71 @@
 import translate from "@/hook/useTranslate";
 import { computed, ref } from "vue";
+
 const tc = translate("公共模块");
 const t = translate("模板模块");
 /* 颜色列表 */
-export const colorList = computed(() => {
-  return [
-    {
-      title: tc.value["白色"],
-      value: "white",
-    },
-    {
-      title: tc.value["黑色"],
-      value: "black",
-    },
-    {
-      title: tc.value["红色"],
-      value: "red",
-    },
-    {
-      title: tc.value["透明"],
-      value: "transparent",
-    },
-  ];
-});
+export const colorList = [
+  {
+    label: tc.value["白色"],
+    value: "white"
+  },
+  {
+    label: tc.value["黑色"],
+    value: "black"
+  },
+  {
+    label: tc.value["红色"],
+    value: "red"
+  },
+  {
+    label: tc.value["透明"],
+    value: "transparent"
+  }
+];
 /* 闪灯颜色列表 */
 export const lightColor = computed(() => {
   return [
     {
       title: tc.value["红色"],
-      value: "1",
+      value: "1"
     },
     {
       title: tc.value["绿色"],
-      value: "2",
+      value: "2"
     },
     {
       title: tc.value["蓝色"],
-      value: "3",
-    },
+      value: "3"
+    }
   ];
 });
+
 /* 设备颜色列表 */
-export const deviceColorList = computed(() => {
-  return [
-    {
-      title: tc.value["黑白"],
-      value: "黑白",
-    },
-    {
-      title: tc.value["黑白红"],
-      value: "黑白红",
-    },
-    {
-      title: tc.value["黑白黄"],
-      value: "黑白黄",
-    },
-  ];
-});
+export const deviceColorList = [
+  {
+    label: tc.value["黑白"],
+    value: "0"
+  },
+  {
+    label: tc.value["黑白红"],
+    value: "1"
+  },
+  {
+    label: tc.value["黑白黄"],
+    value: "2"
+  }
+];
 
 /* 字体列表 */
 export const fontFamilyList = ref([
   {
     title: "Microsoft Yahei",
-    value: "Microsoft Yahei",
+    value: "Microsoft Yahei"
   },
   {
     title: "zfull",
-    value: "zfull",
-  },
+    value: "zfull"
+  }
 ]);
 
 /**
@@ -81,11 +79,11 @@ export const decorationList = ref([
   // },
   {
     title: t.value["删除线"],
-    value: "line-through",
+    value: "line-through"
   },
   {
     title: t.value["下划线"],
-    value: "underline",
+    value: "underline"
   },
   // {
   //     title: "波浪线",
@@ -93,8 +91,8 @@ export const decorationList = ref([
   // },
   {
     title: t.value["默认"],
-    value: "none",
-  },
+    value: "none"
+  }
 ]);
 /**
  * 注释:字体样式
@@ -103,12 +101,12 @@ export const decorationList = ref([
 export const fontStyleList = ref([
   {
     title: t.value["倾斜"],
-    value: "italic",
+    value: "italic"
   },
   {
     title: t.value["普通"],
-    value: "normal",
-  },
+    value: "normal"
+  }
 ]);
 
 /**
@@ -119,104 +117,113 @@ export const fontStyleList = ref([
 export const positionMap = ref([
   {
     title: "左上",
-    value: "flex-q",
+    value: "flex-q"
   },
   {
     title: "上中",
-    value: "flex-w",
+    value: "flex-w"
   },
   {
     title: "右上",
-    value: "flex-e",
+    value: "flex-e"
   },
   {
     title: "中左",
-    value: "flex-a",
+    value: "flex-a"
   },
   {
     title: "中",
-    value: "flex-s",
+    value: "flex-s"
   },
   {
     title: "中右",
-    value: "flex-d",
+    value: "flex-d"
   },
   {
     title: "下左",
-    value: "flex-z",
+    value: "flex-z"
   },
   {
     title: "下中",
-    value: "flex-x",
+    value: "flex-x"
   },
   {
     title: "下右",
-    value: "flex-c",
-  },
-]);
-
-export const smartDevice = ref([
-  {
-    title: "手机",
-    value: "手机",
-    width: 414,
-    height: 710,
-    scale: 1,
-  },
-  {
-    title: "笔记本",
-    value: "笔记本",
-    width: 1220,
-    height: 710,
-    scale: 0.75,
-  },
-  {
-    title: "台式电脑",
-    value: "台式电脑",
-    width: 1920,
-    height: 976,
-    scale: 0.3,
-  },
+    value: "flex-c"
+  }
 ]);
 
 export const verticalAlignList = ref([
   {
     title: "基线",
-    value: "baseline",
+    value: "baseline"
   },
   {
     title: "底线",
-    value: "bottom",
+    value: "bottom"
   },
   {
     title: "居中",
-    value: "middle",
+    value: "middle"
   },
   {
     title: "文本顶部",
-    value: "sub",
+    value: "sub"
   },
   {
     title: "文本底部",
-    value: "text-bottom",
+    value: "text-bottom"
   },
   {
     title: "顶部",
-    value: "top",
-  },
+    value: "top"
+  }
 ]);
 
 export const whiteSpaceList = ref([
   {
     title: t.value["普通"],
-    value: "normal",
+    value: "normal"
   },
   {
     title: t.value["不换行"],
-    value: "nowrap",
+    value: "nowrap"
   },
   {
     title: t.value["原始格式"],
-    value: "pre",
-  },
+    value: "pre"
+  }
 ]);
+export const scopeOptions = [
+  {
+    label: tc.value["本门店"],
+    value: "0"
+  },
+  {
+    label: tc.value["子门店"],
+    value: "1"
+  },
+  {
+    label: tc.value["本门店和子门店"],
+    value: "2"
+  },
+  {
+    label: tc.value["所有"],
+    value: "3"
+  }
+];
+/* 是否 */
+export const isList = ref([
+  {
+    label: tc.value["是"],
+    value: "1"
+  },
+  {
+    label: tc.value["否"],
+    value: "0"
+  }
+]);
+export const aliasOptions: any = {
+  a: "分屏A",
+  b: "分屏B"
+};

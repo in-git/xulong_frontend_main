@@ -1,9 +1,5 @@
 <template>
-  <div
-    class="user-setting p-16 h-100 flex flex-col gr-6"
-    v-if="showUserModal"
-    v-draggable="true"
-  >
+  <div v-if="showUserModal" v-draggable="true" class="user-setting p-16 h-100 flex flex-col gr-6">
     <div class="flex justify-between align-center" data-drag>
       <div>{{ t["个人中心"] }}</div>
       <div class="close-button px-12" @click="showUserModal = false">
@@ -13,10 +9,10 @@
     <div class="flex-1 flex">
       <div class="x-tabs flex-col flex gr-4">
         <div
-          class="tab-item"
-          :class="{ active: current.index === item.index }"
           v-for="item in tabs"
           :key="item.index"
+          class="tab-item"
+          :class="{ active: current.index === item.index }"
           @click="selectTab(item)"
         >
           <component :is="item.icon" class="mr-12"></component>
@@ -47,7 +43,7 @@ type Tab = {
 const current = ref<Tab>({
   index: 0,
   component: markRaw(BaseSetting),
-  text: t.value["基础配置"],
+  text: t.value["基础配置"]
 });
 
 const tabs = [
@@ -55,22 +51,21 @@ const tabs = [
     text: t.value["基础配置"],
     index: 0,
     component: markRaw(BaseSetting),
-    icon: markRaw(IconUser),
+    icon: markRaw(IconUser)
   },
   {
     text: t.value["密码配置"],
     index: 1,
     component: markRaw(Password),
-    icon: markRaw(IconLock),
+    icon: markRaw(IconLock)
   },
   {
     text: t.value["网页配置"],
     index: 3,
     component: markRaw(PageSetting),
-    icon: markRaw(IconGoogle),
-  },
+    icon: markRaw(IconGoogle)
+  }
 ];
-
 
 const selectTab = (item: Tab) => {
   current.value = item;
