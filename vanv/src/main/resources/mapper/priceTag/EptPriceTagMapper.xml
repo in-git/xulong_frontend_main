@@ -68,7 +68,7 @@
                                     </foreach>
                                 </if>
                                 <if test="ew.mType.contains('5'.toString())">
-                                    or JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY
+                                    or JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY
                                     <foreach item="item" index="index" collection="ew.params.products" open="("
                                              separator=","
                                              close=")">

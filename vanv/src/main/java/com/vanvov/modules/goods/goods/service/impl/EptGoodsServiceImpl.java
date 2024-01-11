@@ -86,7 +86,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptPriceTag::getGoodsId, EptPriceTag::getRef, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs)
                     // JSON交集
-                    .or().apply("JSON_OVERLAPS(`ref`->>'$[*].value',JSON_ARRAY(" + longs.stream().map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+                    .or().apply("JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + longs.stream().map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
             List<EptPriceTag> priceTags = SpringUtils.getBean(EptPriceTagMapper.class).selectList(wrapper);
             if (priceTags != null && !priceTags.isEmpty()) {
