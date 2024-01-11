@@ -21,6 +21,10 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RouterVo {
     /**
+     * 菜单ID
+     */
+    private Long id;
+    /**
      * 路由名字
      */
     private String name;
@@ -61,6 +65,7 @@ public class RouterVo {
     private List<RouterVo> children;
 
     public RouterVo(SysMenuVo node) {
+        this.id = node.getMenuId();
         this.hidden = "1".equals(node.getVisible());
         this.name = getRouteName(node);
         this.path = getRouterPath(node);

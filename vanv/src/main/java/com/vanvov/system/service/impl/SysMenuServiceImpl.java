@@ -164,7 +164,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     @Override
     public List<RouterVo> buildMenuRouter(List<SysMenuVo> menus) {
         return menus.stream().filter(t -> t.getParentId() == null || t.getParentId() == 0).map(t -> menuFunc(menus, t, RouterVo::new, (v1, v2) -> {
-            RouterVo router = new RouterVo();
+            RouterVo router = new RouterVo(t);
             router.setChildren(v2);
             return router;
         })).collect(Collectors.toList());
