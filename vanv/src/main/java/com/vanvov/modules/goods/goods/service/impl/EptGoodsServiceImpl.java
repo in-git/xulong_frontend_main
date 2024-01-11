@@ -48,7 +48,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.validation.constraints.NotNull;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -266,6 +268,21 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     /**
+     * 防止价格越界
+     */
+    private boolean digits(@NotNull EptGoodsVo t) {
+        // 价格限制
+        Pattern pattern = Pattern.compile("^\\d{1,6}(\\.\\d{1,2})?$");
+        if (t.getRetailPrice() == null || !pattern.matcher(t.getRetailPrice().toString()).matches()) {
+            return true;
+        }
+        if (t.getMemberPrice() != null && !pattern.matcher(t.getMemberPrice().toString()).matches()) {
+            return true;
+        }
+        return t.getSalePrice() != null && !pattern.matcher(t.getSalePrice().toString()).matches();
+    }
+
+    /**
      * @param bytes 表格数据
      */
     @Override
@@ -321,6 +338,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         int count = 0;
         List<Long> products = new ArrayList<>();
         List<String> failList = new ArrayList<>();
+        List<String> priceList = new ArrayList<>();
         List<String> failExpands = new ArrayList<>();
 
         for (EptGoodsVo t : list) {
@@ -344,6 +362,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                     failList.add(t.getGoodsName());
                 } else if (StrUtils.isNotBlank(t.getBarCode())) {
                     failList.add(t.getBarCode());
+                }
+                continue;
+            }
+
+            // 校验价格长度
+            if (digits(t)) {
+                if (StrUtils.isNotBlank(t.getGoodsName())) {
+                    priceList.add(t.getGoodsName());
+                } else if (StrUtils.isNotBlank(t.getBarCode())) {
+                    priceList.add(t.getBarCode());
                 }
                 continue;
             }
@@ -387,10 +415,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         String message = "[NONE]";
         if (!failList.isEmpty()) {
-            message = MessageUtils.message("goods.batch.fail", String.join("、"));
+            message = MessageUtils.message(locale, "goods.batch.fail", String.join("、"));
         }
+
+        if (!priceList.isEmpty()) {
+            String string = MessageUtils.message(locale, "goods.input.price") + ":" + String.join("、", priceList);
+            message = message.equals("[NONE]") ? string : (message + string);
+        }
+
         if (!failExpands.isEmpty()) {
-            String tm = MessageUtils.message("goods.batch.expand.fail", String.join("、", failExpands));
+            String tm = MessageUtils.message(locale, "goods.batch.expand.fail", String.join("、", failExpands));
             message = message.equals("[NONE]") ? tm : (message + tm);
         }
         // 下发
@@ -434,6 +468,12 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 strings.add(MessageUtils.message(locale, "goods.saas.barcode.exist", t.getGoodsName()));
                 continue;
             }
+            // 校验价格长度
+            if (digits(t)) {
+                strings.add(MessageUtils.message(locale, "goods.input.price"));
+                continue;
+            }
+
             EptGoods eptGoods = CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
             eptGoods.setDeptId(vo.getDeptId());
 
@@ -495,8 +535,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         List<Long> invalid = new ArrayList<>();
         List<Long> failed = new ArrayList<>();
-        List<EptGoodsVo> success = new ArrayList<>();
+        List<Long> price = new ArrayList<>();
 
+        List<EptGoodsVo> success = new ArrayList<>();
         // 查询已经存在的数据
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
         for (EptGoodsVo t : list) {
@@ -504,7 +545,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 invalid.add(t.getGoodsId());
                 continue;
             }
-
+            if (digits(t)) {
+                price.add(t.getGoodsId());
+                continue;
+            }
             LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
             updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
 
@@ -517,17 +561,23 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects);
 
+        Locale locale = tokenService.getBrowseLocale();
         // 错误消息
         List<String> message = new ArrayList<>();
         // 无效商品ID
         if (!invalid.isEmpty()) {
-            String string = MessageUtils.message("goods.saas.invalid.id");
+            String string = MessageUtils.message(locale, "goods.saas.invalid.id");
             message.add(string + ":" + invalid.stream().map(t -> "" + t).collect(Collectors.joining("、")));
         }
         // 更新失败商品ID
         if (!failed.isEmpty()) {
-            String string = MessageUtils.message("goods.saas.price.error");
+            String string = MessageUtils.message(locale, "goods.saas.price.error");
             message.add(string + ":" + failed.stream().map(t -> "" + t).collect(Collectors.joining("、")));
+        }
+        // 商品价格超出范围
+        if (!price.isEmpty()) {
+            String string = MessageUtils.message(locale, "goods.input.price");
+            message.add(string + ":" + price.stream().map(t -> "" + t).collect(Collectors.joining("、")));
         }
         // 无错误
         if (message.isEmpty()) {

@@ -39,7 +39,7 @@ public class EptProperties {
 
     @Deprecated
     public Boolean isIncludeDecimal() {
-        return includeDecimal != null && includeDecimal;
+        return includeDecimal == null || includeDecimal;
     }
 
     @Deprecated
