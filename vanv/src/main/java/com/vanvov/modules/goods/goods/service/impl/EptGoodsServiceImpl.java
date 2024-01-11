@@ -579,10 +579,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             String string = MessageUtils.message(locale, "goods.input.price");
             message.add(string + ":" + price.stream().map(t -> "" + t).collect(Collectors.joining("、")));
         }
-        // 无错误
-        if (message.isEmpty()) {
-            message.add("NONE");
-        }
         res.put("msg", message);
         res.put("suc", success);
         return res;
