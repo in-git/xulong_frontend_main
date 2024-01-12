@@ -32,6 +32,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.time.LocalDate;
@@ -182,6 +183,11 @@ public class HomeServiceImpl implements HomeService {
         List<Map<String, String>> mLang = new ArrayList<>();
         // 字节数据
         byte[] bytes = in.readAllBytes();
+        // 备份翻译文件
+        File file = new File(VanvConfig.getDownloadPath() + "/NEW_LANGUAGE_FILE.xlsx");
+        if (file.exists() && file.isFile()) {
+            org.apache.commons.io.FileUtils.copyFile(file, new File(VanvConfig.getDownloadPath() + "/BACKUP_LANGUAGE_FILE.xlsx"));
+        }
         // 存储翻译文件
         FileUtils.writeFile(VanvConfig.getDownloadPath(), "NEW_LANGUAGE_FILE", "xlsx", bytes);
         String preURL = VanvConfig.getHttpPre();

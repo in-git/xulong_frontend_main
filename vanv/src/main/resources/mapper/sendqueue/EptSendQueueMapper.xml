@@ -42,14 +42,13 @@
         from ept_send_queue
         <where>
             <if test="ew.tagCode != null  and ew.tagCode != ''">
-                and substring(tag_code,instr(tag_code,#{ew.tagCode})) = #{ew.tagCode}
+                and tag_code like concat('%',#{ew.tagCode})
             </if>
             <if test="ew.goodsName != null  and ew.goodsName != ''">
                 and instr(goods_name,#{ew.goodsName}) > 0
             </if>
             <if test="ew.keyword != null and ew.keyword !=''">
-                and (substring(tag_code,instr(tag_code,#{ew.keyword})) = #{ew.keyword} or
-                instr(goods_name,#{ew.keyword}) > 0)
+                and (tag_code like concat('%',#{ew.keyword}) or instr(goods_name,#{ew.keyword}) > 0)
             </if>
             <if test="ew.goodsId != null ">
                 and goods_id = #{ew.goodsId}

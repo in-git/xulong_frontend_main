@@ -89,7 +89,7 @@
                                 where instr(station_name,#{ew.keyword}) > 0)
                             </if>
                             <if test="ew.mType.contains('3'.toString())">
-                                or substring(tag_code,instr(tag_code,#{ew.keyword})) = #{ew.keyword}
+                                or tag_code like concat('%',#{ew.keyword})
                             </if>
                             <if test="ew.mType.contains('4'.toString())">
                                 or instr(location,#{ew.keyword}) > 0
@@ -99,12 +99,12 @@
                         )
                     </when>
                     <otherwise>
-                        and substring(tag_code,instr(tag_code,#{ew.keyword})) = #{ew.keyword}
+                        and tag_code like concat('%',#{ew.keyword})
                     </otherwise>
                 </choose>
             </if>
             <if test="ew.tagCode != null  and ew.tagCode != ''">
-                and substring(tag_code,instr(tag_code,#{ew.tagCode})) = #{ew.tagCode}
+                and tag_code like concat('%',#{ew.tagCode})
             </if>
             <if test="ew.location !=null and ew.location != ''">
                 and instr(location,#{ew.location}) > 0
