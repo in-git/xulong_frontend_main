@@ -20,11 +20,9 @@ pinia.use(piniaPluginPersistedstate);
 app.use(router);
 app.use(plugins);
 app.use(directives);
-// @ts-ignore
 
 app.use(ArcoVue);
 app.use(pinia);
-// @ts-ignore
 app.use(ArcoVueIcon);
 
 app.mount("#app");

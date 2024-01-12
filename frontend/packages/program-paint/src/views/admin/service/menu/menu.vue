@@ -85,7 +85,24 @@
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
         <a-form-item field="icon" :label="t['图标']">
-          <a-input v-model="formData.icon"></a-input>
+          <a-popover trigger="click" position="bottom" :arrow-style="{ display: 'none' }">
+            <a-input v-model="formData.icon"></a-input>
+            <template #content>
+              <div class="select-icon">
+                <a-grid :cols="12" :row-gap="8">
+                  <a-grid-item
+                    v-for="(item, key) in Object.keys(ArcoVueIcon)"
+                    :key="key"
+                    @click="selectIcon(item)"
+                  >
+                    <div class="icon-item flex flex-s">
+                      <component :is="item"></component>
+                    </div>
+                  </a-grid-item>
+                </a-grid>
+              </div>
+            </template>
+          </a-popover>
         </a-form-item>
         <a-form-item field="menuType" label="菜单类型">
           <a-input v-model="formData.menuType"></a-input>
@@ -111,6 +128,7 @@ import { listMenu } from "@/api/service/system/menu";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
@@ -125,8 +143,13 @@ const td = translate("菜单");
 const treeData = ref();
 const expandedKeys = ref([]);
 
+const selectIcon = (item: any) => {
+  console.log(item);
+  formData.value.icon = item;
+};
 const root = ref();
 const loading = ref(true);
+console.log(ArcoVueIcon);
 
 // treeselect().then((res) => {
 //   console.log(res);
@@ -202,3 +225,20 @@ const save = async () => {
   showForm.value = false;
 };
 </script>
+
+<style scoped lang="scss">
+.select-icon {
+  width: 500px;
+  height: 300px;
+  overflow-y: auto;
+  .icon-item {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    &:hover {
+      cursor: pointer;
+      background: #eee;
+    }
+  }
+}
+</style>

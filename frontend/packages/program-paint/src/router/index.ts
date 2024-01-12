@@ -1,7 +1,7 @@
 import { getToken } from "@/store/modules/user/utils";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
-const routes: Array<RouteRecordRaw> = [
+export const routes: Array<RouteRecordRaw> = [
   {
     path: "/paint",
     name: "paint",

@@ -5,17 +5,26 @@
     </div>
     <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
       <template v-for="item in menuList" :key="item.id">
-        <a-menu-item
-          v-if="item.children.length === 1"
-          :key="`${item.component}`"
-          :title="item.children[0].meta.title"
-        >
-          {{ item.children[0].meta.title }}
-        </a-menu-item>
+        <template v-if="!item.meta">
+          <a-menu-item v-show="!item.hidden" :key="`${item.children[0].path}`">
+            <template #icon>
+              <component
+                :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
+              ></component>
+            </template>
+            {{ item.children[0].meta.title }}
+          </a-menu-item>
+        </template>
 
-        <a-sub-menu v-else :key="item.component" :title="item.meta.title">
+        <a-sub-menu v-else-if="!item.hidden" :key="item.id" :title="item.meta.title">
+          <template #icon>
+            <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
+          </template>
           <a-menu-item v-for="v in item.children" :key="`${v.component}`">
-            {{ v.meta?.title }}
+            <template #icon>
+              <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
+            </template>
+            {{ v.meta.title }}
           </a-menu-item>
         </a-sub-menu>
       </template>
@@ -25,13 +34,20 @@
 
 <script setup lang="ts">
 import { getRouters } from "@/api/service/system/menu";
-import { navItem } from "@/api/service/system/types";
 import translate from "@/hook/useTranslate";
+import { routes } from "@/router";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { pageSetting } from "./bus";
 import iconMap from "./icons";
 import logo from "./logo";
+
+function convertToCamelCase(input: string): string {
+  return input
+    .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
+    .replace(/^[a-z]/, (match) => match.toUpperCase());
+}
 
 interface Meta {
   title: string;
@@ -69,13 +85,15 @@ onMounted(() => {
   });
 });
 
-const onClickMenuItem = async (item: navItem) => {
-  console.log(item);
-
+const onClickMenuItem = async (item: string) => {
   // currentNavigation.value = item;
-  // router.push({
-  //   path: `/${item.component}/`
-  // });
+  routes[1].children?.forEach((e) => {
+    if (e.name === item) {
+      router.push({
+        path: `/${item}/`
+      });
+    }
+  });
 };
 
 const getPath = (item: any) => {
