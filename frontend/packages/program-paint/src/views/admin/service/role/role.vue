@@ -54,7 +54,7 @@ import { getResult } from "@/utils/form";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
-import { formModal, resetForm, treeData } from "./form";
+import { formModal, resetForm } from "./form";
 import Modal from "./modal/Modal.vue";
 
 const showModal = ref(false);
@@ -123,21 +123,9 @@ onMounted(() => {
  * */
 const editRole = async (role: any) => {
   formModal.value = { ...role };
-  formModal.value.menuIds = new Set();
   const { data } = await roleMenuTreeselect(role.roleId);
-  data.checkedKeys.forEach((v: string) => {
-    formModal.value.menuIds.add(v);
-  });
+
+  formModal.value.menuIds = data.checkedKeys;
   showModal.value = true;
-  treeData.value = treeData.value.map((e) => {
-    e.selected = formModal.value.menuIds.has(e.key);
-    if (e.children) {
-      e.children = e.children.map((v) => {
-        v.selected = formModal.value.menuIds.has(v.key);
-        return v;
-      });
-    }
-    return e;
-  });
 };
 </script>

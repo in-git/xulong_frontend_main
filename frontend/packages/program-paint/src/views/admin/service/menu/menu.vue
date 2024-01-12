@@ -144,12 +144,10 @@ const treeData = ref();
 const expandedKeys = ref([]);
 
 const selectIcon = (item: any) => {
-  console.log(item);
   formData.value.icon = item;
 };
 const root = ref();
 const loading = ref(true);
-console.log(ArcoVueIcon);
 
 // treeselect().then((res) => {
 //   console.log(res);

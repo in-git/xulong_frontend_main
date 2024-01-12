@@ -1,8 +1,8 @@
 .modal {
   position: fixed;
-  width: 1100px;
+  width: 800px;
   height: 700px;
-  left: calc(50% - 500px);
+  left: calc(50% - 400px);
   top: calc(50% - 350px);
   background-color: white;
   box-shadow: 0 0 25px #80808046;
@@ -19,7 +19,6 @@
     width: 260px;
   }
   .roles {
-    background-color: #f5f2f3;
     overflow-y: auto;
     height: 640px;
   }

@@ -22,7 +22,7 @@ const obj = {
   remark: "",
   params: {},
   flag: false,
-  menuIds: new Set(),
+  menuIds: [],
   deptIds: null,
   admin: true,
   roleId: ""
@@ -37,7 +37,7 @@ export const resetForm = () => {
   formModal.value = {
     ...obj
   };
-  formModal.value.menuIds = new Set();
+  formModal.value.menuIds = [];
   treeData.value.forEach((e) => {
     e.selected = false;
     e.children.forEach((v) => {

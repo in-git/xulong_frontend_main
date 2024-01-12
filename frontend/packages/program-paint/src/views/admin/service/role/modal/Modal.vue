@@ -10,29 +10,23 @@
     </div>
     <div class="flex-1 flex gc-8 px-12">
       <div class="flex-1 roles flex flex-col gr-12 pt-8">
-        <div v-for="(item, key) in treeList" :key="key" class="flex px-12 gc-6">
-          <div class="module flex align-center">
-            <label :for="item.key" class="flex gc-2 align-center">
-              <a-tooltip :content="item.title">
-                <div>{{ item.title }}</div>
-              </a-tooltip>
-              <input
-                :id="item.key"
-                v-model="item.selected"
-                type="checkbox"
-                @change="selectParent(item)"
-              />
-            </label>
-          </div>
-          <ul v-if="item.children" class="actions flex-1 gc-2">
-            <li v-for="(m, n) in item.children" :key="n">
-              <label :for="m.key" class="flex gc-2 align-center">
-                <span>{{ m.title }}</span>
-                <input :id="m.key" v-model="m.selected" type="checkbox" @change="selectChild(m)" />
-              </label>
-            </li>
-          </ul>
-        </div>
+        <a-row>
+          <a-col>
+            <div>
+              <a-checkbox v-model="checkStrictly">父子关联</a-checkbox>
+            </div>
+            <a-tree
+              v-model:expanded-keys="expandedKeys"
+              v-model:checked-keys="formModal.menuIds"
+              v-model:half-checked-keys="halfCheckedKeys"
+              block-node
+              :data="treeData"
+              :check-strictly="!checkStrictly"
+              checkable
+              checked-strategy="all"
+            ></a-tree>
+          </a-col>
+        </a-row>
       </div>
       <div class="base-info">
         <a-card class="w-100" :bordered="false" :title="t['基本信息']">
@@ -85,58 +79,21 @@ import { listMenu } from "@/api/service/system/menu";
 import { addRole, updateRole } from "@/api/service/user/roles";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { computed, onMounted } from "vue";
-import { Tree, formModal, resetForm, treeData } from "../form";
+import { onMounted, ref } from "vue";
+import { formModal, resetForm, treeData } from "../form";
 
 const t = translate("角色管理");
 const tc = translate("公共模块");
 const td = translate("菜单");
+const checkStrictly = ref(false);
+const expandedKeys = ref<[]>([]);
 
+const halfCheckedKeys = ref([]);
 const emit = defineEmits(["update:show", "refresh"]);
 const props = defineProps<{
   show: boolean;
 }>();
 
-const selectParent = (item: Tree) => {
-  const isExist = formModal.value.menuIds.has(item.key);
-
-  if (!isExist) {
-    formModal.value.menuIds.add(item.key);
-    if (item.children) {
-      item.children.forEach((m) => {
-        formModal.value.menuIds.add(m.key);
-        m.selected = true;
-      });
-    }
-  } else {
-    formModal.value.menuIds.delete(item.key);
-    if (item.children) {
-      item.children.forEach((m) => {
-        formModal.value.menuIds.delete(m.key);
-        m.selected = false;
-      });
-    }
-  }
-};
-const selectChild = (item: Tree) => {
-  const isExist = formModal.value.menuIds.has(item.key);
-  if (isExist) {
-    formModal.value.menuIds.delete(item.key);
-    item.children.forEach((v) => {
-      if (v.key === item.key) {
-        v.selected = false;
-      }
-    });
-  } else {
-    formModal.value.menuIds.add(item.key);
-
-    item.children.forEach((v) => {
-      if (v.key === item.key) {
-        v.selected = true;
-      }
-    });
-  }
-};
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
   // eslint-disable-next-line no-restricted-syntax
@@ -148,7 +105,7 @@ function buildTree(data: Array<any>, parentId = "0"): any[] {
       }
       result.push({
         key: item.menuId,
-        title: td.value[item.menuName],
+        title: td.value[item.menuName] || item.menuName,
         children: item.children || [],
         selected: false
       });
@@ -168,12 +125,15 @@ const save = async (validate: any) => {
   if (!validate.errors) {
     formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
     let result;
+    formModal.value.menuIds = formModal.value.menuIds.concat(halfCheckedKeys.value);
+    console.log(halfCheckedKeys.value);
     if (formModal.value.roleId) {
       result = await updateRole(formModal.value);
     } else {
       /* 新增 */
       result = await addRole(formModal.value);
     }
+
     getResult(result, null, formModal.value);
     resetForm();
     close();
@@ -183,10 +143,6 @@ const save = async (validate: any) => {
 
 onMounted(() => {
   getMenuList();
-});
-
-const treeList = computed(() => {
-  return treeData.value;
 });
 </script>
 
