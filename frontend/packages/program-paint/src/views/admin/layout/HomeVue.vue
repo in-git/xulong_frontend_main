@@ -1,11 +1,6 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout-sider
-      v-show="collapsed"
-      :collapsible="false"
-      :width="280"
-      style="max-width: 600px; min-width: 150px"
-    >
+    <a-layout-sider :collapsed="collapsed" :width="280">
       <SidebarVue />
       <!-- trigger -->
       <template #trigger="{ collapsed }">
@@ -57,15 +52,14 @@ import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
-import { onMounted, ref } from "vue";
+import { onMounted } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
 import SidebarVue from "./SidebarVue.vue";
-import { pageSetting } from "./bus";
+import { collapsed, pageSetting } from "./bus";
 import HeaderRight from "./components/HeaderRight.vue";
 import UserSetting from "./user-setting/UserSetting.vue";
 
 const t = translate("菜单");
-const collapsed = ref(true);
 
 /**
  * 注释: 初始化语言
@@ -117,7 +111,7 @@ onMounted(async () => {
 .main-layout :deep(.arco-layout-header) {
   height: 64px;
   line-height: 64px;
-  background: var(--color-bg-3);
+  background: var(--color-neutral-2);
 }
 .main-layout :deep(.arco-layout-footer) {
   height: 48px;
@@ -128,7 +122,7 @@ onMounted(async () => {
 .main-layout :deep(.arco-layout-content) {
   font-weight: 400;
   font-size: 14px;
-  background: var(--color-neutral-2);
+  background: var(--color-neutral-1);
   padding: 8px;
 }
 </style>

@@ -35,9 +35,12 @@
         </template>
         <template #actions="{ record }">
           <div class="flex gc-4 justify-center">
-            <a-link @click="editMenu(record)">
+            <a-button class="p-8" type="text" @click="createNewMenu(record)">
+              <IconPlus></IconPlus>
+            </a-button>
+            <a-button class="p-8" type="text" @click="editMenu(record)">
               <IconEdit />
-            </a-link>
+            </a-button>
             <InDelete @ok="deleteById(record.menuId)">
               <IconDelete />
             </InDelete>
@@ -105,7 +108,7 @@
           </a-popover>
         </a-form-item>
         <a-form-item field="menuType" label="菜单类型">
-          <a-input v-model="formData.menuType"></a-input>
+          <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
         </a-form-item>
         <a-form-item field="visible" label="是否显示">
           <a-radio-group v-model="formData.visible">
@@ -148,7 +151,16 @@ const selectIcon = (item: any) => {
 };
 const root = ref();
 const loading = ref(true);
-
+const typeOptions = [
+  {
+    label: "二级菜单",
+    value: "M"
+  },
+  {
+    label: "一级菜单",
+    value: "C"
+  }
+];
 // treeselect().then((res) => {
 //   console.log(res);
 // });
@@ -206,7 +218,9 @@ const newMenu = () => {
   formData.value.parentId = "0";
   showForm.value = true;
 };
-
+const createNewMenu = (data: IMenu) => {
+  resetForm();
+};
 /**
  * 注释: 保存
  *

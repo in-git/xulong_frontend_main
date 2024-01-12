@@ -1,19 +1,29 @@
 <template>
   <div>
     <div class="text-center p-8">
-      <img fit="fill" :preview="false" :src="comLogo" class="w-100" height="80" @load="load" />
+      <img
+        v-if="!collapsed"
+        fit="fill"
+        :preview="false"
+        :src="comLogo"
+        class="w-100"
+        height="80"
+        @load="load"
+      />
     </div>
-    <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
+    <a-menu v-model:open-keys="openKeys" :collapsed="collapsed" @menu-item-click="onClickMenuItem">
       <template v-for="item in menuList" :key="item.id">
         <template v-if="!item.meta">
-          <a-menu-item v-show="!item.hidden" :key="`${item.children[0].path}`">
-            <template #icon>
-              <component
-                :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
-              ></component>
-            </template>
-            {{ item.children[0].meta.title }}
-          </a-menu-item>
+          <div v-show="!item.hidden">
+            <a-menu-item :key="`${item.children[0].path}`">
+              <template #icon>
+                <component
+                  :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
+                ></component>
+              </template>
+              {{ item.children[0].meta.title }}
+            </a-menu-item>
+          </div>
         </template>
 
         <a-sub-menu v-else-if="!item.hidden" :key="item.id" :title="item.meta.title">
@@ -39,8 +49,7 @@ import { routes } from "@/router";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { pageSetting } from "./bus";
-import iconMap from "./icons";
+import { collapsed, pageSetting } from "./bus";
 import logo from "./logo";
 
 function convertToCamelCase(input: string): string {
@@ -96,12 +105,6 @@ const onClickMenuItem = async (item: string) => {
   });
 };
 
-const getPath = (item: any) => {
-  return item.children[0].component;
-};
-const getIcon = (icon: string) => {
-  return iconMap[icon];
-};
 watch(
   router.currentRoute,
   () => {
