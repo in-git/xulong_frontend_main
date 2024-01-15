@@ -148,6 +148,15 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param deptId 当前门店ID
      * @param list   当前价签列表
+     * @param comma  显示逗号
+     */
+    List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list, boolean comma);
+
+    /**
+     * 多商品映射
+     *
+     * @param deptId 当前门店ID
+     * @param list   当前价签列表
      */
     List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list);
 }

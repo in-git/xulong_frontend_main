@@ -71,7 +71,7 @@ public class EptPriceTagController {
     @GetMapping("/list")
     public Object list(EptPriceTagVo param) {
         IPage<EptPriceTagVo> iPage = iEptPriceTagService.mListPage(param);
-        List<EptPriceTagVo> list = iEptPriceTagService.refResultMap(param.getDeptId(), iPage.getRecords()).stream().peek(t -> {
+        List<EptPriceTagVo> list = iEptPriceTagService.refResultMap(param.getDeptId(), iPage.getRecords(), true).stream().peek(t -> {
             if ("黑白".equals(t.getTagColor())) {
                 t.setTagColor("1");
             } else if ("黑白红".equals(t.getTagColor())) {

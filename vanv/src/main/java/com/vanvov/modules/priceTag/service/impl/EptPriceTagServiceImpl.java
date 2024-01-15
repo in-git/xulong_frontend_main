@@ -283,11 +283,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
 
         LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(EptPriceTag::getGoodsId, null)
-                .set(EptPriceTag::getTemplateId, null)
-                .set(EptPriceTag::getStationId, null)
-                .set(EptPriceTag::getRef, null)
-                .eq(EptPriceTag::getTagId, priceTag.getTagId());
+        wrapper.set(EptPriceTag::getGoodsId, null).set(EptPriceTag::getTemplateId, null).set(EptPriceTag::getStationId, null).set(EptPriceTag::getRef, null).eq(EptPriceTag::getTagId, priceTag.getTagId());
 
         if (baseMapper.update(wrapper) == 0) {
             throw new CustomI18nException();
@@ -748,7 +744,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     @Override
-    public List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list) {
+    public List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list, boolean comma) {
         if (list == null || list.isEmpty()) return list;
         // 门店
         Long[] array = list.stream().map(EptPriceTagVo::getDeptId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
@@ -811,7 +807,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 t.setShare("0".equals(value.getShare()) ? "" : "Y");
                 return t;
             }
-
+            // 多商品绑定
             List<JSONObject> objects = t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).collect(Collectors.toList());
             // 商品名称
             List<String> names = new ArrayList<>();
@@ -827,15 +823,27 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     barcode.add("");
                     continue;
                 }
-                names.add(value.getGoodsName() == null ? "" : value.getGoodsName());
-                barcode.add(value.getBarCode() == null ? "" : value.getBarCode());
+                names.add(value.getGoodsName() == null ? "" : value.getGoodsName().strip());
+                barcode.add(value.getBarCode() == null ? "" : value.getBarCode().strip());
                 if (share && "0".equals(value.getShare())) share = false;
-
             }
-            t.setGoodsName(String.join(",", names));
-            t.setBarcode(String.join(",", barcode));
+            if (comma) {
+                names = names.stream().filter(StringUtils::isNotBlank).collect(Collectors.toList());
+                barcode = barcode.stream().filter(StringUtils::isNotBlank).collect(Collectors.toList());
+
+                t.setGoodsName(names.stream().anyMatch(StringUtils::isNotBlank) ? String.join(",", names) : null);
+                t.setBarcode(barcode.stream().anyMatch(StringUtils::isNotBlank) ? String.join(",", barcode) : null);
+            } else {
+                t.setGoodsName(String.join(",", names));
+                t.setBarcode(String.join(",", barcode));
+            }
             t.setShare(share ? "Y" : "");
             return t;
         }).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list) {
+        return refResultMap(deptId, list, false);
     }
 }
