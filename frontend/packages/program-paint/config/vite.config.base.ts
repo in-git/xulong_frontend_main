@@ -1,10 +1,10 @@
-import vue from '@vitejs/plugin-vue';
-import { resolve } from 'path';
-import { defineConfig } from 'vite';
+import vue from "@vitejs/plugin-vue";
+import { resolve } from "path";
+import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [
-    vue(),
+    vue()
     // vueJsx(),
     // svgLoader({ svgoConfig: {} }),
     // configArcoStyleImportPlugin(),
@@ -12,35 +12,35 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: '@',
-        replacement: resolve(__dirname, '../src'),
+        find: "@",
+        replacement: resolve(__dirname, "../src")
       },
       {
-        find: 'assets',
-        replacement: resolve(__dirname, '../src/assets'),
+        find: "assets",
+        replacement: resolve(__dirname, "../src/assets")
       },
       {
-        find: 'vue-i18n',
-        replacement: 'vue-i18n/dist/vue-i18n.cjs.js', // Resolve the i18n warning issue
+        find: "vue-i18n",
+        replacement: "vue-i18n/dist/vue-i18n.cjs.js" // Resolve the i18n warning issue
       },
       {
-        find: 'vue',
-        replacement: 'vue/dist/vue.esm-bundler.js', // compile template
-      },
+        find: "vue",
+        replacement: "vue/dist/vue.esm-bundler.js" // compile template
+      }
     ],
-    extensions: ['.ts', '.js'],
+    extensions: [".ts", ".js"]
   },
   define: {
-    'process.env': {},
+    "process.env": {}
   },
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: '@use "@/assets/style/variable.scss" as *;',
-      },
-    },
+        additionalData: '@use "@/assets/style/variable.scss" as *;'
+      }
+    }
   },
   build: {
-    target: 'es2015',
-  },
+    target: "es2015"
+  }
 });

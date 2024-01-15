@@ -8,8 +8,8 @@
     >
       <SidebarVue />
       <!-- trigger -->
-      <template #trigger="{ collapsed }">
-        <IconCaretRight v-if="collapsed"></IconCaretRight>
+      <template #trigger="{ collapsed: isCollapsed }">
+        <IconCaretRight v-if="!isCollapsed"></IconCaretRight>
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>

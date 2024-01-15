@@ -79,7 +79,6 @@
         data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
       >
         <div
           v-if="!item.edit"
@@ -110,7 +109,6 @@
         data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
       >
         <div
           v-if="!item.edit"
@@ -118,8 +116,9 @@
           class="w-100 h-100"
           :class="[item.textPosition]"
           data-contextmenu
-          v-text="item.text"
-        ></div>
+        >
+          {{ item.text }}
+        </div>
         <textarea
           v-else
           v-model="item.text"
@@ -256,13 +255,7 @@ import AuxiliaryLine from "./AuxiliaryLine.vue";
 import SvgContainer from "./SvgContainer.vue";
 import { uploadFile } from "./shape-config/image.event";
 import { svgStyle } from "./shape-config/svg.event";
-import {
-  getTextStyle,
-  onDblClick,
-  onTextBlur,
-  onTextFocus,
-  onTextKeyDown
-} from "./shape-config/text.event";
+import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 import { uploadVideo } from "./shape-config/video.event";
 
 const t = translate("模板模块");

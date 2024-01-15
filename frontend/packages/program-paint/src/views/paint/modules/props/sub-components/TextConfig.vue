@@ -165,7 +165,7 @@ function getArabic(number: number): any {
   return result;
 }
 const setWhiteSpace = () => {
-  currentShape.value.wrap = wrap.value ? "pre" : "normal";
+  currentShape.value.wrap = !wrap.value ? "pre" : "normal";
 };
 const toArabic = () => {
   if (currentShape.value.arabic) {
@@ -232,9 +232,11 @@ watch(
   () => {
     underline.value = currentShape.value.decoration === "underline";
     lineThrough.value = currentShape.value.decoration === "line-through";
+    wrap.value = currentShape.value.wrap !== "normal";
   },
   {
-    deep: true
+    deep: true,
+    immediate: true
   }
 );
 </script>

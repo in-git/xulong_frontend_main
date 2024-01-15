@@ -210,7 +210,7 @@
           </div>
         </template>
         <template #tagColor="{ record }">
-          {{ tc[record.tagColor] }}
+          {{ deviceColorList[record.tagColor].label }}
         </template>
       </a-table>
     </a-card>

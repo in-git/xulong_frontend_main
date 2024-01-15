@@ -66,9 +66,9 @@ getUserProfile().then((res) => {
 
 const upload = async () => {
   const file = await useUploadFile("image/*");
-  const result = await uploadAvatar(file);
+  const { data } = await uploadAvatar(file);
   const info = getUserInfo();
-  info.avatar = result.data;
+  info.avatar = data.data;
 };
 const submit = async (val: any) => {
   if (val.errors) {

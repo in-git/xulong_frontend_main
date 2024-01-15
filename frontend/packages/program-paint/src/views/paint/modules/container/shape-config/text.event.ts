@@ -20,7 +20,7 @@ export const onTextBlur = (item: IShapeProps) => {
  * 注释: 文字输入时，自动检测宽高
  *
  * */
-export const onTextKeyDown = (id: string) => {
+export const onTextKeyDown = () => {
   // var current = findShapeById(id)
   // var dom = document.getElementById(id) as HTMLElement
   // current.text = dom.innerText

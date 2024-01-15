@@ -77,15 +77,15 @@ const zh = {
   password: "密码"
 };
 
-const eng = {
+const english = {
   logo: "ESL Management System",
   login: "Login",
   username: "Username",
   password: "Password"
 };
 
-if (mode === "eng") {
-  lang.value = eng;
+if (mode === "english") {
+  lang.value = english;
 } else {
   lang.value = zh;
 }

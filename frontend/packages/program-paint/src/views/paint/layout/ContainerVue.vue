@@ -40,8 +40,6 @@ import {
   stageConfig
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
-<<<<<<< HEAD
-=======
 import { IStage } from "@/interface/shape/IStage";
 import { getTheme } from "@/store/modules/system/system.utils";
 import { DynamicText } from "@/types/TextShape";
@@ -58,7 +56,6 @@ import { cancelEvent, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
 import { initNickname, loadResolution, resolutionList } from "./init";
->>>>>>> 6f8ddb6623927ac5264b23c604f2841c1cd1fccb
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -67,19 +64,6 @@ const { Delete } = useMagicKeys();
 const showTemplateConfig = ref(false);
 
 /* 给字段打补丁，如果缺少某个字段，则加上 */
-<<<<<<< HEAD
-  const patchField = (templateList: IShapeProps) => {
-    shapeList.value = templateList.map((e: any) => {
-      /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
-      if (e.type === 'd-text') {
-        const object: any = new DynamicText();
-        // eslint-disable-next-line no-restricted-syntax, guard-for-in
-        for (const key in object) {
-          // eslint-disable-next-line no-prototype-builtins
-          if (!e.hasOwnProperty(key)) {
-            e[key] = object[key];
-          }
-=======
 const patchField = (templateList: IShapeProps) => {
   currentStage.value.components = templateList.map((e: any) => {
     /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
@@ -90,12 +74,13 @@ const patchField = (templateList: IShapeProps) => {
         // eslint-disable-next-line no-prototype-builtins
         if (!e.hasOwnProperty(key)) {
           e[key] = object[key];
->>>>>>> 6f8ddb6623927ac5264b23c604f2841c1cd1fccb
         }
       }
       return e;
-    });
-  };
+    }
+    return e;
+  });
+};
 const loadTemplate = async () => {
   const id = router.query.id as string;
   /* 如果存在模板就加载模板，否则加载本地模板 */
