@@ -131,7 +131,7 @@ public class SysProfileController {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
 
         String format = "png";
-        String rename = RandomStringUtils.randomAscii(10);
+        String rename = RandomStringUtils.randomAlphabetic(10);
         String filename = rename + "." + format;
         FileUtils.writeFile(VanvConfig.getAvatarPath(), rename, format, file.getBytes());
         String avatar = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getAvatarPath(), VanvConfig.getProfile()) + "/" + filename;
