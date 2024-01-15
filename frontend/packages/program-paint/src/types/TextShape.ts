@@ -140,7 +140,7 @@ export class DynamicText extends TextShape {
     this.type = IType.DTEXT;
     this.fieldId = "";
     this.fieldCode = "";
-
+    this.wrap = "nowrap";
     this.format = false;
     this.fieldType = 0;
     this.decimal = textFormat;

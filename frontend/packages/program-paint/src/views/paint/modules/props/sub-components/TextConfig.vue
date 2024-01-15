@@ -67,12 +67,15 @@
       <a-checkbox v-model="currentShape.overflow">
         <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
       </a-checkbox>
-      <a-checkbox v-model="currentShape.wordWrap">
+      <!-- 
+        <a-checkbox v-model="currentShape.wordWrap">
         <span class="text-12 text-999">{{ t["单词换行"] }}</span>
-      </a-checkbox>
-      <a-checkbox v-model="wrap" @change="setWhiteSpace">
+      </a-checkbox> 
+    -->
+      <a-radio-group v-model="currentShape.wrap" :options="wrapOptions"> </a-radio-group>
+      <!-- <a-checkbox v-model="wrap" @change="setWhiteSpace">
         <span class="text-12 text-999">{{ t["原始格式"] }}</span>
-      </a-checkbox>
+      </a-checkbox> -->
       <a-checkbox v-model="currentShape.bold">
         <span class="text-12 text-999">{{ t["加粗"] }}</span>
       </a-checkbox>
@@ -139,9 +142,24 @@ import DynamicConfig from "./components/DynamicConfig.vue";
  * */
 const t = translate("模板模块");
 
+const wrapOptions = [
+  {
+    label: t.value["原始格式"],
+    value: "pre"
+  },
+  {
+    label: t.value["自动换行"],
+    value: "wrap"
+  },
+  {
+    label: t.value["不换行"],
+    value: "nowrap"
+  }
+];
 const underline = ref(false);
 const wrap = ref(false);
 const lineThrough = ref(false);
+
 function getArabic(number: number): any {
   // eslint-disable-next-line no-restricted-globals
   if (isNaN(number)) {
@@ -164,9 +182,6 @@ function getArabic(number: number): any {
 
   return result;
 }
-const setWhiteSpace = () => {
-  currentShape.value.wrap = !wrap.value ? "pre" : "normal";
-};
 const toArabic = () => {
   if (currentShape.value.arabic) {
     const number = getArabic(currentShape.value.text);
@@ -232,7 +247,7 @@ watch(
   () => {
     underline.value = currentShape.value.decoration === "underline";
     lineThrough.value = currentShape.value.decoration === "line-through";
-    wrap.value = currentShape.value.wrap === "normal";
+    // wrap.value = currentShape.value.wrap !== "nowrap";
   },
   {
     deep: true,
