@@ -232,7 +232,7 @@ watch(
   () => {
     underline.value = currentShape.value.decoration === "underline";
     lineThrough.value = currentShape.value.decoration === "line-through";
-    wrap.value = currentShape.value.wrap !== "normal";
+    wrap.value = currentShape.value.wrap === "normal";
   },
   {
     deep: true,
