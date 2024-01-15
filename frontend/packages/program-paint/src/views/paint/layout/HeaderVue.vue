@@ -4,23 +4,23 @@
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
           <a-popover
+            v-model:popup-visible="modal"
             trigger="click"
             position="right"
             :title="t['警告']"
-            v-model:popup-visible="modal"
           >
-            <a-button shape="circle" size="mini" type="secondary">
+            <a-button type="outline">
               <IconHome />
             </a-button>
             <template #content>
               {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button size="mini" @click="clear" status="danger">
-                  确定
+                <a-button status="danger" @click="clear">
+                  {{ tc["确定"] }}
                 </a-button>
-                <a-button size="mini" @click="modal = false" status="success">
-                  取消
+                <a-button status="success" @click="modal = false">
+                  {{ tc["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -32,20 +32,16 @@
       <div class="flex align-center gc-4">
         {{ t["模板名称"] }}
         <span>
-          <input type="text" v-model.trim="stageConfig.name" v-noPaste />
+          <input v-model.trim="stageConfig.name" v-noPaste type="text" />
         </span>
         <div class="flex align-center gc-4">
-          <a-button size="mini" class="random">
-            <IconRefresh
-              class="cursor-pointer"
-              :size="20"
-              @click="randomName"
-            />
+          <a-button class="random">
+            <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
           </a-button>
-          <a-button size="mini" type="outline" @click="save">
+          <a-button type="outline" @click="save">
             {{ t["保存"] }}
           </a-button>
-          <a-button size="mini" type="primary" @click="preview">
+          <a-button type="primary" @click="preview">
             {{ t["预览"] }}
           </a-button>
         </div>
@@ -60,41 +56,43 @@
           </div>
           <UserInfo v-model:show="showUserInfo" />
         </div> -->
+        <!-- <a-button @click="exportJson">
+          <IconExport></IconExport>
+        </a-button> -->
       </div>
     </div>
   </div>
 
   <a-modal
     v-model:visible="tipsModal"
-    title="已经保存"
     :ok-text="t['确定']"
     :cancel-text="t['取消']"
+    :title="t['立即下发']"
     width="300px"
+    :closable="false"
     @ok="send"
   >
-    是否立即下发
+    {{ t["立即下发"] }}
   </a-modal>
 </template>
 
 <script setup lang="ts">
+import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
-import { nanoid } from "nanoid";
-import { useRouter } from "vue-router";
-import { shapeList } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
+import { nanoid } from "nanoid";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import { saveTemplate, send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
-import { getBoundCount } from "@/api/service/template/template";
 
 const modal = ref(false);
 const t = translate("模板模块");
+const tc = translate("公共模块");
 const router = useRouter();
 const clear = () => {
-  shapeList.value = [];
-  router.push("/home?module=template");
+  router.back();
 };
-
 const randomName = () => {
   stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
@@ -104,10 +102,11 @@ const save = async () => {
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
     const result = await getBoundCount(stageConfig.value.id);
-    console.log(result.data);
-  } else {
-    saveTemplate();
+    if (parseInt(result.data, 10) > 0) {
+      tipsModal.value = true;
+    }
   }
+  saveTemplate();
 };
 const preview = () => {
   showPreview.value = true;

@@ -1,6 +1,6 @@
 <template>
   <ul class="icon-list gc-4 flex flex-1">
-    <li class="inline-flex flex-s" v-for="item in iconList" @click="item.event">
+    <li v-for="(item, key) in iconList" :key="key" class="inline-flex flex-s" @click="item.event">
       <a-tooltip :content="item.desc">
         <i :class="['bi', `bi-${item.icon}`]"></i>
       </a-tooltip>
@@ -13,8 +13,8 @@ defineProps({
   iconList: Array as any,
   bg: {
     type: String,
-    default: "var(--primary)",
-  },
+    default: "var(--primary)"
+  }
 });
 </script>
 
@@ -26,6 +26,7 @@ ul.icon-list {
     background-color: #eee;
     border-radius: 4px;
     cursor: pointer;
+
     &:hover {
       background-color: v-bind(bg);
       color: white;

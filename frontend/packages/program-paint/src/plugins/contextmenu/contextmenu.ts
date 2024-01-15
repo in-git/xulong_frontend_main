@@ -1,4 +1,3 @@
-import { currentShape } from '@/data/bus/shapes';
 import { reactive } from 'vue';
 
 /*
@@ -15,41 +14,41 @@ import { reactive } from 'vue';
 */
 
 /* 全局只需要引用一次即可 */
-export let contextmenu = reactive({
-    /* 对应的菜单数据 */
-    data: [] as Array<any>,
-    /* 右键菜单的临时数据 */
-    tempdata: null as any,
-    /* 显示菜单 */
-    show: false,
-})
+export const contextmenu = reactive({
+  /* 对应的菜单数据 */
+  data: [] as Array<any>,
+  /* 右键菜单的临时数据 */
+  tempdata: null as any,
+  /* 显示菜单 */
+  show: false,
+});
 
 /**
  * 描述:方法描述
  *  */
 export const showContextmenu = () => {
-    contextmenu.show = true
-}
+  contextmenu.show = true;
+};
 
 /**
  * 描述:设置右键菜单的数据
  *  */
 export const setMenuData = (data: Array<any>) => {
-    contextmenu.data = data
-    contextmenu.show = true
-}
+  contextmenu.data = data;
+  contextmenu.show = true;
+};
 
 /**
  * 描述:设置右键菜单产生的临时值
  */
 export const setTempData = (data: any) => {
-    contextmenu.tempdata = data
-}
+  contextmenu.tempdata = data;
+};
 
 /**
  * 描述:获取临时值
  *
  */
 export const getTempData = (): any => {
-    return contextmenu.tempdata
-}
+  return contextmenu.tempdata;
+};

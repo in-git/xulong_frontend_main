@@ -1,100 +1,113 @@
 <template>
   <div class="flex gc-8 align-center">
-    <div class="nav-button" @click="showAddition=true">系统导航 <span>[F1]</span> </div>
-    <a-button size="mini" @click="audit.visiable = true" v-auth="userInfo">
-      审核
-    </a-button>
     <a-dropdown>
-      <a-button size="mini">{{ t["主题"] }} <icon-caret-down /> </a-button>
+      <a-button>{{ t["主题"] }} <icon-caret-down /> </a-button>
       <template #content>
-        <div style="width: 80px">
+        <div style="width: 120px" class="px-16">
           <a-doption @click="setTheme('light')">{{ t["明亮"] }}</a-doption>
           <a-doption @click="setTheme('dark')">{{ t["黑暗"] }}</a-doption>
         </div>
       </template>
     </a-dropdown>
+    <a-button type="text" @click="showExcel = true">
+      {{ t["批量更新"] }}
+    </a-button>
+    <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
+    <a-button v-auth="userInfo" type="text" @click="audit.visible = true"> 审核 </a-button>
+
     <a-popover position="br" trigger="click">
-      <a-button size="mini"> 翻译/Translate <icon-caret-down /> </a-button>
+      <a-button type="outline">
+        <icon-translate :size="18" />
+        <icon-caret-down />
+      </a-button>
       <template #content>
-        <a-space
-          fill
-          direction="vertical"
-          style="width: 120px"
-          class="text-center"
-        >
-          <a-button
-            long
-            size="mini"
-            @click="setLang(item.key)"
-            v-for="item in langList"
-          >
-            {{ item.value }}
+        <a-space fill direction="vertical" style="width: 120px" class="text-center">
+          <a-button v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
+            <div v-if="item.value === '中文'">Chinese</div>
+            <div v-else>
+              {{ item.value }}
+            </div>
           </a-button>
-          <a-divider :type="'double'">
+          <!-- <a-divider :type="'double'">
             <span class="text-12 text-nowrap">
               {{ t["语言选择"] }}
-            </span></a-divider
-          >
-          <a-button size="mini" long>
+            </span>
+          </a-divider> -->
+
+          <a-button v-auth="userInfo" long>
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
 
-          <a-button @click="updateTranslationFile" size="mini" long>
+          <a-button v-auth="userInfo" long @click="updateTranslationFile">
             {{ t["更新翻译"] }}
           </a-button>
         </a-space>
       </template>
     </a-popover>
-
+    <a-divider direction="vertical"></a-divider>
     <a-dropdown :popup-max-height="false" position="br">
-      <a-avatar class="cursor-pointer" :size="32" shape="circle">
-        {{ userInfo.userName.charAt(0).toUpperCase() }}
-      </a-avatar>
+      <div class="cursor-pointer"><IconUser /> {{ userInfo?.userName }} <IconDown /></div>
       <template #content>
-        <a-doption @click="showUserModal = true">{{ t["个人中心"] }}</a-doption>
-        <a-doption @click="logout">{{ t["退出登录"] }}</a-doption>
+        <div class="user-info">
+          <div class="flex align-center justify-between">
+            <img :src="userPng" width="24" />
+            <div>
+              <div class="text-16">{{ userInfo?.userName }}</div>
+              <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
+            </div>
+          </div>
+          <a-divider margin="12px"></a-divider>
+          <a-doption @click="showUserModal = true">
+            <IconUser />
+            {{ t["个人中心"] }}
+          </a-doption>
+          <a-doption @click="logout">
+            <IconLayout />
+            {{ t["退出登录"] }}
+          </a-doption>
+        </div>
       </template>
     </a-dropdown>
 
-    <a-modal
-      width="800px"
-      v-model:visible="audit.visiable"
-      title="操作"
-      v-if="userInfo.admin"
-    >
+    <a-modal v-if="userInfo?.admin" v-model:visible="audit.visible" width="800px" title="操作">
       <Audit />
     </a-modal>
+
+    <FontVue></FontVue>
   </div>
 </template>
 
 <script setup lang="ts">
-import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
-import { ref } from "vue";
-import { useRouter } from "vue-router";
-import { getLangList, setLang } from "@/i18n";
-import translate from "@/hook/useTranslate";
-import { useUploadFile } from "@/utils/file";
 import { updateFile } from "@/api/service/utils";
-import { Message } from "@arco-design/web-vue";
-import { onBeforeMount } from "vue";
-import { showAddition, showUserModal } from "../bus";
-
+import userPng from "@/assets/image/user.png";
+import translate from "@/hook/useTranslate";
+import { getLangList, setLang } from "@/i18n";
 import { getTheme } from "@/store/modules/system/system.utils";
-import { onMounted } from "vue";
+import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
+import { useUploadFile } from "@/utils/file";
+import { Message } from "@arco-design/web-vue";
+import { computed, onBeforeMount, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
+import { showUserModal } from "../bus";
+
+import { showExcel } from "../../function/excel/bus";
+import FontVue from "../../function/font/Font.vue";
 import Audit from "./Audit.vue";
 
-
-
-const userInfo = getUserInfo();
+const userInfo = computed(() => {
+  return getUserInfo();
+});
 const router = useRouter();
 const t = translate("系统主页");
+const tc = translate("公共模块");
 const audit = ref({
-  visiable: false,
+  visible: false
 });
+
 /**
- * 注释:退出登陆
+ * 注释:退出登录
  *
  * */
 const langList = ref([] as Array<any>);
@@ -147,9 +160,13 @@ onBeforeMount(async () => {
   cursor: pointer;
   border: 1px solid transparent;
   user-select: none;
-  &:hover{
+  &:hover {
     background-color: #444;
     border: 1px solid #000;
   }
+}
+.user-info {
+  width: 160px;
+  padding: 8px 16px;
 }
 </style>

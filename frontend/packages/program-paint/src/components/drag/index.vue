@@ -1,9 +1,9 @@
 <template>
   <div
-    class="x-drag h-100 w-100"
     v-draggable="true"
+    class="x-drag h-100 w-100"
     data-shape="drag"
-    :class="{ 'active': dragActive === id }"
+    :class="{ active: dragActive === id }"
     @click="dragActive = id"
   >
     <DragHeader class="px-16" v-bind="$attrs" :title="title"></DragHeader>
@@ -18,15 +18,11 @@ import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { dragActive } from ".";
 import DragHeader from "./header.vue";
+
 const id = ref(nanoid());
-var props = defineProps({
-  title: String,
+defineProps({
+  title: String
 });
-</script>
-<script lang="ts">
-export default {
-  name: "x-drag",
-};
 </script>
 
 <style lang="scss" scoped>
@@ -42,7 +38,7 @@ export default {
     height: calc(100% - $header-height);
   }
 }
-.active{
+.active {
   z-index: 100;
 }
 </style>

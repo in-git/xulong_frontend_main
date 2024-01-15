@@ -2,7 +2,8 @@
   <div class="list-horizontal flex">
     <ul class="flex flex-col gr-4">
       <li
-        v-for="item in list"
+        v-for="(item, key) in list"
+        :key="key"
         class="py-4 px-8 text-12"
         :class="{ active: item.value === currentValue }"
         @click="selectItem(item)"
@@ -15,7 +16,8 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
-const emits = defineEmits(["update:modelValue", "change","before-change"]);
+
+const emits = defineEmits(["update:modelValue", "change", "before-change"]);
 const props = defineProps<{
   list: any[];
   modelValue: string;
@@ -34,7 +36,7 @@ watch(
   },
   {
     immediate: true,
-    deep: true,
+    deep: true
   }
 );
 </script>

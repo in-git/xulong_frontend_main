@@ -1,6 +1,6 @@
 <template>
   <div style="width: 140px" class="flex gc-4">
-    <div v-for="item in colorList" @click="selectItem(item)">
+    <div v-for="(item, key) in colorList" :key="key" @click="selectItem(item)">
       <div :class="['color-' + item.value]" class="color-item flex flex-s">
         <IconCheck v-if="currentValue === item.value" />
       </div>
@@ -10,7 +10,8 @@
 
 <script setup lang="ts">
 import { colorList } from "@/data/system/selection";
-import { onMounted, onUpdated, ref, watch } from "vue";
+import { ref, watch } from "vue";
+
 const emits = defineEmits(["update:modelValue", "change"]);
 const props = defineProps<{
   modelValue: string;
@@ -23,12 +24,12 @@ watch(
   },
   {
     deep: true,
-    immediate: true,
+    immediate: true
   }
 );
 const selectItem = (item: any) => {
   currentValue.value = item.value;
-  emits("change",item.value);
+  emits("change", item.value);
   emits("update:modelValue", item.value);
 };
 </script>
@@ -51,7 +52,9 @@ const selectItem = (item: any) => {
 .color-transparent {
   background-color: transparent;
   border: 1px solid black;
-  background-position: 0px 0px, 10px 10px;
+  background-position:
+    0px 0px,
+    10px 10px;
   // 控制马赛克格子大小
   background-size: 4px 4px;
   background-image: linear-gradient(

@@ -1,9 +1,16 @@
 import { ref } from "vue";
 
-export const formModal = ref({
+export interface Tree {
+  title: string;
+  key: string;
+  selected: boolean;
+  children: Tree[];
+}
+/* 表格对象 */
+const obj = {
   roleName: "",
   roleKey: "",
-  roleSort: "",
+  roleSort: null as any,
   dataScope: "",
   menuCheckStrictly: true,
   deptCheckStrictly: true,
@@ -15,9 +22,26 @@ export const formModal = ref({
   remark: "",
   params: {},
   flag: false,
-  menuIds: [] as Array<string>,
+  menuIds: new Set(),
   deptIds: null,
   admin: true,
-  show:false,
-  roleId: "",
+  roleId: ""
+};
+export const formModal = ref({
+  ...obj
 });
+
+export const treeData = ref<Tree[]>([]);
+/* 重置表格 */
+export const resetForm = () => {
+  formModal.value = {
+    ...obj
+  };
+  formModal.value.menuIds = new Set();
+  treeData.value.forEach((e) => {
+    e.selected = false;
+    e.children.forEach((v) => {
+      v.selected = false;
+    });
+  });
+};

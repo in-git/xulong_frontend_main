@@ -5,7 +5,7 @@
         <div>
           {{ t["列表"] }}
         </div>
-        <a-button @click="$emit('update:mode', !mode)" size="mini">
+        <a-button @click="$emit('update:mode', !mode)">
           {{ t["表格"] }}
         </a-button>
       </div>
@@ -17,13 +17,13 @@
         /> -->
 
         <!-- <a-input-search
-          size="mini"
+
           search-button
           @search="getList"
           v-model="query.tagCode"
           @keydown.enter="getList"
         />
-        <a-button status="danger" @click="resetQuery" size="mini">
+        <a-button status="danger" @click="resetQuery" >
           <IconRefresh />
         </a-button> -->
         <GlobalSearch
@@ -33,13 +33,11 @@
         />
       </div>
       <div class="flex gc-4 align-center">
-        <a-button-group size="mini">
+        <a-button-group>
           <a-button @click="prePage">
             <IconLeft />
           </a-button>
-          <a-tag>
-            {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-          </a-tag>
+          <a-tag> {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }} </a-tag>
           <a-button type="primary" @click="nextPage">
             <IconRight />
           </a-button>
@@ -49,11 +47,11 @@
 
     <div class="grid tag-container justify-around mt-16">
       <a-card
-        hoverable
         v-for="(item, key) in tagList"
         :key="key"
-        @dblclick="bind(item)"
+        hoverable
         class="cursor-pointer mx-auto"
+        @dblclick="bind(item)"
       >
         <template #title>
           <a-typography-paragraph class="mb-0" copyable>
@@ -66,7 +64,7 @@
           </a-typography-paragraph>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" @click="bind(item)">
+          <a-button type="outline" @click="bind(item)">
             {{ t["绑定"] }}
           </a-button>
         </template>
@@ -114,18 +112,12 @@
       </a-card>
     </div>
     <a-modal
-      :title="t['操作']"
       v-model:visible="showDispatchUI"
+      :title="t['操作']"
       fullscreen
       :footer="false"
       body-class="p-0"
-      style="
-        width: 94%;
-        height: 94%;
-        left: 3%;
-        top: 3%;
-        box-shadow: 0 0 125px #3a3a3a8e;
-      "
+      style="width: 94%; height: 94%; left: 3%; top: 3%"
     >
       <Dispatch />
     </a-modal>
@@ -133,68 +125,31 @@
 </template>
 
 <script setup lang="ts">
-import { listPriceTag, light } from "@/api/service/priceTag/priceTag";
+import { listPriceTag } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
-import { onMounted } from "vue";
-import { ref } from "vue";
-import Dispatch from "./dispatch.vue";
-import { form } from "./form";
-import translate from "@/hook/useTranslate";
-import { isOnline } from "@/data/system/status";
 import { listResolution } from "@/api/service/resolution/resolution";
+import { isOnline } from "@/data/system/status";
+import translate from "@/hook/useTranslate";
 import { SelectOptionData } from "@arco-design/web-vue";
+import { onMounted, ref } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
+import { form } from "../priceTag/form";
+import Dispatch from "./dispatch.vue";
+
 const ratioList = ref<Array<SelectOptionData>>([]);
 const t = translate("绑定下发");
 const showDispatchUI = ref(false);
 const tagList = ref<Array<Tag>>([]);
 
-var props = defineProps<{
+defineProps<{
   mode: boolean;
 }>();
 const query = ref({
   tagCode: "",
   pageSize: 20,
   pageNum: 1,
-  total: 0,
+  total: 0
 });
-
-const nextPage = () => {
-  const pages = Math.ceil(query.value.total / 20);
-  if (query.value.pageNum < pages) {
-    tagList.value = [];
-    query.value.pageNum += 1;
-    getList();
-  }
-};
-const prePage = () => {
-  if (query.value.pageNum >= 2) {
-    query.value.pageNum--;
-    tagList.value = [];
-    getList();
-  }
-};
-onMounted(() => {
-  getList();
-});
-
-listResolution().then((res) => {
-  ratioList.value = res.rows.map((item) => {
-    return {
-      label: item.description,
-      value: item.resolutionId,
-    };
-  });
-});
-
-/**
- * 注释:绑定
- *
- * */
-const bind = (item: Tag) => {
-  showDispatchUI.value = true;
-  form.value = { ...item };
-};
 /**
  * 注释:获取列表
  *
@@ -207,15 +162,41 @@ const getList = () => {
     query.value.total = res.total;
   });
 };
-
-const resetQuery = () => {
-  query.value = {
-    tagCode: "",
-    pageSize: 20,
-    pageNum: 1,
-    total: 0,
-  };
+const nextPage = () => {
+  const pages = Math.ceil(query.value.total / 20);
+  if (query.value.pageNum < pages) {
+    tagList.value = [];
+    query.value.pageNum += 1;
+    getList();
+  }
+};
+const prePage = () => {
+  if (query.value.pageNum >= 2) {
+    query.value.pageNum -= 1;
+    tagList.value = [];
+    getList();
+  }
+};
+onMounted(() => {
   getList();
+});
+
+listResolution().then((res) => {
+  ratioList.value = res.rows.map((item) => {
+    return {
+      label: item.description,
+      value: item.resolutionId
+    };
+  });
+});
+
+/**
+ * 注释:绑定
+ *
+ * */
+const bind = (item: Tag) => {
+  showDispatchUI.value = true;
+  form.value = { ...item };
 };
 </script>
 
@@ -227,7 +208,6 @@ const resetQuery = () => {
   padding: 0 10px;
 }
 .tag-header {
-  box-shadow: 0 0 25px #8080802a;
   position: sticky;
   top: 64px;
   z-index: 10;

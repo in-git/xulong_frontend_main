@@ -3,10 +3,10 @@
     <div class="text-grid">
       <div
         v-for="(item, key) in positionMap"
-        @click="selectItem(item, key)"
         :key="item.title"
         class="grid-item flex flex-s"
         :class="[{ active: item.value == value }]"
+        @click="selectItem(item, key)"
       >
         <div class="pointer"></div>
       </div>
@@ -15,15 +15,16 @@
 </template>
 
 <script setup lang="ts">
-import { positionMap } from "@/data/system/selection"
+import { positionMap } from "@/data/system/selection";
+
 const emits = defineEmits(["update:value", "onSelect"]);
 
 function selectItem(item: { value: any }, key: number) {
   emits("update:value", item.value);
   emits("onSelect", item, key);
 }
-var props = defineProps({
-  value: String,
+defineProps({
+  value: String
 });
 </script>
 
@@ -31,6 +32,7 @@ var props = defineProps({
 .text-position {
   width: 100px;
   height: 100px;
+  min-width: 100px;
   border: 1px solid #eee;
   border-radius: $radius-small;
   .text-grid {

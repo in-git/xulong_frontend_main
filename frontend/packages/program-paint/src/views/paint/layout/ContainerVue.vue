@@ -1,5 +1,5 @@
 <template>
-  <div class="container-layout flex flex-col relative">
+  <div class="container-layout flex flex-col relative" @dragover="cancelEvent" @drop="onDrop">
     <HeaderVue />
     <div class="flex w-100 h-100 flex-1 gc-4">
       <a-split v-model:size="left" class="w-100" :max="600" :min="300">
@@ -8,11 +8,7 @@
           <SidebarVue />
         </template>
         <template #second>
-          <a-split
-            v-model:size="right"
-            class="w-100 h-100 relative"
-            :max="1100"
-          >
+          <a-split v-model:size="right" class="w-100 h-100 relative" :max="1100">
             <template #first>
               <!-- 图层区域 -->
               <ContentVue class="h-100" />
@@ -24,90 +20,126 @@
           </a-split>
         </template>
       </a-split>
-      <!-- <ShapeTools /> -->
       <PreviewVue v-if="showPreview" />
-      <!-- 登陆区 -->
-      <LoginVue v-show="showLogin" />
-      <!-- 插件区 -->
-      <PluginVue />
+
+      <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
+      <PluginVue></PluginVue>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
-import HeaderVue from "./HeaderVue.vue";
-import PreviewVue from "./PreviewVue.vue";
-import SidebarVue from "./SidebarVue.vue";
-import PropsVue from "./PropsVue.vue";
-import { onMounted, ref } from "vue";
-import { showPreview, showLogin } from "./bus";
-import LoginVue from "./LoginVue.vue";
-import PluginVue from "./PluginVue.vue";
-import { showNotepad } from "@/plugins/notepad";
-import { tips } from "@/data/system/tips";
-import { initNickname, loadResolution, resolutionlist } from "./init";
-import { getTheme, toggleTips } from "@/store/modules/system/system.utils";
-import { systemStore } from "@/store/modules/system/system";
-import { storeToRefs } from "pinia";
 import { getTemplate } from "@/api/service/template/template";
-import { shapeList } from "@/data/bus/shapes";
+import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
 import {
-  stageConfig,
-  setStageSize,
-  setStageInfo,
+  currentStage,
   resetStage,
-  patchConfig,
+  setChildCenter,
+  setStageInfo,
+  setStageSize,
+  stageConfig
 } from "@/data/bus/stage";
-import { fullscreenLoading } from "@/plugins/fullscreen-loading";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { IStage } from "@/interface/shape/IStage";
+import { getTheme } from "@/store/modules/system/system.utils";
+import { DynamicText } from "@/types/TextShape";
+import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
+import { useMagicKeys } from "@vueuse/core";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import HeaderVue from "./HeaderVue.vue";
+import PluginVue from "./PluginVue.vue";
+import PreviewVue from "./PreviewVue.vue";
+import PropsVue from "./PropsVue.vue";
+import SidebarVue from "./SidebarVue.vue";
+import { cancelEvent, onDrop, showPreview } from "./bus";
+import CreateTemplate from "./create-template/CreateTemplate.vue";
+import { directions } from "./create-template/create-template";
+import { initNickname, loadResolution, resolutionList } from "./init";
 
 const left = ref(0.2);
-const right = ref(0.8);
+const right = ref(0.7);
 const router = useRoute();
+const { Delete } = useMagicKeys();
+const showTemplateConfig = ref(false);
+
+/* 给字段打补丁，如果缺少某个字段，则加上 */
+const patchField = (templateList: IShapeProps) => {
+  currentStage.value.components = templateList.map((e: any) => {
+    /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
+    if (e.type === "d-text") {
+      const object: any = new DynamicText();
+      // eslint-disable-next-line no-restricted-syntax, guard-for-in
+      for (const key in object) {
+        // eslint-disable-next-line no-prototype-builtins
+        if (!e.hasOwnProperty(key)) {
+          e[key] = object[key];
+        }
+      }
+      return e;
+    }
+    return e;
+  });
+};
 const loadTemplate = async () => {
   const id = router.query.id as string;
   /* 如果存在模板就加载模板，否则加载本地模板 */
   if (id) {
-    var templateInfo = await getTemplate(id);
-    var { templateData } = templateInfo.data;
+    const templateInfo = await getTemplate(id);
 
-    const templateName = templateInfo.data.templateName;
-    const { templateList, stage } = JSON.parse(templateData);
-    shapeList.value = templateList;
-    let tempConfig: any = stageConfig.value;
-    /* patchConfig:
-        当系统新增一个变量时，
-        旧的版本可能没有该属性，
-        需要从patchConfig中读取默认属性
-    */
+    const { templateData, templateName } = templateInfo.data;
+
+    const { stage, templateList } = JSON.parse(templateData);
+    if (!stage.version) {
+      directions[0]?.split(stage.w, stage.h);
+
+      currentStage.value = stage;
+      currentStage.value.subs = [
+        {
+          alias: "a",
+          ...stage,
+          components: templateList
+        }
+      ];
+      patchField(templateList);
+    } else {
+      stage.subs.forEach((m: IStage) => {
+        if (m.alias === "a") {
+          currentStage.value = m;
+        }
+      });
+    }
+
+    const tempConfig: any = stageConfig.value;
+    // eslint-disable-next-line no-restricted-syntax
     for (const key in tempConfig) {
+      // eslint-disable-next-line no-prototype-builtins
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
-      } else {
-        if (tempConfig.hasOwnProperty(key)) {
-          tempConfig[key] = patchConfig[key];
-        }
       }
     }
-    // stageConfig.value = stage
-
     stageConfig.value.id = id;
     stageConfig.value.name = templateName;
+    setChildCenter();
   } else {
-    /* 加载本地模板 */
-    shapeList.value = [];
+    // /* 加载本地模板 */
+    currentStage.value.components = [];
     // stageConfig.value.id = "";
     resetStage();
-    if (resolutionlist.value.length === 0) return;
-    var { width, height, scale, resolutionId } = resolutionlist.value[0];
+    if (resolutionList.value.length === 0) return;
+    const { width, height, scale, resolutionId } = resolutionList.value[0]!;
     setStageSize(width, height, Number(scale));
     setStageInfo(resolutionId);
+    showTemplateConfig.value = true;
   }
-  fullscreenLoading.value = false;
 };
 
 onMounted(async () => {
+  stageConfig.value.subs = [];
+  window.oncontextmenu = (e) => {
+    e.preventDefault();
+  };
+
   initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
@@ -115,12 +147,20 @@ onMounted(async () => {
   const theme = getTheme();
   document.body.setAttribute("arco-theme", theme.value || "dark");
 });
-
-if (storeToRefs(systemStore()).showTips.value) {
-  showNotepad("快捷键提示", tips);
-  toggleTips(false);
-}
+onUnmounted(() => {
+  window.oncontextmenu = null;
+  currentStage.value.components = [];
+});
+watch(Delete!, (v) => {
+  if (v) {
+    currentStage.value.components = currentStage.value.components.filter((e) => {
+      return !selectSet.value.has(e.id);
+    });
+    dragBoxConfig.value.show = false;
+  }
+});
 </script>
+
 <style lang="scss" scoped>
 .container-layout {
   width: 100vw;
@@ -128,14 +168,5 @@ if (storeToRefs(systemStore()).showTips.value) {
   overflow: hidden;
   user-select: none;
   background-color: #ededed;
-  .left-divider,
-  .right-divider {
-    height: 100%;
-    background-color: black;
-    width: 4px;
-    cursor: ew-resize;
-    position: absolute;
-    top: 0;
-  }
 }
 </style>

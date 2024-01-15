@@ -1,18 +1,16 @@
-import { shapeList } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
-import { Message, Modal } from "@arco-design/web-vue";
-import { ref } from "vue";
 import { saveTpl } from "@/api/service/template/template";
-import { tipsModal } from "../../layout/bus";
+import { stageConfig } from "@/data/bus/stage";
+import { Message } from "@arco-design/web-vue";
+import { ref } from "vue";
 
 export const previewImageSrc = ref();
+
 export const send = async () => {
-  stageConfig.value.immediately = true;
   const params = {
     stage: stageConfig.value,
-    templateList: shapeList.value,
+    templateList: []
   };
-  const result = await saveTpl(params);
+  const result = await saveTpl(params, true);
   if (result.code === 200) {
     stageConfig.value.id = result.data.templateId;
     Message.success(result.msg);
@@ -22,16 +20,15 @@ export const send = async () => {
 export const saveTemplate = async () => {
   const params = {
     stage: stageConfig.value,
-    templateList: shapeList.value,
+    templateList: []
   };
-  console.log(stageConfig.value.id);
-
-  const result = await saveTpl(params);
+  let flag = false;
+  if (stageConfig.value.templateId) {
+    flag = true;
+  }
+  const result = await saveTpl(params, flag);
   if (result.code === 200) {
     Message.success("success");
-    if (stageConfig.value.id) {
-      tipsModal.value = true;
-    }
     stageConfig.value.id = result.data.templateId;
     // Message.success(result.msg);
   }

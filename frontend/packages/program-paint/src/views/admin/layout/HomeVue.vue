@@ -1,16 +1,15 @@
 <template>
   <a-layout class="main-layout">
     <a-layout-sider
+      v-show="collapsed"
       :collapsible="false"
       :width="280"
-      :resize-directions="['right']"
       style="max-width: 600px; min-width: 150px"
-      v-show="collapsed"
     >
       <SidebarVue />
       <!-- trigger -->
-      <template #trigger="{ collapsed }">
-        <IconCaretRight v-if="collapsed"></IconCaretRight>
+      <template #trigger="{ collapsed: isCollapsed }">
+        <IconCaretRight v-if="!isCollapsed"></IconCaretRight>
         <IconCaretLeft v-else></IconCaretLeft>
       </template>
     </a-layout-sider>
@@ -21,63 +20,52 @@
             <icon-menu-fold
               v-if="collapsed"
               class="cursor-pointer"
-              @click="collapsed = !collapsed"
               :size="18"
+              @click="collapsed = !collapsed"
             />
             <icon-menu-unfold
               v-else
               class="cursor-pointer"
-              @click="collapsed = !collapsed"
               :size="18"
+              @click="collapsed = !collapsed"
             />
-            {{ t[currentNavigation.meta.title] }}
+            {{ t[currentNavigation.meta.title] || currentNavigation.meta.title }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />
         </div>
       </a-layout-header>
-      <a-layout>
-        <a-layout-content>
-          <a-card :bordered="false">
-            <component :is="realComponent"></component>
-          </a-card>
-        </a-layout-content>
-      </a-layout>
+      <KeepAlive>
+        <a-layout>
+          <a-layout-content>
+            <router-view></router-view>
+          </a-layout-content>
+        </a-layout>
+      </KeepAlive>
     </a-layout>
   </a-layout>
+  <!-- 用户设置 -->
   <user-setting />
-
-  <Auddition v-if="showAddition"/>
+  <UpdateExcel></UpdateExcel>
 </template>
+
 <script lang="ts" setup>
-import { IconCaretRight, IconCaretLeft } from "@arco-design/web-vue/es/icon";
-import SidebarVue from "./SidebarVue.vue";
-import { currentNavigation } from "@/data/bus/system";
-import { defineAsyncComponent, markRaw, ref } from "vue";
-import { watch } from "vue";
-import HeaderRight from "./components/HeaderRight.vue";
-import { onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import translate from "@/hook/useTranslate";
+import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
+import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
+import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
+import { onMounted, ref } from "vue";
+import UpdateExcel from "../function/excel/UpdateExcel.vue";
+import SidebarVue from "./SidebarVue.vue";
+import { pageSetting } from "./bus";
+import HeaderRight from "./components/HeaderRight.vue";
 import UserSetting from "./user-setting/UserSetting.vue";
-import { getDetails } from "@/api/service/store/store";
-import { pageSetting, showAddition } from "./bus";
-import Auddition from "./addition/Addition.vue"
-
 
 const t = translate("菜单");
-const route = useRoute();
-const router = useRouter();
-const realComponent = ref();
 const collapsed = ref(true);
-
-/* 批量导入组件 */
-const localComponents: Record<string, any> = import.meta.glob(
-  "../service/**/*.vue"
-);
 
 /**
  * 注释: 初始化语言
@@ -98,48 +86,17 @@ const getPageSetting = async () => {
   if (!result.data) return;
   const { logo, title } = JSON.parse(result.data);
 
-
   pageSetting.value.logo = logo;
   pageSetting.value.title = title ?? "ESL";
   document.title = title || "ESL";
 };
-let components: any = {};
-Object.keys(localComponents).forEach((key) => {
-  //匹配.vue结尾的文件名
-  const match: RegExpMatchArray | null = key.match(/[\w]+(?=.vue)/);
-  if (!match) return;
-  //组件名
-  const name: string = match[0];
-  //组件实例
-  const path: any = localComponents[key];
-  const component: any = defineAsyncComponent(path);
-  //全局注册
-  components[name] = component;
-});
 
-onMounted(() => {
-  initLang();
+onMounted(async () => {
+  await initLang();
   getPageSetting();
-  const componentName: string = route.query.module as string;
-  if (!componentName) {
-    router.push("/home?module=home");
-    return;
-  }
-  realComponent.value = markRaw(components[componentName]);
 });
-
-watch(
-  router.currentRoute,
-  () => {
-    const componentName: any = router.currentRoute.value.query.module;
-    if (!componentName) return;
-    realComponent.value = markRaw(components[componentName]);
-  },
-  {
-    deep: true,
-  }
-);
 </script>
+
 <style scoped lang="scss">
 .main-layout {
   height: 100vh;
@@ -172,6 +129,6 @@ watch(
   font-weight: 400;
   font-size: 14px;
   background: var(--color-neutral-2);
-  padding: 16px;
+  padding: 8px;
 }
 </style>

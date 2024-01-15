@@ -2,10 +2,9 @@
   <div class="x-drag-header py-6 px-16">
     <div class="flex justify-between align-center" data-drag>
       <div>
-        <x-icon :name="icon" v-if="icon"></x-icon>
         <span>{{ title }}</span>
       </div>
-      <a-button size="mini" @click="$emit('onClose')" shape="circle">
+      <a-button @click="close">
         <IconClose />
       </a-button>
     </div>
@@ -13,14 +12,15 @@
 </template>
 
 <script setup lang="ts">
-var props = defineProps({
+defineProps({
   title: String,
-  icon: String,
+  icon: String
 });
-</script>
-<script lang="ts">
-export default {
-  name: "x-drag-header",
+
+const emit = defineEmits(["onClose"]);
+
+const close = () => {
+  emit("onClose");
 };
 </script>
 

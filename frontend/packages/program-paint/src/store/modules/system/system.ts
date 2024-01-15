@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 
+// eslint-disable-next-line import/prefer-default-export
 export const systemStore = defineStore("system", {
   state: () => {
     return {
@@ -13,15 +14,15 @@ export const systemStore = defineStore("system", {
         tableLayoutFixed: false,
         showHeader: true,
         columnResizable: true,
-        stickyHeader: true,
+        stickyHeader: true
       },
       language: {
         message: undefined as any,
         local: "zh",
-        version: "",
+        version: ""
       },
-      theme: "light",
+      theme: "light"
     };
   },
-  persist: true,
+  persist: true
 });

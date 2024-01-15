@@ -1,7 +1,7 @@
 import deepMerge from "../utils/deepClone.js";
 import validate from "../utils/test.js";
 
-const baseUrl = "http://192.168.199.199:9020/epts-api";
+const baseUrl = "http://192.168.0.166:9020/epts-api";
 // const baseUrl = "http://192.168.0.166:9020/epts-api";
 // const baseUrl = "http://47.104.145.175/:9020/epts-api";
 class Request {

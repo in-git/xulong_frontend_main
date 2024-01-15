@@ -2,21 +2,20 @@
   <div class="page-setting p-16">
     <a-form
       :model="form"
-      size="mini"
-      @submit="submit"
       :wrapper-col-props="{
-        span: 12,
+        span: 12
       }"
       :label-col-props="{
-        span: 6,
+        span: 6
       }"
+      @submit="submit"
     >
       <a-card :bordered="false">
         <template #title>
           <div class="text-bold">{{ t["基础设置"] }}</div>
         </template>
         <template #extra>
-          <a-button size="mini" type="outline" html-type="submit">
+          <a-button type="outline" html-type="submit">
             {{ tc["保存"] }}
           </a-button>
         </template>
@@ -27,30 +26,30 @@
           :rules="[{ message: '2-16', minLength: 2, maxLength: 16 }]"
         >
           <a-input
+            v-model="form.title"
             :max-length="16"
             show-word-limit
-            v-model="form.title"
             :placeholder="t['请输入页面标题']"
           />
         </a-form-item>
 
         <a-form-item field="logo" label="LOGO">
           <a-image
-            :src="form.logo"
-            @click="upload"
-            :preview="false"
             v-if="!!form.logo"
+            :src="form.logo"
+            :preview="false"
             :fit="'cover'"
             width="300"
+            @click="upload"
           >
             <template #error>
-              <a-button size="mini" @click="upload">
+              <a-button @click="upload">
                 {{ t["重新上传"] }}
                 <IconUpload />
               </a-button>
             </template>
           </a-image>
-          <a-button v-else size="mini" @click="upload">
+          <a-button v-else @click="upload">
             {{ tc["上传"] }}
             <IconUpload />
           </a-button>
@@ -74,7 +73,7 @@ const tc = translate("公共模块");
 
 const form = ref({
   title: "",
-  logo: "",
+  logo: ""
 });
 const submit = async (val: any) => {
   if (val.errors) {
@@ -94,8 +93,6 @@ onMounted(async () => {
   form.value.title = title;
   window.onmousedown = (e) => {
     const target = e.target as HTMLElement;
-    console.log("持续性");
-
     if (!target.closest(".user-setting")) {
       showUserModal.value = false;
     }

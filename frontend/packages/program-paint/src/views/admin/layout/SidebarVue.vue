@@ -1,48 +1,43 @@
 <template>
   <div>
-    <div class="text-center">
-      <img
-        @load="load"
-        fit="fill"
-        :preview="false"
-        :src="comLogo"
-        class="w-100"
-        height="80"
-      />
+    <div class="text-center p-8">
+      <img fit="fill" :preview="false" :src="comLogo" class="w-100" height="80" @load="load" />
     </div>
     <a-menu :selected-keys="useKeys">
-      <div v-for="item in menuList">
+      <div v-for="(item, key) in menuList" :key="key">
         <a-sub-menu
-          :title="t[item.meta.title]"
-          :key="item.meta.path"
           v-if="item.name"
           v-show="!item.hidden"
+          :key="item.meta.path"
+          :title="t[item.meta.title] || item.meta.title"
         >
           <template #icon>
             <component :is="getIcon(item.meta.icon)"></component>
           </template>
           <a-menu-item
-            :key="m.component"
-            @click="onClickMenuItem(m)"
             v-for="m in item.children"
             v-show="!m.hidden"
+            :key="m.component"
+            @click="onClickMenuItem(m)"
           >
             <template #icon>
-              <component :is="getIcon(m.meta.icon)"></component>
+              <div class="icon">
+                <component :is="getIcon(m.meta.icon)"></component>
+              </div>
             </template>
-            {{ t[m.meta.title] }}
+            {{ t[m.meta.title] || m.meta.title }}
           </a-menu-item>
         </a-sub-menu>
         <a-menu-item
           v-if="!item.name"
+          v-show="!item.hidden"
           :key="getPath(item)"
           @click="onClickMenuItem(item.children[0])"
-          v-show="!item.hidden"
         >
           <template #icon>
             <component :is="getIcon(item.children[0].meta.icon)"></component>
           </template>
-          {{ t[item.children[0].meta.title] }}
+          {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
         </a-menu-item>
       </div>
     </a-menu>
@@ -59,6 +54,7 @@ import { useRouter } from "vue-router";
 import { pageSetting } from "./bus";
 import iconMap from "./icons";
 import logo from "./logo";
+
 const t = translate("菜单");
 const router = useRouter();
 const loading = ref(false);
@@ -75,7 +71,7 @@ const menuList = ref([] as Array<any>);
 onMounted(() => {
   getRouters().then((res) => {
     if (res.code === 200) {
-      menuList.value = res.data;
+      menuList.value = res.data.filter((item: any) => item.path);
     }
   });
 });
@@ -83,10 +79,7 @@ onMounted(() => {
 const onClickMenuItem = async (item: navItem) => {
   currentNavigation.value = item;
   router.push({
-    path: "/home/",
-    query: {
-      module: item.component,
-    },
+    path: `/${item.component}/`
   });
 };
 
@@ -100,13 +93,13 @@ watch(
   router.currentRoute,
   () => {
     useKeys.value = [];
-    const componentName: any = router.currentRoute.value.query.module;
-    if (!componentName) return;
-    useKeys.value.push(componentName);
+    useKeys.value.push(router.currentRoute.value.name?.toString() || "");
   },
   {
     deep: true,
-    immediate: true,
+    immediate: true
   }
 );
 </script>
+
+<style></style>

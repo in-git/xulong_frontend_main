@@ -2,7 +2,7 @@
   <div class="flex flex-s global-search">
     <div class="flex search-input">
       <input
-        v-model="keyword"
+        v-model="kw"
         :placeholder="placeholder"
         @keydown.enter="search"
         @blur="onBlur"
@@ -26,26 +26,20 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-const emit = defineEmits([
-  "search",
-  "update:keyword",
-  "reset",
-  "onBlur",
-  "onFocus",
-]);
+const emit = defineEmits(["search", "update:keyword", "reset", "onBlur", "onFocus"]);
 
-const keyword = ref();
+const kw = ref("");
 const props = defineProps<{
-  keyword: any;
-  placeholder: string;
+  keyword: string;
+  placeholder?: string;
 }>();
 const reset = () => {
   emit("reset");
-  keyword.value = "";
+  kw.value = "";
 };
 const search = () => {
-  emit("update:keyword", keyword.value);
-  emit("search", keyword.value);
+  emit("update:keyword", kw.value);
+  emit("search", kw.value);
 };
 
 const onBlur = () => {
@@ -67,12 +61,13 @@ const onFocus = () => {
     }
   }
   input {
-    width: 350px;
+    width: 400px;
     border: 2px solid #111;
     border-radius: 20px;
     color: #333;
     line-height: 36px;
     padding-left: 20px;
+    font-size: 14px;
   }
 
   .search-button {
@@ -82,6 +77,7 @@ const onFocus = () => {
     background-color: #111;
     right: 0;
     cursor: pointer;
+
     opacity: 0;
     &:hover {
       background-color: #333;

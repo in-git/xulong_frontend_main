@@ -1,19 +1,27 @@
-import { IColor, IType } from "@/interface/shape/IStage";
+// eslint-disable-next-line max-classes-per-file
+import { IType } from "@/interface/shape/IShape";
+import { IColor } from "@/interface/shape/IStage";
 import { BaseShape } from "./BaseShape";
 
 export class Barcode extends BaseShape {
   /* 背景颜色 */
   bgcolor: IColor;
+
   /* 是否显示文字 */
   showText: any;
+
   /* 文本 */
   text: string;
+
   /* 线条颜色 */
   textColor: IColor;
+
   /* 边距 */
   margin: number;
+
   /* 预览图，上传时需要清除 */
   src: string;
+
   constructor() {
     super(IType.BARCODE);
     this.bgcolor = IColor.WHITE;

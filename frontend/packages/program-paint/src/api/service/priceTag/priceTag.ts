@@ -1,15 +1,10 @@
 import http from "@/api/config/http";
-import {
-  IQueryParams,
-  IResponse,
-  ITableResponse,
-} from "@/interface/http/IAxios";
+import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { fileTemplate } from "../utils";
 import { Tag } from "./types";
 
 // 查询价签管理列表
-export function listPriceTag(
-  query?: IQueryParams
-): Promise<ITableResponse<Tag>> {
+export function listPriceTag(query?: IQueryParams): Promise<ITableResponse<Tag>> {
   query = JSON.parse(JSON.stringify(query));
 
   if (query) {
@@ -18,14 +13,14 @@ export function listPriceTag(
   return http.request({
     url: "/priceTag/priceTag/list",
     method: "get",
-    params: query,
+    params: query
   });
 }
 // 删除价签管理
 export function delPriceTag(tagId: Array<string>): Promise<IResponse<Tag>> {
   return http.request({
-    url: "/priceTag/priceTag/" + tagId,
-    method: "delete",
+    url: `/priceTag/priceTag/${tagId}`,
+    method: "delete"
   });
 }
 // 修改价签管理
@@ -33,7 +28,7 @@ export function updatePriceTag(data: Partial<Tag>) {
   return http.request({
     url: "/priceTag/priceTag",
     method: "put",
-    data,
+    data
   });
 }
 // 新增价签管理
@@ -41,9 +36,10 @@ export function addPriceTag(data: Tag) {
   return http.request({
     url: "/priceTag/priceTag",
     method: "post",
-    data,
+    data
   });
 }
+
 type Firmware = {
   resolutionId: string;
   version: string;
@@ -58,7 +54,7 @@ export function upgradeVersion(data: VersionType) {
   return http.request({
     url: "/firmware/firmware/upgrade",
     method: "post",
-    data,
+    data
   });
 }
 /* 硬件升级 */
@@ -66,39 +62,69 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
   return http.request({
     url: "/firmware/firmware/upgrade",
     method: "post",
-    data,
+    data
   });
 }
 /* 硬件升级 */
 export function listFw(resolutionId: string) {
   return http.request({
-    url: "/firmware/firmware/listFw?resolutionId=" + resolutionId,
-    method: "get",
+    url: `/firmware/firmware/listFw?resolutionId=${resolutionId}`,
+    method: "get"
   });
 }
 
-// 批量绑定模板接口
+// 亮灯
 export function light(data: { times: number; color: string; tags: string[] }) {
   return http.request({
     url: "priceTag/priceTag/light",
     method: "post",
-    data,
+    data
   });
 }
 // 电量,battery
 export function powerState() {
   return http.request({
     url: "priceTag/priceTag/powerState",
-    method: "get",
+    method: "get"
   });
 }
-
-
 
 // 批量绑定模板接口
 export function downloadTemplate(url: string) {
   return http.request({
     url,
-    method: "get",
+    method: "get"
   });
 }
+
+export const downloadFile = () => {
+  return fileTemplate("/priceTag/priceTag/export");
+};
+export const manifestFile = () => {
+  return fileTemplate("/priceTag/priceTag/manifest?scope=0");
+};
+
+export const transportPart = (to: string, list?: string[]) => {
+  return http.request({
+    url: "/priceTag/priceTag/shift",
+    method: "post",
+    data: {
+      list,
+      to
+    }
+  });
+};
+
+export const transportAll = (to: string, from: string) => {
+  return http.request({
+    url: "/priceTag/priceTag/shift",
+    method: "get",
+    params: {
+      to,
+      from
+    }
+  });
+};
+export const relations = () => {
+  return fileTemplate("/priceTag/priceTag/relations?scope=0");
+};

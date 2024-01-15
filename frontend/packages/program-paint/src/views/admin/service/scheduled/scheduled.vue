@@ -1,117 +1,103 @@
 <template>
-  <div class="p-16">
-    <div class="flex justify-between">
-      <div>
-        <a-button size="mini" @click="edit">{{ tc["新增"] }}</a-button>
-      </div>
-      <div class="flex gc-4">
-        <a-input-search
-          search-button
-          size="mini"
-          v-model="query.name"
-          @click="search"
-          @keydown.enter="search"
-          :button-text="tc['搜索']"
-        />
-        <a-button size="mini" @click="resetQuery" status="danger">
-          {{ tc["重置"] }}
-        </a-button>
-      </div>
-      <div class="align-center flex">
-        <InDelete @ok="deleteItem" :disabled="selectedKeys.length <= 0" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      @page-size-change="pageSizeChange"
-      v-bind="comTableConfig"
-      :scroll="{ x: '100%', y: '740px' }"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="columnsData"
-      @filter-change="filterChange"
-      :data="tableData"
-      :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      row-key="id"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-    >
-      <template #type="{ record }">
-        <a-tag size="small">
-          {{ getType(record.type)?.label }}
-        </a-tag>
-      </template>
-
-      <template #actions="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="editItem(record)">
-            {{ tc["编辑"] }}
-          </a-button>
-          <InDelete @ok="deleteItem(record.id)" size="mini" status="danger">
-            {{ tc["删除"] }}
-          </InDelete>
+  <div>
+    <a-card :bordered="false" class="mb-12">
+      <div class="flex justify-between">
+        <a-button @click="add">{{ tc["新增"] }}</a-button>
+        <div class="flex">
+          <div class="flex gc-4">
+            <a-button status="warning" @click="resetQuery">
+              {{ tc["重置"] }}
+            </a-button>
+            <a-input-search
+              v-model="query.name"
+              search-button
+              :button-text="tc['搜索']"
+              @click="search"
+              @keydown.enter="search"
+            />
+          </div>
+          <a-divider direction="vertical" class="h-100"></a-divider>
+          <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
         </div>
-      </template>
-    </a-table>
+      </div>
+    </a-card>
+    <a-card :bordered="false">
+      <a-table
+        v-bind="comTableConfig"
+        v-model:selectedKeys="selectedKeys"
+        size="medium"
+        :bordered="false"
+        :scroll="{ x: '100%', y: '740px' }"
+        page-position="bottom"
+        :columns="columnsData"
+        :data="tableData"
+        :row-selection="rowSelection"
+        row-key="id"
+        :pagination="{
+          pageSize: query.pageSize,
+          total: query.total,
+          current: query.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true
+        }"
+        @page-size-change="pageSizeChange"
+        @filter-change="filterChange"
+        @page-change="pageChange"
+      >
+        <template #type="{ record }">
+          <a-tag>
+            {{ getType(record.type)?.label }}
+          </a-tag>
+        </template>
+        <template #status="{ record }">
+          <a-switch
+            :model-value="record.status === '0'"
+            checked-color="#47976Caa"
+            unchecked-color="#FF5400aa"
+            disabled
+          ></a-switch>
+        </template>
+        <template #actions="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-link @click="editItem(record)">
+              {{ tc["编辑"] }}
+            </a-link>
+            <InDelete status="danger" @ok="deleteItem(record.id)">
+              {{ tc["删除"] }}
+            </InDelete>
+          </div>
+        </template>
+      </a-table>
+    </a-card>
 
-    <a-modal
-      body-class="p-0 modal-class h-100"
-      :style="{
-        width: '80%',
-        height: '94%',
-        left: '10%',
-        top: '3%',
-        'box-shadow': '0 0 125px #3a3a3a8e',
-      }"
-      v-model:visible="form.visible"
-      @cancel="resetForm"
-      fullscreen
-      :title="tc['操作']"
-    >
-      <new-scheduled class="h-100"></new-scheduled>
-      <template #footer>
-        <a-button @click="resetForm">{{ tc["取消"] }}</a-button>
-        <a-button @click="submit" type="primary">{{ tc["确定"] }}</a-button>
-      </template>
-    </a-modal>
+    <CreateScheduled v-if="form.visible" @on-close="form.visible = false"></CreateScheduled>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  addJobs,
-  delJobs,
-  jobsList,
-  updateJobs,
-} from "@/api/service/scheduled/scheduled";
+import { delJobs, jobsList } from "@/api/service/scheduled/scheduled";
+import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import { computed, onMounted, ref } from "vue";
-import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
 import translate from "@/hook/useTranslate";
-import newScheduled from "./new-scheduled.vue";
-import { form, getType, resetForm } from ".";
-import { getColumns } from "../../utils/form";
-import { getResult } from "@/utils/form";
-import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
-import { getUserInfo } from "@/store/modules/user/utils";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { Message } from "@arco-design/web-vue";
+import { getResult } from "@/utils/form";
+import { useEventBus } from "@vueuse/core";
+import { computed, onMounted, ref } from "vue";
+import { form, getType, productKeys, resetForm } from ".";
+import InDelete from "../../components/InDelete.vue";
+import { getColumns } from "../../utils/form";
+import { columns } from "./columns";
+import CreateScheduled from "./create-scheduled.vue";
 
+const bus = useEventBus("refresh");
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
 const t = translate("定时任务");
 const tc = translate("公共模块");
-const selectedKeys = ref([]);
+const selectedKeys = ref<string[]>([]);
+const loading = ref(true);
 
 const query = ref<IQueryParams>({
   name: "",
@@ -119,16 +105,19 @@ const query = ref<IQueryParams>({
   pageSize: 30,
   total: 10,
   orderByColumn: "create_time",
-  isAsc: "desc",
+  isAsc: "desc"
 });
 
-function getList() {
-  jobsList(query.value).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
-  });
-}
-
+const getList = async () => {
+  loading.value = true;
+  const { rows, total } = await jobsList(query.value);
+  tableData.value = rows;
+  query.value.total = total;
+  loading.value = false;
+};
+bus.on(() => {
+  getList();
+});
 onMounted(() => {
   getList();
 });
@@ -143,7 +132,7 @@ const resetQuery = () => {
     tagCode: "",
     pageNum: 1,
     pageSize: 10,
-    total: 10,
+    total: 10
   };
   getList();
 };
@@ -170,26 +159,32 @@ const editItem = (item: Scheduled) => {
   form.value.status = item.status;
 
   const details: ScheduledDetails = JSON.parse(item.details);
-  form.value.goods = details.goods;
-  form.value.fields = details.fields;
+  form.value.template = details.template as any;
+  productKeys.value = details.goods;
+  form.value.fields = details.fields.map((e: any) => {
+    if (e.type === 0) {
+      e.value = Math.ceil(e.value * 100);
+    }
+    return e;
+  });
+
   if (item.type === "0" || item.type === "2") {
-    form.value.rangDate = [
-      details.work[0] + " " + item.start,
-      details.work[1] + " " + item.stop,
-    ];
+    form.value.rangDate = [`${details.work[0]} ${item.start}`, `${details.work[1]} ${item.stop}`];
     // form.value.rangDate = [item.start, item.stop];
   } else if (item.type === "3") {
     form.value.work = details.work;
   }
 };
 
-const edit = () => {
+const add = () => {
+  resetForm();
   form.value.visible = true;
 };
 const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
   }
+  // eslint-disable-next-line prefer-destructuring
   query.value[dataIndex] = filteredValues[0];
   getList();
 };
@@ -201,62 +196,6 @@ const pageSizeChange = (size: number) => {
 const search = () => {
   query.value.pageNum = 1;
   getList();
-};
-
-const submit = async () => {
-  const userinfo = getUserInfo();
-  if (form.value.name.length === 0) {
-    Message.warning("任务名不能为空");
-    return;
-  }
-
-  let details = {
-    goods: form.value.goods,
-    fields: form.value.fields,
-    work: [] as string[],
-  };
-  let rangeTime: string[] = [];
-  if (form.value.type === "0" || form.value.type === "2") {
-    details.work = form.value.rangDate.map((item) => {
-      return item.split(" ")[0];
-    });
-  } else if (form.value.type === "3") {
-    details.work = form.value.work;
-  }
-
-  if (form.value.type === "1" || form.value.type === "3") {
-    rangeTime = form.value.rangeTime;
-  } else {
-    rangeTime = form.value.rangDate.map((item) => {
-      return item.split(" ")[1];
-    });
-  }
-  if (!rangeTime[0] || !rangeTime[1]) {
-    Message.warning("开始时间或者结束时间不能为空");
-    return;
-  }
-
-  const post = {
-    name: form.value.name,
-    type: form.value.type,
-    start: rangeTime[0],
-    stop: rangeTime[1],
-    details: JSON.stringify(details),
-    status: form.value.status,
-    deptId: userinfo.deptId,
-    id: form.value.id,
-  };
-
-  let result = undefined;
-
-  if (form.value.id.length > 0) {
-    result = await updateJobs(post);
-  } else {
-    result = await addJobs(post);
-  }
-  getResult(result, getList, null);
-  resetForm();
-  form.value.visible = false;
 };
 
 const deleteItem = async (id?: string) => {

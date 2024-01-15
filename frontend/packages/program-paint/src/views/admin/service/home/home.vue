@@ -5,19 +5,19 @@
         <a-row :gutter="16">
           <a-col :span="12">
             <a-card :title="t['标签状态']">
-              <div id="tag"></div>
+              <div id="tag" @click="go('/priceTag/')"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
             <a-card :title="t['基站状态']">
-              <div id="station"></div>
+              <div id="station" @click="go('/station/')"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
         <a-card :title="t['下发队列']">
-          <div id="queue"></div>
+          <div id="queue" @click="go('/sendqueue/')"></div>
         </a-card>
       </a-col>
     </a-row>
@@ -32,31 +32,28 @@
 </template>
 
 <script setup lang="ts">
-import * as echarts from "echarts/core";
-import {
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
-} from "echarts/components";
-import { GridComponent } from "echarts/components";
-import { UniversalTransition } from "echarts/features";
-import { LineChart, PieChart } from "echarts/charts";
-import { LabelLayout } from "echarts/features";
-import { CanvasRenderer } from "echarts/renderers";
-import { onMounted } from "vue";
-import {
-  deviceOptions,
-  queueOptions,
-  stationOptions,
-  tagOptions,
-} from "./options";
-import { watch } from "vue";
-import translate from "@/hook/useTranslate";
 import { getHomePageState } from "@/api/service/home";
+import translate from "@/hook/useTranslate";
+import { LineChart, PieChart } from "echarts/charts";
+import {
+  GridComponent,
+  LegendComponent,
+  TitleComponent,
+  TooltipComponent
+} from "echarts/components";
+import * as echarts from "echarts/core";
+import { LabelLayout, UniversalTransition } from "echarts/features";
+import { CanvasRenderer } from "echarts/renderers";
+import { onMounted, watch } from "vue";
+import { useRouter } from "vue-router";
 import { deviceData, queueData, stationData, tagData } from "./data";
+import { deviceOptions, queueOptions, stationOptions, tagOptions } from "./options";
 
 const t = translate("系统主页");
-
+const router = useRouter();
+const go = (path: string) => {
+  router.push(path);
+};
 echarts.use([
   TitleComponent,
   TooltipComponent,
@@ -66,46 +63,46 @@ echarts.use([
   LabelLayout,
   LineChart,
   UniversalTransition,
-  GridComponent,
+  GridComponent
 ]);
 const echartsList = [
   {
     id: "station",
-    options: stationOptions,
+    options: stationOptions
   },
   {
     id: "tag",
-    options: tagOptions,
+    options: tagOptions
   },
   {
     id: "queue",
-    options: queueOptions,
+    options: queueOptions
   },
   {
     id: "device",
-    options: deviceOptions,
-  },
+    options: deviceOptions
+  }
 ];
 
 const init = () => {
   getHomePageState().then((res) => {
     const { tag, hz, queue, station } = res.data;
     tagData.value.series.forEach((item) => {
-      item.data[0].value = tag.offline;
-      item.data[1].value = tag.online;
+      item.data[0]!.value = tag.offline;
+      item.data[1]!.value = tag.online;
     });
     queueData.value.series.forEach((item) => {
-      item.data[2].value = queue.timeout;
-      item.data[1].value = queue.updated;
-      item.data[0].value = queue.updating;
+      item.data[2]!.value = queue.timeout;
+      item.data[1]!.value = queue.updated;
+      item.data[0]!.value = queue.updating;
     });
     deviceData.value.series.forEach((item) => {
-      item.data = Object.values(hz).map((e: any) => parseInt(e));
+      item.data = Object.values(hz).map((e: any) => parseInt(e, 10));
     });
     deviceData.value.xAxis.data = Object.keys(hz).map((e: any) => e);
     stationData.value.series.forEach((item) => {
-      item.data[0].value = station.offline;
-      item.data[1].value = station.online;
+      item.data[0]!.value = station.offline;
+      item.data[1]!.value = station.online;
     });
 
     echartsList.forEach((item) => {
@@ -133,7 +130,7 @@ watch(
     });
   },
   {
-    deep: true,
+    deep: true
   }
 );
 </script>

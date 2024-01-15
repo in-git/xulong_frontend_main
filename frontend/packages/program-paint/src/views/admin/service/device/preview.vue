@@ -4,55 +4,65 @@
       <a-card hoverable>
         <div class="flex justify-between">
           <span>{{ t["预览"] }}</span>
-          <a-button
-            :loading="loading"
-            size="small"
-            type="primary"
-            @click="save"
-          >
-            {{ t["下发"] }}
-          </a-button>
+          <div class="flex">
+            <a-select
+              v-model="stationId"
+              :options="stationList"
+              style="width: 160px"
+              :placeholder="t['请选择基站']"
+            ></a-select>
+            <a-button :loading="loading" type="primary" @click="save">
+              {{ t["下发"] }}
+            </a-button>
+          </div>
         </div>
       </a-card>
     </div>
-    <img :src="image" :style="{ transform: `scale(${scale})` }" />
+    <div class="image-container flex flex-s">
+      <img :src="image" :style="{ transform: `scale(${scale})` }" />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import { form } from "./form";
 import { saveAndSend } from "@/api/service/device/device";
-import { ref } from "vue";
-import { Message } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
-import { getBoundCount } from '@/api/service/template/template';
+import { Message } from "@arco-design/web-vue";
+import { computed, ref } from "vue";
+import { form, stationList } from "../priceTag/form";
+import { goodsList } from "./form";
+
 const loading = ref(false);
 const t = translate("绑定下发");
+const stationId = ref("");
 
 const scale = ref(1);
 const image = computed(() => {
   return form.value.imgSrc;
 });
 const onWheel = (e: WheelEvent) => {
-
   if (e.deltaY > 0) {
     scale.value += 0.2;
-  } else {
-    if (scale.value > 0.4) {
-      scale.value -= 0.2;
-    }
+  } else if (scale.value > 0.4) {
+    scale.value -= 0.2;
   }
 };
-
 /**
  * 注释: 保存下发
  *
  * */
 const save = () => {
   loading.value = true;
+
+  const { tagId, templateId, goodsId } = form.value;
   try {
-    saveAndSend(form.value).then((res) => {
+    saveAndSend({
+      tagId,
+      templateId,
+      goodsId,
+      stationId: stationId.value,
+      goodsList: goodsList.value
+    }).then((res) => {
       if (res.code === 200) {
         Message.success(res.msg);
       }
@@ -75,6 +85,16 @@ const save = () => {
     top: 0;
     left: 0;
     width: 100%;
+  }
+  .image-container {
+    height: calc(100% - 100px);
+    overflow: hidden;
+    padding: 20px;
+    width: 100%;
+    img {
+      max-width: 100%;
+      transform-origin: 50% 30%;
+    }
   }
 }
 </style>

@@ -1,16 +1,15 @@
 <template>
   <div class="content-shortcut relative px-32 flex align-center">
     <ul class="flex gc-12 justify-between align-center nav-ul">
-      <template v-for="item in allShapeNav">
+      <template v-for="(item, key) in allShapeNav" :key="key">
         <a-tooltip :content="t[item.title]">
           <li
+            :key="item.title"
             class="px-2"
             @click="selectNav(item)"
             @mouseenter="item.showSubItems = true"
-            :key="item.title"
           >
             <!-- 底部导航 -->
-            <x-icon :name="item.icon" size="18px"></x-icon>
           </li>
         </a-tooltip>
       </template>
@@ -24,25 +23,26 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
+import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import {
   createBarcode,
   createImage,
   createQrcode,
-  createText,
+  createRect,
+  createText
 } from "@/store/events/shape.create";
-import { IShapeNavConfigProps } from "@/interface/shape/IShape";
-import { createRect } from "@/store/events/shape.create";
-import { reactive } from "vue";
-import { IType } from "@/interface/shape/IStage";
-import { showLogin, showPreview } from "@/views/paint/layout/bus";
 import { getUserInfo } from "@/store/modules/user/utils";
-import translate from "@/hook/useTranslate";
+import { showLogin, showPreview } from "@/views/paint/layout/bus";
+import { reactive } from "vue";
+
 const t = translate("模板模块");
 /**
  * 注释: 选择触发
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
+  // eslint-disable-next-line no-unused-expressions
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };
@@ -80,7 +80,7 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createBarcode();
-    },
+    }
   },
   {
     icon: "image-alt",
@@ -91,7 +91,7 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createImage();
-    },
+    }
   },
   {
     icon: "qr-code",
@@ -102,7 +102,7 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createQrcode();
-    },
+    }
   },
   {
     icon: "square",
@@ -113,7 +113,7 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createRect();
-    },
+    }
   },
   {
     icon: "fonts",
@@ -124,8 +124,8 @@ const allShapeNav = reactive([
     showSubItems: false,
     event() {
       createText();
-    },
-  },
+    }
+  }
 ]);
 </script>
 

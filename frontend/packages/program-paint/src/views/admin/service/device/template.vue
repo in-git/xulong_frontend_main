@@ -9,13 +9,11 @@
       </template>
       <template #extra>
         <div class="flex gc-4">
-          <a-button-group size="mini">
+          <a-button-group>
             <a-button @click="prePage">
               <icon-left />
             </a-button>
-            <a-tag>
-              {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }}
-            </a-tag>
+            <a-tag> {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }} </a-tag>
             <a-button type="primary" @click="nextPage">
               <icon-right />
             </a-button>
@@ -23,23 +21,22 @@
         </div>
       </template>
       <a-input-search
-        size="small"
-        :placeholder="t['请输入模板名称']"
         v-model="query.templateName"
+        :placeholder="t['请输入模板名称']"
+        class="mb-8"
         @keydown.enter="getList"
         @search="getList"
-        class="mb-8"
       ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
-        <ul class="grid-list" v-if="templateList.length">
+        <ul v-if="templateList.length" class="grid-list">
           <li
-            v-for="item in templateList"
+            v-for="(item, key) in templateList"
+            :key="key"
             class="cursor-pointer p-4"
             :class="{ active: form.templateId === item.templateId }"
             @click="selectItem(item)"
           >
             <a-image
-              alt="图片缺失"
               :src="item.imgSrc"
               width="100%"
               height="100px"
@@ -58,40 +55,45 @@
 </template>
 
 <script setup lang="ts">
+import { preview } from "@/api/service/device/device";
 import { listTemplate } from "@/api/service/template/template";
-import { ITemplate } from "@/api/service/template/types";
-import { onMounted, onUpdated, ref } from "vue";
-import { form } from "./form";
-import { clickTplPreviewWithGoods } from "@/api/service/device/device";
-import { watch } from "vue";
+import { EMAJOR, ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { onMounted, ref, watch } from "vue";
+import { form } from "../priceTag/form";
+import { goodsList, showDispatch } from "./form";
+
 const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
 const loading = ref(true);
-const query = ref({
+const query = ref<Required<IQueryParams>>({
   pageSize: 20,
   templateId: "",
   pageNum: 1,
   total: 0,
   resolutionId: "",
   templateName: "",
+  major: EMAJOR.MAIN,
+  orderByColumn: "create_time",
+  isAsc: "desc"
 });
-watch(form, () => {
-  query.value.resolutionId = form.value.resolutionId ?? "";
-  query.value.templateName = "";
-  getList();
-});
-const getList = () => {
+const getList = async () => {
   loading.value = true;
-  listTemplate(query.value).then((res) => {
-    templateList.value = res.rows;
-    query.value.total = res.total;
-    loading.value = false;
+
+  query.value.resolutionId = form.value.resolutionId || "";
+  const { total, rows } = await listTemplate(query.value);
+  templateList.value = rows.map((item) => {
+    item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
+    return item;
   });
+  query.value.total = total;
+  loading.value = false;
 };
+
 const prePage = () => {
   if (query.value.pageNum >= 2) {
-    query.value.pageNum--;
+    query.value.pageNum -= 1;
     templateList.value = [];
     getList();
   }
@@ -101,25 +103,42 @@ const nextPage = () => {
   const pages = Math.ceil(query.value.total / query.value.pageSize);
   if (query.value.pageNum < pages) {
     templateList.value = [];
-    query.value.pageNum++;
+    query.value.pageNum += 1;
     getList();
   }
 };
 
 const selectItem = async (item: ITemplate) => {
-  form.value.templateId = item.templateId;
+  form.value.templateId = item.templateId!;
 
-  // if (!form.value.goodsId) {
-  //   Message.info(t.value["请选择商品"]);
-  //   return;
-  // }
-  clickTplPreviewWithGoods({
-    templateId: form.value.templateId,
-    goodsId: form.value.goodsId,
-  }).then((res) => {
-    form.value.imgSrc = res.data;
+  goodsList.value = item.goodsList!;
+
+  const params = item.goodsList!.map((e) => {
+    form.value.goodsList.forEach((v) => {
+      if (v.label === e.label) {
+        e.value = v.value;
+      }
+    });
+    return e;
   });
+
+  const { data } = await preview({
+    templateId: form.value.templateId,
+    goodsList: params,
+    tagCode: form.value.tagCode
+  });
+  form.value.imgSrc = data;
 };
+
+onMounted(() => {
+  query.value.resolutionId = form.value.resolutionId ?? "";
+  query.value.templateName = "";
+});
+
+watch(showDispatch, () => {
+  query.value.pageNum = 1;
+  getList();
+});
 </script>
 
 <style lang="scss" scoped>

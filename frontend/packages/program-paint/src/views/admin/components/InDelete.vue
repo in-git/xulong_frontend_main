@@ -2,14 +2,17 @@
   <a-popconfirm
     :content="tc['是否执行']"
     position="br"
-    @ok="ok"
-    @cancel="cancel"
     :ok-text="tc['确定']"
     :cancel-text="tc['取消']"
     v-bind="$attrs"
+    @ok="ok"
+    @cancel="cancel"
   >
-    <a-button size="mini" :disabled="disabled" status="danger" v-bind="$attrs">
-      <slot> {{ tc["批量删除"] }}</slot>
+    <a-button :disabled="disabled" status="danger" type="text" v-bind="$attrs">
+      <slot>
+        <icon-delete size="14" />
+        {{ tc["批量删除"] }}
+      </slot>
     </a-button>
   </a-popconfirm>
 </template>
@@ -19,8 +22,8 @@ import translate from "@/hook/useTranslate";
 
 const emit = defineEmits(["ok", "cancel"]);
 const tc = translate("公共模块");
-var props = defineProps({
-  disabled: Boolean,
+defineProps({
+  disabled: Boolean
 });
 function ok() {
   emit("ok");

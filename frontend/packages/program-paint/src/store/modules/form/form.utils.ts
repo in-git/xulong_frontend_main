@@ -1,5 +1,5 @@
-import { formStore } from "./form";
 import { storeToRefs } from "pinia";
+import { formStore } from "./form";
 
 export const getTagTableConfig = () => {
   const store = storeToRefs(formStore());

@@ -1,22 +1,17 @@
-import { focus } from "./foucs";
-import { App } from "vue";
-import { copy } from "./copy";
-import { draggable } from "./draggable";
-import { waves } from "./waves";
-import { loading } from "./loading";
-import { clickoutside } from "./clickoutside";
-import { ellipsis } from "./ellipsis";
-import { tooltip } from "./tooltip";
-import { auth } from "./auth";
-import { noPaste } from "./no-paste";
-import "./directives.scss";
+import { App } from 'vue';
+import { auth } from './auth';
+import { copy } from './copy';
+import './directives.scss';
+import { draggable } from './draggable';
+import { ellipsis } from './ellipsis';
+import { focus } from './focus';
+import { noPaste } from './no-paste';
+import { tooltip } from './tooltip';
+
 export default {
   install(app: App) {
     copy(app);
     draggable(app);
-    waves(app);
-    loading(app);
-    clickoutside(app);
     focus(app);
     tooltip(app);
     ellipsis(app);

@@ -3,16 +3,16 @@
     <x-collapse expand :title="t['私有配置']">
       <a-space direction="vertical" fill>
         <a-textarea
-          :autoSize="false"
-          allowClear
-          @keydown.enter="setSrc"
           v-model="src"
+          :auto-size="false"
+          allow-clear
           placeholder="Image Src"
           class="w-100"
+          @keydown.enter="setSrc"
         ></a-textarea>
         <div class="justify-between flex">
           <div class="text-999 text-12">{{ t["抖动"] }}</div>
-          <a-radio-group @change="setImageisDithered" v-model="isDithered">
+          <a-radio-group v-model="isDithered" @change="setImageisDithered">
             <a-radio :value="false">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
             </a-radio>
@@ -26,12 +26,12 @@
           <a-switch
             v-model="isRotate"
             @change="setRotate"
-            size="small"
+
           ></a-switch>
         </div> -->
         <div class="justify-between flex align-center">
           <div class="text-999 text-12">{{ t["删除图片"] }}</div>
-          <a-button shape="circle" size="mini" @click="deleteImage">
+          <a-button @click="deleteImage">
             <icon-delete />
           </a-button>
         </div>
@@ -42,10 +42,12 @@
 
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
+import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { ref,watch } from "vue";
+import { ref, watch } from "vue";
+
 const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
@@ -63,11 +65,11 @@ const setSrc = () => {
  * */
 const setImageisDithered = async () => {
   if (isDithered.value) {
-    var image = await dithered({
+    const image = await dithered({
       color: stageConfig.value.deviceColor,
       height: currentShape.value.h,
       width: currentShape.value.w,
-      str: currentShape.value.src,
+      str: currentShape.value.src
     });
     currentShape.value.cacheSrc = image.data;
   } else {
@@ -80,12 +82,16 @@ const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
 };
-watch(currentShape,()=>{
-  isDithered.value=currentShape.value.keep
-},{
-  deep:true,
-  immediate:true
-})
+watch(
+  currentShape,
+  () => {
+    isDithered.value = currentShape.value.keep;
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 </script>
 
 <style lang="scss" scoped>

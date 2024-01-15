@@ -1,189 +1,160 @@
 <template>
-  <div class="table-container">
-    <div class="flex justify-between">
-      <div></div>
-      <div class="flex gc-4">
-        <a-input-search
-          search-button
-          size="mini"
-          v-model="query.tagCode"
-          @click="search"
-          @keydown.enter="search"
-          :button-text="tc['搜索']"
-          :placeholder="t['价签编码']"
-        />
-        <a-button size="mini" @click="resetQuery" status="danger">
-          {{ tc["重置"] }}
-        </a-button>
+  <div class="queue">
+    <a-card class="mb-16">
+      <div class="flex gc-16 justify-between">
+        <div>{{ t["下发队列"] }}</div>
+        <div>
+          <a-dropdown>
+            <a-button type="text">{{ t["按时间补发"] }} <IconDown /></a-button>
+            <template #content>
+              <a-doption
+                v-for="(item, key) in reissueTimeList"
+                :key="key"
+                @click="reissueWithTime(item.value)"
+              >
+                {{ t[item.label] }}
+              </a-doption>
+            </template>
+          </a-dropdown>
+        </div>
       </div>
-      <div class="flex align-center gc-4">
-        <a-popover trigger="click">
-          <a-button size="mini">{{ tc['列配置'] }}</a-button>
-          <template #content>
-            <a-transfer
-              :data="transferColumns()"
-              v-model:model-value="tableConfig.defaultField"
-              :title="[tc['已隐藏'], tc['已显示']]"
-              @change="setColumns"
-            />
-          </template>
-        </a-popover>
-        <InDelete @ok="delByIds" :disabled="selectedKeys.length <= 0" />
-      </div>
-    </div>
-    <a-divider></a-divider>
-    <a-table
-      @page-size-change="pageSizeChange"
-      :scroll="{ x: '100%', y: '740px' }"
-      page-position="bottom"
-      :bordered="{ cell: true }"
-      :columns="columnsData"
-      @filter-change="filterChange"
-      :data="tableData"
-      :row-selection="rowSelection"
-      v-model:selectedKeys="selectedKeys"
-      @page-change="pageChange"
-      row-key="queueId"
-      :pagination="{
-        pageSize: query.pageSize,
-        total: query.total,
-        current: query.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true,
-      }"
-    >
-      <template #status="{ record }">
-        <a-tag :color="getQueueStatus(record.status)?.color" size="small">
-          {{ getQueueStatus(record.status)?.text }}
-        </a-tag>
-      </template>
-      <template #actions="{ record }">
-        <a-button
-          size="mini"
-          @click="retry(record)"
-          :disabled="record.status !== '4'"
-          >{{ t["重新下发"] }}</a-button
-        >
-      </template>
-    </a-table>
+    </a-card>
+    <a-card>
+      <a-table
+        :pagination="{
+          pageSize: tableConfig.pageSize,
+          current: query.pageNum,
+          total: query.total,
+          showTotal: true
+        }"
+        size="medium"
+        :loading="tableLoading"
+        :columns="columns"
+        :data="tableData"
+        @page-change="pageChange"
+      >
+        <template #progress="{ record }">
+          <a-progress :percent="progress(record).percent" :status="progress(record).status" />
+        </template>
+        <template #status="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-tag color="red" bordered>{{ record.timeout }}</a-tag>
+            <a-tag color="green">{{ record.suc }}</a-tag>
+            <a-tag color="orange">{{ record.wait }}</a-tag>
+          </div>
+        </template>
+        <template #index="{ rowIndex }">
+          {{ rowIndex + 1 }}
+        </template>
+        <template #triggerType="{ record }">
+          <a-tag>{{ t[record.triggerType] }} </a-tag>
+        </template>
+
+        <template #actions="{ record }">
+          <a-link @click="reissue(record)">{{ t["补发"] }}</a-link>
+          <a-tag class="mr-8" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
+        </template>
+      </a-table>
+    </a-card>
+    <a-modal v-model:visible="modelVisible" fullscreen :title="t['下发队列']" @close="reset">
+      <DetailsVue ref="detailsRef" :batch-name="batchName"></DetailsVue>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { delSendqueue, listSendqueue } from "@/api/service/sendqueue/sendqueue";
-import { QueueItem } from "@/api/service/sendqueue/types";
-import useTableConfig from "@/hook/useTableConfig";
-import { computed, onMounted, ref, watch } from "vue";
-import InDelete from "../../components/InDelete.vue";
-import { columns, transferColumns } from "./columns";
-import { getColumns } from "@/views/admin/utils/form";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { getQueueStatus } from "@/data/system/status";
-import { getResult } from "@/utils/form";
-import { reissue } from "@/api/service/sendqueue/sendqueue";
-import { getQueueTableConfig } from "@/store/modules/form/form.utils";
-const { rowSelection, selectedKeys } = useTableConfig(columns);
-const tableData = ref([] as Array<QueueItem>);
+import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
+import { QueueGroup } from "@/api/service/sendqueue/types";
+import translate from "@/hook/useTranslate";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { Message } from "@arco-design/web-vue";
+import { computed, onMounted, ref } from "vue";
+import { groupColumns } from "./column";
+import DetailsVue from "./details/details.vue";
+import { ITime, reissueTimeList } from "./sendqueue";
+
 const t = translate("下发队列");
-const tc = translate("公共模块");
-const tableConfig = getQueueTableConfig();
-const props = defineProps<{
-  tagCode?: string;
-}>();
-/* 翻译后的表格列 */
-const query = ref<{ [key: string]: any }>({
-  tagCode: "",
+const tableData = ref<QueueGroup[]>([]);
+
+const detailsRef = ref();
+const tableLoading = ref(true);
+/* 重发时间列表 */
+
+/* 批次名称 */
+const batchName = ref("");
+
+const modelVisible = ref(false);
+
+const query = ref<IQueryParams>({
   pageNum: 1,
-  pageSize: 20,
-  total: 0,
+  total: 0
 });
 
-function getList() {
-  listSendqueue(query.value).then((res) => {
-    tableData.value = res.rows;
-    query.value.total = res.total;
-  });
-}
-
-const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
-    item.align = "center";
-    if (!item.width) item.width = 120;
-    item.slotName = item.dataIndex;
-    return (
-      Object.values(tableConfig.defaultField).findIndex(
-        (e) => e === item.dataIndex
-      ) > -1
-    );
-  });
+const reset = () => {
+  detailsRef.value.resetQuery();
+};
+const tableConfig = ref({
+  loading: true,
+  pageSize: 20
 });
+const reissueWithTime = async (time: ITime) => {
+  const { msg } = await reissueByTime(time.time, time.value);
+  Message.success(msg);
+};
+const reissue = async (record: QueueGroup) => {
+  const { msg } = await batchReissue(record.batchName);
+  Message.success(msg);
+};
+
+const progress = (record: QueueGroup) => {
+  const percent = parseFloat((record.suc / record.total).toFixed(2));
+  let status: any = "default";
+  if (percent < 0.3) {
+    status = "danger";
+  } else if (percent < 0.6) {
+    status = "warning";
+  } else {
+    status = "success";
+  }
+
+  return {
+    percent,
+    status
+  };
+};
+const getList = async () => {
+  tableLoading.value = true;
+  const { rows, total } = await groupsList(query.value);
+  tableData.value = rows;
+  tableConfig.value.loading = false;
+  query.value.total = total;
+  tableLoading.value = false;
+};
+const pageChange = (index: number) => {
+  query.value.pageNum = index;
+  getList();
+};
 onMounted(() => {
   getList();
 });
-watch(props, () => {
-  if (!props.tagCode) {
-    return;
-  } else {
-    query.value.tagCode = props.tagCode;
+
+const getDetail = async (record: QueueGroup) => {
+  modelVisible.value = true;
+  batchName.value = record.batchName;
+
+  if (detailsRef.value) {
+    detailsRef.value.getListByBatchName(record.batchName);
   }
-  getList();
+};
+const columns = computed(() => {
+  return groupColumns.map((e) => {
+    e.align = "center";
+    e.slotName = e.dataIndex;
+    e.title = t.value[e.title as string] || e.title;
+
+    return e;
+  });
 });
-function pageChange(index: number) {
-  query.value.pageNum = index;
-  getList();
-}
-
-async function delByIds() {
-  const result = await delSendqueue(selectedKeys.value);
-  selectedKeys.value = [];
-  getResult(result, getList, tableData.value);
-  selectedKeys.value = [];
-}
-
-const retry = async (item: QueueItem) => {
-  const result = await reissue(item.queueId);
-  getResult(result, getList, tableData.value);
-};
-
-const setColumns = () => {
-  if (tableConfig.defaultField.length === 0) {
-    tableConfig.defaultField = [
-      "tagCode",
-      "goodsName",
-      "status",
-      "err",
-      "sendTime",
-      "index",
-      "optional",
-    ];
-  }
-};
-
-const resetQuery = () => {
-  query.value = {
-    tagCode: "",
-    pageNum: 1,
-    pageSize: 10,
-    total: 10,
-  };
-  getList();
-};
-const filterChange = (dataIndex: string, filteredValues: string[]) => {
-  if (dataIndex === "resolutionDesc") {
-    dataIndex = "resolutionId";
-  }
-  query.value[dataIndex] = filteredValues[0];
-  getList();
-};
-const pageSizeChange = (size: number) => {
-  query.value.pageSize = size;
-  getList();
-};
-
-const search = () => {
-  query.value.pageNum = 1;
-  getList();
-};
 </script>
+
+<style lang="scss" scoped></style>

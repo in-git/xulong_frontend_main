@@ -1,5 +1,7 @@
 import { navItem } from "@/api/service/system/types";
 import { ref } from "vue";
+
+// eslint-disable-next-line import/prefer-default-export
 export const currentNavigation = ref<navItem>({
   alwaysShow: true,
   children: [],
@@ -8,10 +10,10 @@ export const currentNavigation = ref<navItem>({
   meta: {
     title: "首页",
     icon: "",
-    noCache: false,
+    noCache: false
   },
   name: "",
   path: "",
   redirect: "",
-  params: undefined,
+  params: undefined
 });

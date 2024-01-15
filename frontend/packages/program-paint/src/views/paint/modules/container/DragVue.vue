@@ -1,57 +1,47 @@
 <template>
-  <div
-    class="drag-parent relative w-100 h-100"
-    id="drag-parent"
-    @mousedown="parentMousdown"
-  >
+  <div id="drag-parent" class="drag-parent relative w-100 h-100" @mousedown="parentMousdown">
     <!-- <PositionInfo
       v-show="
         stageConfig.showSize &&
         !dragBoxConfig.show &&
-        shapeList.length !== 0
       "
     /> -->
     <DynoItem
-      v-for="item in shapeList"
+      v-for="item in currentStage.components"
+      v-show="item.show"
+      :id="item.id"
+      :key="item.id"
       :w="item.w"
       :h="item.h"
-      :scale="stageConfig.scale"
+      :scale="currentStage.scale"
       :x="item.x"
       :y="item.y"
       :parent="item.parent"
-      :id="item.id"
       :z="item.z"
       :axis="item.axis"
-      :minHeight="item.minHeight"
-      :minWidth="item.minHeight"
-      :disableUserSelect="item.disableUserSelect"
+      :min-height="item.minHeight"
+      :min-width="item.minHeight"
+      :disable-user-select="item.disableUserSelect"
       :active="selectSet.has(item.id)"
-      :preventDeactivation="item.preventDeactivation"
-      :lockAspectRatio="item.lockAspectRatio"
+      :prevent-deactivation="item.preventDeactivation"
+      :lock-aspect-ratio="item.lockAspectRatio"
       :grid="item.grid"
       :class="['drag-item']"
-      classNameActive="drag-active"
+      class-name-active="drag-active"
+      :handles="item.handles"
+      :data-id="item.id"
+      data-shape
+      :draggable="item.draggable && !stageConfig.draggable && !item.lock && !item.edit"
+      :resizable="!item.lock && item.resizable"
       @activated="activated(item)"
       @mouseup="mouseup(item)"
       @dragging="dragging"
       @resizing="onResize"
       @deactivated="deactivated"
       @resize-stop="resizeStop"
-      :handles="item.handles"
-      v-show="item.show"
-      :data-id="item.id"
-      data-shape
-      :draggable="
-        item.draggable && !stageConfig.draggable && !item.lock && !item.edit
-      "
-      @onContextmenu="createContextmenu(item)"
-      :key="item.id"
-      :resizable="!item.lock && item.resizable"
+      @on-contextmenu="createContextmenu(item)"
     >
-      <div
-        class="auxiliary-line w-100 h-100"
-        v-if="stageConfig.showOutline"
-      ></div>
+      <div v-if="stageConfig.showOutline" class="auxiliary-line w-100 h-100"></div>
       <!-- 矩形 -->
       <div
         v-if="item.type === 'rect'"
@@ -64,13 +54,20 @@
         v-if="item.type === 'video'"
         data-shape
         data-contextmenu
-        @dblclick="uploadVideo"
         :style="componentStyle(item)"
+        @dblclick="uploadVideo"
       >
-        <video autoplay :width="item.w" :height="item.h" v-if="!!item.src">
-          <source :src="item.src" />
+        <video
+          v-if="!!item.src"
+          autoplay
+          :width="item.w"
+          :height="item.h"
+          :src="item.src"
+          :controls="true"
+        >
+          <source :key="item.src" />
         </video>
-        <div class="no-video w-100 h-100 flex flex-s" v-else>
+        <div v-else class="no-video w-100 h-100 flex flex-s">
           {{ t["上传"] }}
         </div>
       </div>
@@ -79,36 +76,28 @@
         v-if="item.type === 'text'"
         data-shape="text"
         :class="[item.textPosition]"
-        @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="
-          (getTextStyle(item),
-          {
-            border: item.hasBorder
-              ? `1px solid ${item.borderColor} !important`
-              : 'none',
-          })
-        "
+        :style="getTextStyle(item)"
+        @dblclick="onDblClick(item)"
       >
         <div
-          data-contextmenu
-          v-text="item.text"
           v-if="!item.edit"
+          data-contextmenu
           :style="getTextStyle(item)"
           class="w-100 h-100"
           :class="[item.textPosition]"
+          v-text="item.text"
         ></div>
         <textarea
+          v-else
+          v-model="item.text"
           v-focus
+          v-noPaste
           data-contextmenu
           class="w-100 h-100"
-          v-noPaste
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
-          v-model="item.text"
-          v-else
         ></textarea>
       </div>
 
@@ -117,44 +106,37 @@
         v-if="item.type === 'd-text'"
         data-shape="text"
         :class="[item.textPosition]"
-        @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
         data-contextmenu
-        :style="
-          (getTextStyle(item),
-          {
-            border: item.hasBorder
-              ? `1px solid ${item.borderColor} !important`
-              : 'none',
-          })
-        "
+        :style="getTextStyle(item)"
+        @dblclick="onDblClick(item)"
       >
         <div
-          v-text="item.text"
           v-if="!item.edit"
           :style="getTextStyle(item)"
           class="w-100 h-100"
           :class="[item.textPosition]"
           data-contextmenu
-        ></div>
+        >
+          {{ item.text }}
+        </div>
         <textarea
+          v-else
+          v-model="item.text"
           v-focus
+          v-noPaste
           data-contextmenu
           class="w-100 h-100"
-          v-noPaste
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
-          v-model="item.text"
-          v-else
         ></textarea>
       </div>
       <!-- SVG -->
       <div
         v-if="item.type === 'svg'"
+        :key="item.src"
         data-shape="svg"
         :style="(svgStyle(item), componentStyle(item))"
-        :key="item.src"
         data-contextmenu
       >
         <SvgContainer
@@ -164,7 +146,7 @@
           :height="item.h"
           :stroke="item.stroke"
           :fill="item.fill"
-          :strokeWidth="item.strokeWidth"
+          :stroke-width="item.strokeWidth"
         />
       </div>
       <!-- canvas -->
@@ -187,10 +169,7 @@
         data-contextmenu
         :style="componentStyle(item)"
       >
-        <IconQrcode
-          class="w-100 h-100"
-          style="pointer-events: none; color: black"
-        />
+        <IconQrcode class="w-100 h-100" style="pointer-events: none; color: black" />
       </div>
       <!-- 条形码 -->
       <div
@@ -210,8 +189,8 @@
       ></div>
       <!-- 图片 -->
       <div
-        :style="componentStyle(item)"
         v-if="item.type === 'image'"
+        :style="componentStyle(item)"
         data-shape="image"
         data-contextmenu
       >
@@ -219,8 +198,8 @@
         <div
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
-          @dblclick="uploadFile('image/*')"
           data-contextmenu
+          @dblclick="uploadFile('image/*')"
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
@@ -229,12 +208,7 @@
           :style="{ transform: `rotate(${item.rotate}deg)` }"
           @dblclick="uploadFile('image/*')"
         >
-          <img
-            :src="item.cacheSrc"
-            data-contextmenu
-            :width="item.w"
-            :height="item.h"
-          />
+          <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" />
         </div>
       </div>
       <!-- 动态图片 -->
@@ -255,49 +229,34 @@
     </DynoItem>
     <!-- position -->
 
-    <!-- subline -->
-    <SublineVue
-      v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show"
-    />
+    <!-- auxiliaryLine -->
+    <AuxiliaryLine v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
-import { svgStyle } from "./shape-config/svg.event";
-import { uploadVideo } from "./shape-config/video.event";
-import {
-  getTextStyle,
-  onTextBlur,
-  onDblClick,
-  onTextKeyDown,
-  onTextFocus,
-} from "./shape-config/text.event";
-import { uploadFile } from "./shape-config/image.event";
 
+import { addIdInSet, currentShape, dragBoxConfig, selectSet } from "@/data/bus/shapes";
 import {
+  currentStage,
   propMode,
   setComponentMode,
   setHandleScale,
-  stageConfig,
+  stageConfig
 } from "@/data/bus/stage";
-import PositionInfo from "./PositionInfo.vue";
-import { dragBoxConfig } from "@/data/bus/shapes";
-import {
-  addIdInSet,
-  currentShape,
-  selectSet,
-  shapeList,
-} from "@/data/bus/shapes";
-import { IShapeProps } from "@/interface/shape/IShape";
-import { updateShape } from "@/store/events/shape.actions";
-import SublineVue from "./SublineVue.vue";
-import { filterBoolean } from "@/utils/utils";
-import { CSSProperties, nextTick } from "vue";
-import { setMenuData } from "@/plugins/contextmenu/contextmenu";
-import SvgContainer from "./SvgContainer.vue";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import translate from "@/hook/useTranslate";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { setMenuData } from "@/plugins/contextmenu/contextmenu";
+import { updateShape } from "@/store/events/shape.actions";
+import { CSSProperties, nextTick } from "vue";
+import AuxiliaryLine from "./AuxiliaryLine.vue";
+import SvgContainer from "./SvgContainer.vue";
+import { uploadFile } from "./shape-config/image.event";
+import { svgStyle } from "./shape-config/svg.event";
+import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
+import { uploadVideo } from "./shape-config/video.event";
 
 const t = translate("模板模块");
 /**
@@ -339,6 +298,12 @@ const mouseup = (item: any) => {
   nextTick(() => {
     setHandleScale();
   });
+  if (currentShape.value.x < 0) {
+    currentShape.value.x = 0;
+  }
+  if (currentShape.value.y < 0) {
+    currentShape.value.y = 0;
+  }
   updateShape(currentShape.value);
 };
 /**
@@ -349,15 +314,16 @@ const onResize = (left: number, top: number, width: number, height: number) => {
   currentShape.value.x = Math.ceil(left);
   currentShape.value.y = Math.ceil(top);
   currentShape.value.w = Math.ceil(width);
+
   currentShape.value.h = Math.ceil(height);
   if (currentShape.value.lockAspectRatio) {
     currentShape.value.w = width;
     currentShape.value.h = height;
+    // eslint-disable-next-line no-restricted-globals
     if (isNaN(width) || isNaN(height)) {
       currentShape.value.h = height;
       currentShape.value.w = height;
     }
-    return;
   }
 };
 /**
@@ -374,10 +340,8 @@ const deactivated = () => {
 const componentStyle = (item: IShapeProps): CSSProperties => {
   return {
     outlineColor: item.borderColor,
-    border: item.hasBorder
-      ? `1px solid ${item.borderColor} !important`
-      : "none",
-    backgroundColor: item.bgcolor,
+    border: item.hasBorder ? `1px solid ${item.borderColor} !important` : "none",
+    backgroundColor: item.bgcolor
   };
 };
 
@@ -390,19 +354,20 @@ const createContextmenu = (shape: IShapeProps) => {
   setMenuData(shapeContextmenu.value);
 };
 
-
 const parentMousdown = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
   propMode.value = target.id === "drag-parent";
 };
 </script>
+
 <script lang="ts">
 export default {
   components: {
     DynoItem,
-    SublineVue,
-    SvgContainer,
-  },
+    AuxiliaryLine,
+    SvgContainer
+  }
 };
 </script>
+
 <style lang="scss" scoped></style>

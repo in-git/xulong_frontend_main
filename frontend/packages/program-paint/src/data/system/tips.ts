@@ -1,4 +1,5 @@
-export const tips=`
+// eslint-disable-next-line import/prefer-default-export
+export const tips = `
   快捷键操作
   alt+1:多媒体图形
   alt+2:条形码
@@ -17,4 +18,4 @@ export const tips=`
   shift+控制水平/垂直拖拽,等比缩放
 
   组件鼠标右键具有快捷功能
-`
+`;

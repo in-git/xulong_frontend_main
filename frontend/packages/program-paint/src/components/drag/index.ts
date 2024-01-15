@@ -1,2 +1,4 @@
-import { ref } from 'vue';
-export const dragActive = ref("")
+import { ref } from "vue";
+
+// eslint-disable-next-line import/prefer-default-export
+export const dragActive = ref("");

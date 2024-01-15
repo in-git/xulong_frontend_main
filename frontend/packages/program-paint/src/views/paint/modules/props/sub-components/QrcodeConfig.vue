@@ -2,38 +2,32 @@
   <div>
     <x-collapse expand :title="t['私有配置']">
       <a-space fill direction="vertical">
-        <a-space class="flex justify-between px-16" fill>
+        <a-space v-if="currentShape.type !== 'd-qrcode'" class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["文字"] }}</div>
-          <a-input
-            v-model="currentShape.text"
-            style="width: 120px"
-            size="mini"
-            @change="changeText"
-          ></a-input>
+          <a-input v-model="currentShape.text" style="width: 120px" @change="changeText"></a-input>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["大小"] }}</div>
           <a-input-number
-            :options="colorList"
             v-model="currentShape.size"
+            :options="colorList"
             style="width: 120px"
-            size="mini"
           ></a-input-number>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
           <color-picker
+            v-model="currentShape.bgcolor"
             style="width: 120px"
             @change="setbackgroundColor"
-            v-model="currentShape.bgcolor"
           ></color-picker>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
           <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
           <color-picker
+            v-model="currentShape.textColor"
             style="width: 120px"
             @change="setLineColor"
-            v-model="currentShape.textColor"
           ></color-picker>
         </a-space>
       </a-space>
@@ -43,39 +37,40 @@
 
 <script setup lang="ts">
 import { previewQrCode } from "@/api/service/utils";
-import { colorList } from "@/data/system/selection";
+import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
+import { colorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { watch } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
-const setbackgroundColor = async (color: any) => {
-  currentShape.value.bgcolor = color;
-  var qrimage = await preview();
-  currentShape.value.src = qrimage.data;
-};
-
-const setLineColor = async (color: any) => {
-  currentShape.value.textColor = color;
-  var qrimage = await preview();
-  currentShape.value.src = qrimage.data;
-};
-async function changeText() {
-  var qrimage = await preview();
-  currentShape.value.src = qrimage.data;
-}
 
 const preview = async () => {
-  return await previewQrCode({
+  return previewQrCode({
     text: currentShape.value.text,
     /* 二维码的大小 */
     size: currentShape.value.size,
     bgcolor: currentShape.value.bgcolor,
     textColor: currentShape.value.textColor,
-    margin: 0,
+    margin: 0
   });
 };
+const setbackgroundColor = async (color: any) => {
+  currentShape.value.bgcolor = color;
+  const qrimage = await preview();
+  currentShape.value.src = qrimage.data;
+};
+
+const setLineColor = async (color: any) => {
+  currentShape.value.textColor = color;
+  const qrimage = await preview();
+  currentShape.value.src = qrimage.data;
+};
+async function changeText() {
+  const qrimage = await preview();
+  currentShape.value.src = qrimage.data;
+}
 
 watch(
   currentShape,
@@ -87,7 +82,7 @@ watch(
   },
   {
     immediate: true,
-    deep: true,
+    deep: true
   }
 );
 </script>

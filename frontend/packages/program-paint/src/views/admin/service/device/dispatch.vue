@@ -7,10 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import TemplateVue from "./template.vue";
 import GoodsVue from "./goods.vue";
 import PreviewVue from "./preview.vue";
+import TemplateVue from "./template.vue";
 </script>
-
-<style lang="scss" scoped>
-</style>
