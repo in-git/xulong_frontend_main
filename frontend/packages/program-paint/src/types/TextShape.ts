@@ -143,8 +143,6 @@ export class DynamicText extends TextShape {
 
     this.format = false;
     this.fieldType = 0;
-    /* 动态字段默认不换行 */
-    this.wrap = "nowrap";
     this.decimal = textFormat;
   }
 }
