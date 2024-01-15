@@ -231,19 +231,31 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Map<String, Long> mGoodsSku = refGoodsMap(goodsLists, false);
         // 无效条码
         List<String> barcodeList = new ArrayList<>();
-        List<EptGoods> goodsList = list.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode()) || StringUtils.isNotBlank(t.getSku())).filter(t -> t.getRetailPrice() != null).map(t -> {
-            Long id = refGoodsId(mGoods, t.getBarCode());
-            if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
-                t.setGoodsId(id);
-                return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
-            }
-            barcodeList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
-            return null;
-        }).filter(Objects::nonNull).collect(Collectors.toList());
+        // 价格有误
+        List<String> priceList = new ArrayList<>();
+        List<EptGoods> goodsList = list.stream()
+                .filter(t -> StringUtils.isNotBlank(t.getBarCode()) || StringUtils.isNotBlank(t.getSku()))
+                .map(t -> {
+                    Long id = refGoodsId(mGoods, t.getBarCode());
+                    if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
+                        t.setGoodsId(id);
+                        if (digits(t)) {
+                            priceList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
+                            return null;
+                        }
+                        return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
+                    }
+                    barcodeList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
+                    return null;
+                })
+                .filter(Objects::nonNull).collect(Collectors.toList());
 
         String message = "[NONE]";
         if (!barcodeList.isEmpty()) {
             message = MessageUtils.message(locale, "goods.batch.not.match.barcode", String.join("、", barcodeList));
+        }
+        if (!priceList.isEmpty()) {
+            message = ("[NONE]".equals(message) ? "" : message) + MessageUtils.message(locale, "goods.input.price") + ":" + String.join("、", priceList);
         }
 
         int count = 0;
@@ -273,7 +285,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private boolean digits(@NotNull EptGoodsVo t) {
         // 价格限制
         Pattern pattern = Pattern.compile("^\\d{1,6}(\\.\\d{1,2})?$");
-        if (t.getRetailPrice() == null || !pattern.matcher(t.getRetailPrice().toString()).matches()) {
+        if (t.getRetailPrice() != null && !pattern.matcher(t.getRetailPrice().toString()).matches()) {
             return true;
         }
         if (t.getMemberPrice() != null && !pattern.matcher(t.getMemberPrice().toString()).matches()) {
