@@ -39,6 +39,9 @@
         </div>
       </div>
     </div>
+    <a-modal v-model:visible="visible">
+      <Result v-bind="uploadResult"></Result>
+    </a-modal>
   </div>
 </template>
 
@@ -47,10 +50,22 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
+import Result from "@/components/result/Result.vue";
+import { ExcelResult } from "@/components/result/types";
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { showExcel } from "./bus";
+
+const uploadResult = ref<ExcelResult>({
+  suc: 0,
+  sum: 0,
+  unknown: 0,
+  exists: 0,
+  tips: []
+});
+
+const visible = ref(false);
 
 type Types = {
   title: string;
@@ -89,8 +104,12 @@ const list: Types[] = [
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/warehouse/xlsx", "0");
-      getResult(result.data);
+      const { data } = await updateFile(file, "/priceTag/priceTag/warehouse/xlsx", "0");
+      getResult(data);
+      console.log(data.data);
+
+      visible.value = true;
+      uploadResult.value = data.data as any;
     },
     auth: getAuth()
   },
