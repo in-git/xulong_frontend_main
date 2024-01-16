@@ -235,11 +235,14 @@ public class EptFirmwareController {
                 // 指定的固件版本
                 firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).eq(EptFirmware::getFwVersion, fw.getVersion()).one();
             } else {
-                // 最新固件版本
+                //   最新固件版本
                 firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
             }
-            EptResolution one = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).one();
-            String desc = Optional.ofNullable(one).map(EptResolution::getDescription).orElse("[Not Description]");
+
+            EptResolution one = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getCode, EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).one();
+            if (one == null) continue;
+
+            String desc = one.getDescription() == null ? "[Not Description]" : one.getDescription();
             // 没有对应的尺寸固件
             if (firmware == null) {
                 message.append(MessageUtils.message("firmware.file.not.found", desc)).append(";");
@@ -252,8 +255,14 @@ public class EptFirmwareController {
                 message.append(MessageUtils.message("firmware.gateway.not.found", strings[0]));
                 continue;
             }
-            String fwVersion = firmware.getFwVersion();
+
             TagUpgrade upgrade = new TagUpgrade();
+            if (StrUtils.isInteger(one.getCode())) {
+                byte parsed = Byte.parseByte(one.getCode());
+                upgrade.setPixelCode(parsed);
+            }
+
+            String fwVersion = firmware.getFwVersion();
             upgrade.setStationNum(num);
             upgrade.setFwCode(fwVersion);
             upgrade.setPacketSn(StrUtils.shortId());
@@ -262,7 +271,7 @@ public class EptFirmwareController {
             if (!matcher.find()) {
                 upgrade.setEptScreenSize("0.0");
             } else {
-                String str = Optional.ofNullable(one).map(t -> "-" + t.getWidth() + "x" + t.getHeight()).orElse("");
+                String str = Optional.of(one).map(t -> "-" + t.getWidth() + "x" + t.getHeight()).orElse("");
                 upgrade.setEptScreenSize(matcher.group() + str);
             }
             List<EptPriceTag> upgradeList = new ArrayList<>();

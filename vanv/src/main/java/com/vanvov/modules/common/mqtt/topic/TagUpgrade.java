@@ -39,6 +39,11 @@ public class TagUpgrade extends Topic {
      */
     private int packetSn;
 
+    /**
+     * 尺寸编码
+     */
+    private byte pixelCode;
+
     public TagUpgrade() {
         super("eptUpgrade");
     }
