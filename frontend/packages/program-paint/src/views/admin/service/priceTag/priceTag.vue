@@ -235,7 +235,7 @@
               message: tc['校验失败']
             }"
             :label="t['价签编码']"
-            :disabled="userInfo.admin"
+            :disabled="!userInfo.admin"
           >
             <a-input
               v-model="form.tagCode"
@@ -261,7 +261,7 @@
             field="resolutionId"
             :rules="{ required: true, message: tc['校验失败'] }"
             :label="t['价签尺寸']"
-            :disabled="userInfo.admin"
+            :disabled="!userInfo.admin"
           >
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
@@ -270,7 +270,7 @@
             field="tagColor"
             :rules="{ required: true, message: tc['校验失败'] }"
             :label="t['价签颜色']"
-            :disabled="userInfo.admin"
+            :disabled="!userInfo.admin"
           >
             <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
           </a-form-item>
@@ -279,7 +279,7 @@
             field="stationId"
             :rules="{ message: tc['校验失败'] }"
             :label="t['选取基站']"
-            :disabled="userInfo.admin"
+            :disabled="!userInfo.admin"
           >
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
