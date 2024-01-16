@@ -157,7 +157,6 @@ const wrapOptions = [
   }
 ];
 const underline = ref(false);
-const wrap = ref(false);
 const lineThrough = ref(false);
 
 function getArabic(number: number): any {
