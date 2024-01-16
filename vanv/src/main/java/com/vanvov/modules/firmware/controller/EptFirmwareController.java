@@ -286,6 +286,7 @@ public class EptFirmwareController {
                     t.setTagId(tag.getTagId());
                     t.setTagCode(tag.getTagCode());
                     t.setFwTarget(fwVersion);
+                    t.setRef(tag.getRef());
                     upgradeList.add(t);
                 } else {
                     int check = 0;
