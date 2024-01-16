@@ -126,7 +126,6 @@ const save = async (validate: any) => {
     formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
     let result;
     formModal.value.menuIds = formModal.value.menuIds.concat(halfCheckedKeys.value);
-    console.log(halfCheckedKeys.value);
     if (formModal.value.roleId) {
       result = await updateRole(formModal.value);
     } else {

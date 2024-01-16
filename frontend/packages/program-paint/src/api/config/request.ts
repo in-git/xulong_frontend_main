@@ -1,11 +1,7 @@
 // 首先引入axios和上一步封装的cookie方法
-import {
-  clearToken,
-  deleteUserInfo,
-  getToken,
-} from '@/store/modules/user/utils';
-import axios, { AxiosInstance } from 'axios';
-import { Message } from '@arco-design/web-vue';
+import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
+import { Message } from "@arco-design/web-vue";
+import axios, { AxiosInstance } from "axios";
 
 // eslint-disable-next-line import/prefer-default-export
 export class Interceptors {
@@ -14,7 +10,7 @@ export class Interceptors {
   constructor() {
     this.instance = axios.create({
       baseURL: import.meta.env.VITE_BASEURL,
-      timeout: 10000,
+      timeout: 10000
     });
     this.init();
   }
@@ -26,13 +22,12 @@ export class Interceptors {
       (config: any) => {
         if (getToken()) {
           config.headers.Authorization = `Bearer ${getToken()}`;
-          config.headers.timeZone =
-            Intl.DateTimeFormat().resolvedOptions().timeZone;
+          config.headers.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         }
         return config;
       },
       (err) => {
-        console.error(err);
+        // console.error(err);
       }
     );
 
@@ -45,7 +40,7 @@ export class Interceptors {
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);
-          window.location.href = '/';
+          window.location.href = "/";
           return Promise.resolve(res);
         }
         /* 处理参数错误 */
@@ -57,14 +52,14 @@ export class Interceptors {
         if (res.code !== 200) {
           return res.msg;
         }
-        if (!response.status.toString().startsWith('2') || res.code === -1) {
+        if (!response.status.toString().startsWith("2") || res.code === -1) {
           // 如果状态码不是2开头或者接口code返回-1 则是返回错误信息
         } else {
           return res;
         }
       },
       (error) => {
-        if (error.message === 'Network Error') {
+        if (error.message === "Network Error") {
           // clearToken()
           // window.location.href = "/";
           return;
@@ -75,7 +70,7 @@ export class Interceptors {
           // 登录过期
           if (code === 401 || code === -3) {
             deleteUserInfo();
-            window.location.href = '/';
+            window.location.href = "/";
           }
         } else {
           // let report = {
@@ -86,7 +81,7 @@ export class Interceptors {
         Message.warning(`error:${error}`);
         // clearToken()
         // window.location.reload()
-        const err = { errCode: -110, errMsg: error.message || 'Error' };
+        const err = { errCode: -110, errMsg: error.message || "Error" };
         // eslint-disable-next-line consistent-return
         return Promise.resolve(err);
       }

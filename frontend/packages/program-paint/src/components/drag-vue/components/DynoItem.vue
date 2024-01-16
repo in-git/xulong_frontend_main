@@ -35,12 +35,12 @@
 </template>
 
 <script lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch, reactive, defineComponent } from "vue";
-import events from "../utils/events";
+import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import useDrag from "../hooks/drag";
-import useTransform from "../hooks/transform";
 import useResize from "../hooks/resize";
-import { addEvent, removeEvent, getBoundSize, getParentSize } from "../utils/dom";
+import useTransform from "../hooks/transform";
+import { addEvent, getBoundSize, getParentSize, removeEvent } from "../utils/dom";
+import events from "../utils/events";
 import classProps from "./classProps";
 import transformProps from "./transformProps";
 
@@ -174,11 +174,11 @@ export default /* #__PURE__ */ defineComponent({
     // Check win and height
     // eslint-disable-next-line
     if (props.maxWidth && props.minWidth > props.maxWidth) {
-      console.warn("[warn]: Invalid prop: minWidth cannot be greater than maxWidth");
+      // console.warn("[warn]: Invalid prop: minWidth cannot be greater than maxWidth");
     }
     // eslint-disable-next-line
     if (props.maxWidth && props.minHeight > props.maxHeight) {
-      console.warn("[warn]: Invalid prop: minHeight cannot be greater than maxHeight");
+      // console.warn("[warn]: Invalid prop: minHeight cannot be greater than maxHeight");
     }
     const onContextmenu = () => {
       context.emit("onContextmenu");

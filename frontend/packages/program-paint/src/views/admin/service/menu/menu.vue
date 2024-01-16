@@ -161,9 +161,6 @@ const typeOptions = [
     value: "C"
   }
 ];
-// treeselect().then((res) => {
-//   console.log(res);
-// });
 
 /**
  * 注释: 获取列表

@@ -51,7 +51,6 @@
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/user/utils";
-import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
@@ -160,10 +159,6 @@ const onFinish = async (val: any) => {
   } catch (error) {
     loading.value = false;
   }
-};
-
-const onFinishFailed = (errorInfo: any) => {
-  Message.warning("登录失败");
 };
 </script>
 

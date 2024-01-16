@@ -214,8 +214,6 @@ const upgradeConfig = ref({
 });
 const getList = async () => {
   loading.value = true;
-  console.log("==");
-
   try {
     const { rows, total } = await listStation({
       pageNum: query.value.pageNum,
