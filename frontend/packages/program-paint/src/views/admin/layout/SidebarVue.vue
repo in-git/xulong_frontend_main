@@ -21,12 +21,16 @@
                   :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
                 ></component>
               </template>
-              {{ item.children[0].meta.title }}
+              {{ t[item.children[0].meta.title] }}
             </a-menu-item>
           </div>
         </template>
 
-        <a-sub-menu v-else-if="!item.hidden" :key="item.id" :title="item.meta.title">
+        <a-sub-menu
+          v-else-if="!item.hidden"
+          :key="item.id"
+          :title="t[item.meta.title] || item.meta.title"
+        >
           <template #icon>
             <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
           </template>
@@ -34,7 +38,7 @@
             <template #icon>
               <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
             </template>
-            {{ v.meta.title }}
+            {{ t[v.meta.title] }}
           </a-menu-item>
         </a-sub-menu>
       </template>
