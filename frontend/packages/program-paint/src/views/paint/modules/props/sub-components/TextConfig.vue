@@ -67,11 +67,11 @@
       <a-checkbox v-model="currentShape.overflow">
         <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
       </a-checkbox>
-      <!-- 
-        <a-checkbox v-model="currentShape.wordWrap">
+
+      <a-checkbox v-model="currentShape.wordWrap">
         <span class="text-12 text-999">{{ t["单词换行"] }}</span>
-      </a-checkbox> 
-    -->
+      </a-checkbox>
+
       <a-radio-group v-model="currentShape.wrap" :options="wrapOptions"> </a-radio-group>
       <!-- <a-checkbox v-model="wrap" @change="setWhiteSpace">
         <span class="text-12 text-999">{{ t["原始格式"] }}</span>
@@ -149,7 +149,7 @@ const wrapOptions = [
   },
   {
     label: t.value["自动换行"],
-    value: "wrap"
+    value: "normal"
   },
   {
     label: t.value["不换行"],
