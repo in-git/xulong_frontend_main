@@ -233,22 +233,19 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         List<String> barcodeList = new ArrayList<>();
         // 价格有误
         List<String> priceList = new ArrayList<>();
-        List<EptGoods> goodsList = list.stream()
-                .filter(t -> StringUtils.isNotBlank(t.getBarCode()) || StringUtils.isNotBlank(t.getSku()))
-                .map(t -> {
-                    Long id = refGoodsId(mGoods, t.getBarCode());
-                    if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
-                        t.setGoodsId(id);
-                        if (digits(t)) {
-                            priceList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
-                            return null;
-                        }
-                        return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
-                    }
-                    barcodeList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
+        List<EptGoods> goodsList = list.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode()) || StringUtils.isNotBlank(t.getSku())).map(t -> {
+            Long id = refGoodsId(mGoods, t.getBarCode());
+            if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
+                t.setGoodsId(id);
+                if (digits(t)) {
+                    priceList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
                     return null;
-                })
-                .filter(Objects::nonNull).collect(Collectors.toList());
+                }
+                return CglibBeanCopierUtils.copyProperties(t, EptGoods.class);
+            }
+            barcodeList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
+            return null;
+        }).filter(Objects::nonNull).collect(Collectors.toList());
 
         String message = "[NONE]";
         if (!barcodeList.isEmpty()) {
@@ -271,11 +268,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
             wrapper.clear();
         }
-        // 下发
+        // 下发数据
         if (count > 0) {
             iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
         }
+        // 全部更新失败
+        if ("[NONE]".equals(message)) {
+            throw new CustomI18nException("goods.batch.success", count, integer, integer);
+        }
+        // 其他错误
         throw new CustomI18nException("goods.batch.error", message);
     }
 

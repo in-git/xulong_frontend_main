@@ -218,7 +218,7 @@ public class EptFirmwareController {
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
-        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
+        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
         // 提取尺寸名
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
@@ -294,6 +294,7 @@ public class EptFirmwareController {
                         t.setTagId(tag.getTagId());
                         t.setTagCode(tag.getTagCode());
                         t.setFwTarget(fwVersion);
+                        t.setRef(tag.getRef());
                         upgradeList.add(t);
                     }
                 }
