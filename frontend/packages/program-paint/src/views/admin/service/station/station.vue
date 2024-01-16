@@ -96,20 +96,25 @@
             >
               <a-input v-model="form.stationName" />
             </a-form-item>
+
             <a-form-item
               field="stationNum"
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['基站编码']"
+              disabled
             >
               <a-input v-model="form.stationNum" />
             </a-form-item>
-            <a-form-item field="stationIp" :label="t['基站IP']">
+
+            <a-form-item field="stationIp" :label="t['基站IP']" disabled>
               <a-auto-complete v-model="form.stationIp" :data="IPData" />
             </a-form-item>
+
             <a-form-item
               field="mac"
               :rules="{ required: true, message: tc['校验失败'] }"
               :label="t['MAC地址']"
+              disabled
             >
               <a-auto-complete v-model="form.mac" :data="MacData" />
             </a-form-item>
