@@ -12,18 +12,18 @@
       </div>
     </div>
     <a-modal v-model:visible="visible" :title="t['结果']">
-      <div class="flex gc-8">
+      <!-- <div class="flex gc-8">
         <a-card class="flex-1">
           <a-statistic
             :title="t['成功']"
-            :value="uploadResult.success"
+            :value="uploadResult.suc"
             animation
             :value-style="{ color: '#0fbf60' }"
           >
           </a-statistic>
         </a-card>
         <a-card class="flex-1">
-          <a-statistic :title="t['总数']" :value="uploadResult.total" show-group-separator>
+          <a-statistic :title="t['总数']" :value="uploadResult.sum" show-group-separator>
           </a-statistic>
         </a-card>
         <a-card class="flex-1">
@@ -46,31 +46,28 @@
         </a-card>
       </div>
       <a-divider>{{ t["错误原因"] }}</a-divider>
-      <a-table :data="uploadResult.tips" :columns="errorColumns"></a-table>
+      <a-table :data="uploadResult.tips" :columns="errorColumns"></a-table> -->
+      <Result v-bind="uploadResult"></Result>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
+import Result from "@/components/result/Result.vue";
+import { ExcelResult } from "@/components/result/types";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
-import { Message, TableColumnData } from "@arco-design/web-vue";
+import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
 const t = translate("价签管理");
 const visible = ref(false);
-const errorColumns: TableColumnData[] = [
-  { title: t.value["门店名称"], dataIndex: "name", align: "center" },
-  { title: t.value["错误原因"], dataIndex: "msg", align: "center" },
-  { title: t.value["行号"], dataIndex: "index", align: "center" }
-];
-
-const uploadResult = ref({
-  success: 0,
-  total: 0,
+const uploadResult = ref<ExcelResult>({
+  sum: 0,
+  suc: 0,
+  exists: 0,
   unknown: 0,
-  unAuths: 0,
   tips: []
 });
 const download = async () => {
@@ -83,17 +80,16 @@ const upload = async () => {
     Message.warning(data.msg);
     return;
   }
-  const { suc, sum, unknown, unAuths, tips } = data.data;
+  const { suc, sum, unknown, tips } = data.data;
 
   visible.value = true;
-  uploadResult.value.success = suc;
-  uploadResult.value.total = sum;
+  uploadResult.value.suc = suc;
+  uploadResult.value.sum = sum;
 
   uploadResult.value.unknown = unknown;
-  uploadResult.value.unAuths = unAuths;
   uploadResult.value.tips = tips || [];
 
-  // Modal.success({
+  // Modal.suc({
   //   'title':''
   // })
 };

@@ -19,6 +19,6 @@ const locales: any = {
   lg_4: th
 };
 const locale = computed(() => {
-  return locales[lang.local] || zhCN;
+  return locales[lang.local] || enUS;
 });
 </script>

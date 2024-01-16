@@ -1,24 +1,24 @@
-import { mergeConfig } from 'vite';
-import eslint from 'vite-plugin-eslint';
-import baseConfig from './vite.config.base';
+import { mergeConfig } from "vite";
+import eslint from "vite-plugin-eslint";
+import baseConfig from "./vite.config.base";
 
 export default mergeConfig(
   {
-    mode: 'development',
+    mode: "development",
     server: {
       open: true,
       fs: {
-        strict: true,
+        strict: true
       },
-      port: 9999,
+      port: 9999
     },
     plugins: [
       eslint({
         cache: false,
-        include: ['src/**/*.ts', 'src/**/*.vue'],
-        exclude: ['node_modules'],
-      }),
-    ],
+        include: ["src/**/*.ts", "src/**/*.vue"],
+        exclude: ["node_modules"]
+      })
+    ]
   },
   baseConfig
 );
