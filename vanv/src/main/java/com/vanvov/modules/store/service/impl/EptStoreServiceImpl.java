@@ -45,7 +45,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.validation.constraints.NotNull;
 import java.util.*;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -66,7 +65,6 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     private final IEptGoodsCategoryService goodsCategoryService;
     private final IEptGoodsFieldService goodsFieldService;
     private final IEptGoodsService goodsService;
-    private final ScheduledExecutorService executorService;
 
     /**
      * 门店 分页查询接口
@@ -296,6 +294,23 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
             node.setNum(t.getStoreNo());
             return tree(node, stores);
         }).collect(Collectors.toList());
+    }
+
+    @Override
+    public int resetNo() {
+        int sum = 0;
+        for (EptStore t : lambdaQuery().select(EptStore::getId)/*.isNull(EptStore::getStoreNo)*/.list()) {
+            List<SysUser> sysUserList = userService.lambdaQuery().select(SysUser::getUserId).eq(SysUser::getDeptId, t.getId()).list();
+            if (sysUserList != null && !sysUserList.isEmpty()) {
+                SysUser sysUser = sysUserList.get(0);
+                // 设置门店编号
+                String No = String.format("E%08d", sysUser.getUserId());
+                if (lambdaUpdate().set(EptStore::getStoreNo, No).eq(EptStore::getId, t.getId()).update()) {
+                    sum += 1;
+                }
+            }
+        }
+        return sum;
     }
 
     private List<EptStoreParents> parents(List<EptStore> stores, Long id) {

@@ -55,6 +55,11 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
     List<EptStoreTree> tree();
 
     /**
+     * 重置门店编码
+     */
+    int resetNo();
+
+    /**
      * 所有上级门店
      */
     Map<String, Long> parents(@NotNull LoginUser user);

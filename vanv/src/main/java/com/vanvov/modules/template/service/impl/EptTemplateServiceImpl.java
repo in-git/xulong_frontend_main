@@ -166,12 +166,16 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         JSONObject object = JSONObject.parseObject(string);
         // JSON版本切换
         if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
-
             JSONPath.set(object, "$.stage.version", "甲");
             JSONPath.set(object, "$.stage.split", "0");
             List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
             });
-            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+            // 画布
+            JSONObject t = object.getJSONObject("stage");
+            if (!t.containsKey("resolutionId")) {
+                t.put("resolutionId", t.getString("templateResolution"));
+            }
+            EptTemplateSubs subs = t.toJavaObject(EptTemplateSubs.class);
             subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
             subs.setAlias("a");
 

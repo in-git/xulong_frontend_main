@@ -3,6 +3,7 @@ package com.vanvov.framework.manager;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.service.HomeService;
+import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ public class ProgramService implements CommandLineRunner {
     private final ISysJobService sysJobService;
     private final MqttService mqttService;
     private final HomeService homeService;
+    private final IEptStoreService iEptStoreService;
 
     /**
      * 程序启动
@@ -46,6 +48,10 @@ public class ProgramService implements CommandLineRunner {
         File file = new File(VanvConfig.getLanguagePath() + "/language.json");
         if (!file.isFile() || !file.exists()) {
             homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
+        }
+        // 重置门店编码
+        if (System.getProperty("RESET", null) != null) {
+            iEptStoreService.resetNo();
         }
     }
 

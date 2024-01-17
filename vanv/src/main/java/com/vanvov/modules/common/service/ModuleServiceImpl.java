@@ -125,6 +125,11 @@ public class ModuleServiceImpl implements IModuleService {
             JSONPath.set(object, "$.stage.split", "0");
             List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
             });
+            // 画布
+            JSONObject t = object.getJSONObject("stage");
+            if (!t.containsKey("resolutionId")) {
+                t.put("resolutionId", t.getString("templateResolution"));
+            }
             EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
             subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
             subs.setAlias("a");

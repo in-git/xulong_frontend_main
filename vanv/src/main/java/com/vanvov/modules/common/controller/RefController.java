@@ -3,10 +3,7 @@ package com.vanvov.modules.common.controller;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
-import com.vanvov.system.domain.SysUser;
-import com.vanvov.system.service.ISysUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.constraints.NotNull;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -35,8 +31,6 @@ public class RefController {
     private final IEptStationService iEptStationService;
 
     private final IEptPriceTagService iEptPriceTagService;
-
-    private final ISysUserService userService;
 
     private final IEptStoreService iEptStoreService;
 
@@ -62,18 +56,6 @@ public class RefController {
     @SuccessHandle
     @GetMapping("reset")
     public Object resetStoreNo() {
-        int sum = 0;
-        for (EptStore t : iEptStoreService.lambdaQuery().select(EptStore::getId)/*.isNull(EptStore::getStoreNo)*/.list()) {
-            List<SysUser> sysUserList = userService.lambdaQuery().select(SysUser::getUserId).eq(SysUser::getDeptId, t.getId()).list();
-            if (sysUserList != null && !sysUserList.isEmpty()) {
-                SysUser sysUser = sysUserList.get(0);
-                // 设置门店编号
-                String No = String.format("E%08d", sysUser.getUserId());
-                if (iEptStoreService.lambdaUpdate().set(EptStore::getStoreNo, No).eq(EptStore::getId, t.getId()).update()) {
-                    sum += 1;
-                }
-            }
-        }
-        return sum;
+        return iEptStoreService.resetNo();
     }
 }
