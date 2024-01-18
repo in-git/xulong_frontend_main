@@ -93,12 +93,7 @@
         <div class="text-999 flex justify-between w-100 mb-12 align-center">
           <div>
             <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
-            <a-input-number
-              v-model="currentShape.fontSize"
-              :max="200"
-              style="width: 100px"
-              :min="12"
-            >
+            <a-input-number v-model="currentShape.fontSize" :max="200" style="width: 100px">
             </a-input-number>
           </div>
 
