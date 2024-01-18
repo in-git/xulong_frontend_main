@@ -215,4 +215,16 @@ public class RedisCache {
     public Collection<String> keys(final String pattern) {
         return redisTemplate.keys(pattern);
     }
+
+    /**
+     * 删除匹配的缓存
+     *
+     * @param pattern KEY
+     */
+    public void dropKeys(final String pattern) {
+        Collection<String> keys = keys(pattern);
+        for (String key : keys) {
+            deleteObject(key);
+        }
+    }
 }

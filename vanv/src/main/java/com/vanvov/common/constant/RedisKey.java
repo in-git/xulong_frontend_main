@@ -85,4 +85,9 @@ public class RedisKey {
      * 价签下发流水计数
      */
     public static final String TAG_QUEUE_INCREMENT = PREFIX + "tag_queue_increment:";
+
+    /**
+     * 基站批量下发线程标识
+     */
+    public static final String GROUP_SEND_THREAD_ALIVE = PREFIX + "GROUP_SEND_THREAD_ALIVE_";
 }

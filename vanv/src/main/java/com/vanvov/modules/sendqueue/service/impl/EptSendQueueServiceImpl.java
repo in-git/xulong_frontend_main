@@ -15,9 +15,12 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.mqtt.topic.PriceTagPacket;
+import com.vanvov.modules.common.mqtt.topic.PriceTagQueues;
 import com.vanvov.modules.common.mqtt.topic.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -25,6 +28,8 @@ import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
 import com.vanvov.modules.sendqueue.vo.SendQueueGroup;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.mqtt.client.MqttService;
@@ -38,6 +43,8 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -57,6 +64,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     private final TokenService tokenService;
 
+    private final IEptStationService iEptStationService;
 
     /**
      * 下发队列 分页查询接口
@@ -65,6 +73,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
      */
     @GenParamValue
     @Override
+
     public IPage<EptSendQueueVo> mListPage(EptSendQueueVo vo) {
         IPage<EptSendQueueVo> page = new Page<>();
         if (vo == null) {
@@ -151,6 +160,23 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @Override
     public boolean issued(EptSendQueue t, String photo, String trigger) {
         if (t == null) return false;
+        String stationNum = t.getStationNum();
+        // 基站版本号
+        String gw = iEptStationService.lambdaQuery().select(EptStation::getFwVersion).eq(EptStation::getStationNum, stationNum).oneOpt().map(t1 -> {
+            Matcher matcher = Pattern.compile("(?<=Gw:)(\\d+[.]?)+").matcher(t1.getFwVersion());
+            if (matcher.find()) {
+                return matcher.group();
+            }
+            return "1.0.0";
+        }).orElse("1.0.0");
+
+        // 使用新协议基站
+        if (StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0")) {
+            PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
+            packet.setQueueId("" + t.getQueueId());
+            redisCacheService.publish(stationNum, "QUEUE", packet);
+            return true;
+        }
         // 构建下发数据
         TagQueue topic = new TagQueue(t.getTagCode());
         // 任务ID
@@ -165,7 +191,6 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         topic.setStatus((byte) 0);
 
         redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
-
         if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue))) {
             // 设置状态为更新中
             lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -180,6 +205,27 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
             return true;
         }
+        return false;
+    }
+
+    @Override
+    public boolean issued(PriceTagQueues queue) {
+        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queue.getQueueId(), queue, 1, TimeUnit.HOURS);
+        if (mqttService.send(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
+            logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
+
+            for (PriceTagPacket topic : queue.getTags()) {
+                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                // 价签映射队列
+                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
+                // 队列映射价签
+                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), topic.getTagCode(), 1, TimeUnit.HOURS);
+                // 下发次数
+                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+            }
+            return true;
+        }
+        logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
         return false;
     }
 

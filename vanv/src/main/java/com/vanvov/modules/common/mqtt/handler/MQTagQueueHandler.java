@@ -1,8 +1,10 @@
 package com.vanvov.modules.common.mqtt.handler;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.TypeReference;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.modules.common.mqtt.topic.PriceTagPacket;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
@@ -13,6 +15,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * @description: 下发处理成功
@@ -36,12 +40,29 @@ public class MQTagQueueHandler implements MqttMessageHandler {
         if (queueId == null) {
             return;
         }
+        // 更新基站下发次数
+        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
+        // 批量推送
+        if (jo.containsKey("tags")) {
+            List<PriceTagPacket> tags = jo.getObject("tags", new TypeReference<>() {
+            });
+
+            for (PriceTagPacket t : tags) {
+                // 查询队列ID
+                String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + t.getPacketSn();
+                // 查找关联的QUEUE：tagCode_SN => queueId
+                String tQueueId = redisCacheService.getObjectCache(str);
+                if (tQueueId == null) continue;
+                // 设置更新中状态
+                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, tQueueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
+            }
+            return;
+        }
+
         if (!redisCacheService.hashObject(RedisKey.QUEUE_TAG + queueId)) {
             return;
         }
         // 设置更新中状态
         queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, queueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
-        // 更新基站下发次数
-        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
     }
 }

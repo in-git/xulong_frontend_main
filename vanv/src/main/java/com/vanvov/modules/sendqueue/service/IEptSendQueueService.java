@@ -1,5 +1,6 @@
 package com.vanvov.modules.sendqueue.service;
 
+import com.vanvov.modules.common.mqtt.topic.PriceTagQueues;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
@@ -38,6 +39,13 @@ public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSe
      * @param trigger 下发来源
      */
     boolean issued(EptSendQueue queue, String photo, String trigger);
+
+    /**
+     * 批量推送
+     *
+     * @param queue 队列
+     */
+    boolean issued(PriceTagQueues queue);
 
     /**
      * 按批次查询

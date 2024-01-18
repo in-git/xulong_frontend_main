@@ -7,6 +7,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.mqtt.topic.PriceTagCode;
 import com.vanvov.modules.common.mqtt.topic.TagUpgrade;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -275,42 +276,33 @@ public class EptFirmwareController {
                 upgrade.setEptScreenSize(matcher.group() + str);
             }
             List<EptPriceTag> upgradeList = new ArrayList<>();
-            Integer[] v1 = Arrays.stream(firmware.getFwVersion().split("\\.")).map(Integer::parseInt).toArray(Integer[]::new);
-            // 过滤出升级文件
+            // 固件版本号
+            Long FWV = StrUtils.version2integer(firmware.getFwVersion());
             for (EptPriceTag tag : entry.getValue()) {
-                // 价签的版本
-                Integer[] v2 = Optional.ofNullable(tag.getFwVersion()).map(t -> Arrays.stream(t.split("\\.")).map(Integer::parseInt).toArray(Integer[]::new)).orElse(null);
-                // 升级
-                if (v2 == null) {
+                // 首次升级固件
+                if (tag.getFwVersion() == null) {
                     EptPriceTag t = new EptPriceTag();
                     t.setTagId(tag.getTagId());
                     t.setTagCode(tag.getTagCode());
                     t.setFwTarget(fwVersion);
                     t.setRef(tag.getRef());
                     upgradeList.add(t);
-                } else {
-                    int check = 0;
-                    int length = Math.min(v1.length, v2.length);
-                    for (int i = 0; i < length; i++) {
-                        if (v2[i] > v1[i]) {
-                            check = -1;
-                            break;
-                        } else if (Objects.equals(v2[i], v1[i])) {
-                            check++;
-                        }
-                    }
-                    if (check == 0 || check != length) {
-                        EptPriceTag t = new EptPriceTag();
-                        t.setTagId(tag.getTagId());
-                        t.setTagCode(tag.getTagCode());
-                        t.setFwTarget(fwVersion);
-                        t.setRef(tag.getRef());
-                        upgradeList.add(t);
-                    }
+                    continue;
+                }
+                Long TV = StrUtils.version2integer(tag.getFwVersion());
+                // 当前版本与固件版本不一致
+                if (!FWV.equals(TV)) {
+
+                    EptPriceTag t = new EptPriceTag();
+                    t.setTagId(tag.getTagId());
+                    t.setTagCode(tag.getTagCode());
+                    t.setFwTarget(fwVersion);
+                    t.setRef(tag.getRef());
+                    upgradeList.add(t);
                 }
             }
             if (!upgradeList.isEmpty()) {
-                upgrade.setTags(upgradeList.stream().map(t -> new TagUpgrade.TagsCode(t.getTagCode())).collect(Collectors.toList()));
+                upgrade.setTags(upgradeList.stream().map(t -> new PriceTagCode(t.getTagCode())).collect(Collectors.toList()));
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
                 if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
                     priceTagService.updateBatchById(upgradeList);

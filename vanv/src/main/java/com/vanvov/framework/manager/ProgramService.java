@@ -1,6 +1,8 @@
 package com.vanvov.framework.manager;
 
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.store.service.IEptStoreService;
@@ -29,6 +31,7 @@ public class ProgramService implements CommandLineRunner {
     private final ISysJobService sysJobService;
     private final MqttService mqttService;
     private final HomeService homeService;
+    private final RedisCache redisCache;
     private final IEptStoreService iEptStoreService;
 
     /**
@@ -60,6 +63,7 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
+        redisCache.dropKeys(RedisKey.GROUP_SEND_THREAD_ALIVE + "*");
         shutdownAsyncManager();
     }
 

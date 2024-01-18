@@ -1,6 +1,5 @@
 package com.vanvov.modules.common.mqtt.topic;
 
-import com.vanvov.modules.common.utils.StrUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -20,7 +19,7 @@ public class TagUpgrade extends Topic {
     /**
      * 升级价签
      */
-    private List<TagsCode> tags;
+    private List<PriceTagCode> tags;
     /**
      * 升级包地址
      */
@@ -51,19 +50,5 @@ public class TagUpgrade extends Topic {
     @Override
     public String sendAddr() {
         return "/epts/s2c/" + stationNum + "/priceTag/upgrade";
-    }
-
-    @Getter
-    @Setter
-    @ToString
-    public static class TagsCode {
-        /**
-         * 价签编码
-         */
-        private String tagCode;
-
-        public TagsCode(String tagCode) {
-            this.tagCode = StrUtils.subAfterStr(tagCode, 10);
-        }
     }
 }

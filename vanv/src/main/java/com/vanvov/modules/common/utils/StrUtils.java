@@ -122,6 +122,23 @@ public class StrUtils extends StringUtils {
     }
 
     /**
+     * @param strings 版本字符串转换 (eg:1.0.1)
+     */
+    public static Long version2integer(String strings) {
+        if (strings != null && Pattern.compile("(\\d{1,3}[.]?){3}").matcher(strings).find()) {
+            StringBuilder builder = new StringBuilder();
+            for (String string : strings.split("\\.")) {
+                if (string.length() < 3) {
+                    string = StringUtils.rightPad(string, 3, "0");
+                }
+                builder.append(string);
+            }
+            return Long.parseLong(builder.toString());
+        }
+        return 100000000L;
+    }
+
+    /**
      * @param uid 商户ID
      */
     public static String sign(String sid, String key, String uid, long timestamp) throws NoSuchAlgorithmException {

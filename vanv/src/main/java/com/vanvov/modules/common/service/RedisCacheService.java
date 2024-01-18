@@ -1,5 +1,6 @@
 package com.vanvov.modules.common.service;
 
+import com.alibaba.fastjson2.JSONObject;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +8,9 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -17,7 +20,6 @@ import java.util.concurrent.TimeUnit;
  * @date 2023/2/9
  */
 @Slf4j
-
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @SuppressWarnings(value = {"unchecked", "rawtypes"})
 @Component
@@ -167,5 +169,52 @@ public class RedisCacheService {
      */
     public <T> T getHashMap(String key, String hashKey) {
         return (T) redisTemplate.opsForHash().get(key, hashKey);
+    }
+
+    /**
+     * @param subscriber 订阅频道
+     * @param data       数据
+     */
+    public <T> void publish(String subscriber, String channel, T data) {
+        JSONObject object = new JSONObject();
+        object.put("subscriber", subscriber);
+        object.put("topic", data);
+        redisTemplate.convertAndSend(channel, object);
+    }
+
+    /**
+     * 消息入列
+     *
+     * @param key  键
+     * @param data 值
+     */
+    public <T> void rPush(String key, T data) {
+        redisTemplate.opsForList().rightPush(key, data);
+    }
+
+    /**
+     * 去除指定数量数据
+     *
+     * @param key   键
+     * @param count 数量
+     */
+    public <T> List<T> lPop(String key, int count) {
+        if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
+            return new ArrayList<>();
+        }
+        return redisTemplate.opsForList().leftPop(key, count);
+    }
+
+    /**
+     * 统计个数
+     *
+     * @param key 键
+     */
+    public Long count(String key) {
+        if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
+            return 0L;
+        }
+        Long size = redisTemplate.opsForList().size(key);
+        return size == null ? 0 : size;
     }
 }

@@ -768,8 +768,9 @@ public class ModuleServiceImpl implements IModuleService {
 
                     if (mode) {
                         StringBuilder builder = new StringBuilder();
+                        String rename = StrUtils.subAfterStr(t1.getTagCode(), 10);
                         for (int i = 0; i < bufferList.size(); i++) {
-                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode() + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i), VanvConfig.getProfile());
+                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i), VanvConfig.getProfile());
                             builder.append(httpPre).append(str);
                             if (i < bufferList.size() - 1) {
                                 builder.append("#");
