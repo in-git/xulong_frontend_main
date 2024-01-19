@@ -116,6 +116,7 @@ const selectGoods = async (item: Goods) => {
       }
     ];
   }
+
   goodsList.value = goodsList.value.map((e) => {
     if (e.label === currentScreen.value) {
       e.value = item.goodsId;
@@ -145,7 +146,7 @@ const getList = async () => {
 };
 
 onMounted(async () => {
-  getList();
+  await getList();
 });
 
 const editGoods = () => {
@@ -170,9 +171,9 @@ const search = () => {
 
 watch(
   showDispatch,
-  () => {
+  async () => {
     query.value.goodsName = "";
-    getList();
+    await getList();
     goodsList.value = form.value.goodsList!;
     currentScreen.value = "a";
   },
@@ -180,13 +181,16 @@ watch(
     immediate: true
   }
 );
-const status = (goodsId: string): "normal" | "success" | "warning" | "danger" | undefined => {
-  let result;
-  goodsList.value.forEach((e) => {
-    if (e.value === goodsId) {
-      result = "success";
-    }
-  });
+const status = (goodsId: string): "normal" | "success" | "warning" | "danger" | any => {
+  let result = "secondary";
+  if (goodsList.value) {
+    goodsList.value.forEach((e) => {
+      if (e.value === goodsId) {
+        result = "success";
+      }
+    });
+  }
+
   return result;
 };
 </script>
