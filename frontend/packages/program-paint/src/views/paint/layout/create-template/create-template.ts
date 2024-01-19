@@ -25,7 +25,7 @@ const split = (arr: IRatio[]) => {
 };
 export const directions: IDirection[] = [
   {
-    image: new URL(`@/assets/image/whole.png`, import.meta.url).href,
+    image: "/whole.png",
     direction: "0",
     split(w: number, h: number) {
       split([
@@ -38,7 +38,7 @@ export const directions: IDirection[] = [
     }
   },
   {
-    image: new URL(`@/assets/image/lr.png`, import.meta.url).href,
+    image: new URL(`assets/image/lr.png`, import.meta.url).href,
     direction: "1",
     split(w: number, h: number) {
       split([
@@ -56,7 +56,7 @@ export const directions: IDirection[] = [
     }
   },
   {
-    image: new URL(`@/assets/image/tb.png`, import.meta.url).href,
+    image: new URL(`assets/image/tb.png`, import.meta.url).href,
     direction: "2",
     split(w: number, h: number) {
       split([

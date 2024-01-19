@@ -25,7 +25,7 @@
         </a-card>
       </div>
       <div class="px-14 flex align-center">
-        <img :src="arrowPng" width="24" />
+        <icon-double-right />
       </div>
       <div class="flex-1 target">
         <a-card :body-style="{ height: '420px' }">
@@ -54,7 +54,6 @@
 <script setup lang="ts">
 import { transportAll } from "@/api/service/priceTag/priceTag";
 import { options } from "@/api/service/store/store";
-import arrowPng from "@/assets/image/arrow-double-right.png";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
