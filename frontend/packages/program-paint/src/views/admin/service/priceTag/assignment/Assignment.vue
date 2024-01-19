@@ -15,8 +15,12 @@
           <a-tab-pane key="1" :title="t['批量迁移']">
             <Migration></Migration>
           </a-tab-pane>
-          <a-tab-pane key="2" :title="t['少量迁移']"> <Part></Part></a-tab-pane>
-          <a-tab-pane key="3" :title="t['整店迁移']"> <Overall></Overall></a-tab-pane>
+          <a-tab-pane key="2" :title="t['少量迁移']">
+            <Part></Part>
+          </a-tab-pane>
+          <a-tab-pane key="3" :title="t['整店迁移']">
+            <Overall></Overall>
+          </a-tab-pane>
         </a-tabs>
       </section>
     </div>

@@ -52,7 +52,7 @@
       <template #content>
         <div class="user-info">
           <div class="flex align-center justify-between">
-            <img :src="userPng" width="24" />
+            <IconUser :size="16" />
             <div>
               <div class="text-16">{{ userInfo?.userName }}</div>
               <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
@@ -81,7 +81,6 @@
 
 <script setup lang="ts">
 import { updateFile } from "@/api/service/utils";
-import userPng from "@/assets/image/user.png";
 import translate from "@/hook/useTranslate";
 import { getLangList, setLang } from "@/i18n";
 import { getTheme } from "@/store/modules/system/system.utils";

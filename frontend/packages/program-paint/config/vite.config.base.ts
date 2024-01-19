@@ -1,10 +1,12 @@
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
 import { defineConfig } from "vite";
+import viteImagemin from "./plugin/imagemin";
 
 export default defineConfig({
   plugins: [
-    vue()
+    vue(),
+    viteImagemin()
     // vueJsx(),
     // svgLoader({ svgoConfig: {} }),
     // configArcoStyleImportPlugin(),
