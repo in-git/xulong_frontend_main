@@ -11,7 +11,8 @@
     "baseUrl": ".",
     "allowJs": true,
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "asset": ["src/asset/*"]
     },
     "lib": ["es2020", "dom"],
     "skipLibCheck": true

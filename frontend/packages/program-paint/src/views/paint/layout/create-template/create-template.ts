@@ -1,3 +1,4 @@
+import wholePng from "@/assets/image/whole.png";
 import { currentStage, stageConfig, stageObject } from "@/data/bus/stage";
 import { useCloned } from "@vueuse/core";
 
@@ -25,7 +26,7 @@ const split = (arr: IRatio[]) => {
 };
 export const directions: IDirection[] = [
   {
-    image: "/whole.png",
+    image: wholePng,
     direction: "0",
     split(w: number, h: number) {
       split([
