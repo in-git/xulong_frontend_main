@@ -108,7 +108,8 @@ const goodsData = ref<Array<Goods>>([]);
 
 const selectGoods = async (item: Goods) => {
   selectedKeys.value = [];
-  if (goodsList.value.length === 0) {
+
+  if (goodsList.value.length === 0 || !goodsList.value) {
     goodsList.value = [
       {
         label: "a",
@@ -116,7 +117,6 @@ const selectGoods = async (item: Goods) => {
       }
     ];
   }
-
   goodsList.value = goodsList.value.map((e) => {
     if (e.label === currentScreen.value) {
       e.value = item.goodsId;
