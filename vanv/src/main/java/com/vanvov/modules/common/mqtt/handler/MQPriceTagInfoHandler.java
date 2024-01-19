@@ -123,7 +123,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
 
                     if (queue != null) {
                         // 设置为已更新
-                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                             // 主动移除redis缓存
                             redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
                             // 商品刷新次数

@@ -118,7 +118,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             if (tag != null) {
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i <= 2; i++) {
-                    String path = String.format("%s/%s_%d.bmp", basedir, tag.getTagCode(), i);
+                    String rename = StrUtils.subAfterStr(tag.getTagCode(), 10);
+                    String path = String.format("%s/%s_%d.bmp", basedir, rename, i);
                     if (new File(path).exists()) {
                         String str = FileUtils.relativePath(path, VanvConfig.getProfile());
                         builder.append(httpPre).append(str).append(i < 2 ? "#" : "");

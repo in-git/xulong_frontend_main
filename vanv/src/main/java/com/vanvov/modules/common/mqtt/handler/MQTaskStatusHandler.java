@@ -66,15 +66,19 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).one();
 
                     if (queue != null) {
-                        // 设置为已更新
-                        if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
-                            // 主动移除redis缓存
-                            redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
-                            // 商品刷新次数
-                            goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
-                            // 价签刷新次数
-                            priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getLastUpdateTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
+                        // 更新成功
+                        if (t.getState() == 0) {
+                            // 设置为已更新
+                            if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                                // 主动移除redis缓存
+                                redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                                // 商品刷新次数
+                                goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                                // 价签刷新次数
+                                priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getLastUpdateTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
+                            }
                         }
+                        // 更新失败处理
                     }
                 }
                 // 属于统计数据
@@ -88,7 +92,9 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
         // 固件升级
         if (object.getTaskFlag() == 1) {
-            log.info("固件升级 ==> {}", object);
+            object.getTypeTaskAttr().forEach(t -> {
+
+            });
             return;
         }
 

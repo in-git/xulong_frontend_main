@@ -1,7 +1,7 @@
 package com.vanvov.modules.common.mqtt.topic.gateway;
 
 import com.vanvov.modules.common.mqtt.topic.Topic;
-import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagCode;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagRef;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -23,9 +23,13 @@ public class RefModify extends Topic {
      */
     private byte ctrlAct;
     /**
+     * 0:对信号范围内价签操作 1:对已绑定原组迁移 2:指定价签解绑
+     */
+    private byte ctrlType;
+    /**
      * 价签列表
      */
-    private List<PriceTagCode> tags;
+    private List<PriceTagRef> tags;
 
     public RefModify() {
         super("priceTagBelongCtrl");
