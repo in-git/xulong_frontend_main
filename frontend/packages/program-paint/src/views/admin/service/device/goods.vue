@@ -3,11 +3,15 @@
     <a-card :title="t['商品列表']" :loading="loading">
       <div class="flex gc-8 align-center">
         <span>{{ t["选择屏幕"] }}</span>
-        <a-radio-group v-model="currentScreen" type="button">
-          <a-radio v-for="(item, key) in goodsList" :key="key" :value="item.label">
-            <span class="label"> {{ item.label }} ======{{ key }}</span>
-          </a-radio>
-        </a-radio-group>
+        <a-button
+          v-for="(item, key) in goodsList"
+          :key="key"
+          :value="item.label"
+          :type="currentScreen === item.label ? 'primary' : 'secondary'"
+          @click="currentScreen = item.label"
+        >
+          <span class="label"> {{ item.label }} </span>
+        </a-button>
       </div>
       <a-divider />
       <a-table
@@ -17,6 +21,9 @@
         row-key="goodsId"
         size="mini"
         v-bind="tableConfig"
+        :scroll="{
+          x: 320
+        }"
         :pagination="{
           pageSize: query.pageSize,
           current: query.pageNum,
@@ -89,7 +96,8 @@ const columns: Array<TableColumnData> = [
     title: t.value["操作"],
     dataIndex: "optional",
     slotName: "optional",
-    align: "center"
+    align: "center",
+    fixed: "right"
   }
 ];
 
