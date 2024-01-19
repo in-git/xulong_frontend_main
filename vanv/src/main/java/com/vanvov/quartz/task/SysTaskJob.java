@@ -9,7 +9,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.modules.common.mqtt.topic.GwApi;
+import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
 import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -116,6 +116,7 @@ public class SysTaskJob {
                 // 下发通知
                 GwApi object = new GwApi();
                 object.setStationNum(string);
+                object.setBelongSn((byte) 0);
                 object.setReqTarget((byte) 0);
                 logger.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
             }

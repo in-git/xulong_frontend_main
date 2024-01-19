@@ -70,6 +70,10 @@ public class EptStation implements Serializable {
     private Integer rangeTag;
 
     /**
+     * 组网编号
+     */
+    private Byte belongSn;
+    /**
      * 下发次数
      */
     private Integer sendTimes;

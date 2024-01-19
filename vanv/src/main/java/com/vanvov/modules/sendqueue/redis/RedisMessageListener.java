@@ -4,8 +4,8 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
-import com.vanvov.modules.common.mqtt.topic.PriceTagPacket;
-import com.vanvov.modules.common.mqtt.topic.PriceTagQueues;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagQueues;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -59,7 +59,9 @@ public class RedisMessageListener implements MessageListener {
                 executorService.schedule(() -> {
                     // 前置URL
                     String preURL = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
-                    while (true) {
+                    // 发送失败次数
+                    int error = 0;
+                    while (error < 120) {
                         // 读取数据
                         List<PriceTagPacket> tags = redisCacheService.lPop(key, 100);
                         if (!tags.isEmpty()) {
@@ -78,6 +80,7 @@ public class RedisMessageListener implements MessageListener {
                             // 重新进入队列
                             if (!sendQueueService.issued(queue)) {
                                 redisCacheService.rPush(key, tags);
+                                error++;
                             }
                         }
                         try {
@@ -93,8 +96,8 @@ public class RedisMessageListener implements MessageListener {
                             log.info("{} PUSH FINISH.", name);
                             return;
                         }
-
                     }
+                    // 未全部下发异常终止
                 }, 1, TimeUnit.SECONDS);
             }
         }

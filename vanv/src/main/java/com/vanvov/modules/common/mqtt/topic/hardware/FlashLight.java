@@ -1,5 +1,6 @@
-package com.vanvov.modules.common.mqtt.topic;
+package com.vanvov.modules.common.mqtt.topic.hardware;
 
+import com.vanvov.modules.common.mqtt.topic.Topic;
 import com.vanvov.modules.common.utils.StrUtils;
 import lombok.Getter;
 import lombok.Setter;

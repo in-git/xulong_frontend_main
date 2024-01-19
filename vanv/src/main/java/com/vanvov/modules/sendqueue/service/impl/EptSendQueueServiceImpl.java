@@ -15,9 +15,9 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.mqtt.topic.PriceTagPacket;
-import com.vanvov.modules.common.mqtt.topic.PriceTagQueues;
-import com.vanvov.modules.common.mqtt.topic.TagQueue;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagQueues;
+import com.vanvov.modules.common.mqtt.topic.hardware.TagQueue;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -215,6 +215,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
 
             for (PriceTagPacket topic : queue.getTags()) {
+                // 设置状态为更新中
+                lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();
+
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列
                 redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);

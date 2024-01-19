@@ -1,6 +1,6 @@
 package com.vanvov.modules.sendqueue.service;
 
-import com.vanvov.modules.common.mqtt.topic.PriceTagQueues;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagQueues;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;

@@ -1,6 +1,9 @@
 package com.vanvov.modules.station.service.impl;
 
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -13,21 +16,27 @@ import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
+import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
 import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.mapper.EptStationMapper;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.station.vo.EptStationVo;
+import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -35,10 +44,13 @@ import java.util.Map;
  * @description 基站业务层处理
  * @date 2022-12-23
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStation> implements IEptStationService {
     private final RedisCache redisCache;
+
+    private final MqttService mqttService;
     private final HashSet<String> keys = new HashSet<>();
 
     /**
@@ -137,5 +149,124 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptStation::getStationId, from);
         return recover(list(wrapper).stream().map(EptStation::getStationId).toArray(Long[]::new));
+    }
+
+    @Override
+    public void initMqttResp() {
+        // 通知基站上报消息
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getStationNum);
+        List<EptStation> list = baseMapper.selectList(wrapper);
+        if (list == null || list.isEmpty()) return;
+        for (EptStation t : list) {
+            mqttResp(t.getStationNum(), t.getBelongSn());
+        }
+    }
+
+    @Override
+    public void mqttResp(String stationNum, Byte belong) {
+        GwApi topic = new GwApi();
+        topic.setStationNum(stationNum);
+        topic.setBelongSn(belong);
+        topic.setReqTarget((byte) 0);
+        log.info("[INIT] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic, JSONWriter.Feature.NotWriteDefaultValue));
+        mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue));
+    }
+
+    @Override
+    public void removed(Long[] stationIds) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getStationIp, EptStation::getMac, EptStation::getFwVersion, EptStation::getStatus)
+                .in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds))
+                .eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]);
+        List<EptStation> list = baseMapper.selectList(wrapper);
+
+        if (list == null || list.isEmpty()) return;
+        // 添加到待添加基站列表
+        list.stream().filter(t -> "0".equals(t.getStatus())).map(t -> {
+            MQStationInfo info = new MQStationInfo();
+            info.setStationNum(t.getStationNum());
+            info.setStationIp(t.getStationIp());
+            info.setMac(t.getMac());
+            info.setVersion(t.getFwVersion());
+            info.setTime(new Date());
+            return info;
+        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.STATION_NEWS, t.getStationNum(), t));
+
+        // 离线的重新通知基站重新上报
+        final long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
+        list.stream().filter(t -> "1".equals(t.getStatus())).forEach(t -> {
+            Map<String, Long> map = new HashMap<>();
+            // 下次重发时间
+            map.put("sec", sec);
+            map.put("times", 0L);
+            // 已删除列表中
+            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, t.getStationNum(), map);
+            GwApi object = new GwApi();
+            object.setStationNum(t.getStationNum());
+            // 未入网状态
+            object.setBelongSn((byte) 0);
+            object.setReqTarget((byte) 0);
+            log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
+        });
+    }
+
+    @Override
+    public void belongNetwork(Long deptId) {
+        if (deptId == null) return;
+        // 当前门店所有基站
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getBelongSn, EptStation::getFwVersion).eq(EptStation::getDeptId, deptId).isNotNull(EptStation::getFwVersion);
+        List<EptStation> stations = baseMapper.selectList(wrapper);
+        if (stations == null || stations.isEmpty()) return;
+        // 提取基站固件版本号
+        final Pattern compile = Pattern.compile("(?<=Gw:)(\\d+[.]?)+");
+        final Long GW = StrUtils.version2integer("1.3.0");
+        // 组网基站列表
+        List<EptStation> stationList = stations.stream().filter(t -> StrUtils.isNotEmpty(t.getFwVersion())).peek(t -> {
+            Matcher matcher = compile.matcher(t.getFwVersion());
+            if (matcher.find()) {
+                t.setFwVersion(matcher.group());
+            } else {
+                t.setFwVersion("1.0.0");
+            }
+        }).filter(t -> StrUtils.version2integer(t.getFwVersion()) >= GW).collect(Collectors.toList());
+        if (stationList.isEmpty()) return;
+        // 已占用序号列表
+        Set<Byte> bytes = stationList.stream().map(EptStation::getBelongSn).filter(Objects::nonNull).collect(Collectors.toSet());
+        // 已全部分配序号
+        if (stationList.size() == bytes.size()) {
+            return;
+        }
+        // 均未分配序号
+        if (bytes.isEmpty()) {
+            byte num = 1;
+            for (EptStation t : stationList) {
+                LambdaUpdateWrapper<EptStation> updateWrapper = new LambdaUpdateWrapper<>();
+                updateWrapper.set(EptStation::getBelongSn, num).eq(EptStation::getStationNum, t.getStationNum());
+                // 分配序号
+                if (baseMapper.update(updateWrapper) > 0) {
+                    mqttResp(t.getStationNum(), num);
+                    num++;
+                }
+            }
+            return;
+        }
+        // 部分分配序号
+        int max = stationList.size();
+        byte num = 1;
+        for (EptStation t : stationList) {
+            if (t.getBelongSn() == null) {
+                while (bytes.contains(num) || num > max) {
+                    bytes.add(num++);
+                }
+                LambdaUpdateWrapper<EptStation> updateWrapper = new LambdaUpdateWrapper<>();
+                updateWrapper.set(EptStation::getBelongSn, num).eq(EptStation::getStationNum, t.getStationNum());
+                // 分配序号
+                if (baseMapper.update(updateWrapper) > 0) {
+                    mqttResp(t.getStationNum(), num);
+                }
+            }
+        }
     }
 }

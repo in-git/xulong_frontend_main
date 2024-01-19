@@ -5,6 +5,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.service.HomeService;
+import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
@@ -33,6 +34,7 @@ public class ProgramService implements CommandLineRunner {
     private final HomeService homeService;
     private final RedisCache redisCache;
     private final IEptStoreService iEptStoreService;
+    private final IEptStationService iEptStationService;
 
     /**
      * 程序启动
@@ -43,6 +45,10 @@ public class ProgramService implements CommandLineRunner {
         sysJobService.init();
         // 初始化MQTT
         mqttService.init();
+        // 分配基站序号
+        homeService.belongNetwork();
+        // 基站上报
+        iEptStationService.initMqttResp();
         // 初始化文件目录
         VanvConfig.init();
         //TODO 初始化字体列表
@@ -53,7 +59,7 @@ public class ProgramService implements CommandLineRunner {
             homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
         }
         // 重置门店编码
-        if (System.getProperty("RESET", null) != null) {
+        if (System.getProperty("reset", null) != null) {
             iEptStoreService.resetNo();
         }
     }

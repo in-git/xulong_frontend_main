@@ -21,7 +21,7 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
-import com.vanvov.modules.common.mqtt.topic.FlashLight;
+import com.vanvov.modules.common.mqtt.topic.hardware.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;

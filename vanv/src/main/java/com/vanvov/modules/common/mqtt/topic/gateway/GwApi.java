@@ -1,5 +1,6 @@
-package com.vanvov.modules.common.mqtt.topic;
+package com.vanvov.modules.common.mqtt.topic.gateway;
 
+import com.vanvov.modules.common.mqtt.topic.Topic;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -18,6 +19,11 @@ public class GwApi extends Topic {
      * 0基站信息 1基站mqtt客户端设置 2基站运行状态
      */
     private Byte reqTarget;
+
+    /**
+     * 组网编号
+     */
+    private Byte belongSn;
 
     public GwApi() {
         super("reqServer");

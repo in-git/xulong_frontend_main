@@ -26,10 +26,11 @@ ALTER TABLE `ept_send_queue` ADD `times` int(11) DEFAULT 0 COMMENT '次数' AFTE
 ALTER TABLE `ept_send_queue` ADD `batch_name` varchar(20) DEFAULT '' COMMENT '批次号' AFTER `times`;
 ALTER TABLE `ept_send_queue` ADD `type` char(1) DEFAULT '0' COMMENT '队列类型（0推送 1下拉 2升级 3闪灯）' AFTER `batch_name`;
 -- 基站
+ALTER TABLE `ept_station` ADD `belong_sn` tinyint(3) DEFAULT NULL COMMENT '基站序号' AFTER `range_tag`;
+ALTER TABLE `ept_station` ADD UNIQUE KEY `AK_belong_sn`(`dept_id`,`belong_sn`) USING BTREE;
 ALTER TABLE `ept_station` ADD KEY `ept_station_index` (`dept_id`,`station_name`) USING BTREE;
 ALTER TABLE `ept_station` ADD KEY `ept_name_index` (`station_name`) USING BTREE;
 -- 价签
 ALTER TABLE `ept_price_tag` ADD `ref` json DEFAULT NULL COMMENT '多商品绑定' AFTER `location`;
 ALTER TABLE `ept_price_tag` ADD `t_last` BIGINT DEFAULT 0 NULL COMMENT '待刷新版本' AFTER `ref`;
 ALTER TABLE `ept_price_tag` ADD KEY `ept_location_index` (`location`) USING BTREE;
-

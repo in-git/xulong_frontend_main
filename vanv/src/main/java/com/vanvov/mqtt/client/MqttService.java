@@ -1,11 +1,6 @@
 package com.vanvov.mqtt.client;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONWriter;
-import com.vanvov.modules.common.mqtt.topic.GwApi;
 import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.modules.station.domain.EptStation;
-import com.vanvov.modules.station.service.IEptStationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.eclipse.paho.client.mqttv3.MqttException;
@@ -22,7 +17,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class MqttService {
     private final MqttProperties properties;
-    private final IEptStationService iEptStationService;
     private volatile AnnularContainer<ESLMqttClient> container;
 
     /**
@@ -66,16 +60,6 @@ public class MqttService {
      */
     public final void init() {
         initMQTT(properties.getClients(), null);
-        // 通知基站上报消息
-        iEptStationService.lambdaQuery().select(EptStation::getStationNum).isNotNull(EptStation::getStationNum).list().stream().map(t -> {
-            GwApi topic = new GwApi();
-            topic.setStationNum(t.getStationNum());
-            topic.setReqTarget((byte) 0);
-            return topic;
-        }).forEach(topic -> {
-            log.info("[INIT] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-            send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue));
-        });
     }
 
     /**

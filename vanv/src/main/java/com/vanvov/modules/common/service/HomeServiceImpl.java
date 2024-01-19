@@ -6,7 +6,6 @@ import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
@@ -23,6 +22,8 @@ import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.store.domain.EptStore;
+import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -55,6 +56,8 @@ import java.util.stream.Collectors;
 public class HomeServiceImpl implements HomeService {
     private final TokenService tokenService;
 
+    private final IEptStoreService iEptStoreService;
+
     private final IEptSendQueueService sendQueueService;
 
     private final IEptPriceTagService tagService;
@@ -64,18 +67,6 @@ public class HomeServiceImpl implements HomeService {
     private final RedisCache redisCache;
 
     private final LanguageISO languageISO;
-
-    /**
-     * 设置关联的门店
-     */
-    private <T, R> void settingDept(List<Long> deptList, LambdaQueryWrapper<T> wrapper, SFunction<T, R> column) {
-        if (deptList.isEmpty()) return;
-        if (deptList.size() == 1) {
-            wrapper.eq(column, deptList.get(0));
-        } else {
-            wrapper.in(column, deptList);
-        }
-    }
 
     /**
      * 首页统计
@@ -114,7 +105,7 @@ public class HomeServiceImpl implements HomeService {
         map.put("queue", mQueueValue);
 
         // 价签状态
-        LambdaQueryWrapper<EptPriceTag> tagWrapper = new LambdaQueryWrapper<EptPriceTag>();
+        LambdaQueryWrapper<EptPriceTag> tagWrapper = new LambdaQueryWrapper<>();
         tagWrapper.select(EptPriceTag::getStatus).eq(!sysUser.isAdmin(), EptPriceTag::getDeptId, sysUser.getDeptId());
         Map<String, List<EptPriceTag>> mTag = tagService.list(tagWrapper).stream().collect(Collectors.groupingBy(EptPriceTag::getStatus));
         Map<String, Integer> mTagValue = new HashMap<>();
@@ -125,7 +116,7 @@ public class HomeServiceImpl implements HomeService {
         map.put("tag", mTagValue);
 
         // 基站状态
-        LambdaQueryWrapper<EptStation> stWrapper = new LambdaQueryWrapper<EptStation>();
+        LambdaQueryWrapper<EptStation> stWrapper = new LambdaQueryWrapper<>();
         stWrapper.select(EptStation::getStatus).eq(!sysUser.isAdmin(), EptStation::getDeptId, sysUser.getDeptId());
         Map<String, List<EptStation>> mStation = stationService.list(stWrapper).stream().collect(Collectors.groupingBy(EptStation::getStatus));
         Map<String, Integer> mStationValue = new HashMap<>();
@@ -265,5 +256,15 @@ public class HomeServiceImpl implements HomeService {
         out.write(JSON.toJSONBytes(obj, JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteNullStringAsEmpty));
         out.close();
         return true;
+    }
+
+    @Override
+    public void belongNetwork() {
+        LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStore::getId, EptStore::getStoreName, EptStore::getStoreNo)/*.eq(EptStore::getStatus, "0")*/;
+        for (EptStore t : iEptStoreService.list(wrapper)) {
+            log.info("Station network distribution: {} => {}", t.getStoreName(), t.getStoreNo());
+            stationService.belongNetwork(t.getId());
+        }
     }
 }

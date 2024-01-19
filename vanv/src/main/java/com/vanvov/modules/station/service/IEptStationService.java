@@ -47,4 +47,26 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * @param from 转出门店ID
      */
     int recover(Long from);
+
+    /**
+     * 初始化
+     */
+    void initMqttResp();
+
+    /**
+     * 基站上报
+     */
+    void mqttResp(String stationNum, Byte belong);
+
+    /**
+     * 删除基站
+     */
+    void removed(Long[] stationIds);
+
+    /**
+     * 门店基站组网编码
+     *
+     * @param deptId 门店ID
+     */
+    void belongNetwork(Long deptId);
 }

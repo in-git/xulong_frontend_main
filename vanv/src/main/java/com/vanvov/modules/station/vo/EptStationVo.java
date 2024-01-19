@@ -107,6 +107,13 @@ public class EptStationVo extends PramsVo implements Serializable {
     private Integer rangeTag;
 
     /**
+     * 组网编号
+     */
+    @FieldExecuteAttr(value = 1)
+    @ExcelIgnore
+    private Byte belongSn;
+
+    /**
      * 下发次数
      */
     @FieldExecuteAttr(value = 1)

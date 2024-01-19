@@ -1,4 +1,4 @@
-package com.vanvov.modules.common.mqtt.topic;
+package com.vanvov.modules.common.mqtt.topic.hardware;
 
 import lombok.Getter;
 import lombok.Setter;

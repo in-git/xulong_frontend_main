@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.TypeReference;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
-import com.vanvov.modules.common.mqtt.topic.PriceTagPacket;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;

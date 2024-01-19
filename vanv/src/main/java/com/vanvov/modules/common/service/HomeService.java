@@ -23,4 +23,9 @@ public interface HomeService {
      * @param in 文件
      */
     boolean parseI18n(InputStream in);
+
+    /**
+     * 网关序号分配
+     */
+    void belongNetwork();
 }

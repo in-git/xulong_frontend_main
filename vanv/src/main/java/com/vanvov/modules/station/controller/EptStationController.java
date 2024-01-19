@@ -12,10 +12,9 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.annotation.TimeZone;
-import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
-import com.vanvov.modules.common.mqtt.topic.GwApi;
-import com.vanvov.modules.common.mqtt.topic.GwReset;
-import com.vanvov.modules.common.mqtt.topic.GwUpdate;
+import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
+import com.vanvov.modules.common.mqtt.topic.gateway.GwReset;
+import com.vanvov.modules.common.mqtt.topic.gateway.GwUpdate;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
@@ -48,9 +47,9 @@ import java.io.OutputStream;
 import java.io.Serializable;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -153,6 +152,8 @@ public class EptStationController {
         if (!iEptStationService.save(target)) {
             throw new CustomI18nException();
         }
+        // 组网分配
+        iEptStationService.belongNetwork(vo.getDeptId());
         return target;
     }
 
@@ -178,38 +179,12 @@ public class EptStationController {
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (stationIds == null || stationIds.length == 0) return "SUCCESS";
         // 待删除在线基站列表
-        List<EptStation> stations = iEptStationService.lambdaQuery().select(EptStation::getStationNum, EptStation::getStationIp, EptStation::getMac, EptStation::getFwVersion, EptStation::getStatus).in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds)).eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]).list();
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
         // 解绑基站
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getStationId, stationIds);
-        // 添加到待添加基站列表
-        stations.stream().filter(t -> "0".equals(t.getStatus())).map(t -> {
-            MQStationInfo info = new MQStationInfo();
-            info.setStationNum(t.getStationNum());
-            info.setStationIp(t.getStationIp());
-            info.setMac(t.getMac());
-            info.setVersion(t.getFwVersion());
-            info.setTime(new Date());
-            return info;
-        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.STATION_NEWS, t.getStationNum(), t));
-
-        // 离线的重新通知基站重新上报
-        final long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
-        stations.stream().filter(t -> "1".equals(t.getStatus())).forEach(t -> {
-            Map<String, Long> map = new HashMap<>();
-            // 下次重发时间
-            map.put("sec", sec);
-            map.put("times", 0L);
-            // 添加到已删除列表中
-            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, t.getStationNum(), map);
-            // 下发通知
-            GwApi object = new GwApi();
-            object.setStationNum(t.getStationNum());
-            object.setReqTarget((byte) 0);
-            log.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
-        });
+        iEptStationService.removed(stationIds);
         return "SUCCESS";
     }
 
