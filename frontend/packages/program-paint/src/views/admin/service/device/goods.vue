@@ -117,7 +117,7 @@ const selectGoods = async (item: Goods) => {
       }
     ];
   }
-  goodsList.value = goodsList.value.map((e) => {
+  goodsList.value = (goodsList.value || []).map((e) => {
     if (e.label === currentScreen.value) {
       e.value = item.goodsId;
     }
