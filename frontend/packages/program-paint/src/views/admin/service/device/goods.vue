@@ -5,7 +5,7 @@
         <span>{{ t["选择屏幕"] }}</span>
         <a-radio-group v-model="currentScreen" type="button">
           <a-radio v-for="(item, key) in goodsList" :key="key" :value="item.label">
-            <span class="label"> {{ item.label }}</span>
+            <span class="label"> {{ item.label }} ======{{ key }}</span>
           </a-radio>
         </a-radio-group>
       </div>
