@@ -168,12 +168,18 @@ const search = () => {
   getList();
 };
 
-watch(showDispatch, () => {
-  query.value.goodsName = "";
-  getList();
-  goodsList.value = form.value.goodsList!;
-  currentScreen.value = "a";
-});
+watch(
+  showDispatch,
+  () => {
+    query.value.goodsName = "";
+    getList();
+    goodsList.value = form.value.goodsList!;
+    currentScreen.value = "a";
+  },
+  {
+    immediate: true
+  }
+);
 const status = (goodsId: string): "normal" | "success" | "warning" | "danger" | undefined => {
   let result;
   goodsList.value.forEach((e) => {
