@@ -75,15 +75,10 @@
             }"
           ></a-tree-select>
         </a-form-item>
-        <!-- <a-form-item>
-          <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
-        </a-form-item> -->
         <a-form-item field="orderNum" :label="t['排序']" required>
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
-        <!-- <a-form-item :label="t['路径']" field="path">
-          <a-input v-model="formData.path"></a-input>
-        </a-form-item> -->
+
         <a-form-item field="component" :label="t['组件路径']">
           <a-input v-model="formData.component"></a-input>
         </a-form-item>
@@ -109,6 +104,9 @@
         </a-form-item>
         <a-form-item field="menuType" label="菜单类型">
           <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
+        </a-form-item>
+        <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms" required>
+          <a-input v-model="formData.perms"></a-input>
         </a-form-item>
         <a-form-item field="visible" label="是否显示">
           <a-radio-group v-model="formData.visible">
@@ -157,7 +155,7 @@ const typeOptions = [
     value: "M"
   },
   {
-    label: "一级菜单",
+    label: "按钮",
     value: "C"
   }
 ];

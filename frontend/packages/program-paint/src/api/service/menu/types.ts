@@ -8,10 +8,10 @@ export interface IMenu {
   component: string;
   isFrame: string;
   isCache: string;
-  menuType: string;
+  menuType: "M" | "F" | "C";
   visible: string;
   status: string;
-  perms: string | null;
+  perms: string;
   icon: string;
   createBy: string;
   createTime: string;
