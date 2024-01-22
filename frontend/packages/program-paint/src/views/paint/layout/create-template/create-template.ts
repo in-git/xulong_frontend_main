@@ -16,15 +16,21 @@ type IRatio = {
   alias: "a" | "b";
 };
 const split = (arr: IRatio[]) => {
-  arr.forEach((e, i) => {
-    const obj = useCloned(stageObject).cloned.value;
+  const obj = useCloned(stageObject).cloned.value;
+  arr.forEach((e) => {
     obj.w = e.w;
     obj.h = e.h;
     obj.alias = e.alias;
+
     stageConfig.value.subs.push(obj);
   });
   // eslint-disable-next-line prefer-destructuring
-  currentStage.value = stageConfig.value.subs[0]!;
+  stageConfig.value.subs.forEach((v, i) => {
+    if (i === 0) {
+      currentStage.value = v;
+    }
+  });
+  // currentStage.value = stageConfig.value.subs[0]!;
 };
 export const directions: IDirection[] = [
   {

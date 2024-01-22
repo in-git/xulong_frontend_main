@@ -186,13 +186,13 @@
 
 <script setup lang="ts">
 import {
-  IResolution,
   addResolution,
   delResolution,
   exportCode,
   listResolution,
   updateResolution
 } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";

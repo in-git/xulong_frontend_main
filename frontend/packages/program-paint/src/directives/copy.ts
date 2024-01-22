@@ -28,9 +28,6 @@ export const copy = (app: App) => {
     updated(el, binding) {
       // 实时更新最新的目标内容
       el.targetContent = binding.value;
-    },
-    unmounted(el) {
-      el.removeEventListener("click", () => {});
     }
   });
 };

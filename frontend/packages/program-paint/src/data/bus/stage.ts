@@ -39,9 +39,11 @@ export const stageObject: IStage = {
 export const stageConfig = ref<IStage>({
   ...stageObject
 });
+
 export const currentStage = ref<IStage>({
   ...stageObject
 });
+
 export const resetStage = () => {
   stageConfig.value = {
     ...stageObject
@@ -162,8 +164,15 @@ export const resetScale = () => {
     e.scale = stageConfig.value.scale / 2;
   });
 };
+
+interface StageConfig {
+  title: string;
+  exec: any;
+  icon: string;
+  children?: StageConfig[];
+}
 /* 画布的菜单 */
-export const stageContextmenu = ref<any[]>([
+export const stageContextmenu = ref<StageConfig[]>([
   {
     title: "尺寸自动适应",
     exec: () => {
@@ -195,7 +204,7 @@ export const stageContextmenu = ref<any[]>([
   // },
   {
     title: "辅助功能",
-    exec: () => {},
+    exec: () => undefined,
     icon: "columns-gap",
     children: [
       {

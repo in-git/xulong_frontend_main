@@ -3,6 +3,7 @@ import { ref } from "vue";
 // eslint-disable-next-line import/no-cycle
 import { currentStage, stageConfig } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
+import { IStage } from "@/interface/shape/IStage";
 import { createImage } from "@/store/events/shape.create";
 import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
@@ -40,15 +41,28 @@ export const onDrop = async (e: DragEvent) => {
     try {
       const file = files[0];
       const json = await toText(file!);
-      const data = JSON.parse(json);
+      const data: IStage = JSON.parse(json);
 
-      currentStage.value.components = data.shapeList || data.templateList;
-      stageConfig.value = data.stage;
+      // currentStage.value = data;
+      console.log("data=====", data);
+      stageConfig.value = data;
+      currentStage.value = data.subs[0]!;
+      stageConfig.value.w = currentStage.value.w;
+      stageConfig.value.h = currentStage.value.h;
+      // data.subs.forEach((v: IStage) => {
+      //   if (v.alias === "a") {
+      //     console.log(v);
 
+      //     currentStage.value.components = v.components;
+      //   }
+      // });
+
+      // splitScreen(data.w, data.h);
       /* add this code */
       stageConfig.value.id = "";
     } catch (error) {
       // 没有导入正确的数据
+      console.log(error);
     }
   }
   Array.from(files).forEach(async (file) => {

@@ -56,9 +56,9 @@
           </div>
           <UserInfo v-model:show="showUserInfo" />
         </div> -->
-        <!-- <a-button @click="exportJson">
+        <a-button type="text" @click="exportJson">
           <IconExport></IconExport>
-        </a-button> -->
+        </a-button>
       </div>
     </div>
   </div>
@@ -80,6 +80,7 @@
 import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
+import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
@@ -110,6 +111,12 @@ const save = async () => {
 };
 const preview = () => {
   showPreview.value = true;
+};
+
+const exportJson = () => {
+  console.log(stageConfig.value);
+
+  downloadText(JSON.stringify(stageConfig.value), "CONFIG.json");
 };
 </script>
 

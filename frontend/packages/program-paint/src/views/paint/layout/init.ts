@@ -1,9 +1,8 @@
-import { getNickname, getToken, setNickname } from "@/store/modules/user/utils";
+import { getToken } from "@/store/modules/user/utils";
 import { ref } from "vue";
 // eslint-disable-next-line import/no-cycle
 import { listResolution } from "@/api/service/device/device";
 import { IResolution } from "@/api/service/resolution/resolution";
-import { nanoid } from "nanoid";
 
 export const resolutionList = ref([] as Array<IResolution>);
 /**
@@ -24,12 +23,5 @@ export const loadResolution = async () => {
         value: item.resolutionId
       });
     });
-  }
-};
-
-export const initNickname = () => {
-  const nickname = getNickname();
-  if (!nickname) {
-    setNickname(nanoid().slice(0, 8));
   }
 };

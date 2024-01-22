@@ -1,11 +1,12 @@
-export interface Resolution {
-  resolutionId?: string;
-  width: number|undefined;
-  height: number|undefined;
-  description: number|undefined;
+export interface IResolution {
+  resolutionId: string;
+  width: number;
+  height: number;
+  description: any;
   dpi: number;
-  mode: string;
   scale: number;
-  toRotate: number;
-  show?:boolean
+  code: string;
+  toRotate: "1" | "0";
+  mode: string;
+  color: string;
 }

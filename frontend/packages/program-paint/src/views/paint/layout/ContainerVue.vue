@@ -55,7 +55,7 @@ import SidebarVue from "./SidebarVue.vue";
 import { cancelEvent, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
-import { initNickname, loadResolution, resolutionList } from "./init";
+import { loadResolution, resolutionList } from "./init";
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -139,7 +139,6 @@ onMounted(async () => {
     e.preventDefault();
   };
 
-  initNickname();
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
