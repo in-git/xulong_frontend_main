@@ -2,6 +2,7 @@ package com.vanvov.modules.station.controller;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.QueueStatus;
@@ -178,13 +179,20 @@ public class EptStationController {
     @DeleteMapping("/{stationIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] stationIds) {
         if (stationIds == null || stationIds.length == 0) return "SUCCESS";
+
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getStationIp, EptStation::getMac, EptStation::getFwVersion, EptStation::getStatus)
+                .in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds))
+                .eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]);
+        List<EptStation> list = iEptStationService.list(wrapper);
+        if (list == null || list.isEmpty()) return "SUCCESS";
         // 待删除在线基站列表
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
         // 解绑基站
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getStationId, stationIds);
-        iEptStationService.removed(stationIds);
+        iEptStationService.removed(list);
         return "SUCCESS";
     }
 

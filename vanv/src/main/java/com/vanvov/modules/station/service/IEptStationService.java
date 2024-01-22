@@ -61,7 +61,7 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
     /**
      * 删除基站
      */
-    void removed(Long[] stationIds);
+    void removed(List<EptStation> stations);
 
     /**
      * 门店基站组网编码

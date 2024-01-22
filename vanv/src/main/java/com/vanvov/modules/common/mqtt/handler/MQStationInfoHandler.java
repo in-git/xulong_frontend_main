@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.mqtt.handler;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
@@ -36,8 +38,10 @@ public class MQStationInfoHandler implements MqttMessageHandler {
             log.warn("基站编号丢失 {}", jo);
             return;
         }
-        long count = stationService.lambdaQuery().eq(EptStation::getStationNum, object.getStationNum()).count();
-        if (count == 0) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptStation::getStationNum, object.getStationNum());
+        EptStation station = stationService.getOne(wrapper);
+        if (station == null) {
             log.warn("未知基站[" + object.getStationNum() + "]", object);
             object.setTime(new Date());
             redisCache.setCacheMapValue(RedisKey.STATION_NEWS, object.getStationNum(), object);
@@ -46,6 +50,12 @@ public class MQStationInfoHandler implements MqttMessageHandler {
             return;
         }
         // 更新基站在线状态
-        stationService.lambdaUpdate().set(EptStation::getStationIp, object.getStationIp()).set(EptStation::getMac, object.getMac()).set(EptStation::getFwVersion, object.getVersion()).set(EptStation::getStatus, OnlineStatus.ON_LINE).set(EptStation::getUpdateTime, LocalDateTime.now()).eq(EptStation::getStationNum, object.getStationNum()).update();
+        LambdaUpdateWrapper<EptStation> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.set(EptStation::getStationIp, object.getStationIp()).set(EptStation::getMac, object.getMac()).set(EptStation::getFwVersion, object.getVersion()).set(EptStation::getStatus, OnlineStatus.ON_LINE).set(EptStation::getUpdateTime, LocalDateTime.now()).eq(EptStation::getStationNum, object.getStationNum());
+
+        stationService.update(updateWrapper);
+        if (station.getBelongSn() != null) {
+            stationService.mqttResp(object.getStationNum(), station.getBelongSn());
+        }
     }
 }

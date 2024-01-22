@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.mqtt.handler;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
@@ -17,6 +19,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -75,7 +78,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 // 商品刷新次数
                                 goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                                 // 价签刷新次数
-                                priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getLastUpdateTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
+                                priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                             }
                         }
                         // 更新失败处理
@@ -93,6 +96,17 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
         // 固件升级
         if (object.getTaskFlag() == 1) {
             object.getTypeTaskAttr().forEach(t -> {
+                if (t.getState() == 0) {
+                    // 与tagCode匹配的价签
+                    LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+                    wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getFwTarget).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'");
+                    priceTagService.list(wrapper).stream().filter(t1 -> StringUtils.isNotBlank(t1.getFwTarget())).forEach(t1 -> {
+                        LambdaUpdateWrapper<EptPriceTag> tWrapper = new LambdaUpdateWrapper<>();
+                        tWrapper.set(EptPriceTag::getFwVersion, t1.getFwTarget()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, t1.getTagCode());
+                        priceTagService.update(tWrapper);
+                    });
+                }
+                // 固件升级失败处理
 
             });
             return;
@@ -100,7 +114,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
         // 闪灯
         if (object.getTaskFlag() == 2) {
-            log.info("闪灯 ==> {}", object);
+
         }
     }
 }

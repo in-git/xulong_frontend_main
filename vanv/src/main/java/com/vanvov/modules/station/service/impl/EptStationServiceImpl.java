@@ -174,14 +174,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
     }
 
     @Override
-    public void removed(Long[] stationIds) {
-        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptStation::getStationNum, EptStation::getStationIp, EptStation::getMac, EptStation::getFwVersion, EptStation::getStatus)
-                .in(stationIds.length > 1, EptStation::getStationId, Arrays.asList(stationIds))
-                .eq(stationIds.length == 1, EptStation::getStationId, stationIds[0]);
-        List<EptStation> list = baseMapper.selectList(wrapper);
-
-        if (list == null || list.isEmpty()) return;
+    public void removed(List<EptStation> list) {
         // 添加到待添加基站列表
         list.stream().filter(t -> "0".equals(t.getStatus())).map(t -> {
             MQStationInfo info = new MQStationInfo();
