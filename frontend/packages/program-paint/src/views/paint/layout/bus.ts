@@ -44,7 +44,6 @@ export const onDrop = async (e: DragEvent) => {
       const data: IStage = JSON.parse(json);
 
       // currentStage.value = data;
-      console.log("data=====", data);
       stageConfig.value = data;
       currentStage.value = data.subs[0]!;
       stageConfig.value.w = currentStage.value.w;
