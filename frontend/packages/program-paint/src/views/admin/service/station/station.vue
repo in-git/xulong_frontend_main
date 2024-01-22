@@ -188,7 +188,7 @@ const MacData = ["46:90:52:5D:32:1E"];
 const newStationList = ref<Array<NewStation>>();
 const loading = ref(true);
 
-const queryObject = {
+const queryObject: IQueryParams = {
   pageNum: 1,
   total: 0,
   pageSize: 10,
@@ -219,7 +219,6 @@ const upgradeConfig = ref({
 });
 const getList = async () => {
   loading.value = true;
-  console.log("==");
 
   try {
     const { rows, total } = await listStation({
@@ -250,7 +249,7 @@ const editItem = (item: Station) => {
  * 注释:提交校验
  *
  * */
-const handleSubmit = async (val: any) => {
+const handleSubmit = async () => {
   if (form.value.stationId) {
     const res = await updateStation(form.value);
     getResult(res, getList, form.value);
