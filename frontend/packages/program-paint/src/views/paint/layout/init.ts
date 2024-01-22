@@ -2,7 +2,7 @@ import { getToken } from "@/store/modules/user/utils";
 import { ref } from "vue";
 // eslint-disable-next-line import/no-cycle
 import { listResolution } from "@/api/service/device/device";
-import { IResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 
 export const resolutionList = ref([] as Array<IResolution>);
 /**

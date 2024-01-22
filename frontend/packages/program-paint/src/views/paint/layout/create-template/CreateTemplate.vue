@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { IResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import {
   currentStage,
   propMode,

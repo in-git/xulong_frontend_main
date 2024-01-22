@@ -90,7 +90,7 @@
 
 <script setup lang="ts">
 import { queryResolution } from "@/api/service/device/device";
-import { IResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { copyTemplate, listMarket } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
