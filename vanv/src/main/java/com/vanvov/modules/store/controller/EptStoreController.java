@@ -131,7 +131,7 @@ public class EptStoreController {
 
     @SuccessHandle
     @ApiOperation("子门店列表")
-    @PreAuthorize("hasAuthority('store:store:list')")
+    @PreAuthorize("hasAuthority('store:store:query')")
     @GetMapping("/options")
     public Object options(HttpServletRequest request) {
         Long id = tokenService.getLoginUser(request).getUser().getDeptId();

@@ -207,6 +207,4 @@ public final class FileUtils extends FileUtil {
         }
         return relativePath(file.getPath(), cropPath);
     }
-
-
 }

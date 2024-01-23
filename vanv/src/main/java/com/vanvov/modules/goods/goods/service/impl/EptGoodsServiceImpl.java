@@ -92,15 +92,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (priceTags != null && !priceTags.isEmpty()) {
 
                 Map<Long, List<EptPriceTag>> mTags = priceTags.stream().map(t -> {
-                    if (t.getGoodsId() == null) {
-                        return t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> {
-                            EptPriceTag copied = CglibBeanCopierUtils.copyProperties(t, EptPriceTag.class);
-                            copied.setGoodsId(t1.getLong("value"));
-                            return copied;
-                        });
-                    }
-                    return Stream.of(t);
-                }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList())).orElse(new ArrayList<>()).stream().collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
+                            if (t.getGoodsId() == null) {
+                                return t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> {
+                                    EptPriceTag copied = CglibBeanCopierUtils.copyProperties(t, EptPriceTag.class);
+                                    copied.setGoodsId(t1.getLong("value"));
+                                    return copied;
+                                });
+                            }
+                            return Stream.of(t);
+                        }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList()))
+                        .orElse(new ArrayList<>()).stream().filter(t -> t.getGoodsId() != null).collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
 
                 iPage.setRecords(stream.peek(t -> {
                     if (mTags.containsKey(t.getGoodsId())) {

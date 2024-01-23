@@ -246,6 +246,6 @@ public class LabelController {
         resp.setContentType("application/octet-stream;charset=UTF-8");
         resp.getOutputStream().write(bytes);
 
-        log.info("timestamp:{}, sign:{}, tagCode:{}, version:{}, proto:{}, client:{}, NLast:{}, {}", ts, sign, id, version, proto, client, nlast, object);
+        log.debug("timestamp:{}, sign:{}, tagCode:{}, version:{}, proto:{}, client:{}, NLast:{}, {}", ts, sign, id, version, proto, client, nlast, object);
     }
 }

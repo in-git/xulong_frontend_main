@@ -489,7 +489,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 尺寸
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
-        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(EptResolution::getCode, t -> t, (v1, v2) -> v1)));
+        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1)));
 
         int index = 2, exists = 0, unknown = 0;
 
@@ -515,7 +515,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 objects.add(object);
                 continue;
             }
-            String key = string.substring(4, 6);
+            String key = string.substring(3, 6);
             EptResolution r = mResolution.get(key);
             if (r == null) continue;
 
