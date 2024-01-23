@@ -52,7 +52,9 @@ import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/user/utils";
 import { onMounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
+// eslint-disable-next-line import/no-cycle
+import { getMenus, routerPush } from "./routers";
 
 interface FormState {
   username: string;
@@ -82,7 +84,6 @@ const en = {
   username: "Username",
   password: "Password"
 };
-console.log(mode);
 
 if (mode === "en") {
   lang.value = en;
@@ -90,24 +91,14 @@ if (mode === "en") {
   lang.value = zh;
 }
 
-const router = useRouter();
 const route = useRoute();
 const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
-/**
- * 注释: 去首页
- *
- * */
-const gotoHome = () => {
-  router.push({
-    path: "/home"
-  });
-};
 
 onMounted(async () => {
   const token = route.query.token as string;
   if (getToken()) {
-    gotoHome();
+    routerPush();
     return;
   }
   if (!token) return;
@@ -116,7 +107,7 @@ onMounted(async () => {
     const userInfo = await getUserProfile();
     setUserInfo(userInfo.data.user);
     setLang(userInfo.data.user.lang);
-    gotoHome();
+    routerPush();
   }
 });
 const formState = ref<FormState>({
@@ -152,9 +143,9 @@ const onFinish = async (val: any) => {
       clearToken();
       setToken(result.data.token);
       const userInfo = await getUserProfile();
+      await getMenus();
       setUserInfo(userInfo.data.user);
       setLang(userInfo.data.user.lang);
-      gotoHome();
     }
     loading.value = false;
   } catch (error) {

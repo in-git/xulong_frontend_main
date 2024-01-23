@@ -55,7 +55,8 @@ import { getUserProfile } from "@/api/service/user";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
-import { setUserInfo } from "@/store/modules/user/utils";
+// eslint-disable-next-line import/no-cycle
+import { getMenus } from "@/views/login/routers";
 import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
 import { onMounted, ref } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
@@ -74,7 +75,7 @@ const collapsed = ref(true);
 const initLang = async () => {
   const userInfo = await getUserProfile();
   const { lang } = userInfo.data.user;
-  setUserInfo(userInfo.data.user);
+  // setUserInfo(userInfo.data.user);
   setLang(lang);
 };
 /**
@@ -93,6 +94,7 @@ const getPageSetting = async () => {
 
 onMounted(async () => {
   await initLang();
+  await getMenus();
   getPageSetting();
 });
 </script>

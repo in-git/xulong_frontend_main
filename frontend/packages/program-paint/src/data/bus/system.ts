@@ -1,19 +1,18 @@
-import { navItem } from "@/api/service/system/types";
+import { Routers } from "@/api/service/system/types";
 import { ref } from "vue";
 
 // eslint-disable-next-line import/prefer-default-export
-export const currentNavigation = ref<navItem>({
-  alwaysShow: true,
+export const currentNavigation = ref<Routers>({
   children: [],
   component: "",
   hidden: false,
   meta: {
     title: "首页",
     icon: "",
-    noCache: false
+    noCache: false,
+    path: ""
   },
   name: "",
   path: "",
-  redirect: "",
-  params: undefined
+  id: ""
 });

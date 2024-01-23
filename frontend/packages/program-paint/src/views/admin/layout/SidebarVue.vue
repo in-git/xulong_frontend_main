@@ -45,11 +45,11 @@
 </template>
 
 <script setup lang="ts">
-import { getRouters } from "@/api/service/system/menu";
-import { navItem } from "@/api/service/system/types";
+import { Routers } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
-import { computed, onMounted, ref, watch } from "vue";
+import { menuList } from "@/views/login/routers";
+import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { pageSetting } from "./bus";
 import iconMap from "./icons";
@@ -66,17 +66,8 @@ const load = () => {
   loading.value = false;
 };
 const useKeys = ref<string[]>([]);
-const menuList = ref([] as Array<any>);
 
-onMounted(() => {
-  getRouters().then((res) => {
-    if (res.code === 200) {
-      menuList.value = res.data.filter((item: any) => item.path);
-    }
-  });
-});
-
-const onClickMenuItem = async (item: navItem) => {
+const onClickMenuItem = async (item: Routers) => {
   currentNavigation.value = item;
   router.push({
     path: `/${item.component}/`

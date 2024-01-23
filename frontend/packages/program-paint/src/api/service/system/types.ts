@@ -13,3 +13,19 @@ export type navItem = {
   redirect: string;
   params?: any;
 };
+
+interface Meta {
+  title: string;
+  icon: string;
+  path: string;
+  noCache: boolean;
+}
+export interface Routers {
+  id: string;
+  path: string;
+  hidden: boolean;
+  component: string;
+  children: Routers[];
+  meta: Meta;
+  name?: string;
+}
