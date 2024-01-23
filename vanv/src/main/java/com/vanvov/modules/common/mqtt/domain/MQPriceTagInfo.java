@@ -36,6 +36,10 @@ public class MQPriceTagInfo extends MQBody {
          */
         private String tagCode;
         /**
+         * 价签所属基站的基站序号
+         */
+        private Byte bLApSn;
+        /**
          * 信号强度
          */
         private byte rssi;

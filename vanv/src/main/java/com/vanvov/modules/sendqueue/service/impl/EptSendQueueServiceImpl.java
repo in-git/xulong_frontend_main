@@ -251,7 +251,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         List<SendQueueGroup> groups = iPage.getRecords().stream().peek(t -> {
             t.setStoreName(object);
-            t.setTriggerType(TriggerType.findTrigger(t.getTriggerType()));
+            t.setTriggerDesc(TriggerType.findTrigger(t.getTriggerType()));
         }).collect(Collectors.toList());
 
         Map<String, Object> map = new HashMap<>();

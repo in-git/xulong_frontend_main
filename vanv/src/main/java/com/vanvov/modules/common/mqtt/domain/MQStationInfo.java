@@ -28,9 +28,12 @@ public class MQStationInfo extends MQBody {
      * 时间
      */
     private Date time;
-
     /**
      * 固件版本
      */
     private String version;
+    /**
+     * 多基站序号
+     */
+    private Byte apSn;
 }

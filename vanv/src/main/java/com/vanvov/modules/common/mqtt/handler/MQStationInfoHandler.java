@@ -51,11 +51,13 @@ public class MQStationInfoHandler implements MqttMessageHandler {
         }
         // 更新基站在线状态
         LambdaUpdateWrapper<EptStation> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.set(EptStation::getStationIp, object.getStationIp()).set(EptStation::getMac, object.getMac()).set(EptStation::getFwVersion, object.getVersion()).set(EptStation::getStatus, OnlineStatus.ON_LINE).set(EptStation::getUpdateTime, LocalDateTime.now()).eq(EptStation::getStationNum, object.getStationNum());
+        updateWrapper.set(EptStation::getStationIp, object.getStationIp())
+                .set(EptStation::getMac, object.getMac())
+                .set(EptStation::getFwVersion, object.getVersion())
+                .set(EptStation::getStatus, OnlineStatus.ON_LINE)
+                .set(EptStation::getUpdateTime, LocalDateTime.now())
+                .eq(EptStation::getStationNum, object.getStationNum());
 
         stationService.update(updateWrapper);
-        if (station.getBelongSn() != null) {
-            stationService.mqttResp(object.getStationNum(), station.getBelongSn());
-        }
     }
 }
