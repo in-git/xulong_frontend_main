@@ -57,6 +57,9 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
+      <template #triggerType="{ record }">
+        {{ t[triggerTypeDict[record.triggerType]] }}
+      </template>
       <template #optional="{ record }">
         <a-button :disabled="record.status !== '4'" @click="retry(record)"
           >{{ t["重新下发"] }}
@@ -72,7 +75,7 @@
 <script setup lang="ts">
 import { delSendqueue, listSendqueue, reissue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
-import { errOptions, getQueueStatus } from "@/data/system/status";
+import { errOptions, getQueueStatus, triggerTypeDict } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
