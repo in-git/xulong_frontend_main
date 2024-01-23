@@ -54,7 +54,8 @@ import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/use
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 // eslint-disable-next-line import/no-cycle
-import { getMenus, routerPush } from "./routers";
+import router from "@/router";
+import { getMenus, menuList, routerPush } from "./routers";
 
 interface FormState {
   username: string;
@@ -144,6 +145,10 @@ const onFinish = async (val: any) => {
       setToken(result.data.token);
       const userInfo = await getUserProfile();
       await getMenus();
+      const path = `/${menuList.value[0].children[0].path}/`;
+      router.push({
+        path: path || "/home"
+      });
       setUserInfo(userInfo.data.user);
       setLang(userInfo.data.user.lang);
     }

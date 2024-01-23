@@ -16,9 +16,5 @@ export const getMenus = async () => {
   const res = await getRouters();
   if (res.code === 200) {
     menuList.value = res.data.filter((item: any) => item.path);
-    const path = `/${menuList.value[0].children[0].path}/`;
-    router.push({
-      path: path || "/home"
-    });
   }
 };

@@ -58,7 +58,7 @@
         </a-tag>
       </template>
       <template #triggerType="{ record }">
-        {{ t[triggerTypeDict[record.triggerType]] }}
+        {{ t[triggerTypeDict[record.triggerType]] }}{{ record.triggerType }}1
       </template>
       <template #optional="{ record }">
         <a-button :disabled="record.status !== '4'" @click="retry(record)"
