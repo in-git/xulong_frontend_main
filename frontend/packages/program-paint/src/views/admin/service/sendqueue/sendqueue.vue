@@ -47,7 +47,7 @@
           {{ rowIndex + 1 }}
         </template>
         <template #triggerType="{ record }">
-          <a-tag>{{ t[record.triggerType] }} </a-tag>
+          <a-tag> {{ t[triggerTypeDict[record.triggerType]] }} </a-tag>
         </template>
 
         <template #actions="{ record }">
@@ -65,6 +65,7 @@
 <script setup lang="ts">
 import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
+import { triggerTypeDict } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
