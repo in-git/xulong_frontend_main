@@ -1,4 +1,4 @@
-import { IResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 
@@ -11,7 +11,7 @@ const formData: IResolution = {
   dpi: 300,
   mode: "0",
   scale: 1,
-  toRotate: 1,
+  toRotate: "1",
   description: "",
   code: "",
   color: "黑白红"

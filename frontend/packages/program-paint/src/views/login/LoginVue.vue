@@ -18,15 +18,16 @@
             <a-form-item
               field="username"
               :label="lang.username"
-              :rules="[{ required: true, message: '', maxLength: 16 }]"
+              :rules="[{ required: true, message: 'required', maxLength: 16 }]"
             >
               <a-input v-model="formState.username" />
             </a-form-item>
 
             <a-form-item
-              name="password"
+              field="password"
               :label="lang.password"
-              :rules="[{ required: true, message: '' }]"
+              required
+              :rules="[{ required: true, message: 'required' }]"
             >
               <a-input-password v-model="formState.password" />
             </a-form-item>
@@ -37,6 +38,7 @@
               size="large"
               type="primary"
               class="mt-24"
+              :disabled="!formState.username || !formState.password"
             >
               {{ lang.login }}
             </a-button>
@@ -86,10 +88,10 @@ const en = {
   password: "Password"
 };
 
-if (mode === "en") {
-  lang.value = en;
-} else {
+if (mode === "zh") {
   lang.value = zh;
+} else {
+  lang.value = en;
 }
 
 const route = useRoute();
@@ -111,6 +113,7 @@ onMounted(async () => {
     routerPush();
   }
 });
+
 const formState = ref<FormState>({
   username: "",
   password: "",

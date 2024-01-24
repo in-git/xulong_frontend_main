@@ -57,7 +57,7 @@
       >
         <template #toRotate="{ record }">
           <div>
-            <IconCheck v-if="record.toRotate == '1'" style="color: green"></IconCheck>
+            <IconCheck v-if="record.toRotate == '0'" style="color: green"></IconCheck>
             <IconClose v-else style="color: red"></IconClose>
           </div>
         </template>
@@ -186,13 +186,13 @@
 
 <script setup lang="ts">
 import {
-  IResolution,
   addResolution,
   delResolution,
   exportCode,
   listResolution,
   updateResolution
 } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";

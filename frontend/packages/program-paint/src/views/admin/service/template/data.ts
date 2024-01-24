@@ -1,4 +1,5 @@
-import { IResolution, listResolution } from "@/api/service/resolution/resolution";
+import { listResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { ITemplate } from "@/api/service/template/types";
 import { ref } from "vue";
 
