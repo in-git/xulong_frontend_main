@@ -1,12 +1,13 @@
 package com.vanvov.framework.manager;
 
+import com.aliyun.oss.OSS;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.station.service.IEptStationService;
-import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.quartz.service.ISysJobService;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +34,6 @@ public class ProgramService implements CommandLineRunner {
     private final MqttService mqttService;
     private final HomeService homeService;
     private final RedisCache redisCache;
-    private final IEptStoreService iEptStoreService;
     private final IEptStationService iEptStationService;
 
     /**
@@ -58,10 +58,6 @@ public class ProgramService implements CommandLineRunner {
         if (!file.isFile() || !file.exists()) {
             homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
         }
-        // 重置门店编码
-        if (System.getProperty("reset", null) != null) {
-            iEptStoreService.resetNo();
-        }
     }
 
     /**
@@ -69,6 +65,9 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
+        OSS oss = SpringUtils.getBean("aliOss");
+        oss.shutdown();
+
         redisCache.dropKeys(RedisKey.GROUP_SEND_THREAD_ALIVE + "*");
         shutdownAsyncManager();
     }

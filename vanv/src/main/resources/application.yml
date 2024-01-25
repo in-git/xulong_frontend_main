@@ -25,6 +25,13 @@ captcha:
   # 字符验证码长度
   charLength: 4
 
+ali:
+  id: LTAI5tLr3sv2UQE9tAooZ1YJ
+  key: 8LuOyRxqQzvOkPFcDcHRiye0kRNynS
+  stsEndpoint: sts.cn-shenzhen.aliyuncs.com
+  ossEndpoint: oss-cn-shenzhen.aliyuncs.com
+  bucket: esltop
+
 # 开发环境配置
 server:
   # 服务器的HTTP端口，默认为9020

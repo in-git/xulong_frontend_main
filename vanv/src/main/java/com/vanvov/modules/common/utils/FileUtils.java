@@ -1,16 +1,21 @@
 package com.vanvov.modules.common.utils;
 
 import cn.hutool.core.io.FileUtil;
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSException;
+import com.aliyun.oss.model.CannedAccessControlList;
+import com.aliyun.oss.model.PutObjectResult;
+import com.aliyun.oss.model.SetObjectAclRequest;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.properties.AliProperties;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -206,5 +211,33 @@ public final class FileUtils extends FileUtil {
             throw new CustomI18nException("io.output.error", e);
         }
         return relativePath(file.getPath(), cropPath);
+    }
+
+    public static String bufferImageToOSS(String path, Object name, String format, BufferedImage image, String cropPath) {
+        //
+        OSS oss = SpringUtils.getBean("aliOss");
+        //
+        AliProperties properties = SpringUtils.getBean(AliProperties.class);
+        String bucket = properties.getBucket();
+        String endpoint = properties.getOssEndpoint();
+
+        String relativePath = relativePath(path, cropPath);
+        String string = relativePath + "/" + name + "." + format;
+        try {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            ImageIO.write(image, format, output);
+            String objectName = string.replaceFirst("/", "");
+            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(output.toByteArray()));
+
+            System.out.println("object ==> " + object);
+
+            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
+            oss.setObjectAcl(request);
+
+        } catch (OSSException | ClientException | IOException e) {
+            e.printStackTrace();
+            throw new CustomI18nException("io.output.error", e);
+        }
+        return "https://" + bucket + "." + endpoint + string;
     }
 }
