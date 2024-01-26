@@ -1,8 +1,9 @@
-import { compressImage } from "@/api/service/utils";
+import { compressImage, ossRequest } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import { toBase64, useUploadFile } from "@/utils/file";
+import { useUploadFile } from "@/utils/file";
 import { isImage } from "@/utils/reg";
+import OSS from "ali-oss";
 
 export const compressImg = async (base64: string) => {
   const { w, h } = stageConfig.value;
@@ -18,8 +19,39 @@ export const compressImg = async (base64: string) => {
 
 export const uploadFile = async (accept: string) => {
   const file = await useUploadFile(accept);
+  const { data: ossData } = await ossRequest();
   if (isImage(file.name)) {
-    const base64 = await toBase64(file);
-    compressImg(base64);
+    const ossConfig: OSS.Options = {
+      accessKeyId: ossData.accessKeyId,
+      accessKeySecret: ossData.accessKeySecret,
+      region: ossData.region,
+      bucket: ossData.bucket,
+      stsToken: ossData.stsToken,
+      secure: true
+      // refreshSTSToken: async () => {
+      //   const { data: info } = await ossRequest();
+      //   return {
+      //     accessKeyId: info.accessKeyId,
+      //     accessKeySecret: info.accessKeySecret,
+      //     stsToken: info.stsToken
+      //   };
+      // },
+      // refreshSTSTokenInterval: 300000
+    };
+    const client = new OSS(ossConfig);
+    const options: OSS.PutObjectOptions = {
+      mime: "json",
+      headers: {
+        "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryGTuMLzXcmYqWQYmv"
+      }
+    };
+    try {
+      const data = await client.put(file.name, file, options);
+      console.log(data);
+
+      currentShape.value.src = data.url;
+    } catch (error) {
+      console.log(error);
+    }
   }
 };

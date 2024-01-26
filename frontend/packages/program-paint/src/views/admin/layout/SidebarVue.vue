@@ -38,7 +38,7 @@
             <template #icon>
               <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
             </template>
-            {{ t[v.meta.title] }}
+            {{ t[v.meta.title] || v.meta.title }}
           </a-menu-item>
         </a-sub-menu>
       </template>
@@ -99,6 +99,8 @@ onMounted(() => {
 });
 
 const onClickMenuItem = async (item: string) => {
+  console.log(item);
+
   // currentNavigation.value = item;
   routes[1].children?.forEach((e) => {
     if (e.name === item) {

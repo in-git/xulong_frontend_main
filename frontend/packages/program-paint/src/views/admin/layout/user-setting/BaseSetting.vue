@@ -26,9 +26,9 @@
           <a-input v-model="form.nickName" />
         </a-form-item>
 
-        <a-form-item field="nickName" :label="t['头像']" :rules="[{ required: true, message: '' }]">
+        <!-- <a-form-item field="nickName" :label="t['头像']" :rules="[{ required: true, message: '' }]">
           <a-avatar :image-url="userinfo.avatar" @click="upload"></a-avatar>
-        </a-form-item>
+        </a-form-item> -->
       </a-card>
     </a-form>
   </div>

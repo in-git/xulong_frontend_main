@@ -100,7 +100,6 @@ const userInfo = computed(() => {
 });
 const router = useRouter();
 const t = translate("系统主页");
-const tc = translate("公共模块");
 const audit = ref({
   visible: false
 });

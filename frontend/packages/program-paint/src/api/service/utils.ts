@@ -127,3 +127,17 @@ export const compressImage = (data: { str: string; max: number }) => {
     data
   });
 };
+interface OssResponse {
+  bucket: string;
+  accessKeyId: string;
+  accessKeySecret: string;
+  region: string;
+  stsToken: string;
+}
+
+export const ossRequest = (): Promise<IResponse<OssResponse>> => {
+  return http.request({
+    url: "v2/sys/api/sts/token",
+    method: "get"
+  });
+};
