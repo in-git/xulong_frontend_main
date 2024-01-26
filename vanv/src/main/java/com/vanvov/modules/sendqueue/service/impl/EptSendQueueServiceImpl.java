@@ -175,7 +175,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         if (StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0")) {
             PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
             packet.setQueueId("" + t.getQueueId());
-            redisCacheService.publish(stationNum, "QUEUE", packet);
+            redisCacheService.publish(stationNum, RedisKey.NEW_GATEWAY_QUEUE, packet);
             return true;
         }
         // 构建下发数据

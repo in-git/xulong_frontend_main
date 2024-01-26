@@ -455,20 +455,19 @@ public class EptSysController {
         AssumeRoleRequest assumeRoleRequest = new AssumeRoleRequest();
         assumeRoleRequest.setRoleArn("acs:ram::1982758195387303:role/oss")
                 .setRoleSessionName("sts_browser@9527")
-                .setPolicy("{\"Statement\": [{\"Action\": [\"*\"],\"Effect\": \"Allow\",\"Resource\": [\"acs:oss:*:*:esltop\"]}],\"Version\":\"1\"}");
+                .setPolicy("{\"Statement\": [{\"Action\": [\"*\"],\"Effect\": \"Allow\",\"Resource\": [\"acs:oss:*:*:*\"]}],\"Version\":\"1\"}");
         RuntimeOptions runtimeOptions = new RuntimeOptions();
 
         try {
-            String endpoint = aliProperties.getStsEndpoint();
+            String endpoint = aliProperties.getOssEndpoint();
             AssumeRoleResponse role = aliSts.assumeRoleWithOptions(assumeRoleRequest, runtimeOptions);
             AssumeRoleResponseBody.AssumeRoleResponseBodyCredentials credentials = role.getBody().getCredentials();
             Map<String, String> object = new HashMap<>();
-            object.put("region", endpoint.split("\\.")[1]);
+            object.put("region", endpoint.split("\\.")[0]);
             object.put("bucket", aliProperties.getBucket());
             object.put("accessKeyId", credentials.getAccessKeyId());
             object.put("accessKeySecret", credentials.getAccessKeySecret());
             object.put("stsToken", credentials.getSecurityToken());
-
             return object;
         } catch (OSSException | ClientException e) {
             log.error("OSS  STS", e);

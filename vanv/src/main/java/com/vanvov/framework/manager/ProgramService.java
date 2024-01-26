@@ -1,11 +1,9 @@
 package com.vanvov.framework.manager;
 
-import com.aliyun.oss.OSS;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
-import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.client.MqttService;
@@ -65,9 +63,6 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
-        OSS oss = SpringUtils.getBean("aliOss");
-        oss.shutdown();
-
         redisCache.dropKeys(RedisKey.GROUP_SEND_THREAD_ALIVE + "*");
         shutdownAsyncManager();
     }

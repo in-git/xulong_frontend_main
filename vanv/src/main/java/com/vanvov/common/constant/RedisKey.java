@@ -90,4 +90,9 @@ public class RedisKey {
      * 基站批量下发线程标识
      */
     public static final String GROUP_SEND_THREAD_ALIVE = PREFIX + "GROUP_SEND_THREAD_ALIVE_";
+
+    /**
+     * redis队列
+     */
+    public static final String NEW_GATEWAY_QUEUE = PREFIX + "QUEUE";
 }
