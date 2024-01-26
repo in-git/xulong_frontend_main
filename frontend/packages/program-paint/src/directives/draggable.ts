@@ -1,4 +1,4 @@
-import { App } from 'vue';
+import { App } from "vue";
 
 /* 使用:
     需要在元素上添加 data-drag就能拖动
@@ -9,14 +9,14 @@ import { App } from 'vue';
 */
 // eslint-disable-next-line import/prefer-default-export
 export const draggable = (app: App) => {
-  app.directive('draggable', {
-    mounted(el: HTMLElement, binding) {
-      if (!binding.value) return;
-
-      el.style.userSelect = 'none';
+  app.directive("draggable", {
+    mounted(el: HTMLElement) {
+      el.style.userSelect = "none";
       el.onmousedown = (ev: MouseEvent) => {
         const target = ev.target as HTMLElement;
-        if (!target.hasAttribute('data-drag')) return;
+        console.log(target.closest("[data-drag]"));
+
+        if (!target.closest("[data-drag]")) return;
         // 鼠标按下的位置
         const mouseXStart = ev.clientX;
         const mouseYStart = ev.clientY;
@@ -37,6 +37,6 @@ export const draggable = (app: App) => {
           document.onmousemove = null;
         };
       };
-    },
+    }
   });
 };

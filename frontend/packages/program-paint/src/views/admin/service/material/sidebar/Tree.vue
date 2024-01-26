@@ -61,6 +61,12 @@ ul {
     background: rgb(var(--arcoblue-1)) !important;
     color: rgb(var(--orange-6));
   }
+  .title {
+    width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 .icon {
   width: 20px;

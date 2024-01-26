@@ -1,6 +1,6 @@
 export type TreeData = {
   url: string;
-  type: "video" | "image";
+  type: "video" | "image" | "folder";
 };
 
 export type ITree = {
@@ -10,4 +10,8 @@ export type ITree = {
   children: ITree[];
   deep?: number;
   data: TreeData;
+  /* 用于编辑树的目录的标题 */
+  treeEdit?: boolean;
+  /* 用于编辑文件的标题 */
+  fileEdit?: boolean;
 };

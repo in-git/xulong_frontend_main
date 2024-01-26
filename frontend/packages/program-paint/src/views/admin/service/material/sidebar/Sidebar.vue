@@ -27,15 +27,15 @@ const data: ITree[] = [
         id: nanoid(),
         data: {
           url: "",
-          type: "video"
+          type: "folder"
         },
         children: [
           {
             title: "标题-2-2",
             id: nanoid(),
             data: {
-              url: "",
-              type: "video"
+              url: "http://192.168.0.166:9020/epts-api/profile/upload/template/1737749713995829248.png?r=0.826196",
+              type: "image"
             },
             children: []
           }
@@ -45,7 +45,7 @@ const data: ITree[] = [
         title: "标题-1-4",
         id: nanoid(),
         data: {
-          url: "",
+          url: "https://www.runoob.com/try/demo_source/movie.mp4",
           type: "video"
         },
         children: []
