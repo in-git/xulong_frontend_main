@@ -14,8 +14,6 @@ export const draggable = (app: App) => {
       el.style.userSelect = "none";
       el.onmousedown = (ev: MouseEvent) => {
         const target = ev.target as HTMLElement;
-        console.log(target.closest("[data-drag]"));
-
         if (!target.closest("[data-drag]")) return;
         // 鼠标按下的位置
         const mouseXStart = ev.clientX;
