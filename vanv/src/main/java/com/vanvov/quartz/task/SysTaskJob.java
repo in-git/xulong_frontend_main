@@ -89,16 +89,16 @@ public class SysTaskJob {
 
         RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
         // 重新上线
-        Map<String, Map<String, Integer>> mMap = redisCache.getCacheMap(RedisKey.STATION_DELETE);
+        Map<String, Map<String, Long>> mMap = redisCache.getCacheMap(RedisKey.STATION_DELETE);
         if (mMap == null || mMap.isEmpty()) return;
         LocalDateTime now = LocalDateTime.now();
         // 通知基站重新上报
         long sec = (now.plusMinutes(3).toEpochSecond(ZoneOffset.of("+8")));
-        for (Map.Entry<String, Map<String, Integer>> entry : mMap.entrySet()) {
+        for (Map.Entry<String, Map<String, Long>> entry : mMap.entrySet()) {
             String string = entry.getKey();
-            Map<String, Integer> value = entry.getValue();
+            Map<String, Long> value = entry.getValue();
 
-            int times = value.getOrDefault("times", 0);
+            long times = value.getOrDefault("times", 0L);
             // 超过次数,移除出列表
             if (times > 30) {
                 logger.info("已超过30次，移除出通知列表 {}", string);
@@ -110,7 +110,7 @@ public class SysTaskJob {
                 // 大于5次通知时间延长
                 sec = times > 5 ? (sec + ((times - 5) * 15 * 60)) : sec;
 
-                value.put("sec", (int) sec);
+                value.put("sec", sec);
                 value.put("times", times + 1);
                 redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
                 // 下发通知

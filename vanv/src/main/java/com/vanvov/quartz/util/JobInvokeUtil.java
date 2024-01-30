@@ -54,15 +54,18 @@ public class JobInvokeUtil {
             logger.error("Job invoke: {}", invokeTarget, e);
             return;
         }
+
         String methodName = strings[strings.length - 1];
         List<Object[]> methodParams = getMethodParams(invokeTarget);
-
-        if (Objects.nonNull(methodParams) && methodParams.size() > 0) {
-            Method method = bean.getClass().getDeclaredMethod(methodName, getMethodParamsType(methodParams));
-            method.invoke(bean, getMethodParamsValue(methodParams));
-        } else {
-            Method method = bean.getClass().getDeclaredMethod(methodName);
-            method.invoke(bean);
+        if (Objects.nonNull(methodName)) {
+            if (Objects.nonNull(methodParams) && !methodParams.isEmpty()) {
+                Method method = bean.getClass().getDeclaredMethod(methodName, getMethodParamsType(methodParams));
+                Object[] args = getMethodParamsValue(methodParams);
+                method.invoke(bean, args);
+            } else {
+                Method method = bean.getClass().getDeclaredMethod(methodName);
+                method.invoke(bean);
+            }
         }
         logger.debug("Job invoke: {} {} {}", invokeTarget, bean.getClass().getSimpleName(), methodName);
     }
