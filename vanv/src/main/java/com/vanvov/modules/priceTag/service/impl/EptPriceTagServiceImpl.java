@@ -768,7 +768,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Map<Long, String> templates = iEptTemplateService.list(templateWrapper).stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
         // 商品
         LambdaQueryWrapper<EptGoods> goodsWrapper = new LambdaQueryWrapper<>();
-        goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare).eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
+        goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare, EptGoods::getDeptId).eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
         Map<Long, EptGoods> tMap = iEptGoodsService.list(goodsWrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> t));
 
         return list.stream().map(t -> {
@@ -815,18 +815,23 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             List<String> barcode = new ArrayList<>();
             // 共享标识
             boolean share = true;
-
+            // 无效商品
+            int empty = 0;
             for (JSONObject object : objects) {
                 EptGoods value = tMap.get(object.getLong("value"));
                 if (value == null) {
                     names.add("");
                     barcode.add("");
+                    empty++;
                     continue;
                 }
                 names.add(value.getGoodsName() == null ? "" : value.getGoodsName().strip());
                 barcode.add(value.getBarCode() == null ? "" : value.getBarCode().strip());
-                if (share && "0".equals(value.getShare())) share = false;
+                if (share && ("0".equals(value.getShare()) || value.getDeptId().equals(deptId))) {
+                    share = false;
+                }
             }
+
             if (comma) {
                 names = names.stream().filter(StringUtils::isNotBlank).collect(Collectors.toList());
                 barcode = barcode.stream().filter(StringUtils::isNotBlank).collect(Collectors.toList());
@@ -837,7 +842,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 t.setGoodsName(String.join(",", names));
                 t.setBarcode(String.join(",", barcode));
             }
-            t.setShare(share ? "Y" : "");
+
+            t.setShare((objects.size() != empty && share) ? "Y" : "");
             return t;
         }).collect(Collectors.toList());
     }
