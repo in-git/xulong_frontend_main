@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
@@ -175,7 +176,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         if (StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0")) {
             PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
             packet.setQueueId("" + t.getQueueId());
-            redisCacheService.publish(stationNum, RedisKey.NEW_GATEWAY_QUEUE, packet);
+            redisCacheService.publish(stationNum, Constants.STASH_QUEUE_NOTIFY, packet);
             return true;
         }
         // 构建下发数据

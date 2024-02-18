@@ -398,7 +398,7 @@ public class EptSysController {
             config.setConfigKey("product.record.num.tag");
             config.setConfigName("电子价签产品设备编码");
             config.setConfigType("N");
-            config.setConfigValue("" + (id > 0 ? (id < 9999999999L ? id : 1L) : 1));
+            config.setConfigValue("" + (id > 0 ? (id < 4294967295L ? id : 1L) : 1));
             config.setCreateBy("admin");
             return configMapper.insert(config) > 0;
         } else {
@@ -453,9 +453,7 @@ public class EptSysController {
     public Object ossStsToken() throws Exception {
         Client aliSts = SpringUtils.getBean("aliSts");
         AssumeRoleRequest assumeRoleRequest = new AssumeRoleRequest();
-        assumeRoleRequest.setRoleArn("acs:ram::1982758195387303:role/oss")
-                .setRoleSessionName("sts_browser@9527")
-                .setPolicy("{\"Statement\": [{\"Action\": [\"*\"],\"Effect\": \"Allow\",\"Resource\": [\"acs:oss:*:*:*\"]}],\"Version\":\"1\"}");
+        assumeRoleRequest.setRoleArn("acs:ram::1982758195387303:role/oss").setRoleSessionName("sts_browser@9527").setPolicy("{\"Statement\": [{\"Action\": [\"*\"],\"Effect\": \"Allow\",\"Resource\": [\"acs:oss:*:*:*\"]}],\"Version\":\"1\"}");
         RuntimeOptions runtimeOptions = new RuntimeOptions();
 
         try {

@@ -1,6 +1,6 @@
 package com.vanvov.modules.sendqueue.redis;
 
-import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.constant.Constants;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -32,8 +32,10 @@ public class RedisMessageConfig {
     public RedisMessageListenerContainer redisMessageListenerContainer(RedisConnectionFactory connectionFactory, MessageListenerAdapter listenerAdapter) {
         RedisMessageListenerContainer container = new RedisMessageListenerContainer();
         container.setConnectionFactory(connectionFactory);
-        // 订阅了一个叫 queue 队列的频道
-        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.NEW_GATEWAY_QUEUE));
+        // 订阅 stash
+        container.addMessageListener(listenerAdapter, new PatternTopic(Constants.STASH_QUEUE_NOTIFY));
+        // 订阅 send
+        container.addMessageListener(listenerAdapter, new PatternTopic(Constants.SEND_QUEUE_NOTIFY));
         // 这个container 可以添加多个 messageListener
         return container;
     }

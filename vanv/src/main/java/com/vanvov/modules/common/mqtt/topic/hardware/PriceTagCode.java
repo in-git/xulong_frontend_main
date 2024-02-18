@@ -4,6 +4,8 @@ import com.vanvov.modules.common.utils.StrUtils;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
+
 /**
  * @author HuangYongLang
  * @version 1.0
@@ -12,7 +14,8 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class PriceTagCode {
+public class PriceTagCode implements Serializable {
+    private static final long serialVersionUID = 1L;
     /**
      * 价签编码
      */

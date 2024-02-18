@@ -21,6 +21,10 @@ public class MQTaskStatus extends MQBody {
      */
     private byte taskFlag;
     /**
+     * 0:直接推送价签 1:需唤醒价签
+     */
+    private Byte taskListNull;
+    /**
      * 价签数据
      */
     private List<PriceTagRecv> typeTaskAttr;

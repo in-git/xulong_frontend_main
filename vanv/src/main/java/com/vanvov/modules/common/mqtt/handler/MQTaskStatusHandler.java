@@ -3,6 +3,7 @@ package com.vanvov.modules.common.mqtt.handler;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
@@ -55,6 +56,13 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
             log.warn("Not found station on db. {}", jo);
             return;
         }
+
+        if (null == object.getTaskListNull() || ((byte) 0 != object.getTaskListNull())) {
+            // 名单占用状态
+            String busy = Constants.BUSY_WHITE_NAME + object.getStationNum();
+            redisCacheService.setObjectCache(busy, "1");
+        }
+
         Long deptId = station.getDeptId();
         // 更新基站状态
         stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationNum, object.getStationNum()).update();

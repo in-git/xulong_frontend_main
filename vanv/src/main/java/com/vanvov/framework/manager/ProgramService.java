@@ -1,6 +1,7 @@
 package com.vanvov.framework.manager;
 
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -63,6 +64,7 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
+        redisCache.dropKeys(Constants.BUSY_WHITE_NAME + "*");
         redisCache.dropKeys(RedisKey.GROUP_SEND_THREAD_ALIVE + "*");
         shutdownAsyncManager();
     }

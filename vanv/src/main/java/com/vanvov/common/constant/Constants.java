@@ -1,11 +1,15 @@
 package com.vanvov.common.constant;
 
+import com.vanvov.common.utils.YmlUtil;
+
 /**
  * 通用常量信息
  *
  * @author vanv
  */
 public class Constants {
+    private static final String PREFIX = YmlUtil.getPrefix();
+
     /**
      * http请求
      */
@@ -47,6 +51,21 @@ public class Constants {
     public static final Integer CAPTCHA_EXPIRATION = 2;
 
     /**
+     * 入列通知
+     */
+    public static final String STASH_QUEUE_NOTIFY = PREFIX + "STASH_QUEUE_NOTIFY";
+
+    /**
+     * 刷图下发
+     */
+    public static final String SEND_QUEUE_NOTIFY = PREFIX + "SEND_QUEUE_NOTIFY";
+
+    /**
+     * 基站占用状态
+     */
+    public static final String BUSY_WHITE_NAME = "BUSY_WHITE_NAME_";
+
+    /**
      * 令牌前缀
      */
     public static final String LOGIN_USER_KEY = "login_user_key";
@@ -55,6 +74,7 @@ public class Constants {
      * 资源映射路径 前缀
      */
     public static final String RESOURCE_PREFIX = "/profile";
+
     /**
      * 映射文件名
      */
