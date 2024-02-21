@@ -49,18 +49,24 @@ public class RedisCacheService {
     }
 
     /**
+     * @param key    键
+     * @param object 值
      * @param expire 超时
      * @param unit   时间单位
      */
-    public <T> void setExpireObjectCache(String key, T object, int expire, TimeUnit unit) {
+    public <T> void setObjectCache(String key, T object, int expire, TimeUnit unit) {
         redisTemplate.opsForValue().set(key, object);
         if (expire > 0) {
             redisTemplate.expire(key, expire, unit == null ? TimeUnit.SECONDS : unit);
         }
     }
 
+    /**
+     * @param key    键
+     * @param object 值
+     */
     public <T> void setObjectCache(String key, T object) {
-        setExpireObjectCache(key, object, 0, null);
+        setObjectCache(key, object, 0, null);
     }
 
     /**
@@ -81,9 +87,9 @@ public class RedisCacheService {
     /**
      * 删除多个
      */
-    public long deleteObject(Collection<String> keys) {
+    public Long deleteObject(Collection<String> keys) {
         Long delete = redisTemplate.delete(keys);
-        return delete == null ? 0 : delete;
+        return delete == null ? 0L : delete;
     }
 
     /**
@@ -92,6 +98,19 @@ public class RedisCacheService {
     public boolean hashObject(String key) {
         Boolean aBoolean = redisTemplate.hasKey(key);
         return aBoolean != null && aBoolean;
+    }
+
+    /**
+     * 设置有效时间
+     *
+     * @param key     Redis键
+     * @param timeout 超时时间
+     * @param unit    时间单位
+     * @return true=设置成功；false=设置失败
+     */
+    public boolean expire(final String key, final long timeout, final TimeUnit unit) {
+        Boolean expire = redisTemplate.expire(key, timeout, unit);
+        return expire != null && expire;
     }
 
     /**
@@ -118,12 +137,33 @@ public class RedisCacheService {
     }
 
     /**
-     * @param key
-     * @param hashKey
+     * @param key     键
+     * @param hashKey 值
      */
-    public boolean setHashKey(String key, String hashKey) {
+    public boolean hashHashSetKey(String key, String hashKey) {
         Boolean aBoolean = redisTemplate.opsForSet().isMember(key, hashKey);
         return aBoolean != null && aBoolean;
+    }
+
+    /**
+     * @param key     键名
+     * @param hashKey 值
+     */
+    public void removeHashSet(String key, String hashKey) {
+        redisTemplate.opsForSet().remove(key, hashKey);
+    }
+
+    /**
+     * 统计Set个数
+     *
+     * @param key 键
+     */
+    public Long zCount(String key) {
+        if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
+            return 0L;
+        }
+        Long size = redisTemplate.opsForSet().size(key);
+        return size == null ? 0 : size;
     }
 
     /**
@@ -193,6 +233,15 @@ public class RedisCacheService {
     }
 
     /**
+     * @param key
+     * @param data
+     * @param <T>
+     */
+    public <T> void rPushAll(String key, T... data) {
+        redisTemplate.opsForList().rightPushAll(key, data);
+    }
+
+    /**
      * 去除指定数量数据
      *
      * @param key   键
@@ -206,7 +255,7 @@ public class RedisCacheService {
     }
 
     /**
-     * 统计个数
+     * 统计List个数
      *
      * @param key 键
      */

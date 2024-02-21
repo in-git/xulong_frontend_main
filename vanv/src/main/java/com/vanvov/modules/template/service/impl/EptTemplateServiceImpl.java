@@ -19,7 +19,6 @@ import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
@@ -145,7 +144,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setResolutionId(Long.valueOf(subs.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
 
-        String picture = iModuleService.multi(subs, new HashMap<>(), t -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t, VanvConfig.getProfile()));
+        String picture = iModuleService.multi(subs, new HashMap<>(), t -> iModuleService.bufferImageToURL(VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", t));
 
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
@@ -216,7 +215,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
-                String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> FileUtils.bufferImageToFile(VanvConfig.getTemplateImagePath(), template.getTemplateId(), "png", t1, VanvConfig.getProfile()));
+                String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> iModuleService.bufferImageToURL(VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", t1));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 

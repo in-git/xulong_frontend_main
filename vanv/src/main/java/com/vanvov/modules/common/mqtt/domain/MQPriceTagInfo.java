@@ -42,7 +42,7 @@ public class MQPriceTagInfo extends MQBody {
         /**
          * 信号强度
          */
-        private byte rssi;
+        private short rssi;
         /**
          * 下发队列任务执行流水号(+1)
          */

@@ -1,6 +1,12 @@
 package com.vanvov.modules.common.service;
 
 import com.alibaba.fastjson2.*;
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSException;
+import com.aliyun.oss.model.CannedAccessControlList;
+import com.aliyun.oss.model.PutObjectResult;
+import com.aliyun.oss.model.SetObjectAclRequest;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
@@ -15,7 +21,10 @@ import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.paint.RGBPixels;
 import com.vanvov.common.utils.paint.ShakeRGB;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -34,14 +43,20 @@ import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.bytedeco.ffmpeg.global.avcodec;
+import org.bytedeco.javacv.FFmpegFrameGrabber;
+import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.Serializable;
+import java.io.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.net.URL;
+import java.text.ParseException;
 import java.util.List;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -80,6 +95,10 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final GoodsUtils goodsUtils;
 
+    private final VanvConfig config;
+
+    private final AliProperties properties;
+
     /**
      * @param resolutionId 尺寸ID
      * @return 价签下发旋转的角度
@@ -97,7 +116,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public <T> T readCacheTemplate(Long id, Function<JSONObject, T> func) {
-        String string = redisCacheService.getHashMap(RedisKey.TEMPLATE_CACHE, "" + id);
+        String string = redisCacheService.getHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, "" + id);
         // 缓存中不存在模版数据
         if (string == null || string.isEmpty()) {
             // 从数据库中读取
@@ -144,7 +163,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void writeCacheTemplate(Long id, String data) {
-        redisCacheService.setHashMap(RedisKey.TEMPLATE_CACHE, String.valueOf(id), data);
+        redisCacheService.setHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, String.valueOf(id), data);
     }
 
     /**
@@ -152,7 +171,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public int deleteCacheTemplate(Long[] serializables) {
-        return redisCacheService.removeHashMap(RedisKey.TEMPLATE_CACHE, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
+        return redisCacheService.removeHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
     }
 
     /**
@@ -175,7 +194,7 @@ public class ModuleServiceImpl implements IModuleService {
         long queueId = StrUtils.snowId();
         queue.setQueueId(queueId);
         // 读取流水ID
-        String key = RedisKey.TAG_QUEUE_INCREMENT + t.getTagCode();
+        String key = RedisKey.PRICE_TAG_SN_INCREMENT + t.getTagCode();
         if (redisCacheService.hashObject(key)) {
             // 重置流水号
             int integer = (Integer) redisCacheService.getObjectCache(key) + 2;
@@ -183,7 +202,7 @@ public class ModuleServiceImpl implements IModuleService {
                 redisCacheService.deleteObject(key);
             }
         }
-        redisCacheService.increment(key, 2);
+        log.debug("SN:{} => {}", key, redisCacheService.increment(key, 2));
         // 任务ID
         queue.setPacketSn(redisCacheService.getObjectCache(key));
         // 签编码
@@ -443,11 +462,15 @@ public class ModuleServiceImpl implements IModuleService {
         BigDecimal zero = new BigDecimal("0.00");
         // 促销模版
         if (rMap.containsKey(SALE) && ref.getSalePrice() != null && !ref.getSalePrice().equals(zero)) {
-            Date begin = ref.getPromotionBegin();
-            Date end = ref.getPromotionEnd();
-            Date now = new Date();
-            if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
-                return func.apply(rMap.get(SALE));
+            try {
+                Date begin = DateTimeUtils.parseDate(ref.getPromotionBegin());
+                Date end = DateTimeUtils.parseDate(ref.getPromotionEnd());
+                Date now = new Date();
+                if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
+                    return func.apply(rMap.get(SALE));
+                }
+            } catch (ParseException ignored) {
+                log.warn("Date parseException: {}", ref);
             }
         }
         // 会员模版
@@ -548,6 +571,170 @@ public class ModuleServiceImpl implements IModuleService {
             g2d.dispose();
         }
         return func.apply(image);
+    }
+
+    @Override
+    public String bufferImageToURL(String path, String cropPath, Object name, String format, BufferedImage image) {
+        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            ImageIO.write(image, format, output);
+            // 本地存储
+            if (!config.isOss()) {
+                // 创建文件
+                File file = FileUtils.touchFile(path, name, format);
+                // 写入数据
+                try (FileOutputStream fos = new FileOutputStream(file)) {
+                    fos.write(output.toByteArray());
+                }
+                // 截取相对路径
+                return FileUtils.relativePath(file.getPath(), cropPath);
+            }
+
+            // 云存储
+            OSS oss = SpringUtils.getBean("aliOss");
+            // 云存储配置
+            String bucket = properties.getBucket();
+
+            String relativePath = FileUtils.relativePath(path, cropPath);
+            String string = relativePath + "/" + name + "." + format;
+
+            String objectName = string.replaceFirst("/", "");
+            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(output.toByteArray()));
+            log.debug("==> {}", object);
+
+            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
+            oss.setObjectAcl(request);
+
+            String endpoint = properties.getOssEndpoint();
+
+            return "http://" + bucket + "." + endpoint + string;
+        } catch (OSSException | ClientException | IOException e) {
+            throw new CustomI18nException("io.output.error", e);
+        }
+    }
+
+    @Override
+    public void videoTranscode(EptAttribute attribute) {
+        // 异步转码
+        executorService.schedule(() -> {
+            // 路径
+            String vURL = attribute.getImg();
+            // 宽度
+            int width = attribute.getWidth();
+            // 高度
+            int height = attribute.getHeight();
+
+            // 从远端读取视频
+            try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
+                ff.start();
+                // 设置最大码率
+                int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
+                // MP4、分辨率、码率
+                if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
+                    ff.stop();
+                    ff.release();
+                    log.info("源文件无需转码 {}", vURL);
+                    return;
+                }
+                // 转码格式
+                final String format = "mp4";
+                // 文件路径截取
+                int i = vURL.lastIndexOf(".") + 1;
+                String output = vURL.substring(0, i) + format;
+                // 非mp4格式
+                if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4"))) {
+                    try {
+                        byte[] bytes = FileUtils.remoteFile(output);
+                        // 已转码
+                        if (bytes != null) {
+                            ff.stop();
+                            ff.release();
+                            log.info("{} 已存在转码文件.", output);
+                            return;
+                        }
+                    } catch (IOException ignored) {
+                    }
+                }
+
+                // 分辨率等比缩放
+                if (ff.getImageWidth() > width) {
+                    height = (int) (height * (attribute.getWidth() / (float) ff.getImageWidth()));
+                } else if (ff.getImageHeight() > height) {
+                    width = (int) (width * (attribute.getHeight() / (float) ff.getImageHeight()));
+                }
+                log.info("转码 {} width:{} height:{} {}", output, width, height, ff.getFrameRate());
+
+                // 读取视频内容
+                byte[] bytes;
+                try {
+                    bytes = FileUtils.remoteFile(vURL);
+                } catch (IOException ignored) {
+                    ff.stop();
+                    ff.release();
+                    log.error("GET VIDEO ERROR! {}", vURL);
+                    return;
+                }
+
+                // 临时文件
+                File tFile = FileUtils.createTempFile();
+                // 执行转码
+                try (FFmpegFrameGrabber input = new FFmpegFrameGrabber(new ByteArrayInputStream(bytes)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(tFile, width, height, input.getAudioChannels())) {
+                    input.start();
+
+                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
+                    recorder.setFormat(format);
+                    recorder.setFrameRate(input.getFrameRate());
+                    recorder.setVideoBitrate(Math.min(input.getVideoBitrate(), rate));
+                    recorder.setAspectRatio(input.getAspectRatio());
+                    recorder.setAudioBitrate(input.getAudioBitrate());
+                    recorder.setAudioOptions(input.getAudioOptions());
+                    recorder.setSampleRate(input.getSampleRate());
+                    recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
+                    recorder.setAudioChannels(input.getAudioChannels());
+                    recorder.start();
+                    org.bytedeco.javacv.Frame frame;
+                    do {
+                        frame = input.grabFrame();
+                        recorder.record(frame);
+                    } while (frame != null);
+                    recorder.stop();
+                    recorder.release();
+
+                    input.stop();
+                    input.release();
+                }
+                ff.stop();
+                ff.release();
+
+                int index = output.lastIndexOf("/");
+                String filename = output.substring(index);
+
+                // 本地存储,拷贝文件
+                if (!config.isOss()) {
+                    File file = new File(VanvConfig.getCommonPath() + filename);
+                    FileUtils.copy(tFile, file, true);
+                } else {
+                    // 相对路径
+                    String relativePath = FileUtils.relativePath(VanvConfig.getCommonPath(), VanvConfig.getProfile());
+                    // 云存储
+                    OSS oss = SpringUtils.getBean("aliOss");
+                    // 云存储配置
+                    String bucket = properties.getBucket();
+
+                    String objectName = (relativePath + filename).replaceFirst("/", "");
+
+                    try (FileInputStream in = new FileInputStream(tFile); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                        out.write(in.readAllBytes());
+                        PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()));
+                        log.debug("object ===> {}", object);
+                    }
+                    SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
+                    oss.setObjectAcl(request);
+                }
+                log.debug("DELETE TEMP FILE. {}", tFile.delete());
+            } catch (IOException e) {
+                log.error("JAVACV:", e);
+            }
+        }, 500, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -759,7 +946,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
                     // 设置预览图
-                    String imgSrc = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image, VanvConfig.getProfile());
+                    String imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
                     t1.setImgSrc(imgSrc);
                     // 移除模版更新
                     t1.setTemplateId(null);
@@ -770,8 +957,8 @@ public class ModuleServiceImpl implements IModuleService {
                         StringBuilder builder = new StringBuilder();
                         String rename = StrUtils.subAfterStr(t1.getTagCode(), 10);
                         for (int i = 0; i < bufferList.size(); i++) {
-                            String str = FileUtils.bufferImageToFile(VanvConfig.getTemplateTagPath(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i), VanvConfig.getProfile());
-                            builder.append(httpPre).append(str);
+                            String str = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i));
+                            builder.append(config.isOss() ? "" : httpPre).append(str);
                             if (i < bufferList.size() - 1) {
                                 builder.append("#");
                             }

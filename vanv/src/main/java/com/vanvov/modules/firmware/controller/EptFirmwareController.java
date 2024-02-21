@@ -3,12 +3,14 @@ package com.vanvov.modules.firmware.controller;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagCode;
 import com.vanvov.modules.common.mqtt.topic.hardware.TagUpgrade;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.firmware.domain.EptFirmware;
@@ -57,11 +59,13 @@ import java.util.stream.Collectors;
 public class EptFirmwareController {
     private final IEptFirmwareService iEptFirmwareService;
 
-    private final IEptPriceTagService priceTagService;
+    private final IEptPriceTagService iEptPriceTagService;
 
-    private final IEptStationService stationService;
+    private final IEptStationService iEptStationService;
 
-    private final IEptResolutionService resolutionService;
+    private final IEptResolutionService iEptResolutionService;
+
+    private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
 
@@ -176,7 +180,7 @@ public class EptFirmwareController {
             if (Pattern.compile("[RWBYKF]+").matcher(strings[2]).find()) {
                 SQL += " and instr(description,'" + strings[2] + "') > 0";
             }
-            id = resolutionService.lambdaQuery().select(EptResolution::getResolutionId).apply(SQL).oneOpt().map(EptResolution::getResolutionId).orElse(-1L);
+            id = iEptResolutionService.lambdaQuery().select(EptResolution::getResolutionId).apply(SQL).oneOpt().map(EptResolution::getResolutionId).orElse(-1L);
         } else {// 根据尺寸描述查找
             // 固件尺寸
             char[] chars = strings[0].toCharArray();
@@ -185,7 +189,7 @@ public class EptFirmwareController {
                 charList.add("" + c);
             }
             String join = String.join("(\\.)?", charList);
-            id = resolutionService.lambdaQuery().apply("description REGEXP '" + join + "'").list().stream().findFirst().map(EptResolution::getResolutionId).orElse(-1L);
+            id = iEptResolutionService.lambdaQuery().apply("description REGEXP '" + join + "'").list().stream().findFirst().map(EptResolution::getResolutionId).orElse(-1L);
         }
         if (id == -1) {
             throw new CustomI18nException("firmware.size.not.match");
@@ -219,7 +223,7 @@ public class EptFirmwareController {
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
-        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> priceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
+        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
         // 提取尺寸名
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
@@ -240,7 +244,7 @@ public class EptFirmwareController {
                 firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, strings[1]).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
             }
 
-            EptResolution one = resolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getCode, EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).one();
+            EptResolution one = iEptResolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getCode, EptResolution::getDescription).eq(EptResolution::getResolutionId, strings[1]).one();
             if (one == null) continue;
 
             String desc = one.getDescription() == null ? "[Not Description]" : one.getDescription();
@@ -250,7 +254,7 @@ public class EptFirmwareController {
                 continue;
             }
             // 查询基站
-            EptStation station = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, strings[0]).one();
+            EptStation station = iEptStationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, strings[0]).one();
             String num = Optional.ofNullable(station).map(EptStation::getStationNum).orElse(null);
             if (StringUtils.isBlank(num)) {
                 message.append(MessageUtils.message("firmware.gateway.not.found", strings[0]));
@@ -301,11 +305,21 @@ public class EptFirmwareController {
                     upgradeList.add(t);
                 }
             }
+
             if (!upgradeList.isEmpty()) {
                 upgrade.setTags(upgradeList.stream().map(t -> new PriceTagCode(t.getTagCode())).collect(Collectors.toList()));
+
+                // 新协议基站推送白名单
+                if (iEptStationService.isNewProto(num)) {
+                    redisCacheService.publish(num, RedisKey.GROUP_SEND_UPGRADE, upgrade);
+                    count += upgradeList.size();
+                    continue;
+                }
+
+                // TODO 固件更新任务记录
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
                 if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
-                    priceTagService.updateBatchById(upgradeList);
+                    iEptPriceTagService.updateBatchById(upgradeList);
                     count += upgradeList.size();
                 }
             }

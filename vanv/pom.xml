@@ -532,7 +532,8 @@
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
                 <mqtt.num>5</mqtt.num>
-                <conf.sso>false</conf.sso>
+                <sso.enable>false</sso.enable>
+                <oss.enable>false</oss.enable>
                 <platform>windows-x86_64</platform>
             </properties>
         </profile>
@@ -547,7 +548,8 @@
                 <redis.index>0</redis.index>
                 <mqtt.pwd>_sunlux_2023@V430490</mqtt.pwd>
                 <mqtt.num>10</mqtt.num>
-                <conf.sso>false</conf.sso>
+                <sso.enable>false</sso.enable>
+                <oss.enable>false</oss.enable>
                 <platform>linux-x86_64</platform>
             </properties>
         </profile>
@@ -562,7 +564,8 @@
                 <redis.index>14</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
-                <conf.sso>false</conf.sso>
+                <sso.enable>false</sso.enable>
+                <oss.enable>false</oss.enable>
                 <platform>windows-x86_64</platform>
             </properties>
         </profile>
@@ -578,7 +581,8 @@
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>3</mqtt.num>
-                <conf.sso>false</conf.sso>
+                <sso.enable>false</sso.enable>
+                <oss.enable>false</oss.enable>
                 <platform>linux-x86_64</platform>
             </properties>
         </profile>

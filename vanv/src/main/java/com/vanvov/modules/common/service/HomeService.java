@@ -18,6 +18,11 @@ public interface HomeService {
     Map<String, Object> homeState(String type);
 
     /**
+     * 获取云存储Token
+     */
+    Map<String, String> ossToken() throws Exception;
+
+    /**
      * 国际化文本翻译
      *
      * @param in 文件

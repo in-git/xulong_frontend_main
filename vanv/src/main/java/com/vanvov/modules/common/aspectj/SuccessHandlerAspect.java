@@ -171,7 +171,7 @@ public class SuccessHandlerAspect {
         sLog.setRequestMethod(request.getMethod());
         // 请求参数
         sLog.setOperaParam(args);
-        //TODO WEB用户
+        //FIXME 默认WEB用户操作
         sLog.setOperatorType(1);
         // 默认状态
         sLog.setStatus(1);

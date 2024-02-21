@@ -199,20 +199,18 @@ public class EptGoodsVo extends PramsVo implements Serializable {
      */
     @Manifest(13)
     @FixedFields
-    @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionBegin")
     @ColumnWidth(25)
-    private Date promotionBegin;
+    private String promotionBegin;
 
     /**
      * 促销结束
      */
     @Manifest(14)
     @FixedFields
-    @ExcelProperty(converter = CustomDateConverter.class)
     @I18n("poi.head.goods.promotionEnd")
     @ColumnWidth(25)
-    private Date promotionEnd;
+    private String promotionEnd;
 
     /**
      * 生产日期

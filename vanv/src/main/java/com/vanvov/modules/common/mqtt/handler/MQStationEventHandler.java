@@ -26,11 +26,13 @@ public class MQStationEventHandler implements MqttMessageHandler {
         // https://www.emqx.io/docs/zh/latest/observability/mqtt-system-topics.html
         String id = jo.getString("clientid");
         if (jo.containsKey("disconnected_at")) {
-            log.info("client {} disconnected.", id);
-            stationService.listen(id, OnlineStatus.OFF_LINE);
+            stationService.listen(id, OnlineStatus.OFF_LINE, show -> {
+                if (show) log.info("client {} disconnected.", id);
+            });
         } else {
-            log.info("client {} connected.", id);
-            stationService.listen(id, OnlineStatus.ON_LINE);
+            stationService.listen(id, OnlineStatus.ON_LINE, show -> {
+                if (show) log.info("client {} connected.", id);
+            });
         }
     }
 

@@ -11,7 +11,9 @@ vanv:
   # 获取ip地址开关
   addressEnabled: true
   # 单点登录
-  sso: @conf.sso@
+  sso: @sso.enable@
+  # 开启云存储
+  oss: @oss.enable@
 
 captcha:
   # 验证码开关

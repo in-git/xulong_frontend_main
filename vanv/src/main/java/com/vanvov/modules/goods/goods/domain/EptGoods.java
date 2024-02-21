@@ -39,7 +39,7 @@ public class EptGoods implements Serializable {
     /**
      * 条形码
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String barCode;
 
     /**
@@ -50,13 +50,13 @@ public class EptGoods implements Serializable {
     /**
      * 会员价
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private BigDecimal memberPrice;
 
     /**
      * 促销价
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private BigDecimal salePrice;
 
     /**
@@ -82,7 +82,7 @@ public class EptGoods implements Serializable {
     /**
      * 库存
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private Integer stock;
 
     /**
@@ -98,14 +98,14 @@ public class EptGoods implements Serializable {
     /**
      * 促销开始
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
-    private Date promotionBegin;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String promotionBegin;
 
     /**
      * 促销结束
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
-    private Date promotionEnd;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String promotionEnd;
 
     /**
      * 生产日期
@@ -135,7 +135,7 @@ public class EptGoods implements Serializable {
     /**
      * 二维码URL
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String qrcodeUrl;
 
     /**
@@ -146,7 +146,7 @@ public class EptGoods implements Serializable {
     /**
      * 商品图片(多张用分号隔开)
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String goodsPhoto;
 
     /**

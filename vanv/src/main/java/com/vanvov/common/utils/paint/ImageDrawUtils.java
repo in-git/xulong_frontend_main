@@ -1,27 +1,18 @@
 package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
-import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
-import org.bytedeco.ffmpeg.global.avcodec;
-import org.bytedeco.javacv.FFmpegFrameGrabber;
-import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 /**
  * @authoer: HuangYongLang
@@ -34,11 +25,6 @@ public final class ImageDrawUtils {
      * 位图默认格式
      */
     public final static String IMAGE_FORMAT = "bmp";
-    /**
-     * RGB图片默认格斯
-     */
-    public final static String IMAGE_JPEG_FORMAT = "jpeg";
-
     /**
      * 逆时针90度（单位：角度）
      */
@@ -145,108 +131,10 @@ public final class ImageDrawUtils {
                 BufferedImage text = ImageUtils.drawText(attribute);
                 if (text == null) continue;
                 eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
-                // 读取视频
-                final String vURL = attribute.getImg();
-                if (StrUtils.isURL(vURL)) {
-                    // 异步执行
-                    SpringUtils.getBean(ScheduledExecutorService.class).schedule(() -> {
-                        int width = attribute.getWidth();
-                        int height = attribute.getHeight();
-                        // 读取文件名
-                        try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
-                            ff.start();
-                            int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
-                            // MP4、分辨率
-                            if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
-                                ff.stop();
-                                ff.release();
-                                log.info("源文件无需转码 {}", vURL);
-                                return;
-                            }
 
-                            final String format = "mp4";
-                            String output = vURL.replaceAll("(?<=(http|https)://\\S{1,2000}\\.)([0-9]?[a-zA-Z]+[0-9]*)", format);
-                            output = output.replaceAll("(http|https)://\\S{1,2000}profile", VanvConfig.getProfile());
-
-                            File nFile = new File(output);
-                            // 原始格式不为MP4且已经转码
-                            if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && (nFile.exists() && !nFile.isDirectory())) {
-                                ff.stop();
-                                ff.release();
-                                log.info("无需转码 {}", vURL);
-                                return;
-                            }
-
-                            // 等比缩放
-                            if (ff.getImageWidth() > width) {
-                                height = (int) (height * (attribute.getWidth() / (float) ff.getImageWidth()));
-                            } else if (ff.getImageHeight() > height) {
-                                width = (int) (width * (attribute.getHeight() / (float) ff.getImageHeight()));
-                            }
-
-                            log.info("转码 {} width:{} height:{} {}", output, width, height, ff.getFrameRate());
-                            // 拷贝原始文件
-                            if (vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) {
-                                ff.stop();
-                                ff.release();
-
-                                // 拷贝原始文件操作
-                                File tFile = FileUtils.createTempFile();
-                                String tURL = vURL.replaceAll("(http|https)://\\S{1,2000}profile", VanvConfig.getProfile());
-                                FileUtils.copy(new File(tURL), tFile, true);
-
-                                try (FFmpegFrameGrabber t = new FFmpegFrameGrabber(tFile); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, width, height, t.getAudioChannels())) {
-                                    t.start();
-                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
-                                    recorder.setFormat(format);
-                                    recorder.setFrameRate(t.getFrameRate());
-                                    recorder.setVideoBitrate(Math.min(t.getVideoBitrate(), rate));
-                                    recorder.setAspectRatio(t.getAspectRatio());
-                                    recorder.setAudioBitrate(t.getAudioBitrate());
-                                    recorder.setAudioOptions(t.getAudioOptions());
-                                    recorder.setSampleRate(t.getSampleRate());
-                                    recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
-                                    recorder.setAudioChannels(t.getAudioChannels());
-                                    recorder.start();
-                                    org.bytedeco.javacv.Frame frame;
-                                    do {
-                                        frame = t.grabFrame();
-                                        recorder.record(frame);
-                                    } while (frame != null);
-                                    recorder.stop();
-                                    recorder.release();
-
-                                    t.stop();
-                                    t.release();
-                                }
-                            } else {
-                                try (FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(output, width, height, ff.getAudioChannels())) {
-                                    recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
-                                    recorder.setFormat(format);
-                                    recorder.setFrameRate(ff.getFrameRate());
-                                    recorder.setVideoBitrate(Math.min(ff.getVideoBitrate(), rate));
-                                    recorder.setAspectRatio(ff.getAspectRatio());
-                                    recorder.setAudioBitrate(ff.getAudioBitrate());
-                                    recorder.setAudioOptions(ff.getAudioOptions());
-                                    recorder.setSampleRate(ff.getSampleRate());
-                                    recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
-                                    recorder.setAudioChannels(ff.getAudioChannels());
-                                    recorder.start();
-                                    org.bytedeco.javacv.Frame frame;
-                                    do {
-                                        frame = ff.grabFrame();
-                                        recorder.record(frame);
-                                    } while (frame != null);
-                                    recorder.stop();
-                                    recorder.release();
-                                }
-                                ff.stop();
-                                ff.release();
-                            }
-                        } catch (IOException e) {
-                            log.error("JAVACV:", e);
-                        }
-                    }, 500, TimeUnit.MILLISECONDS);
+                if (StrUtils.isURL(attribute.getImg())) {
+                    IModuleService service = SpringUtils.getBean(IModuleService.class);
+                    service.videoTranscode(attribute);
                 }
                 continue;
             }

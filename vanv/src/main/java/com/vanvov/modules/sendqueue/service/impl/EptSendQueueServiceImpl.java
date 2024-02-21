@@ -7,13 +7,13 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
@@ -29,7 +29,6 @@ import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
 import com.vanvov.modules.sendqueue.vo.SendQueueGroup;
-import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
@@ -40,12 +39,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -58,6 +54,10 @@ import java.util.stream.Collectors;
 @Service
 public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, EptSendQueue> implements IEptSendQueueService {
     private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
+
+    private final VanvConfig config;
+
+    private final AliProperties properties;
 
     private final RedisCacheService redisCacheService;
 
@@ -100,11 +100,16 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     private int reissue(LambdaQueryWrapper<EptSendQueue> wrapper) {
         List<EptSendQueue> queues = list(wrapper);
         if (queues == null || queues.isEmpty()) return 0;
+        // 云存储配置
+        String bucket = properties.getBucket();
+        // 存储节点
+        String endpoint = properties.getOssEndpoint();
         // 前置URL
-        final String httpPre = VanvConfig.getHttpPre();
-        final String basedir = VanvConfig.getTemplateTagPath();
+        final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
+        // 相对路径
+        final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
 
-        final IEptPriceTagService tagService = SpringUtils.getBean(IEptPriceTagService.class);
+        final IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
 
         return (int) queues.stream().map(t -> {
             // 重发次数
@@ -115,16 +120,18 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             if (updateById(t)) return t;
             return null;
         }).filter(Objects::nonNull).map(t -> {
-            EptPriceTag tag = tagService.lambdaQuery().eq(EptPriceTag::getTagCode, t.getTagCode()).one();
-            if (tag != null) {
+            String tagCode = t.getTagCode();
+
+            LambdaQueryWrapper<EptPriceTag> tWrapper = new LambdaQueryWrapper<>();
+            tWrapper.eq(EptPriceTag::getTagCode, tagCode);
+
+            if (priceTagService.count(tWrapper) > 0) {
+                // 价签编号截取
+                String rename = StrUtils.subAfterStr(tagCode, 10);
+
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i <= 2; i++) {
-                    String rename = StrUtils.subAfterStr(tag.getTagCode(), 10);
-                    String path = String.format("%s/%s_%d.bmp", basedir, rename, i);
-                    if (new File(path).exists()) {
-                        String str = FileUtils.relativePath(path, VanvConfig.getProfile());
-                        builder.append(httpPre).append(str).append(i < 2 ? "#" : "");
-                    }
+                    builder.append(httpPre).append(relativePath).append("/").append(rename).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
                 }
                 if (builder.length() == 0) return null;
 
@@ -162,23 +169,16 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @Override
     public boolean issued(EptSendQueue t, String photo, String trigger) {
         if (t == null) return false;
-        String stationNum = t.getStationNum();
-        // 基站版本号
-        String gw = iEptStationService.lambdaQuery().select(EptStation::getFwVersion).eq(EptStation::getStationNum, stationNum).oneOpt().map(t1 -> {
-            Matcher matcher = Pattern.compile("(?<=Gw:)(\\d+[.]?)+").matcher(t1.getFwVersion());
-            if (matcher.find()) {
-                return matcher.group();
-            }
-            return "1.0.0";
-        }).orElse("1.0.0");
 
+        String num = t.getStationNum();
         // 使用新协议基站
-        if (StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0")) {
+        if (iEptStationService.isNewProto(num)) {
             PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
             packet.setQueueId("" + t.getQueueId());
-            redisCacheService.publish(stationNum, Constants.STASH_QUEUE_NOTIFY, packet);
+            redisCacheService.publish(num, RedisKey.GROUP_SEND_QUEUE, packet);
             return true;
         }
+
         // 构建下发数据
         TagQueue topic = new TagQueue(t.getTagCode());
         // 任务ID
@@ -192,7 +192,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         // 发送标识
         topic.setStatus((byte) 0);
 
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
+        redisCacheService.setObjectCache(RedisKey.JSON_REF_PRICE_TAG_SEND_QUEUE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
         if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue))) {
             // 设置状态为更新中
             lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
@@ -200,11 +200,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
             String sn = topic.getTagCode() + "_" + topic.getPacketSn();
             // 价签映射队列
-            redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
+            redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
             // 队列映射价签
-            redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), t.getTagCode(), 1, TimeUnit.HOURS);
-            // 下发次数
-            redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+            redisCacheService.setObjectCache(RedisKey.PRICE_TAG_REF_QUEUE_ID + topic.getQueueId(), t.getTagCode(), 1, TimeUnit.HOURS);
             return true;
         }
         return false;
@@ -212,8 +210,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     @Override
     public boolean issued(PriceTagQueues queue) {
-        redisCacheService.setExpireObjectCache(RedisKey.QUEUE_CACHE + queue.getQueueId(), queue, 1, TimeUnit.HOURS);
-        if (mqttService.send(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
+        // 存储任务
+        redisCacheService.setObjectCache(RedisKey.JSON_REF_PRICE_TAG_SEND_QUEUE + queue.getQueueId(), queue, 1, TimeUnit.HOURS);
+        if (mqttService.sendEx(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
             logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
 
             for (PriceTagPacket topic : queue.getTags()) {
@@ -222,11 +221,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列
-                redisCacheService.setExpireObjectCache(RedisKey.TAG_QUEUE + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
+                redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
                 // 队列映射价签
-                redisCacheService.setExpireObjectCache(RedisKey.QUEUE_TAG + topic.getQueueId(), topic.getTagCode(), 1, TimeUnit.HOURS);
-                // 下发次数
-                redisCacheService.increment(RedisKey.TAG_COUNT_SVR + topic.getTagCode(), 1, 1);
+                redisCacheService.setObjectCache(RedisKey.PRICE_TAG_REF_QUEUE_ID + topic.getQueueId(), topic.getTagCode(), 1, TimeUnit.HOURS);
             }
             return true;
         }

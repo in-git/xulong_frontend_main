@@ -34,6 +34,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -84,7 +85,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
 
     @Override
     public List<MQStationInfo> listNews() {
-        Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.STATION_NEWS);
+        Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.JSON_STATION_NEWS);
         if (map == null || map.isEmpty()) return new ArrayList<>();
         return new ArrayList<>(map.values());
     }
@@ -94,13 +95,16 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
      * @param status 状态
      */
     @Override
-    public void listen(String num, OnlineStatus status) {
+    public void listen(String num, OnlineStatus status, Consumer<Boolean> func) {
         synchronized (EptStationServiceImpl.class) {
             if (keys.contains(num)) return;
             keys.add(num);
         }
         if (lambdaQuery().eq(EptStation::getStationNum, num).count() > 0) {
-            lambdaUpdate().set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).update();
+            LambdaUpdateWrapper<EptStation> wrapper = new LambdaUpdateWrapper<>();
+            wrapper.set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).eq(EptStation::getStatus, OnlineStatus.ON_LINE.equals(status) ? OnlineStatus.OFF_LINE : OnlineStatus.ON_LINE);
+
+            func.accept(update(wrapper));
         }
         keys.remove(num);
     }
@@ -184,7 +188,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             info.setVersion(t.getFwVersion());
             info.setTime(new Date());
             return info;
-        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.STATION_NEWS, t.getStationNum(), t));
+        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.JSON_STATION_NEWS, t.getStationNum(), t));
 
         // 离线的重新通知基站重新上报
         final long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
@@ -194,7 +198,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             map.put("sec", sec);
             map.put("times", 0L);
             // 已删除列表中
-            redisCache.setCacheMapValue(RedisKey.STATION_DELETE, t.getStationNum(), map);
+            redisCache.setCacheMapValue(RedisKey.JSON_STATION_DELETE, t.getStationNum(), map);
             GwApi object = new GwApi();
             object.setStationNum(t.getStationNum());
             // 未入网状态
@@ -262,4 +266,21 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             }
         }
     }
+
+    @Override
+    public boolean isNewProto(String num) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getFwVersion).eq(EptStation::getStationNum, num);
+        // 基站版本号
+        String gw = getOneOpt(wrapper).map(t1 -> {
+            Matcher tMatcher = Pattern.compile("(?<=Gw:)(\\d+[.]?)+").matcher(t1.getFwVersion());
+            if (tMatcher.find()) {
+                return tMatcher.group();
+            }
+            return "1.0.0";
+        }).orElse("1.0.0");
+
+        return StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0");
+    }
+
 }

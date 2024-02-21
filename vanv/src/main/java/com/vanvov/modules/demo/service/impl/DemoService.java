@@ -2,17 +2,9 @@ package com.vanvov.modules.demo.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
-import com.vanvov.common.constant.RedisKey;
-import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * @author HuangYongLang
@@ -20,16 +12,11 @@ import java.util.stream.Collectors;
  * @description
  * @date 2023/5/24
  */
-@SuppressWarnings(value = {"unchecked", "rawtypes"})
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class DemoService {
-    private final RedisTemplate redisTemplate;
-
-    private final IEptPriceTagService tagService;
-
     public byte[] redis() {
-        Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
+        /*Set<String> keys = redisTemplate.keys(RedisKey.TAG_COUNT_SVR + "*");
         if (keys == null) return new byte[0];
 
         Map<String, String> mMap = tagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getSoc).eq(EptPriceTag::getDeptId, 1L).isNotNull(EptPriceTag::getSoc).list().stream().collect(Collectors.toMap(t -> StrUtils.subAfterStr(t.getTagCode(), 10), t -> String.valueOf(t.getSoc().floatValue()), (v1, v2) -> v1));
@@ -52,6 +39,7 @@ public class DemoService {
             return obj;
         }).filter(Objects::nonNull).sorted(Comparator.comparingInt(v -> ((Integer) v.get("rev")))).collect(Collectors.toList());
         // 返回byte
-        return JSON.toJSONBytes(maps, JSONWriter.Feature.NotWriteDefaultValue);
+        return JSON.toJSONBytes(maps, JSONWriter.Feature.NotWriteDefaultValue);*/
+        return JSON.toJSONBytes("@Deprecated", JSONWriter.Feature.NotWriteDefaultValue);
     }
 }

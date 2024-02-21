@@ -98,6 +98,20 @@ public interface IModuleService {
     <T> T multi(EptTemplateSubs subs, Map<String, Long> map, Function<BufferedImage, T> func);
 
     /**
+     * @param path     路径
+     * @param cropPath 裁剪路径
+     * @param name     文件名
+     * @param format   文件格式
+     * @param image    图片
+     */
+    String bufferImageToURL(String path, String cropPath, Object name, String format, BufferedImage image);
+
+    /**
+     * 视频转码
+     */
+    void videoTranscode(EptAttribute attribute);
+
+    /**
      * @param entry     分组价签
      * @param subs      模版数据
      * @param configure 执行参数

@@ -79,6 +79,32 @@ public class MqttService {
     }
 
     /**
+     * 环形客户端推送消息
+     *
+     * @param topic 主题
+     * @param bytes 数据
+     */
+    public final synchronized boolean sendEx(String topic, byte[] bytes) {
+        if (container == null) {
+            log.error("{} The MQTT client is not initialized,please contact administrator.", topic);
+            throw new RuntimeException("MQTT CLIENT NOT FOUND");
+        }
+
+        AnnularContainer<ESLMqttClient> mContainer = container;
+        ESLMqttClient mqtt;
+        int hashCode = container.hashCode();
+        do {
+            mqtt = container.getObject();
+            container = container.getNext();
+        } while (container != null && !mqtt.isConnected() && hashCode != container.hashCode());
+
+        if (container == null) {
+            container = mContainer;
+        }
+        return mqtt.isConnected() && mqtt.send(topic, bytes);
+    }
+
+    /**
      * 环状使用在线客户端发送消息
      *
      * @param topic 主题

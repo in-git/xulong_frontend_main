@@ -44,9 +44,9 @@ public class MQStationInfoHandler implements MqttMessageHandler {
         if (station == null) {
             log.warn("未知基站[" + object.getStationNum() + "]", object);
             object.setTime(new Date());
-            redisCache.setCacheMapValue(RedisKey.STATION_NEWS, object.getStationNum(), object);
+            redisCache.setCacheMapValue(RedisKey.JSON_STATION_NEWS, object.getStationNum(), object);
             // 从已删除列表中移除
-            redisCache.deleteMapField(RedisKey.STATION_DELETE, object.getStationNum());
+            redisCache.deleteMapField(RedisKey.JSON_STATION_DELETE, object.getStationNum());
             return;
         }
         // 更新基站在线状态

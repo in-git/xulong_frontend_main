@@ -1,6 +1,9 @@
 package com.vanvov.modules.common.mqtt.domain;
 
+import com.vanvov.modules.common.mqtt.topic.gateway.GwWhiteList;
 import lombok.*;
+
+import java.util.List;
 
 /**
  * @author HuangYongLang
@@ -23,4 +26,18 @@ public class MQWhiteRecv extends MQBody {
      * 执行流水号
      */
     private Integer packetSn;
+
+    /**
+     * 任务
+     */
+    private List<GwWhiteList.TagWhite> listTags;
+
+    @Getter
+    public static class TagWhite {
+        private final Long id;
+
+        public TagWhite(Long id) {
+            this.id = id;
+        }
+    }
 }

@@ -7,6 +7,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.vo.EptStationVo;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * @author vanv
@@ -24,7 +25,7 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * @param num    基站编号
      * @param status 状态
      */
-    void listen(String num, OnlineStatus status);
+    void listen(String num, OnlineStatus status, Consumer<Boolean> func);
 
     /**
      * @param to           目标
@@ -69,4 +70,12 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      * @param deptId 门店ID
      */
     void belongNetwork(Long deptId);
+
+    /**
+     * 使用新协议
+     *
+     * @param num 基站编号
+     */
+    boolean isNewProto(String num);
+
 }

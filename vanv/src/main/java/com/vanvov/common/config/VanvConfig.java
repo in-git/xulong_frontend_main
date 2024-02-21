@@ -40,9 +40,14 @@ public class VanvConfig {
     private String copyrightYear;
 
     /**
-     * 单点登录
+     * 单点登录状态
      */
     private boolean sso;
+
+    /**
+     * 云存储状态
+     */
+    private boolean oss;
 
     /**
      * 上传路径
@@ -93,34 +98,46 @@ public class VanvConfig {
     }
 
     /**
+     * 单点登录
+     */
+    public boolean isSso() {
+        String property = System.getProperty("sso");
+        return property == null ? sso : "Y".equals(property);
+    }
+
+    /**
+     * 云存储
+     */
+    public boolean isOss() {
+        String property = System.getProperty("oss");
+        return property == null ? oss : "Y".equals(property);
+    }
+
+    /**
      * 访问IP协议前缀
      */
-    public static String getHttpPreURL() {
-        // 访问协议
-        String proto = "false".equals(System.getProperty("proxySSL", "false")) ? Constants.HTTP : Constants.HTTPS;
-        // 内网运行
-        if ("false".equals(System.getProperty("ipv4", "false"))) {
-            Environment environment = SpringUtils.getBean(Environment.class);
-            String context = environment.getProperty("server.servlet.context-path");
-            // 使用nginx代理
-            if ("true".equals(System.getProperty("proxyNginx", "false"))) {
-                ipv4 = proto + AddressUtils.getHostIp() + context;
-            } else {
-                ipv4 = proto + AddressUtils.getHostIp() + ":" + environment.getProperty("local.server.port") + context;
-            }
-        } else {
-            if (ipv4 == null) {
-                synchronized (VanvConfig.class) {
-                    if (ipv4 == null) {
-                        // 代理端口
-                        String port = System.getProperty("proxyPort", "80");
-                        String domain = System.getProperty("domain", null);
-                        if (domain == null) {
-                            ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
-                        } else {
-                            ipv4 = proto + domain + ":" + port;
-                        }
-                    }
+    public static synchronized String getHttpPreURL() {
+        if (ipv4 == null) {
+            // 协议
+            boolean SSL = "Y".equals(System.getProperty("SSL"));
+            String proto = SSL ? "https://" : "http://";
+            // 代理端口,默认443/80端口
+            String port = System.getProperty("port", SSL ? "443" : "80");
+            // 内网运行
+            if (!"Y".equals(System.getProperty("cloud"))) {
+                Environment environment = SpringUtils.getBean(Environment.class);
+                // 不使用nginx代理
+                if (!"Y".equals(System.getProperty("nginx"))) {
+                    port = environment.getProperty("local.server.port");
+                }
+                String context = environment.getProperty("server.servlet.context-path");
+                ipv4 = proto + AddressUtils.getHostIp() + ":" + port + context;
+            } else {// 云主机
+                String domain = System.getProperty("domain", null);
+                if (domain == null) {
+                    ipv4 = proto + AddressUtils.getHostIPv4() + ":" + port;
+                } else {
+                    ipv4 = proto + domain + ":" + port;
                 }
             }
         }

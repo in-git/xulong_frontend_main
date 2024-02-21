@@ -45,5 +45,10 @@ public class MQTaskStatus extends MQBody {
          * 执行状态
          */
         private byte state;
+
+        public String getTagCode() {
+            // 不足10位补0
+            return String.format("%10s", tagCode).replace(" ", "0");
+        }
     }
 }

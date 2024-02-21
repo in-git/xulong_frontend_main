@@ -145,10 +145,10 @@ public class EptStationController {
     public Object add(@RequestBody @Valid EptStationVo vo) {
         EptStation target = new EptStation();
         CglibBeanCopierUtils.copyProperties(vo, target);
-        Object value = redisCache.getCacheMapValue(RedisKey.STATION_NEWS, target.getStationNum());
+        Object value = redisCache.getCacheMapValue(RedisKey.JSON_STATION_NEWS, target.getStationNum());
         if (value != null) {
             target.setStatus("0");
-            redisCache.deleteMapField(RedisKey.STATION_NEWS, target.getStationNum());
+            redisCache.deleteMapField(RedisKey.JSON_STATION_NEWS, target.getStationNum());
         }
         if (!iEptStationService.save(target)) {
             throw new CustomI18nException();

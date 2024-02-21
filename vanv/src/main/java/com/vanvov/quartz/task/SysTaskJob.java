@@ -89,7 +89,7 @@ public class SysTaskJob {
 
         RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
         // 重新上线
-        Map<String, Map<String, Long>> mMap = redisCache.getCacheMap(RedisKey.STATION_DELETE);
+        Map<String, Map<String, Long>> mMap = redisCache.getCacheMap(RedisKey.JSON_STATION_DELETE);
         if (mMap == null || mMap.isEmpty()) return;
         LocalDateTime now = LocalDateTime.now();
         // 通知基站重新上报
@@ -102,7 +102,7 @@ public class SysTaskJob {
             // 超过次数,移除出列表
             if (times > 30) {
                 logger.info("已超过30次，移除出通知列表 {}", string);
-                redisCache.deleteMapField(RedisKey.STATION_DELETE, string);
+                redisCache.deleteMapField(RedisKey.JSON_STATION_DELETE, string);
                 continue;
             }
             LocalDateTime tm = LocalDateTime.ofEpochSecond(value.get("sec"), 0, ZoneOffset.of("+8"));
@@ -112,7 +112,7 @@ public class SysTaskJob {
 
                 value.put("sec", sec);
                 value.put("times", times + 1);
-                redisCache.setCacheMapValue(RedisKey.STATION_DELETE, string, value);
+                redisCache.setCacheMapValue(RedisKey.JSON_STATION_DELETE, string, value);
                 // 下发通知
                 GwApi object = new GwApi();
                 object.setStationNum(string);

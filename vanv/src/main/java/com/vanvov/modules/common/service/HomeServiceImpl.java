@@ -5,6 +5,13 @@ import com.alibaba.excel.context.AnalysisContext;
 import com.alibaba.excel.event.AnalysisEventListener;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.OSSException;
+import com.aliyun.sts20150401.Client;
+import com.aliyun.sts20150401.models.AssumeRoleRequest;
+import com.aliyun.sts20150401.models.AssumeRoleResponse;
+import com.aliyun.sts20150401.models.AssumeRoleResponseBody;
+import com.aliyun.teautil.models.RuntimeOptions;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
@@ -12,7 +19,10 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.domain.LanguageISO;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -67,6 +77,11 @@ public class HomeServiceImpl implements HomeService {
     private final RedisCache redisCache;
 
     private final LanguageISO languageISO;
+
+    private final VanvConfig config;
+
+    private final AliProperties aliProperties;
+
 
     /**
      * 首页统计
@@ -133,7 +148,7 @@ public class HomeServiceImpl implements HomeService {
         DateTimeFormatter pattern = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         for (int i = 0; i < 7; i++) {
             String format = pattern.format(time.minusDays(6 - i));
-            String key = RedisKey.PRICE_TAG_CHANGE + id + format;
+            String key = RedisKey.JSON_REF_PRICE_TAG_DAILY_SIGNAL + id + format;
             String val = null;
             if (i < 6) {
                 val = redisCache.getCacheObject(key);
@@ -155,6 +170,34 @@ public class HomeServiceImpl implements HomeService {
         }
         map.put("hz", mHz);
         return map;
+    }
+
+    @Override
+    public Map<String, String> ossToken() throws Exception {
+        if (!config.isOss()) {
+            throw new CustomTipsException("Not use oss service!");
+        }
+
+        Client aliSts = SpringUtils.getBean("aliSts");
+        AssumeRoleRequest assumeRoleRequest = new AssumeRoleRequest();
+        assumeRoleRequest.setRoleArn("acs:ram::1982758195387303:role/oss").setRoleSessionName("sts_browser@9527").setPolicy("{\"Statement\": [{\"Action\": [\"*\"],\"Effect\": \"Allow\",\"Resource\": [\"acs:oss:*:*:*\"]}],\"Version\":\"1\"}");
+        RuntimeOptions runtimeOptions = new RuntimeOptions();
+
+        try {
+            String endpoint = aliProperties.getOssEndpoint();
+            AssumeRoleResponse role = aliSts.assumeRoleWithOptions(assumeRoleRequest, runtimeOptions);
+            AssumeRoleResponseBody.AssumeRoleResponseBodyCredentials credentials = role.getBody().getCredentials();
+            Map<String, String> object = new HashMap<>();
+            object.put("region", endpoint.split("\\.")[0]);
+            object.put("bucket", aliProperties.getBucket());
+            object.put("accessKeyId", credentials.getAccessKeyId());
+            object.put("accessKeySecret", credentials.getAccessKeySecret());
+            object.put("stsToken", credentials.getSecurityToken());
+            return object;
+        } catch (OSSException | ClientException e) {
+            log.error("OSS  STS", e);
+            throw new CustomTipsException(e.getMessage());
+        }
     }
 
     /**

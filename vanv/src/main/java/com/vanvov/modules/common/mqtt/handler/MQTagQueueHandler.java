@@ -49,7 +49,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
 
             for (PriceTagPacket t : tags) {
                 // 查询队列ID
-                String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + t.getPacketSn();
+                String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
                 String tQueueId = redisCacheService.getObjectCache(str);
                 if (tQueueId == null) continue;
@@ -59,7 +59,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
             return;
         }
 
-        if (!redisCacheService.hashObject(RedisKey.QUEUE_TAG + queueId)) {
+        if (!redisCacheService.hashObject(RedisKey.PRICE_TAG_REF_QUEUE_ID + queueId)) {
             return;
         }
         // 设置更新中状态

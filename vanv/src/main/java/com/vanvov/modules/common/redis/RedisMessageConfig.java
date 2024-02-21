@@ -1,6 +1,6 @@
-package com.vanvov.modules.sendqueue.redis;
+package com.vanvov.modules.common.redis;
 
-import com.vanvov.common.constant.Constants;
+import com.vanvov.common.constant.RedisKey;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -31,12 +31,16 @@ public class RedisMessageConfig {
     @Bean
     public RedisMessageListenerContainer redisMessageListenerContainer(RedisConnectionFactory connectionFactory, MessageListenerAdapter listenerAdapter) {
         RedisMessageListenerContainer container = new RedisMessageListenerContainer();
-        container.setConnectionFactory(connectionFactory);
-        // 订阅 stash
-        container.addMessageListener(listenerAdapter, new PatternTopic(Constants.STASH_QUEUE_NOTIFY));
-        // 订阅 send
-        container.addMessageListener(listenerAdapter, new PatternTopic(Constants.SEND_QUEUE_NOTIFY));
         // 这个container 可以添加多个 messageListener
+        container.setConnectionFactory(connectionFactory);
+        // 推图
+        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_SEND_QUEUE));
+        // 固件升级
+        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_SEND_UPGRADE));
+        // 上等
+        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_SEND_LIGHT));
+        // MQTT
+        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_TASK_RUN));
         return container;
     }
 }

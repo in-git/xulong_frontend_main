@@ -1,21 +1,13 @@
 package com.vanvov.modules.common.utils;
 
 import cn.hutool.core.io.FileUtil;
-import com.aliyun.oss.ClientException;
-import com.aliyun.oss.OSS;
-import com.aliyun.oss.OSSException;
-import com.aliyun.oss.model.CannedAccessControlList;
-import com.aliyun.oss.model.PutObjectResult;
-import com.aliyun.oss.model.SetObjectAclRequest;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.spring.SpringUtils;
-import com.vanvov.framework.config.properties.AliProperties;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -197,47 +189,30 @@ public final class FileUtils extends FileUtil {
         }
     }
 
-
     /**
-     * @param path   文件路径
-     * @param name   文件名
-     * @param format 文件格式
+     * 读取远程文件
+     *
+     * @param uri 文件地址
      */
-    public static String bufferImageToFile(String path, Object name, String format, BufferedImage image, String cropPath) {
-        File file = touchFile(path, name, format);
+    public static byte[] remoteFile(String uri) throws IOException {
+        HttpURLConnection connection = null;
+        InputStream inputStream = null;
         try {
-            ImageIO.write(image, format, file);
-        } catch (IOException e) {
-            throw new CustomI18nException("io.output.error", e);
+            URL url = new URL(uri);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setDoOutput(true);
+            connection.setReadTimeout(15 * 1000);
+            connection.setConnectTimeout(5 * 1000);
+            inputStream = connection.getInputStream();
+
+            return inputStream.readAllBytes();
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+            if (inputStream != null) {
+                inputStream.close();
+            }
         }
-        return relativePath(file.getPath(), cropPath);
-    }
-
-    public static String bufferImageToOSS(String path, Object name, String format, BufferedImage image, String cropPath) {
-        //
-        OSS oss = SpringUtils.getBean("aliOss");
-        //
-        AliProperties properties = SpringUtils.getBean(AliProperties.class);
-        String bucket = properties.getBucket();
-        String endpoint = properties.getOssEndpoint();
-
-        String relativePath = relativePath(path, cropPath);
-        String string = relativePath + "/" + name + "." + format;
-        try {
-            ByteArrayOutputStream output = new ByteArrayOutputStream();
-            ImageIO.write(image, format, output);
-            String objectName = string.replaceFirst("/", "");
-            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(output.toByteArray()));
-
-            System.out.println("object ==> " + object);
-
-            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
-            oss.setObjectAcl(request);
-
-        } catch (OSSException | ClientException | IOException e) {
-            e.printStackTrace();
-            throw new CustomI18nException("io.output.error", e);
-        }
-        return "https://" + bucket + "." + endpoint + string;
     }
 }

@@ -1,7 +1,6 @@
 package com.vanvov.framework.manager;
 
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -64,8 +63,15 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
-        redisCache.dropKeys(Constants.BUSY_WHITE_NAME + "*");
-        redisCache.dropKeys(RedisKey.GROUP_SEND_THREAD_ALIVE + "*");
+        // 清除名单发送标记
+        redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_RECV + "*");
+        // 清除名单
+        redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_ENROLL + "*");
+        // 清除已点名单
+        redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + "*");
+        // 清除线程
+        redisCache.dropKeys(RedisKey.GROUP_THREAD_ALIVE + "*");
+
         shutdownAsyncManager();
     }
 

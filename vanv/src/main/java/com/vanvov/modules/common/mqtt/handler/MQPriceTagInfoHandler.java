@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -90,6 +91,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 // 温度
                 int c = ((word1 >> 8) & 0xff);
                 t.put("celsius", c);
+                // 协议变更
                 t.put("nProto", true);
             }
         }).map(t -> t.toJavaObject(MQPriceTagInfo.TagInfo.class)).collect(Collectors.toList());
@@ -112,7 +114,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         long tCount = queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getStationNum, stationNum).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).count();
 
         tags.forEach(t -> {
-            String str = RedisKey.TAG_QUEUE + t.getTagCode() + "_" + (t.getPacketSn() - 1);
+            String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + (t.getPacketSn() - 1);
             // 有1小时以内未成功更新的记录
             if (tCount > 0) {
                 // 查找关联的QUEUE：tagCode_SN => queueId
@@ -125,7 +127,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         // 设置为已更新
                         if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                             // 主动移除redis缓存
-                            redisCacheService.deleteObject(RedisKey.QUEUE_CACHE + queue.getQueueId());
+                            redisCacheService.deleteObject(RedisKey.JSON_REF_PRICE_TAG_SEND_QUEUE + queue.getQueueId());
                             // 商品刷新次数
                             goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                             // 价签刷新次数
@@ -138,8 +140,11 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
             List<EptPriceTag> priceTags = priceTagService.lambdaQuery().select(EptPriceTag::getStationId, EptPriceTag::getTagId, EptPriceTag::getRssi, EptPriceTag::getBindMode).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").list();
 
             if (priceTags != null && !priceTags.isEmpty()) {
+                t.setRssi(t.getRssi() < 0 ? 0 : (t.getRssi() > 254 ? 254 : t.getRssi()));
                 for (EptPriceTag tag : priceTags) {
                     Long id = tag.getTagId();
+                    // 记录信号值,过期时间为15分钟
+                    redisCacheService.setHashMap(RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode(), stationNum, t.getRssi(), 15, TimeUnit.MINUTES);
 
                     boolean auto = false;
                     // 不是同一个基站且信号值更强时自动切换基站
@@ -161,12 +166,12 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     if (auto) {
                         params += 1;
                         wrapper.set(EptPriceTag::getStationId, stationId);
-                        log.info("{} 自动切换基站 {} rssi:{} -> {}", tag.getTagCode(), stationNum, tag.getRssi(), t.getRssi());
+                        log.info("{} 自动切换基站 {} rssi:{} -> {}", t.getTagCode(), stationNum, tag.getRssi(), (byte) t.getRssi());
                     }
                     // 同一个基站或切换基站
                     if (Objects.equals(stationId, tag.getStationId()) || auto) {
                         params += 1;
-                        wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
+                        wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, (byte) t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
                     }
                     if (t.isNProto()) {
                         wrapper
@@ -207,11 +212,6 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         wrapper.update();
                     }
                 }
-            }
-            // 属于统计数据
-            if (redisCacheService.setHashKey(RedisKey.TAG_SET, t.getTagCode()) && redisCacheService.hashObject(str)) {
-                redisCacheService.deleteObject(str);
-                redisCacheService.increment(RedisKey.TAG_COUNT_RECEIVE + t.getTagCode(), 1, 1);
             }
         });
     }
