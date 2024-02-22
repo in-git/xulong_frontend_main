@@ -54,9 +54,7 @@ packages\program-admin\components.d.ts
 packages\program-admin\src\auto-import.d.ts
 
 
-xulong-app/unpackage/
-xulong-app/node_modules
-xulong-getway/plan-b/express/node_modules/
+
 *.zip
 xulong-vue3/.VSCodeCounter/
 xulong-vue3/package-lock.json
