@@ -1,0 +1,56 @@
+.in-list {
+  width: 200px;
+  min-width: 120px;
+  user-select: none;
+  .list-item {
+    line-height: $item-height;
+    color: white;
+    border: 1px solid #ddd;
+    background-color: #333;
+    &:hover {
+      background-color: $primary;
+    }
+  }
+  .title {
+    max-width: 100px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .active {
+    border: 1px solid $primary;
+    background-color: $primary !important;
+    span {
+      color: white;
+    }
+  }
+  /* 拖拽进来的样式 */
+  .dragstate {
+    background-color: $primary;
+    span {
+      color: white;
+    }
+  }
+  .normal {
+    border-bottom: 1px solid #ddd;
+  }
+  .event-none {
+    pointer-events: none;
+  }
+}
+.large {
+  height: var(--large-height);
+  line-height: var(--large-height);
+}
+.dence {
+  height: var(--dence-height);
+  line-height: var(--dence-height);
+}
+.list-no-border {
+  border: 1px solid transparent !important;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}

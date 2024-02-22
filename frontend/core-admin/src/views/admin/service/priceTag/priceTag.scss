@@ -1,0 +1,38 @@
+.highlight {
+  background-color: #fc0000;
+  color: white;
+}
+
+.search-input {
+  width: 400px;
+  input {
+    width: 300px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    text-align: center;
+    color: #333;
+    line-height: 36px;
+  }
+  button {
+    border: none;
+    width: 60px;
+  }
+}
+.x-table {
+  padding: 20px;
+  background-color: #f2f3f5;
+}
+.condition {
+  width: 100%;
+  left: 0;
+  top: calc(100% + 8px);
+  padding: 16px;
+  height: fit-content;
+  box-shadow: 0 0 5px #80808069;
+  z-index: 1000;
+  border-radius: 12px;
+  background-color: white;
+}
+.image {
+  object-fit: contain;
+}

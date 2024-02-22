@@ -46,9 +46,7 @@ node_modules/
 uploadPath/
 rebel.xml
 
-frontend/**/dist/*
+/dist/**
 
 
 *.zip
-
-frontend/package-lock.json
