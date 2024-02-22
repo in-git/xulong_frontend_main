@@ -27,6 +27,8 @@ export const saveTemplate = async () => {
     flag = true;
   }
   const result = await saveTpl(params, flag);
+  console.log(result);
+
   if (result.code === 200) {
     Message.success("success");
     stageConfig.value.id = result.data.templateId;

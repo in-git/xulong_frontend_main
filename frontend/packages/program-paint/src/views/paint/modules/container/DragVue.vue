@@ -1,5 +1,5 @@
 <template>
-  <div id="drag-parent" class="drag-parent relative w-100 h-100" @mousedown="parentMousdown">
+  <div id="drag-parent" class="drag-parent relative w-100 h-100" @mousedown="parentMousedown">
     <!-- <PositionInfo
       v-show="
         stageConfig.showSize &&
@@ -361,7 +361,7 @@ const createContextmenu = (shape: IShapeProps) => {
   setMenuData(shapeContextmenu.value);
 };
 
-const parentMousdown = (e: MouseEvent) => {
+const parentMousedown = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
   propMode.value = target.id === "drag-parent";
 };

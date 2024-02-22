@@ -4,6 +4,7 @@ import Axios, { AxiosResponse } from "axios";
 import { IColor } from "@/interface/shape/IStage";
 import { getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
+import OSS from "ali-oss";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
 
@@ -120,13 +121,6 @@ export function getVersion() {
   });
 }
 
-export const compressImage = (data: { str: string; max: number }) => {
-  return http.request({
-    url: "/v2/sys/api/image/compress",
-    method: "post",
-    data
-  });
-};
 interface OssResponse {
   bucket: string;
   accessKeyId: string;
@@ -140,4 +134,24 @@ export const ossRequest = (): Promise<IResponse<OssResponse>> => {
     url: "v2/sys/api/sts/token",
     method: "get"
   });
+};
+export const ossUpload = async (file: File, path: string) => {
+  const { data: ossData } = await ossRequest();
+  const ossConfig: OSS.Options = {
+    accessKeyId: ossData.accessKeyId,
+    accessKeySecret: ossData.accessKeySecret,
+    region: ossData.region,
+    bucket: ossData.bucket,
+    stsToken: ossData.stsToken,
+    secure: true
+  };
+  const client = new OSS(ossConfig);
+  const options: OSS.PutObjectOptions = {
+    mime: "json",
+    headers: {
+      "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryGTuMLzXcmYqWQYmv"
+    }
+  };
+  const data = await client.put(`${path}${file.name}`, file, options);
+  return data;
 };
