@@ -12,6 +12,7 @@ export const uploadFile = async (accept: string) => {
 
       const data = await ossUpload(file, "/upload/common/");
       currentShape.value.cacheSrc = data.url;
+      currentShape.value.src = data.url;
     } catch (error) {
       // console.log(error);
     }
