@@ -1,0 +1,109 @@
+<template>
+  <a-layout class="layout">
+    <a-layout-sider v-model:collapsed="collapsed" collapsible>
+      <div>
+        <div v-if="collapsed" class="page-title">ESL</div>
+        <div v-else class="logo"></div>
+      </div>
+
+      <a-menu
+        v-model:selectedKeys="selectedKeys"
+        theme="dark"
+        mode="inline"
+        :items="menuList"
+      ></a-menu>
+    </a-layout-sider>
+    <a-layout>
+      <a-layout-header style="background: #fff" class="px-12">
+        <LayoutHeader></LayoutHeader>
+      </a-layout-header>
+      <a-layout-content style="margin: 0 16px">
+        <RouterView></RouterView>
+      </a-layout-content>
+    </a-layout>
+  </a-layout>
+</template>
+<script setup lang="ts">
+import { getRouters } from '@/api/modules/menu/menu';
+import type { UserRouters } from '@/api/modules/menu/types';
+// import * as Icons from '@ant-design/icons-vue';
+import { HomeFilled } from '@ant-design/icons-vue';
+import { ref } from 'vue';
+import LayoutHeader from './header/LayoutHeader.vue';
+// console.log(Icons);
+
+interface Menu {
+  key: number | string;
+  icon: any; // 这里需要根据具体情况设置图标
+  label: string;
+  title: string;
+  children: Menu[];
+}
+function convert(source: UserRouters[]): Menu[] {
+  return source.map(item => {
+    const target: any = {
+      key: item.id,
+      icon: () => h(HomeFilled), // 这里需要根据具体情况设置图标
+      label: '',
+      title: '',
+    };
+
+    if (!item.meta) {
+      target.title = item.children[0].meta?.title || '';
+      target.label = item.children[0].meta?.title || '';
+      if (item.hidden) {
+        return null;
+      }
+    } else {
+      target.title = item.meta?.title || '';
+      target.label = item.meta?.title || '';
+
+      if (item.children && item.children.length > 0 && target) {
+        // @ts-ignore
+        target.children = convert(item.children);
+      }
+    }
+
+    return target;
+  });
+}
+
+const collapsed = ref(false);
+const selectedKeys = ref(['1']);
+const menuList = ref<Menu[]>([]);
+const loadMenus = async () => {
+  const { data } = await getRouters();
+  if (data.data) {
+    menuList.value = convert(data.data);
+  }
+};
+
+onMounted(() => {
+  loadMenus();
+});
+</script>
+<style scoped>
+.logo {
+  height: 64px;
+  margin: 16px;
+  background: #ffffff4d;
+  border-radius: 4px;
+  color: white;
+}
+.web-title {
+  text-align: center;
+  color: white;
+  padding: 4px;
+  font-size: 16px;
+}
+.page-title {
+  height: 64px;
+  line-height: 48px;
+  text-align: center;
+  color: white;
+  font-size: 16px;
+}
+.layout {
+  height: 100vh;
+}
+</style>

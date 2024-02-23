@@ -22,7 +22,12 @@ export const loginHistory = () => {
   const store = useUserStore();
   return store.$state.loginHistory;
 };
-export const getToken = () => {
+export const getToken = (): string => {
   const store = useUserStore();
   return store.$state.token;
+};
+
+export const setToken = (token: string) => {
+  const store = useUserStore();
+  store.$state.token = token;
 };

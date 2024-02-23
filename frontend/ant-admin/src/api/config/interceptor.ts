@@ -1,4 +1,5 @@
 import { getToken } from '@/store/user/utils';
+import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 
@@ -16,11 +17,7 @@ export interface HttpResponse<T = unknown> {
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
     const token = getToken();
-
     if (token) {
-      if (!config.headers) {
-        config.headers = {};
-      }
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
@@ -34,10 +31,14 @@ axios.interceptors.request.use(
 axios.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
-    return res;
+    if (res.code === 500) {
+      throw new Error(res.msg || 'System Error');
+    }
+    return response;
   },
   error => {
     if (error.toString().includes('Network Error')) {
+      message.warn('Network Error');
     }
     return Promise.reject(error);
   },

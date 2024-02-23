@@ -99,8 +99,6 @@ onMounted(() => {
 });
 
 const onClickMenuItem = async (item: string) => {
-  console.log(item);
-
   // currentNavigation.value = item;
   routes[1].children?.forEach((e) => {
     if (e.name === item) {
