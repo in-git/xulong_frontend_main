@@ -1,0 +1,28 @@
+import useUserStore from '.';
+
+/* 记住密码 */
+export const rememberAccount = (account: Account) => {
+  const store = useUserStore();
+  const history = store.$state.loginHistory.accountHistory;
+  if (history.length === 0) {
+    history.push(account);
+  } else {
+    const result = history.find(e => {
+      if (e.username !== account.username) {
+        return false;
+      }
+      return true;
+    });
+    if (!result) {
+      history.push(account);
+    }
+  }
+};
+export const loginHistory = () => {
+  const store = useUserStore();
+  return store.$state.loginHistory;
+};
+export const getToken = () => {
+  const store = useUserStore();
+  return store.$state.token;
+};

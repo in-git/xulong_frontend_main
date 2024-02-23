@@ -1,3 +1,15 @@
+export interface LoginHistory {
+  /* 登陆页面历史账号列表 */
+  accountHistory: Account[];
+  /* 登录页面表单记住账号 */
+  remember: Account;
+}
+
+export interface UserInfo {}
+
 export interface UserState {
-  name?: string;
+  /* 首页历史登录相关 */
+  loginHistory: LoginHistory;
+  token: string;
+  userInfo: UserInfo;
 }

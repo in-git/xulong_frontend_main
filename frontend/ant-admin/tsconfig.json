@@ -9,17 +9,17 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "baseUrl": ".",
-    "suppressImplicitAnyIndexErrors": true,
     "ignoreDeprecations": "5.0",
+    "types": ["vite/client"],
     "paths": {
       "@/*": ["src/*"],
-      "~": ["/*"],
+      "~": ["/*"]
     },
     "allowJs": true,
     "lib": ["es2020", "dom"],
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
   "include": ["src/**/*", "src/**/*.vue"],
   "extends": ["@vue/tsconfig/tsconfig.json"],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules"]
 }

@@ -1,14 +1,13 @@
 import Antd from 'ant-design-vue';
 import 'ant-design-vue/dist/reset.css';
+import 'in-less';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
 import App from './App.vue';
+import './api/config/interceptor';
 import directive from './directive';
 import router from './router';
-
-import '@surely-vue/table/dist/index.less';
-import 'in-less';
 import './style/index.scss';
 
 const app = createApp(App);

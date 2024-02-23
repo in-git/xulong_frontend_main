@@ -1,9 +1,18 @@
 import { defineStore } from 'pinia';
-import { UserState } from './types';
+import type { UserState } from './types';
 
 const useUserStore = defineStore('user', {
   state: (): UserState => ({
-    name: undefined,
+    loginHistory: {
+      accountHistory: [],
+      remember: {
+        username: '',
+        password: '',
+      },
+    },
+    token: '',
+
+    userInfo: {},
   }),
   persist: true,
 });
