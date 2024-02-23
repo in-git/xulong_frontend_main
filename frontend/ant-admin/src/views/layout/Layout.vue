@@ -39,7 +39,8 @@ interface Menu {
   title: string;
   children: Menu[];
 }
-function convert(source: UserRouters[]): Menu[] {
+
+const convert = (source: UserRouters[]): Menu[] => {
   return source.map(item => {
     const target: any = {
       key: item.id,
@@ -57,29 +58,31 @@ function convert(source: UserRouters[]): Menu[] {
     } else {
       target.title = item.meta?.title || '';
       target.label = item.meta?.title || '';
-
       if (item.children && item.children.length > 0 && target) {
         // @ts-ignore
         target.children = convert(item.children);
       }
     }
-
     return target;
   });
-}
+};
 
 const collapsed = ref(false);
 const selectedKeys = ref(['1']);
 const menuList = ref<Menu[]>([]);
+
+/* Load all menus */
 const loadMenus = async () => {
   const { data } = await getRouters();
   if (data.data) {
     menuList.value = convert(data.data);
   }
 };
-
+/* load /views/** /*.vue */
+const loadFilesWithRouters = () => {};
 onMounted(() => {
   loadMenus();
+  loadFilesWithRouters();
 });
 </script>
 <style scoped>
