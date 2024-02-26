@@ -27,6 +27,7 @@ import ThemeVue from './theme/Theme.vue';
 
 const selectedKeys = ref(['appearance']);
 const emit = defineEmits(['close']);
+
 const nav: Nav[] = [
   {
     title: '外观设置',

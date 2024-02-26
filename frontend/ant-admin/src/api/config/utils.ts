@@ -1,3 +1,9 @@
+import { win } from '@/data/config/window';
+import router from '@/router';
+import { setToken } from '@/store/user/utils';
+import axios from 'axios';
+import type { Feedback } from './types';
+
 export const downloadSystemFile = async (blob: Blob, fileName: string) => {
   const blobUrl = URL.createObjectURL(blob);
 
@@ -12,4 +18,12 @@ export const downloadSystemFile = async (blob: Blob, fileName: string) => {
   // 清理
   document.body.removeChild(downloadLink);
   URL.revokeObjectURL(blobUrl);
+};
+export const logout = () => {
+  setToken('');
+  win.value = [];
+  router.push({
+    name: 'login',
+  });
+  return axios.get<Feedback>('/logout');
 };

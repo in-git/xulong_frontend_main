@@ -52,10 +52,10 @@
 </template>
 
 <script setup lang="ts">
+import { logout } from '@/api/config/utils';
 import { userProfile } from '@/api/modules/user/user';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
-import { setToken } from '@/store/user/utils';
 import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';
 import { onClickOutside } from '@vueuse/core';
 import Profile from './Profile.vue';
@@ -103,13 +103,6 @@ const close = () => {
 onClickOutside(userCenterRef, () => {
   close();
 });
-
-const logout = () => {
-  setToken('');
-  router.push({
-    name: 'login',
-  });
-};
 </script>
 
 <style lang="scss" scoped>

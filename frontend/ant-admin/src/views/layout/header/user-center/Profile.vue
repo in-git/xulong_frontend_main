@@ -5,7 +5,7 @@
         <div class="p-8">
           <div class="banner flex flex-c">
             <div>
-              IsAdmin:
+              Is Admin:
               <a-tag color="green" v-if="userModel.admin">
                 <CheckOutlined style="color: green" />
               </a-tag>
@@ -19,7 +19,12 @@
               :size="48"
             ></a-avatar>
           </div>
-          <a-form :model="userModel" :labelCol="{ span: 4 }" :wrapperCol="{ span: 12 }">
+          <a-form
+            :model="userModel"
+            :labelCol="{ span: 4 }"
+            :wrapperCol="{ span: 12 }"
+            @finish="updateUserProfile"
+          >
             <a-flex vertical>
               <a-form-item label="Account" v-if="userInfo" required>
                 <a-input disabled v-model:value="userInfo.user.userName"></a-input>
@@ -44,7 +49,12 @@
         </div>
       </a-tab-pane>
       <a-tab-pane key="2" tab="Security" force-render>
-        <a-form :model="security" :labelCol="{ span: 6 }" :wrapperCol="{ span: 12 }">
+        <a-form
+          :model="security"
+          :labelCol="{ span: 6 }"
+          :wrapperCol="{ span: 12 }"
+          @finish="updatePwd"
+        >
           <h2>
             <LockFilled />
             Security
@@ -101,7 +111,9 @@
 </template>
 
 <script setup lang="ts">
+import { updatePassword, updateProfile } from '@/api/modules/user/user';
 import { CheckOutlined, LockFilled, PlusOutlined } from '@ant-design/icons-vue';
+import { message } from 'ant-design-vue';
 import { security, userInfo, userModel } from './user';
 
 const activeKey = ref('userInfo');
@@ -111,48 +123,18 @@ onMounted(() => {
     userModel.value = userInfo.value.user;
   }
 });
+const updatePwd = async () => {
+  const { data } = await updatePassword(security.value.newPassword, security.value.oldPassword);
+  message.success(data.msg);
+};
+const updateUserProfile = async () => {
+  const { data } = await updateProfile(userModel.value);
+  if (data.code === 200) {
+    message.success(data.msg);
+  }
+};
 </script>
 
 <style lang="scss" scoped>
-.profile {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: white;
-  overflow: auto;
-  ::v-deep(.ant-form-item-control-input) {
-    input {
-      width: 100%;
-    }
-  }
-  .banner {
-    background: linear-gradient(to bottom right, #f8b600d5, #f7267652);
-    height: 100px;
-    margin-bottom: 48px;
-    border-radius: var(--radius);
-    position: relative;
-    padding-bottom: 4px;
-    .avatar {
-      position: absolute;
-      top: calc(100% - 24px);
-      left: 24px;
-    }
-  }
-}
-h2 {
-  color: #b1b1b1;
-  text-align: center;
-}
-.upload {
-  height: 340px;
-  border-radius: var(--radius);
-  border: 2px dashed #eee;
-  .plus {
-    border: 1px dashed #ddd;
-    height: 84px;
-    color: #666;
-    cursor: pointer;
-    width: 84px;
-  }
-}
+@import './profile';
 </style>

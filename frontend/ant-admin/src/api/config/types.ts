@@ -44,7 +44,7 @@ export interface IDataResponse<T> {
 /* 统一反馈 */
 export interface Feedback<T = undefined> {
   msg: string;
-  code: string;
+  code: number;
   data?: T;
 }
 
