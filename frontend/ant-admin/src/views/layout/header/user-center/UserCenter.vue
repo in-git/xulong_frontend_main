@@ -31,16 +31,10 @@
 
         <div>
           <a-menu>
-            <a-menu-item key="edit">
-              Edit Profile
+            <a-menu-item v-for="item in menus" :key="item.key" @click="item.action">
+              {{ item.title }}
               <template #icon>
-                <EditFilled />
-              </template>
-            </a-menu-item>
-            <a-menu-item key="password">
-              Edit Password
-              <template #icon>
-                <LockFilled />
+                <component :is="item.icon"></component>
               </template>
             </a-menu-item>
             <a-sub-menu title="Select Lang">
@@ -61,14 +55,30 @@
 import type { UserInfo } from '@/api/modules/user/types';
 import { userProfile } from '@/api/modules/user/user';
 import Icon from '@/components/icon/Icon.vue';
+import { openWin } from '@/data/config/window';
 import { setToken } from '@/store/user/utils';
-import { CloseOutlined, EditFilled, LockFilled, TranslationOutlined } from '@ant-design/icons-vue';
+import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';
 import { onClickOutside } from '@vueuse/core';
+import Profile from './Profile.vue';
 
 const userCenterRef = ref();
 const userInfo = ref<UserInfo>();
 const router = useRouter();
 const loading = ref(true);
+
+const menus = [
+  {
+    title: 'Edit Profile',
+    icon: markRaw(EditFilled),
+    key: 'edit',
+    action() {
+      openWin({
+        title: '个人中心',
+        component: markRaw(Profile),
+      });
+    },
+  },
+];
 
 /* When viewing user information */
 const getUserProfile = async () => {

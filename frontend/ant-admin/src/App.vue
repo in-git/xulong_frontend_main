@@ -11,8 +11,10 @@
     :autoInsertSpaceInButton="store.$state.autoInsertSpaceInButton"
   >
     <router-view />
-    <div class="windows" v-for="(item, key) in win" :key="key">
+    <div class="windows">
       <Draggable
+        v-for="(item, key) in win"
+        :key="key"
         :w="item.w"
         :h="item.h"
         :z="item.z"
@@ -46,8 +48,6 @@ const theme = computed(() => {
 });
 
 const close = (id?: string) => {
-  console.log(id);
-
   win.value = win.value.filter(e => e.id !== id);
 };
 </script>

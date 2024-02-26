@@ -2,8 +2,8 @@
   <div class="page-setting w-100 h-100">
     <div class="settings flex h-100 w-100">
       <div class="sidebar">
-        <a-menu class="h-100">
-          <a-menu-item @click="selectNav(item)" v-for="(item, key) in nav" :key="key">
+        <a-menu class="h-100" v-model:selected-keys="selectedKeys">
+          <a-menu-item :key="item.key" @click="selectNav(item)" v-for="(item, key) in nav">
             <template #icon>
               <component :is="item.icon"></component>
             </template>
@@ -25,6 +25,7 @@ import { nanoid } from 'nanoid';
 import SystemVue from './system/System.vue';
 import ThemeVue from './theme/Theme.vue';
 
+const selectedKeys = ref(['appearance']);
 const emit = defineEmits(['close']);
 const nav: Nav[] = [
   {
@@ -32,12 +33,14 @@ const nav: Nav[] = [
     icon: markRaw(BgColorsOutlined),
     id: nanoid(),
     component: markRaw(ThemeVue),
+    key: 'appearance',
   },
   {
     title: '系统设置',
     icon: markRaw(SettingOutlined),
     id: nanoid(),
     component: markRaw(SystemVue),
+    key: 'system',
   },
 ];
 
@@ -48,6 +51,7 @@ interface Nav {
   icon: any;
   id: string;
   component: any;
+  key: string;
 }
 
 const selectNav = (item: Nav) => {
@@ -60,7 +64,6 @@ $hh: 42px;
 .page-setting {
   .settings {
     height: 100%;
-    column-gap: 8px;
     .sidebar {
       width: 200px;
       background: #252525;

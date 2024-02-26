@@ -4,7 +4,7 @@ interface Window {
   title: string;
   w?: number;
   h?: number;
-  z: number;
+  z?: number;
   component: any;
   id?: string;
   show?: boolean;

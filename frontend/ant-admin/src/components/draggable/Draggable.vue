@@ -2,12 +2,13 @@
   <VueDraggable
     :w="w"
     :h="h"
+    :z="z"
     v-model:x="x"
     v-model:y="y"
     :resizable="false"
     drag-handle=".drag-header"
     @dragstop="dragstop"
-    :z="z"
+    @mousedown="toTop"
   >
     <div class="drag-header flex justify-between align-center">
       <div>{{ title }}</div>
@@ -25,6 +26,7 @@
 
 <script setup lang="ts">
 import Icon from '@/components/icon/Icon.vue';
+import { win } from '@/data/config/window';
 import VueDraggable from 'draggable-resizable-vue3';
 
 const emit = defineEmits(['close']);
@@ -41,7 +43,14 @@ const props = withDefaults(
     h: 600,
   },
 );
-
+const toTop = () => {
+  win.value.filter(e => {
+    e.z = 0;
+    if (e.id === props.id) {
+      e.z = 100;
+    }
+  });
+};
 const close = () => {
   emit('close');
 };
