@@ -1,11 +1,11 @@
+import type { Feedback } from '@/api/config/types';
 import axios from 'axios';
-
-interface Login {
-  expire: number;
-  type: string;
-  token: string;
-}
+import type { Login, UserInfo } from './types';
 
 export const login = (account: Account) => {
-  return axios.post<Login>(`/login`, account);
+  return axios.post<Feedback<Login>>(`/login`, account);
+};
+
+export const userProfile = () => {
+  return axios.get<Feedback<UserInfo>>('/system/user/profile');
 };

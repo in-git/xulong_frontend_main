@@ -107,15 +107,16 @@ const onFinish = async () => {
   try {
     const { data } = await login(accountForm.value);
     loading.value = false;
-    console.log(data);
 
-    if (data) {
-      setToken(data.token);
+    if (data.data) {
+      setToken(data.data.token);
     }
+    /* Store the password locally */
     rememberAccount(useCloned(accountForm.value).cloned.value);
     router.push({
       name: 'layout',
     });
+
     message.success('Success');
   } catch (error: any) {
     loading.value = false;

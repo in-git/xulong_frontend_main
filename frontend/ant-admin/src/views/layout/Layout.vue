@@ -2,7 +2,7 @@
   <a-layout class="layout">
     <a-layout-sider v-model:collapsed="collapsed" collapsible>
       <div>
-        <div v-if="collapsed" class="page-title">ESL</div>
+        <div v-if="collapsed" class="logo-title flex flex-s">ESL</div>
         <div v-else class="logo"></div>
       </div>
 
@@ -85,13 +85,17 @@ onMounted(() => {
   loadFilesWithRouters();
 });
 </script>
-<style scoped>
+<style scoped lang="scss">
 .logo {
   height: 64px;
   margin: 16px;
   background: #ffffff4d;
   border-radius: 4px;
   color: white;
+}
+.logo-title {
+  @extend .logo;
+  background: none;
 }
 .web-title {
   text-align: center;
@@ -101,7 +105,6 @@ onMounted(() => {
 }
 .page-title {
   height: 64px;
-  line-height: 48px;
   text-align: center;
   color: white;
   font-size: 16px;

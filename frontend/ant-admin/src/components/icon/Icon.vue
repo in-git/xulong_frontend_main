@@ -1,18 +1,27 @@
 <template>
-  <div class="component-icon">
-    <slot></slot>
-  </div>
+  <a-tooltip :title="tips" :placement="placement">
+    <div class="relative">
+      <div class="component-icon">
+        <slot></slot>
+      </div>
+      <slot name="dropdown"></slot>
+    </div>
+  </a-tooltip>
 </template>
 
 <script setup lang="ts">
+import { type TooltipPlacement } from 'ant-design-vue/es/tooltip';
+
 defineProps<{
   color?: string;
+  tips?: string;
+  placement?: TooltipPlacement;
 }>();
 </script>
 
 <style lang="scss" scoped>
 .component-icon {
-  width: 32px;
+  padding: 0 8px;
   height: 32px;
   display: flex;
   align-items: center;
