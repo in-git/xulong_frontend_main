@@ -1,53 +1,59 @@
 <template>
-  <div class="user-center" ref="userCenterRef">
-    <a-flex vertical :gap="12">
-      <a-flex justify="space-between" align="center">
-        <h3 class="text-bold">User center</h3>
-        <Icon @click="close">
-          <CloseOutlined />
-        </Icon>
-      </a-flex>
+  <div>
+    <div class="user-center" ref="userCenterRef">
+      <a-flex vertical :gap="12">
+        <a-flex justify="space-between" align="center">
+          <h3 class="text-bold">User center</h3>
+          <Icon @click="close">
+            <CloseOutlined />
+          </Icon>
+        </a-flex>
 
-      <a-card :body-style="{ padding: 0 }" :bordered="false" :loading="loading">
-        <div class="descriptions" v-if="userInfo">
-          <a-descriptions :column="1">
-            <a-descriptions-item label="Nickname">{{ userInfo.user.nickName }}</a-descriptions-item>
-            <a-descriptions-item label="UserName">{{ userInfo.user.userName }}</a-descriptions-item>
-            <a-descriptions-item label="Telephone">
-              {{ userInfo.user.telephone }}
-            </a-descriptions-item>
-            <a-descriptions-item label="Email">{{ userInfo.user.email }}</a-descriptions-item>
-            <a-descriptions-item label="IP">{{ userInfo.user.loginIp }}</a-descriptions-item>
-            <a-descriptions-item label="Lang">{{ userInfo.user.lang }}</a-descriptions-item>
-          </a-descriptions>
+        <a-card :body-style="{ padding: 0 }" :bordered="false" :loading="loading">
+          <div class="descriptions" v-if="userInfo">
+            <a-descriptions :column="1">
+              <a-descriptions-item label="Nickname">
+                {{ userInfo.user.nickName }}
+              </a-descriptions-item>
+              <a-descriptions-item label="UserName">
+                {{ userInfo.user.userName }}
+              </a-descriptions-item>
+              <a-descriptions-item label="Telephone">
+                {{ userInfo.user.telephone }}
+              </a-descriptions-item>
+              <a-descriptions-item label="Email">{{ userInfo.user.email }}</a-descriptions-item>
+              <a-descriptions-item label="IP">{{ userInfo.user.loginIp }}</a-descriptions-item>
+              <a-descriptions-item label="Lang">{{ userInfo.user.lang }}</a-descriptions-item>
+            </a-descriptions>
+          </div>
+          <a-empty v-else></a-empty>
+        </a-card>
+
+        <div>
+          <a-menu>
+            <a-menu-item key="edit">
+              Edit Profile
+              <template #icon>
+                <EditFilled />
+              </template>
+            </a-menu-item>
+            <a-menu-item key="password">
+              Edit Password
+              <template #icon>
+                <LockFilled />
+              </template>
+            </a-menu-item>
+            <a-sub-menu title="Select Lang">
+              <template #icon>
+                <TranslationOutlined />
+              </template>
+              <a-menu-item>English</a-menu-item>
+            </a-sub-menu>
+          </a-menu>
         </div>
-        <a-empty v-else></a-empty>
-      </a-card>
-
-      <div>
-        <a-menu>
-          <a-menu-item key="edit">
-            Edit Profile
-            <template #icon>
-              <EditFilled />
-            </template>
-          </a-menu-item>
-          <a-menu-item key="password">
-            Edit Password
-            <template #icon>
-              <LockFilled />
-            </template>
-          </a-menu-item>
-          <a-sub-menu title="Select Lang">
-            <template #icon>
-              <TranslationOutlined />
-            </template>
-            <a-menu-item>English</a-menu-item>
-          </a-sub-menu>
-        </a-menu>
-      </div>
-      <a-button type="primary" danger block @click="logout">Logout</a-button>
-    </a-flex>
+        <a-button type="primary" danger block @click="logout">Logout</a-button>
+      </a-flex>
+    </div>
   </div>
 </template>
 

@@ -11,10 +11,26 @@
     :autoInsertSpaceInButton="store.$state.autoInsertSpaceInButton"
   >
     <router-view />
+    <div class="windows" v-for="(item, key) in win" :key="key">
+      <Draggable
+        :w="item.w"
+        :h="item.h"
+        :z="item.z"
+        :title="item.title"
+        :component="item.component"
+        :show="item.show"
+        :id="item.id"
+        @close="close(item.id)"
+      >
+        <component :is="item.component"></component>
+      </Draggable>
+    </div>
   </ConfigProvider>
 </template>
 
 <script setup lang="ts">
+import Draggable from '@/components/draggable/Draggable.vue';
+import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
 import { pageStore } from './store/page/utils';
@@ -28,10 +44,18 @@ const theme = computed(() => {
     },
   };
 });
+
+const close = (id?: string) => {
+  console.log(id);
+
+  win.value = win.value.filter(e => e.id !== id);
+};
 </script>
 
 <style lang="scss" scoped>
-.test {
-  color: #1c81f5;
+.windows {
+  position: fixed;
+  top: 0;
+  left: 0;
 }
 </style>

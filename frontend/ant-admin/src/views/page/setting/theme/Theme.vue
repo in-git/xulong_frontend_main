@@ -12,9 +12,9 @@
               :key="key"
               :style="{ background: item }"
               @click="selectItem(item)"
-              :class="{ active: item === current }"
+              :class="{ active: item === store.$state.theme }"
             >
-              <CheckCircleFilled v-if="item === current" />
+              <CheckCircleFilled v-if="item === store.$state.theme" />
             </li>
             <a-divider type="vertical" class="h-100" :style="{ color: store.$state.theme }">
               <label class="flex flex-s gc-4">
@@ -98,12 +98,9 @@ import { useCssVar } from '@vueuse/core';
 
 const colorList = ['#AD2AFD', '#FDB52A', '#09B678', '#3785FA', '#E82626', '#C6C6C6', '#131313'];
 
-const current = ref('#3785FA');
-
 const store = pageStore();
 
 const selectItem = (item: string) => {
-  current.value = item;
   store.$state.theme = item;
   const color = useCssVar('--primary', document.body);
   color.value = item;
@@ -111,7 +108,6 @@ const selectItem = (item: string) => {
 const setTheme = () => {
   const color = useCssVar('--primary', document.body);
   color.value = store.$state.theme;
-  current.value = store.$state.theme;
 };
 </script>
 
