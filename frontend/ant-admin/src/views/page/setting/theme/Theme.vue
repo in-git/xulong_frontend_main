@@ -31,7 +31,7 @@
           <h5>控件大小</h5>
           <a-radio-group v-model:value="store.$state.size">
             <a-radio value="small">小</a-radio>
-            <a-radio value="medium">中</a-radio>
+            <a-radio value="middle">中</a-radio>
             <a-radio value="large">大</a-radio>
           </a-radio-group>
         </a-flex>

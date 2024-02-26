@@ -52,7 +52,6 @@
 </template>
 
 <script setup lang="ts">
-import type { UserInfo } from '@/api/modules/user/types';
 import { userProfile } from '@/api/modules/user/user';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
@@ -60,9 +59,10 @@ import { setToken } from '@/store/user/utils';
 import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';
 import { onClickOutside } from '@vueuse/core';
 import Profile from './Profile.vue';
+import { userInfo } from './user';
 
 const userCenterRef = ref();
-const userInfo = ref<UserInfo>();
+
 const router = useRouter();
 const loading = ref(true);
 
@@ -75,6 +75,8 @@ const menus = [
       openWin({
         title: '个人中心',
         component: markRaw(Profile),
+        w: 700,
+        h: 600,
       });
     },
   },

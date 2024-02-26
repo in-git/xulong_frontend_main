@@ -1,3 +1,4 @@
+import router from '@/router';
 import { getToken } from '@/store/user/utils';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
@@ -33,6 +34,12 @@ axios.interceptors.response.use(
     const res = response.data;
     if (res.code === 500) {
       throw new Error(res.msg || 'System Error');
+    }
+    if (res.code === 401) {
+      router.push({
+        name: 'login',
+      });
+      message.warn(res.msg || 'Permission Denied');
     }
     return response;
   },

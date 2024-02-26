@@ -14,7 +14,7 @@ export interface UserInfo {
   roleGroup: string;
 }
 
-interface UserProfile {
+export interface UserProfile {
   admin: boolean;
   avatar: string;
   deptId: string;
