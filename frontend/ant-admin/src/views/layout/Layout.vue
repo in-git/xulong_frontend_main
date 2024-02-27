@@ -45,11 +45,11 @@ interface Menu {
   path?: string;
 }
 const page = pageStore();
-
+const uRouter = useRouter();
+const route = useRoute();
 const convert = (source: UserRouters[]): Menu[] => {
   return source.map(item => {
     const target: any = {
-      key: item.id,
       icon: () => h(HomeFilled),
       label: '',
       title: '',
@@ -59,13 +59,19 @@ const convert = (source: UserRouters[]): Menu[] => {
     if (item.hidden) {
       return null;
     }
+
     if (!item.meta) {
-      target.title = item.children[0].meta?.title || '';
-      target.label = item.children[0].meta?.title || '';
-      target.path = item.children[0].path || '/';
+      const title = item.children[0].meta?.title.toLocaleLowerCase() || '';
+      const path = item.children[0].path.toLocaleLowerCase() || '/';
+      target.title = title;
+      target.label = title;
+      target.key = path;
+      target.path = path;
     } else {
-      target.title = item.meta?.title || '';
-      target.label = item.meta?.title || '';
+      const title = item.meta?.title.toLocaleLowerCase() || '';
+      target.title = title;
+      target.label = title;
+      target.key = item.name?.toLocaleLowerCase();
       if (item.children && item.children.length > 0 && target) {
         // @ts-ignore
         target.children = convert(item.children);
@@ -74,12 +80,11 @@ const convert = (source: UserRouters[]): Menu[] => {
     return target;
   });
 };
-const r = useRouter();
 
 /* Goto the router */
 const select = (data: SelectInfo) => {
   const path = data.item.path.toLocaleLowerCase();
-  if (r.hasRoute(path)) {
+  if (uRouter.hasRoute(path)) {
     router.push({
       name: path,
     });
@@ -95,18 +100,20 @@ const loadMenus = async () => {
   const { data } = await getRouters();
   if (data.data) {
     menuList.value = convert(data.data);
+    console.log(menuList.value);
   }
 };
 
 onMounted(async () => {
   await loadMenus();
+  const { path } = menuList.value[0];
+  console.log(route.path);
 
-  const { key, path } = menuList.value[0];
-  selectedKeys.value = [`${key}`];
-  r.hasRoute(`${path}`);
-  router.push({
-    name: path,
-  });
+  if (route.path === '/layout') {
+    uRouter.push(`/layout/${path}`);
+  }
+
+  selectedKeys.value = [`${path}`];
 });
 </script>
 <style scoped lang="scss">

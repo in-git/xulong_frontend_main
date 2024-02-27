@@ -47,6 +47,7 @@ const theme = computed(() => {
   return {
     token: {
       colorPrimary: page.$state.theme,
+      borderRadius: 2,
     },
   };
 });

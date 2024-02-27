@@ -9,6 +9,7 @@
 *:focus {
   outline: none;
 }
+
 html,
 body {
   width: 100%;
@@ -20,9 +21,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
-  font-size: var(--font-size);
+  font-size: var(--font-size, 12px);
   *::-webkit-scrollbar {
     width: 8px;
+    height: 6px;
   }
 
   /* 自定义滚动条轨道 */
@@ -46,6 +48,7 @@ img {
   user-select: none;
   display: inline;
 }
+
 ul,
 p,
 h1,

@@ -11,7 +11,7 @@ export type IOption = {
 };
 
 /* 查询条件 */
-export type IQuery<T = Record<string, any>> = {
+export type IQuery<T = Record<string, any> | undefined> = {
   pageNum?: number;
   pageSize?: number;
   /* 创建时间 */
@@ -58,15 +58,4 @@ export type ConfigFilter = {
   allowTimeQuery?: boolean;
   /* 是否开启状态筛选 */
   status?: boolean;
-};
-/* 增删改查的API */
-export type ConfigApi = {
-  /* 不用填，用于请求的初始化 */
-  getList?: any;
-  deleteList?: any;
-  update?: any;
-  create?: any;
-  select?: any;
-  list?: any;
-  export?: any;
 };

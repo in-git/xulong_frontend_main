@@ -9,8 +9,11 @@ interface PageSettings {
   autoInsertSpaceInButton: boolean;
   menuBackground: 'light' | 'dark';
   timeout: number;
+  table: {
+    bordered: boolean;
+  };
 }
-const usePageStore = defineStore('user', {
+const usePageStore = defineStore('page', {
   state: (): PageSettings => ({
     theme: '',
     locale: '',
@@ -21,6 +24,9 @@ const usePageStore = defineStore('user', {
     autoInsertSpaceInButton: true,
     menuBackground: 'dark',
     timeout: 10000,
+    table: {
+      bordered: false,
+    },
   }),
   persist: true,
 });
