@@ -2,13 +2,13 @@
   <ConfigProvider
     :theme="theme"
     :locale="locale"
-    :componentSize="store.$state.size"
-    :direction="store.$state.direction"
+    :componentSize="page.$state.size"
+    :direction="page.$state.direction"
     :wave="{
-      disabled: !store.$state.wave,
+      disabled: !page.$state.wave,
     }"
-    :virtual="store.$state.virtual"
-    :autoInsertSpaceInButton="store.$state.autoInsertSpaceInButton"
+    :virtual="page.$state.virtual"
+    :autoInsertSpaceInButton="page.$state.autoInsertSpaceInButton"
   >
     <!--  -->
     <router-view />
@@ -38,18 +38,24 @@ import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
 
+import axios from 'axios';
 import { pageStore } from './store/page/utils';
 
 const locale = ref(zhCN);
-const store = pageStore();
+const page = pageStore();
 const theme = computed(() => {
   return {
     token: {
-      colorPrimary: store.$state.theme,
+      colorPrimary: page.$state.theme,
     },
   };
 });
 
+const setTimeout = () => {
+  /* timeout */
+  axios.defaults.timeout = page.$state.timeout;
+};
+setTimeout();
 const close = (id?: string) => {
   win.value = win.value.filter(e => e.id !== id);
 };

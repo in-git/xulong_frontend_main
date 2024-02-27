@@ -1,7 +1,21 @@
 <template>
   <div class="system p-4">
-    <h3 class="p-4 mb-8">Page setting</h3>
+    <h3 class="p-4 mb-8 text-bold">Page setting</h3>
     <a-flex vertical :gap="12">
+      <a-card>
+        <a-flex justify="space-between" align="center">
+          <div>Timeout</div>
+          <div class="gc-8 flex">
+            <a-auto-complete
+              v-model:value.number="page.$state.timeout"
+              :options="timeOptions"
+              style="width: 100px"
+              placeholder="please input number"
+            />
+            <a-tag>MS</a-tag>
+          </div>
+        </a-flex>
+      </a-card>
       <a-card>
         <a-flex justify="space-between" align="center">
           <div>Web title</div>
@@ -25,7 +39,25 @@
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { pageStore } from '@/store/page/utils';
+import type { DefaultOptionType } from 'ant-design-vue/es/vc-select/Select';
+const timeOptions: DefaultOptionType[] = [
+  {
+    label: 'Default',
+    value: 10000,
+  },
+  {
+    label: 'Long',
+    value: 15000,
+  },
+  {
+    label: 'Short',
+    value: 7000,
+  },
+];
+const page = pageStore();
+</script>
 
 <style lang="scss" scoped>
 .system {

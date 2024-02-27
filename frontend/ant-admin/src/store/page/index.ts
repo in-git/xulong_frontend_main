@@ -8,6 +8,7 @@ interface PageSettings {
   size?: 'small' | 'middle' | 'large' | undefined;
   autoInsertSpaceInButton: boolean;
   menuBackground: 'light' | 'dark';
+  timeout: number;
 }
 const usePageStore = defineStore('user', {
   state: (): PageSettings => ({
@@ -19,6 +20,7 @@ const usePageStore = defineStore('user', {
     virtual: true,
     autoInsertSpaceInButton: true,
     menuBackground: 'dark',
+    timeout: 10000,
   }),
   persist: true,
 });
