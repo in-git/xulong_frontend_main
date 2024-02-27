@@ -100,20 +100,18 @@ const loadMenus = async () => {
   const { data } = await getRouters();
   if (data.data) {
     menuList.value = convert(data.data);
-    console.log(menuList.value);
   }
 };
 
 onMounted(async () => {
   await loadMenus();
   const { path } = menuList.value[0];
-  console.log(route.path);
 
   if (route.path === '/layout') {
     uRouter.push(`/layout/${path}`);
   }
-
-  selectedKeys.value = [`${path}`];
+  const index = route.path.split('/')[2] || '/';
+  selectedKeys.value = [`${index}`];
 });
 </script>
 <style scoped lang="scss">

@@ -16,7 +16,7 @@ export type IQuery<T = Record<string, any> | undefined> = {
   pageSize?: number;
   /* 创建时间 */
   createTime?: string;
-  isAsc?: 'ascending' | 'descending';
+  isAsc?: 'asc' | 'desc';
   /* 筛选状态 */
   status?: '0' | '1' | string;
   params?: {

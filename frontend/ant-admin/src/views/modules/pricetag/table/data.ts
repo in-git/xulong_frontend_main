@@ -1,6 +1,6 @@
-import type { TableColumnProps } from 'ant-design-vue';
+import type { TableColumnType } from 'ant-design-vue';
 
-export const columns: Array<TableColumnProps> = [
+export const columns: Array<TableColumnType> = [
   {
     title: '价签图片',
     dataIndex: 'imgSrc',
@@ -56,5 +56,6 @@ export const columns: Array<TableColumnProps> = [
     fixed: 'right',
     align: 'center',
     key: 'optional',
+    width: 200,
   },
 ];
