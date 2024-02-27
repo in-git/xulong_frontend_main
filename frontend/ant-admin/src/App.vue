@@ -10,7 +10,9 @@
     :virtual="store.$state.virtual"
     :autoInsertSpaceInButton="store.$state.autoInsertSpaceInButton"
   >
+    <!--  -->
     <router-view />
+    <!--  -->
     <div class="windows">
       <Draggable
         v-for="(item, key) in win"
@@ -35,6 +37,7 @@ import Draggable from '@/components/draggable/Draggable.vue';
 import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
+
 import { pageStore } from './store/page/utils';
 
 const locale = ref(zhCN);

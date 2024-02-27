@@ -7,6 +7,7 @@ interface PageSettings {
   virtual: boolean;
   size?: 'small' | 'middle' | 'large' | undefined;
   autoInsertSpaceInButton: boolean;
+  menuBackground: 'light' | 'dark';
 }
 const usePageStore = defineStore('user', {
   state: (): PageSettings => ({
@@ -17,6 +18,7 @@ const usePageStore = defineStore('user', {
     wave: true,
     virtual: true,
     autoInsertSpaceInButton: true,
+    menuBackground: 'dark',
   }),
   persist: true,
 });

@@ -2,7 +2,7 @@
   <div class="theme p-4">
     <a-space direction="vertical" class="w-100">
       <a-card>
-        <h5>设置主题颜色</h5>
+        <h5>Theme config</h5>
         <a-divider class="my-18"></a-divider>
         <div class="color-palette">
           <ul class="flex gc-4">
@@ -28,7 +28,7 @@
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>控件大小</h5>
+          <h5>Size</h5>
           <a-radio-group v-model:value="store.$state.size">
             <a-radio value="small">小</a-radio>
             <a-radio value="middle">中</a-radio>
@@ -87,6 +87,17 @@
           </a-flex>
         </a-flex>
       </a-card>
+
+      <a-card>
+        <a-flex class="w-100" justify="space-between">
+          <h5>菜单背景颜色</h5>
+          <ul class="background">
+            <li v-for="item in darkMode" @click="store.$state.menuBackground = item">
+              <CheckCircleFilled v-if="store.$state.menuBackground === item" />
+            </li>
+          </ul>
+        </a-flex>
+      </a-card>
     </a-space>
   </div>
 </template>
@@ -96,6 +107,7 @@ import { pageStore } from '@/store/page/utils';
 import { CheckCircleFilled } from '@ant-design/icons-vue';
 import { useCssVar } from '@vueuse/core';
 
+const darkMode: Array<'light' | 'dark'> = ['light', 'dark'];
 const colorList = ['#AD2AFD', '#FDB52A', '#09B678', '#3785FA', '#E82626', '#C6C6C6', '#131313'];
 
 const store = pageStore();
@@ -112,36 +124,5 @@ const setTheme = () => {
 </script>
 
 <style lang="scss" scoped>
-.theme {
-  background: #f2f2f2;
-  height: 100%;
-  overflow-y: auto;
-  .color-palette {
-    li {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
-      border: 2px solid #c2c2c2;
-      cursor: pointer;
-      color: white;
-    }
-    li.active {
-      $active-color: #e9e9e9;
-      border-color: #cecece;
-      color: $active-color;
-    }
-    input[type='color'] {
-      width: 24px;
-      height: 24px;
-      border: none;
-      outline: none;
-      margin: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-  }
-  h5 {
-    font-weight: bold;
-  }
-}
+@import './index.scss';
 </style>

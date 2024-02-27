@@ -8,7 +8,8 @@ import { logout } from './utils';
 if (import.meta.env.VITE_BASEURL) {
   axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
 }
-
+/* timeout */
+axios.defaults.timeout = 10000;
 export interface HttpResponse<T = unknown> {
   status: number;
   msg: string;

@@ -53,6 +53,7 @@ declare module 'vue' {
     HomeFilled: typeof import('@ant-design/icons-vue')['HomeFilled']
     Icon: typeof import('./components/icon/Icon.vue')['default']
     PieChartOutlined: typeof import('@ant-design/icons-vue')['PieChartOutlined']
+    PlusOutlined: typeof import('@ant-design/icons-vue')['PlusOutlined']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     StepForwardOutlined: typeof import('@ant-design/icons-vue')['StepForwardOutlined']

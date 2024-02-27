@@ -16,8 +16,14 @@ export const routes = [
     component: () => import('../views/layout/Layout.vue'),
     children: [],
   },
+  // {
+  //   path: '/:pathMatch(.*)',
+  //   redirect: '/login',
+  // },
 ];
-export default createRouter({
+
+const router = createRouter({
   history: createWebHashHistory(),
   routes,
 });
+export default router;

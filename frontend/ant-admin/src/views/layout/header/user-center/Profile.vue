@@ -83,36 +83,13 @@
           </a-form-item>
         </a-form>
       </a-tab-pane>
-      <a-tab-pane key="3" tab="Web">
-        <a-flex vertical :gap="12">
-          <a-card>
-            <a-flex justify="space-between" align="center">
-              <div>Web title</div>
-              <div class="flex align-center gc-8">
-                <a-input placeholder="Web title"></a-input>
-                <a-button type="primary">Submit</a-button>
-              </div>
-            </a-flex>
-          </a-card>
-          <a-card title="Web Logo">
-            <div class="upload flex flex-s flex-col">
-              <div class="text-center">
-                <div class="plus flex flex-s text-32">
-                  <PlusOutlined />
-                </div>
-                <div class="text-999 mt-12">web logo</div>
-              </div>
-            </div>
-          </a-card>
-        </a-flex>
-      </a-tab-pane>
     </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
 import { updatePassword, updateProfile } from '@/api/modules/user/user';
-import { CheckOutlined, LockFilled, PlusOutlined } from '@ant-design/icons-vue';
+import { CheckOutlined, LockFilled } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import { security, userInfo, userModel } from './user';
 

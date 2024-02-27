@@ -1,6 +1,6 @@
 <template>
   <a-layout class="layout">
-    <a-layout-sider v-model:collapsed="collapsed" collapsible>
+    <a-layout-sider v-model:collapsed="collapsed" collapsible :theme="page.$state.menuBackground">
       <div>
         <div v-if="collapsed" class="logo-title flex flex-s">ESL</div>
         <div v-else class="logo"></div>
@@ -8,7 +8,7 @@
 
       <a-menu
         v-model:selectedKeys="selectedKeys"
-        theme="dark"
+        :theme="page.$state.menuBackground"
         mode="inline"
         :items="menuList"
         @select="select"
@@ -29,6 +29,7 @@ import { getRouters } from '@/api/modules/menu/menu';
 import type { UserRouters } from '@/api/modules/menu/types';
 // import * as Icons from '@ant-design/icons-vue';
 import router from '@/router';
+import { pageStore } from '@/store/page/utils';
 import { HomeFilled } from '@ant-design/icons-vue';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
@@ -37,17 +38,19 @@ import LayoutHeader from './header/LayoutHeader.vue';
 
 interface Menu {
   key: number | string;
-  icon: any; // 这里需要根据具体情况设置图标
+  icon: any;
   label: string;
   title: string;
   children: Menu[];
+  path?: string;
 }
+const page = pageStore();
 
 const convert = (source: UserRouters[]): Menu[] => {
   return source.map(item => {
     const target: any = {
       key: item.id,
-      icon: () => h(HomeFilled), // 这里需要根据具体情况设置图标
+      icon: () => h(HomeFilled),
       label: '',
       title: '',
       path: item.path,
@@ -71,17 +74,20 @@ const convert = (source: UserRouters[]): Menu[] => {
     return target;
   });
 };
-/*  */
-const localComponents: any = import.meta.glob('../modules/**/*.vue');
+const r = useRouter();
+
+/* Goto the router */
 const select = (data: SelectInfo) => {
-  console.log('==', data.item);
-  router.push({
-    name: data.item.path,
-  });
+  const path = data.item.path.toLocaleLowerCase();
+  if (r.hasRoute(path)) {
+    router.push({
+      name: path,
+    });
+  }
 };
 /*  */
 const collapsed = ref(false);
-const selectedKeys = ref(['1']);
+const selectedKeys = ref<string[]>([]);
 const menuList = ref<Menu[]>([]);
 
 /* Load all menus */
@@ -91,27 +97,16 @@ const loadMenus = async () => {
     menuList.value = convert(data.data);
   }
 };
-/* load /views/** /*.vue */
-const loadFilesWithRouters = () => {
-  Object.keys(localComponents).forEach(key => {
-    //匹配.vue结尾的文件名
-    const match: RegExpMatchArray | null = key.match(/[\w]+(?=.vue)/);
-    if (!match) return;
-    //组件名
-    const name: string = match[0].toLocaleLowerCase();
-    //组件实例
-    console.log(name.toLocaleLowerCase());
 
-    router.addRoute('layout', {
-      name,
-      path: name,
-      component: () => import(`../modules/${name}/${name}.vue`),
-    });
+onMounted(async () => {
+  await loadMenus();
+
+  const { key, path } = menuList.value[0];
+  selectedKeys.value = [`${key}`];
+  r.hasRoute(`${path}`);
+  router.push({
+    name: path,
   });
-};
-onMounted(() => {
-  loadMenus();
-  loadFilesWithRouters();
 });
 </script>
 <style scoped lang="scss">
