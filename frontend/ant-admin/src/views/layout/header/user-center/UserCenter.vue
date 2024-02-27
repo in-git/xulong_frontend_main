@@ -63,7 +63,6 @@ import { userInfo } from './user';
 
 const userCenterRef = ref();
 
-const router = useRouter();
 const loading = ref(true);
 
 const menus = [
@@ -116,6 +115,7 @@ onClickOutside(userCenterRef, () => {
   box-shadow: 0 6px 16px 0 #0404040f;
   line-height: initial;
   padding: 12px 16px;
+  z-index: 10;
   border-radius: var(--radius);
   h3 {
     color: #090c14;

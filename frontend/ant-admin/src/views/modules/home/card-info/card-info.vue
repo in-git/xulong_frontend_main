@@ -2,8 +2,9 @@
   <div>
     <a-skeleton active v-if="!state" />
     <div v-else>
+      <h1>Info</h1>
       <div class="module mb-24">
-        <h2 class="mb-24">Tags</h2>
+        <h2 class="mb-24 text-999">Tags</h2>
         <a-row justify="space-between" :gutter="24">
           <a-col :span="12" v-for="(item, key) in tagData" :key="key">
             <div class="card" :bordered="false">
@@ -19,7 +20,7 @@
         </a-row>
       </div>
       <div class="module" :size="32" direction="vertical">
-        <h2 class="mb-24">Logs</h2>
+        <h2 class="mb-24 text-999">Logs</h2>
         <a-row :gutter="24">
           <a-col :span="8" v-for="(item, key) in queueData" :key="key">
             <div class="card px-12">
@@ -37,7 +38,7 @@
           </a-col>
         </a-row>
       </div>
-      <h1 class="text-bold text-24 mt-32 mb-24">设备变动频次</h1>
+      <h1 class="mt-32">设备变动频次</h1>
       <div id="history"></div>
     </div>
   </div>
@@ -73,10 +74,18 @@ onMounted(async () => {
   padding: 12px 0;
   cursor: pointer;
   border-radius: var(--radius);
+  &:hover {
+    background: #e7f0f8;
+  }
 }
 #history {
   min-height: 320px;
   background: white;
   width: 100%;
+}
+h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 24px;
 }
 </style>
