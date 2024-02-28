@@ -23,7 +23,7 @@ export const deviceList = [
   },
   {
     title: '闪灯',
-    key: 'relation',
+    key: 'light',
     action() {},
   },
 ];

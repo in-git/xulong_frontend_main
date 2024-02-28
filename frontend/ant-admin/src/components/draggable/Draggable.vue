@@ -5,7 +5,7 @@
     :z="z"
     v-model:x="x"
     v-model:y="y"
-    :resizable="false"
+    :resizable="resizable"
     drag-handle=".drag-header"
     @dragstop="dragstop"
     @mousedown="toTop"
@@ -13,7 +13,7 @@
     <div class="drag-header flex justify-between align-center">
       <div>{{ title }}</div>
       <div>
-        <Icon @click.stop="close">
+        <Icon @click.stop="close" background="#333">
           <CloseOutlined />
         </Icon>
       </div>
@@ -37,10 +37,12 @@ const props = withDefaults(
     title: string;
     z?: number;
     id?: string;
+    resizable?: boolean;
   }>(),
   {
     w: 800,
     h: 600,
+    resizable: false,
   },
 );
 const toTop = () => {
@@ -62,7 +64,6 @@ const dragstop = () => {
   if (y.value < 0) {
     y.value = 0;
   }
-
   if (y.value > maxHeight - 100) {
     y.value = maxHeight - 100;
   }
@@ -80,8 +81,9 @@ $hh: 42px;
 .drag-header {
   padding: 0 12px;
   cursor: move;
-  background: #f5f7f9;
+  background: #001529;
   height: 40px !important;
+  color: wheat;
   border-bottom: 1px solid rgb(179, 208, 218);
 }
 .drag-content {

@@ -25,7 +25,7 @@
           </ul>
         </div>
       </a-card>
-      <Size title="Table size" @change="value => (store.$state.table.size = value)"></Size>
+      <Size title="Component size" @change="value => (store.$state.size = value)"></Size>
 
       <a-card>
         <a-flex class="w-100" justify="space-between">

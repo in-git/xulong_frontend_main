@@ -34,6 +34,7 @@ import { HomeFilled } from '@ant-design/icons-vue';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
+import { collapsed } from './layout';
 // console.log(Icons);
 
 interface Menu {
@@ -91,7 +92,6 @@ const select = (data: SelectInfo) => {
   }
 };
 /*  */
-const collapsed = ref(false);
 const selectedKeys = ref<string[]>([]);
 const menuList = ref<Menu[]>([]);
 

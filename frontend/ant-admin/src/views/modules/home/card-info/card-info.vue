@@ -28,8 +28,8 @@
                 <a-flex :gap="12">
                   <img :src="item.img" width="48" height="48" class="mr-12" />
                   <div>
-                    <h1 class="text-24">{{ (state.queue as any)[item.key] }}</h1>
-                    <div class="text-999 mt-8">{{ item.title }}</div>
+                    <h1 class="text-24 mb-12">{{ (state.queue as any)[item.key] }}</h1>
+                    <div class="text-999">{{ item.title }}</div>
                   </div>
                 </a-flex>
                 <RightOutlined :style="{ color: item.color }" />

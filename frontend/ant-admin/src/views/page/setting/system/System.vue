@@ -9,13 +9,26 @@
             <a-auto-complete
               v-model:value.number="page.$state.timeout"
               :options="timeOptions"
-              style="width: 100px"
+              style="width: 160px"
               placeholder="please input number"
             />
             <a-tag>MS</a-tag>
           </div>
         </a-flex>
       </a-card>
+
+      <a-card>
+        <a-flex justify="space-between" align="center">
+          <div>Server ip address</div>
+          <a-auto-complete
+            v-model:value="page.$state.baseUrl"
+            :options="baseUrlOptions"
+            style="width: 200px"
+            placeholder="input here"
+          />
+        </a-flex>
+      </a-card>
+
       <a-card>
         <a-flex justify="space-between" align="center">
           <div>Web title</div>
@@ -25,6 +38,7 @@
           </div>
         </a-flex>
       </a-card>
+
       <a-card title="Web Logo">
         <div class="upload flex flex-s flex-col">
           <div class="text-center">
@@ -41,21 +55,8 @@
 
 <script setup lang="ts">
 import { pageStore } from '@/store/page/utils';
-import type { DefaultOptionType } from 'ant-design-vue/es/vc-select/Select';
-const timeOptions: DefaultOptionType[] = [
-  {
-    label: 'Default',
-    value: 10000,
-  },
-  {
-    label: 'Long',
-    value: 15000,
-  },
-  {
-    label: 'Short',
-    value: 7000,
-  },
-];
+import { baseUrlOptions, timeOptions } from './data';
+
 const page = pageStore();
 </script>
 

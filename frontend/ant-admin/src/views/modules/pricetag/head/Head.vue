@@ -12,7 +12,7 @@
             allow-clear
           ></a-input-search>
           <!--  -->
-          <a-popover trigger="click" placement="bottom" title="Filter" v-model:visible="popover">
+          <a-popover trigger="click" placement="bottom" title="Filter" v-model:open="popover">
             <a-button type="link">
               高级
               <DownOutlined />
@@ -31,18 +31,24 @@
                   </a-flex>
                 </div>
               </a-card>
-              <a-button type="primary" @click="refresh" block>Confirm</a-button>
+              <a-button type="primary" @click="search" block>Confirm</a-button>
             </template>
           </a-popover>
           <!--  -->
         </div>
         <a-flex align="center">
-          <a-button type="link">
-            <template #icon>
-              <SettingFilled />
+          <a-popover placement="bottom" trigger="click">
+            <a-button type="link">
+              <template #icon>
+                <SettingFilled />
+              </template>
+              Setting
+            </a-button>
+            <template #content>
+              <ColumnSetting></ColumnSetting>
             </template>
-            Setting
-          </a-button>
+          </a-popover>
+
           <a-divider type="vertical"></a-divider>
           <a-popover title="Hardware" placement="bottom" trigger="click">
             <template #content>
@@ -92,6 +98,7 @@
 import { scopeOptions } from '@/data/options/esl';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
+import ColumnSetting from './column-setting/ColumnSetting.vue';
 import { conditionOptions, deviceList, exportList } from './data';
 
 const scoped = ref<string>('0');
@@ -114,6 +121,7 @@ const search = () => {
     keyword: keyword.value,
     filedList: filedList.value,
   });
+  popover.value = false;
 };
 
 const refresh = () => {

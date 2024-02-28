@@ -52,11 +52,12 @@ const theme = computed(() => {
   };
 });
 
-const setTimeout = () => {
+const setAxiosConfig = () => {
   /* timeout */
   axios.defaults.timeout = page.$state.timeout;
+  axios.defaults.baseURL = page.$state.baseUrl;
 };
-setTimeout();
+setAxiosConfig();
 const close = (id?: string) => {
   win.value = win.value.filter(e => e.id !== id);
 };

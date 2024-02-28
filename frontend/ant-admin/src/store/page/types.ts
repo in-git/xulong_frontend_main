@@ -12,6 +12,7 @@ export interface PageSettings {
   autoInsertSpaceInButton: boolean;
   menuBackground: 'light' | 'dark';
   timeout: number;
+  baseUrl: string;
   table: {
     bordered: boolean;
     size: TableSize;

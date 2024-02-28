@@ -1,3 +1,4 @@
+import type { IQuery } from '@/api/config/types';
 import type { TableColumnType } from 'ant-design-vue';
 
 export const columns: Array<TableColumnType> = [
@@ -56,6 +57,15 @@ export const columns: Array<TableColumnType> = [
     fixed: 'right',
     align: 'center',
     key: 'optional',
-    width: 200,
   },
 ];
+export const tagQuery = ref<IQuery>({
+  pageNum: 1,
+  total: 0,
+  isAsc: 'asc',
+  // 4 represents location.
+  mType: [0, 1, 2, 3, 4, 5],
+  orderByColumn: 'tag_code',
+  keyword: '',
+  scope: 3,
+});

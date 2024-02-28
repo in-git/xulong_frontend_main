@@ -4,14 +4,10 @@
       <a-tab-pane key="userInfo" tab="User Info">
         <div class="p-8">
           <div class="banner flex flex-c">
-            <div>
+            <div class="p-8">
               Is Admin:
-              <a-tag color="green" v-if="userModel.admin">
-                <CheckOutlined style="color: green" />
-              </a-tag>
-              <a-tag color="pink" v-else>
-                <CloseOutlined style="color: pink" />
-              </a-tag>
+              <CheckOutlined style="color: green" v-if="userModel.admin" />
+              <CloseOutlined style="color: red" v-else />
             </div>
             <a-avatar
               class="avatar"
@@ -41,9 +37,10 @@
               <a-form-item label="Ip" name="loginIp">
                 <a-input v-model:value="userModel.loginIp" disabled></a-input>
               </a-form-item>
-              <a-form-item label="Save">
-                <a-button type="primary" htmlType="submit">Save</a-button>
-              </a-form-item>
+              <a-divider></a-divider>
+              <div class="text-center">
+                <a-button html-type="submit" type="primary">Save</a-button>
+              </div>
             </a-flex>
           </a-form>
         </div>
@@ -78,9 +75,11 @@
               placeholder="Please input new password again"
             ></a-input>
           </a-form-item>
-          <a-form-item label="Submit">
+
+          <a-divider></a-divider>
+          <div class="text-center">
             <a-button html-type="submit" type="primary">Save</a-button>
-          </a-form-item>
+          </div>
         </a-form>
       </a-tab-pane>
     </a-tabs>
