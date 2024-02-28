@@ -55,6 +55,7 @@ declare module 'vue' {
     ATypographyParagraph: typeof import('ant-design-vue/es')['TypographyParagraph']
     AUploadDragger: typeof import('ant-design-vue/es')['UploadDragger']
     CloseOutlined: typeof import('@ant-design/icons-vue')['CloseOutlined']
+    DeleteFilled: typeof import('@ant-design/icons-vue')['DeleteFilled']
     DesktopOutlined: typeof import('@ant-design/icons-vue')['DesktopOutlined']
     DownloadOutlined: typeof import('@ant-design/icons-vue')['DownloadOutlined']
     DownOutlined: typeof import('@ant-design/icons-vue')['DownOutlined']
@@ -77,6 +78,7 @@ declare module 'vue' {
     SaveOutlined: typeof import('@ant-design/icons-vue')['SaveOutlined']
     StepForwardOutlined: typeof import('@ant-design/icons-vue')['StepForwardOutlined']
     TeamOutlined: typeof import('@ant-design/icons-vue')['TeamOutlined']
+    UndoOutlined: typeof import('@ant-design/icons-vue')['UndoOutlined']
     UserOutlined: typeof import('@ant-design/icons-vue')['UserOutlined']
   }
 }

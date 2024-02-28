@@ -26,7 +26,7 @@
         :id="item.id"
         @close="close(item.id)"
       >
-        <component :is="item.component"></component>
+        <component :data="item.data" :is="item.component"></component>
       </Draggable>
     </div>
   </ConfigProvider>

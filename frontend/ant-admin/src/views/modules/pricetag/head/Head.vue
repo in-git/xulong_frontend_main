@@ -37,17 +37,12 @@
           <!--  -->
         </div>
         <a-flex align="center">
-          <a-popover placement="bottom" trigger="click">
-            <a-button type="link">
-              <template #icon>
-                <SettingFilled />
-              </template>
-              Setting
-            </a-button>
-            <template #content>
-              <ColumnSetting></ColumnSetting>
+          <a-button type="link" @click="setting">
+            <template #icon>
+              <SettingFilled />
             </template>
-          </a-popover>
+            Setting
+          </a-button>
 
           <a-divider type="vertical"></a-divider>
           <a-popover title="Hardware" placement="bottom" trigger="click">
@@ -62,7 +57,7 @@
               <DesktopOutlined />
             </template>
             <a-button type="text">
-              硬件
+              Hardware
               <DownOutlined />
             </a-button>
           </a-popover>
@@ -77,7 +72,7 @@
             </template>
             <a-button type="text">
               <ExportOutlined />
-              导出
+              Export
               <DownOutlined />
             </a-button>
           </a-popover>
@@ -95,10 +90,12 @@
 </template>
 
 <script setup lang="ts">
+import { openWin } from '@/data/config/window';
 import { scopeOptions } from '@/data/options/esl';
+import ColumnSetting from '@/views/components/column-setting/ColumnSetting.vue';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
-import ColumnSetting from './column-setting/ColumnSetting.vue';
+import { tagColumns } from '../table/data';
 import { conditionOptions, deviceList, exportList } from './data';
 
 const scoped = ref<string>('0');
@@ -107,7 +104,18 @@ const filedList = ref<number[]>([0, 1, 2, 3, 4, 5]);
 const emit = defineEmits(['refresh']);
 
 const popover = ref(false);
-
+const setting = () => {
+  openWin({
+    component: markRaw(ColumnSetting),
+    title: 'Column Setting',
+    w: 600,
+    h: 460,
+    data: {
+      columns: tagColumns,
+      key: 'tag',
+    },
+  });
+};
 const bus = useEventBus('tagTable');
 const clear = () => {
   scoped.value = '0';

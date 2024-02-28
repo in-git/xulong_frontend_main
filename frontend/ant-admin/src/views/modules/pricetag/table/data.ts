@@ -1,7 +1,7 @@
 import type { IQuery } from '@/api/config/types';
 import type { TableColumnType } from 'ant-design-vue';
 
-export const columns: Array<TableColumnType> = [
+export const tagColumns: Array<TableColumnType> = [
   {
     title: '价签图片',
     dataIndex: 'imgSrc',

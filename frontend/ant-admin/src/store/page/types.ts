@@ -22,3 +22,4 @@ export interface PageSettings {
     height: number;
   };
 }
+export type SystemModule = 'tag';

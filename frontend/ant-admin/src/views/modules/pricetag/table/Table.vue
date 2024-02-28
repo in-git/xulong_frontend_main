@@ -3,7 +3,7 @@
     <a-table
       :bordered="page.table.bordered"
       :data-source="tableData"
-      :columns="computedColumns"
+      :columns="findColumnByName('tag')?.selected || tagColumns"
       :scroll="{ x: 2000, y: page.$state.pagination.height }"
       :loading="loading"
       :size="page.$state.table.size"
@@ -55,12 +55,13 @@
 import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
 import failure from '@/assets/failure.png';
+import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
 import { useEventBus } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/_util/type';
 import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
 import { showTagForm, tagForm } from '../form/data';
-import { columns, tagQuery } from './data';
+import { tagColumns, tagQuery } from './data';
 
 const bus = useEventBus('tagTable');
 const loading = ref(true);
@@ -96,10 +97,7 @@ bus.on((data: any) => {
   loadTableData();
 });
 const computedColumns = computed(() => {
-  return columns.map(e => {
-    e.ellipsis = true;
-    return e;
-  });
+  return findColumnByName('tag')?.selected || tagColumns;
 });
 
 const edit = (tag: Tag) => {

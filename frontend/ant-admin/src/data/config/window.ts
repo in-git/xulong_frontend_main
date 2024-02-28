@@ -8,6 +8,8 @@ interface Window {
   component: any;
   id?: string;
   show?: boolean;
+  /* Extra data */
+  data?: any;
 }
 
 /*    */
@@ -17,6 +19,8 @@ export const openWin = (config: Window) => {
   const isExist = win.value.find(e => {
     return e.component === config.component;
   });
+  console.log(config);
+
   config.show = true;
   config.z = win.value.length;
   config.id = nanoid();
