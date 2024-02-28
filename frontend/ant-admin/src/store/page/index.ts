@@ -1,21 +1,9 @@
 import { defineStore } from 'pinia';
-interface PageSettings {
-  theme: string;
-  locale: string;
-  direction: 'ltr' | 'rtl';
-  wave: boolean;
-  virtual: boolean;
-  size?: 'small' | 'middle' | 'large' | undefined;
-  autoInsertSpaceInButton: boolean;
-  menuBackground: 'light' | 'dark';
-  timeout: number;
-  table: {
-    bordered: boolean;
-  };
-}
+import type { PageSettings } from './types';
+
 const usePageStore = defineStore('page', {
   state: (): PageSettings => ({
-    theme: '',
+    theme: '#00a6fb',
     locale: '',
     size: 'small',
     direction: 'ltr',
@@ -26,6 +14,15 @@ const usePageStore = defineStore('page', {
     timeout: 10000,
     table: {
       bordered: false,
+      size: 'middle',
+      sticky: true,
+    },
+    pagination: {
+      pageSize: 10,
+      showQuickJumper: true,
+      showLessItems: true,
+      simple: true,
+      height: 660,
     },
   }),
   persist: true,

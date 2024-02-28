@@ -50,6 +50,13 @@
               <DownOutlined />
             </a-button>
           </a-popover>
+          <a-tooltip title="Refresh">
+            <a-button type="ghost" @click="refresh">
+              <template #icon>
+                <RedoOutlined />
+              </template>
+            </a-button>
+          </a-tooltip>
         </a-flex>
       </a-flex>
     </a-card>
@@ -57,12 +64,15 @@
 </template>
 
 <script setup lang="ts">
-import { SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
+import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
+import { useEventBus } from '@vueuse/core';
 import type { SelectProps } from 'ant-design-vue/es/vc-select/Select';
 import { deviceList, exportList } from './data';
 
 const value2 = ref('lucy');
+const emit = defineEmits(['refresh']);
 
+const bus = useEventBus('tagTable');
 const options1 = ref<SelectProps['options']>([
   {
     value: 'jack',
@@ -77,11 +87,11 @@ const options1 = ref<SelectProps['options']>([
     label: 'Disabled',
     disabled: true,
   },
-  {
-    value: 'yiminghe',
-    label: 'Yiminghe',
-  },
 ]);
+
+const refresh = () => {
+  bus.emit('refresh');
+};
 </script>
 
 <style lang="scss" scoped></style>

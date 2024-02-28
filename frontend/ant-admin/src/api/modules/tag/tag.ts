@@ -4,10 +4,8 @@ import type { Tag } from './types';
 
 // 查询价签管理列表
 export const listPriceTag = (query?: IQuery) => {
-  if (query) {
-    query.mType = query.mType.join(',');
-  }
   return axios.get<ITableResponse<Tag>>('/priceTag/priceTag/list', {
-    params: query,
+    // @ts-ignore
+    params: { ...query, mType: query.mType.join(',') },
   });
 };

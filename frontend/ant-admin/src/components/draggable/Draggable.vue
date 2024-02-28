@@ -80,8 +80,9 @@ $hh: 42px;
 .drag-header {
   padding: 0 12px;
   cursor: move;
-  background: #ecebeb;
+  background: #f5f7f9;
   height: 40px !important;
+  border-bottom: 1px solid rgb(179, 208, 218);
 }
 .drag-content {
   height: calc(100% - 40px);

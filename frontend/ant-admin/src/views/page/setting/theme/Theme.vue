@@ -2,7 +2,7 @@
   <div class="theme p-4">
     <a-space direction="vertical" class="w-100">
       <a-card>
-        <h5>Theme config</h5>
+        <div>Theme config</div>
         <a-divider class="my-18"></a-divider>
         <div class="color-palette">
           <ul class="flex gc-4">
@@ -25,21 +25,11 @@
           </ul>
         </div>
       </a-card>
+      <Size title="Table size" @change="value => (store.$state.table.size = value)"></Size>
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>Size</h5>
-          <a-radio-group v-model:value="store.$state.size">
-            <a-radio value="small">小</a-radio>
-            <a-radio value="middle">中</a-radio>
-            <a-radio value="large">大</a-radio>
-          </a-radio-group>
-        </a-flex>
-      </a-card>
-
-      <a-card>
-        <a-flex class="w-100" justify="space-between">
-          <h5>文字方向</h5>
+          <div>Text direction</div>
           <div>
             <a-radio-group v-model:value="store.$state.direction">
               <a-radio value="ltr">LTR</a-radio>
@@ -51,7 +41,7 @@
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>水波纹特效</h5>
+          <div>Wave</div>
           <a-switch
             v-model:checked="store.$state.wave"
             checked-children="开"
@@ -62,7 +52,7 @@
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>虚拟滚动</h5>
+          <div>虚拟滚动</div>
           <a-switch
             v-model:checked="store.$state.virtual"
             checked-children="开"
@@ -73,7 +63,7 @@
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>移除按钮中的空格</h5>
+          <div>移除按钮中的空格</div>
           <a-flex :gap="8" :align="'center'">
             <a-switch
               v-model:checked="store.$state.autoInsertSpaceInButton"
@@ -90,7 +80,7 @@
 
       <a-card>
         <a-flex class="w-100" justify="space-between">
-          <h5>菜单背景颜色</h5>
+          <div>菜单背景颜色</div>
           <ul class="background">
             <li v-for="item in darkMode" @click="store.$state.menuBackground = item">
               <CheckCircleFilled v-if="store.$state.menuBackground === item" />
@@ -106,6 +96,7 @@
 import { pageStore } from '@/store/page/utils';
 import { CheckCircleFilled } from '@ant-design/icons-vue';
 import { useCssVar } from '@vueuse/core';
+import Size from '../../components/size/Size.vue';
 
 const darkMode: Array<'light' | 'dark'> = ['light', 'dark'];
 const colorList = ['#AD2AFD', '#FDB52A', '#09B678', '#3785FA', '#E82626', '#C6C6C6', '#131313'];

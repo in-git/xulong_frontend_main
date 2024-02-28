@@ -19,10 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import { BgColorsOutlined, SettingOutlined } from '@ant-design/icons-vue';
+import { BgColorsOutlined, SettingOutlined, TableOutlined } from '@ant-design/icons-vue';
 
 import { nanoid } from 'nanoid';
 import SystemVue from './system/System.vue';
+import TableVue from './table/Table.vue';
 import ThemeVue from './theme/Theme.vue';
 
 const selectedKeys = ref(['appearance']);
@@ -30,18 +31,25 @@ const emit = defineEmits(['close']);
 
 const nav: Nav[] = [
   {
-    title: '外观设置',
+    title: 'Appearance',
     icon: markRaw(BgColorsOutlined),
     id: nanoid(),
     component: markRaw(ThemeVue),
     key: 'appearance',
   },
   {
-    title: '系统设置',
+    title: 'System Setting',
     icon: markRaw(SettingOutlined),
     id: nanoid(),
     component: markRaw(SystemVue),
     key: 'system',
+  },
+  {
+    title: 'Table Setting',
+    icon: markRaw(TableOutlined),
+    id: nanoid(),
+    component: markRaw(TableVue),
+    key: 'table',
   },
 ];
 
@@ -71,6 +79,9 @@ $hh: 42px;
       color: white;
       line-height: 40px;
     }
+  }
+  .content {
+    overflow-y: auto;
   }
 }
 </style>
