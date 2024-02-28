@@ -91,7 +91,11 @@ onMounted(() => {
 const onChange = (keys: Key[]) => {
   selectedRowKeys.value = keys;
 };
-bus.on(() => {
+bus.on((data: any) => {
+  console.log(data);
+  query.value.mType = data.filedList;
+  query.value.scoped = data.scoped;
+  query.value.keyword = data.keyword;
   loadTableData();
 });
 const computedColumns = computed(() => {

@@ -4,12 +4,37 @@
       <h4 class="text-bold text-16 mb-12">Tag list</h4>
       <a-flex justify="space-between" :align="'center'">
         <div>
-          <a-select style="width: 120px" v-model:value="value2" :options="options1"></a-select>
-          <a-input-search placeholder="Please input keyword" style="width: 200px"></a-input-search>
-          <a-button type="link">
-            高级
-            <DownOutlined />
-          </a-button>
+          <a-input-search
+            @search="refresh"
+            placeholder="Please input keyword"
+            style="width: 200px"
+            v-model:value="keyword"
+            allow-clear
+          ></a-input-search>
+          <!--  -->
+          <a-popover trigger="click" placement="bottom" title="Filter" v-model:visible="popover">
+            <a-button type="link">
+              高级
+              <DownOutlined />
+            </a-button>
+            <template #content>
+              <a-card style="width: 300px" class="mb-12">
+                <a-flex :gap="8">
+                  <span>Scoped</span>
+                  <a-select class="w-100" v-model:value="scoped" :options="scopeOptions"></a-select>
+                </a-flex>
+                <a-divider class="my-12"></a-divider>
+                <div>
+                  <div>Field</div>
+                  <a-flex>
+                    <a-checkbox-group :options="conditionOptions" v-model:value="filedList" />
+                  </a-flex>
+                </div>
+              </a-card>
+              <a-button type="primary" @click="refresh" block>Confirm</a-button>
+            </template>
+          </a-popover>
+          <!--  -->
         </div>
         <a-flex align="center">
           <a-button type="link">
@@ -51,7 +76,7 @@
             </a-button>
           </a-popover>
           <a-tooltip title="Refresh">
-            <a-button type="ghost" @click="refresh">
+            <a-button type="ghost" @click="search">
               <template #icon>
                 <RedoOutlined />
               </template>
@@ -64,33 +89,36 @@
 </template>
 
 <script setup lang="ts">
+import { scopeOptions } from '@/data/options/esl';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
-import type { SelectProps } from 'ant-design-vue/es/vc-select/Select';
-import { deviceList, exportList } from './data';
+import { conditionOptions, deviceList, exportList } from './data';
 
-const value2 = ref('lucy');
+const scoped = ref<string>('0');
+const keyword = ref<string>('');
+const filedList = ref<number[]>([0, 1, 2, 3, 4, 5]);
 const emit = defineEmits(['refresh']);
 
+const popover = ref(false);
+
 const bus = useEventBus('tagTable');
-const options1 = ref<SelectProps['options']>([
-  {
-    value: 'jack',
-    label: 'Jack',
-  },
-  {
-    value: 'lucy',
-    label: 'Lucy',
-  },
-  {
-    value: 'disabled',
-    label: 'Disabled',
-    disabled: true,
-  },
-]);
+const clear = () => {
+  scoped.value = '0';
+  keyword.value = '';
+  filedList.value = [0, 1, 2, 3, 4, 5];
+  popover.value = false;
+};
+const search = () => {
+  bus.emit({
+    scoped: scoped.value,
+    keyword: keyword.value,
+    filedList: filedList.value,
+  });
+};
 
 const refresh = () => {
-  bus.emit('refresh');
+  clear();
+  search();
 };
 </script>
 
