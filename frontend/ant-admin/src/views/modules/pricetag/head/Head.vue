@@ -98,7 +98,8 @@ import { scopeOptions } from '@/data/options/esl';
 import ColumnSetting from '@/views/components/column-setting/ColumnSetting.vue';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
-import { resetTagFrom, showTagForm } from '../form/data';
+import TagForm from '../form/TagForm.vue';
+import { resetTagFrom } from '../form/data';
 import { tagColumns } from '../table/data';
 import { conditionOptions, deviceList, exportList } from './data';
 
@@ -137,8 +138,12 @@ const search = () => {
 };
 
 const createTag = () => {
+  openWin({
+    component: markRaw(TagForm),
+    title: 'Edit Tag',
+  });
   resetTagFrom();
-  showTagForm.value = true;
+  // showTagForm.value = true;
 };
 const refresh = () => {
   clear();

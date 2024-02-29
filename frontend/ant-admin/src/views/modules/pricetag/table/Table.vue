@@ -35,7 +35,7 @@
         <template v-if="column.key === 'optional'">
           <a-dropdown trigger="click">
             <a @click.prevent>
-              More
+              <MoreOutlined />
               <DownOutlined />
             </a>
             <template #overlay>
@@ -78,6 +78,7 @@ import { deviceColorOptions } from '@/data/options/esl';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
+import type { MoreOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/_util/type';
 import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
@@ -125,7 +126,7 @@ const onChange = (keys: Key[]) => {
 };
 bus.on((data: any) => {
   tagQuery.value.mType = data.filedList;
-  tagQuery.value.scoped = data.scoped;
+  tagQuery.value.scope = Number(data.scoped);
   tagQuery.value.keyword = data.keyword;
   loadTableData();
 });

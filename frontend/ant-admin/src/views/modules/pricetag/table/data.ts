@@ -74,7 +74,9 @@ export const tagColumns: Array<
     default: true,
   },
 ];
-export const tagQuery = ref<IQuery>({
+
+type Query = { mType: number[]; keyword: string; scope: 0 | 1 | 2 | 3 | number };
+export const tagQuery = ref<IQuery<Query>>({
   pageNum: 1,
   total: 0,
   isAsc: 'asc',
