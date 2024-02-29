@@ -110,11 +110,19 @@ onMounted(async () => {
   if (route.path === '/layout') {
     uRouter.push(`/layout/${path}`);
   }
-  const index = route.path.split('/')[2] || '/';
-  console.log(index);
-
-  selectedKeys.value = [`${index}`];
 });
+
+watch(
+  uRouter.currentRoute,
+  v => {
+    const index = v.path.split('/')[2] || '/';
+    selectedKeys.value = [`${index}`];
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 <style scoped lang="scss">
 .logo {

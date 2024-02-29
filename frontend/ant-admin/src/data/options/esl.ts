@@ -16,3 +16,18 @@ export const scopeOptions = [
     value: '3',
   },
 ];
+
+export const deviceColorOptions = [
+  {
+    label: 'BW',
+    value: '0',
+  },
+  {
+    label: 'BWR',
+    value: '1',
+  },
+  {
+    label: 'BWY',
+    value: '2',
+  },
+];

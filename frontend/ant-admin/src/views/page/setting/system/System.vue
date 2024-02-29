@@ -25,6 +25,7 @@
             :options="baseUrlOptions"
             style="width: 200px"
             placeholder="input here"
+            @change="setBaseUrl"
           />
         </a-flex>
       </a-card>
@@ -55,9 +56,14 @@
 
 <script setup lang="ts">
 import { pageStore } from '@/store/page/utils';
+import axios from 'axios';
 import { baseUrlOptions, timeOptions } from './data';
 
 const page = pageStore();
+
+const setBaseUrl = () => {
+  axios.defaults.baseURL = page.$state.baseUrl;
+};
 </script>
 
 <style lang="scss" scoped>

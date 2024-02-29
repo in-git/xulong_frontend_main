@@ -1,7 +1,12 @@
 import type { IQuery } from '@/api/config/types';
 import type { TableColumnType } from 'ant-design-vue';
 
-export const tagColumns: Array<TableColumnType> = [
+export const tagColumns: Array<
+  TableColumnType & {
+    /* Default field */
+    default?: boolean;
+  }
+> = [
   {
     title: '价签图片',
     dataIndex: 'imgSrc',
@@ -13,13 +18,15 @@ export const tagColumns: Array<TableColumnType> = [
     title: '价签编码',
     dataIndex: 'tagCode',
     key: 'tagCode',
+    default: true,
   },
-  { title: '店名', dataIndex: 'storeName', key: 'storeName' },
-  {
-    title: '价签状态',
-    dataIndex: 'status',
-    key: 'status',
-  },
+  { title: '商品', dataIndex: 'goodsName', key: 'goodsName', default: true },
+  { title: '店名', dataIndex: 'storeName', key: 'storeName', default: true },
+  // {
+  //   title: '价签状态',
+  //   dataIndex: 'status',
+  //   key: 'status',
+  // },
   {
     title: '价签尺寸',
     dataIndex: 'resolutionDesc',
@@ -31,13 +38,19 @@ export const tagColumns: Array<TableColumnType> = [
     dataIndex: 'refreshTimes',
     key: 'refreshTimes',
   },
-  { title: '剩余电量', dataIndex: 'soc', key: 'soc' },
-  { title: '绑定时间', dataIndex: 'bindingTime', key: 'bindingTime' },
-  { title: '价签颜色', dataIndex: 'tagColor', key: 'tagColor' },
+  {
+    title: '剩余电量',
+    dataIndex: 'soc',
+    key: 'soc',
+    sorter: {},
+    default: true,
+  },
+  { title: '绑定时间', dataIndex: 'bindingTime', key: 'bindingTime', default: true },
+  { title: '价签颜色', dataIndex: 'tagColor', key: 'tagColor', default: true },
   { title: '绑定模式', dataIndex: 'bindMode', key: 'bindMode' },
   { title: '区域', dataIndex: 'location', key: 'location' },
   { title: '基站名称', dataIndex: 'stationName', key: 'stationName' },
-  { title: '商品', dataIndex: 'goodsName', key: 'goodsName' },
+
   { title: '条形码', dataIndex: 'barcode', key: 'barcode' },
   { title: '模板名称', dataIndex: 'templateName', key: 'templateName' },
   {
@@ -57,6 +70,7 @@ export const tagColumns: Array<TableColumnType> = [
     fixed: 'right',
     align: 'center',
     key: 'optional',
+    default: true,
   },
 ];
 export const tagQuery = ref<IQuery>({
@@ -68,4 +82,5 @@ export const tagQuery = ref<IQuery>({
   orderByColumn: 'tag_code',
   keyword: '',
   scope: 3,
+  pageSize: 20,
 });

@@ -22,6 +22,7 @@ export const downloadSystemFile = async (blob: Blob, fileName: string) => {
 export const logout = () => {
   setToken('');
   win.value = [];
+
   router.push({
     name: 'login',
   });

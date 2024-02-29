@@ -3,14 +3,21 @@
     <a-table
       :bordered="page.table.bordered"
       :data-source="tableData"
-      :columns="findColumnByName('tag')?.selected || tagColumns"
-      :scroll="{ x: 2000, y: page.$state.pagination.height }"
+      :columns="
+        findColumnByName('tag')?.selected ||
+        tagColumns.filter(e => {
+          e.align = 'center';
+          e.ellipsis = true;
+          return e.default;
+        })
+      "
+      :scroll="{ x: '100%', y: page.$state.pagination.height }"
       :loading="loading"
       :size="page.$state.table.size"
       :sticky="page.$state.table.sticky"
       @change="pageChange"
       :pagination="{
-        pageSize: page.$state.pagination.pageSize,
+        pageSize: tagQuery.pageSize,
         total: tagQuery.total,
         current: tagQuery.pageNum,
         showLessItems: page.$state.pagination.showLessItems,
@@ -43,7 +50,19 @@
         <!-- image -->
         <template v-if="column.key === 'imgSrc'">
           <div class="flex gc-4 justify-center">
-            <a-image :src="record.imgSrc" :fallback="failure"></a-image>
+            <a-image :src="record.imgSrc" :height="60" :fallback="failure"></a-image>
+          </div>
+        </template>
+        <!-- Color -->
+        <template v-if="column.key === 'tagColor'">
+          <div class="text-center">
+            {{ getLabel(record.tagColor, deviceColorOptions) }}
+          </div>
+        </template>
+        <!-- Product -->
+        <template v-if="column.key === 'goodsName'">
+          <div class="text-center">
+            {{ record.goodsName }}
           </div>
         </template>
       </template>
@@ -55,11 +74,14 @@
 import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
 import failure from '@/assets/failure.png';
+import { deviceColorOptions } from '@/data/options/esl';
+import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
 import { useEventBus } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/_util/type';
 import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
+import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import { showTagForm, tagForm } from '../form/data';
 import { tagColumns, tagQuery } from './data';
 
@@ -77,11 +99,23 @@ const loadTableData = async () => {
   loading.value = false;
 };
 
-const pageChange = (pagination: TablePaginationConfig) => {
-  console.log(pagination);
+const pageChange = (
+  pagination: TablePaginationConfig,
+  filters: Record<string, FilterValue>,
+  sorter: SorterResult<Tag> | SorterResult<Tag>[],
+) => {
   tagQuery.value.pageNum = pagination.current;
+  tagQuery.value.pageSize = pagination.pageSize;
+  if (sorter instanceof Array) {
+    return;
+  }
+  if (sorter.columnKey) {
+    tagQuery.value.orderByColumn = `${sorter.columnKey}`;
+  }
+  tagQuery.value.isAsc = sorter.order?.includes('asc') ? 'asc' : 'desc';
   loadTableData();
 };
+
 onMounted(() => {
   loadTableData();
 });
@@ -90,14 +124,10 @@ const onChange = (keys: Key[]) => {
   selectedRowKeys.value = keys;
 };
 bus.on((data: any) => {
-  console.log(data);
   tagQuery.value.mType = data.filedList;
   tagQuery.value.scoped = data.scoped;
   tagQuery.value.keyword = data.keyword;
   loadTableData();
-});
-const computedColumns = computed(() => {
-  return findColumnByName('tag')?.selected || tagColumns;
 });
 
 const edit = (tag: Tag) => {

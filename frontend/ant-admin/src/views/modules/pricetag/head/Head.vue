@@ -14,7 +14,7 @@
           <!--  -->
           <a-popover trigger="click" placement="bottom" title="Filter" v-model:open="popover">
             <a-button type="link">
-              高级
+              More
               <DownOutlined />
             </a-button>
             <template #content>
@@ -35,6 +35,13 @@
             </template>
           </a-popover>
           <!--  -->
+          <a-tooltip title="Refresh">
+            <a-button type="link" @click="search" danger>
+              <template #icon>
+                <RedoOutlined />
+              </template>
+            </a-button>
+          </a-tooltip>
         </div>
         <a-flex align="center">
           <a-button type="link" @click="setting">
@@ -76,13 +83,6 @@
               <DownOutlined />
             </a-button>
           </a-popover>
-          <a-tooltip title="Refresh">
-            <a-button type="ghost" @click="search">
-              <template #icon>
-                <RedoOutlined />
-              </template>
-            </a-button>
-          </a-tooltip>
         </a-flex>
       </a-flex>
     </a-card>
@@ -131,7 +131,6 @@ const search = () => {
   });
   popover.value = false;
 };
-
 const refresh = () => {
   clear();
   search();

@@ -6,7 +6,7 @@
           Selected
           <a-tag class="ml-12">{{ hasSelected.length }}</a-tag>
         </h4>
-        <a-button type="link" danger>
+        <a-button type="link" danger @click="reset">
           <template #icon>
             <UndoOutlined />
           </template>
@@ -50,33 +50,37 @@ import type { SystemModule } from '@/store/page/types';
 import type { UndoOutlined } from '@ant-design/icons-vue';
 import { useCloned } from '@vueuse/core';
 
+type CustomColumns = TableColumn & { default: boolean };
 const columnStore = useColumnsStore();
 
 const props = defineProps<{
   data: {
     key: SystemModule;
-    columns: TableColumn[];
+    columns: CustomColumns[];
   };
 }>();
 onMounted(() => {
   const isExist = findColumnByName(props.data.key);
   if (!isExist) {
     const { key, columns } = props.data;
-    const columnsData = columns.map(e => {
+    const selectedData = columns.filter(e => {
       e.ellipsis = true;
-      return e;
+      if (e.default) return e;
+    });
+    const unselectedData = columns.filter(e => {
+      e.ellipsis = true;
+      if (!e.default) return e;
     });
     columnStore.$state.data.push({
       key,
-      unselected: [],
-      selected: columnsData,
-      raw: columnsData,
+      unselected: unselectedData,
+      selected: selectedData,
+      raw: props.data.columns,
     });
   }
 });
 const addFiled = (item: TableColumn) => {
   const data = findColumnByName(props.data.key);
-
   if (data) {
     data.selected.unshift(useCloned(item).cloned.value);
     data.unselected =
@@ -100,6 +104,14 @@ const deleteFiled = (item: TableColumn) => {
       data?.selected.filter(e => {
         return e !== item;
       }) || [];
+  }
+};
+
+const reset = () => {
+  const data = findColumnByName(props.data.key);
+  if (data) {
+    data.selected = data.raw;
+    data.unselected = [];
   }
 };
 const hasSelected = computed(() => {

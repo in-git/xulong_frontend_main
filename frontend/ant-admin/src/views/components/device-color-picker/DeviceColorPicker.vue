@@ -42,7 +42,7 @@ const colorList = [
   {
     value: 'bw',
     image: bw,
-    desc: 'Black white ',
+    desc: 'Black white',
     key: '0',
   },
   {
