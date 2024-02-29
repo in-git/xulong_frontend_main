@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 import { openWin } from '@/data/config/window';
-import { scopeOptions } from '@/data/options/esl';
+import { scopeOptions } from '@/data/options/management';
 import ColumnSetting from '@/views/components/column-setting/ColumnSetting.vue';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import TagForm from '../form/TagForm.vue';

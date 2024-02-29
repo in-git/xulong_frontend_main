@@ -58,7 +58,7 @@
 <script setup lang="ts">
 import { createField, updateField } from '@/api/modules/field/field';
 import { closeWin } from '@/data/config/window';
-import { filedOptions } from '@/data/options/esl';
+import { filedOptions } from '@/data/options/management';
 import { message } from 'ant-design-vue';
 import { loadFieldData } from '../table/data';
 import { fieldForm, statusOptions } from './data';

@@ -2,20 +2,25 @@
   <a-card class="mb-12">
     <h4 class="text-bold text-16 mb-12">Filed list</h4>
     <a-flex justify="space-between" :align="'center'">
-      <div class="flex gc-8">
-        <a-button type="primary" ghost @click="emit('create')">
-          <PlusOutlined />
-        </a-button>
-        <a-input-search
-          v-model:value="searchText"
-          :placeholder="placeholder"
-          @search="emit('search')"
-          allow-clear
-        ></a-input-search>
-        <a-button type="link" @click="emit('reset')">
-          <ReloadOutlined />
-        </a-button>
-      </div>
+      <slot name="search">
+        <div class="flex gc-8 align-center">
+          <a-button type="primary" ghost @click="emit('create')">
+            <PlusOutlined />
+          </a-button>
+          <a-divider type="vertical"></a-divider>
+          <a-input-search
+            v-model:value="searchText"
+            :placeholder="placeholder"
+            @search="emit('search')"
+            allow-clear
+          ></a-input-search>
+
+          <a-button type="link" @click="emit('reset')">
+            <ReloadOutlined />
+          </a-button>
+        </div>
+      </slot>
+
       <div class="flex gc-8">
         <slot></slot>
       </div>
@@ -30,7 +35,7 @@ const searchText = ref<string>('');
 const props = withDefaults(
   defineProps<{
     placeholder?: string;
-    keyword: string;
+    keyword: string | number;
   }>(),
   {
     placeholder: 'Please input keyword',
@@ -44,6 +49,7 @@ const emit = defineEmits([
   'update:keyword',
   'change',
   'clear',
+  'confirm',
 ]);
 watch(
   searchText,

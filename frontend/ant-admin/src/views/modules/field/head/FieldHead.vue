@@ -17,7 +17,7 @@
         @confirm="confirm"
         :disabled="filedKeys.length === 0"
       >
-        <a-button type="link" :disabled="filedKeys.length === 0" danger>Delete Selected</a-button>
+        <a-button :disabled="filedKeys.length === 0" danger>Delete Selected</a-button>
       </a-popconfirm>
     </TableHead>
   </div>

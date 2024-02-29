@@ -1,0 +1,55 @@
+<template>
+  <div>
+    <TableHead :keyword="''">
+      <template #search>
+        <a-flex :gap="8" justify="space-between" :align="'center'">
+          <div class="flex gc-4 align-center">
+            <div class="create px-12">
+              新建模板
+              <FormatPainterOutlined />
+            </div>
+            <a-divider type="vertical"></a-divider>
+            <a-select
+              :options="scopeOptions"
+              style="width: 120px"
+              v-model:value="templateQuery.scope"
+            ></a-select>
+            <a-input-search
+              placeholder="Please input template name"
+              style="width: 200px"
+            ></a-input-search>
+          </div>
+        </a-flex>
+      </template>
+      <a-popconfirm
+        placement="bottom"
+        title="Are you sure to do this?"
+        ok-text="Yes"
+        cancel-text="No"
+        @confirm="confirm"
+        :disabled="templateKeys.length === 0"
+      >
+        <a-button :disabled="templateKeys.length === 0" danger>Delete Selected</a-button>
+      </a-popconfirm>
+    </TableHead>
+  </div>
+</template>
+<script setup lang="ts">
+import { scopeOptions } from '@/data/options/management';
+import TableHead from '@/views/components/table-head/TableHead.vue';
+import { FormatPainterOutlined } from '@ant-design/icons-vue';
+import { delTemplates, templateKeys, templateQuery } from '../table/data';
+
+const confirm = () => {
+  delTemplates();
+};
+</script>
+
+<style lang="scss" scoped>
+.create {
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  border-radius: 2px;
+}
+</style>

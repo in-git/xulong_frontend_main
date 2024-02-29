@@ -74,7 +74,7 @@
 <script setup lang="ts">
 import { delField } from '@/api/modules/field/field';
 import type { Field } from '@/api/modules/field/types';
-import { filedOptions } from '@/data/options/esl';
+import { filedOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';

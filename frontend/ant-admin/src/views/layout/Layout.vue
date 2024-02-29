@@ -85,6 +85,8 @@ const convert = (source: UserRouters[]): Menu[] => {
 /* Goto the router */
 const select = (data: SelectInfo) => {
   const path = data.item.path.toLocaleLowerCase();
+  console.log(path);
+
   if (uRouter.hasRoute(path)) {
     router.push({
       name: path,

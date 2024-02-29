@@ -1,15 +1,10 @@
 import type { IQuery } from '@/api/config/types';
 import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
-import type { TableColumnType } from 'ant-design-vue';
+import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/table/interface';
 
-export const tagColumns: Array<
-  TableColumnType & {
-    /* Default field */
-    default?: boolean;
-  }
-> = [
+export const tagColumns: DefaultColumn = [
   {
     title: '价签图片',
     dataIndex: 'imgSrc',

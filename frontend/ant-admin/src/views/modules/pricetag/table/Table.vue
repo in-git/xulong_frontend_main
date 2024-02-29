@@ -8,6 +8,7 @@
         tagColumns.filter(e => {
           e.align = 'center';
           e.ellipsis = true;
+          e.key = `${e.dataIndex}`;
           return e.default;
         })
       "
@@ -77,7 +78,7 @@
 import type { Tag } from '@/api/modules/tag/types';
 import failure from '@/assets/failure.png';
 import { openWin } from '@/data/config/window';
-import { deviceColorOptions } from '@/data/options/esl';
+import { deviceColorOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';

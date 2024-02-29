@@ -1,4 +1,10 @@
-export const scopeOptions = [
+import type { Scope } from '@/types/management';
+
+interface ScopeOption {
+  label: string;
+  value: Scope;
+}
+export const scopeOptions: ScopeOption[] = [
   {
     label: 'Self',
     value: '0',
