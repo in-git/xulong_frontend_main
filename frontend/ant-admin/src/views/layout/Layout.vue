@@ -111,6 +111,8 @@ onMounted(async () => {
     uRouter.push(`/layout/${path}`);
   }
   const index = route.path.split('/')[2] || '/';
+  console.log(index);
+
   selectedKeys.value = [`${index}`];
 });
 </script>

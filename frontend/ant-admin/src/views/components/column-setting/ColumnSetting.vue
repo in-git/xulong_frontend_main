@@ -14,11 +14,12 @@
         </a-button>
       </a-flex>
 
-      <a-flex wrap="wrap" :gap="4">
-        <a-tag @close="deleteFiled(item)" v-for="(item, key) in hasSelected" :key="key" closable>
-          {{ item.title }}
-        </a-tag>
-      </a-flex>
+      <div class="flex flex-wrap g-4">
+        <div class="tag" v-for="(item, key) in hasSelected" :key="key">
+          <span class="mr-4">{{ item.title }}</span>
+          <CloseOutlined @click="deleteFiled(item)" class="text-999" />
+        </div>
+      </div>
       <a-divider></a-divider>
 
       <h4 class="text-bold text-18 mt-24 mb-12">
@@ -47,6 +48,8 @@ import useColumnsStore, { type TableColumn } from '@/store/columns/columns';
 import { findColumnByName } from '@/store/columns/utils';
 import type { SystemModule } from '@/store/page/types';
 import type { UndoOutlined } from '@ant-design/icons-vue';
+import { useCloned } from '@vueuse/core';
+
 const columnStore = useColumnsStore();
 
 const props = defineProps<{
@@ -59,18 +62,23 @@ onMounted(() => {
   const isExist = findColumnByName(props.data.key);
   if (!isExist) {
     const { key, columns } = props.data;
+    const columnsData = columns.map(e => {
+      e.ellipsis = true;
+      return e;
+    });
     columnStore.$state.data.push({
       key,
       unselected: [],
-      selected: columns,
-      raw: columns,
+      selected: columnsData,
+      raw: columnsData,
     });
   }
 });
 const addFiled = (item: TableColumn) => {
   const data = findColumnByName(props.data.key);
+
   if (data) {
-    data.selected.unshift(item);
+    data.selected.unshift(useCloned(item).cloned.value);
     data.unselected =
       data?.unselected.filter(e => {
         return e !== item;
@@ -78,9 +86,16 @@ const addFiled = (item: TableColumn) => {
   }
 };
 const deleteFiled = (item: TableColumn) => {
+  if (item.key === 'optional') {
+    return;
+  }
   const data = findColumnByName(props.data.key);
   if (data) {
-    data.unselected.unshift(item);
+    if (data.selected.length <= 5) {
+      return;
+    }
+    data.unselected.unshift(useCloned(item).cloned.value);
+
     data.selected =
       data?.selected.filter(e => {
         return e !== item;
@@ -101,5 +116,10 @@ const unselected = computed(() => {
 .column-setting {
   height: 100%;
   background: white;
+  .tag {
+    padding: 4px 8px;
+    border: 1px solid #eee;
+    color: #131313;
+  }
 }
 </style>

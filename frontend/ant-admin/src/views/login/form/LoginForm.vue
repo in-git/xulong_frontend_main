@@ -7,7 +7,6 @@
         autocomplete="off"
         @finish="onFinish"
         size="large"
-        @finishFailed="onFinishFailed"
         layout="vertical"
       >
         <a-form-item
@@ -88,7 +87,7 @@
 
 <script setup lang="ts">
 import { login } from '@/api/modules/user/user';
-import { loginHistory, rememberAccount, setToken } from '@/store/user/utils';
+import { getToken, loginHistory, rememberAccount, setToken } from '@/store/user/utils';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import { accountForm, langOptions } from './login';
@@ -130,14 +129,15 @@ onMounted(() => {
     accountForm.value.password = history.remember.password;
     accountForm.value.username = history.remember.username;
   }
+  if (getToken()) {
+    router.push({
+      name: 'layout',
+    });
+  }
 });
 const selectAccount = (account: Account) => {
   accountForm.value.password = account.password;
   accountForm.value.username = account.username;
-};
-
-const onFinishFailed = (errorInfo: any) => {
-  console.log('Failed:', errorInfo);
 };
 </script>
 
