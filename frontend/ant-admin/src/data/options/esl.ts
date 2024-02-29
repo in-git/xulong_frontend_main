@@ -31,3 +31,17 @@ export const deviceColorOptions = [
     value: '2',
   },
 ];
+export const filedOptions = [
+  {
+    label: 'Text',
+    value: '0',
+  },
+  {
+    label: 'Number',
+    value: '1',
+  },
+  {
+    label: 'Picture',
+    value: '2',
+  },
+];

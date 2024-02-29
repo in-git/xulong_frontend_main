@@ -25,7 +25,7 @@
         simple: page.$state.pagination.simple,
       }"
       :row-selection="{
-        selectedRowKeys: selectedRowKeys,
+        selectedRowKeys: tagKeys,
         onChange,
       }"
       rowKey="tagCode"
@@ -35,8 +35,8 @@
         <template v-if="column.key === 'optional'">
           <a-dropdown trigger="click">
             <a @click.prevent>
-              <MoreOutlined />
-              <DownOutlined />
+              More
+              <EllipsisOutlined />
             </a>
             <template #overlay>
               <a-menu>
@@ -52,6 +52,9 @@
           <div class="flex gc-4 justify-center">
             <a-image :src="record.imgSrc" :height="60" :fallback="failure"></a-image>
           </div>
+        </template>
+        <template v-if="column.key === 'soc'">
+          <a-progress :percent="record.soc" style="width: 120px" size="small" :steps="10" />
         </template>
         <!-- Color -->
         <template v-if="column.key === 'tagColor'">
@@ -74,23 +77,23 @@
 import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
 import failure from '@/assets/failure.png';
+import { openWin } from '@/data/config/window';
 import { deviceColorOptions } from '@/data/options/esl';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
-import type { MoreOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/_util/type';
 import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
-import { showTagForm, tagForm } from '../form/data';
-import { tagColumns, tagQuery } from './data';
+import TagForm from '../form/TagForm.vue';
+import { tagForm } from '../form/data';
+import { tagColumns, tagKeys, tagQuery } from './data';
 
 const bus = useEventBus('tagTable');
 const loading = ref(true);
 const page = pageStore();
 const tableData = ref<Tag[]>();
-const selectedRowKeys = ref<Key[]>([]);
 
 const loadTableData = async () => {
   loading.value = true;
@@ -122,7 +125,7 @@ onMounted(() => {
 });
 
 const onChange = (keys: Key[]) => {
-  selectedRowKeys.value = keys;
+  tagKeys.value = keys;
 };
 bus.on((data: any) => {
   tagQuery.value.mType = data.filedList;
@@ -132,8 +135,11 @@ bus.on((data: any) => {
 });
 
 const edit = (tag: Tag) => {
-  showTagForm.value = true;
   tagForm.value = tag;
+  openWin({
+    component: markRaw(TagForm),
+    title: 'Edit Tag',
+  });
 };
 </script>
 

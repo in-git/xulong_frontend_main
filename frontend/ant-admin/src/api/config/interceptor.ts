@@ -34,6 +34,7 @@ axios.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
     if (res.code === 500) {
+      message.warn(res.msg || 'System Error');
       throw new Error(res.msg || 'System Error');
     }
     if (res.code === 401) {

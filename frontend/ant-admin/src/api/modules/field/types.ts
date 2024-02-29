@@ -1,8 +1,7 @@
 export interface Field {
   fieldId: string;
-  fieldCode: string;
   fieldName: string;
-  fieldType: string;
+  fieldType: '1' | '0' | '2';
   status: '1' | '0';
   share: string;
   isDel: string;

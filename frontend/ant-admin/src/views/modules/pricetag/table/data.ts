@@ -1,5 +1,6 @@
 import type { IQuery } from '@/api/config/types';
 import type { TableColumnType } from 'ant-design-vue';
+import type { Key } from 'ant-design-vue/es/table/interface';
 
 export const tagColumns: Array<
   TableColumnType & {
@@ -76,6 +77,7 @@ export const tagColumns: Array<
 ];
 
 type Query = { mType: number[]; keyword: string; scope: 0 | 1 | 2 | 3 | number };
+
 export const tagQuery = ref<IQuery<Query>>({
   pageNum: 1,
   total: 0,
@@ -87,3 +89,4 @@ export const tagQuery = ref<IQuery<Query>>({
   scope: 3,
   pageSize: 20,
 });
+export const tagKeys = ref<Key[]>([]);

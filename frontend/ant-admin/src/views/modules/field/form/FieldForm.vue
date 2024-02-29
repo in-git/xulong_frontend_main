@@ -6,7 +6,7 @@
         <a-tag class="text-16">{{ fieldForm.fieldName }}</a-tag>
       </h1>
     </a-card>
-    <a-form :model="fieldForm" layout="vertical">
+    <a-form :model="fieldForm" layout="vertical" @finish="finish">
       <a-space direction="vertical" class="w-100">
         <a-card>
           <a-form-item label="Field name" name="fieldName">
@@ -36,17 +36,19 @@
 
         <a-card>
           <a-form-item label="Field type" name="fieldType">
-            <a-radio-group v-model:value="fieldForm.fieldType" button-style="solid">
-              <a-radio-button value="a">Hangzhou</a-radio-button>
-              <a-radio-button value="b">Shanghai</a-radio-button>
-              <a-radio-button value="c">Beijing</a-radio-button>
-              <a-radio-button value="d">Chengdu</a-radio-button>
-            </a-radio-group>
+            <a-radio-group
+              v-model:value="fieldForm.fieldType"
+              button-style="solid"
+              :options="filedOptions"
+            ></a-radio-group>
           </a-form-item>
         </a-card>
         <div class="text-center">
           <a-divider></a-divider>
-          <a-button type="primary" htmlType="submit">Save</a-button>
+          <a-button type="primary" htmlType="submit">
+            <template v-if="!fieldForm.fieldId">Save</template>
+            <template v-else>Update</template>
+          </a-button>
         </div>
       </a-space>
     </a-form>
@@ -54,7 +56,24 @@
 </template>
 
 <script setup lang="ts">
+import { createField, updateField } from '@/api/modules/field/field';
+import { closeWin } from '@/data/config/window';
+import { filedOptions } from '@/data/options/esl';
+import { message } from 'ant-design-vue';
+import { loadFieldData } from '../table/data';
 import { fieldForm, statusOptions } from './data';
+
+const finish = async () => {
+  if (!fieldForm.value.fieldId) {
+    const { data } = await createField(fieldForm.value);
+    message.success(data.msg);
+  } else {
+    const { data } = await updateField(fieldForm.value);
+    message.success(data.msg);
+  }
+  loadFieldData();
+  closeWin('fieldForm');
+};
 </script>
 
 <style lang="scss" scoped>

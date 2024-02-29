@@ -5,5 +5,6 @@ export const openFieldForm = () => {
   openWin({
     component: markRaw(FieldFormVue),
     title: 'Edit Field',
+    id: 'fieldForm',
   });
 };

@@ -2,7 +2,7 @@
   <div>
     <a-table
       :bordered="page.table.bordered"
-      :data-source="tableData"
+      :data-source="fieldData"
       :columns="
         findColumnByName('field')?.selected ||
         filedColumns.filter(e => {
@@ -12,20 +12,20 @@
         })
       "
       :scroll="{ y: page.$state.pagination.height }"
-      :loading="loading"
+      :loading="fieldLoading"
       :size="page.$state.table.size"
       :sticky="page.$state.table.sticky"
       @change="pageChange"
       :pagination="{
-        pageSize: filedQuery.pageSize,
-        total: filedQuery.total,
-        current: filedQuery.pageNum,
+        pageSize: fieldQuery.pageSize,
+        total: fieldQuery.total,
+        current: fieldQuery.pageNum,
         showLessItems: page.$state.pagination.showLessItems,
         showQuickJumper: page.$state.pagination.showQuickJumper,
         simple: page.$state.pagination.simple,
       }"
       :row-selection="{
-        selectedRowKeys: selectedRowKeys,
+        selectedRowKeys: filedKeys,
         onChange,
       }"
       rowKey="fieldId"
@@ -39,17 +39,15 @@
             </a>
             <template #overlay>
               <a-menu style="height: fit-content">
-                <a-menu-item>
-                  <a-button type="link" @click="edit(record as Field)">
-                    <EditOutlined />
-                    Edit
-                  </a-button>
+                <a-menu-item @click="edit(record as Field)">
+                  <EditOutlined />
+                  Edit
                 </a-menu-item>
-                <a-menu-item>
-                  <a-button danger type="link">
+                <a-menu-item @click="deleteSelected((record as Field).fieldId)">
+                  <div style="color: var(--red)">
                     <DeleteFilled />
                     Delete
-                  </a-button>
+                  </div>
                 </a-menu-item>
               </a-menu>
             </template>
@@ -63,17 +61,25 @@
             disabled
           ></a-switch>
         </template>
+        <template v-else-if="column.key === 'fieldType'">
+          <a-tag :color="colors[record.fieldType]">
+            {{ getLabel(record.fieldType, filedOptions) }}
+          </a-tag>
+        </template>
       </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { listField } from '@/api/modules/field/field';
+import { delField } from '@/api/modules/field/field';
 import type { Field } from '@/api/modules/field/types';
+import { filedOptions } from '@/data/options/esl';
+import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
 import { DeleteFilled, EditOutlined, EllipsisOutlined } from '@ant-design/icons-vue';
+import { message } from 'ant-design-vue';
 import type {
   FilterValue,
   Key,
@@ -82,42 +88,44 @@ import type {
 } from 'ant-design-vue/es/table/interface';
 import { fieldForm } from '../form/data';
 import { openFieldForm } from '../head/data';
-import { filedColumns, filedQuery } from './data';
+import {
+  fieldData,
+  fieldLoading,
+  fieldQuery,
+  filedColumns,
+  filedKeys,
+  loadFieldData,
+} from './data';
 
 const page = pageStore();
-const loading = ref(false);
-const selectedRowKeys = ref<Key[]>([]);
-const tableData = ref<Field[]>();
-const loadTableData = async () => {
-  loading.value = true;
-  const { data } = await listField(filedQuery.value);
-  tableData.value = data.rows;
-  loading.value = false;
-  filedQuery.value.total = data.total;
-};
-const onChange = (keys: Key[]) => {
-  selectedRowKeys.value = keys;
-};
 
+const colors = ['purple', 'yellow', 'red'];
+
+const onChange = (keys: Key[]) => {
+  filedKeys.value = keys;
+};
+const deleteSelected = async (key: string) => {
+  const { data } = await delField([key]);
+  message.success(data.msg);
+  loadFieldData();
+};
 const pageChange = (
   pagination: TablePaginationConfig,
   filters: Record<string, FilterValue>,
   sorter: SorterResult<Field> | SorterResult<Field>[],
 ) => {
-  console.log('--');
-
-  filedQuery.value.pageNum = pagination.current;
-  filedQuery.value.pageSize = pagination.pageSize;
+  fieldQuery.value.pageNum = pagination.current;
+  fieldQuery.value.pageSize = pagination.pageSize;
   if (sorter instanceof Array) {
     return;
   }
   if (sorter.columnKey) {
-    filedQuery.value.orderByColumn = `${sorter.columnKey}`;
+    fieldQuery.value.orderByColumn = `${sorter.columnKey}`;
   }
-  loadTableData();
+  loadFieldData();
 };
 onMounted(async () => {
-  loadTableData();
+  loadFieldData();
 });
 
 /* curd */
@@ -126,6 +134,10 @@ const edit = (item: Field) => {
   fieldForm.value = item;
   openFieldForm();
 };
+
+defineExpose({
+  loadFieldData,
+});
 </script>
 
 <style lang="scss" scoped></style>

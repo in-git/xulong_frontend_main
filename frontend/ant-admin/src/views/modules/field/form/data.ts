@@ -1,17 +1,16 @@
 import type { Field } from '@/api/modules/field/types';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons-vue';
 import type { SegmentedOption } from 'ant-design-vue/es/segmented/src/segmented';
-
-export const fieldForm = ref<Field>({
+const fieldObject: Field = {
   fieldId: '',
-  fieldCode: '',
   fieldName: '',
-  fieldType: '',
-  status: '1',
+  fieldType: '0',
+  status: '0',
   share: '',
   isDel: '',
   disable: false,
-});
+};
+export const fieldForm = ref<Field>(fieldObject);
 export const statusOptions: SegmentedOption[] = [
   {
     value: '0',
@@ -30,3 +29,8 @@ export const statusOptions: SegmentedOption[] = [
     },
   },
 ];
+export const resetFieldForm = () => {
+  fieldForm.value = {
+    ...fieldObject,
+  };
+};

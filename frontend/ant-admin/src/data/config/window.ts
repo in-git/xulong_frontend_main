@@ -21,13 +21,21 @@ export const openWin = (config: Window) => {
   });
   config.show = true;
   config.z = win.value.length;
-  config.id = nanoid();
+  if (!config.id) {
+    config.id = nanoid();
+  }
+
   if (!isExist) {
     win.value.push(config);
   } else {
     isExist.show = !isExist.show;
   }
 };
+
 export const clearWin = () => {
   win.value = [];
+};
+
+export const closeWin = (id: string) => {
+  win.value = win.value.filter(e => e.id !== id);
 };

@@ -1,20 +1,22 @@
 <template>
-  <a-card>
+  <a-card class="mb-12">
     <h4 class="text-bold text-16 mb-12">Filed list</h4>
     <a-flex justify="space-between" :align="'center'">
       <div class="flex gc-8">
-        <a-button type="primary" ghost @click="create">
+        <a-button type="primary" ghost @click="emit('create')">
           <PlusOutlined />
         </a-button>
-        <a-input-search :placeholder="placeholder" @search="search" allow-clear></a-input-search>
+        <a-input-search
+          v-model:value="searchText"
+          :placeholder="placeholder"
+          @search="emit('search')"
+          allow-clear
+        ></a-input-search>
+        <a-button type="link" @click="emit('reset')">
+          <ReloadOutlined />
+        </a-button>
       </div>
       <div class="flex gc-8">
-        <a-button type="link" @click="setting">
-          <template #icon>
-            <SettingFilled />
-          </template>
-          Setting
-        </a-button>
         <slot></slot>
       </div>
     </a-flex>
@@ -22,26 +24,40 @@
 </template>
 
 <script setup lang="ts">
-import { PlusOutlined, SettingFilled } from '@ant-design/icons-vue';
+import { PlusOutlined, ReloadOutlined } from '@ant-design/icons-vue';
 
-withDefaults(
+const searchText = ref<string>('');
+const props = withDefaults(
   defineProps<{
     placeholder?: string;
+    keyword: string;
   }>(),
   {
     placeholder: 'Please input keyword',
   },
 );
-const emit = defineEmits(['setting', 'search', 'create']);
-const setting = () => {
-  emit('setting');
-};
-const search = () => {
-  emit('search');
-};
-const create = () => {
-  emit('create');
-};
+const emit = defineEmits([
+  'setting',
+  'search',
+  'create',
+  'reset',
+  'update:keyword',
+  'change',
+  'clear',
+]);
+watch(
+  searchText,
+  () => {
+    if (searchText.value.length === 0) {
+      emit('clear');
+      return;
+    }
+    emit('update:keyword', searchText.value);
+  },
+  {
+    deep: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped></style>

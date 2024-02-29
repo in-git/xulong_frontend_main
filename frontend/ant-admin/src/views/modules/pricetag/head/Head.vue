@@ -143,7 +143,6 @@ const createTag = () => {
     title: 'Edit Tag',
   });
   resetTagFrom();
-  // showTagForm.value = true;
 };
 const refresh = () => {
   clear();
