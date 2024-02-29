@@ -1,6 +1,21 @@
 <template>
   <div>
-    <a-skeleton active v-if="!state" />
+    <div v-if="!state">
+      <a-space class="w-100" direction="vertical">
+        <div v-for="item in 2" :key="item" class="flex flex-col gr-8">
+          <a-skeleton active />
+
+          <a-skeleton-avatar active />
+
+          <a-skeleton-input active />
+
+          <div class="flex gc-12">
+            <a-skeleton-image v-for="item in 3" :key="item" />
+          </div>
+        </div>
+      </a-space>
+    </div>
+
     <div v-else>
       <h1>Info</h1>
       <div class="module mb-24">

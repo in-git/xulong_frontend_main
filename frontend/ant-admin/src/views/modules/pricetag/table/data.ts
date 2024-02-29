@@ -70,6 +70,7 @@ export const tagColumns: Array<
     fixed: 'right',
     align: 'center',
     key: 'optional',
+    width: 84,
     default: true,
   },
 ];

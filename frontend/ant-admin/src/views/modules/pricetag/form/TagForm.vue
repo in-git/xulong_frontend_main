@@ -13,11 +13,7 @@
                 <a-col :span="12">
                   <!-- Tag code -->
                   <a-form-item label="Tag Code" required>
-                    <a-input
-                      style="width: 300px"
-                      disabled
-                      v-model:value="tagForm.tagCode"
-                    ></a-input>
+                    <a-input style="width: 300px" v-model:value="tagForm.tagCode"></a-input>
                   </a-form-item>
 
                   <!-- Location -->
@@ -36,7 +32,7 @@
                     <a-card class="mt-12">
                       <a-descriptions v-if="!editResolution" layout="vertical">
                         <a-descriptions-item label="Inch">
-                          <a-tag>{{ tagForm.resolutionDesc }}</a-tag>
+                          <a-tag>{{ tagForm.resolutionDesc || 'Null' }}</a-tag>
                         </a-descriptions-item>
                         <a-descriptions-item label="Height">
                           <a-tag>{{ tagForm.resolutionHeight }}</a-tag>

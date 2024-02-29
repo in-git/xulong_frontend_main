@@ -6,7 +6,7 @@ export interface Tag {
   mac?: any;
   resolutionId: string;
   stationId?: any;
-  tagColor: string;
+  tagColor: '0' | '1' | '2';
   tagModel: string;
   bindMode: string;
   bindingTime?: string;

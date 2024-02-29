@@ -4,6 +4,9 @@
       <h4 class="text-bold text-16 mb-12">Tag list</h4>
       <a-flex justify="space-between" :align="'center'">
         <div>
+          <a-button type="primary" ghost class="mr-8" @click="createTag">
+            <PlusOutlined />
+          </a-button>
           <a-input-search
             @search="refresh"
             placeholder="Please input keyword"
@@ -95,6 +98,7 @@ import { scopeOptions } from '@/data/options/esl';
 import ColumnSetting from '@/views/components/column-setting/ColumnSetting.vue';
 import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import { useEventBus } from '@vueuse/core';
+import { resetTagFrom, showTagForm } from '../form/data';
 import { tagColumns } from '../table/data';
 import { conditionOptions, deviceList, exportList } from './data';
 
@@ -130,6 +134,11 @@ const search = () => {
     filedList: filedList.value,
   });
   popover.value = false;
+};
+
+const createTag = () => {
+  resetTagFrom();
+  showTagForm.value = true;
 };
 const refresh = () => {
   clear();

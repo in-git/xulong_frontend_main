@@ -1,10 +1,10 @@
 import type { Tag } from '@/api/modules/tag/types';
 
-export const tagForm = ref<Tag>({
+let tagObject: Tag = {
   tagId: '',
   tagCode: '',
   resolutionId: '',
-  tagColor: '',
+  tagColor: '1',
   tagModel: '',
   bindMode: '',
   status: '',
@@ -19,5 +19,11 @@ export const tagForm = ref<Tag>({
   resolutionHeight: 0,
   nlast: 0,
   goodsList: [],
-});
+};
+export const tagForm = ref<Tag>(tagObject);
 export const showTagForm = ref(false);
+export const resetTagFrom = () => {
+  tagForm.value = {
+    ...tagObject,
+  };
+};
