@@ -30,7 +30,7 @@
       }"
       rowKey="fieldId"
     >
-      <template #bodyCell="{ column, text, record }">
+      <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'optional'">
           <a-dropdown trigger="click">
             <a @click.prevent>

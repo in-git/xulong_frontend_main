@@ -1,4 +1,6 @@
 import type { IQuery } from '@/api/config/types';
+import { listPriceTag } from '@/api/modules/tag/tag';
+import type { Tag } from '@/api/modules/tag/types';
 import type { TableColumnType } from 'ant-design-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
 
@@ -76,17 +78,36 @@ export const tagColumns: Array<
   },
 ];
 
-type Query = { mType: number[]; keyword: string; scope: 0 | 1 | 2 | 3 | number };
+type Query = { mType: number[]; keyword: string; scope: '0' | '1' | '2' | '3' | string };
 
-export const tagQuery = ref<IQuery<Query>>({
+const queryObj: IQuery<Query> = {
   pageNum: 1,
   total: 0,
-  isAsc: 'asc',
+  isAsc: 'desc',
   // 4 represents location.
   mType: [0, 1, 2, 3, 4, 5],
   orderByColumn: 'tag_code',
   keyword: '',
-  scope: 3,
+  scope: '3',
   pageSize: 20,
+};
+export const tagQuery = ref<IQuery<Query>>({
+  ...queryObj,
 });
 export const tagKeys = ref<Key[]>([]);
+
+export const resetTagQuery = () => {
+  tagQuery.value = {
+    ...queryObj,
+  };
+};
+
+export const tagLoading = ref(true);
+export const tagData = ref<Tag[]>([]);
+export const loadTagData = async () => {
+  tagLoading.value = true;
+  const { data } = await listPriceTag(tagQuery.value);
+  tagData.value = data.rows;
+  tagQuery.value.total = data.total;
+  tagLoading.value = false;
+};

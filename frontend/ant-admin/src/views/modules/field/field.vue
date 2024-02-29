@@ -16,7 +16,4 @@ onUnmounted(() => {
 });
 </script>
 
-<style lang="scss" scoped>
-.field {
-}
-</style>
+<style lang="scss" scoped></style>

@@ -2,7 +2,7 @@
   <div>
     <a-table
       :bordered="page.table.bordered"
-      :data-source="tableData"
+      :data-source="tagData"
       :columns="
         findColumnByName('tag')?.selected ||
         tagColumns.filter(e => {
@@ -12,7 +12,7 @@
         })
       "
       :scroll="{ x: '100%', y: page.$state.pagination.height }"
-      :loading="loading"
+      :loading="tagLoading"
       :size="page.$state.table.size"
       :sticky="page.$state.table.sticky"
       @change="pageChange"
@@ -74,7 +74,6 @@
 </template>
 
 <script setup lang="ts">
-import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
 import failure from '@/assets/failure.png';
 import { openWin } from '@/data/config/window';
@@ -82,26 +81,14 @@ import { deviceColorOptions } from '@/data/options/esl';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
-import { useEventBus } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/_util/type';
 import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import TagForm from '../form/TagForm.vue';
 import { tagForm } from '../form/data';
-import { tagColumns, tagKeys, tagQuery } from './data';
+import { loadTagData, tagColumns, tagData, tagKeys, tagLoading, tagQuery } from './data';
 
-const bus = useEventBus('tagTable');
-const loading = ref(true);
 const page = pageStore();
-const tableData = ref<Tag[]>();
-
-const loadTableData = async () => {
-  loading.value = true;
-  const { data } = await listPriceTag(tagQuery.value);
-  tableData.value = data.rows;
-  tagQuery.value.total = data.total;
-  loading.value = false;
-};
 
 const pageChange = (
   pagination: TablePaginationConfig,
@@ -117,22 +104,16 @@ const pageChange = (
     tagQuery.value.orderByColumn = `${sorter.columnKey}`;
   }
   tagQuery.value.isAsc = sorter.order?.includes('asc') ? 'asc' : 'desc';
-  loadTableData();
+  loadTagData();
 };
 
 onMounted(() => {
-  loadTableData();
+  loadTagData();
 });
 
 const onChange = (keys: Key[]) => {
   tagKeys.value = keys;
 };
-bus.on((data: any) => {
-  tagQuery.value.mType = data.filedList;
-  tagQuery.value.scope = Number(data.scoped);
-  tagQuery.value.keyword = data.keyword;
-  loadTableData();
-});
 
 const edit = (tag: Tag) => {
   tagForm.value = tag;
