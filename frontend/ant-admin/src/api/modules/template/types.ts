@@ -5,7 +5,7 @@ export interface Template {
   templateColor: string;
   templateData?: any;
   imgSrc: string;
-  share: string;
+  share: '0' | '1';
   major: string;
   split: string;
   alias: string;

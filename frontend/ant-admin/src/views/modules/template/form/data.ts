@@ -8,7 +8,7 @@ export const templateObj: Template = {
   resolutionId: '',
   templateColor: '',
   imgSrc: '',
-  share: '',
+  share: '0',
   major: '',
   split: '',
   alias: '',

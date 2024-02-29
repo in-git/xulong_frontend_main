@@ -31,6 +31,7 @@ export const delTemplates = async () => {
   message.success(data.msg);
   loadTemplateData();
 };
+
 export const templateColumns: DefaultColumn = [
   {
     title: 'id',

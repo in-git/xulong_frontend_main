@@ -2,7 +2,9 @@ import type { IQuery } from '@/api/config/types';
 import { listPriceTag } from '@/api/modules/tag/tag';
 import type { Tag } from '@/api/modules/tag/types';
 import type { DefaultColumn } from '@/types/management';
+import { EditOutlined, HistoryOutlined, SendOutlined } from '@ant-design/icons-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
+import { openTagForm, tagForm } from '../form/data';
 
 export const tagColumns: DefaultColumn = [
   {
@@ -20,11 +22,6 @@ export const tagColumns: DefaultColumn = [
   },
   { title: '商品', dataIndex: 'goodsName', key: 'goodsName', default: true },
   { title: '店名', dataIndex: 'storeName', key: 'storeName', default: true },
-  // {
-  //   title: '价签状态',
-  //   dataIndex: 'status',
-  //   key: 'status',
-  // },
   {
     title: '价签尺寸',
     dataIndex: 'resolutionDesc',
@@ -106,3 +103,24 @@ export const loadTagData = async () => {
   tagQuery.value.total = data.total;
   tagLoading.value = false;
 };
+
+export const tagMenus = [
+  {
+    title: 'Send',
+    icon: markRaw(SendOutlined),
+    action(tag: Tag) {},
+  },
+  {
+    title: 'Edit',
+    icon: markRaw(EditOutlined),
+    action(tag: Tag) {
+      tagForm.value = tag;
+      openTagForm();
+    },
+  },
+  {
+    title: 'record',
+    icon: markRaw(HistoryOutlined),
+    action(tag: Tag) {},
+  },
+];

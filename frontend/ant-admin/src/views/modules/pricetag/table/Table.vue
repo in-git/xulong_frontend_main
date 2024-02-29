@@ -41,9 +41,16 @@
             </a>
             <template #overlay>
               <a-menu>
-                <a-menu-item>下发</a-menu-item>
-                <a-menu-item>记录</a-menu-item>
-                <a-menu-item @click="edit(record as Tag)" key="edit">编辑</a-menu-item>
+                <a-menu-item
+                  v-for="(item, key) in tagMenus"
+                  :key="key"
+                  @click="item.action(record as Tag)"
+                >
+                  <template #icon>
+                    <component :is="item.icon"></component>
+                  </template>
+                  {{ item.title }}
+                </a-menu-item>
               </a-menu>
             </template>
           </a-dropdown>
@@ -87,7 +94,7 @@ import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import TagForm from '../form/TagForm.vue';
 import { tagForm } from '../form/data';
-import { loadTagData, tagColumns, tagData, tagKeys, tagLoading, tagQuery } from './data';
+import { loadTagData, tagColumns, tagData, tagKeys, tagLoading, tagMenus, tagQuery } from './data';
 
 const page = pageStore();
 

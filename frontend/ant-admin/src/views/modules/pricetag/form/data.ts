@@ -1,4 +1,6 @@
 import type { Tag } from '@/api/modules/tag/types';
+import { openWin } from '@/data/config/window';
+import TagFormVue from './TagForm.vue';
 
 let tagObject: Tag = {
   tagId: '',
@@ -21,9 +23,14 @@ let tagObject: Tag = {
   goodsList: [],
 };
 export const tagForm = ref<Tag>(tagObject);
-export const showTagForm = ref(false);
 export const resetTagFrom = () => {
   tagForm.value = {
     ...tagObject,
   };
+};
+export const openTagForm = () => {
+  openWin({
+    component: markRaw(TagFormVue),
+    title: 'Edit Tag',
+  });
 };

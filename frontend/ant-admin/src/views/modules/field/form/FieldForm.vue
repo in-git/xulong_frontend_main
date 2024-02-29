@@ -1,5 +1,5 @@
 <template>
-  <div class="field-form p-12">
+  <div class="system-form">
     <a-card>
       <h1 class="text-bold text-24">
         Edit
@@ -77,9 +77,7 @@ const finish = async () => {
 </script>
 
 <style lang="scss" scoped>
-.field-form {
-  height: 100%;
-  background: #f5f2f3;
-  overflow-y: auto;
+::v-deep(.ant-form-item) {
+  margin-bottom: 0;
 }
 </style>

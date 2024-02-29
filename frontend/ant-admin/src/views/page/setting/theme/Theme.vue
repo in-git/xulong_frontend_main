@@ -25,7 +25,11 @@
           </ul>
         </div>
       </a-card>
-      <Size title="Component size" @change="value => (store.$state.size = value)"></Size>
+      <Size
+        v-model="store.$state.size"
+        title="Component size"
+        @change="value => (store.$state.size = value)"
+      ></Size>
 
       <a-card>
         <a-flex class="w-100" justify="space-between">

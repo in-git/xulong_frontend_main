@@ -27,8 +27,9 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   title: string;
+  modelValue: 'small' | 'middle' | 'large' | undefined;
 }>();
 const size = ref(0);
 const emit = defineEmits(['change']);
@@ -42,6 +43,17 @@ const change = (value: [number, number] | number) => {
     emit('change', sizeOptions[value]);
   }
 };
+
+watch(
+  props,
+  () => {
+    size.value = sizeOptions.indexOf(props.modelValue || 'small');
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped></style>

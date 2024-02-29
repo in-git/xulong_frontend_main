@@ -9,7 +9,7 @@
         </a-flex>
       </a-card>
 
-      <Size title="Table size" @change="setSize"></Size>
+      <Size title="Table size" v-model="page.$state.table.size" @change="setSize"></Size>
 
       <a-card>
         <a-flex justify="space-between" :align="'center'">
