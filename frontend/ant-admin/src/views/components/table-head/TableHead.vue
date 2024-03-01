@@ -18,7 +18,7 @@
           <a-button @click="emit('reload')">
             <ReloadOutlined />
           </a-button>
-          <a-button @click="emit('reset')" danger>Reset</a-button>
+          <a-button @click="reset" danger>Reset</a-button>
         </div>
       </slot>
 
@@ -54,6 +54,11 @@ const emit = defineEmits([
   'confirm',
   'reload',
 ]);
+
+const reset = () => {
+  searchText.value = '';
+  emit('reset');
+};
 watch(
   searchText,
   () => {

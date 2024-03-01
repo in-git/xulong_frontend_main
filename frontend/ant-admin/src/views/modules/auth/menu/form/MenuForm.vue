@@ -55,7 +55,14 @@
                 </a-form-item>
                 <a-divider></a-divider>
                 <a-form-item label="Icon">
-                  <div></div>
+                  <div class="flex justify-right">
+                    <a-popover trigger="click">
+                      <HomeFilled></HomeFilled>
+                      <template #content>
+                        <IconSelector></IconSelector>
+                      </template>
+                    </a-popover>
+                  </div>
                 </a-form-item>
               </a-card>
             </a-flex>
@@ -87,6 +94,8 @@
 <script setup lang="ts">
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
+import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
+import type { HomeFilled } from '@ant-design/icons-vue';
 import { menuQuery, menuRawData } from '../table/data';
 import { menuForm, menuTypeOptions } from './data';
 

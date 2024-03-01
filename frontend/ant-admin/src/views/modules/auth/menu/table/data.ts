@@ -1,6 +1,7 @@
 import type { IQuery } from '@/api/config/types';
 import { listMenu } from '@/api/modules/ink/menu/menu';
 import type { SystemMenu } from '@/api/modules/ink/menu/types';
+import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import { buildTree } from '@/utils/data/tree';
 import { useCloned } from '@vueuse/core';
@@ -8,19 +9,25 @@ import { showMenuForm } from '../form/data';
 
 export const menuData = ref<SystemMenu[]>([]);
 export const menuRawData = ref<SystemMenu[]>([]);
-export const menuQuery = ref<IQuery>({
+
+type MenuQuery = {
+  menuName: string;
+};
+export const menuQuery = ref<IQuery<MenuQuery>>({
   pageNum: 1,
   total: 0,
   isAsc: 'desc',
   pageSize: 30,
+  menuName: '',
 });
 export const loadMenuData = async () => {
-  const { data } = await listMenu();
+  tableLoading.value = true;
+  const { data } = await listMenu(menuQuery.value);
   menuRawData.value = data.data;
   menuData.value = buildTree(useCloned(data.data).cloned.value);
   menuQuery.value.total = data.data.length;
+  tableLoading.value = false;
 };
-
 export const editMenu = (item: SystemMenu) => {
   showMenuForm();
 };
