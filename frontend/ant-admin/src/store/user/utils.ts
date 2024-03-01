@@ -1,4 +1,5 @@
 import useUserStore from '.';
+import type { Account } from './types';
 
 /* 记住密码 */
 export const rememberAccount = (account: Account) => {

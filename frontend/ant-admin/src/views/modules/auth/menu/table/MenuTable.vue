@@ -1,0 +1,116 @@
+<template>
+  <div>
+    <a-table
+      :bordered="page.table.bordered"
+      :data-source="menuData"
+      :columns="columns"
+      :custom-row="customRow"
+      :scroll="{ y: page.$state.pagination.height }"
+      :loading="tableLoading"
+      :size="page.$state.table.size"
+      :sticky="page.$state.table.sticky"
+      @change="pageChange"
+      :pagination="{
+        pageSize: menuQuery.pageSize,
+        total: menuQuery.total,
+        current: menuQuery.pageNum,
+        showLessItems: page.$state.pagination.showLessItems,
+        showQuickJumper: page.$state.pagination.showQuickJumper,
+        simple: page.$state.pagination.simple,
+      }"
+      :row-selection="{
+        selectedRowKeys: tableKeys,
+        onChange,
+      }"
+      rowKey="menuId"
+    >
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'optional'">
+          <div class="flex gc-4 justify-center">
+            <a-dropdown-button trigger="click">
+              <a-button type="link" @click="editMenu(record as SystemMenu)">
+                <EditOutlined />
+              </a-button>
+              <template #overlay>
+                <a-menu style="height: fit-content">
+                  <a-menu-item>Delete Menu</a-menu-item>
+                </a-menu>
+              </template>
+            </a-dropdown-button>
+          </div>
+        </template>
+      </template>
+    </a-table>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { SystemMenu } from '@/api/modules/ink/menu/types';
+import { tableKeys, tableLoading } from '@/data/table/config';
+import { findColumnByName } from '@/store/columns/utils';
+import { pageStore } from '@/store/page/utils';
+import type { EditOutlined } from '@ant-design/icons-vue';
+import type {
+  FilterValue,
+  Key,
+  SorterResult,
+  TablePaginationConfig,
+} from 'ant-design-vue/es/table/interface';
+import { editMenu, loadMenuData, menuColumns, menuData, menuQuery } from './data';
+const page = pageStore();
+
+const onChange = (keys: Key[]) => {
+  tableKeys.value = keys;
+};
+
+const columns =
+  findColumnByName('field')?.selected ||
+  menuColumns.filter(e => {
+    e.align = 'center';
+    e.ellipsis = true;
+    e.key = `${e.dataIndex}`;
+    return e.default;
+  });
+
+const pageChange = (
+  pagination: TablePaginationConfig,
+  filters: Record<string, FilterValue>,
+  sorter: SorterResult<any> | SorterResult<any>[],
+) => {
+  menuQuery.value.pageNum = pagination.current;
+  menuQuery.value.pageSize = pagination.pageSize;
+  if (sorter instanceof Array) {
+    return;
+  }
+  if (sorter.columnKey) {
+    menuQuery.value.orderByColumn = `${sorter.columnKey}`;
+  }
+  loadMenuData();
+};
+
+onMounted(async () => {
+  loadMenuData();
+});
+
+const customRow = (record: any) => {
+  return {
+    onClick: () => {
+      if (tableKeys.value.includes(record.id)) {
+        tableKeys.value = tableKeys.value.filter(e => e !== record.id);
+      } else {
+        tableKeys.value.push(record.id);
+      }
+    },
+    ondblclick() {
+      /* Edit form */
+    },
+  };
+};
+
+defineExpose({
+  loadMenuData,
+});
+</script>
+
+<style lang="scss" scoped></style>
+@/api/modules/ink/field/types

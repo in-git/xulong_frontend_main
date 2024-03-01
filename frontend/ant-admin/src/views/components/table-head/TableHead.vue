@@ -15,6 +15,9 @@
             allow-clear
           ></a-input-search>
 
+          <a-button @click="emit('reload')">
+            <ReloadOutlined />
+          </a-button>
           <a-button @click="emit('reset')" danger>Reset</a-button>
         </div>
       </slot>
@@ -49,6 +52,7 @@ const emit = defineEmits([
   'change',
   'clear',
   'confirm',
+  'reload',
 ]);
 watch(
   searchText,

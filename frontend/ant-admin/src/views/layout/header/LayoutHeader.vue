@@ -1,10 +1,6 @@
 <template>
-  <div class="flex justify-between align-center h-100">
+  <div class="core-head h-100 px-12">
     <a-flex :gap="8" :align="'center'">
-      <Icon @click="collapsed = !collapsed">
-        <MenuUnfoldOutlined v-if="collapsed" />
-        <MenuFoldOutlined v-else />
-      </Icon>
       <a-breadcrumb>
         <a-breadcrumb-item>Home</a-breadcrumb-item>
         <a-breadcrumb-item><a>Application Center</a></a-breadcrumb-item>
@@ -35,8 +31,7 @@
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
 import PageSetting from '@/views/page/setting/PageSetting.vue';
-import { MenuFoldOutlined, MenuUnfoldOutlined, SettingFilled } from '@ant-design/icons-vue';
-import { collapsed } from '../layout';
+import { SettingFilled } from '@ant-design/icons-vue';
 import UserCenter from './user-center/UserCenter.vue';
 const showUserCenter = ref(false);
 
@@ -49,4 +44,8 @@ const showPageSetting = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.core-head {
+  border-bottom: 1px solid #eee;
+}
+</style>

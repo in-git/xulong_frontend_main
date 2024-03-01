@@ -1,9 +1,7 @@
-import router from '@/router';
 import { getToken } from '@/store/user/utils';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
-import { logout } from './utils';
 
 if (import.meta.env.VITE_BASEURL) {
   axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
@@ -38,10 +36,10 @@ axios.interceptors.response.use(
       throw new Error(res.msg || 'System Error');
     }
     if (res.code === 401) {
-      router.push({
-        name: 'login',
-      });
-      logout();
+      // router.push({
+      //   name: 'login',
+      // });
+      // logout();
       message.warn(res.msg || 'Permission Denied');
     }
     return response;

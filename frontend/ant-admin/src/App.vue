@@ -37,7 +37,6 @@ import Draggable from '@/components/draggable/Draggable.vue';
 import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
-
 import axios from 'axios';
 import { pageStore } from './store/page/utils';
 
@@ -57,10 +56,14 @@ const setAxiosConfig = () => {
   axios.defaults.timeout = page.$state.timeout;
   axios.defaults.baseURL = page.$state.baseUrl;
 };
-setAxiosConfig();
+
 const close = (id?: string) => {
   win.value = win.value.filter(e => e.id !== id);
 };
+
+onMounted(async () => {
+  setAxiosConfig(); /* Load dynamic vue components for router */
+});
 </script>
 
 <style lang="scss" scoped>
