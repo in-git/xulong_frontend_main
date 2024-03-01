@@ -20,7 +20,7 @@
       </a-layout-header>
 
       <a-layout-content>
-        <div class="flex gc-12 h-100">
+        <div class="flex gc-4 h-100">
           <a-menu
             v-model:selectedKeys="selectedKeys"
             mode="inline"
@@ -29,6 +29,7 @@
             style="width: 160px"
           ></a-menu>
           <div class="flex-1">
+            <TabsVue></TabsVue>
             <RouterView></RouterView>
           </div>
         </div>
@@ -43,8 +44,17 @@ import { useCloned } from '@vueuse/core';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
+import TabsVue from './tabs/Tabs.vue';
 
-import { collapsed, convert, findMenu, getUserRouters, rawMenu, type Menu } from './layout';
+import {
+  collapsed,
+  convert,
+  findMenu,
+  getUserRouters,
+  rawMenu,
+  routerInfo,
+  type Menu,
+} from './layout';
 
 const page = pageStore();
 const uRouter = useRouter();
@@ -58,9 +68,9 @@ const menuList = ref<Menu[]>([]);
 /* Goto the router */
 const select = (data: SelectInfo) => {
   // const path = data.item.path.toLocaleLowerCase();
+  console.log(data);
 
   const name = data.item.path.split('/').join('-');
-  console.log(uRouter.hasRoute(name), name);
 
   if (uRouter.hasRoute(name)) {
     router.push({
@@ -70,6 +80,8 @@ const select = (data: SelectInfo) => {
 };
 
 const selectMenu = (e: SelectInfo) => {
+  routerInfo.value.title = e.item.title?.toString() || '';
+  routerInfo.value.path = e.item.path || '';
   const subMenus = findMenu(rawMenu.value, e.key);
   if (subMenus) {
     menuList.value = convert(subMenus.children);
@@ -79,10 +91,7 @@ const selectMenu = (e: SelectInfo) => {
 const loadMenus = async () => {
   const menuData = useCloned(rawMenu.value).cloned.value[0].children;
   menuList.value = convert(menuData);
-
   parentMenuKey.value = [rawMenu.value[0].id];
-  console.log(rawMenu.value);
-
   parentMenu.value = rawMenu.value.map(e => {
     if (e.hidden) {
       return false;
@@ -108,7 +117,6 @@ const loadMenus = async () => {
       };
     }
   });
-  console.log(parentMenu.value);
 };
 onMounted(async () => {
   if (rawMenu.value.length === 0) {

@@ -3,7 +3,9 @@
     <a-flex :gap="8" :align="'center'">
       <a-breadcrumb>
         <a-breadcrumb-item>Home</a-breadcrumb-item>
-        <a-breadcrumb-item><a>Application Center</a></a-breadcrumb-item>
+        <a-breadcrumb-item>
+          <a>{{ routerInfo.title }}</a>
+        </a-breadcrumb-item>
       </a-breadcrumb>
     </a-flex>
     <div class="flex gc-4">
@@ -32,6 +34,7 @@ import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
 import PageSetting from '@/views/page/setting/PageSetting.vue';
 import { SettingFilled } from '@ant-design/icons-vue';
+import { routerInfo } from '../layout';
 import UserCenter from './user-center/UserCenter.vue';
 const showUserCenter = ref(false);
 

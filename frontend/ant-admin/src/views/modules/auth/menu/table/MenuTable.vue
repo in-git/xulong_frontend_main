@@ -39,6 +39,13 @@
             </a-dropdown-button>
           </div>
         </template>
+        <template v-if="column.key === 'menuType'">
+          <a-tag>
+            <span v-if="record.menuType === 'C'">Button</span>
+            <span v-else-if="record.menuType === 'M'">Menu</span>
+            <span v-else-if="record.menuType === 'F'">Website</span>
+          </a-tag>
+        </template>
       </template>
     </a-table>
   </div>
@@ -113,4 +120,3 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/field/types

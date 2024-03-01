@@ -25,7 +25,7 @@ export const loadMenuData = async () => {
   const { data } = await listMenu(menuQuery.value);
   menuRawData.value = data.data;
   menuData.value = buildTree(useCloned(data.data).cloned.value);
-  menuQuery.value.total = data.data.length;
+  menuQuery.value.total = menuData.value.length;
   tableLoading.value = false;
 };
 export const editMenu = (item: SystemMenu) => {

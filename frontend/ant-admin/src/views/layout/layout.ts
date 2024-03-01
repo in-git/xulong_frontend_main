@@ -65,3 +65,7 @@ export const findMenu = (tree: UserRouters[], id: string | number): undefined | 
   });
   return target;
 };
+export const routerInfo = ref({
+  title: '',
+  path: '',
+});
