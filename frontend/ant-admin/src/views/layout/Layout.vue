@@ -25,7 +25,7 @@
   </a-layout>
 </template>
 <script setup lang="ts">
-import { getRouters } from '@/api/modules/menu/menu';
+import { getRouters } from '@/api/modules/ink-screen/menu/menu';
 import type { UserRouters } from '@/api/modules/menu/types';
 // import * as Icons from '@ant-design/icons-vue';
 import router from '@/router';

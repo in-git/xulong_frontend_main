@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { logout } from '@/api/config/utils';
-import { userProfile } from '@/api/modules/user/user';
+import { userProfile } from '@/api/modules/auth/user/user';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
 import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';

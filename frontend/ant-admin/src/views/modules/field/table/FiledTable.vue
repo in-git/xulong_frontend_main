@@ -11,6 +11,7 @@
           return e.default;
         })
       "
+      :custom-row="customRow"
       :scroll="{ y: page.$state.pagination.height }"
       :loading="fieldLoading"
       :size="page.$state.table.size"
@@ -72,8 +73,8 @@
 </template>
 
 <script setup lang="ts">
-import { delField } from '@/api/modules/field/field';
-import type { Field } from '@/api/modules/field/types';
+import { delField } from '@/api/modules/ink-screen/field/field';
+import type { Field } from '@/api/modules/ink-screen/field/types';
 import { filedOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
@@ -127,6 +128,21 @@ const pageChange = (
 onMounted(async () => {
   loadFieldData();
 });
+
+const customRow = (record: Field) => {
+  return {
+    onClick: () => {
+      if (filedKeys.value.includes(record.fieldId)) {
+        filedKeys.value = filedKeys.value.filter(e => e !== record.fieldId);
+      } else {
+        filedKeys.value.push(record.fieldId);
+      }
+    },
+    ondblclick() {
+      /* Edit form */
+    },
+  };
+};
 
 /* curd */
 

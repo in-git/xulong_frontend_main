@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { createField, updateField } from '@/api/modules/field/field';
+import { createField, updateField } from '@/api/modules/ink-screen/field/field';
 import { closeWin } from '@/data/config/window';
 import { filedOptions } from '@/data/options/management';
 import { message } from 'ant-design-vue';

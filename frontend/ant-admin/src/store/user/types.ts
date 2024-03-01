@@ -1,3 +1,9 @@
+export interface Account {
+  username: string;
+  password: string;
+  remember: boolean;
+}
+
 export interface LoginHistory {
   /* 登陆页面历史账号列表 */
   accountHistory: Account[];

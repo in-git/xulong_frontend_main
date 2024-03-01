@@ -103,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { queryStation, type Station } from '@/api/modules/station/station';
+import { queryStation, type Station } from '@/api/modules/ink-screen/station/station';
 import stationPng from '@/assets/station.png';
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
 import type { EditFilled, SaveOutlined } from '@ant-design/icons-vue';

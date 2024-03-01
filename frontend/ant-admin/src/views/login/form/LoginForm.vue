@@ -86,7 +86,8 @@
 </template>
 
 <script setup lang="ts">
-import { login } from '@/api/modules/user/user';
+import { login } from '@/api/modules/auth/user/user';
+import type { Account } from '@/store/user/types';
 import { getToken, loginHistory, rememberAccount, setToken } from '@/store/user/utils';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';

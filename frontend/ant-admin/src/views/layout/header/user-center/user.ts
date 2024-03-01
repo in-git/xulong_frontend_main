@@ -1,4 +1,4 @@
-import type { UserInfo, UserProfile } from '@/api/modules/user/types';
+import type { UserInfo, UserProfile } from '@/api/modules/auth/user/types';
 
 export const userInfo = ref<UserInfo>();
 export const userModel = ref<Partial<UserProfile>>({

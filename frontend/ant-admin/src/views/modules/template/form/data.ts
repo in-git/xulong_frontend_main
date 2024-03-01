@@ -1,4 +1,4 @@
-import type { Template } from '@/api/modules/template/types';
+import type { Template } from '@/api/modules/ink-screen/template/types';
 import { openWin } from '@/data/config/window';
 import TemplateFormVue from './TemplateForm.vue';
 

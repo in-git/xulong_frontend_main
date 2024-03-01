@@ -1,6 +1,6 @@
 <template>
   <div>
-    <TableHead>
+    <TableHead title="Template List">
       <template #search>
         <a-flex :gap="8" justify="space-between" :align="'center'">
           <div class="flex gc-4 align-center">

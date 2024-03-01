@@ -87,7 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import { updatePassword, updateProfile } from '@/api/modules/user/user';
+import { updatePassword, updateProfile } from '@/api/modules/auth/user/user';
 import { CheckOutlined, LockFilled } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import { security, userInfo, userModel } from './user';

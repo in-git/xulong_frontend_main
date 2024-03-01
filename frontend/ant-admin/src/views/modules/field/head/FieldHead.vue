@@ -1,6 +1,7 @@
 <template>
   <div>
     <TableHead
+      title="Field List"
       @create="create"
       v-bind="$attrs"
       @reset="reset"
@@ -24,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { delField } from '@/api/modules/field/field';
+import { delField } from '@/api/modules/ink-screen/field/field';
 import TableHead from '@/views/components/table-head/TableHead.vue';
 import { message } from 'ant-design-vue';
 import { resetFieldForm } from '../form/data';

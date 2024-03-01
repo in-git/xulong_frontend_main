@@ -1,6 +1,6 @@
 import type { IQuery } from '@/api/config/types';
-import { listPriceTag } from '@/api/modules/tag/tag';
-import type { Tag } from '@/api/modules/tag/types';
+import { listPriceTag } from '@/api/modules/ink-screen/tag/tag';
+import type { Tag } from '@/api/modules/ink-screen/tag/types';
 import type { DefaultColumn } from '@/types/management';
 import { EditOutlined, HistoryOutlined, SendOutlined } from '@ant-design/icons-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
@@ -18,7 +18,7 @@ export const tagColumns: DefaultColumn = [
     title: '价签编码',
     dataIndex: 'tagCode',
     key: 'tagCode',
-    width: 120,
+    width: 180,
     default: true,
   },
   { title: '商品', dataIndex: 'goodsName', key: 'goodsName', default: true },

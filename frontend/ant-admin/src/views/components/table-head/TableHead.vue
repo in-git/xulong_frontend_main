@@ -1,6 +1,6 @@
 <template>
   <a-card class="mb-12">
-    <h4 class="text-bold text-16 mb-12">Filed list</h4>
+    <h4 class="text-bold text-16 mb-12">{{ title }}</h4>
     <a-flex justify="space-between" :align="'center'">
       <slot name="search">
         <div class="flex gc-8 align-center">
@@ -34,6 +34,7 @@ const props = withDefaults(
   defineProps<{
     placeholder?: string;
     keyword?: string | number;
+    title: string;
   }>(),
   {
     placeholder: 'Please input keyword',

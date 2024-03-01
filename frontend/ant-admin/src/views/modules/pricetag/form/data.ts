@@ -1,4 +1,4 @@
-import type { Tag } from '@/api/modules/tag/types';
+import type { Tag } from '@/api/modules/ink-screen/tag/types';
 import { openWin } from '@/data/config/window';
 import TagFormVue from './TagForm.vue';
 

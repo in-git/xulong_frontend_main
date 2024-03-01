@@ -1,3 +1,5 @@
+import type { Resolution } from '../resolution/types';
+
 export interface Template {
   templateId: string;
   templateName: string;
@@ -26,19 +28,6 @@ export interface Template {
 interface TemplateList {
   param: string;
   template: string;
-}
-
-interface Resolution {
-  resolutionId: string;
-  width: number;
-  height: number;
-  code: string;
-  color: string;
-  description: string;
-  dpi: number;
-  mode: string;
-  scale: number;
-  toRotate: number;
 }
 
 interface GoodsList {

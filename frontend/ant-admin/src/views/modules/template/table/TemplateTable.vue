@@ -69,7 +69,7 @@
           <a-tag v-if="record.share === '0'" class="text-bold" color="green">主</a-tag>
           <a-tag v-else class="text-999">副</a-tag>
         </template>
-        <template v-else-if="column.key === 'templateId'">
+        <!-- <template v-else-if="column.key === 'templateId'">
           <a-typography-paragraph
             copyable
             ellipsis
@@ -82,7 +82,7 @@
             ellipsis
             :content="record.templateName"
           ></a-typography-paragraph>
-        </template>
+        </template> -->
       </template>
     </a-table>
   </div>
@@ -103,8 +103,6 @@ import type {
   SorterResult,
   TablePaginationConfig,
 } from 'ant-design-vue/es/table/interface';
-import { openFieldForm } from '../../field/head/data';
-import { templateForm } from '../form/data';
 import {
   loadTemplateData,
   templateColumns,
@@ -141,10 +139,6 @@ const pageChange = (
 onMounted(async () => {
   loadTemplateData();
 });
-const edit = (item: Template) => {
-  templateForm.value = item;
-  openFieldForm();
-};
 
 const customRow = (record: Template) => {
   return {
@@ -173,3 +167,4 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped></style>
+@/api/modules/ink-screen/field/types @/api/modules/ink-screen/template/types

@@ -1,4 +1,4 @@
-import type { Field } from '@/api/modules/field/types';
+import type { Field } from '@/api/modules/ink-screen/field/types';
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons-vue';
 import type { SegmentedOption } from 'ant-design-vue/es/segmented/src/segmented';
 const fieldObject: Field = {

@@ -1,4 +1,5 @@
 import type { Feedback } from '@/api/config/types';
+import type { Account } from '@/store/user/types';
 import axios from 'axios';
 import type { Login, UserInfo, UserProfile } from './types';
 

@@ -1,6 +1,6 @@
 import type { IQuery } from '@/api/config/types';
-import { delTemplate, listTemplate } from '@/api/modules/template/template';
-import type { Template } from '@/api/modules/template/types';
+import { delTemplate, listTemplate } from '@/api/modules/ink-screen/template/template';
+import type { Template } from '@/api/modules/ink-screen/template/types';
 import type { DefaultColumn, Scope } from '@/types/management';
 import { CopyFilled, DeleteOutlined, EditFilled } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';

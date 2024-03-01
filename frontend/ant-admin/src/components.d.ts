@@ -80,6 +80,7 @@ declare module 'vue' {
     MoreOutlined: typeof import('@ant-design/icons-vue')['MoreOutlined']
     PieChartOutlined: typeof import('@ant-design/icons-vue')['PieChartOutlined']
     PlusOutlined: typeof import('@ant-design/icons-vue')['PlusOutlined']
+    ReloadOutlined: typeof import('@ant-design/icons-vue')['ReloadOutlined']
     RetweetOutlined: typeof import('@ant-design/icons-vue')['RetweetOutlined']
     RightOutlined: typeof import('@ant-design/icons-vue')['RightOutlined']
     RouterLink: typeof import('vue-router')['RouterLink']

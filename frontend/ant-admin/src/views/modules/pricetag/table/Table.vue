@@ -64,13 +64,13 @@
         <template v-if="column.key === 'soc'">
           <a-progress :percent="record.soc" size="small" :steps="20" />
         </template>
-        <template v-if="column.key === 'tagCode'">
+        <!-- <template v-if="column.key === 'tagCode'">
           <a-typography-paragraph
             copyable
             ellipsis
             :content="record.tagCode"
           ></a-typography-paragraph>
-        </template>
+        </template> -->
         <template v-if="column.key === 'rssi'">
           <a-progress :percent="record.rssi" size="small" :steps="20" />
         </template>
@@ -143,3 +143,4 @@ const edit = (tag: Tag) => {
 </script>
 
 <style lang="scss" scoped></style>
+@/api/modules/ink-screen/tag/types

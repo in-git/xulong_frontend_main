@@ -1,15 +1,10 @@
 import type { IQuery } from '@/api/config/types';
-import { listField } from '@/api/modules/field/field';
-import type { Field } from '@/api/modules/field/types';
-import type { TableColumnType } from 'ant-design-vue';
+import { listField } from '@/api/modules/ink-screen/field/field';
+import type { Field } from '@/api/modules/ink-screen/field/types';
+import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/vc-table/interface';
 
-export const filedColumns: Array<
-  TableColumnType & {
-    /* Default field */
-    default?: boolean;
-  }
-> = [
+export const filedColumns: DefaultColumn = [
   { title: '字段名', dataIndex: 'fieldName', key: 'fieldName', default: true },
   { title: '店名', dataIndex: 'storeName', key: 'storeName', default: true },
   { title: '使用状态', dataIndex: 'status', key: 'status', default: true },
