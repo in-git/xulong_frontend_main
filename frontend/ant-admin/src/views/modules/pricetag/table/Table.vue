@@ -62,7 +62,17 @@
           </div>
         </template>
         <template v-if="column.key === 'soc'">
-          <a-progress :percent="record.soc" style="width: 120px" size="small" :steps="10" />
+          <a-progress :percent="record.soc" size="small" :steps="20" />
+        </template>
+        <template v-if="column.key === 'tagCode'">
+          <a-typography-paragraph
+            copyable
+            ellipsis
+            :content="record.tagCode"
+          ></a-typography-paragraph>
+        </template>
+        <template v-if="column.key === 'rssi'">
+          <a-progress :percent="record.rssi" size="small" :steps="20" />
         </template>
         <!-- Color -->
         <template v-if="column.key === 'tagColor'">

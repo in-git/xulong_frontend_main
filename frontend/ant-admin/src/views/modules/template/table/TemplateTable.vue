@@ -35,7 +35,7 @@
     >
       <template #bodyCell="{ record, column }">
         <template v-if="column.key === 'imgSrc'">
-          <a-image :fallback="failure" :src="record.imgSrc"></a-image>
+          <a-image :fallback="failure" :src="record.imgSrc" :height="60"></a-image>
         </template>
 
         <template v-else-if="column.key === 'optional'">
@@ -49,7 +49,7 @@
                 <a-menu-item
                   v-for="(item, key) in templateDropdown"
                   :key="key"
-                  @click="item.action"
+                  @click="item.action(record as Template)"
                   :style="{ color: !item.danger ? '' : 'red' }"
                 >
                   {{ item.title }}
@@ -60,6 +60,28 @@
               </a-menu>
             </template>
           </a-dropdown-button>
+        </template>
+        <template v-else-if="column.key === 'share'">
+          <CheckOutlined v-if="record.share === '0'" style="color: var(--green)" />
+          <CloseOutlined v-else style="color: var(--red)" />
+        </template>
+        <template v-else-if="column.key === 'major'">
+          <a-tag v-if="record.share === '0'" class="text-bold" color="green">主</a-tag>
+          <a-tag v-else class="text-999">副</a-tag>
+        </template>
+        <template v-else-if="column.key === 'templateId'">
+          <a-typography-paragraph
+            copyable
+            ellipsis
+            :content="record.templateId"
+          ></a-typography-paragraph>
+        </template>
+        <template v-else-if="column.key === 'templateName'">
+          <a-typography-paragraph
+            copyable
+            ellipsis
+            :content="record.templateName"
+          ></a-typography-paragraph>
         </template>
       </template>
     </a-table>
@@ -72,6 +94,9 @@ import type { Template } from '@/api/modules/template/types';
 import failure from '@/assets/failure.png';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
+import { copyText } from '@/utils/common/utils';
+import { CheckOutlined, CloseOutlined } from '@ant-design/icons-vue';
+import { message } from 'ant-design-vue';
 import type {
   FilterValue,
   Key,
@@ -135,7 +160,10 @@ const customRow = (record: Template) => {
     },
   };
 };
-
+const copyId = (id: string) => {
+  copyText(id);
+  message.success('Copied');
+};
 defineExpose({
   loadTemplateData,
 });

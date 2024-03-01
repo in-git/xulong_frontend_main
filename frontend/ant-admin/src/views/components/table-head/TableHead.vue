@@ -15,9 +15,7 @@
             allow-clear
           ></a-input-search>
 
-          <a-button type="link" @click="emit('reset')">
-            <ReloadOutlined />
-          </a-button>
+          <a-button @click="emit('reset')" danger>Reset</a-button>
         </div>
       </slot>
 
@@ -29,13 +27,13 @@
 </template>
 
 <script setup lang="ts">
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons-vue';
+import { PlusOutlined } from '@ant-design/icons-vue';
 
 const searchText = ref<string>('');
 const props = withDefaults(
   defineProps<{
     placeholder?: string;
-    keyword: string | number;
+    keyword?: string | number;
   }>(),
   {
     placeholder: 'Please input keyword',

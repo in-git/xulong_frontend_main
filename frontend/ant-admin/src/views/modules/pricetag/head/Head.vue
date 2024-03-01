@@ -3,7 +3,7 @@
     <a-card>
       <h4 class="text-bold text-16 mb-12">Tag list</h4>
       <a-flex justify="space-between" :align="'center'">
-        <div>
+        <a-flex :gap="8">
           <a-button type="primary" ghost class="mr-8" @click="createTag">
             <PlusOutlined />
           </a-button>
@@ -16,7 +16,7 @@
           ></a-input-search>
           <!--  -->
           <a-popover trigger="click" placement="bottom" title="Filter" v-model:open="popover">
-            <a-button type="link">
+            <a-button>
               More
               <DownOutlined />
             </a-button>
@@ -42,14 +42,11 @@
             </template>
           </a-popover>
           <!--  -->
+
           <a-tooltip title="Refresh">
-            <a-button type="link" @click="clear" danger>
-              <template #icon>
-                <RedoOutlined />
-              </template>
-            </a-button>
+            <a-button @click="clear" danger>Reset</a-button>
           </a-tooltip>
-        </div>
+        </a-flex>
         <a-flex align="center">
           <a-button type="link" @click="setting">
             <template #icon>
@@ -100,7 +97,7 @@
 import { openWin } from '@/data/config/window';
 import { scopeOptions } from '@/data/options/management';
 import ColumnSetting from '@/views/components/column-setting/ColumnSetting.vue';
-import { RedoOutlined, SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
+import { SettingFilled, type ExportOutlined } from '@ant-design/icons-vue';
 import TagForm from '../form/TagForm.vue';
 import { resetTagFrom } from '../form/data';
 import { loadTagData, resetTagQuery, tagColumns, tagQuery } from '../table/data';

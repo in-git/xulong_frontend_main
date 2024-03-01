@@ -1,6 +1,6 @@
 <template>
   <div>
-    <TableHead :keyword="''">
+    <TableHead>
       <template #search>
         <a-flex :gap="8" justify="space-between" :align="'center'">
           <div class="flex gc-4 align-center">
@@ -17,7 +17,15 @@
             <a-input-search
               placeholder="Please input template name"
               style="width: 200px"
+              v-model:value="templateQuery.templateName"
+              @search="loadTemplateData"
+              allow-clear
             ></a-input-search>
+            <a-divider type="vertical"></a-divider>
+            <div>
+              <a-tag class="mr-0">Resolution</a-tag>
+              <a-select style="width: 120px"></a-select>
+            </div>
           </div>
         </a-flex>
       </template>
@@ -38,7 +46,7 @@
 import { scopeOptions } from '@/data/options/management';
 import TableHead from '@/views/components/table-head/TableHead.vue';
 import { FormatPainterOutlined } from '@ant-design/icons-vue';
-import { delTemplates, templateKeys, templateQuery } from '../table/data';
+import { delTemplates, loadTemplateData, templateKeys, templateQuery } from '../table/data';
 
 const confirm = () => {
   delTemplates();

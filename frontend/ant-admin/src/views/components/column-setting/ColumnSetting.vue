@@ -110,8 +110,9 @@ const deleteFiled = (item: TableColumn) => {
 const reset = () => {
   const data = findColumnByName(props.data.key);
   if (data) {
-    data.selected = data.raw;
-    data.unselected = [];
+    // @ts-ignore
+    data.selected = data.raw.filter(e => e.default);
+    data.unselected = data.raw;
   }
 };
 const hasSelected = computed(() => {

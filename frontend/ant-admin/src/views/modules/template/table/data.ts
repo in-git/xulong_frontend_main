@@ -5,10 +5,11 @@ import type { DefaultColumn, Scope } from '@/types/management';
 import { CopyFilled, DeleteOutlined, EditFilled } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
-import { openTemplateForm } from '../form/data';
+import { openTemplateForm, templateForm } from '../form/data';
 
 type TemplateQuery = {
   scope: Scope;
+  templateName: string;
 };
 export const templateQuery = ref<IQuery<TemplateQuery>>({
   pageNum: 1,
@@ -16,12 +17,14 @@ export const templateQuery = ref<IQuery<TemplateQuery>>({
   isAsc: 'asc',
   scope: '3',
   pageSize: 20,
+  templateName: '',
 });
 export const templateLoading = ref(false);
 export const templateKeys = ref<Key[]>([]);
 export const templateData = ref<Template[]>([]);
+
 export const loadTemplateData = async () => {
-  const { data } = await listTemplate();
+  const { data } = await listTemplate(templateQuery.value);
   templateData.value = data.rows;
   templateQuery.value.total = data.total;
 };
@@ -33,12 +36,6 @@ export const delTemplates = async () => {
 };
 
 export const templateColumns: DefaultColumn = [
-  {
-    title: 'id',
-    dataIndex: 'templateId',
-    key: 'templateId',
-    default: true,
-  },
   {
     title: '模板名称',
     dataIndex: 'templateName',
@@ -57,19 +54,26 @@ export const templateColumns: DefaultColumn = [
     default: true,
   },
   {
+    title: 'id',
+    dataIndex: 'templateId',
+    key: 'templateId',
+    default: true,
+  },
+  {
+    title: 'Resolution',
+    dataIndex: 'resolutionDesc',
+    default: true,
+  },
+  {
     title: '主/副',
     dataIndex: 'major',
     key: 'major',
     default: true,
   },
+
   {
-    title: '是否共享',
+    title: 'Share',
     dataIndex: 'share',
-    default: true,
-  },
-  {
-    title: '价签尺寸',
-    dataIndex: 'resolutionDesc',
     default: true,
   },
   {
@@ -77,25 +81,27 @@ export const templateColumns: DefaultColumn = [
     dataIndex: 'optional',
     fixed: 'right',
     default: true,
+    width: 100,
   },
 ];
 export const templateDropdown = [
   {
     title: 'Copy',
     icon: markRaw(CopyFilled),
-    action() {},
+    action(item: Template) {},
   },
   {
     title: 'Edit',
     icon: markRaw(EditFilled),
-    action() {
+    action(item: Template) {
+      templateForm.value = item;
       openTemplateForm();
     },
   },
   {
     title: 'Delete',
     icon: markRaw(DeleteOutlined),
-    action() {
+    action(item: Template) {
       delTemplates();
     },
     danger: true,
