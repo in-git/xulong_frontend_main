@@ -116,7 +116,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public <T> T readCacheTemplate(Long id, Function<JSONObject, T> func) {
-        String string = redisCacheService.getHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, "" + id);
+        String string = redisCacheService.getHash(RedisKey.JSON_REF_TEMPLATE_DATA, "" + id);
         // 缓存中不存在模版数据
         if (string == null || string.isEmpty()) {
             // 从数据库中读取
@@ -163,7 +163,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public void writeCacheTemplate(Long id, String data) {
-        redisCacheService.setHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, String.valueOf(id), data);
+        redisCacheService.addHash(RedisKey.JSON_REF_TEMPLATE_DATA, String.valueOf(id), data);
     }
 
     /**
@@ -171,7 +171,7 @@ public class ModuleServiceImpl implements IModuleService {
      */
     @Override
     public int deleteCacheTemplate(Long[] serializables) {
-        return redisCacheService.removeHashMap(RedisKey.JSON_REF_TEMPLATE_DATA, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
+        return redisCacheService.deleteHash(RedisKey.JSON_REF_TEMPLATE_DATA, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
     }
 
     /**

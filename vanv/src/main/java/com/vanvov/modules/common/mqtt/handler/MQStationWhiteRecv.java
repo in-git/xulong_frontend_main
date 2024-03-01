@@ -32,7 +32,6 @@ public class MQStationWhiteRecv implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
-        log.info("{}", jo);
         MQWhiteRecv recv = jo.toJavaObject(MQWhiteRecv.class);
         // 基站编号
         String name = recv.getStationNum();
@@ -44,9 +43,11 @@ public class MQStationWhiteRecv implements MqttMessageHandler {
         boolean OVERFLOW = recv.getRecListLen() > size;
 
         whites.stream().map(t -> String.format("%010d", t.getId())).forEach(t -> {
-            redisCacheService.setHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + name, t);
+            redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + name, t);
+            // 临时名单移除
+            log.debug("DEL WHITE IN: {}", redisCacheService.delHashSet(RedisKey.GROUP_STATION_WHITE_IN_LIST + name, t));
             // 记录历史名单
-            if (OVERFLOW) redisCacheService.setHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + name, t);
+            if (OVERFLOW) redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + name, t);
         });
         // 名单状态长期生效
         redisCacheService.setObjectCache(RedisKey.GROUP_STATION_WHITE_RECV + name, "Y");

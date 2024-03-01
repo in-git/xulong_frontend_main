@@ -144,7 +144,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                 for (EptPriceTag tag : priceTags) {
                     Long id = tag.getTagId();
                     // 记录信号值,过期时间为15分钟
-                    redisCacheService.setHashMap(RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode(), stationNum, t.getRssi(), 15, TimeUnit.MINUTES);
+                    redisCacheService.setObjectCache(RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode() + ":" + stationNum, t.getRssi(), 15, TimeUnit.MINUTES);
 
                     boolean auto = false;
                     // 不是同一个基站且信号值更强时自动切换基站

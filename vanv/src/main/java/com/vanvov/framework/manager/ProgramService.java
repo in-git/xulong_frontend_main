@@ -63,6 +63,8 @@ public class ProgramService implements CommandLineRunner {
      */
     @PreDestroy
     public void destroy() {
+        // 清除组网
+        redisCache.dropKeys(RedisKey.GROUP_STATION_BELONG + "*");
         // 清除名单发送标记
         redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_RECV + "*");
         // 清除名单
@@ -71,7 +73,8 @@ public class ProgramService implements CommandLineRunner {
         redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + "*");
         // 清除线程
         redisCache.dropKeys(RedisKey.GROUP_THREAD_ALIVE + "*");
-
+        // 清除组网
+        redisCache.dropKeys(RedisKey.GROUP_STATION_BELONG + "*");
         shutdownAsyncManager();
     }
 

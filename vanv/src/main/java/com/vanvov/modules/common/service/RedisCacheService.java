@@ -8,9 +8,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -38,10 +36,6 @@ public class RedisCacheService {
         }
         redisTemplate.opsForValue().set(key, init);
         return true;
-    }
-
-    public boolean increment(String key) {
-        return increment(key, 1, 1);
     }
 
     public boolean increment(String key, int step) {
@@ -120,7 +114,7 @@ public class RedisCacheService {
      * @param unit   时间单位
      * @param <T>    值类型
      */
-    public <T> void setHashSet(String key, T object, int expire, TimeUnit unit) {
+    public <T> void addHashSet(String key, T object, int expire, TimeUnit unit) {
         redisTemplate.opsForSet().add(key, object);
         if (expire > 0) {
             redisTemplate.expire(key, expire, unit == null ? TimeUnit.SECONDS : unit);
@@ -132,38 +126,36 @@ public class RedisCacheService {
      * @param object 初始值
      * @param <T>    值类型
      */
-    public <T> void setHashSet(String key, T object) {
-        setHashSet(key, object, 0, null);
+    public <T> void addHashSet(String key, T object) {
+        addHashSet(key, object, 0, null);
     }
 
     /**
      * @param key     键
      * @param hashKey 值
      */
-    public boolean hashHashSetKey(String key, String hashKey) {
+    public boolean hashSetKey(String key, String hashKey) {
         Boolean aBoolean = redisTemplate.opsForSet().isMember(key, hashKey);
         return aBoolean != null && aBoolean;
     }
 
     /**
-     * @param key     键名
-     * @param hashKey 值
+     * 读取Set值
      */
-    public void removeHashSet(String key, String hashKey) {
-        redisTemplate.opsForSet().remove(key, hashKey);
+    public <T> Set<T> getSetAll(String key) {
+        if (countHashSet(key) > 0) {
+            return redisTemplate.opsForSet().members(key);
+        }
+        return new HashSet<T>();
     }
 
     /**
-     * 统计Set个数
-     *
-     * @param key 键
+     * 删除SET子项
      */
-    public Long zCount(String key) {
-        if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
-            return 0L;
-        }
-        Long size = redisTemplate.opsForSet().size(key);
-        return size == null ? 0 : size;
+    public int delHashSet(String key, Object... hashKey) {
+        if (hashKey == null) return 0;
+        redisTemplate.opsForSet().remove(key, hashKey);
+        return hashKey.length;
     }
 
     /**
@@ -175,7 +167,7 @@ public class RedisCacheService {
      * @param <T>     值类型
      */
 
-    public <T> void setHashMap(String key, String hashKey, T object, int expire, TimeUnit unit) {
+    public <T> void addHash(String key, String hashKey, T object, int expire, TimeUnit unit) {
         redisTemplate.opsForHash().put(key, hashKey, object);
         if (expire > 0) {
             redisTemplate.expire(key, expire, unit == null ? TimeUnit.SECONDS : unit);
@@ -188,18 +180,8 @@ public class RedisCacheService {
      * @param object  hash键值
      * @param <T>     值类型
      */
-    public <T> void setHashMap(String key, String hashKey, T object) {
-        setHashMap(key, hashKey, object, 0, null);
-    }
-
-    /**
-     * @param key     索引键
-     * @param hashKey hash键
-     */
-    public int removeHashMap(String key, Object... hashKey) {
-        if (hashKey == null) return 0;
-        redisTemplate.opsForHash().delete(key, hashKey);
-        return hashKey.length;
+    public <T> void addHash(String key, String hashKey, T object) {
+        addHash(key, hashKey, object, 0, null);
     }
 
     /**
@@ -207,8 +189,71 @@ public class RedisCacheService {
      * @param hashKey hash键名
      * @param <T>     值类型
      */
-    public <T> T getHashMap(String key, String hashKey) {
+    public <T> T getHash(String key, String hashKey) {
         return (T) redisTemplate.opsForHash().get(key, hashKey);
+    }
+
+    /**
+     * @param key     索引键
+     * @param hashKey hash键
+     */
+    public int deleteHash(String key, Object... hashKey) {
+        if (hashKey == null) return 0;
+        redisTemplate.opsForHash().delete(key, hashKey);
+        return hashKey.length;
+    }
+
+    /**
+     * 获取Map所有值
+     */
+    public <T> Map<String, T> getHashAll(String key) {
+        if (countHash(key) > 0) {
+            return redisTemplate.opsForHash().entries(key);
+        }
+        return new HashMap<>();
+    }
+
+    /**
+     * 统计Set个数
+     */
+    public Long countHashSet(String key) {
+        if (hashObject(key)) {
+            Long size = redisTemplate.opsForSet().size(key);
+            return size == null ? 0 : size;
+        }
+        return 0L;
+    }
+
+    /**
+     * 统计Map个数
+     */
+    public Long countHash(String key) {
+        if (hashObject(key)) {
+            return redisTemplate.opsForHash().size(key);
+        }
+        return 0L;
+    }
+
+    /**
+     * 统计List个数
+     */
+    public Long countList(String key) {
+        if (hashObject(key)) {
+            Long size = redisTemplate.opsForList().size(key);
+            return size == null ? 0 : size;
+        }
+        return 0L;
+    }
+
+    /**
+     * 统zSet个数
+     */
+    public Long countZSet(String key) {
+        if (hashObject(key)) {
+            Long size = redisTemplate.opsForZSet().size(key);
+            return size == null ? 0L : size;
+        }
+        return 0L;
     }
 
     /**
@@ -223,9 +268,8 @@ public class RedisCacheService {
     }
 
     /**
-     * 消息入列
+     * 数据入列
      *
-     * @param key  键
      * @param data 值
      */
     public <T> void rPush(String key, T data) {
@@ -233,18 +277,15 @@ public class RedisCacheService {
     }
 
     /**
-     * @param key
-     * @param data
-     * @param <T>
+     * @param data 值
      */
     public <T> void rPushAll(String key, T... data) {
         redisTemplate.opsForList().rightPushAll(key, data);
     }
 
     /**
-     * 去除指定数量数据
+     * 数据出列
      *
-     * @param key   键
      * @param count 数量
      */
     public <T> List<T> lPop(String key, int count) {
@@ -252,18 +293,5 @@ public class RedisCacheService {
             return new ArrayList<>();
         }
         return redisTemplate.opsForList().leftPop(key, count);
-    }
-
-    /**
-     * 统计List个数
-     *
-     * @param key 键
-     */
-    public Long count(String key) {
-        if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
-            return 0L;
-        }
-        Long size = redisTemplate.opsForList().size(key);
-        return size == null ? 0 : size;
     }
 }

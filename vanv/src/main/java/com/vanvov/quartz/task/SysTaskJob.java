@@ -10,6 +10,7 @@ import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.DateTimeUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -27,6 +28,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -87,6 +89,45 @@ public class SysTaskJob {
             }
         }
 
+        // 组网基站离线
+        RedisCacheService redisCacheService = SpringUtils.getBean(RedisCacheService.class);
+        // 离线基站
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).eq(EptStation::getStatus, OnlineStatus.OFF_LINE);
+        stationService.list(wrapper).forEach(t -> {
+            Map<String, Object> object = new HashMap<>();
+            object.put("belong", t.getBelongSn());
+            redisCacheService.addHash(RedisKey.JSON_STATION_OFFLINE, t.getStationNum(), object);
+        });
+
+        Map<String, Map<String, Object>> OFFLINE = redisCacheService.getHashAll(RedisKey.JSON_STATION_OFFLINE);
+        if (!OFFLINE.isEmpty()) {
+            for (Map.Entry<String, Map<String, Object>> entry : OFFLINE.entrySet()) {
+                Map<String, Object> value = entry.getValue();
+                // 当前时间
+                LocalDateTime dateTime = LocalDateTime.now();
+                long now = dateTime.toEpochSecond(ZoneOffset.of("+8"));
+                // 上报时间
+                long sec = (Long) value.getOrDefault("sec", now);
+                if (sec <= now) {
+                    String string = entry.getKey();
+                    Byte belong = (Byte) value.get("belong");
+                    // 下发通知
+                    GwApi object = new GwApi();
+                    object.setStationNum(string);
+                    object.setBelongSn(belong);
+                    object.setReqTarget((byte) 0);
+                    logger.info("RESET 主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
+                    if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
+                        // 下次推送在15分钟以后
+                        value.put("sec", dateTime.plusMinutes(15).toEpochSecond(ZoneOffset.of("+8")));
+                        redisCacheService.addHash(RedisKey.JSON_STATION_OFFLINE, string, value);
+                    }
+                }
+            }
+        }
+
+        // 已删除的离线基站重新上报
         RedisCache redisCache = SpringUtils.getBean(RedisCache.class);
         // 重新上线
         Map<String, Map<String, Long>> mMap = redisCache.getCacheMap(RedisKey.JSON_STATION_DELETE);

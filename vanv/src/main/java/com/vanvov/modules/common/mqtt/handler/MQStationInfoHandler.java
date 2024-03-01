@@ -59,5 +59,7 @@ public class MQStationInfoHandler implements MqttMessageHandler {
                 .eq(EptStation::getStationNum, object.getStationNum());
 
         stationService.update(updateWrapper);
+        // 从离线列表中移除
+        redisCache.deleteMapField(RedisKey.JSON_STATION_OFFLINE, object.getStationNum());
     }
 }

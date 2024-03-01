@@ -249,6 +249,11 @@ public class EptStationController {
     @ApiOperation("基站信息")
     @PostMapping("/resp")
     public Object resp(@RequestBody GwApi object) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getBelongSn).eq(EptStation::getStationNum, object.getStationNum());
+        Byte belong = iEptStationService.getOneOpt(wrapper).map(EptStation::getBelongSn).orElse(Byte.parseByte("0"));
+
+        object.setBelongSn(belong);
         object.setReqTarget((byte) 0);
         log.info("主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
         if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
@@ -260,6 +265,11 @@ public class EptStationController {
     @ApiOperation("基站MQTT配置")
     @PostMapping("/mqtt")
     public Object mqtt(@RequestBody GwReset object) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getBelongSn).eq(EptStation::getStationNum, object.getStationNum());
+        Byte belong = iEptStationService.getOneOpt(wrapper).map(EptStation::getBelongSn).orElse(Byte.parseByte("0"));
+
+        object.setBelongSn(belong);
         object.setReqTarget((byte) 1);
         String port = object.getPort();
         port = port == null ? "1883" : port;

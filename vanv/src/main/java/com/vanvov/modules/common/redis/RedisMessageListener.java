@@ -8,6 +8,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.framework.config.properties.AliProperties;
+import com.vanvov.modules.common.domain.BelongStation;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwWhiteList;
 import com.vanvov.modules.common.mqtt.topic.hardware.*;
 import com.vanvov.modules.common.service.RedisCacheService;
@@ -103,11 +104,11 @@ public class RedisMessageListener implements MessageListener {
                     try {
                         while (error < 120) {
                             // 剩余推图任务
-                            Long count1 = redisCacheService.count(key1);
+                            Long count1 = redisCacheService.countList(key1);
                             // 剩余固件升级任务
-                            Long count2 = redisCacheService.count(key2);
+                            Long count2 = redisCacheService.countList(key2);
                             // 剩余闪灯任务
-                            Long count3 = redisCacheService.count(key3);
+                            Long count3 = redisCacheService.countList(key3);
 
                             // 白名单状态
                             boolean object = "Y".equals(redisCacheService.getObjectCache(RECV));
@@ -146,7 +147,7 @@ public class RedisMessageListener implements MessageListener {
 
                                 packets = packets.stream().filter(t -> {
                                     // 在名单之后转入的任务,存入非在册任务列表
-                                    if (!redisCacheService.hashHashSetKey(ENROLL, t.getTagCode())) {
+                                    if (!redisCacheService.hashSetKey(ENROLL, t.getTagCode())) {
                                         redisCacheService.rPush(NO_ENROLL_QUEUE, t);
                                         return false;
                                     }
@@ -171,6 +172,15 @@ public class RedisMessageListener implements MessageListener {
                                     if (!sendQueueService.issued(queue)) {
                                         log.error("SEND_ERROR ===> {}", queue);
                                         error++;
+                                    } else {
+                                        // 已用过此基站
+                                        String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
+                                        for (PriceTagPacket packet : packets) {
+                                            String KEY = EACH_IN + packet.getTagCode() + ":" + num;
+                                            if (!redisCacheService.hashObject(KEY)) {
+                                                redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -185,9 +195,13 @@ public class RedisMessageListener implements MessageListener {
                                     if (!mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
                                         error++;
                                     } else {
+                                        // 已用过此基站
+                                        String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
                                         String fwCode = upgrade.getFwCode();
                                         for (PriceTagCode t : upgrade.getTags()) {
                                             priceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
+                                            String KEY = EACH_IN + t.getTagCode() + ":" + num;
+                                            redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
                                         }
                                     }
                                 }
@@ -200,18 +214,23 @@ public class RedisMessageListener implements MessageListener {
 
                                 lights = lights.stream().filter(t -> {
                                     // 在名单之后转入的任务,存入非在册任务列表
-                                    if (!redisCacheService.hashHashSetKey(ENROLL, t.getTagCode())) {
+                                    if (!redisCacheService.hashSetKey(ENROLL, t.getTagCode())) {
                                         redisCacheService.rPush(NOT_ENROLL_LIGHT, t);
                                         return false;
                                     }
                                     return true;
                                 }).collect(Collectors.toList());
 
+                                // 已用过此基站
+                                String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
                                 for (FlashLight light : lights) {
                                     // TODO 闪灯任务记录
                                     logger.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, JSONWriter.Feature.NotWriteDefaultValue));
                                     if (!mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
                                         error++;
+                                    } else {
+                                        String KEY = EACH_IN + light.getTagCode() + ":" + num;
+                                        redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
                                     }
                                 }
                             }
@@ -224,9 +243,9 @@ public class RedisMessageListener implements MessageListener {
                                 log.error("THREAD SLEEP", e);
                             }
 
-                            count1 = redisCacheService.count(key1);
-                            count2 = redisCacheService.count(key2);
-                            count3 = redisCacheService.count(key3);
+                            count1 = redisCacheService.countList(key1);
+                            count2 = redisCacheService.countList(key2);
+                            count3 = redisCacheService.countList(key3);
 
                             log.info("THREAD: {} => {} , {} => {} , {} => {}", key1, count1, key2, count2, key3, count3);
                             // 所有任务已完成,终止线程
@@ -237,6 +256,7 @@ public class RedisMessageListener implements MessageListener {
                             }
                         }
                     } catch (Exception ignored) {
+                        ignored.printStackTrace();
                         redisCacheService.deleteObject(ALIVE);
                     }
                     // 未全部下发异常终止
@@ -254,11 +274,21 @@ public class RedisMessageListener implements MessageListener {
         String RECV = RedisKey.GROUP_STATION_WHITE_RECV + num;
         // 已使用名单
         String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + num;
+        // 临时名单
+        String IN_LIST = RedisKey.GROUP_STATION_WHITE_IN_LIST + num;
+
         boolean object = redisCacheService.hashObject(RECV);
         if (!object) {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptPriceTag::getTagCode).apply(" station_id = (select station_id from ept_station where station_num = '" + num + "')");
             List<GwWhiteList.TagWhite> whites = priceTagService.list(wrapper).stream().map(t1 -> StrUtils.subAfterStr(t1.getTagCode(), 10)).map(Long::parseLong).filter(t1 -> t1 < 4294967295L).map(GwWhiteList.TagWhite::new).collect(Collectors.toList());
+
+            // 获取临时名单
+            Set<String> objects = redisCacheService.getSetAll(IN_LIST);
+            if (!objects.isEmpty()) {
+                List<GwWhiteList.TagWhite> tagWhites = objects.stream().map(Long::parseLong).filter(t1 -> t1 < 4294967295L).map(GwWhiteList.TagWhite::new).collect(Collectors.toList());
+                whites.addAll(tagWhites);
+            }
 
             if (whites.isEmpty()) {
                 logger.warn("whitelist is empty! {}", num);
@@ -266,8 +296,8 @@ public class RedisMessageListener implements MessageListener {
             }
 
             // 过滤掉上一批名单
-            if (redisCacheService.zCount(ENROLL_RECV) > 0) {
-                whites = whites.stream().filter(t -> !redisCacheService.hashHashSetKey(ENROLL_RECV, String.format("%010d", t.getId()))).collect(Collectors.toList());
+            if (redisCacheService.countHashSet(ENROLL_RECV) > 0) {
+                whites = whites.stream().filter(t -> !redisCacheService.hashSetKey(ENROLL_RECV, String.format("%010d", t.getId()))).collect(Collectors.toList());
             }
 
             GwWhiteList whiteList = new GwWhiteList();
@@ -283,6 +313,8 @@ public class RedisMessageListener implements MessageListener {
             }
             logger.info("[WHITE] 主题：{}  内容:{}", whiteList.sendAddr(), JSON.toJSONString(whiteList));
             // 标记白名单已推送,设置等待基站15s
+            redisCacheService.setObjectCache(RECV, "Y");
+            whites.stream().map(t -> String.format("%010d", t.getId())).forEach(t -> redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + num, t));
             redisCacheService.setObjectCache(RECV, "N", 15, TimeUnit.SECONDS);
             // 启动线程检测名单状态
             executorService.schedule(() -> {
@@ -320,15 +352,16 @@ public class RedisMessageListener implements MessageListener {
             return;
         }
 
-        // 同一组网基站
-        String beStation = RedisKey.GROUP_STATION_BELONG + name;
-        if (!redisCacheService.hashObject(beStation)) {
+        // 同一组网基站顺序
+        String belongs = RedisKey.GROUP_STATION_BELONG + name;
+        if (!redisCacheService.hashObject(belongs)) {
             LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).apply("dept_id = (select dept_id from ept_station where station_num = '" + name + "')");
+            wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).ne(EptStation::getStationNum, name).isNotNull(EptStation::getBelongSn).apply("dept_id = (select dept_id from ept_station where station_num = '" + name + "')");
             Set<String> strings = stationService.list(wrapper).stream().sorted(Comparator.comparing(EptStation::getBelongSn)).map(EptStation::getStationNum).collect(Collectors.toSet());
-            // 当前组网顺序
-            redisCacheService.setHashSet(beStation, name);
-            strings.stream().filter(t1 -> !t1.equals(name)).forEach(t1 -> redisCacheService.setHashSet(beStation, t1));
+            short index = 1;
+            for (String s : strings) {
+                redisCacheService.addHashSet(belongs, new BelongStation(s, index++));
+            }
         }
 
         // 数据KEY值

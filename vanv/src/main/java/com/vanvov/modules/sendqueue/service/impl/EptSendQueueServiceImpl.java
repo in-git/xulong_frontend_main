@@ -210,11 +210,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     @Override
     public boolean issued(PriceTagQueues queue) {
-        // 存储任务
-        redisCacheService.setObjectCache(RedisKey.JSON_REF_PRICE_TAG_SEND_QUEUE + queue.getQueueId(), queue, 1, TimeUnit.HOURS);
         if (mqttService.sendEx(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
             logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
-
             for (PriceTagPacket topic : queue.getTags()) {
                 // 设置状态为更新中
                 lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();

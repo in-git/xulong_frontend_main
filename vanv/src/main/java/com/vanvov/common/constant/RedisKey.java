@@ -37,6 +37,11 @@ public class RedisKey {
     public static final String JSON_STATION_DELETE = PREFIX + "JSON_STATION_DELETE:";
 
     /**
+     * 离线基站
+     */
+    public static final String JSON_STATION_OFFLINE = PREFIX + "JSON_STATION_OFFLINE:";
+
+    /**
      * 模版数据
      */
     public static final String JSON_REF_TEMPLATE_DATA = PREFIX + "JSON_REF_TEMPLATE_DATA:";
@@ -127,7 +132,17 @@ public class RedisKey {
     public static final String GROUP_NOT_ENROLL_LIGHT = PREFIX + "GROUP_NOT_ENROLL_LIGHT:";
 
     /**
-     * 各个基站上报的信号值
+     * 临时名单
+     */
+    public static final String GROUP_STATION_WHITE_IN_LIST = PREFIX + "GROUP_STATION_WHITE_IN_LIST:";
+
+    /**
+     * 基站上报的信号值
      */
     public static final String EACH_SIGNAL_FROM_STATION = PREFIX + "EACH_SIGNAL_FROM_STATION:";
+
+    /**
+     * 已使用基站值
+     */
+    public static final String EACH_STATION_IN_PRICE_TAG = PREFIX + "EACH_STATION_IN_PRICE_TAG:";
 }
