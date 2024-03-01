@@ -56,10 +56,17 @@
                 <a-divider></a-divider>
                 <a-form-item label="Icon">
                   <div class="flex justify-right">
-                    <a-popover trigger="click">
-                      <HomeFilled></HomeFilled>
+                    <a-popover
+                      trigger="click"
+                      :overlayInnerStyle="{ padding: 0 }"
+                      v-model:open="popover"
+                    >
+                      <a-button>Select Icon</a-button>
                       <template #content>
-                        <IconSelector></IconSelector>
+                        <IconSelector
+                          @close="popover = false"
+                          v-model="menuForm.icon"
+                        ></IconSelector>
                       </template>
                     </a-popover>
                   </div>
@@ -95,11 +102,11 @@
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
-import type { HomeFilled } from '@ant-design/icons-vue';
 import { menuQuery, menuRawData } from '../table/data';
 import { menuForm, menuTypeOptions } from './data';
 
 const treeData = ref();
+const popover = ref(false);
 onMounted(() => {
   treeData.value = buildTree(menuRawData.value);
 });

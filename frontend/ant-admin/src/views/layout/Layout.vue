@@ -23,7 +23,6 @@
         <div class="flex gc-12 h-100">
           <a-menu
             v-model:selectedKeys="selectedKeys"
-            :theme="page.$state.menuBackground"
             mode="inline"
             :items="menuList"
             @select="select"
@@ -38,7 +37,6 @@
   </a-layout>
 </template>
 <script setup lang="ts">
-// import * as Icons from '@ant-design/icons-vue';
 import router from '@/router';
 import { pageStore } from '@/store/page/utils';
 import { useCloned } from '@vueuse/core';
@@ -47,11 +45,9 @@ import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
 
 import { collapsed, convert, findMenu, getUserRouters, rawMenu, type Menu } from './layout';
-// console.log(Icons);
 
 const page = pageStore();
 const uRouter = useRouter();
-const route = useRoute();
 
 const parentMenu = ref<Menu[]>([]);
 const parentMenuKey = ref<string[]>([]);
@@ -85,6 +81,8 @@ const loadMenus = async () => {
   menuList.value = convert(menuData);
 
   parentMenuKey.value = [rawMenu.value[0].id];
+  console.log(rawMenu.value);
+
   parentMenu.value = rawMenu.value.map(e => {
     if (e.hidden) {
       return false;
@@ -98,8 +96,19 @@ const loadMenus = async () => {
         children: '',
         path: e.path,
       } as any;
+    } else {
+      const { meta, id, children, path } = e.children[0];
+      return {
+        key: id,
+        icon: '',
+        label: meta?.title,
+        title: meta?.title,
+        children,
+        path: path,
+      };
     }
   });
+  console.log(parentMenu.value);
 };
 onMounted(async () => {
   if (rawMenu.value.length === 0) {

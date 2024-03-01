@@ -25,6 +25,10 @@ export const baseUrlOptions = [
   },
   {
     label: 'Oversea',
-    value: 'http://47.245.103.29:9021/epts-api',
+    value: 'http://47.245.103.29:9020/epts-api',
+  },
+  {
+    label: 'Oversea',
+    value: 'http://47.104.145.175:9020/epts-api',
   },
 ];

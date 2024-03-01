@@ -64,7 +64,7 @@ const onChange = (keys: Key[]) => {
 };
 
 const columns =
-  findColumnByName('field')?.selected ||
+  findColumnByName('menu')?.selected ||
   menuColumns.filter(e => {
     e.align = 'center';
     e.ellipsis = true;
