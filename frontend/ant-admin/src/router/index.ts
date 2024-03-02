@@ -1,5 +1,5 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
-export const routes = [
+import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
+export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/login',
@@ -14,7 +14,14 @@ export const routes = [
     path: '/layout',
     name: 'layout',
     component: () => import('../views/layout/Layout.vue'),
-    children: [],
+
+    children: [
+      {
+        path: '',
+        name: 'welcome',
+        component: () => import('@/views/layout/welcome/Welcome.vue'),
+      },
+    ],
   },
   {
     path: '/:pathMatch(.*)',

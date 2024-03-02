@@ -23,9 +23,7 @@
         </div>
         <!-- Components -->
         <template #dropdown>
-          <Transition name="slide-fade">
-            <UserCenter v-if="showUserCenter" @close="showUserCenter = false"></UserCenter>
-          </Transition>
+          <UserCenter v-if="showUserCenter" @close="showUserCenter = false"></UserCenter>
         </template>
       </Icon>
     </div>

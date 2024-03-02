@@ -1,6 +1,6 @@
 <template>
   <div class="router-tabs">
-    <a-tabs type="editable-card" hideAdd>
+    <a-tabs type="editable-card" hideAdd @change="tabClick" v-model:activeKey="currentTab">
       <a-tab-pane
         :closable="item.closeable"
         :tab="item.title"
@@ -12,13 +12,26 @@
 </template>
 
 <script setup lang="ts">
-import { routerHistory } from './tabs';
+import router from '@/router';
+import type { Key } from 'ant-design-vue/es/_util/type';
+import { currentTab, routerHistory } from './tabs';
+
+const tabClick = (item: Key) => {
+  console.log(item);
+  routerHistory.value.forEach(e => {
+    if (e.name === item) {
+      router.push({
+        name: e.name,
+      });
+    }
+  });
+};
 </script>
 
 <style lang="scss" scoped>
 .router-tabs {
-  height: 48px;
-  line-height: 48px;
   background: #f8f8f8;
+  width: 100%;
+  overflow-x: auto;
 }
 </style>

@@ -1,10 +1,15 @@
-interface RouterHistory {
+import router from '@/router';
+import { isObjectEqual } from '@/utils/data/object';
+
+export interface RouterHistory {
   title: string;
   path: string;
   name: string;
   closeable: boolean;
   icon?: any;
 }
+
+export const currentTab = ref<string>('home');
 export const routerHistory = ref<RouterHistory[]>([
   {
     title: 'Home',
@@ -13,3 +18,19 @@ export const routerHistory = ref<RouterHistory[]>([
     closeable: false,
   },
 ]);
+export const createRouterHistory = (history: RouterHistory) => {
+  const isExist = routerHistory.value.find(e => {
+    if (isObjectEqual(e, history)) {
+      return true;
+    } else {
+      return false;
+    }
+  });
+  if (!isExist) {
+    routerHistory.value.push(history);
+  }
+  currentTab.value = history.name;
+  router.push({
+    name: history.name,
+  });
+};

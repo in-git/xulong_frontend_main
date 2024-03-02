@@ -35,49 +35,29 @@ export const getUserRouters = async () => {
   }
 };
 
-export const convert = (source: UserRouters[]): Menu[] => {
-  return source.map(item => {
-    const target: any = {
-      // icon: () => h(HomeFilled),
-      label: '',
-      title: '',
-      path: item.component,
-      id: '',
-    };
-    if (item.hidden) {
-      return null;
-    }
-
-    if (!item.meta) {
-      const path = item.children[0].path.toLocaleLowerCase() || '/';
-      target.title = item.children[0].meta?.title.toLocaleLowerCase() || '';
-      target.key = path;
-      target.path = path;
-      target.id = item.children[0].id;
-    } else {
-      const title = item.meta?.title.toLocaleLowerCase() || '';
-      target.title = title;
-      target.label = title;
-      target.key = item.name?.toLocaleLowerCase();
-      target.id = item.id;
-      if (item.children && item.children.length > 0) {
-        // @ts-ignore
-        target.children = convert(item.children);
+export const convert = (source: UserRouters[]): any[] => {
+  const _convert = (data: UserRouters[]) => {
+    return data.map(e => {
+      if (!e.meta) {
+        _convert(e.children);
+      } else {
+        return {
+          title: e.meta.title || e.title,
+          label: e.meta.title || e.title,
+          key: e.name,
+        };
       }
-    }
-
-    return target;
-  });
+    });
+  };
+  return _convert(source);
 };
-
-export const findMenu = (tree: UserRouters[], id: string | number): undefined | UserRouters => {
-  let target: UserRouters | undefined = undefined;
+let target: UserRouters | undefined = undefined;
+export const findMenu = (tree: UserRouters[], key: string): undefined | UserRouters => {
   tree.forEach(e => {
-    if (e.id === `${id}`) {
+    if (e.path === `${key}`) {
       target = e;
-    }
-    if (e.children) {
-      findMenu(e.children, id);
+    } else if (e.children) {
+      findMenu(e.children, key);
     }
   });
   return target;

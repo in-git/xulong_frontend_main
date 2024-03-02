@@ -19,19 +19,29 @@
 
       <a-layout-content>
         <div class="flex gc-4 h-100">
-          <a-menu
-            v-model:selectedKeys="selectedKeys"
-            mode="inline"
-            :items="menuList"
-            @select="select"
-            style="width: 160px"
-          ></a-menu>
-          <div class="flex-1">
-            <TabsVue></TabsVue>
-            <div style="height: calc(100% - 48px); overflow-y: auto">
-              <RouterView></RouterView>
-            </div>
+          <div class="sub-menus">
+            <template v-if="menuList.length > 0">
+              <a-menu
+                v-model:selectedKeys="selectedKeys"
+                mode="inline"
+                :items="menuList"
+                @select="select"
+                class="w-100"
+              ></a-menu>
+            </template>
+
+            <a-empty v-else class="mt-24">
+              <span class="text-999 text-12">Please select the parent router</span>
+            </a-empty>
           </div>
+          <KeepAlive>
+            <div class="flex-1">
+              <TabsVue></TabsVue>
+              <div style="height: calc(100% - 48px); overflow-y: auto">
+                <RouterView></RouterView>
+              </div>
+            </div>
+          </KeepAlive>
         </div>
       </a-layout-content>
     </a-layout>
@@ -41,12 +51,12 @@
 import logoPng from '@/assets/logo.png';
 import router from '@/router';
 import { pageStore } from '@/store/page/utils';
-import { useCloned } from '@vueuse/core';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
 import { convert, findMenu, getUserRouters, rawMenu, routerInfo, type Menu } from './layout';
 import TabsVue from './tabs/Tabs.vue';
+import { createRouterHistory } from './tabs/tabs';
 
 const page = pageStore();
 const uRouter = useRouter();
@@ -77,25 +87,34 @@ const setChildrenMenu = (routerMeta: RouterMeta) => {
   routerInfo.value.path = routerMeta.path;
 
   const subMenus = findMenu(rawMenu.value, routerMeta.key);
-  console.log(subMenus, routerMeta.key);
 
   if (subMenus) {
-    menuList.value = convert(subMenus.children);
+    menuList.value = convert(subMenus?.children || []);
   }
 };
 const selectMenu = (e: SelectInfo) => {
-  setChildrenMenu({
-    path: e.item.path,
-    title: e.item.title as string,
-    key: `${e.key}`,
-  });
+  const routerName = `${e.key}`;
+  if (e.key)
+    if (uRouter.hasRoute(routerName)) {
+      const { path, label } = e.item.originItemValue as any;
+
+      createRouterHistory({
+        title: label || 'Untitled',
+        path: path,
+        name: path,
+        closeable: true,
+      });
+    } else {
+      setChildrenMenu({
+        path: e.item.path,
+        title: e.item.title as string,
+        key: `${e.key}`,
+      });
+    }
 };
 
 /* Load all menus */
 const loadMenus = async () => {
-  const menuData = useCloned(rawMenu.value).cloned.value[0].children;
-  menuList.value = convert(menuData);
-
   parentMenu.value = rawMenu.value.map(e => {
     if (e.hidden) {
       return false;
@@ -103,7 +122,7 @@ const loadMenus = async () => {
 
     let menuItem: any = {};
     if (!e.meta) {
-      const { meta, children, path, name } = e.children[0];
+      const { meta, children, path } = e.children[0];
       menuItem.label = meta?.title;
       menuItem.path = path;
       menuItem.key = path;
@@ -119,10 +138,6 @@ onMounted(async () => {
     await getUserRouters();
   }
   await loadMenus();
-
-  uRouter.push({
-    name: rawMenu.value[0].children[0].path,
-  });
 });
 
 watch(
@@ -144,5 +159,13 @@ watch(
 
 .layout {
   height: 100vh;
+}
+.sub-menus {
+  width: 160px;
+  border-right: 1px solid #ddd;
+  .empty-menu {
+    color: orange;
+    text-align: center;
+  }
 }
 </style>
