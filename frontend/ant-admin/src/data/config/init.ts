@@ -1,4 +1,5 @@
 import router from '@/router';
+import { createRouters } from '@/views/layout/layout';
 
 const localComponents: any = import.meta.glob('../../views/modules/*/*/*.vue');
 /* load /views/** /*.vue */
@@ -27,4 +28,12 @@ export const loadLocalModules = () => {
       component: () => import(`../../views/modules/${path}/${componentName}`),
     });
   });
+};
+export const loadMenus = () => {
+  try {
+    const userData = localStorage.getItem('user');
+
+    const { menus } = JSON.parse(userData!);
+    createRouters(menus);
+  } catch (error) {}
 };

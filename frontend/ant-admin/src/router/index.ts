@@ -33,4 +33,11 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes,
 });
+
+// router.beforeEach(async (to, from, next) => {
+//   const token = getToken();
+//   if (!token) {
+//     next();
+//   }
+// });
 export default router;

@@ -97,7 +97,6 @@ const selectMenu = (e: SelectInfo) => {
   if (e.key)
     if (uRouter.hasRoute(routerName)) {
       const { path, label } = e.item.originItemValue as any;
-
       createRouterHistory({
         title: label || 'Untitled',
         path: path,

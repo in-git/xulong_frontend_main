@@ -11,6 +11,7 @@ const useUserStore = defineStore('user', {
         remember: true,
       },
     },
+    menus: [],
     token: '',
 
     userInfo: {},

@@ -1,3 +1,5 @@
+import type { UserRouters } from '@/api/modules/ink/menu/types';
+
 export interface Account {
   username: string;
   password: string;
@@ -18,4 +20,5 @@ export interface UserState {
   loginHistory: LoginHistory;
   token: string;
   userInfo: UserInfo;
+  menus: UserRouters[];
 }

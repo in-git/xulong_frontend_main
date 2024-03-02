@@ -7,13 +7,13 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
 import App from './App.vue';
 import './api/config/interceptor';
+import { loadMenus } from './data/config/init';
 import directive from './directive';
 import router from './router';
 import './style/index.scss';
 
 /* Load dynamic vue components for router */
-// loadLocalModules();
-
+loadMenus();
 const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
