@@ -8,7 +8,7 @@ export interface Template {
   templateData?: any;
   imgSrc: string;
   share: '0' | '1';
-  major: string;
+  major: '0' | '1';
   split: string;
   alias: string;
   scale: number;

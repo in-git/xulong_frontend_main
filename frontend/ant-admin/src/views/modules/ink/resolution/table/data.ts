@@ -1,10 +1,12 @@
 import type { IQuery } from '@/api/config/types';
 import { listResolution } from '@/api/modules/ink/resolution/resolution';
 import type { Resolution } from '@/api/modules/ink/resolution/types';
+import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/table/interface';
+import { resolutionForm } from '../form/data';
+import { openResolutionForm } from '../head/data';
 
-export const resolutionLoading = ref<boolean>(false);
 export const resolutionColumns: DefaultColumn = [
   { title: '宽度', dataIndex: 'width', default: true },
   { title: '高度', dataIndex: 'height', default: true },
@@ -25,13 +27,20 @@ export const resolutionQuery = ref<IQuery>({
   isAsc: 'desc',
   pageSize: 40,
 });
+
 export const resolutionData = ref<Resolution[]>([]);
+
 export const resolutionKeys = ref<Key[]>([]);
 
 export const loadResolutionData = async () => {
-  resolutionLoading.value = true;
+  tableLoading.value = true;
   const { data } = await listResolution();
   resolutionData.value = data.rows;
   resolutionQuery.value.total = data.total;
-  resolutionLoading.value = false;
+  tableLoading.value = false;
+};
+
+export const editResolution = (item: Resolution) => {
+  resolutionForm.value = item;
+  openResolutionForm();
 };

@@ -3,6 +3,7 @@ import { delTemplate, listTemplate } from '@/api/modules/ink/template/template';
 import type { Template } from '@/api/modules/ink/template/types';
 import type { DefaultColumn, Scope } from '@/types/management';
 import { CopyFilled, DeleteOutlined, EditFilled } from '@ant-design/icons-vue';
+import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
 import { openTemplateForm, templateForm } from '../form/data';
@@ -70,7 +71,6 @@ export const templateColumns: DefaultColumn = [
     key: 'major',
     default: true,
   },
-
   {
     title: 'Share',
     dataIndex: 'share',
@@ -94,7 +94,7 @@ export const templateDropdown = [
     title: 'Edit',
     icon: markRaw(EditFilled),
     action(item: Template) {
-      templateForm.value = item;
+      templateForm.value = useCloned(item).cloned.value;
       openTemplateForm();
     },
   },

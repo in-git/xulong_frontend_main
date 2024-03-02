@@ -64,6 +64,7 @@ declare module 'vue' {
     ATreeSelect: typeof import('ant-design-vue/es')['TreeSelect']
     ATypographyParagraph: typeof import('ant-design-vue/es')['TypographyParagraph']
     AUploadDragger: typeof import('ant-design-vue/es')['UploadDragger']
+    CheckOutlined: typeof import('@ant-design/icons-vue')['CheckOutlined']
     CloseOutlined: typeof import('@ant-design/icons-vue')['CloseOutlined']
     DeleteFilled: typeof import('@ant-design/icons-vue')['DeleteFilled']
     DesktopOutlined: typeof import('@ant-design/icons-vue')['DesktopOutlined']

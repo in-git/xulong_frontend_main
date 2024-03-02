@@ -5,16 +5,20 @@
         Edit
         <a-tag class="text-16">{{ resolutionForm.description }}</a-tag>
       </h1>
-      <div>
-        <a-button type="link">
+      <div v-if="resolutionForm.resolutionId">
+        <a-button type="link" @click="preview = !preview">
           Preview
-          <EyeFilled />
+          <EyeFilled v-if="!preview" />
+          <EyeInvisibleOutlined v-else />
         </a-button>
       </div>
     </div>
     <a-divider></a-divider>
     <!--  -->
-    <div class="preview my-12" v-if="preview"></div>
+    <div class="preview my-12" v-if="preview">
+      <PreviewVue :width="resolutionForm.width" :height="resolutionForm.height"></PreviewVue>
+    </div>
+
     <!--  -->
     <div class="form-title">Resolution Info</div>
 
@@ -24,6 +28,8 @@
           <div class="flex justify-right">
             <a-input-number
               style="width: 200px"
+              :min="50"
+              :max="2000"
               v-model:value="resolutionForm.width"
             ></a-input-number>
           </div>
@@ -33,6 +39,8 @@
           <div class="flex justify-right">
             <a-input-number
               style="width: 200px"
+              :min="50"
+              :max="2000"
               v-model:value="resolutionForm.height"
             ></a-input-number>
           </div>
@@ -80,20 +88,19 @@
 
 <script setup lang="ts">
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
-import { CaretDownOutlined, CaretRightOutlined, EyeFilled } from '@ant-design/icons-vue';
+import {
+  CaretDownOutlined,
+  CaretRightOutlined,
+  EyeFilled,
+  EyeInvisibleOutlined,
+} from '@ant-design/icons-vue';
+import PreviewVue from './Preview.vue';
 import { resolutionForm } from './data';
-
 const preview = ref(false);
 const more = ref(false);
 </script>
 
 <style lang="scss" scoped>
-.preview {
-  height: 140px;
-  background: white;
-  border: 1px solid #eee;
-  border-radius: var(--radius);
-}
 ::v-deep(.ant-form-item) {
   margin-bottom: 0;
 }

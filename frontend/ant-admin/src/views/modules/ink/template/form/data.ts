@@ -9,7 +9,7 @@ export const templateObj: Template = {
   templateColor: '',
   imgSrc: '',
   share: '0',
-  major: '',
+  major: '0',
   split: '',
   alias: '',
   scale: 0,
@@ -39,3 +39,13 @@ export const openTemplateForm = () => {
     id: 'template',
   });
 };
+export const modeOptions = [
+  {
+    label: '手动',
+    value: '0',
+  },
+  {
+    label: '自动',
+    value: '1',
+  },
+];

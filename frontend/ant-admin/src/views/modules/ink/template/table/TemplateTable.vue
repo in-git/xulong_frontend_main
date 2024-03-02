@@ -89,8 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Field } from '@/api/modules/field/types';
-import type { Template } from '@/api/modules/template/types';
+import type { Template } from '@/api/modules/ink/template/types';
 import failure from '@/assets/failure.png';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
@@ -124,7 +123,7 @@ const selectMenu = (id: string) => {
 const pageChange = (
   pagination: TablePaginationConfig,
   filters: Record<string, FilterValue>,
-  sorter: SorterResult<Field> | SorterResult<Field>[],
+  sorter: SorterResult<Template> | SorterResult<Template>[],
 ) => {
   templateQuery.value.pageNum = pagination.current;
   templateQuery.value.pageSize = pagination.pageSize;

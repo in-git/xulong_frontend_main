@@ -33,17 +33,10 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'optional'">
-          <a-dropdown trigger="click">
-            <a @click.prevent>
-              More
-              <EllipsisOutlined />
-            </a>
+          <a-dropdown-button trigger="click" @click="editFieldForm(record as Field)">
+            <a @click.prevent>Edit</a>
             <template #overlay>
               <a-menu style="height: fit-content">
-                <a-menu-item @click="edit(record as Field)">
-                  <EditOutlined />
-                  Edit
-                </a-menu-item>
                 <a-menu-item @click="deleteSelected((record as Field).fieldId)">
                   <div style="color: var(--red)">
                     <DeleteFilled />
@@ -52,7 +45,7 @@
                 </a-menu-item>
               </a-menu>
             </template>
-          </a-dropdown>
+          </a-dropdown-button>
         </template>
         <template v-else-if="column.key === 'status'">
           <a-switch
@@ -79,7 +72,7 @@ import { filedOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
-import { DeleteFilled, EditOutlined, EllipsisOutlined } from '@ant-design/icons-vue';
+import { DeleteFilled } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import type {
   FilterValue,
@@ -87,8 +80,8 @@ import type {
   SorterResult,
   TablePaginationConfig,
 } from 'ant-design-vue/es/table/interface';
-import { fieldForm } from '../form/data';
-import { openFieldForm } from '../head/data';
+import { editFieldForm } from './data';
+
 import {
   fieldData,
   fieldLoading,
@@ -145,11 +138,6 @@ const customRow = (record: Field) => {
 };
 
 /* curd */
-
-const edit = (item: Field) => {
-  fieldForm.value = item;
-  openFieldForm();
-};
 
 defineExpose({
   loadFieldData,

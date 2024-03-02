@@ -22,17 +22,20 @@
             </a-card>
             <a-card>
               <a-form-item label="Mode" required>
-                <a-radio-group button-style="solid">
-                  <a-radio-button value="a">Hangzhou</a-radio-button>
-                  <a-radio-button value="b">Shanghai</a-radio-button>
-                  <a-radio-button value="c">Beijing</a-radio-button>
-                  <a-radio-button value="d">Chengdu</a-radio-button>
+                <a-radio-group button-style="solid" v-model:value="templateForm.major">
+                  <a-radio-button :value="item.value" v-for="item in modeOptions" :key="item.value">
+                    {{ item.label }}
+                  </a-radio-button>
                 </a-radio-group>
               </a-form-item>
             </a-card>
             <a-card>
               <a-form-item label="Share" required name="share">
-                <a-segmented v-model:value="templateForm.share" :options="isOption" />
+                <a-radio-group button-style="solid" v-model:value="templateForm.share">
+                  <a-radio-button :value="item.value" v-for="item in isOption" :key="item.value">
+                    {{ item.label }}
+                  </a-radio-button>
+                </a-radio-group>
               </a-form-item>
             </a-card>
             <a-card>
@@ -42,9 +45,13 @@
             </a-card>
           </a-flex>
         </a-card>
-        <a-divider></a-divider>
-        <div class="text-center">
-          <a-button html-type="submit" type="primary">Save</a-button>
+        <div class="text-center form-save">
+          <a-button size="middle" html-type="submit" type="primary">
+            Save
+            <template #icon>
+              <SaveOutlined></SaveOutlined>
+            </template>
+          </a-button>
         </div>
       </a-form>
     </a-space>
@@ -53,7 +60,8 @@
 
 <script setup lang="ts">
 import { isOption } from '@/data/options/system';
-import { templateForm } from './data';
+import { SaveOutlined } from '@ant-design/icons-vue';
+import { modeOptions, templateForm } from './data';
 </script>
 
 <style lang="scss" scoped>

@@ -2,7 +2,10 @@ import type { IQuery } from '@/api/config/types';
 import { listField } from '@/api/modules/ink/field/field';
 import type { Field } from '@/api/modules/ink/field/types';
 import type { DefaultColumn } from '@/types/management';
+import { useCloned } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/vc-table/interface';
+import { fieldForm } from '../form/data';
+import { openFieldForm } from '../head/data';
 
 export const filedColumns: DefaultColumn = [
   { title: '字段名', dataIndex: 'fieldName', key: 'fieldName', default: true },
@@ -42,6 +45,10 @@ export const resetFieldQuery = () => {
 
 export const fieldData = ref<Field[]>();
 
+export const editFieldForm = (item: Field) => {
+  fieldForm.value = useCloned(item).cloned.value;
+  openFieldForm();
+};
 export const loadFieldData = async () => {
   fieldLoading.value = true;
   const { data } = await listField(fieldQuery.value);
