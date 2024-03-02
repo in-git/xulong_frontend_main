@@ -1,3 +1,4 @@
+import type { UserProfile } from '@/api/modules/auth/user/types';
 import type { UserRouters } from '@/api/modules/ink/menu/types';
 
 export interface Account {
@@ -13,12 +14,10 @@ export interface LoginHistory {
   remember: Account;
 }
 
-export interface UserInfo {}
-
 export interface UserState {
   /* 首页历史登录相关 */
   loginHistory: LoginHistory;
   token: string;
-  userInfo: UserInfo;
+  userInfo: UserProfile;
   menus: UserRouters[];
 }

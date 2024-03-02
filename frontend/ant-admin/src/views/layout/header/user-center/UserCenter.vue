@@ -9,7 +9,11 @@
           </Icon>
         </a-flex>
 
-        <a-card :body-style="{ padding: 0 }" :bordered="false" :loading="loading">
+        <a-card
+          :body-style="{ padding: 0, minHeight: '200px' }"
+          :bordered="false"
+          :loading="loading"
+        >
           <div class="descriptions" v-if="userInfo">
             <a-descriptions :column="1">
               <a-descriptions-item label="Nickname">
@@ -53,14 +57,13 @@
 
 <script setup lang="ts">
 import { logout } from '@/api/config/utils';
-import { userProfile } from '@/api/modules/auth/user/user';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
 import { langOptions } from '@/data/options/lang';
 import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';
 import { onClickOutside } from '@vueuse/core';
 import Profile from './Profile.vue';
-import { userInfo } from './user';
+import { getUserProfile, userInfo } from './user';
 
 const userCenterRef = ref();
 
@@ -83,16 +86,9 @@ const menus = [
   },
 ];
 
-/* When viewing user information */
-const getUserProfile = async () => {
-  loading.value = true;
-  const { data } = await userProfile();
-  userInfo.value = data.data;
-  loading.value = false;
-};
-
 onMounted(async () => {
-  getUserProfile();
+  await getUserProfile();
+  loading.value = false;
 });
 
 const emit = defineEmits(['close']);

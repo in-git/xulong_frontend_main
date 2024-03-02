@@ -16,9 +16,9 @@
         <SettingFilled />
       </Icon>
       <Icon>
-        <div class="flex gc-4 text-14" @click="showUserCenter = true">
+        <div class="flex gc-6 text-14" @click="showUserCenter = true">
           <UserOutlined />
-          <span>User</span>
+          <span>{{ userStore.$state.userInfo.userName }}</span>
           <DownOutlined />
         </div>
         <!-- Components -->
@@ -33,11 +33,12 @@
 <script setup lang="ts">
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
+import useUserStore from '@/store/user';
 import PageSetting from '@/views/page/setting/PageSetting.vue';
 import { SettingFilled } from '@ant-design/icons-vue';
 import { routerInfo } from '../layout';
 import UserCenter from './user-center/UserCenter.vue';
-
+const userStore = useUserStore();
 const showUserCenter = ref(false);
 
 const showPageSetting = () => {

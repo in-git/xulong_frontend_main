@@ -90,6 +90,7 @@ import { login } from '@/api/modules/auth/user/user';
 import { langOptions } from '@/data/options/lang';
 import type { Account } from '@/store/user/types';
 import { getToken, loginHistory, rememberAccount, setToken } from '@/store/user/utils';
+import { getUserProfile } from '@/views/layout/header/user-center/user';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import { accountForm } from './login';
@@ -114,6 +115,7 @@ const onFinish = async () => {
     }
     /* Store the password locally */
     rememberAccount(useCloned(accountForm.value).cloned.value);
+    await getUserProfile();
     router.push({
       name: 'layout',
     });
