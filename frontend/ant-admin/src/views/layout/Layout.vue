@@ -28,7 +28,7 @@
           ></a-menu>
           <div class="flex-1">
             <TabsVue></TabsVue>
-            <div style="height: calc(100% - 48px)">
+            <div style="height: calc(100% - 48px); overflow-y: auto">
               <RouterView></RouterView>
             </div>
           </div>
@@ -75,7 +75,10 @@ interface RouterMeta {
 const setChildrenMenu = (routerMeta: RouterMeta) => {
   routerInfo.value.title = routerMeta.title;
   routerInfo.value.path = routerMeta.path;
+
   const subMenus = findMenu(rawMenu.value, routerMeta.key);
+  console.log(subMenus, routerMeta.key);
+
   if (subMenus) {
     menuList.value = convert(subMenus.children);
   }
@@ -98,23 +101,13 @@ const loadMenus = async () => {
       return false;
     }
 
-    let menuItem: any = {
-      key: e.id,
-      icon: '',
-      label: e.meta?.title,
-      title: e.meta?.title,
-      children: [],
-      path: e.path,
-    };
-    if (e.meta) {
-      menuItem.title = e.meta?.title;
-      menuItem.label = e.meta?.title;
-      menuItem.path = e.path;
-    } else {
-      const { meta, children, path } = e.children[0];
+    let menuItem: any = {};
+    if (!e.meta) {
+      const { meta, children, path, name } = e.children[0];
       menuItem.label = meta?.title;
-      menuItem.title = meta?.title;
       menuItem.path = path;
+      menuItem.key = path;
+      // menuItem.icon = meta?.icon;
       menuItem.children = children;
     }
     return menuItem;
@@ -126,7 +119,6 @@ onMounted(async () => {
     await getUserRouters();
   }
   await loadMenus();
-  parentMenuKey.value = [rawMenu.value[0].id];
 
   uRouter.push({
     name: rawMenu.value[0].children[0].path,
@@ -136,7 +128,7 @@ onMounted(async () => {
 watch(
   uRouter.currentRoute,
   v => {
-    console.log('===', v);
+    parentMenuKey.value = [`${v.name?.toString()}`];
   },
   {
     deep: true,
