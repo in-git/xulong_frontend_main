@@ -1,6 +1,8 @@
 <template>
-  <div class="market p-12">
-    <h3 class="text-bold text-24 mb-12">Template List</h3>
+  <div class="market p-12 system-module">
+    <a-card class="mb-12">
+      <div class="market-title">Market List</div>
+    </a-card>
     <div :loading="loading">
       <a-row v-if="loading">
         <a-col :span="2" v-for="item in 40" :key="item" class="mb-12">
@@ -12,7 +14,7 @@
           <template #item="{ item, url }">
             <div class="card">
               <LazyImg :url="url" />
-              <p class="text">{{ item.name }}</p>
+              <div class="template-title">{{ item.name }}</div>
             </div>
           </template>
         </Waterfall>
@@ -51,10 +53,24 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .waterfall-list {
-  background: transparent;
+  border: 1px solid #fff;
   .card {
     border-radius: var(--radius);
     cursor: pointer;
+    background-color: white;
+    padding: 8px;
   }
+  .template-title {
+    line-height: 18px;
+    color: #999;
+    border-top: 1px solid #999;
+  }
+}
+.market-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+.system-module {
+  background-color: #e9e9e9;
 }
 </style>
