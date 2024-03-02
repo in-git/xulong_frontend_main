@@ -3,17 +3,17 @@
     <a-tabs v-model:activeKey="activeKey">
       <a-tab-pane key="userInfo" tab="User Info">
         <div class="p-8">
-          <div class="banner flex flex-c">
-            <div class="p-8">
-              Is Admin:
-              <CheckOutlined style="color: green" v-if="userModel.admin" />
-              <CloseOutlined style="color: red" v-else />
-            </div>
+          <div class="banner flex justify-between align-center">
             <a-avatar
               class="avatar"
               src="https://imagedelivery.net/NuIlS-icgS-GBz54pfagaw/da0075ab-6211-4184-29c2-52996df7c600/width=1024,height=1024,fit=cover"
               :size="48"
             ></a-avatar>
+            <div class="p-8">
+              Is Admin:
+              <CheckOutlined style="color: green" v-if="userModel.admin" />
+              <CloseOutlined style="color: red" v-else />
+            </div>
           </div>
           <a-form
             :model="userModel"
@@ -37,9 +37,8 @@
               <a-form-item label="Ip" name="loginIp">
                 <a-input v-model:value="userModel.loginIp" disabled></a-input>
               </a-form-item>
-              <a-divider></a-divider>
-              <div class="text-center">
-                <a-button html-type="submit" type="primary">Save</a-button>
+              <div class="text-center form-save">
+                <a-button html-type="submit" type="primary" size="middle">Save</a-button>
               </div>
             </a-flex>
           </a-form>
@@ -63,12 +62,14 @@
               placeholder="Please input old password"
             ></a-input>
           </a-form-item>
+          <a-divider></a-divider>
           <a-form-item name="newPassword" label="New password" required>
             <a-input
               v-model:value="security.newPassword"
               placeholder="Please input new password"
             ></a-input>
           </a-form-item>
+          <a-divider></a-divider>
           <a-form-item name="confirm" label="Confirm" required>
             <a-input
               v-model:value="security.newPassword"
@@ -77,8 +78,8 @@
           </a-form-item>
 
           <a-divider></a-divider>
-          <div class="text-center">
-            <a-button html-type="submit" type="primary">Save</a-button>
+          <div class="text-center form-save">
+            <a-button html-type="submit" type="primary" size="middle">Save</a-button>
           </div>
         </a-form>
       </a-tab-pane>

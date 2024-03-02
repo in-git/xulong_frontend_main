@@ -11,16 +11,11 @@
 	}
 	.banner {
 		background: linear-gradient(to bottom right, #f8b600d5, #f7267652);
-		height: 100px;
+		height: 80px;
 		margin-bottom: 48px;
 		border-radius: var(--radius);
 		position: relative;
-		padding-bottom: 4px;
-		.avatar {
-			position: absolute;
-			top: calc(100% - 24px);
-			left: 24px;
-		}
+		padding: 12px 24px;
 	}
 }
 h2 {
