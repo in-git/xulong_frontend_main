@@ -38,8 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Field } from '@/api/modules/field/types';
-import type { Resolution } from '@/api/modules/resolution/types';
+import type { Resolution } from '@/api/modules/ink/resolution/types';
 import { deviceColorOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
@@ -78,7 +77,7 @@ const columns =
 const pageChange = (
   pagination: TablePaginationConfig,
   filters: Record<string, FilterValue>,
-  sorter: SorterResult<Field> | SorterResult<Field>[],
+  sorter: SorterResult<Resolution> | SorterResult<Resolution>[],
 ) => {
   resolutionQuery.value.pageNum = pagination.current;
   resolutionQuery.value.pageSize = pagination.pageSize;
@@ -117,4 +116,3 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/field/types @/api/modules/ink/resolution/types

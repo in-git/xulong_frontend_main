@@ -54,6 +54,7 @@
 </template>
 <script setup lang="ts">
 import logoPng from '@/assets/logo.png';
+import { clearWin } from '@/data/config/window';
 import router from '@/router';
 import { pageStore } from '@/store/page/utils';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
@@ -148,6 +149,7 @@ watch(
   uRouter.currentRoute,
   v => {
     parentMenuKey.value = [`${v.name?.toString()}`];
+    clearWin();
   },
   {
     deep: true,

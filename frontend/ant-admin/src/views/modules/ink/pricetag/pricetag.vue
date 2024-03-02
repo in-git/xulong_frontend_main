@@ -6,13 +6,8 @@
 </template>
 
 <script setup lang="ts">
-import { clearWin } from '@/data/config/window';
 import HeadVue from './head/Head.vue';
 import TableVue from './table/Table.vue';
-
-onUnmounted(() => {
-  clearWin();
-});
 </script>
 
 <style lang="scss" scoped>

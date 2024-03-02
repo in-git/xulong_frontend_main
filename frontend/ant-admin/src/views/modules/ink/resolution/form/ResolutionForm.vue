@@ -1,7 +1,114 @@
 <template>
-  <div class="system-form"></div>
+  <div class="system-form">
+    <div class="flex justify-between">
+      <h1 class="text-bold text-24">
+        Edit
+        <a-tag class="text-16">{{ resolutionForm.description }}</a-tag>
+      </h1>
+      <div>
+        <a-button type="link">
+          Preview
+          <EyeFilled />
+        </a-button>
+      </div>
+    </div>
+    <a-divider></a-divider>
+    <!--  -->
+    <div class="preview my-12" v-if="preview"></div>
+    <!--  -->
+    <div class="form-title">Resolution Info</div>
+
+    <a-form :model="resolutionForm">
+      <a-card>
+        <a-form-item label="Width">
+          <div class="flex justify-right">
+            <a-input-number
+              style="width: 200px"
+              v-model:value="resolutionForm.width"
+            ></a-input-number>
+          </div>
+        </a-form-item>
+        <a-divider />
+        <a-form-item label="Height">
+          <div class="flex justify-right">
+            <a-input-number
+              style="width: 200px"
+              v-model:value="resolutionForm.height"
+            ></a-input-number>
+          </div>
+        </a-form-item>
+        <a-divider />
+        <a-form-item label="Description">
+          <div class="flex justify-right">
+            <a-input style="width: 200px" v-model:value="resolutionForm.description"></a-input>
+          </div>
+        </a-form-item>
+        <a-divider />
+        <a-form-item label="Scale">
+          <div class="flex justify-right">
+            <a-input-number
+              :step="0.1"
+              style="width: 200px"
+              v-model:value="resolutionForm.scale"
+            ></a-input-number>
+          </div>
+        </a-form-item>
+      </a-card>
+      <!--  -->
+      <div class="form-title">
+        <a-button type="link" @click="more = !more">
+          More
+          <CaretRightOutlined v-if="!more" />
+          <CaretDownOutlined v-else />
+        </a-button>
+      </div>
+      <a-card v-if="more">
+        <DeviceColorPicker v-model="resolutionForm.color"></DeviceColorPicker>
+      </a-card>
+      <a-divider></a-divider>
+      <div class="save text-center">
+        <a-button type="primary" size="middle">
+          Save
+          <template #icon>
+            <SaveOutlined />
+          </template>
+        </a-button>
+      </div>
+    </a-form>
+  </div>
 </template>
 
-<script setup></script>
+<script setup lang="ts">
+import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
+import { CaretDownOutlined, CaretRightOutlined, EyeFilled } from '@ant-design/icons-vue';
+import { resolutionForm } from './data';
 
-<style lang="scss" scoped></style>
+const preview = ref(false);
+const more = ref(false);
+</script>
+
+<style lang="scss" scoped>
+.preview {
+  height: 140px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+}
+::v-deep(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+::v-deep(.ant-divider) {
+  margin: 12px 0;
+}
+.form-title {
+  margin: 12px 0;
+  font-size: 18px;
+  color: #113;
+}
+.save {
+  position: sticky;
+  bottom: 0;
+  padding: 24px;
+}
+</style>

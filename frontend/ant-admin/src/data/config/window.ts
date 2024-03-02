@@ -1,3 +1,4 @@
+import type { SystemModule } from '@/store/page/types';
 import { nanoid } from 'nanoid';
 
 interface Window {
@@ -32,10 +33,18 @@ export const openWin = (config: Window) => {
   }
 };
 
+const whiteList = ['system_setting'];
+
 export const clearWin = () => {
-  win.value = [];
+  win.value = win.value.filter(e => {
+    return whiteList.includes(e.id || '');
+  });
 };
 
-export const closeWin = (id: string) => {
-  win.value = win.value.filter(e => e.id !== id);
+export const closeWin = (id: SystemModule) => {
+  win.value = win.value.filter(e => {
+    if (e.id !== id && e.id !== 'system_setting') {
+      return e;
+    }
+  });
 };

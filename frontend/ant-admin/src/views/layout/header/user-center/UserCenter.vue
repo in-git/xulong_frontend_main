@@ -77,6 +77,7 @@ const menus = [
         component: markRaw(Profile),
         w: 700,
         h: 600,
+        id: 'system_setting',
       });
     },
   },

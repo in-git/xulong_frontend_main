@@ -3,9 +3,8 @@
     <TableHead title="Resolution List">
       <template #search>
         <a-flex :align="'center'" :gap="8">
-          <a-button type="primary">
+          <a-button type="primary" @click="openResolutionForm">
             Create
-
             <template #icon>
               <PlusOutlined />
             </template>
@@ -28,6 +27,7 @@
 <script setup lang="ts">
 import TableHead from '@/views/components/table-head/TableHead.vue';
 import type { ReloadOutlined } from '@ant-design/icons-vue';
+import { openResolutionForm } from '../head/data';
 import { loadResolutionData, resolutionLoading } from '../table/data';
 </script>
 

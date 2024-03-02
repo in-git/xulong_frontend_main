@@ -3,7 +3,7 @@ export interface Resolution {
   width: number;
   height: number;
   code: string;
-  color: string;
+  color: '0' | '1' | '2';
   description: string;
   dpi: number;
   mode: string;
