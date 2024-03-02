@@ -88,7 +88,7 @@
               </a-col>
             </a-row>
             <a-divider></a-divider>
-            <div class="text-center">
+            <div class="text-center form-save">
               <a-button type="primary" htmlType="submit">
                 <template #icon>
                   <SaveOutlined />

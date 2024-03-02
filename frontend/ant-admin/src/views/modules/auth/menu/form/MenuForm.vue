@@ -104,7 +104,7 @@
             </a-card>
           </a-col>
         </a-row>
-        <div class="text-center save">
+        <div class="text-center form-save">
           <a-button type="primary">
             <template #icon>
               <SaveOutlined />
@@ -145,15 +145,5 @@ onMounted(() => {
   height: 340px;
   background: white;
   overflow-y: auto;
-}
-.save {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  padding: 12px;
-  pointer-events: none;
-  * {
-    pointer-events: initial;
-  }
 }
 </style>

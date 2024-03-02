@@ -66,7 +66,7 @@
         <DeviceColorPicker v-model="resolutionForm.color"></DeviceColorPicker>
       </a-card>
       <a-divider></a-divider>
-      <div class="save text-center">
+      <div class="form-save text-center">
         <a-button type="primary" size="middle">
           Save
           <template #icon>
