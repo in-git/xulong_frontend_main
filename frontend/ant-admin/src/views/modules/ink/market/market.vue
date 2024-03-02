@@ -10,11 +10,14 @@
         </a-col>
       </a-row>
       <div v-else>
-        <Waterfall :list="imageList" :gutter="24">
+        <Waterfall :list="imageList" :gutter="24" style="min-height: 700px">
           <template #item="{ item, url }">
-            <div class="card">
-              <LazyImg :url="url" />
+            <div class="card" @click="current = item.id" :class="{ active: current === item.id }">
+              <LazyImg :url="url" style="border-bottom: 1px solid #ddd" />
               <div class="template-title">{{ item.name }}</div>
+              <div class="copied flex flex-s">
+                <a-button type="primary">Use</a-button>
+              </div>
             </div>
           </template>
         </Waterfall>
@@ -30,7 +33,10 @@ import 'vue-waterfall-plugin-next/dist/style.css';
 import type { ViewCard } from 'vue-waterfall-plugin-next/dist/types/types/waterfall';
 
 const imageList = ref<ViewCard[]>([]);
+
 const loading = ref(true);
+
+const current = ref<string>('');
 const getTemplateImages = async () => {
   loading.value = true;
   const { data } = await listMarket();
@@ -58,12 +64,33 @@ onMounted(() => {
     border-radius: var(--radius);
     cursor: pointer;
     background-color: white;
-    padding: 8px;
+    border: 2px solid #e4e4e4;
+    overflow: hidden;
+
+    .copied {
+      background: #00000079;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(100%);
+      opacity: 0;
+      transition: opacity 0.1s;
+      transition-delay: 0.1s;
+    }
+    &:hover {
+      .copied {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
   }
   .template-title {
     line-height: 18px;
-    color: #999;
-    border-top: 1px solid #999;
+    color: #252623;
+    padding: 8px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
   }
 }
 .market-title {
@@ -71,6 +98,9 @@ onMounted(() => {
   font-weight: bold;
 }
 .system-module {
-  background-color: #e9e9e9;
+  background-color: #f5f2f3;
+}
+.active {
+  border: 2px solid var(--primary) !important;
 }
 </style>
