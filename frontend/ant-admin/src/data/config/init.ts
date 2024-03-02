@@ -17,7 +17,7 @@ export const loadLocalModules = () => {
       return {
         name,
         path: pathName,
-        componentName: parts[2],
+        componentName: parts[2].split('.')[0],
       };
     }
     const { path, name, componentName } = getPathName(key.replace(prefix, ''));
@@ -25,7 +25,10 @@ export const loadLocalModules = () => {
     router.addRoute('layout', {
       name,
       path,
-      component: () => import(`../../views/modules/${path}/${componentName}`),
+      // @ts-ignore
+      // @ts-nocheck
+      /* eslint-disabled */
+      component: () => import(`../../views/modules/${path}/${componentName}.vue`),
     });
   });
 };
