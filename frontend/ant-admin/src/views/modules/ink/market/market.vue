@@ -3,25 +3,18 @@
     <a-card class="mb-12">
       <div class="market-title">Market List</div>
     </a-card>
-    <div :loading="loading">
-      <a-row v-if="loading">
-        <a-col :span="2" v-for="item in 40" :key="item" class="mb-12">
-          <a-skeleton-image />
-        </a-col>
-      </a-row>
-      <div v-else>
-        <Waterfall :list="imageList" :gutter="24" style="min-height: 700px">
-          <template #item="{ item, url }">
-            <div class="card" @click="current = item.id" :class="{ active: current === item.id }">
-              <LazyImg :url="url" style="border-bottom: 1px solid #ddd" />
-              <div class="template-title">{{ item.name }}</div>
-              <div class="copied flex flex-s">
-                <a-button type="primary">Use</a-button>
-              </div>
+    <div>
+      <Waterfall :list="imageList" style="min-height: 700px">
+        <template #item="{ item, url }">
+          <div class="card" @click="current = item.id" :class="{ active: current === item.id }">
+            <LazyImg :url="url" style="border-bottom: 1px solid #ddd" />
+            <div class="template-title">{{ item.name }}</div>
+            <div class="copied flex flex-s">
+              <a-button type="primary">Use</a-button>
             </div>
-          </template>
-        </Waterfall>
-      </div>
+          </div>
+        </template>
+      </Waterfall>
     </div>
   </div>
 </template>

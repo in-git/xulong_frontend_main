@@ -4,6 +4,23 @@ import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/table/interface';
 
+export const roleQuery = ref<IQuery>({
+  pageNum: 1,
+  total: 0,
+  isAsc: 'desc',
+  //   orderByColumn: 'tag_code',
+  pageSize: 20,
+});
+
+export const roleData = ref<any>();
+export const roleKeys = ref<Key[]>([]);
+export const loadRoleData = async () => {
+  tableLoading.value = true;
+  const { data } = await listRole();
+  roleData.value = data.rows;
+  roleQuery.value.total = data.total;
+  tableLoading.value = false;
+};
 export const roleColumns: DefaultColumn = [
   {
     key: 'roleName',
@@ -36,42 +53,10 @@ export const roleColumns: DefaultColumn = [
     dataIndex: 'remark',
     default: true,
   },
-  // {
-  //   key: "roleId",
-  //   title: "ID",
-  //   dataIndex: "roleId",
-  // },
   {
     key: 'actions',
     title: '操作',
     dataIndex: 'actions',
     default: true,
   },
-  //   {
-  //     key: "dataScope",
-  //     title: "数据范围",
-  //     dataIndex: "dataScope",
-  //   },
-  // {
-  //   key: "menuCheckStrictly",
-  //   title: "菜单选择权限",
-  //   dataIndex: "menuCheckStrictly",
-  // },
 ];
-export const roleQuery = ref<IQuery>({
-  pageNum: 1,
-  total: 0,
-  isAsc: 'desc',
-  //   orderByColumn: 'tag_code',
-  pageSize: 20,
-});
-
-export const roleData = ref<any>();
-export const roleKeys = ref<Key[]>([]);
-export const loadRoleData = async () => {
-  tableLoading.value = true;
-  const { data } = await listRole();
-  roleData.value = data.rows;
-  roleQuery.value.total = data.total;
-  tableLoading.value = false;
-};
