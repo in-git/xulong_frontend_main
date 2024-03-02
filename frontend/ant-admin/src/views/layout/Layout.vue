@@ -34,14 +34,19 @@
               <span class="text-999 text-12">Please select the parent router</span>
             </a-empty>
           </div>
-          <KeepAlive>
-            <div class="flex-1">
-              <TabsVue></TabsVue>
-              <div style="height: calc(100% - 48px); overflow-y: auto">
-                <RouterView></RouterView>
-              </div>
+
+          <div class="flex-1">
+            <TabsVue></TabsVue>
+            <div style="height: calc(100% - 48px); overflow-y: auto">
+              <RouterView v-slot="{ Component }">
+                <transition name="slide-fade">
+                  <KeepAlive>
+                    <component :is="Component"></component>
+                  </KeepAlive>
+                </transition>
+              </RouterView>
             </div>
-          </KeepAlive>
+          </div>
         </div>
       </a-layout-content>
     </a-layout>

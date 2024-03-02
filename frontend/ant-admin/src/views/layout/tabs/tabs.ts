@@ -12,9 +12,9 @@ export interface RouterHistory {
 export const currentTab = ref<string>('home');
 export const routerHistory = ref<RouterHistory[]>([
   {
-    title: 'Home',
+    title: 'Welcome',
     path: '/layout',
-    name: 'home',
+    name: 'welcome',
     closeable: false,
   },
 ]);
