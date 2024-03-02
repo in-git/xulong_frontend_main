@@ -16,10 +16,10 @@ export const routes = [
     component: () => import('../views/layout/Layout.vue'),
     children: [],
   },
-  // {
-  //   path: '/:pathMatch(.*)',
-  //   redirect: '/login',
-  // },
+  {
+    path: '/:pathMatch(.*)',
+    redirect: '/login',
+  },
 ];
 
 const router = createRouter({

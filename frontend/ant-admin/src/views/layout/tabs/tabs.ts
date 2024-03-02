@@ -3,6 +3,7 @@ interface RouterHistory {
   path: string;
   name: string;
   closeable: boolean;
+  icon?: any;
 }
 export const routerHistory = ref<RouterHistory[]>([
   {

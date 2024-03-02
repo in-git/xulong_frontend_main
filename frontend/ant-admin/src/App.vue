@@ -1,7 +1,7 @@
 <template>
   <ConfigProvider
     :theme="theme"
-    :locale="locale"
+    :locale="getLang()"
     :componentSize="page.$state.size"
     :direction="page.$state.direction"
     :wave="{
@@ -36,11 +36,13 @@
 import Draggable from '@/components/draggable/Draggable.vue';
 import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
-import zhCN from 'ant-design-vue/es/locale/zh_CN';
+import en_US from 'ant-design-vue/es/locale/en_US';
 import axios from 'axios';
+import { langOptions } from './data/options/lang';
+import { useLangStore } from './store/lang/lang';
 import { pageStore } from './store/page/utils';
 
-const locale = ref(zhCN);
+const langStore = useLangStore();
 const page = pageStore();
 const theme = computed(() => {
   return {
@@ -64,6 +66,16 @@ const close = (id?: string) => {
 onMounted(async () => {
   setAxiosConfig(); /* Load dynamic vue components for router */
 });
+
+const getLang = () => {
+  return (
+    langOptions.find(e => {
+      if (langStore.$state.locale === e.value) {
+        return e;
+      }
+    })?.locale || en_US
+  );
+};
 </script>
 
 <style lang="scss" scoped>

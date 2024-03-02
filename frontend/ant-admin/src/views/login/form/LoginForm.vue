@@ -87,11 +87,12 @@
 
 <script setup lang="ts">
 import { login } from '@/api/modules/auth/user/user';
+import { langOptions } from '@/data/options/lang';
 import type { Account } from '@/store/user/types';
 import { getToken, loginHistory, rememberAccount, setToken } from '@/store/user/utils';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
-import { accountForm, langOptions } from './login';
+import { accountForm } from './login';
 
 const router = useRouter();
 const history = loginHistory();

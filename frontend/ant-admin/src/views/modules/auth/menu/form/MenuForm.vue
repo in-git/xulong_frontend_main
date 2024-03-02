@@ -4,22 +4,24 @@
       <a-card>
         <h1 class="text-bold text-24">
           Edit
-          <a-tag class="text-16">{{ menuQuery.menuName }}</a-tag>
+          <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
         </h1>
       </a-card>
       <a-form layout="horizontal">
         <a-row :gutter="12">
-          <a-col :span="12">
+          <a-col :span="24">
             <a-flex vertical :gap="12">
-              <h4 class="text-bold text-18 px-12">Edit Menu Info</h4>
-              <a-card :bodyStyle="{ height: '340px' }">
-                <a-form-item label="Menu Name">
+              <a-card>
+                <template #title>
+                  <h4 class="text-999 text-18">Edit Menu Info</h4>
+                </template>
+                <a-form-item label="Menu Name" required>
                   <div class="text-right">
                     <a-input v-model:value="menuForm.menuName" style="width: 200px"></a-input>
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Order">
+                <a-form-item label="Order" required>
                   <div class="text-right">
                     <a-input-number
                       v-model:value="menuForm.orderNum"
@@ -28,17 +30,25 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Component">
-                  <div class="text-right">
-                    <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
-                  </div>
-                </a-form-item>
-                <a-divider></a-divider>
-                <a-form-item label="Type">
+                <template v-if="menuForm.menuType === 'M'">
+                  <a-form-item label="Component" required>
+                    <div class="text-right">
+                      <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
+                    </div>
+                  </a-form-item>
+                  <a-divider></a-divider>
+                  <a-form-item label="Path" required>
+                    <div class="text-right">
+                      <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
+                    </div>
+                  </a-form-item>
+                  <a-divider></a-divider>
+                </template>
+                <a-form-item label="Type" required>
                   <div class="flex justify-right">
-                    <div style="width: 200px">
+                    <div style="width: 200px" class="flex justify-right">
                       <a-segmented
-                        block
+                        button-style="solid"
                         v-model:value="menuForm.menuType"
                         :options="menuTypeOptions"
                       />
@@ -46,22 +56,22 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Visible">
+                <a-form-item label="Visible" required>
                   <div class="flex justify-right">
-                    <div style="width: 200px">
-                      <a-segmented block v-model:value="menuForm.visible" :options="isOption" />
+                    <div style="width: 200px" class="flex justify-right">
+                      <a-radio-group v-model:value="menuForm.visible" :options="isOption" />
                     </div>
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Icon">
+                <a-form-item label="Icon" required>
                   <div class="flex justify-right">
                     <a-popover
                       trigger="click"
                       :overlayInnerStyle="{ padding: 0 }"
                       v-model:open="popover"
                     >
-                      <a-button>Select Icon</a-button>
+                      <a-input v-model:value="menuForm.icon" style="width: 200px"></a-input>
                       <template #content>
                         <IconSelector
                           @close="popover = false"
@@ -74,24 +84,33 @@
               </a-card>
             </a-flex>
           </a-col>
-          <a-col :span="12">
-            <h4 class="text-bold text-18 px-12">Select Parent</h4>
-            <div class="tree-data p-12">
-              <a-tree
-                blockNode
-                class="w-100"
-                :fieldNames="{
-                  title: 'menuName',
-                  key: 'menuId',
-                }"
-                :treeData="treeData"
-              ></a-tree>
-            </div>
+          <a-col :span="24" class="mt-12">
+            <a-card>
+              <template #title>
+                <h4 class="text-999 text-18">Select Parent</h4>
+              </template>
+              <div class="tree-data">
+                <a-tree
+                  blockNode
+                  class="w-100"
+                  v-model:selected-keys="selectedKeys"
+                  :fieldNames="{
+                    title: 'menuName',
+                    key: 'menuId',
+                  }"
+                  :treeData="treeData"
+                ></a-tree>
+              </div>
+            </a-card>
           </a-col>
         </a-row>
-        <a-divider></a-divider>
-        <div class="text-center">
-          <a-button type="primary">Save</a-button>
+        <div class="text-center save">
+          <a-button type="primary">
+            <template #icon>
+              <SaveOutlined />
+            </template>
+            Save
+          </a-button>
         </div>
       </a-form>
     </a-space>
@@ -102,13 +121,16 @@
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
-import { menuQuery, menuRawData } from '../table/data';
+import { menuRawData } from '../table/data';
 import { menuForm, menuTypeOptions } from './data';
 
+const selectedKeys = ref<string[]>([]);
 const treeData = ref();
 const popover = ref(false);
+
 onMounted(() => {
   treeData.value = buildTree(menuRawData.value);
+  selectedKeys.value = [menuForm.value.parentId];
 });
 </script>
 
@@ -117,12 +139,21 @@ onMounted(() => {
   margin-bottom: 0;
 }
 ::v-deep(.ant-divider-horizontal) {
-  margin: 16px 0;
+  margin: 14px 0;
 }
 .tree-data {
   height: 340px;
   background: white;
   overflow-y: auto;
-  margin-top: 12px;
+}
+.save {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px;
+  pointer-events: none;
+  * {
+    pointer-events: initial;
+  }
 }
 </style>

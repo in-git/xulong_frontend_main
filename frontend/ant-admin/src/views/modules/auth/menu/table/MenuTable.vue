@@ -99,13 +99,13 @@ onMounted(async () => {
   loadMenuData();
 });
 
-const customRow = (record: any) => {
+const customRow = (record: SystemMenu) => {
   return {
     onClick: () => {
-      if (tableKeys.value.includes(record.id)) {
-        tableKeys.value = tableKeys.value.filter(e => e !== record.id);
+      if (tableKeys.value.includes(record.menuId)) {
+        tableKeys.value = tableKeys.value.filter(e => e !== record.menuId);
       } else {
-        tableKeys.value.push(record.id);
+        tableKeys.value.push(record.menuId);
       }
     },
     ondblclick() {

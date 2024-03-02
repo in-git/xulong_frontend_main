@@ -43,4 +43,8 @@ export const menuTypeOptions = [
     label: 'Button',
     value: 'C',
   },
+  {
+    label: 'IFrame',
+    value: 'F',
+  },
 ];

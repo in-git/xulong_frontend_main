@@ -19,5 +19,6 @@ import { routerHistory } from './tabs';
 .router-tabs {
   height: 48px;
   line-height: 48px;
+  background: #f8f8f8;
 }
 </style>

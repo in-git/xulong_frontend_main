@@ -41,7 +41,7 @@
               <template #icon>
                 <TranslationOutlined />
               </template>
-              <a-menu-item>English</a-menu-item>
+              <a-menu-item v-for="item in langOptions">{{ item.label }}</a-menu-item>
             </a-sub-menu>
           </a-menu>
         </div>
@@ -56,6 +56,7 @@ import { logout } from '@/api/config/utils';
 import { userProfile } from '@/api/modules/auth/user/user';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
+import { langOptions } from '@/data/options/lang';
 import { CloseOutlined, EditFilled, TranslationOutlined } from '@ant-design/icons-vue';
 import { onClickOutside } from '@vueuse/core';
 import Profile from './Profile.vue';

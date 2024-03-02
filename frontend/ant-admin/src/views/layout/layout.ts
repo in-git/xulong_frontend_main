@@ -1,5 +1,6 @@
 import { getRouters } from '@/api/modules/ink/menu/menu';
 import type { UserRouters } from '@/api/modules/ink/menu/types';
+
 export interface Menu {
   key: number | string;
   icon: any;
@@ -8,8 +9,8 @@ export interface Menu {
   children: Menu[];
   path?: string;
 }
+
 export const rawMenu = ref<UserRouters[]>([]);
-export const collapsed = ref(true);
 
 export const getUserRouters = async () => {
   const { data } = await getRouters();
@@ -32,10 +33,8 @@ export const convert = (source: UserRouters[]): Menu[] => {
     }
 
     if (!item.meta) {
-      const title = item.children[0].meta?.title.toLocaleLowerCase() || '';
       const path = item.children[0].path.toLocaleLowerCase() || '/';
-      target.title = title;
-      target.label = title;
+      target.title = item.children[0].meta?.title.toLocaleLowerCase() || '';
       target.key = path;
       target.path = path;
       target.id = item.children[0].id;
@@ -53,6 +52,7 @@ export const convert = (source: UserRouters[]): Menu[] => {
     return target;
   });
 };
+
 export const findMenu = (tree: UserRouters[], id: string | number): undefined | UserRouters => {
   let target: UserRouters | undefined = undefined;
   tree.forEach(e => {
@@ -65,6 +65,7 @@ export const findMenu = (tree: UserRouters[], id: string | number): undefined | 
   });
   return target;
 };
+
 export const routerInfo = ref({
   title: '',
   path: '',

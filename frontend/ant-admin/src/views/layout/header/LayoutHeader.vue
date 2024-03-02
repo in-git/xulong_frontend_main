@@ -2,7 +2,10 @@
   <div class="core-head h-100 px-12">
     <a-flex :gap="8" :align="'center'">
       <a-breadcrumb>
-        <a-breadcrumb-item>Home</a-breadcrumb-item>
+        <a-breadcrumb-item>
+          <HomeFilled />
+          Home
+        </a-breadcrumb-item>
         <a-breadcrumb-item>
           <a>{{ routerInfo.title }}</a>
         </a-breadcrumb-item>
@@ -36,6 +39,7 @@ import PageSetting from '@/views/page/setting/PageSetting.vue';
 import { SettingFilled } from '@ant-design/icons-vue';
 import { routerInfo } from '../layout';
 import UserCenter from './user-center/UserCenter.vue';
+
 const showUserCenter = ref(false);
 
 const showPageSetting = () => {

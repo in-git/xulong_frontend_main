@@ -69,7 +69,7 @@
                 <a-divider class="my-8"></a-divider>
 
                 <a-form-item label="Select station" v-if="tagForm.bindMode === '0'">
-                  <div class="devices">
+                  <div class="devices" v-if="stations.length > 0">
                     <ul>
                       <li v-for="(item, key) in stations" :key="key">
                         <img :src="stationPng" width="32" />
@@ -80,6 +80,7 @@
                       </li>
                     </ul>
                   </div>
+                  <a-empty v-else></a-empty>
                 </a-form-item>
                 <div class="station-desc text-333" v-else>
                   Currently in automatic mode, the best base station will be selected

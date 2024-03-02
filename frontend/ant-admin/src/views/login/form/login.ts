@@ -11,14 +11,3 @@ export const accountForm = ref<AccountForm>({
   remember: true,
   lang: 'zh',
 });
-
-export const langOptions = [
-  {
-    label: 'Chinese',
-    value: 'zh',
-  },
-  {
-    label: 'English',
-    value: 'en',
-  },
-];

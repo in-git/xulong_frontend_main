@@ -8,6 +8,7 @@ const useUserStore = defineStore('user', {
       remember: {
         username: '',
         password: '',
+        remember: true,
       },
     },
     token: '',
