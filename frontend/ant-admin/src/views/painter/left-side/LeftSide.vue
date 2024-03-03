@@ -9,7 +9,26 @@
               Component
             </div>
           </template>
+          <a-card :bordered="false" title="Base Component">
+            <ul class="component-list">
+              <li v-for="item in componentList" :key="item.value">
+                <img :src="item.image" width="32" alt="" />
+                <div class="mt-4 text-999">{{ item.label }}</div>
+              </li>
+            </ul>
+          </a-card>
+
+          <a-card class="mt-8" title="Dynamic list">
+            <ul class="component-list">
+              <li>
+                <img :src="textPng" width="32" />
+                <div class="text-999">Text</div>
+              </li>
+            </ul>
+          </a-card>
         </a-tab-pane>
+
+        <!--  -->
         <a-tab-pane key="Layer">
           <template #tab>
             <div class="text-12">
@@ -25,7 +44,8 @@
 
 <script setup lang="ts">
 import { BorderlessTableOutlined, CodeSandboxOutlined } from '@ant-design/icons-vue';
-
+import textPng from '../assets/text.png';
+import { componentList } from './data';
 const activeKey = ref('Component');
 </script>
 
@@ -34,5 +54,29 @@ const activeKey = ref('Component');
   width: 260px;
   border-right: 1px solid #ddd;
   height: 100%;
+  .component-list {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 0.33fr));
+    li {
+      width: 100%;
+      text-align: center;
+      background: #f7f7f7;
+      min-height: 64px;
+      padding: 4px 0;
+      border-radius: var(--radius);
+      cursor: pointer;
+      &:hover {
+        background: #e5e5e5;
+        div {
+          color: #333;
+        }
+      }
+    }
+  }
+}
+
+::v-deep(.ant-card) {
+  box-shadow: none !important;
 }
 </style>

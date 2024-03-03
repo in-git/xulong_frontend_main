@@ -5,7 +5,7 @@
         <a-flex :gap="8" justify="space-between" :align="'center'">
           <div class="flex gc-4 align-center">
             <div class="create px-12">
-              <a-dropdown placement="bottomCenter">
+              <a-dropdown placement="bottom">
                 <div @click="createTemplate">
                   新建模板
                   <FormatPainterOutlined />
