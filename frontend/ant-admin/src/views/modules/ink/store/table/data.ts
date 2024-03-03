@@ -33,7 +33,7 @@ export const storeColumns: DefaultColumn = [
   { title: '编码', dataIndex: 'storeNo', default: true },
   { title: '用户名', dataIndex: 'userName', default: true },
   // { title: "ID", dataIndex: "id" },
-  { title: '操作', dataIndex: 'actions', width: 180, default: true },
+  { title: '操作', dataIndex: 'optional', width: 180, default: true },
   // { title: "更新时间", dataIndex: "updateTime" },
   // { title: "用户ID", dataIndex: "user.userId" },
   // { title: "父级ID", dataIndex: "parentId" },

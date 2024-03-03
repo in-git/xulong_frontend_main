@@ -3,12 +3,19 @@
     <a-card class="mb-12">
       <div class="market-title">Market List</div>
     </a-card>
-    <div>
-      <Waterfall :list="imageList" style="min-height: 700px">
+    <div class="mark-container">
+      <Waterfall :list="imageList" class="h-100" :gutter="8">
         <template #item="{ item, url }">
           <div class="card" @click="current = item.id" :class="{ active: current === item.id }">
             <LazyImg :url="url" style="border-bottom: 1px solid #ddd" />
-            <div class="template-title">{{ item.name }}</div>
+            <div class="template-title">
+              <div>
+                <a-tag :bordered="false">{{ item.desc }}</a-tag>
+              </div>
+              <div class="mt-4">
+                {{ item.name }}
+              </div>
+            </div>
             <div class="copied flex flex-s">
               <a-button type="primary">Use</a-button>
             </div>
@@ -25,6 +32,7 @@ import { LazyImg, Waterfall } from 'vue-waterfall-plugin-next';
 import 'vue-waterfall-plugin-next/dist/style.css';
 import type { ViewCard } from 'vue-waterfall-plugin-next/dist/types/types/waterfall';
 
+import { marketQuery } from './data';
 const imageList = ref<ViewCard[]>([]);
 
 const loading = ref(true);
@@ -32,14 +40,14 @@ const loading = ref(true);
 const current = ref<string>('');
 const getTemplateImages = async () => {
   loading.value = true;
-  const { data } = await listMarket();
+  const { data } = await listMarket(marketQuery.value);
   //  imageList.value=data
-  console.log(data);
   imageList.value = data.rows.map(e => {
     return {
       src: e.imgSrc,
       name: e.templateName,
       id: e.templateId,
+      desc: e.resolutionDesc,
     };
   });
   loading.value = false;
@@ -51,49 +59,5 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.waterfall-list {
-  border: 1px solid #fff;
-  .card {
-    border-radius: var(--radius);
-    cursor: pointer;
-    background-color: white;
-    border: 2px solid #e4e4e4;
-    overflow: hidden;
-
-    .copied {
-      background: #00000079;
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: calc(100%);
-      opacity: 0;
-      transition: opacity 0.1s;
-      transition-delay: 0.1s;
-    }
-    &:hover {
-      .copied {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-  }
-  .template-title {
-    line-height: 18px;
-    color: #252623;
-    padding: 8px;
-    font-weight: bold;
-    border-bottom: 1px solid #eee;
-  }
-}
-.market-title {
-  font-size: 18px;
-  font-weight: bold;
-}
-.system-module {
-  background-color: #f5f2f3;
-}
-.active {
-  border: 2px solid var(--primary) !important;
-}
+@import './style';
 </style>

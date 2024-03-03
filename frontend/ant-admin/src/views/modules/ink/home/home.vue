@@ -22,5 +22,6 @@ import WorkspaceVue from './workspace/Workspace.vue';
   padding: 24px;
   gap: 24px;
   overflow-y: auto;
+  padding-top: 0;
 }
 </style>

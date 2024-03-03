@@ -1,6 +1,6 @@
 <template>
   <div>
-    <TableHead title="Template"></TableHead>
+    <TableHead title="Store List"></TableHead>
   </div>
 </template>
 

@@ -30,9 +30,7 @@
               ></a-menu>
             </template>
 
-            <a-empty v-else class="mt-24">
-              <span class="text-999 text-12">Please select the parent router</span>
-            </a-empty>
+            <a-empty v-else class="mt-24" description="Please select the parent router"></a-empty>
           </div>
 
           <div class="flex-1">

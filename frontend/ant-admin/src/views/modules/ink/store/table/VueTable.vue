@@ -22,12 +22,19 @@
         selectedRowKeys: storeKeys,
         onChange,
       }"
-      rowKey="any"
-    ></a-table>
+      rowKey="id"
+    >
+      <template #bodyCell="{ column }">
+        <template v-if="column.key === 'optional'">
+          <a-dropdown-button>Edit</a-dropdown-button>
+        </template>
+      </template>
+    </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { Store } from '@/api/modules/ink/store/store';
 import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
@@ -73,7 +80,7 @@ onMounted(async () => {
   loadStoreData();
 });
 
-const customRow = (record: any) => {
+const customRow = (record: Store) => {
   return {
     onClick: () => {
       if (storeKeys.value.includes(record.id)) {
