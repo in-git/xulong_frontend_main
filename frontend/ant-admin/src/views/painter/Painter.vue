@@ -1,11 +1,16 @@
 <template>
   <div class="painter">
-    <PainterHead></PainterHead>
-    <div class="flex container">
-      <LeftSidebar></LeftSidebar>
-      <PainterBody></PainterBody>
-      <RightSidebar></RightSidebar>
-    </div>
+    <template v-if="isFinished">
+      <PainterHead></PainterHead>
+      <div class="flex container">
+        <LeftSidebar></LeftSidebar>
+        <PainterBody></PainterBody>
+        <RightSidebar></RightSidebar>
+      </div>
+    </template>
+    <template v-else>
+      <CreatePainter></CreatePainter>
+    </template>
   </div>
 </template>
 
@@ -14,6 +19,9 @@ import PainterBody from './body/PainterBody.vue';
 import PainterHead from './head/PainterHead.vue';
 import LeftSidebar from './left-side/LeftSide.vue';
 import RightSidebar from './right-sidebar/RightSidebar.vue';
+
+import CreatePainter from './create-painter/CreatePainter.vue';
+import { isFinished } from './painter';
 </script>
 
 <style lang="scss" scoped>
