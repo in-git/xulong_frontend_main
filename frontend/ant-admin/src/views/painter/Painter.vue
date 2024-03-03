@@ -29,6 +29,7 @@ import { isFinished } from './painter';
   height: 100vh;
   min-width: 1280px;
   overflow-y: hidden;
+  user-select: none;
   .container {
     height: calc(100% - 48px);
   }

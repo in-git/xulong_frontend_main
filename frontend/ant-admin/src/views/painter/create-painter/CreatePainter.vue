@@ -27,11 +27,15 @@
           <a-card>
             <a-flex justify="space-between">
               <div>Template Name</div>
-              <a-input placeholder="Please input template name!" style="width: 200px"></a-input>
+              <a-input
+                v-model:value="stageConfig.name"
+                placeholder="Please input template name!"
+                style="width: 200px"
+              ></a-input>
             </a-flex>
           </a-card>
           <a-card :bordered="false" title="Select Color">
-            <DeviceColorPicker v-model="color"></DeviceColorPicker>
+            <DeviceColorPicker v-model="stageConfig.deviceColor"></DeviceColorPicker>
           </a-card>
           <a-card :bordered="false" title="Select Screen">
             <a-empty></a-empty>
@@ -53,8 +57,10 @@ import Icon from '@/components/icon/Icon.vue';
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
 import configPng from '../assets/config.png';
 import createPng from '../assets/create.png';
+import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
 const router = useRouter();
+
 const goBack = () => {
   router.go(-1);
 };
