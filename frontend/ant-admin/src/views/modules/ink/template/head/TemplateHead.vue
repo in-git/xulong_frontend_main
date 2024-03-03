@@ -5,8 +5,18 @@
         <a-flex :gap="8" justify="space-between" :align="'center'">
           <div class="flex gc-4 align-center">
             <div class="create px-12">
-              新建模板
-              <FormatPainterOutlined />
+              <a-dropdown placement="bottomCenter">
+                <div @click="createTemplate">
+                  新建模板
+                  <FormatPainterOutlined />
+                </div>
+                <template #overlay>
+                  <a-menu>
+                    <a-menu-item>本页打开</a-menu-item>
+                    <a-menu-item>新窗口打开</a-menu-item>
+                  </a-menu>
+                </template>
+              </a-dropdown>
             </div>
             <a-divider type="vertical"></a-divider>
             <a-select
@@ -50,6 +60,10 @@ import { delTemplates, loadTemplateData, templateKeys, templateQuery } from '../
 
 const confirm = () => {
   delTemplates();
+};
+const router = useRouter();
+const createTemplate = () => {
+  router.push('/painter');
 };
 </script>
 

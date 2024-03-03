@@ -29,7 +29,7 @@ withDefaults(
 .component-icon {
   padding: 0 8px;
   height: 32px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 4px;

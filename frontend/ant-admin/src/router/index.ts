@@ -14,14 +14,19 @@ export const routes: RouteRecordRaw[] = [
     path: '/layout',
     name: 'layout',
     component: () => import('../views/layout/Layout.vue'),
-
     children: [
       {
         path: '',
         name: 'welcome',
         component: () => import('@/views/layout/welcome/Welcome.vue'),
       },
+      /* This is dynamic routers. All of the vue components will be load.   */
     ],
+  },
+  {
+    path: '/painter',
+    name: 'painter',
+    component: () => import('@/views/painter/Painter.vue'),
   },
   {
     path: '/:pathMatch(.*)',
