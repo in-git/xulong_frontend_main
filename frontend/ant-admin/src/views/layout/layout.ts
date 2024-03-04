@@ -3,6 +3,7 @@ import type { UserRouters } from '@/api/modules/auth/menu/types';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
 import * as Icons from '@ant-design/icons-vue';
+import type { RouterHistory } from './tabs/tabs';
 
 export interface Menu {
   key: number | string;
@@ -12,9 +13,14 @@ export interface Menu {
   children: Menu[];
   path?: string;
 }
-
+export interface RouterMeta {
+  path: string;
+  title: string;
+  icon?: any;
+  key: string;
+}
 export const rawMenu = ref<UserRouters[]>([]);
-
+export const menuList = ref<Menu[]>([]);
 export const createRouters = (data: UserRouters[]) => {
   data.forEach(e => {
     if (!e.meta || (e.children && e.children.length > 0)) {
@@ -82,7 +88,9 @@ export const findMenu = (
   return target;
 };
 
-export const routerInfo = ref({
+export const routerInfo = ref<RouterHistory>({
   title: '',
   path: '',
+  name: '',
+  closeable: false,
 });

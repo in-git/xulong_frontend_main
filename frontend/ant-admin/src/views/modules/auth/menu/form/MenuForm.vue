@@ -37,6 +37,8 @@
                     </div>
                   </a-form-item>
                   <a-divider></a-divider>
+                </template>
+                <template v-else-if="menuForm.menuType === 'C'">
                   <a-form-item label="Path" required>
                     <div class="text-right">
                       <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
@@ -119,6 +121,7 @@
 
 <script setup lang="ts">
 import { addMenu, updateMenu } from '@/api/modules/auth/menu/menu';
+import { closeWin } from '@/data/config/window';
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
@@ -141,8 +144,6 @@ onMounted(() => {
 
 const submit = async () => {
   let result = undefined;
-  console.log('===');
-
   if (menuForm.value.menuId) {
     result = await updateMenu(menuForm.value);
   } else {
@@ -150,6 +151,7 @@ const submit = async () => {
   }
 
   message.success(result.data.msg);
+  closeWin('menu');
 };
 
 const failed = () => {

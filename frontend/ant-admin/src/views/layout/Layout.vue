@@ -4,17 +4,18 @@
       <div class="logo">
         <img :src="logoPng" class="w-100 h-100" />
       </div>
-      <a-menu
+      <!-- <a-menu
         v-model:selectedKeys="authStore.$state.currentMenu"
         :theme="page.$state.menuBackground"
         :items="parentMenu"
         @select="selectMenu"
-      ></a-menu>
+      ></a-menu> -->
       <!-- <ul>
         <li v-for="item in parentMenu" :key="item.key" @select="selectMenu(item)">
           {{ item.label }}
         </li>
       </ul> -->
+      <MenuVue :menus="parentMenu"></MenuVue>
     </a-layout-sider>
 
     <a-layout style="min-height: 100vh">
@@ -71,22 +72,16 @@ import { AppstoreOutlined } from '@ant-design/icons-vue';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
-import { convert, findMenu, getUserRouters, rawMenu, routerInfo, type Menu } from './layout';
+import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
+import MenuVue from './menus/Menu.vue';
 import TabsVue from './tabs/Tabs.vue';
 import { createRouterHistory, routerHistory } from './tabs/tabs';
 
-interface RouterMeta {
-  path: string;
-  title: string;
-  icon?: any;
-  key: string;
-}
 const authStore = useAuthStore();
 const page = pageStore();
 
 const parentMenu = ref<Menu[]>([]);
 const selectedKeys = ref<string[]>([]);
-const menuList = ref<Menu[]>([]);
 
 /* Goto the router */
 const select = (data: SelectInfo) => {
@@ -106,40 +101,6 @@ const select = (data: SelectInfo) => {
   }
 };
 
-const setChildrenMenu = (routerMeta: RouterMeta) => {
-  routerInfo.value.title = routerMeta.title;
-  routerInfo.value.path = routerMeta.path;
-
-  const subMenus = findMenu(rawMenu.value, routerMeta.key);
-
-  if (subMenus) {
-    menuList.value = convert(subMenus?.children || []);
-  }
-};
-const selectMenu = (e: SelectInfo) => {
-  const routerName = `${e.key}`;
-  const { path, label, key, subs } = e.item.originItemValue as any;
-  if (e.key)
-    if (router.hasRoute(routerName)) {
-      createRouterHistory({
-        title: label || 'Untitled',
-        path: path,
-        name: path,
-        closeable: true,
-      });
-    }
-
-  if (subs) {
-    menuList.value = convert(subs);
-  } else {
-    setChildrenMenu({
-      path: e.item.path,
-      title: label,
-      key,
-    });
-  }
-};
-
 /* Load all menus */
 const loadMenus = async () => {
   parentMenu.value = rawMenu.value.map(e => {
@@ -155,22 +116,24 @@ const loadMenus = async () => {
         path,
         key: path,
         children,
+        icon: meta?.icon,
       };
     } else {
-      const target = getIcon(e.meta.icon);
-      let icon = undefined;
-      if (target) {
-        icon = h(getIcon(e.meta.icon));
-      }
-
       menuItem = {
         label: e.meta?.title,
         path: e.path,
         key: e.id,
-        subs: e.children,
-        icon,
+        children: e.children,
+        icon: e.meta.icon,
       };
     }
+    if (menuItem.icon) {
+      const target = getIcon(menuItem.icon);
+      if (target) {
+        menuItem.icon = h(target);
+      }
+    }
+
     return menuItem;
   });
 };
@@ -181,30 +144,39 @@ onMounted(async () => {
   }
   await loadMenus();
 });
-let target: any = undefined;
-const findSubMenus = (tree: UserRouters[], component: string) => {
-  tree.forEach(e => {
-    if (e.children && e.children.length > 0) {
-      findSubMenus(e.children, component);
-    } else if (e.component === component) {
-      target = tree;
-    }
-  });
-};
+
 watch(
   router.currentRoute,
   v => {
     clearWin();
-    selectedKeys.value = [`${v.name?.toString()}`];
+    const name = `${v.name?.toString()}`;
+    selectedKeys.value = [name];
     const component = v.path.replace('/layout/', '');
+    routerInfo.value = {
+      closeable: true,
+      name,
+      path: v.path,
+      title: `${v.meta.title}`,
+    };
+    /*  */
+    let target: any = undefined;
+    const findSubMenus = (tree: UserRouters[], component: string) => {
+      tree.forEach(e => {
+        if (e.children && e.children.length > 0) {
+          findSubMenus(e.children, component);
+        } else if (e.component === component) {
+          target = tree;
+        }
+      });
+    };
     findSubMenus(authStore.$state.menus, component);
     if (target) {
       menuList.value = convert(target);
     } else {
       return;
     }
-
-    if (routerHistory.value.length === 1 && v.name) {
+    /*  */
+    if (routerHistory.value.length === 1 && name) {
       createRouterHistory({
         title: `${v.meta?.title}` || '',
         path: v.path,
@@ -235,5 +207,8 @@ watch(
     color: orange;
     text-align: center;
   }
+}
+.ant-layout-sider-dark {
+  color: #c7c7c7;
 }
 </style>

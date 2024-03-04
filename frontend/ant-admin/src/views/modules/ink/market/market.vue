@@ -4,13 +4,15 @@
       <div class="market-title">Market List</div>
     </a-card>
     <div class="mark-container">
-      <Waterfall :list="imageList" class="h-100" :gutter="8">
+      <Waterfall :list="imageList" background-color="#f5f2f3" class="h-100" :gutter="8">
         <template #item="{ item, url }">
           <div class="card" @click="current = item.id" :class="{ active: current === item.id }">
             <LazyImg :url="url" style="border-bottom: 1px solid #ddd" />
             <div class="template-title">
               <div>
                 <a-tag :bordered="false">{{ item.desc }}</a-tag>
+                <a-divider class="ml-4" type="vertical"></a-divider>
+                <a-tag :bordered="false">{{ item.width }}*{{ item.height }}</a-tag>
               </div>
               <div class="mt-4">
                 {{ item.name }}
@@ -48,6 +50,8 @@ const getTemplateImages = async () => {
       name: e.templateName,
       id: e.templateId,
       desc: e.resolutionDesc,
+      width: e.resolutionWidth,
+      height: e.resolutionHeight,
     };
   });
   loading.value = false;

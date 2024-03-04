@@ -3,7 +3,7 @@
     <a-card title="Icon Selector" :body-style="{ height: '360px', overflow: 'auto' }">
       <ul>
         <li
-          v-for="(item, key) in Object.values(Icons).slice(0, 120)"
+          v-for="(item, key) in Object.values(Icons).slice(0, 400)"
           :key="key"
           class="flex flex-s"
           @click="selectIcon(item.name)"

@@ -1,5 +1,5 @@
 <template>
-  <a-card :body-style="{ padding: 0 }">
+  <a-card :body-style="{ padding: 0 }" :bordered="false">
     <div class="toolbar flex justify-between px-12 align-center">
       <div>
         <h3 class="text-bold">Template Center</h3>

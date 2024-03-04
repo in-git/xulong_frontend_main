@@ -35,7 +35,7 @@ const tabClick = (item: Key) => {
 const deleteTab = (item: any) => {
   routerHistory.value = routerHistory.value.filter(e => e.name !== item);
   const lastIndex = routerHistory.value.length - 1;
-  if (lastIndex === 1) return;
+  if (lastIndex === 1 || !routerHistory.value[lastIndex]) return;
   createRouterHistory(routerHistory.value[lastIndex]);
 };
 </script>
