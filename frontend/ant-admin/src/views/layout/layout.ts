@@ -2,6 +2,7 @@ import { getRouters } from '@/api/modules/auth/menu/menu';
 import type { UserRouters } from '@/api/modules/auth/menu/types';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
+import * as Icons from '@ant-design/icons-vue';
 
 export interface Menu {
   key: number | string;
@@ -21,6 +22,8 @@ export const createRouters = (data: UserRouters[]) => {
     } else {
       if (!router.hasRoute(e.component) && e.path) {
         const [module, name] = e.component.split('/');
+        Icons;
+
         router.addRoute('layout', {
           name: e.name,
           path: e.component,
@@ -41,8 +44,6 @@ export const getUserRouters = async () => {
     const { data } = await getRouters();
     authStore.$state.menus = data.data || [];
   }
-  console.log(menus);
-
   rawMenu.value = authStore.$state.menus;
   createRouters(rawMenu.value);
 };

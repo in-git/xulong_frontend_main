@@ -10,6 +10,11 @@
         :items="parentMenu"
         @select="selectMenu"
       ></a-menu>
+      <!-- <ul>
+        <li v-for="item in parentMenu" :key="item.key" @select="selectMenu(item)">
+          {{ item.label }}
+        </li>
+      </ul> -->
     </a-layout-sider>
 
     <a-layout style="min-height: 100vh">
@@ -55,8 +60,9 @@
   </a-layout>
 </template>
 <script setup lang="ts">
-import type { UserRouters } from '@/api/modules/ink/menu/types';
+import type { UserRouters } from '@/api/modules/auth/menu/types';
 import logoPng from '@/assets/logo.png';
+import { getIcon } from '@/data/config/system';
 import { clearWin } from '@/data/config/window';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
@@ -69,19 +75,22 @@ import { convert, findMenu, getUserRouters, rawMenu, routerInfo, type Menu } fro
 import TabsVue from './tabs/Tabs.vue';
 import { createRouterHistory, routerHistory } from './tabs/tabs';
 
+interface RouterMeta {
+  path: string;
+  title: string;
+  icon?: any;
+  key: string;
+}
 const authStore = useAuthStore();
 const page = pageStore();
 
 const parentMenu = ref<Menu[]>([]);
-const parentMenuKey = ref<string[]>([]);
-/*  */
 const selectedKeys = ref<string[]>([]);
 const menuList = ref<Menu[]>([]);
 
 /* Goto the router */
 const select = (data: SelectInfo) => {
   const name = data.key.toString();
-  console.log(data);
   const { title } = data.item;
 
   if (router.hasRoute(name)) {
@@ -97,12 +106,6 @@ const select = (data: SelectInfo) => {
   }
 };
 
-interface RouterMeta {
-  path: string;
-  title: string;
-  icon?: any;
-  key: string;
-}
 const setChildrenMenu = (routerMeta: RouterMeta) => {
   routerInfo.value.title = routerMeta.title;
   routerInfo.value.path = routerMeta.path;
@@ -154,11 +157,18 @@ const loadMenus = async () => {
         children,
       };
     } else {
+      const target = getIcon(e.meta.icon);
+      let icon = undefined;
+      if (target) {
+        icon = h(getIcon(e.meta.icon));
+      }
+
       menuItem = {
         label: e.meta?.title,
         path: e.path,
         key: e.id,
         subs: e.children,
+        icon,
       };
     }
     return menuItem;
@@ -227,4 +237,3 @@ watch(
   }
 }
 </style>
-@/api/modules/auth/menu/types

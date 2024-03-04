@@ -46,13 +46,17 @@
             <span v-else-if="record.menuType === 'F'">Website</span>
           </a-tag>
         </template>
+        <template v-if="column.key === 'icon'">
+          <component :is="getIcon(record.icon)"></component>
+        </template>
       </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { SystemMenu } from '@/api/modules/ink/menu/types';
+import type { SystemMenu } from '@/api/modules/auth/menu/types';
+import { getIcon } from '@/data/config/system';
 import { tableKeys, tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';

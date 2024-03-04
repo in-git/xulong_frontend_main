@@ -92,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Tag } from '@/api/modules/tag/types';
+import type { Tag } from '@/api/modules/ink/tag/types';
 import failure from '@/assets/failure.png';
 import { openWin } from '@/data/config/window';
 import { deviceColorOptions } from '@/data/options/management';
