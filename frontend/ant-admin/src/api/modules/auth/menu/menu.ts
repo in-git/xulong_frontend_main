@@ -10,7 +10,8 @@ export const listMenu = (query?: IQuery) => {
 };
 // 修改菜单
 export const updateMenu = (data: SystemMenu) => {
-  return axios.put('/system/menu', {
-    data,
-  });
+  return axios.put('/system/menu', data);
+};
+export const addMenu = (data: SystemMenu) => {
+  return axios.post('/system/menu', data);
 };

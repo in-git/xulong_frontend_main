@@ -1,6 +1,6 @@
 import type { IQuery } from '@/api/config/types';
-import { listMenu } from '@/api/modules/ink/menu/menu';
-import type { SystemMenu } from '@/api/modules/ink/menu/types';
+import { listMenu } from '@/api/modules/auth/menu/menu';
+import type { SystemMenu } from '@/api/modules/auth/menu/types';
 import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import { buildTree } from '@/utils/data/tree';

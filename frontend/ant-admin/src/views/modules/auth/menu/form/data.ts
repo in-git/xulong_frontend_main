@@ -1,4 +1,4 @@
-import type { SystemMenu } from '@/api/modules/ink/menu/types';
+import type { SystemMenu } from '@/api/modules/auth/menu/types';
 import { openWin } from '@/data/config/window';
 import MenuFormVue from './MenuForm.vue';
 

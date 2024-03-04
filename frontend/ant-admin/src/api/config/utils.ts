@@ -1,5 +1,6 @@
 import { win } from '@/data/config/window';
 import router from '@/router';
+import { useAuthStore } from '@/store/auth/auth';
 import { setToken } from '@/store/user/utils';
 import axios from 'axios';
 import type { Feedback } from './types';
@@ -19,10 +20,13 @@ export const downloadSystemFile = async (blob: Blob, fileName: string) => {
   document.body.removeChild(downloadLink);
   URL.revokeObjectURL(blobUrl);
 };
+
 export const logout = () => {
+  const authStore = useAuthStore();
   setToken('');
   win.value = [];
-
+  authStore.menus = [];
+  authStore.currentMenu = [];
   router.push({
     name: 'login',
   });

@@ -1,14 +1,14 @@
-import type { UserRouters } from '@/api/modules/ink/menu/types';
+import type { UserRouters } from '@/api/modules/auth/menu/types';
 import { defineStore } from 'pinia';
 
 interface LocaleLang {
   menus: UserRouters[];
-  currentMenu: string;
+  currentMenu: string[];
 }
 const useAuthStore = defineStore('auth', {
   state: (): LocaleLang => ({
     menus: [],
-    currentMenu: '',
+    currentMenu: [],
   }),
   persist: true,
 });

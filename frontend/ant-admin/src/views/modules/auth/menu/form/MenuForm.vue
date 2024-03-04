@@ -7,7 +7,7 @@
           <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
         </h1>
       </a-card>
-      <a-form layout="horizontal">
+      <a-form layout="horizontal" @finish="submit" @finish-failed="failed" :model="menuForm">
         <a-row :gutter="12">
           <a-col :span="24">
             <a-flex vertical :gap="12">
@@ -89,7 +89,14 @@
               <template #title>
                 <h4 class="text-999 text-18">Select Parent</h4>
               </template>
-              <div class="tree-data">
+              <template #extra>
+                <a-button type="link" @click="expandTree = !expandTree">
+                  Expand
+                  <PlusSquareOutlined v-if="!expandTree" />
+                  <MinusSquareOutlined v-else />
+                </a-button>
+              </template>
+              <div class="tree-data" v-if="expandTree">
                 <a-tree
                   blockNode
                   class="w-100"
@@ -104,23 +111,20 @@
             </a-card>
           </a-col>
         </a-row>
-        <div class="text-center form-save">
-          <a-button type="primary">
-            <template #icon>
-              <SaveOutlined />
-            </template>
-            Save
-          </a-button>
-        </div>
+        <SaveVue :mode="!!menuForm.menuId"></SaveVue>
       </a-form>
     </a-space>
   </div>
 </template>
 
 <script setup lang="ts">
+import { addMenu, updateMenu } from '@/api/modules/auth/menu/menu';
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
+import SaveVue from '@/views/components/save/Save.vue';
+import { MinusSquareOutlined, PlusSquareOutlined } from '@ant-design/icons-vue';
+import { message } from 'ant-design-vue';
 import { menuRawData } from '../table/data';
 import { menuForm, menuTypeOptions } from './data';
 
@@ -128,10 +132,29 @@ const selectedKeys = ref<string[]>([]);
 const treeData = ref();
 const popover = ref(false);
 
+const expandTree = ref(false);
+
 onMounted(() => {
   treeData.value = buildTree(menuRawData.value);
   selectedKeys.value = [menuForm.value.parentId];
 });
+
+const submit = async () => {
+  let result = undefined;
+  console.log('===');
+
+  if (menuForm.value.menuId) {
+    result = await updateMenu(menuForm.value);
+  } else {
+    result = await addMenu(menuForm.value);
+  }
+
+  message.success(result.data.msg);
+};
+
+const failed = () => {
+  console.log('===');
+};
 </script>
 
 <style lang="scss" scoped>

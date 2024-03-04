@@ -120,3 +120,4 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
+@/api/modules/auth/menu/types

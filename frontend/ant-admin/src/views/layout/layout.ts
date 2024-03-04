@@ -1,5 +1,5 @@
-import { getRouters } from '@/api/modules/ink/menu/menu';
-import type { UserRouters } from '@/api/modules/ink/menu/types';
+import { getRouters } from '@/api/modules/auth/menu/menu';
+import type { UserRouters } from '@/api/modules/auth/menu/types';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
 
@@ -36,13 +36,14 @@ export const createRouters = (data: UserRouters[]) => {
 
 export const getUserRouters = async () => {
   const authStore = useAuthStore();
-
   const menus = authStore.$state.menus;
   if (menus.length === 0) {
     const { data } = await getRouters();
     authStore.$state.menus = data.data || [];
   }
-  rawMenu.value = menus;
+  console.log(menus);
+
+  rawMenu.value = authStore.$state.menus;
   createRouters(rawMenu.value);
 };
 
@@ -64,6 +65,7 @@ export const convert = (source: UserRouters[]): any[] => {
 };
 
 let target: UserRouters | undefined = undefined;
+
 export const findMenu = (
   tree: UserRouters[],
   key: string,

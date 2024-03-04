@@ -5,7 +5,7 @@
         <img :src="logoPng" class="w-100 h-100" />
       </div>
       <a-menu
-        v-model:selectedKeys="parentMenuKey"
+        v-model:selectedKeys="authStore.$state.currentMenu"
         :theme="page.$state.menuBackground"
         :items="parentMenu"
         @select="selectMenu"
@@ -67,7 +67,7 @@ import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
 import { convert, findMenu, getUserRouters, rawMenu, routerInfo, type Menu } from './layout';
 import TabsVue from './tabs/Tabs.vue';
-import { createRouterHistory } from './tabs/tabs';
+import { createRouterHistory, routerHistory } from './tabs/tabs';
 
 const authStore = useAuthStore();
 const page = pageStore();
@@ -184,15 +184,24 @@ const findSubMenus = (tree: UserRouters[], component: string) => {
 watch(
   router.currentRoute,
   v => {
+    clearWin();
     selectedKeys.value = [`${v.name?.toString()}`];
-
     const component = v.path.replace('/layout/', '');
     findSubMenus(authStore.$state.menus, component);
-    console.log(target);
     if (target) {
       menuList.value = convert(target);
+    } else {
+      return;
     }
-    clearWin();
+
+    if (routerHistory.value.length === 1 && v.name) {
+      createRouterHistory({
+        title: `${v.meta?.title}` || '',
+        path: v.path,
+        name: `${v.name?.toString()}`,
+        closeable: true,
+      });
+    }
   },
   {
     deep: true,
@@ -218,3 +227,4 @@ watch(
   }
 }
 </style>
+@/api/modules/auth/menu/types
