@@ -3,7 +3,7 @@ import type { UserRouters } from '@/api/modules/auth/menu/types';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
 import * as Icons from '@ant-design/icons-vue';
-import type { RouterHistory } from './tabs/tabs';
+import { defaultRouterInfo, type RouterHistory } from './tabs/tabs';
 
 export interface Menu {
   key: number | string;
@@ -88,9 +88,4 @@ export const findMenu = (
   return target;
 };
 
-export const routerInfo = ref<RouterHistory>({
-  title: '',
-  path: '',
-  name: '',
-  closeable: false,
-});
+export const routerInfo = ref<RouterHistory>(defaultRouterInfo);

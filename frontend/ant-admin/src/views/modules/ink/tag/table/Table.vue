@@ -13,7 +13,7 @@
         })
       "
       :scroll="{ x: '100%', y: page.$state.pagination.height }"
-      :loading="tagLoading"
+      :loading="tableLoading"
       :size="page.$state.table.size"
       :sticky="page.$state.table.sticky"
       @change="pageChange"
@@ -97,6 +97,7 @@ import failure from '@/assets/failure.png';
 import { openWin } from '@/data/config/window';
 import { deviceColorOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
+import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
 import type { Key } from 'ant-design-vue/es/_util/type';
@@ -104,7 +105,7 @@ import type { TablePaginationConfig } from 'ant-design-vue/es/table/Table';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import TagForm from '../form/TagForm.vue';
 import { tagForm } from '../form/data';
-import { loadTagData, tagColumns, tagData, tagKeys, tagLoading, tagMenus, tagQuery } from './data';
+import { loadTagData, tagColumns, tagData, tagKeys, tagMenus, tagQuery } from './data';
 
 const page = pageStore();
 

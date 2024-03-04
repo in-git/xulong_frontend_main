@@ -1,5 +1,5 @@
 import type { IQuery } from '@/api/config/types';
-import { listStore, type Store } from '@/api/modules/ink/store/store';
+import { listStore, type Store } from '@/api/modules/data/store/store';
 import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/table/interface';

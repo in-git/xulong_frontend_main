@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { delField } from '@/api/modules/ink/field/field';
+import { delField } from '@/api/modules/data/field/field';
 import TableHead from '@/views/components/table-head/TableHead.vue';
 import { message } from 'ant-design-vue';
 import { resetFieldForm } from '../form/data';
@@ -52,3 +52,4 @@ const confirm = async () => {
 </script>
 
 <style lang="scss" scoped></style>
+@/api/modules/data/field/field

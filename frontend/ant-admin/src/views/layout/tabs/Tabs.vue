@@ -1,5 +1,5 @@
 <template>
-  <div class="router-tabs">
+  <div class="router-tabs mt-4">
     <a-tabs
       @edit="deleteTab"
       type="editable-card"

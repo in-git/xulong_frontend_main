@@ -1,4 +1,4 @@
-import type { Field } from '@/api/modules/ink/field/types';
+import type { Field } from '@/api/modules/data/field/types';
 import type { SegmentedOption } from 'ant-design-vue/es/segmented/src/segmented';
 const fieldObject: Field = {
   fieldId: '',

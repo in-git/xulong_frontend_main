@@ -152,12 +152,7 @@ watch(
     const name = `${v.name?.toString()}`;
     selectedKeys.value = [name];
     const component = v.path.replace('/layout/', '');
-    routerInfo.value = {
-      closeable: true,
-      name,
-      path: v.path,
-      title: `${v.meta.title}`,
-    };
+
     /*  */
     let target: any = undefined;
     const findSubMenus = (tree: UserRouters[], component: string) => {
@@ -176,13 +171,21 @@ watch(
       return;
     }
     /*  */
-    if (routerHistory.value.length === 1 && name) {
-      createRouterHistory({
-        title: `${v.meta?.title}` || '',
-        path: v.path,
-        name: `${v.name?.toString()}`,
-        closeable: true,
-      });
+    if (routerHistory.value.length === 1) {
+      if (name) {
+        routerInfo.value = {
+          closeable: true,
+          name: name || 'Welcome',
+          path: v.path,
+          title: `${v.meta.title}` || 'Welcome',
+        };
+        createRouterHistory({
+          title: `${v.meta?.title}` || '',
+          path: v.path,
+          name: `${v.name?.toString()}`,
+          closeable: true,
+        });
+      }
     }
   },
   {

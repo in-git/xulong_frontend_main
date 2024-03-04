@@ -62,7 +62,7 @@
 </template>
 
 <script setup lang="ts">
-import { createField, updateField } from '@/api/modules/ink/field/field';
+import { createField, updateField } from '@/api/modules/data/field/field';
 import { closeWin } from '@/data/config/window';
 import { filedOptions } from '@/data/options/management';
 import { message } from 'ant-design-vue';
@@ -87,3 +87,4 @@ const finish = async () => {
   margin-bottom: 0;
 }
 </style>
+@/api/modules/data/field/field

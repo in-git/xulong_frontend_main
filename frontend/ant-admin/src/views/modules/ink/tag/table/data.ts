@@ -1,6 +1,7 @@
 import type { IQuery } from '@/api/config/types';
 import { listPriceTag } from '@/api/modules/ink/tag/tag';
 import type { Tag } from '@/api/modules/ink/tag/types';
+import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import { EditOutlined, HistoryOutlined, SendOutlined } from '@ant-design/icons-vue';
 import type { Key } from 'ant-design-vue/es/table/interface';
@@ -97,14 +98,13 @@ export const resetTagQuery = () => {
   };
 };
 
-export const tagLoading = ref(true);
 export const tagData = ref<Tag[]>([]);
 export const loadTagData = async () => {
-  tagLoading.value = true;
+  tableLoading.value = true;
   const { data } = await listPriceTag(tagQuery.value);
   tagData.value = data.rows;
   tagQuery.value.total = data.total;
-  tagLoading.value = false;
+  tableLoading.value = false;
 };
 
 export const tagMenus = [

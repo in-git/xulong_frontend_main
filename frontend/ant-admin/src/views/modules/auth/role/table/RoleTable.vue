@@ -22,12 +22,13 @@
         selectedRowKeys: roleKeys,
         onChange,
       }"
-      rowKey="any"
+      rowKey="roleId"
     ></a-table>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { Role } from '@/api/modules/auth/role/role';
 import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
@@ -73,13 +74,13 @@ onMounted(async () => {
   loadRoleData();
 });
 
-const customRow = (record: any) => {
+const customRow = (record: Role) => {
   return {
     onClick: () => {
-      if (roleKeys.value.includes(record.id)) {
-        roleKeys.value = roleKeys.value.filter(e => e !== record.id);
+      if (roleKeys.value.includes(record.roleId)) {
+        roleKeys.value = roleKeys.value.filter(e => e !== record.roleId);
       } else {
-        roleKeys.value.push(record.id);
+        roleKeys.value.push(record.roleId);
       }
     },
     ondblclick() {
@@ -94,4 +95,4 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/field/types
+@/api/modules/data/field/types

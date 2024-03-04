@@ -7,16 +7,15 @@ export interface RouterHistory {
   closeable: boolean;
   icon?: any;
 }
-
+export const defaultRouterInfo = {
+  title: 'Welcome',
+  path: '/layout',
+  name: 'welcome',
+  closeable: false,
+};
 export const currentTab = ref<string>('welcome');
-export const routerHistory = ref<RouterHistory[]>([
-  {
-    title: 'Welcome',
-    path: '/layout',
-    name: 'welcome',
-    closeable: false,
-  },
-]);
+
+export const routerHistory = ref<RouterHistory[]>([defaultRouterInfo]);
 export const createRouterHistory = (history: RouterHistory) => {
   const isExist = routerHistory.value.find(e => {
     if (e.name === history.name) {
@@ -25,7 +24,6 @@ export const createRouterHistory = (history: RouterHistory) => {
       return false;
     }
   });
-  console.log(isExist);
 
   if (!isExist) {
     routerHistory.value.push(history);

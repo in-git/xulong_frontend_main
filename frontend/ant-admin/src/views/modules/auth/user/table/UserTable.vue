@@ -2,7 +2,7 @@
   <div>
     <a-table
       :bordered="page.table.bordered"
-      :data-source="storeData"
+      :data-source="userData"
       :columns="columns"
       :custom-row="customRow"
       :scroll="{ y: page.$state.pagination.height }"
@@ -11,30 +11,24 @@
       :sticky="page.$state.table.sticky"
       @change="pageChange"
       :pagination="{
-        pageSize: storeQuery.pageSize,
-        total: storeQuery.total,
-        current: storeQuery.pageNum,
+        pageSize: userQuery.pageSize,
+        total: userQuery.total,
+        current: userQuery.pageNum,
         showLessItems: page.$state.pagination.showLessItems,
         showQuickJumper: page.$state.pagination.showQuickJumper,
         simple: page.$state.pagination.simple,
       }"
       :row-selection="{
-        selectedRowKeys: storeKeys,
+        selectedRowKeys: userKeys,
         onChange,
       }"
-      rowKey="id"
-    >
-      <template #bodyCell="{ column }">
-        <template v-if="column.key === 'optional'">
-          <a-dropdown-button>Edit</a-dropdown-button>
-        </template>
-      </template>
-    </a-table>
+      rowKey="userId"
+    ></a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Store } from '@/api/modules/ink/store/store';
+import type { UserProfile } from '@/api/modules/auth/user/types';
 import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
@@ -44,17 +38,17 @@ import type {
   SorterResult,
   TablePaginationConfig,
 } from 'ant-design-vue/es/table/interface';
-import { loadStoreData, storeColumns, storeData, storeKeys, storeQuery } from './data';
+import { loadUserData, userColumns, userData, userKeys, userQuery } from './data';
 
 const page = pageStore();
 
 const onChange = (keys: Key[]) => {
-  storeKeys.value = keys;
+  userKeys.value = keys;
 };
 
 const columns =
   findColumnByName('field')?.selected ||
-  storeColumns.filter(e => {
+  userColumns.filter(e => {
     e.align = 'center';
     e.ellipsis = true;
     e.key = `${e.dataIndex}`;
@@ -66,27 +60,27 @@ const pageChange = (
   filters: Record<string, FilterValue>,
   sorter: SorterResult<any> | SorterResult<any>[],
 ) => {
-  storeQuery.value.pageNum = pagination.current;
-  storeQuery.value.pageSize = pagination.pageSize;
+  userQuery.value.pageNum = pagination.current;
+  userQuery.value.pageSize = pagination.pageSize;
   if (sorter instanceof Array) {
     return;
   }
   if (sorter.columnKey) {
-    storeQuery.value.orderByColumn = `${sorter.columnKey}`;
+    userQuery.value.orderByColumn = `${sorter.columnKey}`;
   }
-  loadStoreData();
+  loadUserData();
 };
 onMounted(async () => {
-  loadStoreData();
+  loadUserData();
 });
 
-const customRow = (record: Store) => {
+const customRow = (record: UserProfile) => {
   return {
     onClick: () => {
-      if (storeKeys.value.includes(record.id)) {
-        storeKeys.value = storeKeys.value.filter(e => e !== record.id);
+      if (userKeys.value.includes(record.userId)) {
+        userKeys.value = userKeys.value.filter(e => e !== record.userId);
       } else {
-        storeKeys.value.push(record.id);
+        userKeys.value.push(record.userId);
       }
     },
     ondblclick() {
@@ -96,9 +90,9 @@ const customRow = (record: Store) => {
 };
 
 defineExpose({
-  loadStoreData,
+  loadUserData,
 });
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/field/types
+@/api/modules/data/field/types

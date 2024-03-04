@@ -1,10 +1,13 @@
 <template>
   <div class="flex-1 welcome flex flex-col">
-    <h1 class="text-32">ESL Management System</h1>
-    <div class="flex flex-1">
+    <h1 class="text-32 mb-16 flex align-center gc-8">
+      <img :src="logo" width="48" alt="" />
+      ESL Management System
+    </h1>
+    <div class="flex flex-1 video">
       <video muted autoplay loop>
         <source
-          src="https://esltop.oss-cn-shenzhen.aliyuncs.com/%E7%A4%BA%E4%BE%8B%E8%A7%86%E9%A2%91.mp4"
+          src="https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/Cover.mp4"
           type="video/mp4"
         />
       </video>
@@ -12,7 +15,9 @@
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import logo from '@/assets/favicon-lg.png';
+</script>
 
 <style lang="scss" scoped>
 .welcome {
@@ -26,10 +31,19 @@
   min-width: 600px;
   h1 {
     color: white;
+    border-bottom: 2px solid #4d4d4d;
+    padding-bottom: 12px;
+  }
+  .video {
+    background-color: #e6e6e648;
+    border-radius: 12px;
   }
   video {
-    width: 100%;
     height: 100%;
+    object-fit: fill;
+    padding: 12px;
+    width: 100%;
+    border-radius: 12px;
   }
 }
 </style>

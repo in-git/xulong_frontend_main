@@ -1,6 +1,6 @@
 import type { IQuery } from '@/api/config/types';
-import { listField } from '@/api/modules/ink/field/field';
-import type { Field } from '@/api/modules/ink/field/types';
+import { listField } from '@/api/modules/data/field/field';
+import type { Field } from '@/api/modules/data/field/types';
 import type { DefaultColumn } from '@/types/management';
 import { useCloned } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/vc-table/interface';

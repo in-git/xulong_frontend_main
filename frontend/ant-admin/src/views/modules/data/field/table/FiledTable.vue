@@ -66,8 +66,8 @@
 </template>
 
 <script setup lang="ts">
-import { delField } from '@/api/modules/ink/field/field';
-import type { Field } from '@/api/modules/ink/field/types';
+import { delField } from '@/api/modules/data/field/field';
+import type { Field } from '@/api/modules/data/field/types';
 import { filedOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
 import { findColumnByName } from '@/store/columns/utils';
@@ -145,3 +145,4 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
+@/api/modules/data/field/field@/api/modules/data/field/types

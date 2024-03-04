@@ -14,6 +14,9 @@ export const routes: RouteRecordRaw[] = [
     path: '/layout',
     name: 'layout',
     component: () => import('../views/layout/Layout.vue'),
+    redirect: {
+      name: 'welcome',
+    },
     children: [
       {
         path: '',

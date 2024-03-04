@@ -22,4 +22,12 @@ export interface PageSettings {
     height: number;
   };
 }
-export type SystemModule = 'tag' | 'field' | 'template' | 'resolution' | 'menu' | 'station';
+export type SystemModule =
+  | 'tag'
+  | 'field'
+  | 'template'
+  | 'resolution'
+  | 'menu'
+  | 'station'
+  | 'product'
+  | 'record';

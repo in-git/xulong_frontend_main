@@ -135,6 +135,7 @@ const pageChange = (
   }
   loadTemplateData();
 };
+
 onMounted(async () => {
   loadTemplateData();
 });
@@ -166,4 +167,3 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/field/types @/api/modules/ink/template/types

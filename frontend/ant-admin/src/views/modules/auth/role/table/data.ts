@@ -1,5 +1,5 @@
 import type { IQuery } from '@/api/config/types';
-import { listRole } from '@/api/modules/ink/role/role';
+import { listRole, type Role } from '@/api/modules/auth/role/role';
 import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import type { Key } from 'ant-design-vue/es/table/interface';
@@ -12,14 +12,15 @@ export const roleQuery = ref<IQuery>({
   pageSize: 20,
 });
 
-export const roleData = ref<any>();
+export const roleData = ref<Role[]>([]);
 export const roleKeys = ref<Key[]>([]);
 export const loadRoleData = async () => {
   tableLoading.value = true;
   const { data } = await listRole();
-  roleData.value = data.rows;
-  roleQuery.value.total = data.total;
+  roleData.value = data.data;
+  roleQuery.value.total = data.data.length;
   tableLoading.value = false;
+  console.log(data);
 };
 export const roleColumns: DefaultColumn = [
   {
