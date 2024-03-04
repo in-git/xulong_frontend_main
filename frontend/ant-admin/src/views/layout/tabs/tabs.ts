@@ -9,7 +9,7 @@ export interface RouterHistory {
   icon?: any;
 }
 
-export const currentTab = ref<string>('home');
+export const currentTab = ref<string>('Welcome');
 export const routerHistory = ref<RouterHistory[]>([
   {
     title: 'Welcome',

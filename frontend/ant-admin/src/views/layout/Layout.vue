@@ -19,8 +19,12 @@
 
       <a-layout-content>
         <div class="flex gc-4 h-100">
-          <div class="sub-menus">
+          <div class="sub-menus px-4">
             <template v-if="menuList.length > 0">
+              <div class="my-12 text-12 text-999 text-bold">
+                <AppstoreOutlined />
+                Sub menus
+              </div>
               <a-menu
                 v-model:selectedKeys="selectedKeys"
                 mode="inline"
@@ -51,10 +55,13 @@
   </a-layout>
 </template>
 <script setup lang="ts">
+import type { UserRouters } from '@/api/modules/ink/menu/types';
 import logoPng from '@/assets/logo.png';
 import { clearWin } from '@/data/config/window';
 import router from '@/router';
+import { useAuthStore } from '@/store/auth/auth';
 import { pageStore } from '@/store/page/utils';
+import { AppstoreOutlined } from '@ant-design/icons-vue';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
@@ -62,8 +69,8 @@ import { convert, findMenu, getUserRouters, rawMenu, routerInfo, type Menu } fro
 import TabsVue from './tabs/Tabs.vue';
 import { createRouterHistory } from './tabs/tabs';
 
+const authStore = useAuthStore();
 const page = pageStore();
-const uRouter = useRouter();
 
 const parentMenu = ref<Menu[]>([]);
 const parentMenuKey = ref<string[]>([]);
@@ -73,13 +80,23 @@ const menuList = ref<Menu[]>([]);
 
 /* Goto the router */
 const select = (data: SelectInfo) => {
-  const name = data.item.path.split('/').join('-');
-  if (uRouter.hasRoute(name)) {
+  const name = data.key.toString();
+  console.log(data);
+  const { title } = data.item;
+
+  if (router.hasRoute(name)) {
     router.push({
       name,
     });
+    createRouterHistory({
+      title: `${title}` || 'Untitled',
+      path: name,
+      name,
+      closeable: true,
+    });
   }
 };
+
 interface RouterMeta {
   path: string;
   title: string;
@@ -98,22 +115,26 @@ const setChildrenMenu = (routerMeta: RouterMeta) => {
 };
 const selectMenu = (e: SelectInfo) => {
   const routerName = `${e.key}`;
+  const { path, label, key, subs } = e.item.originItemValue as any;
   if (e.key)
-    if (uRouter.hasRoute(routerName)) {
-      const { path, label } = e.item.originItemValue as any;
+    if (router.hasRoute(routerName)) {
       createRouterHistory({
         title: label || 'Untitled',
         path: path,
         name: path,
         closeable: true,
       });
-    } else {
-      setChildrenMenu({
-        path: e.item.path,
-        title: e.item.title as string,
-        key: `${e.key}`,
-      });
     }
+
+  if (subs) {
+    menuList.value = convert(subs);
+  } else {
+    setChildrenMenu({
+      path: e.item.path,
+      title: label,
+      key,
+    });
+  }
 };
 
 /* Load all menus */
@@ -126,11 +147,19 @@ const loadMenus = async () => {
     let menuItem: any = {};
     if (!e.meta) {
       const { meta, children, path } = e.children[0];
-      menuItem.label = meta?.title;
-      menuItem.path = path;
-      menuItem.key = path;
-      // menuItem.icon = meta?.icon;
-      menuItem.children = children;
+      menuItem = {
+        label: meta?.title,
+        path,
+        key: path,
+        children,
+      };
+    } else {
+      menuItem = {
+        label: e.meta?.title,
+        path: e.path,
+        key: e.id,
+        subs: e.children,
+      };
     }
     return menuItem;
   });
@@ -142,11 +171,27 @@ onMounted(async () => {
   }
   await loadMenus();
 });
-
+let target: any = undefined;
+const findSubMenus = (tree: UserRouters[], component: string) => {
+  tree.forEach(e => {
+    if (e.children && e.children.length > 0) {
+      findSubMenus(e.children, component);
+    } else if (e.component === component) {
+      target = tree;
+    }
+  });
+};
 watch(
-  uRouter.currentRoute,
+  router.currentRoute,
   v => {
-    parentMenuKey.value = [`${v.name?.toString()}`];
+    selectedKeys.value = [`${v.name?.toString()}`];
+
+    const component = v.path.replace('/layout/', '');
+    findSubMenus(authStore.$state.menus, component);
+    console.log(target);
+    if (target) {
+      menuList.value = convert(target);
+    }
     clearWin();
   },
   {

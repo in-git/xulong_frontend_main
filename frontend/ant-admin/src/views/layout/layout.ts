@@ -1,7 +1,7 @@
 import { getRouters } from '@/api/modules/ink/menu/menu';
 import type { UserRouters } from '@/api/modules/ink/menu/types';
 import router from '@/router';
-import useUserStore from '@/store/user';
+import { useAuthStore } from '@/store/auth/auth';
 
 export interface Menu {
   key: number | string;
@@ -16,28 +16,34 @@ export const rawMenu = ref<UserRouters[]>([]);
 
 export const createRouters = (data: UserRouters[]) => {
   data.forEach(e => {
-    if (!e.meta) {
+    if (!e.meta || (e.children && e.children.length > 0)) {
       createRouters(e.children);
     } else {
-      router.addRoute('layout', {
-        name: e.component,
-        path: e.path,
-        component: () => import(`../modules/ink/${e.path}/${e.component}.vue`),
-      });
+      if (!router.hasRoute(e.component) && e.path) {
+        const [module, name] = e.component.split('/');
+        router.addRoute('layout', {
+          name: e.name,
+          path: e.component,
+          component: () => import(`../modules/${module}/${name}/${name}.vue`),
+          meta: {
+            ...e.meta,
+          },
+        });
+      }
     }
   });
 };
 
 export const getUserRouters = async () => {
-  const { data } = await getRouters();
-  const store = useUserStore();
-  if (data.data) {
-    rawMenu.value = data.data;
-    createRouters(rawMenu.value);
-    if (store.$state.menus.length === 0) {
-      store.$state.menus = rawMenu.value;
-    }
+  const authStore = useAuthStore();
+
+  const menus = authStore.$state.menus;
+  if (menus.length === 0) {
+    const { data } = await getRouters();
+    authStore.$state.menus = data.data || [];
   }
+  rawMenu.value = menus;
+  createRouters(rawMenu.value);
 };
 
 export const convert = (source: UserRouters[]): any[] => {
@@ -58,9 +64,13 @@ export const convert = (source: UserRouters[]): any[] => {
 };
 
 let target: UserRouters | undefined = undefined;
-export const findMenu = (tree: UserRouters[], key: string): undefined | UserRouters => {
-  tree.forEach(e => {
-    if (e.path === `${key}`) {
+export const findMenu = (
+  tree: UserRouters[],
+  key: string,
+  objKey = 'path',
+): undefined | UserRouters => {
+  tree.forEach((e: any) => {
+    if (e[objKey] === `${key}`) {
       target = e;
     } else if (e.children) {
       findMenu(e.children, key);

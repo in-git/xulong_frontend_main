@@ -1,5 +1,4 @@
 import type { UserProfile } from '@/api/modules/auth/user/types';
-import type { UserRouters } from '@/api/modules/ink/menu/types';
 
 export interface Account {
   username: string;
@@ -19,5 +18,4 @@ export interface UserState {
   loginHistory: LoginHistory;
   token: string;
   userInfo: UserProfile;
-  menus: UserRouters[];
 }

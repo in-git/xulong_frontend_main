@@ -12,8 +12,8 @@ const usePageStore = defineStore('page', {
     autoInsertSpaceInButton: true,
     menuBackground: 'dark',
     timeout: 10000,
-    // baseUrl: 'http://192.168.0.128:9020/epts-api',
-    baseUrl: 'http://47.104.145.175:9020/epts-api',
+    baseUrl: 'http://192.168.0.166:9020/epts-api',
+    // baseUrl: 'http://47.104.145.175:9020/epts-api',
     table: {
       bordered: false,
       size: 'middle',

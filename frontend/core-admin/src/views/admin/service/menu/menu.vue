@@ -102,8 +102,11 @@
             </template>
           </a-popover>
         </a-form-item>
-        <a-form-item field="menuType" label="菜单类型">
+        <a-form-item field="path" label="菜单类型">
           <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
+        </a-form-item>
+        <a-form-item field="menuType" label="路由">
+          <a-input v-model="formData.path" :options="typeOptions"></a-input>
         </a-form-item>
         <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms" required>
           <a-input v-model="formData.perms"></a-input>
