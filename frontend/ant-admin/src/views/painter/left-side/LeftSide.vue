@@ -1,5 +1,5 @@
 <template>
-  <div class="painter-sidebar">
+  <div class="painter-sidebar px-8">
     <div>
       <a-tabs v-model:activeKey="activeKey">
         <a-tab-pane key="Component">

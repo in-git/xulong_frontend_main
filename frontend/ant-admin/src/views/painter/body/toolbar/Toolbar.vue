@@ -5,16 +5,30 @@
         <h3 class="text-bold">Template Center</h3>
       </div>
       <div class="flex align-center">
+        <template v-for="(item, key) in functions" :key="key">
+          <a-tooltip :title="item.tip">
+            <div class="icon" @click="item.action" :class="{ active: item.active() }">
+              <component :is="item.icon"></component>
+            </div>
+          </a-tooltip>
+        </template>
+
         <a-divider type="vertical"></a-divider>
         <!--  -->
         <a-dropdown>
           <div class="scale">
-            <span>{{ (scale * 100).toFixed(2) }}%</span>
+            <span>{{ (painterConfig.scale * 100).toFixed(2) }}%</span>
             <DownOutlined></DownOutlined>
           </div>
           <template #overlay>
             <a-menu>
-              <a-menu-item>10%</a-menu-item>
+              <a-menu-item
+                v-for="(item, key) in viewOptions"
+                :key="key"
+                @click="painterConfig.scale = item.value"
+              >
+                {{ item.label }}
+              </a-menu-item>
             </a-menu>
           </template>
         </a-dropdown>
@@ -25,25 +39,10 @@
 
 <script setup lang="ts">
 import { DownOutlined } from '@ant-design/icons-vue';
-import { scale } from '../data';
+import { painterConfig } from '../data';
+import { functions, viewOptions } from './data';
 </script>
 
 <style lang="scss" scoped>
-.toolbar {
-  height: 48px;
-  position: sticky;
-  top: 0;
-  .scale {
-    font-size: 12px;
-    padding: 6px 12px;
-    cursor: pointer;
-    border-radius: var(--radius);
-    &:hover {
-      background: #e4e4e4d2;
-    }
-  }
-}
-::v-deep(.ant-card) {
-  box-shadow: none;
-}
+@import './style';
 </style>

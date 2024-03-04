@@ -4,17 +4,6 @@
       <div class="logo">
         <img :src="logoPng" class="w-100 h-100" />
       </div>
-      <!-- <a-menu
-        v-model:selectedKeys="authStore.$state.currentMenu"
-        :theme="page.$state.menuBackground"
-        :items="parentMenu"
-        @select="selectMenu"
-      ></a-menu> -->
-      <!-- <ul>
-        <li v-for="item in parentMenu" :key="item.key" @select="selectMenu(item)">
-          {{ item.label }}
-        </li>
-      </ul> -->
       <MenuVue :menus="parentMenu"></MenuVue>
     </a-layout-sider>
 
@@ -129,6 +118,15 @@ const loadMenus = async () => {
           type: 'M',
         };
       }
+    } else if (e.children && e.children.length > 0) {
+      const { name, children, meta } = e.children[0];
+      menuItem = {
+        label: meta!.title,
+        key: name,
+        children: children,
+        icon: meta?.icon,
+        type: 'C',
+      };
     }
     if (menuItem.icon) {
       const target = getIcon(menuItem.icon);
@@ -136,7 +134,6 @@ const loadMenus = async () => {
         menuItem.icon = h(target);
       }
     }
-
     return menuItem;
   });
 };

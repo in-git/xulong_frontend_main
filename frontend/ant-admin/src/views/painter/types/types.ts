@@ -96,4 +96,6 @@ export interface Stage {
   components: HandlesType[];
   /* 别名 */
   alias?: 'a' | 'b';
+  x: number;
+  y: number;
 }

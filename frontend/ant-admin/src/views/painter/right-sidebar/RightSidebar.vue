@@ -1,5 +1,5 @@
 <template>
-  <div class="right-sidebar">
+  <div class="right-sidebar px-8">
     <a-tabs>
       <a-tab-pane key="Component">
         <template #tab>

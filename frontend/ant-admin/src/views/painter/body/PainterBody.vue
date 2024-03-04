@@ -1,22 +1,25 @@
 <template>
   <div class="flex-1 painter-body">
     <ToolbarVue></ToolbarVue>
-    <div @wheel="onWheel" class="w-100 h-100 draggable-container">
+    <div
+      @wheel="onWheel"
+      class="w-100 h-100 draggable-container"
+      ref="containerRef"
+      @mousedown="onMousedown"
+    >
       <div class="h-100" :style="containerStyle">
         <VueDraggable
-          v-for="item in componentList"
-          :key="item.id"
-          v-model:w="item.w"
-          v-model:h="item.h"
-          v-model:x="item.x"
-          v-model:y="item.y"
+          :key="stageConfig.id"
+          v-model:w="stageConfig.w"
+          v-model:h="stageConfig.h"
+          v-model:x="stageConfig.x"
+          v-model:y="stageConfig.y"
           parent=".draggable-container"
-          :scale="scale"
+          :scale="painterConfig.scale"
           :resizable="false"
+          :draggable="false"
         >
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam nihil voluptatibus modi
-          temporibus aliquam at quaerat earum maxime vero, fuga reiciendis. Ab blanditiis possimus
-          iusto consectetur suscipit ullam ducimus nihil.
+          Container{{ painterConfig.scale }}
         </VueDraggable>
       </div>
     </div>
@@ -26,14 +29,14 @@
 <script setup lang="ts">
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
-import { componentList } from '../data/components';
-import { scale } from './data';
+import { stageConfig } from '../data/stage';
+import { onMousedown, painterConfig } from './data';
 import ToolbarVue from './toolbar/Toolbar.vue';
 
-const containerStyle = computed((): CSSProperties => {
-  return {
-    transform: `scale(${scale.value})`,
-  };
+const containerRef = ref();
+
+onMounted(() => {
+  nextTick(() => {});
 });
 
 const toFixed = (num: number, scale = 0.02) => {
@@ -41,15 +44,20 @@ const toFixed = (num: number, scale = 0.02) => {
 };
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
-    scale.value = toFixed(scale.value, 0.02);
+    painterConfig.value.scale = toFixed(painterConfig.value.scale, 0.02);
   } else {
-    scale.value = toFixed(scale.value, -0.02);
-    if (scale.value <= 1) {
-      scale.value = 1;
+    painterConfig.value.scale = toFixed(painterConfig.value.scale, -0.02);
+    if (painterConfig.value.scale <= 1) {
+      painterConfig.value.scale = 1;
     }
   }
-  console.log(scale.value);
 };
+
+const containerStyle = computed((): CSSProperties => {
+  return {
+    transform: `scale(${painterConfig.value.scale})`,
+  };
+});
 </script>
 
 <style lang="scss" scoped>
