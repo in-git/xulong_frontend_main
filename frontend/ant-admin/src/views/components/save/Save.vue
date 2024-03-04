@@ -4,7 +4,7 @@
       <template #icon>
         <SaveOutlined />
       </template>
-      <span v-if="mode">Save</span>
+      <span v-if="!mode">Save</span>
       <span v-else>Update</span>
     </a-button>
   </div>

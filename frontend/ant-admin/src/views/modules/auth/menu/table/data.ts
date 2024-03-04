@@ -5,7 +5,7 @@ import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import { buildTree } from '@/utils/data/tree';
 import { useCloned } from '@vueuse/core';
-import { menuForm, showMenuForm } from '../form/data';
+import { menuForm, openMenuForm } from '../form/data';
 
 export const menuData = ref<SystemMenu[]>([]);
 export const menuRawData = ref<SystemMenu[]>([]);
@@ -30,7 +30,7 @@ export const loadMenuData = async () => {
 };
 export const editMenu = (item: SystemMenu) => {
   menuForm.value = item;
-  showMenuForm();
+  openMenuForm();
 };
 
 export const deleteMenu = () => {};

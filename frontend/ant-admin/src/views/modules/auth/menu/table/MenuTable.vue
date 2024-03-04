@@ -27,8 +27,8 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'optional'">
           <div class="flex gc-4 justify-center">
-            <a-dropdown-button trigger="click">
-              <a-button type="link" @click="editMenu(record as SystemMenu)">
+            <a-dropdown-button trigger="click" @click="editMenu(record as SystemMenu)">
+              <a-button type="link">
                 <EditOutlined />
               </a-button>
               <template #overlay>

@@ -7,7 +7,7 @@
           <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
         </h1>
       </a-card>
-      <a-form layout="horizontal" @finish="submit" @finish-failed="failed" :model="menuForm">
+      <a-form layout="horizontal" @finish="submit" :model="menuForm">
         <a-row :gutter="12">
           <a-col :span="24">
             <a-flex vertical :gap="12">
@@ -30,22 +30,7 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <template v-if="menuForm.menuType === 'M'">
-                  <a-form-item label="Component" required>
-                    <div class="text-right">
-                      <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
-                    </div>
-                  </a-form-item>
-                  <a-divider></a-divider>
-                </template>
-                <template v-else-if="menuForm.menuType === 'C'">
-                  <a-form-item label="Path" required>
-                    <div class="text-right">
-                      <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
-                    </div>
-                  </a-form-item>
-                  <a-divider></a-divider>
-                </template>
+
                 <a-form-item label="Type" required>
                   <div class="flex justify-right">
                     <div style="width: 200px" class="flex justify-right">
@@ -66,6 +51,23 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
+                <template v-if="menuForm.menuType === 'M'">
+                  <!--  -->
+                </template>
+                <template v-else-if="menuForm.menuType === 'C'">
+                  <a-form-item label="Router Path" required>
+                    <div class="text-right">
+                      <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
+                    </div>
+                  </a-form-item>
+                  <a-divider></a-divider>
+                  <a-form-item label="Component" required>
+                    <div class="text-right">
+                      <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
+                    </div>
+                  </a-form-item>
+                  <a-divider></a-divider>
+                </template>
                 <a-form-item label="Icon" required>
                   <div class="flex justify-right">
                     <a-popover
@@ -83,22 +85,24 @@
                     </a-popover>
                   </div>
                 </a-form-item>
+                <a-divider></a-divider>
+                <a-form-item label="Parent" name="parentId">
+                  <div class="flex justify-right">
+                    <div style="width: 200px" class="flex justify-right">
+                      <a-segmented v-model:value="parentSelector" :options="parentOptions" />
+                    </div>
+                  </div>
+                </a-form-item>
               </a-card>
             </a-flex>
           </a-col>
-          <a-col :span="24" class="mt-12">
+          <a-col :span="24" class="mt-12" v-if="parentSelector === '1'">
             <a-card>
               <template #title>
                 <h4 class="text-999 text-18">Select Parent</h4>
               </template>
-              <template #extra>
-                <a-button type="link" @click="expandTree = !expandTree">
-                  Expand
-                  <PlusSquareOutlined v-if="!expandTree" />
-                  <MinusSquareOutlined v-else />
-                </a-button>
-              </template>
-              <div class="tree-data" v-if="expandTree">
+
+              <div class="tree-data">
                 <a-tree
                   blockNode
                   class="w-100"
@@ -107,6 +111,7 @@
                     title: 'menuName',
                     key: 'menuId',
                   }"
+                  @select="checkParent"
                   :treeData="treeData"
                 ></a-tree>
               </div>
@@ -126,22 +131,20 @@ import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
 import SaveVue from '@/views/components/save/Save.vue';
-import { MinusSquareOutlined, PlusSquareOutlined } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import { menuRawData } from '../table/data';
-import { menuForm, menuTypeOptions } from './data';
+import { menuForm, menuTypeOptions, parentOptions } from './data';
+
+const parentSelector = ref('0');
 
 const selectedKeys = ref<string[]>([]);
 const treeData = ref();
 const popover = ref(false);
 
-const expandTree = ref(false);
-
-onMounted(() => {
-  treeData.value = buildTree(menuRawData.value);
-  selectedKeys.value = [menuForm.value.parentId];
-});
-
+const checkParent = (checked: any) => {
+  console.log(checked);
+  menuForm.value.parentId = checked[0] || '0';
+};
 const submit = async () => {
   let result = undefined;
   if (menuForm.value.menuId) {
@@ -154,9 +157,20 @@ const submit = async () => {
   closeWin('menu');
 };
 
-const failed = () => {
-  console.log('===');
-};
+watch(
+  menuForm,
+  () => {
+    treeData.value = buildTree(menuRawData.value);
+    selectedKeys.value = [menuForm.value.parentId];
+    console.log(menuForm.value.parentId);
+
+    parentSelector.value = menuForm.value.parentId === '0' ? '0' : '1';
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped>

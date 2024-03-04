@@ -5,7 +5,7 @@ import MenuFormVue from './MenuForm.vue';
 const menuObj: SystemMenu = {
   menuId: '',
   menuName: '',
-  parentId: '',
+  parentId: '0',
   orderNum: 0,
   path: '',
   isFrame: 0,
@@ -22,14 +22,14 @@ export const menuForm = ref<SystemMenu>({
   ...menuObj,
 });
 
-export const showMenuForm = () => {
+export const openMenuForm = () => {
   openWin({
     component: markRaw(MenuFormVue),
     title: 'Edit System Menu',
     id: 'menu',
   });
 };
-export const resetForm = () => {
+export const resetMenuForm = () => {
   menuForm.value = {
     ...menuObj,
   };
@@ -46,5 +46,15 @@ export const menuTypeOptions = [
   {
     label: 'IFrame',
     value: 'F',
+  },
+];
+export const parentOptions = [
+  {
+    label: 'Home',
+    value: '0',
+  },
+  {
+    label: 'Other',
+    value: '1',
   },
 ];
