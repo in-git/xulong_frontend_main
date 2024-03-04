@@ -1,3 +1,4 @@
+import { useElementBounding } from '@vueuse/core';
 import { stageConfig } from '../data/stage';
 
 export const painterConfig = ref({
@@ -5,7 +6,7 @@ export const painterConfig = ref({
   scale: 1,
 });
 
-export const onMousedown = (de: MouseEvent) => {
+export const dragPainter = (de: MouseEvent) => {
   if (painterConfig.value.allowDrag) {
     const domRect = {
       x: 0,
@@ -33,4 +34,10 @@ export const onMousedown = (de: MouseEvent) => {
     document.addEventListener('mousemove', mousemove);
     document.addEventListener('mouseup', mouseup);
   }
+};
+export const toCenter = (el: Ref) => {
+  const { width, height } = useElementBounding(el);
+  console.log(width.value, height.value);
+  stageConfig.value.x = width.value / 2 - stageConfig.value.w / 2;
+  stageConfig.value.y = height.value / 2 - (stageConfig.value.h + 48) / 2;
 };

@@ -2,8 +2,8 @@ import { COLOR, DEVICE_COLOR } from '../types/enum';
 import type { Stage } from '../types/types';
 
 export const stageConfig = ref<Stage>({
-  w: 100,
-  h: 100,
+  w: 296,
+  h: 128,
   id: '',
   backgroundColor: COLOR.WHITE,
   scale: 0,

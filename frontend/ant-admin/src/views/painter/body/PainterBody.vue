@@ -1,13 +1,8 @@
 <template>
   <div class="flex-1 painter-body">
     <ToolbarVue></ToolbarVue>
-    <div
-      @wheel="onWheel"
-      class="w-100 h-100 draggable-container"
-      ref="containerRef"
-      @mousedown="onMousedown"
-    >
-      <div class="h-100" :style="containerStyle">
+    <div @wheel="onWheel" class="w-100 h-100 draggable-container" @mousedown="dragPainter">
+      <div class="h-100" :style="containerStyle" ref="containerRef">
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
@@ -30,13 +25,15 @@
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 import { stageConfig } from '../data/stage';
-import { onMousedown, painterConfig } from './data';
+import { dragPainter, painterConfig, toCenter } from './data';
 import ToolbarVue from './toolbar/Toolbar.vue';
 
 const containerRef = ref();
 
 onMounted(() => {
-  nextTick(() => {});
+  nextTick(() => {
+    toCenter(containerRef);
+  });
 });
 
 const toFixed = (num: number, scale = 0.02) => {
