@@ -108,24 +108,27 @@ const loadMenus = async () => {
       return false;
     }
 
-    let menuItem: any = {};
-    if (!e.meta) {
-      const { meta, children, path } = e.children[0];
-      menuItem = {
-        label: meta?.title,
-        path,
-        key: path,
-        children,
-        icon: meta?.icon,
-      };
-    } else {
-      menuItem = {
-        label: e.meta?.title,
-        path: e.path,
-        key: e.id,
-        children: e.children,
-        icon: e.meta.icon,
-      };
+    let menuItem: any = {
+      path: e.path,
+    };
+
+    if (e.meta) {
+      if (e.name) {
+        menuItem = {
+          label: e.meta?.title,
+          key: e.name,
+          icon: e.meta?.icon,
+          type: 'C',
+        };
+      } else {
+        menuItem = {
+          label: e.meta?.title,
+          key: e.id,
+          children: e.children,
+          icon: e.meta?.icon,
+          type: 'M',
+        };
+      }
     }
     if (menuItem.icon) {
       const target = getIcon(menuItem.icon);

@@ -12,6 +12,7 @@ export interface Menu {
   title: string;
   children: Menu[];
   path?: string;
+  type?: 'M' | 'C';
 }
 export interface RouterMeta {
   path: string;

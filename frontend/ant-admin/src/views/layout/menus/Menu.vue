@@ -17,15 +17,7 @@
 <script setup lang="ts">
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
-import {
-  convert,
-  findMenu,
-  menuList,
-  rawMenu,
-  routerInfo,
-  type Menu,
-  type RouterMeta,
-} from '../layout';
+import { convert, menuList, type Menu } from '../layout';
 import { createRouterHistory } from '../tabs/tabs';
 
 const store = useAuthStore();
@@ -33,39 +25,34 @@ const store = useAuthStore();
 defineProps<{
   menus: Menu[];
 }>();
-const setChildrenMenu = (routerMeta: RouterMeta) => {
-  routerInfo.value.title = routerMeta.title;
-  routerInfo.value.path = routerMeta.path;
-
-  const subMenus = findMenu(rawMenu.value, routerMeta.key);
-
-  if (subMenus) {
-    menuList.value = convert(subMenus?.children || []);
-  }
-};
 const selectMenu = (e: Menu) => {
+  console.log(e);
+
   const key = `${e.key}`;
   const { path, title, label } = e;
   store.$state.currentMenu = [key];
-  if (e.key)
+  if (e.type === 'C') {
     if (router.hasRoute(key)) {
       createRouterHistory({
         title: label || 'Untitled',
         path: path || '',
-        name: title,
+        name: key,
         closeable: true,
       });
     }
-
-  if (e.children) {
-    menuList.value = convert(e.children as any);
   } else {
-    setChildrenMenu({
-      path: e.path || '',
-      title: label,
-      key,
-    });
+    menuList.value = convert(e.children as any);
   }
+
+  // if (e.children) {
+  //   menuList.value = convert(e.children as any);
+  // } else {
+  //   // setChildrenMenu({
+  //   //   path: e.path || '',
+  //   //   title: label,
+  //   //   key,
+  //   // });
+  // }
 };
 </script>
 
