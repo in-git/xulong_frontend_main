@@ -30,5 +30,6 @@ export const currentComponent = ref<DraggableProps>({
   showGrid: false,
   disabled: false,
   gridColor: '',
+  components: [],
 });
 export const createShape = (config: Partial<DraggableProps>) => {};

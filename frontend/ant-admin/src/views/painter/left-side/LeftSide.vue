@@ -9,15 +9,16 @@
               Component
             </div>
           </template>
+          <!--  -->
           <a-card :bordered="false" title="Base Component">
             <ul class="component-list">
-              <li v-for="item in componentList" :key="item.value">
+              <li v-for="item in componentList" :key="item.value" @click="select(item)">
                 <img :src="item.image" width="32" alt="" />
                 <div class="mt-4 text-999">{{ item.label }}</div>
               </li>
             </ul>
           </a-card>
-
+          <!--  -->
           <a-card class="mt-8" title="Dynamic list">
             <ul class="component-list">
               <li>
@@ -45,7 +46,7 @@
 <script setup lang="ts">
 import { BorderlessTableOutlined, CodeSandboxOutlined } from '@ant-design/icons-vue';
 import textPng from '../assets/text.png';
-import { componentList } from './data';
+import { componentList, select } from './data';
 const activeKey = ref('Component');
 </script>
 

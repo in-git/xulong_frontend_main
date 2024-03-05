@@ -18,6 +18,7 @@
             {{ stageConfig.w }} x
             {{ stageConfig.h }}
           </div>
+
           <VueDraggable
             v-for="item in screenList"
             @activated="onActivated(item)"
@@ -30,16 +31,17 @@
             :draggable="false"
             :resizable="false"
           >
+            {{ screenList.length }}
             <VueDraggable
               v-for="(v, k) in item.components"
               v-model:w="v.w"
               v-model:h="v.h"
               v-model:x="v.x"
               v-model:y="v.y"
+              :minWidth="20"
+              :minHeight="20"
             >
-              <template v-if="v.type === 'text'">
-                {{ v.text }}
-              </template>
+              <template v-if="v.type === 'text'">{{ v.text }}1</template>
             </VueDraggable>
           </VueDraggable>
         </VueDraggable>
