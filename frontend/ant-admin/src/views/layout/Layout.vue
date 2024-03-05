@@ -120,6 +120,7 @@ const loadMenus = async () => {
       }
     } else if (e.children && e.children.length > 0) {
       const { name, children, meta } = e.children[0];
+
       menuItem = {
         label: meta!.title,
         key: name,
@@ -167,18 +168,19 @@ watch(
     findSubMenus(authStore.$state.menus, component);
     if (target) {
       menuList.value = convert(target);
+      console.log(menuList.value);
     } else {
       return;
     }
     /*  */
+    routerInfo.value = {
+      closeable: true,
+      name: name || 'Welcome',
+      path: v.path,
+      title: `${v.meta.title}` || 'Welcome',
+    };
     if (routerHistory.value.length === 1) {
       if (name) {
-        routerInfo.value = {
-          closeable: true,
-          name: name || 'Welcome',
-          path: v.path,
-          title: `${v.meta.title}` || 'Welcome',
-        };
         createRouterHistory({
           title: `${v.meta?.title}` || '',
           path: v.path,

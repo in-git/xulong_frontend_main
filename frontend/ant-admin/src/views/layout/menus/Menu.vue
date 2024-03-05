@@ -26,10 +26,8 @@ defineProps<{
   menus: Menu[];
 }>();
 const selectMenu = (e: Menu) => {
-  console.log(e);
-
   const key = `${e.key}`;
-  const { path, title, label } = e;
+  const { path, label } = e;
   store.$state.currentMenu = [key];
   if (e.type === 'C') {
     if (router.hasRoute(key)) {

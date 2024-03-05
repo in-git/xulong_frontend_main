@@ -11,17 +11,14 @@
         <a-row :gutter="12">
           <a-col :span="24">
             <a-flex vertical :gap="12">
-              <a-card>
-                <template #title>
-                  <h4 class="text-999 text-18">Edit Menu Info</h4>
-                </template>
-                <a-form-item label="Menu Name" required>
+              <a-card title="Edit Menu Info">
+                <a-form-item label="Menu Name" required name="menuName">
                   <div class="text-right">
                     <a-input v-model:value="menuForm.menuName" style="width: 200px"></a-input>
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Order" required>
+                <a-form-item label="Order" required name="orderNum">
                   <div class="text-right">
                     <a-input-number
                       v-model:value="menuForm.orderNum"
@@ -31,7 +28,7 @@
                 </a-form-item>
                 <a-divider></a-divider>
 
-                <a-form-item label="Type" required>
+                <a-form-item label="Type" required name="menuType">
                   <div class="flex justify-right">
                     <div style="width: 200px" class="flex justify-right">
                       <a-segmented
@@ -43,7 +40,7 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Visible" required>
+                <a-form-item label="Visible" required name="visible">
                   <div class="flex justify-right">
                     <div style="width: 200px" class="flex justify-right">
                       <a-radio-group v-model:value="menuForm.visible" :options="isOption" />
@@ -51,23 +48,14 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <template v-if="menuForm.menuType === 'M'">
-                  <!--  -->
-                </template>
-                <template v-else-if="menuForm.menuType === 'C'">
-                  <a-form-item label="Router Path" required>
-                    <div class="text-right">
-                      <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
+                <a-form-item label="Auth" required name="perms">
+                  <div class="flex justify-right">
+                    <div style="width: 200px" class="flex justify-right">
+                      <a-input v-model:value="menuForm.perms" :options="isOption" />
                     </div>
-                  </a-form-item>
-                  <a-divider></a-divider>
-                  <a-form-item label="Component" required>
-                    <div class="text-right">
-                      <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
-                    </div>
-                  </a-form-item>
-                  <a-divider></a-divider>
-                </template>
+                  </div>
+                </a-form-item>
+                <a-divider></a-divider>
                 <a-form-item label="Icon" required>
                   <div class="flex justify-right">
                     <a-popover
@@ -86,7 +74,7 @@
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>
-                <a-form-item label="Parent" name="parentId">
+                <a-form-item label="Parent" name="parentId" required>
                   <div class="flex justify-right">
                     <div style="width: 200px" class="flex justify-right">
                       <a-segmented v-model:value="parentSelector" :options="parentOptions" />
@@ -95,6 +83,19 @@
                 </a-form-item>
               </a-card>
             </a-flex>
+            <a-card title="Category Config" v-if="menuForm.menuType === 'C'" class="mt-8">
+              <a-form-item label="Router Path" required>
+                <div class="text-right">
+                  <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
+                </div>
+              </a-form-item>
+              <a-divider></a-divider>
+              <a-form-item label="Component" required>
+                <div class="text-right">
+                  <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
+                </div>
+              </a-form-item>
+            </a-card>
           </a-col>
           <a-col :span="24" class="mt-12" v-if="parentSelector === '1'">
             <a-card>

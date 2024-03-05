@@ -40,11 +40,11 @@ export const menuTypeOptions = [
     value: 'M',
   },
   {
-    label: 'Button',
+    label: 'Catalogue',
     value: 'C',
   },
   {
-    label: 'IFrame',
+    label: 'Button',
     value: 'F',
   },
 ];

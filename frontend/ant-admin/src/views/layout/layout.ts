@@ -1,8 +1,8 @@
 import { getRouters } from '@/api/modules/auth/menu/menu';
 import type { UserRouters } from '@/api/modules/auth/menu/types';
+import { getIcon } from '@/data/config/system';
 import router from '@/router';
 import { useAuthStore } from '@/store/auth/auth';
-import * as Icons from '@ant-design/icons-vue';
 import { defaultRouterInfo, type RouterHistory } from './tabs/tabs';
 
 export interface Menu {
@@ -29,8 +29,6 @@ export const createRouters = (data: UserRouters[]) => {
     } else {
       if (!router.hasRoute(e.component) && e.path) {
         const [module, name] = e.component.split('/');
-        Icons;
-
         router.addRoute('layout', {
           name: e.name,
           path: e.component,
@@ -61,10 +59,20 @@ export const convert = (source: UserRouters[]): any[] => {
       if (!e.meta) {
         _convert(e.children);
       } else {
+        if (e.children && e.children.length > 0) {
+          return {
+            title: e.meta.title || e.title,
+            label: e.meta.title || e.title,
+            icon: h(getIcon(e.meta?.icon)),
+            key: e.name,
+            children: convert(e.children),
+          };
+        }
         return {
           title: e.meta.title || e.title,
           label: e.meta.title || e.title,
           key: e.name,
+          icon: h(getIcon(e.meta?.icon)),
         };
       }
     });

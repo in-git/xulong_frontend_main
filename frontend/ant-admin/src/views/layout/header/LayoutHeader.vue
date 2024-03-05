@@ -7,7 +7,7 @@
           Home
         </a-breadcrumb-item>
         <a-breadcrumb-item>
-          <a>{{ routerInfo.title }}</a>
+          <a :key="routerInfo.path">{{ routerInfo.title }}</a>
         </a-breadcrumb-item>
       </a-breadcrumb>
     </a-flex>

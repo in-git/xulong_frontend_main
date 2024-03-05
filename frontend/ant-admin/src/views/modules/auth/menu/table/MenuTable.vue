@@ -33,7 +33,7 @@
               </a-button>
               <template #overlay>
                 <a-menu style="height: fit-content">
-                  <a-menu-item>Delete Menu</a-menu-item>
+                  <a-menu-item @click="del(record.menuId)">Delete Menu</a-menu-item>
                 </a-menu>
               </template>
             </a-dropdown-button>
@@ -41,9 +41,9 @@
         </template>
         <template v-if="column.key === 'menuType'">
           <a-tag>
-            <span v-if="record.menuType === 'C'">Button</span>
+            <span v-if="record.menuType === 'C'">Category</span>
             <span v-else-if="record.menuType === 'M'">Menu</span>
-            <span v-else-if="record.menuType === 'F'">Website</span>
+            <span v-else-if="record.menuType === 'F'">Button</span>
           </a-tag>
         </template>
         <template v-if="column.key === 'icon'">
@@ -55,12 +55,14 @@
 </template>
 
 <script setup lang="ts">
+import { delMenu } from '@/api/modules/auth/menu/menu';
 import type { SystemMenu } from '@/api/modules/auth/menu/types';
 import { getIcon } from '@/data/config/system';
 import { tableKeys, tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
 import type { EditOutlined } from '@ant-design/icons-vue';
+import { Modal, message } from 'ant-design-vue';
 import type {
   FilterValue,
   Key,
@@ -82,7 +84,18 @@ const columns =
     e.key = `${e.dataIndex}`;
     return e.default;
   });
-
+const del = async (id: string) => {
+  console.log(id);
+  Modal.confirm({
+    title: 'Are you sure?',
+    centered: true,
+    async onOk() {
+      const { data } = await delMenu(id);
+      message.success(data.msg);
+      loadMenuData();
+    },
+  });
+};
 const pageChange = (
   pagination: TablePaginationConfig,
   filters: Record<string, FilterValue>,
@@ -124,4 +137,3 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/auth/menu/types
