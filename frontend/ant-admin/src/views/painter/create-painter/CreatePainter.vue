@@ -55,7 +55,7 @@ import type { ScreenType } from '@/views/components/screen-selector/data';
 import { nanoid } from 'nanoid';
 import configPng from '../assets/config.png';
 import createPng from '../assets/create.png';
-import { currentComponent, screenList } from '../data/components';
+import { currentStage, screenList } from '../data/components';
 import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
 import { Shape } from './data';
@@ -86,8 +86,8 @@ const selectScreen = (screen: ScreenType) => {
     );
   });
 
-  currentComponent.value = screenList.value[0];
-  currentComponent.value.active = true;
+  currentStage.value = screenList.value[0];
+  currentStage.value.active = true;
 };
 const nextStep = () => {
   isFinished.value = !isFinished.value;

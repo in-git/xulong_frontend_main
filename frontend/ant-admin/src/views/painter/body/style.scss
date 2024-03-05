@@ -5,9 +5,9 @@
 }
 
 .drv {
-	// border: 1px solid transparent;
-	border: none;
-	outline: 1px solid #ddd !important;
+	border: 1px solid transparent;
+	// border: none;
+	// outline: 1px solid #ddd !important;
 	background: white;
 	.resolution {
 		position: absolute;
@@ -39,10 +39,8 @@
 }
 
 .component-active {
-	outline: 1px solid var(--primary) !important;
+	border: 1px solid var(--primary) !important;
 }
-
-.border-none {
-	border: none !important;
-	outline: none;
+.component-item {
+	border: 1px solid #aaa;
 }

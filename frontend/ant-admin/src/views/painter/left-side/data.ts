@@ -5,7 +5,7 @@ import rectPng from '../assets/rect.png';
 import textPng from '../assets/text.png';
 import videoPng from '../assets/video.png';
 import { Shape } from '../create-painter/data';
-import { currentComponent, screenList } from '../data/components';
+import { currentStage, screenList } from '../data/components';
 import type { ShapeType } from '../types/types';
 
 interface Component {
@@ -15,8 +15,8 @@ interface Component {
 }
 
 export const select = (item: Component) => {
-  console.log(screenList.value, currentComponent.value);
-  currentComponent.value.components?.push(
+  console.log(screenList.value, currentStage.value);
+  currentStage.value.components?.push(
     new Shape({
       w: 80,
       h: 24,

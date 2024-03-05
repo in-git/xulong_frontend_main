@@ -1,8 +1,8 @@
 import type { DraggableProps } from '../types/types';
 
 export const screenList = ref<DraggableProps[]>([]);
-
-export const currentComponent = ref<DraggableProps>({
+export const currentComponent = ref<DraggableProps>();
+export const currentStage = ref<DraggableProps>({
   id: '',
   w: 200,
   h: 200,

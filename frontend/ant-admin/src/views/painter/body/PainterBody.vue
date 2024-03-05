@@ -22,13 +22,14 @@
 
           <VueDraggable
             v-for="item in screenList"
-            @activated="onActivated(item)"
+            @activated="onStageActivated(item)"
             :class="[!item.active ? 'disabled' : 'active', `${item.id}`]"
             :key="item.id"
             v-model:x="item.x"
             v-model:y="item.y"
             v-model:w="item.w"
             v-model:h="item.h"
+            :scale="stageConfig.scale"
             :draggable="false"
             handles-border="none"
             class-name-active="stage-active"
@@ -49,6 +50,10 @@
               :scale="stageConfig.scale"
               handles-type="borders"
               class-name-active="component-active"
+              class="component-item"
+              @activated="onComponentActivated(v)"
+              @resizing="resizing"
+              @dragging="dragging"
             >
               <template v-if="v.type === 'text'">{{ v.text }}</template>
             </VueDraggable>
@@ -62,11 +67,12 @@
 <script setup lang="ts">
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
-import { currentComponent, screenList } from '../data/components';
+import { currentComponent, currentStage, screenList } from '../data/components';
 import { stageConfig } from '../data/stage';
 import type { DraggableProps } from '../types/types';
 import { dragPainter, toCenter } from './data';
 import ToolbarVue from './toolbar/Toolbar.vue';
+
 const containerRef = ref();
 
 onMounted(() => {
@@ -80,13 +86,27 @@ const center = () => {
 const toFixed = (num: number, scale = 0.02) => {
   return Number((num + scale).toFixed(2));
 };
-const onActivated = (item: DraggableProps) => {
+const dragging = (x: number, y: number) => {
+  // currentComponent.value!.x = x;
+  // currentComponent.value!.y = y;
+};
+const resizing = (x: number, y: number, w: number, h: number) => {
+  // currentComponent.value!.w = w;
+  // currentComponent.value!.h = h;
+};
+const onStageActivated = (item: DraggableProps) => {
   screenList.value.forEach(e => {
     e.active = false;
   });
   item.active = true;
+
+  currentStage.value = item;
+};
+
+const onComponentActivated = (item: DraggableProps) => {
   currentComponent.value = item;
 };
+
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
     stageConfig.value.scale = toFixed(stageConfig.value.scale, 0.02);

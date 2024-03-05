@@ -1,9 +1,40 @@
 <template>
   <div class="mt-8">
-    <a-card title="Component Config"></a-card>
+    <a-card title="Component Config" v-if="currentComponent">
+      <a-flex :gap="8">
+        <div class="flex gc-8 align-center">
+          <label for="x">X:</label>
+          <input id="x" inputmode="numeric" v-model="currentComponent.x" type="number" />
+        </div>
+        <div class="flex gc-8 align-center">
+          <label for="y">Y:</label>
+          <input id="y" inputmode="numeric" v-model="currentComponent.y" type="number" />
+        </div>
+        <div class="flex gc-8 align-center">
+          <label for="w">W:</label>
+          <input id="w" inputmode="numeric" v-model="currentComponent.w" type="number" />
+        </div>
+        <div class="flex gc-8 align-center">
+          <label for="h">H:</label>
+          <input id="h" inputmode="numeric" v-model="currentComponent.h" type="number" />
+        </div>
+      </a-flex>
+    </a-card>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { currentComponent } from '../../data/components';
+</script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+label {
+  color: #666;
+}
+input {
+  width: 60px;
+  outline: none;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+</style>
