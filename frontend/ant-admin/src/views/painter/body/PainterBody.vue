@@ -13,7 +13,7 @@
           :resizable="false"
           :draggable="false"
           :style="{ background: stageConfig.backgroundColor }"
-          class="stage"
+          class="border"
         >
           <div class="resolution">
             {{ stageConfig.w }} x
@@ -23,7 +23,7 @@
           <VueDraggable
             v-for="item in screenList"
             @activated="onActivated(item)"
-            :class="[!item.active ? 'disabled' : 'active', `${item.id}`, 'border']"
+            :class="[!item.active ? 'disabled' : 'active', `${item.id}`]"
             :key="item.id"
             v-model:x="item.x"
             v-model:y="item.y"
@@ -49,7 +49,6 @@
               :scale="stageConfig.scale"
               handles-type="borders"
               class-name-active="component-active"
-              class="border"
             >
               <template v-if="v.type === 'text'">{{ v.text }}</template>
             </VueDraggable>
