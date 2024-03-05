@@ -1,6 +1,6 @@
 <template>
   <div class="mt-8">
-    <a-card title="Component Config" v-if="currentComponent">
+    <a-card title="Position" v-if="currentComponent">
       <a-flex :gap="8">
         <div class="flex gc-8 align-center">
           <label for="x">X:</label>
@@ -36,5 +36,6 @@ input {
   outline: none;
   border: 1px solid #ddd;
   text-align: center;
+  line-height: 20px;
 }
 </style>

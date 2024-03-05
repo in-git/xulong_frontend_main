@@ -1,10 +1,16 @@
 <template>
   <div class="right-sidebar px-8">
     <a-tabs>
-      <a-tab-pane key="stage" tab="Stage Config">
+      <a-tab-pane key="stage">
         <StageConfig />
+        <template #tab>
+          <span class="text-12">Stage Config</span>
+        </template>
       </a-tab-pane>
-      <a-tab-pane key="Component" tab="Component Config">
+      <a-tab-pane key="Component">
+        <template #tab>
+          <span class="text-12">Component Config</span>
+        </template>
         <ComponentConfig />
       </a-tab-pane>
     </a-tabs>
