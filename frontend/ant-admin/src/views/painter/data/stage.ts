@@ -11,7 +11,6 @@ export const stageConfig = ref<Stage>({
   name: '',
   resolutionId: '',
   templateId: '',
-  templateColor: '',
   goodsId: '',
   type: 0,
   version: '',
@@ -20,4 +19,5 @@ export const stageConfig = ref<Stage>({
   components: [],
   x: 0,
   y: 0,
+  disable: false,
 });

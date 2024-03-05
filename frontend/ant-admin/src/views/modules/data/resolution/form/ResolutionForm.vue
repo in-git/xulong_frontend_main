@@ -5,19 +5,8 @@
         Edit
         <a-tag class="text-16">{{ resolutionForm.description }}</a-tag>
       </h1>
-      <div v-if="resolutionForm.resolutionId">
-        <a-button type="link" @click="preview = !preview">
-          Preview
-          <EyeFilled v-if="!preview" />
-          <EyeInvisibleOutlined v-else />
-        </a-button>
-      </div>
     </div>
     <a-divider></a-divider>
-    <!--  -->
-    <div class="preview my-12" v-if="preview">
-      <PreviewVue :width="resolutionForm.width" :height="resolutionForm.height"></PreviewVue>
-    </div>
 
     <!--  -->
     <div class="form-title">Resolution Info</div>
@@ -70,10 +59,16 @@
           <CaretDownOutlined v-else />
         </a-button>
       </div>
-      <a-card v-if="more">
-        <DeviceColorPicker v-model="resolutionForm.color"></DeviceColorPicker>
-      </a-card>
-      <a-divider></a-divider>
+      <!--  -->
+      <template v-if="more">
+        <a-card title="Select device color">
+          <DeviceColorPicker v-model="resolutionForm.color"></DeviceColorPicker>
+        </a-card>
+        <a-card class="mt-8" title="Select screen">
+          <SelectScreen />
+        </a-card>
+      </template>
+
       <div class="form-save text-center">
         <a-button type="primary" size="middle">
           Save
@@ -88,15 +83,9 @@
 
 <script setup lang="ts">
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
-import {
-  CaretDownOutlined,
-  CaretRightOutlined,
-  EyeFilled,
-  EyeInvisibleOutlined,
-} from '@ant-design/icons-vue';
-import PreviewVue from './Preview.vue';
+import { CaretDownOutlined, CaretRightOutlined } from '@ant-design/icons-vue';
+import SelectScreen from './SelectScreen.vue';
 import { resolutionForm } from './data';
-const preview = ref(false);
 const more = ref(false);
 </script>
 

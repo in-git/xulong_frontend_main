@@ -9,6 +9,11 @@
 <script setup lang="ts">
 const screenTypes = [
   {
+    count: 1,
+    type: 'normal',
+    stage: {},
+  },
+  {
     count: 2,
     type: 'horizontal',
     stage: {},

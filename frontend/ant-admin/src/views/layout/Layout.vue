@@ -16,7 +16,7 @@
         <div class="flex gc-4 h-100">
           <div class="sub-menus px-4">
             <template v-if="menuList.length > 0">
-              <div class="my-12 text-12 text-999 text-bold">
+              <div class="my-12 text-12 text-999 text-bold text-center">
                 <AppstoreOutlined />
                 Sub menus
               </div>

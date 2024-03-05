@@ -12,6 +12,7 @@
           :scale="stageConfig.scale"
           :resizable="false"
           :draggable="false"
+          :style="{ background: stageConfig.backgroundColor }"
         >
           <div class="resolution">
             {{ stageConfig.w }} x

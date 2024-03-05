@@ -1,34 +1,25 @@
 <template>
   <div class="right-sidebar px-8">
     <a-tabs>
-      <a-tab-pane key="Component">
-        <template #tab>
-          <div class="text-12">
-            <SettingOutlined class="ml-4 mr-0" />
-            Base Config
-          </div>
-        </template>
+      <a-tab-pane key="stage" tab="Stage Config">
+        <StageConfig />
       </a-tab-pane>
-      <a-tab-pane key="Stage">
-        <template #tab>
-          <div class="text-12">
-            <BuildOutlined class="ml-4 mr-0" />
-            Component Config
-          </div>
-        </template>
+      <a-tab-pane key="Component" tab="Component Config">
+        <ComponentConfig />
       </a-tab-pane>
     </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
-import { BuildOutlined, SettingOutlined } from '@ant-design/icons-vue';
+import ComponentConfig from './component-config/ComponentConfig.vue';
+import StageConfig from './stage-config/StageConfig.vue';
 </script>
 
 <style lang="scss" scoped>
 .right-sidebar {
   border-left: 1px solid #ddd;
   height: 100%;
-  width: 320px;
+  width: 380px;
 }
 </style>
