@@ -29,6 +29,8 @@
               >
                 {{ item.label }}
               </a-menu-item>
+              <a-menu-divider />
+              <a-menu-item @click="toCenter">fit</a-menu-item>
             </a-menu>
           </template>
         </a-dropdown>
@@ -41,6 +43,11 @@
 import { DownOutlined } from '@ant-design/icons-vue';
 import { stageConfig } from '../../data/stage';
 import { functions, viewOptions } from './data';
+
+const emit = defineEmits(['to-center']);
+const toCenter = () => {
+  emit('to-center');
+};
 </script>
 
 <style lang="scss" scoped>

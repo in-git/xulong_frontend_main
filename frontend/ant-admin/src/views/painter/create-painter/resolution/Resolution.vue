@@ -4,7 +4,7 @@
       title="Resolution list"
       class="p-8"
       :bordered="false"
-      :body-style="{ height: '610px', overflowY: 'auto' }"
+      :body-style="{ height: '600px', overflowY: 'auto' }"
     >
       <a-row :gutter="8">
         <a-col

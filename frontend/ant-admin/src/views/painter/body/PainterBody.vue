@@ -1,8 +1,8 @@
 <template>
   <div class="flex-1 painter-body">
-    <ToolbarVue></ToolbarVue>
+    <ToolbarVue @to-center="center"></ToolbarVue>
     <div @wheel="onWheel" class="draggable-container" @mousedown="dragPainter">
-      <div class="parent" :style="containerStyle" ref="containerRef">
+      <div class="parent" ref="containerRef" :style="containerStyle">
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
@@ -33,14 +33,17 @@ import ToolbarVue from './toolbar/Toolbar.vue';
 const containerRef = ref();
 
 onMounted(() => {
+  center();
+});
+const center = () => {
   nextTick(() => {
     toCenter(containerRef);
   });
-});
-
+};
 const toFixed = (num: number, scale = 0.02) => {
   return Number((num + scale).toFixed(2));
 };
+
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
     stageConfig.value.scale = toFixed(stageConfig.value.scale, 0.02);
