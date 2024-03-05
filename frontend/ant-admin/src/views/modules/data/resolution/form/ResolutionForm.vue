@@ -65,7 +65,7 @@
           <DeviceColorPicker v-model="resolutionForm.color"></DeviceColorPicker>
         </a-card>
         <a-card class="mt-8" title="Select screen">
-          <SelectScreen />
+          <ScreenSelector />
         </a-card>
       </template>
 
@@ -84,7 +84,8 @@
 <script setup lang="ts">
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
 import { CaretDownOutlined, CaretRightOutlined } from '@ant-design/icons-vue';
-import SelectScreen from './SelectScreen.vue';
+
+import ScreenSelector from '@/views/components/screen-selector/ScreenSelector.vue';
 import { resolutionForm } from './data';
 const more = ref(false);
 </script>

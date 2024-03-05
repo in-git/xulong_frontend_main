@@ -34,13 +34,11 @@
             <DeviceColorPicker v-model="stageConfig.deviceColor"></DeviceColorPicker>
           </a-card>
           <a-card :bordered="false" title="Select Screen" :body-style="{ minHeight: '260px' }">
-            <SplitScreen />
+            <ScreenSelector @select="selectScreen" />
           </a-card>
           <a-card class="text-center">
             <a-button size="middle" class="mr-8">Cancel</a-button>
-            <a-button type="primary" size="middle" @click="isFinished = !isFinished">
-              Confirm
-            </a-button>
+            <a-button type="primary" size="middle" @click="nextStep">Confirm</a-button>
           </a-card>
         </div>
       </div>
@@ -50,17 +48,48 @@
 
 <script setup lang="ts">
 import Icon from '@/components/icon/Icon.vue';
+import { splitRectangle } from '@/utils/data/math';
 import DeviceColorPicker from '@/views/components/device-color-picker/DeviceColorPicker.vue';
+import ScreenSelector from '@/views/components/screen-selector/ScreenSelector.vue';
+import type { ScreenType } from '@/views/components/screen-selector/data';
+import { nanoid } from 'nanoid';
 import configPng from '../assets/config.png';
 import createPng from '../assets/create.png';
+import { currentComponent, screenList } from '../data/components';
 import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
+import { Shape } from './data';
 import Resolution from './resolution/Resolution.vue';
-import SplitScreen from './split-screen/SplitScreen.vue';
+
 const router = useRouter();
 
 const goBack = () => {
   router.go(-1);
+};
+const selectScreen = (screen: ScreenType) => {
+  const rectangles = splitRectangle(
+    stageConfig.value.w,
+    stageConfig.value.h,
+    screen.column,
+    screen.row,
+  );
+  rectangles.forEach((e, i) => {
+    screenList.value.push(
+      new Shape({
+        id: nanoid(8),
+        w: e.width,
+        h: e.height,
+        x: e.x,
+        y: e.y,
+      }),
+    );
+  });
+
+  currentComponent.value = screenList.value[0];
+  currentComponent.value.active = true;
+};
+const nextStep = () => {
+  isFinished.value = !isFinished.value;
 };
 </script>
 

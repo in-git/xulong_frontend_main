@@ -18,6 +18,30 @@
             {{ stageConfig.w }} x
             {{ stageConfig.h }}
           </div>
+          <VueDraggable
+            v-for="item in screenList"
+            @activated="onActivated(item)"
+            :class="[!item.active ? 'disabled' : 'active']"
+            :key="item.id"
+            v-model:x="item.x"
+            v-model:y="item.y"
+            v-model:w="item.w"
+            v-model:h="item.h"
+            :draggable="false"
+            :resizable="false"
+          >
+            <VueDraggable
+              v-for="(v, k) in item.components"
+              v-model:w="v.w"
+              v-model:h="v.h"
+              v-model:x="v.x"
+              v-model:y="v.y"
+            >
+              <template v-if="v.type === 'text'">
+                {{ v.text }}
+              </template>
+            </VueDraggable>
+          </VueDraggable>
         </VueDraggable>
       </div>
     </div>
@@ -27,10 +51,11 @@
 <script setup lang="ts">
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
+import { currentComponent, screenList } from '../data/components';
 import { stageConfig } from '../data/stage';
+import type { DraggableProps } from '../types/types';
 import { dragPainter, toCenter } from './data';
 import ToolbarVue from './toolbar/Toolbar.vue';
-
 const containerRef = ref();
 
 onMounted(() => {
@@ -44,7 +69,13 @@ const center = () => {
 const toFixed = (num: number, scale = 0.02) => {
   return Number((num + scale).toFixed(2));
 };
-
+const onActivated = (item: DraggableProps) => {
+  screenList.value.forEach(e => {
+    e.active = false;
+  });
+  item.active = true;
+  currentComponent.value = item;
+};
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
     stageConfig.value.scale = toFixed(stageConfig.value.scale, 0.02);
@@ -73,7 +104,7 @@ const containerStyle = computed((): CSSProperties => {
   border: 1px solid #ddd;
 }
 .drv {
-  border: 1px solid #ddd;
+  border: 1px solid transparent;
   background: white;
   .resolution {
     position: absolute;
@@ -87,5 +118,11 @@ const containerStyle = computed((): CSSProperties => {
 .parent {
   width: 100%;
   height: 100%;
+}
+.disabled {
+  background: #eee;
+}
+.active {
+  background: white;
 }
 </style>

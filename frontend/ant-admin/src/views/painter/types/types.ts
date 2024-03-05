@@ -34,27 +34,21 @@ export interface DraggableProps {
   parent: boolean;
   /* 控制手柄 */
   handles: Array<HandlesType>;
-  /* 组件类名，相当于class='**' */
-  classNameDraggable: string;
-  /* 在调整大小时，显示该样式 */
-  classNameResizable: string;
-  /* 在拖拽时，显示该样式 */
-  classNameDragging: string;
-  /* 组件在活跃的时候显示的类 */
-  classNameActive: string;
-  /* 缩放时手柄显示的类 */
-  classNameHandle: string;
-  /* 调整大小中显示的类 */
-  classNameResizing: string;
-  [key: string]: any;
+  handlesType: 'borders' | 'custom' | 'handles ';
+  handlesBorder: string;
+  showGrid: boolean;
+  gridColor: string;
+  disabled: boolean;
+
   /* 隐藏图形 */
   show: boolean;
   /* 锁定图形，禁止任何操作 */
   lock: boolean;
-  /* 是否具有外边框 */
-  hasBorder: boolean;
   /* 每个形状对应的图标，显示在图层中 */
   icon: string;
+  components?: DraggableProps[];
+  type?: 'text' | 'rect' | 'qrcode' | 'barcode' | 'image';
+  [key: string]: any;
 }
 
 export interface Stage {

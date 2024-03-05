@@ -1,6 +1,6 @@
 import type { DraggableProps } from '../types/types';
 
-export const componentList = ref<DraggableProps[]>([]);
+export const screenList = ref<DraggableProps[]>([]);
 
 export const currentComponent = ref<DraggableProps>({
   id: '',
@@ -21,14 +21,14 @@ export const currentComponent = ref<DraggableProps>({
   resizable: false,
   parent: false,
   handles: [],
-  classNameDraggable: '',
-  classNameResizable: '',
-  classNameDragging: '',
-  classNameActive: '',
-  classNameHandle: '',
-  classNameResizing: '',
   show: false,
   lock: false,
   hasBorder: false,
   icon: '',
+  handlesType: 'borders',
+  handlesBorder: '',
+  showGrid: false,
+  disabled: false,
+  gridColor: '',
 });
+export const createShape = (config: Partial<DraggableProps>) => {};

@@ -17,11 +17,15 @@ export const splitRectangle = (
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < columns; j++) {
+      const x = j * subWidth;
+      const y = i * subHeight;
+      const newWidth = subWidth > width - x ? width - x : subWidth;
+      const newHeight = subHeight > height - y ? height - y : subHeight;
       result.push({
-        width: subWidth,
-        height: subHeight,
-        x: j * subWidth,
-        y: i * subHeight,
+        width: newWidth,
+        height: newHeight,
+        x: x,
+        y: y,
       });
     }
   }
