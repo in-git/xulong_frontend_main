@@ -2,6 +2,8 @@ import type { COLOR, DEVICE_COLOR } from './enum';
 
 export type HandlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br';
 
+export type ShapeType = 'text' | 'rect' | 'qrcode' | 'barcode' | 'image' | 'video';
+
 export interface DraggableProps {
   /* ID,用于增删改查 */
   id: string;
@@ -47,7 +49,7 @@ export interface DraggableProps {
   /* 每个形状对应的图标，显示在图层中 */
   icon: string;
   components?: DraggableProps[];
-  type?: 'text' | 'rect' | 'qrcode' | 'barcode' | 'image';
+  type?: ShapeType;
   [key: string]: any;
 }
 

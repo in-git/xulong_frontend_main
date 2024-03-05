@@ -5,23 +5,23 @@ import rectPng from '../assets/rect.png';
 import textPng from '../assets/text.png';
 import videoPng from '../assets/video.png';
 import { Shape } from '../create-painter/data';
-import { currentComponent } from '../data/components';
+import { currentComponent, screenList } from '../data/components';
+import type { ShapeType } from '../types/types';
 
 interface Component {
   label: string;
-  value: string;
+  value: ShapeType;
   image: string;
 }
 
 export const select = (item: Component) => {
-  console.log(currentComponent.value);
-
+  console.log(screenList.value, currentComponent.value);
   currentComponent.value.components?.push(
     new Shape({
-      w: 20,
-      h: 20,
+      w: 80,
+      h: 24,
       text: 'Text',
-      type: 'text',
+      type: item.value,
     }),
   );
 };

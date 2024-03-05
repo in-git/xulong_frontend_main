@@ -28,6 +28,7 @@ export class Shape implements DraggableProps {
   lock: boolean = false;
   icon!: string;
   disabled: boolean = true;
+  components?: DraggableProps[] | [];
 
   /*  */
   constructor(config: Partial<DraggableProps>) {
@@ -36,5 +37,6 @@ export class Shape implements DraggableProps {
         this[key] = config[key];
       }
     }
+    this.components = [];
   }
 }

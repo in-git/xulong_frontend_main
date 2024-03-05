@@ -4,15 +4,15 @@
       <ul class="background-selector">
         <li
           v-for="item in backgroundOptions"
-          @click="stageConfig.backgroundColor = item"
+          @click="currentComponent.backgroundColor = item"
           :key="item"
           :style="{ background: `${item}` }"
-          :class="{ active: item === stageConfig.backgroundColor }"
+          :class="{ active: item === currentComponent.backgroundColor }"
           class="flex flex-s"
         >
           <CheckOutlined
             class="text-16"
-            v-if="item === stageConfig.backgroundColor"
+            v-if="item === currentComponent.backgroundColor"
             style="color: var(--primary)"
           />
         </li>
@@ -20,7 +20,7 @@
     </a-card>
 
     <a-card class="mt-8">
-      <a-descriptions title="stageConfig" :column="1">
+      <a-descriptions title="Stage Config" :column="1">
         <a-descriptions-item label="Width">{{ stageConfig.w }}px</a-descriptions-item>
         <a-descriptions-item label="Height">{{ stageConfig.h }}px</a-descriptions-item>
         <a-descriptions-item label="Stage scale">
@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import { deviceColorOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
+import { currentComponent } from '../../data/components';
 import { stageConfig } from '../../data/stage';
 import { COLOR } from '../../types/enum';
 

@@ -13,6 +13,7 @@
           :resizable="false"
           :draggable="false"
           :style="{ background: stageConfig.backgroundColor }"
+          class="stage"
         >
           <div class="resolution">
             {{ stageConfig.w }} x
@@ -22,16 +23,20 @@
           <VueDraggable
             v-for="item in screenList"
             @activated="onActivated(item)"
-            :class="[!item.active ? 'disabled' : 'active']"
+            :class="[!item.active ? 'disabled' : 'active', `${item.id}`, 'border']"
             :key="item.id"
             v-model:x="item.x"
             v-model:y="item.y"
             v-model:w="item.w"
             v-model:h="item.h"
             :draggable="false"
+            handles-border="none"
+            class-name-active="stage-active"
             :resizable="false"
+            :style="{
+              background: item.backgroundColor,
+            }"
           >
-            {{ screenList.length }}
             <VueDraggable
               v-for="(v, k) in item.components"
               v-model:w="v.w"
@@ -40,8 +45,13 @@
               v-model:y="v.y"
               :minWidth="20"
               :minHeight="20"
+              :parent="`.${item.id}`"
+              :scale="stageConfig.scale"
+              handles-type="borders"
+              class-name-active="component-active"
+              class="border"
             >
-              <template v-if="v.type === 'text'">{{ v.text }}1</template>
+              <template v-if="v.type === 'text'">{{ v.text }}</template>
             </VueDraggable>
           </VueDraggable>
         </VueDraggable>
@@ -97,34 +107,5 @@ const containerStyle = computed((): CSSProperties => {
 </script>
 
 <style lang="scss" scoped>
-.draggable-container {
-  overflow: hidden;
-  height: 100%;
-  width: 100%;
-}
-.drv-resizable {
-  border: 1px solid #ddd;
-}
-.drv {
-  border: 1px solid transparent;
-  background: white;
-  .resolution {
-    position: absolute;
-    left: 0;
-    bottom: -20px;
-    width: 100%;
-    text-align: center;
-    color: #999;
-  }
-}
-.parent {
-  width: 100%;
-  height: 100%;
-}
-.disabled {
-  background: #eee;
-}
-.active {
-  background: white;
-}
+@import './style';
 </style>
