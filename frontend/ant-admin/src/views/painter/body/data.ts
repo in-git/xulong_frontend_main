@@ -3,7 +3,6 @@ import { stageConfig } from '../data/stage';
 
 export const painterConfig = ref({
   allowDrag: false,
-  scale: 1,
 });
 
 export const dragPainter = (de: MouseEvent) => {
@@ -22,8 +21,8 @@ export const dragPainter = (de: MouseEvent) => {
       domRect.x = me.x;
       domRect.y = me.y;
 
-      stageConfig.value.x += deltaX / painterConfig.value.scale;
-      stageConfig.value.y += deltaY / painterConfig.value.scale;
+      stageConfig.value.x += deltaX / stageConfig.value.scale;
+      stageConfig.value.y += deltaY / stageConfig.value.scale;
     };
 
     const mouseup = () => {

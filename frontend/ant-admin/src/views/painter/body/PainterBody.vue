@@ -1,20 +1,22 @@
 <template>
   <div class="flex-1 painter-body">
     <ToolbarVue></ToolbarVue>
-    <div @wheel="onWheel" class="w-100 h-100 draggable-container" @mousedown="dragPainter">
-      <div class="h-100" :style="containerStyle" ref="containerRef">
+    <div @wheel="onWheel" class="draggable-container" @mousedown="dragPainter">
+      <div class="parent" :style="containerStyle" ref="containerRef">
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
           v-model:h="stageConfig.h"
           v-model:x="stageConfig.x"
           v-model:y="stageConfig.y"
-          parent=".draggable-container"
-          :scale="painterConfig.scale"
+          :scale="stageConfig.scale"
           :resizable="false"
           :draggable="false"
         >
-          Container{{ painterConfig.scale }}
+          <div class="resolution">
+            {{ stageConfig.w }} x
+            {{ stageConfig.h }}
+          </div>
         </VueDraggable>
       </div>
     </div>
@@ -25,7 +27,7 @@
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 import { stageConfig } from '../data/stage';
-import { dragPainter, painterConfig, toCenter } from './data';
+import { dragPainter, toCenter } from './data';
 import ToolbarVue from './toolbar/Toolbar.vue';
 
 const containerRef = ref();
@@ -41,28 +43,45 @@ const toFixed = (num: number, scale = 0.02) => {
 };
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
-    painterConfig.value.scale = toFixed(painterConfig.value.scale, 0.02);
+    stageConfig.value.scale = toFixed(stageConfig.value.scale, 0.02);
   } else {
-    painterConfig.value.scale = toFixed(painterConfig.value.scale, -0.02);
-    if (painterConfig.value.scale <= 1) {
-      painterConfig.value.scale = 1;
+    stageConfig.value.scale = toFixed(stageConfig.value.scale, -0.02);
+    if (stageConfig.value.scale <= 0.8) {
+      stageConfig.value.scale = 0.8;
     }
   }
 };
 
 const containerStyle = computed((): CSSProperties => {
   return {
-    transform: `scale(${painterConfig.value.scale})`,
+    transform: `scale(${stageConfig.value.scale})`,
   };
 });
 </script>
 
 <style lang="scss" scoped>
 .draggable-container {
-  border: 1px solid #ddd;
   overflow: hidden;
+  height: 100%;
+  width: 100%;
 }
 .drv-resizable {
   border: 1px solid #ddd;
+}
+.drv {
+  border: 1px solid #ddd;
+  background: white;
+  .resolution {
+    position: absolute;
+    left: 0;
+    bottom: -20px;
+    width: 100%;
+    text-align: center;
+    color: #999;
+  }
+}
+.parent {
+  width: 100%;
+  height: 100%;
 }
 </style>

@@ -3,14 +3,18 @@
     <a-tabs>
       <a-tab-pane key="Component">
         <template #tab>
-          <SettingOutlined class="ml-4 mr-0" />
-          Base Config
+          <div class="text-12">
+            <SettingOutlined class="ml-4 mr-0" />
+            Base Config
+          </div>
         </template>
       </a-tab-pane>
-      <a-tab-pane tab="Component Config" key="Stage">
+      <a-tab-pane key="Stage">
         <template #tab>
-          <BuildOutlined class="ml-4 mr-0" />
-          Component Config
+          <div class="text-12">
+            <BuildOutlined class="ml-4 mr-0" />
+            Component Config
+          </div>
         </template>
       </a-tab-pane>
     </a-tabs>

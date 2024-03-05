@@ -17,7 +17,7 @@
         <!--  -->
         <a-dropdown>
           <div class="scale">
-            <span>{{ (painterConfig.scale * 100).toFixed(2) }}%</span>
+            <span>{{ (stageConfig.scale * 100).toFixed(2) }}%</span>
             <DownOutlined></DownOutlined>
           </div>
           <template #overlay>
@@ -25,7 +25,7 @@
               <a-menu-item
                 v-for="(item, key) in viewOptions"
                 :key="key"
-                @click="painterConfig.scale = item.value"
+                @click="stageConfig.scale = item.value"
               >
                 {{ item.label }}
               </a-menu-item>
@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { DownOutlined } from '@ant-design/icons-vue';
-import { painterConfig } from '../data';
+import { stageConfig } from '../../data/stage';
 import { functions, viewOptions } from './data';
 </script>
 

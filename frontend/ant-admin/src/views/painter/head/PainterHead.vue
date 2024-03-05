@@ -5,14 +5,26 @@
     </Icon>
 
     <div class="flex gc-6 name">
-      <div>Name</div>
-      <EditOutlined class="icon" />
+      <div v-if="!edit">
+        {{ stageConfig.name || 'Untitled' }}
+        <EditOutlined @click="edit = !edit" class="icon" />
+      </div>
+
+      <input
+        placeholder="Please input name"
+        @blur="edit = !edit"
+        v-focus
+        type="text"
+        v-model="stageConfig.name"
+        v-else
+      />
     </div>
 
-    <div>
+    <div class="flex align-center g-8">
       <Icon>
         <SettingOutlined />
       </Icon>
+      <a-button type="primary">Save</a-button>
     </div>
   </div>
 </template>
@@ -20,6 +32,9 @@
 <script setup lang="ts">
 import Icon from '@/components/icon/Icon.vue';
 import { LeftOutlined } from '@ant-design/icons-vue';
+import { stageConfig } from '../data/stage';
+
+const edit = ref(false);
 
 const router = useRouter();
 const goBack = () => {
@@ -28,19 +43,5 @@ const goBack = () => {
 </script>
 
 <style lang="scss" scoped>
-.painter-head {
-  background: white;
-  border-bottom: 1px solid #ddd;
-  height: 48px;
-  .name {
-    .icon {
-      opacity: 0;
-    }
-    &:hover {
-      .icon {
-        opacity: 1;
-      }
-    }
-  }
-}
+@import './style';
 </style>

@@ -13,12 +13,8 @@
         </div>
       </div>
 
-      <div class="flex h-100">
-        <div class="resolution flex-1">
-          <a-card title="Resolution list" :bordered="false">
-            <a-empty></a-empty>
-          </a-card>
-        </div>
+      <div class="flex h-100 flex-body">
+        <Resolution />
         <div class="sidebar px-8 flex flex-col justify-between pb-8">
           <div class="mt-12 text-16">
             <img :src="configPng" width="24" />
@@ -37,8 +33,8 @@
           <a-card :bordered="false" title="Select Color">
             <DeviceColorPicker v-model="stageConfig.deviceColor"></DeviceColorPicker>
           </a-card>
-          <a-card :bordered="false" title="Select Screen">
-            <a-empty></a-empty>
+          <a-card :bordered="false" title="Select Screen" :body-style="{ minHeight: '260px' }">
+            <SplitScreen />
           </a-card>
           <a-card class="text-center">
             <a-button size="middle" class="mr-8">Cancel</a-button>
@@ -59,13 +55,13 @@ import configPng from '../assets/config.png';
 import createPng from '../assets/create.png';
 import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
+import Resolution from './resolution/Resolution.vue';
+import SplitScreen from './split-screen/SplitScreen.vue';
 const router = useRouter();
 
 const goBack = () => {
   router.go(-1);
 };
-
-const color = ref('0');
 </script>
 
 <style lang="scss" scoped>
@@ -76,12 +72,14 @@ const color = ref('0');
   background-image: url('../assets/background.webp');
   background-size: cover;
   background-repeat: no-repeat;
+
   .container {
     background: white;
-    width: 960px;
-    height: 600px;
+    width: 1200px;
+    height: 700px;
     border: 1px solid #e1e6ef;
     border-radius: var(--radius);
+    overflow: hidden;
   }
   .core-head {
     font-size: 16px;
@@ -92,8 +90,10 @@ const color = ref('0');
   .sidebar {
     flex-basis: 300px;
     background-color: #eff0f0;
-    height: calc(100% - 50px);
     border-right: 1px solid #e1e6ef;
+  }
+  .flex-body {
+    height: calc(100% - 48px);
   }
 }
 

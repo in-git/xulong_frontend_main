@@ -6,7 +6,7 @@ export const stageConfig = ref<Stage>({
   h: 128,
   id: '',
   backgroundColor: COLOR.WHITE,
-  scale: 0,
+  scale: 1,
   deviceColor: DEVICE_COLOR.BW,
   name: '',
   resolutionId: '',
