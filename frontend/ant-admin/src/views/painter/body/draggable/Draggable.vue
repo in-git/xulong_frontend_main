@@ -43,6 +43,7 @@
         @click.stop="panel = 'component'"
         @dragstop="dragstop(v)"
         @resizestop="resizestop(v)"
+        :lockAspectRatio="v.lockAspectRatio"
         @deactivated="onComponentDeactivated(v)"
       >
         <!-- Text -->
@@ -78,6 +79,7 @@ import { addToHistory } from '../../data/redo';
 import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
+import { painterConfig } from '../data';
 import { editText, getTextStyle } from './data';
 
 const dragging = (x: number, y: number) => {
@@ -106,6 +108,7 @@ const onStageActivated = (item: DraggableProps) => {
 
 const onComponentActivated = (item: DraggableProps) => {
   currentComponent.value = item;
+  painterConfig.value.allowDrag = false;
 };
 
 const onComponentDeactivated = (config: DraggableProps) => {};

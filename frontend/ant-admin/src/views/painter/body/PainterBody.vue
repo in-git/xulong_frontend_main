@@ -2,7 +2,7 @@
   <div class="flex-1 painter-body">
     <ToolbarVue @to-center="center"></ToolbarVue>
     <div @wheel="onWheel" class="draggable-container" @mousedown.stop="dragPainter">
-      <div class="parent" ref="containerRef" :style="containerStyle">
+      <div class="parent" :style="containerStyle" ref="containerRef">
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
@@ -50,8 +50,8 @@ const onWheel = (e: WheelEvent) => {
     stageConfig.value.scale = toFixed(stageConfig.value.scale, 0.02);
   } else {
     stageConfig.value.scale = toFixed(stageConfig.value.scale, -0.02);
-    if (stageConfig.value.scale <= 0.8) {
-      stageConfig.value.scale = 0.8;
+    if (stageConfig.value.scale <= 0.6) {
+      stageConfig.value.scale = 0.6;
     }
   }
 };

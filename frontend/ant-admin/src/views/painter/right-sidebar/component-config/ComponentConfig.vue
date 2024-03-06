@@ -1,6 +1,6 @@
 <template>
   <div class="mt-8">
-    <a-card title="Position" v-if="currentComponent" class="mb-8">
+    <a-card title="Base Config" v-if="currentComponent" class="mb-8">
       <a-flex :gap="8">
         <div class="flex gc-8 align-center">
           <label for="x">X:</label>
@@ -18,6 +18,14 @@
           <label for="h">H:</label>
           <input id="h" inputmode="numeric" v-model="currentComponent.h" type="number" />
         </div>
+      </a-flex>
+      <a-divider class="my-12"></a-divider>
+      <a-flex>
+        <a-checkbox v-model:checked="currentComponent.draggable">Draggable</a-checkbox>
+        <a-checkbox v-model:checked="currentComponent.resizable">Resizable</a-checkbox>
+        <a-checkbox v-model:checked="currentComponent.lockAspectRatio">
+          Ratio of equality
+        </a-checkbox>
       </a-flex>
     </a-card>
 
@@ -39,7 +47,7 @@ label {
   color: #666;
 }
 input {
-  width: 60px;
+  width: 58px;
   outline: none;
   border: 1px solid #ddd;
   text-align: center;

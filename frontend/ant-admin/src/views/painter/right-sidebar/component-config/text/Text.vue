@@ -22,6 +22,7 @@
               placeholder="Please input text"
               v-model:value="currentComponent.text"
               allow-clear
+              @change="addToHistory('Change text config')"
             ></a-textarea>
           </template>
         </a-popover>
@@ -30,11 +31,17 @@
             v-model:value="currentComponent.fontSize"
             style="width: 100px"
             :min="12"
+            @change="addToHistory('Change text config')"
             class="mx-0"
           ></a-input-number>
           <a-tag class="mx-0" :bordered="false">px</a-tag>
         </div>
       </div>
+      <a-divider class="my-16"></a-divider>
+      <a-flex justify="space-between">
+        <div>Font family</div>
+        <a-select style="width: 120px" v-model="currentComponent.fontFamily"></a-select>
+      </a-flex>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
         <div>Background Color</div>

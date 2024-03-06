@@ -4,7 +4,7 @@
       <div>
         <h3 class="text-bold">Template Center</h3>
       </div>
-      <div class="flex align-center">
+      <div class="flex align-center gc-4">
         <History />
         <template v-for="(item, key) in functions" :key="key">
           <a-tooltip :title="item.tip">
