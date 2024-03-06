@@ -1,6 +1,6 @@
 <template>
   <div class="mt-8">
-    <a-card title="Position" v-if="currentComponent">
+    <a-card title="Position" v-if="currentComponent" class="mb-8">
       <a-flex :gap="8">
         <div class="flex gc-8 align-center">
           <label for="x">X:</label>
@@ -20,11 +20,18 @@
         </div>
       </a-flex>
     </a-card>
+
+    <template v-if="currentComponent">
+      <template v-if="currentComponent.type === 'text'">
+        <TextVue></TextVue>
+      </template>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
 import { currentComponent } from '../../data/components';
+import TextVue from './text/Text.vue';
 </script>
 
 <style lang="scss" scoped>

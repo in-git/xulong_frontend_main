@@ -40,7 +40,6 @@ export interface DraggableProps {
   handlesBorder: string;
   showGrid: boolean;
   gridColor: string;
-  disabled: boolean;
 
   /* 隐藏图形 */
   show: boolean;

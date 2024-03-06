@@ -16,9 +16,9 @@ export class Shape implements DraggableProps {
   minWidth: number = 10;
   minHeight: number = 10;
   active: boolean = false;
-  draggable: boolean = false;
+  draggable: boolean = true;
   lockAspectRatio: boolean = false;
-  resizable: boolean = false;
+  resizable: boolean = true;
   parent: boolean = false;
   handles: HandlesType[] = [];
   handlesType: 'borders' | 'custom' | 'handles ' = 'borders';
@@ -28,7 +28,6 @@ export class Shape implements DraggableProps {
   show: boolean = false;
   lock: boolean = false;
   icon!: string;
-  disabled: boolean = true;
   components?: DraggableProps[] | [] = [];
   /*  */
   [key: string]: any;

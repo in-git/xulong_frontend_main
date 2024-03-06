@@ -35,12 +35,27 @@
         handles-type="borders"
         class-name-active="component-active"
         class="component-item"
+        :draggable="v.draggable"
+        :resizable="v.resizable"
         @activated="onComponentActivated(v)"
         @resizing="resizing"
         @dragging="dragging"
         @click.stop="panel = 'component'"
+        @deactivated="onComponentDeactivated(v)"
       >
-        <template v-if="v.type === 'text'">{{ v.text }}</template>
+        <!-- Text -->
+        <div
+          v-if="v.type === 'text'"
+          :contenteditable="v.edit"
+          @dblclick="editText(v)"
+          class="w-100 h-100"
+          :id="`component-${v.id}`"
+        >
+          <textarea class="w-100 h-100" @blur="blur(v)" v-if="v.edit" v-model="v.text"></textarea>
+          <div class="w-100 h-100" v-else :style="getTextStyle(v)">
+            {{ v.text }}
+          </div>
+        </div>
       </VueDraggable>
     </VueDraggable>
   </div>
@@ -52,11 +67,13 @@ import { currentComponent, currentStage, screenList } from '../../data/component
 import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
+import { editText, getTextStyle } from './data';
 
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;
 };
+
 const resizing = (x: number, y: number, w: number, h: number) => {
   // currentComponent.value!.w = w;
   // currentComponent.value!.h = h;
@@ -70,14 +87,17 @@ const onStageActivated = (item: DraggableProps) => {
   currentStage.value = item;
   panel.value = 'stage';
 };
+
 const onComponentActivated = (item: DraggableProps) => {
   currentComponent.value = item;
-
-  console.log('===');
 };
 
-const onComponentClick = () => {
-  panel.value = 'component';
+const onComponentDeactivated = (config: DraggableProps) => {};
+const blur = (config: DraggableProps) => {
+  /* For text */
+  config.draggable = true;
+  config.resizable = true;
+  config.edit = false;
 };
 </script>
 
@@ -106,5 +126,10 @@ const onComponentClick = () => {
 }
 .component-item {
   border: 1px solid #aaa;
+}
+textarea {
+  resize: none;
+  border: none;
+  padding: 0;
 }
 </style>

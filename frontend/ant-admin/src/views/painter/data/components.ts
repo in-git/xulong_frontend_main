@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import { Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
 
@@ -46,6 +47,8 @@ export const shapeMap: ShapeMap = {
       new Text({
         text: 'Text',
         z: getZIndex(),
+        id: nanoid(8),
+        edit: false,
       }),
     );
   },

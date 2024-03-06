@@ -1,22 +1,7 @@
 <template>
   <div>
     <a-card title="Select Background">
-      <ul class="background-selector">
-        <li
-          v-for="item in backgroundOptions"
-          @click="currentStage.backgroundColor = item"
-          :key="item"
-          :style="{ background: `${item}` }"
-          :class="{ active: item === currentStage.backgroundColor }"
-          class="flex flex-s"
-        >
-          <CheckOutlined
-            class="text-16"
-            v-if="item === currentStage.backgroundColor"
-            style="color: var(--primary)"
-          />
-        </li>
-      </ul>
+      <ColorPicker v-model="currentStage.backgroundColor"></ColorPicker>
     </a-card>
 
     <a-card class="mt-8">
@@ -37,26 +22,9 @@
 <script setup lang="ts">
 import { deviceColorOptions } from '@/data/options/management';
 import { getLabel } from '@/data/options/utils';
+import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentStage } from '../../data/components';
 import { stageConfig } from '../../data/stage';
-import { COLOR } from '../../types/enum';
-
-const backgroundOptions: COLOR[] = [COLOR.WHITE, COLOR.RED, COLOR.BLACK];
 </script>
 
-<style lang="scss" scoped>
-.background-selector {
-  display: flex;
-  gap: 8px;
-  li {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius);
-    border: 1px solid #ddd;
-    cursor: pointer;
-  }
-  li.active {
-    border: 1px solid var(--primary);
-  }
-}
-</style>
+<style lang="scss" scoped></style>

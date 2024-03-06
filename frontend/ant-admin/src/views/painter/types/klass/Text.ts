@@ -4,7 +4,7 @@ import { Shape } from './BaseShape';
 export class Text extends Shape {
   text: string = '';
 
-  bgColor: COLOR = COLOR.WHITE;
+  backgroundColor: COLOR = COLOR.WHITE;
 
   /* 字体大小 */
   fontSize: number = 12;

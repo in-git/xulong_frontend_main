@@ -73,7 +73,6 @@ const selectScreen = (screen: ScreenType) => {
     screen.column,
     screen.row,
   );
-  console.log(rectangles);
   rectangles.forEach((e, i) => {
     screenList.value.push(
       new Shape({
