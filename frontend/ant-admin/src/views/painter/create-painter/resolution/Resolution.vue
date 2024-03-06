@@ -15,7 +15,10 @@
           :title="item.description"
           @click="selectResolution(item)"
         >
-          <a-card :loading="loading" :class="{ active: currentResolution === item.resolutionId }">
+          <a-card
+            :loading="loading"
+            :class="{ active: stageConfig.resolutionId === item.resolutionId }"
+          >
             <a-descriptions :title="item.description" :column="1">
               <a-descriptions-item label="Width">{{ item.width }}</a-descriptions-item>
               <a-descriptions-item label="Height">{{ item.height }}</a-descriptions-item>
@@ -32,14 +35,14 @@
 <script setup lang="ts">
 import type { Resolution } from '@/api/modules/ink/resolution/types';
 import { stageConfig } from '../../data/stage';
-import { currentResolution, getResolutionList, loading, resolutionList } from './data';
+import { getResolutionList, loading, resolutionList } from './data';
 
 onMounted(() => {
   getResolutionList();
 });
 
 const selectResolution = (item: Resolution) => {
-  currentResolution.value = item.resolutionId;
+  stageConfig.value.resolutionId = item.resolutionId;
   stageConfig.value.w = item.width;
   stageConfig.value.h = item.height;
   stageConfig.value.resolutionId = item.resolutionId;

@@ -1,3 +1,9 @@
+import { splitRectangle } from '@/utils/data/math';
+import { currentStage, screenList } from '@/views/painter/data/components';
+import { stageConfig } from '@/views/painter/data/stage';
+import { Shape } from '@/views/painter/types/klass/BaseShape';
+import { nanoid } from 'nanoid';
+
 export interface ScreenType {
   count?: number;
   type: string;
@@ -21,5 +27,29 @@ export const screenTypes: ScreenType[] = [
     type: 'vertical',
     row: 1,
     column: 2,
+    count: 2,
   },
 ];
+export const createScreen = (screen: ScreenType) => {
+  const rectangles = splitRectangle(
+    stageConfig.value.w,
+    stageConfig.value.h,
+    screen.column,
+    screen.row,
+  );
+  screenList.value = [];
+  rectangles.forEach((e, i) => {
+    screenList.value.push(
+      new Shape({
+        id: nanoid(8),
+        w: e.width,
+        h: e.height,
+        x: e.x,
+        y: e.y,
+      }),
+    );
+  });
+
+  currentStage.value = screenList.value[0];
+  currentStage.value.active = true;
+};
