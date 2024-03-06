@@ -1,11 +1,13 @@
-import { nanoid } from 'nanoid';
 import { Rect } from '../types/klass/Rect';
 import { Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
+
 type ShapeMap = {
   [key in ShapeType]: () => any;
 };
+
 export const copied = ref<DraggableProps[]>([]);
+
 export const screenList = ref<DraggableProps[]>([]);
 
 export const currentComponent = ref<DraggableProps>();
@@ -42,16 +44,14 @@ export const currentStage = ref<DraggableProps>({
   backgroundColor: '',
 });
 
-const getZIndex = () => {
-  return Number(`${new Date().getTime()}`.slice(6, -1));
+export const getZIndex = () => {
+  return currentStage.value.components?.length || 0;
 };
 export const shapeMap: ShapeMap = {
   text() {
     currentStage.value.components?.push(
       new Text({
         text: 'Text',
-        z: getZIndex(),
-        id: nanoid(8),
         edit: false,
       }),
     );

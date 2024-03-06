@@ -1,3 +1,5 @@
+import { nanoid } from 'nanoid';
+import { getZIndex } from '../../data/components';
 import type { DraggableProps, HandlesType, ShapeType } from '../types';
 
 export class Shape implements DraggableProps {
@@ -37,5 +39,7 @@ export class Shape implements DraggableProps {
         this[key] = config[key];
       }
     }
+    this.id = nanoid(8);
+    this.z = getZIndex();
   }
 }

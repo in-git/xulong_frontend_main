@@ -54,7 +54,7 @@ import { CopyOutlined, DownOutlined, SnippetsOutlined } from '@ant-design/icons-
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import { nanoid } from 'nanoid';
-import { copied, currentComponent, currentStage } from '../../data/components';
+import { copied, currentComponent, currentStage, getZIndex } from '../../data/components';
 import { stageConfig } from '../../data/stage';
 import History from './History.vue';
 import { functions, viewOptions } from './data';
@@ -75,6 +75,7 @@ const paste = () => {
       e.x += 2;
       e.y += 2;
       e.id = nanoid(8);
+      e.z = getZIndex();
       currentStage.value.components.push({
         ...e,
       });

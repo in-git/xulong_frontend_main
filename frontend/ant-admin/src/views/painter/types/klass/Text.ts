@@ -69,6 +69,7 @@ export class Text extends Shape {
     this.type = 'text';
     this.w = 80;
     this.h = 20;
+
     for (const key in config) {
       if (config[key]) {
         this[key] = config[key];
