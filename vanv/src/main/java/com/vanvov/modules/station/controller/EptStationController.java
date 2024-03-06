@@ -13,6 +13,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.annotation.TimeZone;
+import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwReset;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwUpdate;
@@ -148,6 +149,9 @@ public class EptStationController {
         Object value = redisCache.getCacheMapValue(RedisKey.JSON_STATION_NEWS, target.getStationNum());
         if (value != null) {
             target.setStatus("0");
+            target.setMac(((MQStationInfo) value).getVersion());
+            target.setStationIp(((MQStationInfo) value).getStationIp());
+            target.setFwVersion(((MQStationInfo) value).getVersion());
             redisCache.deleteMapField(RedisKey.JSON_STATION_NEWS, target.getStationNum());
         }
         if (!iEptStationService.save(target)) {
