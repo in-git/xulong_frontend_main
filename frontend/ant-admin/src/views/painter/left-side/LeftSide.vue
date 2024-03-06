@@ -37,6 +37,7 @@
               Layer
             </div>
           </template>
+          <Layer />
         </a-tab-pane>
       </a-tabs>
     </div>
@@ -47,6 +48,7 @@
 import { BorderlessTableOutlined, CodeSandboxOutlined } from '@ant-design/icons-vue';
 import textPng from '../assets/text.png';
 import { componentList, select } from './data';
+import Layer from './layer/Layer.vue';
 const activeKey = ref('Component');
 </script>
 

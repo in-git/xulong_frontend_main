@@ -1,7 +1,7 @@
 <template>
   <div class="flex-1 painter-body">
     <ToolbarVue @to-center="center"></ToolbarVue>
-    <div @wheel="onWheel" class="draggable-container" @mousedown="dragPainter">
+    <div @wheel="onWheel" class="draggable-container" @mousedown.stop="dragPainter">
       <div class="parent" ref="containerRef" :style="containerStyle">
         <VueDraggable
           :key="stageConfig.id"
@@ -15,10 +15,7 @@
           :style="{ background: stageConfig.backgroundColor }"
           class="border"
         >
-          <div class="resolution">
-            {{ stageConfig.w }} x
-            {{ stageConfig.h }}
-          </div>
+          <div class="resolution">{{ stageConfig.w }} x{{ stageConfig.h }}</div>
           <DraggableVue />
         </VueDraggable>
       </div>

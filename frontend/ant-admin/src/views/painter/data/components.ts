@@ -36,11 +36,16 @@ export const currentStage = ref<DraggableProps>({
 type ShapeMap = {
   [key in ShapeType]: () => any;
 };
+
+const getZIndex = () => {
+  return Number(`${new Date().getTime()}`.slice(6, -1));
+};
 export const shapeMap: ShapeMap = {
   text() {
     currentStage.value.components?.push(
       new Text({
-        text: 'Hello',
+        text: 'Text',
+        z: getZIndex(),
       }),
     );
   },

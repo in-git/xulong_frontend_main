@@ -3,7 +3,7 @@
     <VueDraggable
       v-for="item in screenList"
       @activated="onStageActivated(item)"
-      :class="[!item.active ? 'disabled' : 'active', `${item.id}`]"
+      :class="[`${item.id}`]"
       :key="item.id"
       v-model:x="item.x"
       v-model:y="item.y"
@@ -15,16 +15,19 @@
       style="border: none"
       class-name-active="stage-active"
       :resizable="false"
+      @click.stop="panel = 'stage'"
       :style="{
         background: item.backgroundColor,
       }"
     >
+      <div class="disabled" v-if="!item.active"></div>
       <VueDraggable
         v-for="(v, k) in item.components"
         v-model:w="v.w"
         v-model:h="v.h"
         v-model:x="v.x"
         v-model:y="v.y"
+        v-model:z="v.z"
         :minWidth="20"
         :minHeight="20"
         :parent="`.${item.id}`"
@@ -35,6 +38,7 @@
         @activated="onComponentActivated(v)"
         @resizing="resizing"
         @dragging="dragging"
+        @click.stop="panel = 'component'"
       >
         <template v-if="v.type === 'text'">{{ v.text }}</template>
       </VueDraggable>
@@ -46,6 +50,7 @@
 import VueDraggable from 'draggable-resizable-vue3';
 import { currentComponent, currentStage, screenList } from '../../data/components';
 import { stageConfig } from '../../data/stage';
+import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 
 const dragging = (x: number, y: number) => {
@@ -63,9 +68,16 @@ const onStageActivated = (item: DraggableProps) => {
   item.active = true;
 
   currentStage.value = item;
+  panel.value = 'stage';
 };
 const onComponentActivated = (item: DraggableProps) => {
   currentComponent.value = item;
+
+  console.log('===');
+};
+
+const onComponentClick = () => {
+  panel.value = 'component';
 };
 </script>
 
@@ -80,8 +92,14 @@ const onComponentActivated = (item: DraggableProps) => {
 }
 
 .disabled {
-  background: #eee;
+  background: #e0e0e0a8;
   border: 1px solid transparent;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  left: 0;
 }
 .component-active {
   border: 1px solid var(--primary) !important;

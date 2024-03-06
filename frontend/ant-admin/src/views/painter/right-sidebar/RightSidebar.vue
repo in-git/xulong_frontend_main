@@ -1,13 +1,13 @@
 <template>
   <div class="right-sidebar px-8">
-    <a-tabs>
+    <a-tabs v-model:active-key="panel">
       <a-tab-pane key="stage">
         <StageConfig />
         <template #tab>
           <span class="text-12">Stage Config</span>
         </template>
       </a-tab-pane>
-      <a-tab-pane key="Component">
+      <a-tab-pane key="component">
         <template #tab>
           <span class="text-12">Component Config</span>
         </template>
@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import ComponentConfig from './component-config/ComponentConfig.vue';
+import { panel } from './data';
 import StageConfig from './stage-config/StageConfig.vue';
 </script>
 
