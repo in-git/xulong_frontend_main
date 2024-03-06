@@ -20,7 +20,7 @@ import { COLOR } from '@/views/painter/types/enum';
 const color = ref<COLOR>();
 const backgroundOptions: COLOR[] = [COLOR.WHITE, COLOR.RED, COLOR.BLACK, COLOR.TRANSPARENT];
 
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'change']);
 const props = defineProps<{
   modelValue: COLOR;
 }>();
@@ -28,6 +28,7 @@ const props = defineProps<{
 const selectColor = (item: COLOR) => {
   color.value = item;
   emit('update:modelValue', color.value);
+  emit('change', color.value);
 };
 
 watch(

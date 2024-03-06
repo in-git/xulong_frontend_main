@@ -1,7 +1,7 @@
 <template>
   <a-tooltip :title="tips" :placement="placement">
     <div class="relative">
-      <div class="component-icon">
+      <div class="component-icon" @click="emit('onClick')">
         <slot></slot>
       </div>
       <slot name="dropdown"></slot>
@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import { type TooltipPlacement } from 'ant-design-vue/es/tooltip';
+const emit = defineEmits(['onClick']);
 
 withDefaults(
   defineProps<{

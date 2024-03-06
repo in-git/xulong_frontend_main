@@ -1,6 +1,7 @@
-import { useCloned } from '@vueuse/core';
+import { useCloned, useDateFormat, useNow } from '@vueuse/core';
 import { ref } from 'vue';
-import type { DraggableHistory, DraggableProps } from '../types/types';
+import type { DraggableHistory } from '../types/types';
+import { screenList } from './components';
 
 export const pointer = ref<number>(0);
 
@@ -15,10 +16,10 @@ export const undo = (): DraggableHistory | null => {
   return null;
 };
 
-export const addToHistory = (data: DraggableProps[], name: string) => {
+export const addToHistory = (name: string) => {
   logs.value[pointer.value] = {
-    time: new Date().toDateString(),
-    data: useCloned(data).cloned.value,
+    time: useDateFormat(useNow(), 'YYYY-MM-DD HH:mm:ss').value,
+    data: useCloned(screenList.value).cloned.value,
     name,
   };
   if (logs.value.length > 0) {

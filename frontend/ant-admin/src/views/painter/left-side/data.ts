@@ -4,7 +4,7 @@ import qrcodePng from '../assets/qrcode.png';
 import rectPng from '../assets/rect.png';
 import textPng from '../assets/text.png';
 import videoPng from '../assets/video.png';
-import { screenList, shapeMap } from '../data/components';
+import { shapeMap } from '../data/components';
 import { addToHistory } from '../data/redo';
 import type { ShapeType } from '../types/types';
 
@@ -20,7 +20,7 @@ export const createShape = (item: Component) => {
   if (createFunction) {
     createFunction();
   }
-  addToHistory(screenList.value, `Create ${item.type}`);
+  addToHistory(`Create ${item.type}`);
 };
 
 export const componentList: Component[] = [

@@ -6,9 +6,10 @@
           placeholder="Please input text"
           v-model:value="currentComponent.text"
           allow-clear
+          @change="addToHistory('Change text config')"
         ></a-input>
 
-        <a-popover trigger="click" placement="bottomLeft">
+        <a-popover trigger="click" placement="bottomLeft" title="Textarea">
           <a-button @click="inputMode = !inputMode">
             <DownOutlined />
           </a-button>
@@ -24,25 +25,43 @@
             ></a-textarea>
           </template>
         </a-popover>
+        <div class="flex">
+          <a-input-number
+            v-model:value="currentComponent.fontSize"
+            style="width: 100px"
+            :min="12"
+            class="mx-0"
+          ></a-input-number>
+          <a-tag class="mx-0" :bordered="false">px</a-tag>
+        </div>
       </div>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
         <div>Background Color</div>
-        <ColorPicker v-model="currentComponent.backgroundColor"></ColorPicker>
+        <ColorPicker
+          @change="addToHistory('Change text config')"
+          v-model="currentComponent.backgroundColor"
+        ></ColorPicker>
       </a-flex>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
         <div>Text Color</div>
-        <ColorPicker v-model="currentComponent.color"></ColorPicker>
+        <ColorPicker
+          @change="addToHistory('Change text config')"
+          v-model="currentComponent.color"
+        ></ColorPicker>
       </a-flex>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
         <div>Text Position</div>
-        <Grid v-model="currentComponent.textPosition"></Grid>
+        <Grid
+          @change="addToHistory('Change text config')"
+          v-model="currentComponent.textPosition"
+        ></Grid>
       </a-flex>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
-        <div>Text Position</div>
+        <div>Text Style</div>
         <StyleVue></StyleVue>
       </a-flex>
     </a-card>
@@ -52,10 +71,13 @@
 <script setup lang="ts">
 import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentComponent } from '@/views/painter/data/components';
+import { addToHistory } from '@/views/painter/data/redo';
 import Grid from './Grid.vue';
 import StyleVue from './Style.vue';
 
 const inputMode = ref(false);
+
+const method = () => {};
 </script>
 
 <style lang="scss" scoped>

@@ -16,7 +16,7 @@ import type { TextPosition } from '@/views/painter/types/types';
 const props = defineProps<{
   modelValue: TextPosition;
 }>();
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'change']);
 const currentData = ref<TextPosition>('flex-a');
 interface IData {
   title: string;
@@ -63,6 +63,7 @@ const map: IData[] = [
 const select = (item: IData) => {
   currentData.value = item.value;
   emit('update:modelValue', currentData.value);
+  emit('change', currentData.value);
 };
 watch(
   props,

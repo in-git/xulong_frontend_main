@@ -41,6 +41,8 @@
         @resizing="resizing"
         @dragging="dragging"
         @click.stop="panel = 'component'"
+        @dragstop="dragstop(v)"
+        @resizestop="resizestop(v)"
         @deactivated="onComponentDeactivated(v)"
       >
         <!-- Text -->
@@ -72,6 +74,7 @@
 <script setup lang="ts">
 import VueDraggable from 'draggable-resizable-vue3';
 import { currentComponent, currentStage, screenList } from '../../data/components';
+import { addToHistory } from '../../data/redo';
 import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
@@ -81,7 +84,12 @@ const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;
 };
-
+const dragstop = (data: DraggableProps) => {
+  addToHistory(`Move ${data.type}`);
+};
+const resizestop = (data: DraggableProps) => {
+  addToHistory(`Resize ${data.type}`);
+};
 const resizing = (x: number, y: number, w: number, h: number) => {
   // currentComponent.value!.w = w;
   // currentComponent.value!.h = h;
