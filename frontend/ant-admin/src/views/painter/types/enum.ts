@@ -10,3 +10,11 @@ export enum DEVICE_COLOR {
   BWR = '1',
   BWY = '2',
 }
+export enum BORDER_STYLE {
+  DASHED = 'dashed',
+  DOTTED = 'dotted',
+  DOUBLE = 'double',
+  GROOVE = 'groove',
+  OUTSET = 'outset',
+  SOLID = 'solid',
+}

@@ -58,7 +58,7 @@ import createPng from '../assets/create.png';
 import { currentStage, screenList } from '../data/components';
 import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
-import { Shape } from './data';
+import { Shape } from '../types/klass/BaseShape';
 import Resolution from './resolution/Resolution.vue';
 
 const router = useRouter();

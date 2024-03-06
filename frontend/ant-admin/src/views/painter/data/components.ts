@@ -1,4 +1,5 @@
-import type { DraggableProps } from '../types/types';
+import { Text } from '../types/klass/Text';
+import type { DraggableProps, ShapeType } from '../types/types';
 
 export const screenList = ref<DraggableProps[]>([]);
 export const currentComponent = ref<DraggableProps>();
@@ -32,4 +33,15 @@ export const currentStage = ref<DraggableProps>({
   gridColor: '',
   components: [],
 });
-export const createShape = (config: Partial<DraggableProps>) => {};
+type ShapeMap = {
+  [key in ShapeType]: () => any;
+};
+export const shapeMap: ShapeMap = {
+  text() {
+    currentStage.value.components?.push(
+      new Text({
+        text: 'Hello',
+      }),
+    );
+  },
+};

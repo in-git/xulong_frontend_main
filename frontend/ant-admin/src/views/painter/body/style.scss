@@ -23,24 +23,3 @@
 	width: 100%;
 	height: 100%;
 }
-
-.disabled {
-	background: #eee;
-	border: 1px solid transparent;
-}
-
-.active {
-	background: white;
-	border: 1px solid var(--primary);
-}
-
-.stage-active {
-	border: 1px solid var(--pink) !important;
-}
-
-.component-active {
-	border: 1px solid var(--primary) !important;
-}
-.component-item {
-	border: 1px solid #aaa;
-}

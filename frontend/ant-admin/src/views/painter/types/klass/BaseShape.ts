@@ -1,0 +1,42 @@
+import type { DraggableProps, HandlesType, ShapeType } from '../types';
+
+export class Shape implements DraggableProps {
+  type: ShapeType = 'text';
+
+  id!: string;
+  w: number = 0;
+  h: number = 0;
+  x: number = 0;
+  y: number = 0;
+  z: number = 0;
+  axis: 'x' | 'y' | 'both' = 'x';
+  grid: [number, number] = [1, 1];
+  disableUserSelect: boolean = false;
+  preventDeactivation: boolean = false;
+  minWidth: number = 10;
+  minHeight: number = 10;
+  active: boolean = false;
+  draggable: boolean = false;
+  lockAspectRatio: boolean = false;
+  resizable: boolean = false;
+  parent: boolean = false;
+  handles: HandlesType[] = [];
+  handlesType: 'borders' | 'custom' | 'handles ' = 'borders';
+  handlesBorder!: string;
+  showGrid: boolean = false;
+  gridColor: string = '';
+  show: boolean = false;
+  lock: boolean = false;
+  icon!: string;
+  disabled: boolean = true;
+  components?: DraggableProps[] | [] = [];
+  /*  */
+  [key: string]: any;
+  constructor(config?: Partial<DraggableProps>) {
+    for (const key in config) {
+      if (!!config[key]) {
+        this[key] = config[key];
+      }
+    }
+  }
+}
