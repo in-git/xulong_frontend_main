@@ -3,7 +3,9 @@ import { Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
 
 export const screenList = ref<DraggableProps[]>([]);
+
 export const currentComponent = ref<DraggableProps>();
+
 export const currentStage = ref<DraggableProps>({
   id: '',
   w: 200,
@@ -51,5 +53,20 @@ export const shapeMap: ShapeMap = {
         edit: false,
       }),
     );
+  },
+  video: function () {
+    throw new Error('Function not implemented.');
+  },
+  image: function () {
+    throw new Error('Function not implemented.');
+  },
+  rect: function () {
+    throw new Error('Function not implemented.');
+  },
+  qrcode: function () {
+    throw new Error('Function not implemented.');
+  },
+  barcode: function () {
+    throw new Error('Function not implemented.');
   },
 };

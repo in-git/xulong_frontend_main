@@ -43,19 +43,11 @@ export class Text extends Shape {
     | 'flex-d'
     | 'flex-z'
     | 'flex-x'
-    | 'flex-c'
-    | string = '';
+    | 'flex-c' = 'flex-q';
 
   /* 装饰线 */
-  decoration:
-    | 'dashed'
-    | 'dotted'
-    | 'line-through'
-    | 'overline'
-    | 'underline'
-    | 'wavy'
-    | 'none'
-    | string = 'none';
+  decoration: 'dashed' | 'dotted' | 'line-through' | 'overline' | 'underline' | 'wavy' | 'none' =
+    'none';
 
   /* 倾斜 */
   fontStyle: 'italic' | 'normal' | 'oblique' = 'normal';
@@ -75,6 +67,8 @@ export class Text extends Shape {
   constructor(config: Partial<Text>) {
     super(config);
     this.type = 'text';
+    this.w = 80;
+    this.h = 20;
     for (const key in config) {
       if (config[key]) {
         this[key] = config[key];

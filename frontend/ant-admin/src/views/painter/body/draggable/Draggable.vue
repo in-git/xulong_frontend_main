@@ -28,8 +28,8 @@
         v-model:x="v.x"
         v-model:y="v.y"
         v-model:z="v.z"
-        :minWidth="20"
-        :minHeight="20"
+        :minWidth="5"
+        :minHeight="5"
         :parent="`.${item.id}`"
         :scale="stageConfig.scale"
         handles-type="borders"
@@ -51,8 +51,16 @@
           class="w-100 h-100"
           :id="`component-${v.id}`"
         >
-          <textarea class="w-100 h-100" @blur="blur(v)" v-if="v.edit" v-model="v.text"></textarea>
-          <div class="w-100 h-100" v-else :style="getTextStyle(v)">
+          <textarea
+            class="w-100 h-100"
+            v-focus
+            @blur="blur(v)"
+            v-if="v.edit"
+            v-model="v.text"
+            v-input-select
+            :class="[v.textPosition]"
+          ></textarea>
+          <div class="w-100 h-100" :class="[v.textPosition]" v-else :style="getTextStyle(v)">
             {{ v.text }}
           </div>
         </div>

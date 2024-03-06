@@ -5,6 +5,7 @@
         <h3 class="text-bold">Template Center</h3>
       </div>
       <div class="flex align-center">
+        <History />
         <template v-for="(item, key) in functions" :key="key">
           <a-tooltip :title="item.tip">
             <div class="icon" @click="item.action" :class="{ active: item.active() }">
@@ -42,6 +43,7 @@
 <script setup lang="ts">
 import { DownOutlined } from '@ant-design/icons-vue';
 import { stageConfig } from '../../data/stage';
+import History from './History.vue';
 import { functions, viewOptions } from './data';
 
 const emit = defineEmits(['to-center']);

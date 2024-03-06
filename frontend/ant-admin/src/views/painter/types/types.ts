@@ -2,7 +2,24 @@ import type { COLOR, DEVICE_COLOR } from './enum';
 
 export type HandlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br';
 
-export type ShapeType = 'text' | 'rect' | 'qrcode' | 'barcode' | 'image' | 'video' | string;
+export type ShapeType = 'text' | 'rect' | 'qrcode' | 'barcode' | 'image' | 'video';
+
+export type TextPosition =
+  | 'flex-q'
+  | 'flex-s'
+  | 'flex-w'
+  | 'flex-e'
+  | 'flex-a'
+  | 'flex-s'
+  | 'flex-d'
+  | 'flex-z'
+  | 'flex-x'
+  | 'flex-c';
+export type DraggableHistory = {
+  time: string;
+  data: DraggableProps[];
+  name: string;
+};
 
 export interface DraggableProps {
   /* ID,用于增删改查 */

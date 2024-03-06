@@ -12,7 +12,7 @@
           <!--  -->
           <a-card :bordered="false" title="Base Component">
             <ul class="component-list">
-              <li v-for="item in componentList" :key="item.value" @click="select(item)">
+              <li v-for="item in componentList" :key="item.value" @click="createShape(item)">
                 <img :src="item.image" width="32" alt="" />
                 <div class="mt-4 text-999">{{ item.label }}</div>
               </li>
@@ -47,7 +47,7 @@
 <script setup lang="ts">
 import { BorderlessTableOutlined, CodeSandboxOutlined } from '@ant-design/icons-vue';
 import textPng from '../assets/text.png';
-import { componentList, select } from './data';
+import { componentList, createShape } from './data';
 import Layer from './layer/Layer.vue';
 const activeKey = ref('Component');
 </script>

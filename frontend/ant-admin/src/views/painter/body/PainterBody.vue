@@ -13,7 +13,7 @@
           :resizable="false"
           :draggable="false"
           :style="{ background: stageConfig.backgroundColor }"
-          class="border"
+          class="no-border"
         >
           <div class="resolution">{{ stageConfig.w }} x{{ stageConfig.h }}</div>
           <DraggableVue />

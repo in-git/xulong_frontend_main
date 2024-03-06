@@ -4,7 +4,8 @@ import qrcodePng from '../assets/qrcode.png';
 import rectPng from '../assets/rect.png';
 import textPng from '../assets/text.png';
 import videoPng from '../assets/video.png';
-import { shapeMap } from '../data/components';
+import { screenList, shapeMap } from '../data/components';
+import { addToHistory } from '../data/redo';
 import type { ShapeType } from '../types/types';
 
 interface Component {
@@ -14,11 +15,12 @@ interface Component {
   image: string;
 }
 
-export const select = (item: Component) => {
+export const createShape = (item: Component) => {
   const createFunction = shapeMap[item.type];
   if (createFunction) {
     createFunction();
   }
+  addToHistory(screenList.value, `Create ${item.type}`);
 };
 
 export const componentList: Component[] = [
