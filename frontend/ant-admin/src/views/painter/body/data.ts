@@ -38,8 +38,6 @@ export const toCenter = (el: Ref) => {
   // stageConfig.value.scale = 1;
   nextTick(() => {
     const { width, height } = useElementBounding(el);
-    console.log(width.value);
-
     stageConfig.value.x = (width.value / 2 - stageConfig.value.w / 2) / stageConfig.value.scale;
     stageConfig.value.y =
       (height.value / 2 - (stageConfig.value.h + 48) / 2) / stageConfig.value.scale;

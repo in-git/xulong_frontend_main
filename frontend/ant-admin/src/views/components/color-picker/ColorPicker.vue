@@ -22,7 +22,7 @@ const backgroundOptions: COLOR[] = [COLOR.WHITE, COLOR.RED, COLOR.BLACK, COLOR.T
 
 const emit = defineEmits(['update:modelValue', 'change']);
 const props = defineProps<{
-  modelValue: COLOR;
+  modelValue?: COLOR;
 }>();
 
 const selectColor = (item: COLOR) => {

@@ -48,6 +48,7 @@ const selectLayer = (item: DraggableProps) => {
     line-height: 28px;
     padding: 4px 12px;
     cursor: pointer;
+    border-radius: var(--radius);
     border: 1px solid transparent;
     &:hover {
       background: #f5f2f3;

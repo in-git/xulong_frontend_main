@@ -67,6 +67,12 @@
             {{ v.text }}
           </div>
         </div>
+        <!-- Rect -->
+        <div
+          v-if="v.type === 'rect'"
+          class="w-100 h-100"
+          :style="{ background: v.backgroundColor }"
+        ></div>
       </VueDraggable>
     </VueDraggable>
   </div>
@@ -121,34 +127,5 @@ const blur = (config: DraggableProps) => {
 </script>
 
 <style lang="scss" scoped>
-.active {
-  background: white;
-  border: 1px solid var(--primary);
-}
-
-.stage-active {
-  outline: 1px solid var(--pink) !important;
-}
-
-.disabled {
-  background: #e0e0e0a8;
-  border: 1px solid transparent;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-  left: 0;
-}
-.component-active {
-  border: 1px solid var(--primary) !important;
-}
-.component-item {
-  border: 1px solid #aaa;
-}
-textarea {
-  resize: none;
-  border: none;
-  padding: 0;
-}
+@import './style';
 </style>

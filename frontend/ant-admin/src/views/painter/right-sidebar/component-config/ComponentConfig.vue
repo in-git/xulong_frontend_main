@@ -33,12 +33,16 @@
       <template v-if="currentComponent.type === 'text'">
         <TextVue></TextVue>
       </template>
+      <template v-else-if="currentComponent.type === 'rect'">
+        <RectVue></RectVue>
+      </template>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
 import { currentComponent } from '../../data/components';
+import RectVue from './rect/Rect.vue';
 import TextVue from './text/Text.vue';
 </script>
 

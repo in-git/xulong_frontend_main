@@ -5,6 +5,15 @@
         <h3 class="text-bold">Template Center</h3>
       </div>
       <div class="flex align-center gc-4">
+        <template v-if="currentComponent">
+          <Icon tips="Paste" @on-click="paste" v-if="copied.length > 0">
+            <SnippetsOutlined />
+          </Icon>
+          <Icon tips="Copy component" @on-click="copy">
+            <CopyOutlined />
+          </Icon>
+        </template>
+        <a-divider type="vertical"></a-divider>
         <History />
         <template v-for="(item, key) in functions" :key="key">
           <a-tooltip :title="item.tip">
@@ -41,7 +50,11 @@
 </template>
 
 <script setup lang="ts">
-import { DownOutlined } from '@ant-design/icons-vue';
+import { CopyOutlined, DownOutlined, SnippetsOutlined } from '@ant-design/icons-vue';
+import { useCloned } from '@vueuse/core';
+import { message } from 'ant-design-vue';
+import { nanoid } from 'nanoid';
+import { copied, currentComponent, currentStage } from '../../data/components';
 import { stageConfig } from '../../data/stage';
 import History from './History.vue';
 import { functions, viewOptions } from './data';
@@ -49,6 +62,24 @@ import { functions, viewOptions } from './data';
 const emit = defineEmits(['to-center']);
 const toCenter = () => {
   emit('to-center');
+};
+
+const copy = () => {
+  if (currentComponent.value) copied.value = [useCloned(currentComponent.value).cloned.value];
+  message.success('Copied');
+};
+const paste = () => {
+  copied.value.forEach(e => {
+    if (!currentStage.value || !currentStage.value.components) return;
+    else {
+      e.x += 2;
+      e.y += 2;
+      e.id = nanoid(8);
+      currentStage.value.components.push({
+        ...e,
+      });
+    }
+  });
 };
 </script>
 

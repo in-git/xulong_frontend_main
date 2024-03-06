@@ -1,7 +1,11 @@
 import { nanoid } from 'nanoid';
+import { Rect } from '../types/klass/Rect';
 import { Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
-
+type ShapeMap = {
+  [key in ShapeType]: () => any;
+};
+export const copied = ref<DraggableProps[]>([]);
 export const screenList = ref<DraggableProps[]>([]);
 
 export const currentComponent = ref<DraggableProps>();
@@ -35,10 +39,8 @@ export const currentStage = ref<DraggableProps>({
   disabled: false,
   gridColor: '',
   components: [],
+  backgroundColor: '',
 });
-type ShapeMap = {
-  [key in ShapeType]: () => any;
-};
 
 const getZIndex = () => {
   return Number(`${new Date().getTime()}`.slice(6, -1));
@@ -54,15 +56,21 @@ export const shapeMap: ShapeMap = {
       }),
     );
   },
+  rect() {
+    currentStage.value.components?.push(
+      new Rect({
+        w: 80,
+        h: 40,
+      }),
+    );
+  },
   video: function () {
     throw new Error('Function not implemented.');
   },
   image: function () {
     throw new Error('Function not implemented.');
   },
-  rect: function () {
-    throw new Error('Function not implemented.');
-  },
+
   qrcode: function () {
     throw new Error('Function not implemented.');
   },
