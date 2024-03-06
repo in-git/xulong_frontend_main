@@ -35,7 +35,7 @@ export const dragPainter = (de: MouseEvent) => {
   }
 };
 export const toCenter = (el: Ref) => {
-  stageConfig.value.scale = 1;
+  // stageConfig.value.scale = 1;
   nextTick(() => {
     const { width, height } = useElementBounding(el);
     console.log(width.value);

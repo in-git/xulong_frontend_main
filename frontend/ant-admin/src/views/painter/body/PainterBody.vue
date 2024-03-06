@@ -37,9 +37,7 @@ onMounted(() => {
   center();
 });
 const center = () => {
-  nextTick(() => {
-    toCenter(containerRef);
-  });
+  toCenter(containerRef);
 };
 const toFixed = (num: number, scale = 0.02) => {
   return Number((num + scale).toFixed(2));
