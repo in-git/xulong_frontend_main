@@ -16,15 +16,15 @@
 
       <div class="flex h-100 flex-body">
         <ResolutionVue />
-        <a-form :modal="stageConfig" layout="horizontal">
-          <div class="sidebar px-8 flex flex-col justify-between pb-8 gr-8">
+        <a-form :model="stageConfig" layout="horizontal" @finish="nextStep">
+          <div class="sidebar px-8 flex flex-col justify-between pb-8 gr-4">
             <div class="mt-12 text-16">
               <img :src="configPng" width="24" />
               Template Config
             </div>
 
             <a-card>
-              <a-form-item class="mb-0" name="name" label="Template Name">
+              <a-form-item name="name" label="Template Name" required>
                 <a-input
                   v-model:value="stageConfig.name"
                   placeholder="Please input template name!"
@@ -36,11 +36,11 @@
               <DeviceColorPicker v-model="stageConfig.deviceColor"></DeviceColorPicker>
             </a-card>
             <a-card :bordered="false" title="Select Screen" :body-style="{ minHeight: '260px' }">
-              <ScreenSelector v-model:screen="screen" @select="selectScreen" />
+              <ScreenSelector @select="selectScreen" />
             </a-card>
             <a-card class="text-center">
               <a-button size="middle" class="mr-8">Cancel</a-button>
-              <a-button type="primary" size="middle" @click="nextStep">Confirm</a-button>
+              <a-button type="primary" size="middle" htmlType="submit">Confirm</a-button>
             </a-card>
           </div>
         </a-form>
@@ -63,16 +63,25 @@ import createPng from '../assets/create.png';
 import { stageConfig } from '../data/stage';
 import { isFinished } from '../painter';
 import ResolutionVue from './resolution/Resolution.vue';
+import { resolutionList, selectResolution } from './resolution/data';
 
 const router = useRouter();
-const screen = ref(screenTypes[0]);
+const screen = ref<ScreenType>();
 const goBack = () => {
   router.go(-1);
 };
-const selectScreen = (screen: ScreenType) => {
-  createScreen(screen);
+const selectScreen = (data: ScreenType) => {
+  createScreen(data);
+  screen.value = data;
 };
+
 const nextStep = () => {
+  if (!stageConfig.value.resolutionId) {
+    selectResolution(resolutionList.value[0]);
+  }
+  if (!screen.value) {
+    createScreen(screenTypes[0]);
+  }
   isFinished.value = !isFinished.value;
 };
 </script>

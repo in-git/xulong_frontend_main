@@ -4,18 +4,16 @@
     <template v-else>
       <ul name="list" ref="layerRef">
         <li
-          v-for="(item, key) in sortArr"
+          v-for="item in sortArr"
           :class="{ active: currentComponent?.id === item.id }"
           class="flex gc-4 align-center justify-between mb-4"
           @click="selectLayer(item)"
           :id="`layer-${item.id}`"
-          :key="item.id"
+          :key="item.z"
         >
           <div class="flex gc-6 align-center">
             <ShapeIcon :type="item.type!"></ShapeIcon>
-            <div class="ml-8">
-              {{ item.type }}
-            </div>
+            <div class="ml-8">{{ item.type }}</div>
           </div>
           <div class="flex action gc-4">
             <Icon size="12px" @on-click="toTop(item.id)" padding="6px">
@@ -36,6 +34,7 @@
 
 <script setup lang="ts">
 import { ToTopOutlined, VerticalAlignBottomOutlined } from '@ant-design/icons-vue';
+import { useCloned } from '@vueuse/core';
 import { deleteShape, toBottom, toTop } from '../../data/actions';
 import { currentComponent, currentStage } from '../../data/components';
 import { panel } from '../../right-sidebar/data';
@@ -48,9 +47,11 @@ const selectLayer = (item: DraggableProps) => {
 };
 
 const sortArr = computed(() => {
-  return currentStage.value.components?.sort((a: DraggableProps, b: DraggableProps) => {
-    return b.z - a.z;
-  });
+  return useCloned(currentStage.value?.components || []).cloned.value.sort(
+    (a: DraggableProps, b: DraggableProps) => {
+      return b.z - a.z;
+    },
+  );
 });
 </script>
 

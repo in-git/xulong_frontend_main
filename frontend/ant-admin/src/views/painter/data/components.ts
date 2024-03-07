@@ -56,7 +56,7 @@ export const currentStage = ref<DraggableProps>({
 });
 
 export const getZIndex = () => {
-  return currentStage.value.components?.length || 0;
+  return currentStage.value.components?.length || 1;
 };
 export const shapeMap: ShapeMap = {
   text() {

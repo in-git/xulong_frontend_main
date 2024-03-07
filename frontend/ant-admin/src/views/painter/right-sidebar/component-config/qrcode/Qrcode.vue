@@ -15,12 +15,12 @@
         <div>Line color</div>
         <ColorPicker @change="getBarcode" v-model="currentComponent.textColor" />
       </a-flex>
-      <a-divider />
-      <a-flex>
-        <a-button @click="getBarcode" block type="primary" :loading="!currentComponent.value.src">
-          Redraw
-        </a-button>
-      </a-flex>
+      <template v-if="currentComponent.type === 'qrcode'">
+        <a-divider />
+        <a-flex>
+          <a-button @click="getBarcode" block type="primary" :loading="loading">Redraw</a-button>
+        </a-flex>
+      </template>
     </a-card>
   </div>
 </template>
@@ -30,10 +30,11 @@ import { previewQrCode } from '@/api/utils/image';
 import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentComponent } from '@/views/painter/data/components';
 import { addToHistory } from '@/views/painter/data/redo';
-
+const loading = ref(false);
 const getBarcode = async () => {
   if (!currentComponent.value || currentComponent.value.type === 'd-qrcode') return;
   currentComponent.value.src = '';
+  loading.value = true;
   const { data } = await previewQrCode({
     bgcolor: currentComponent.value.backgroundColor,
     text: currentComponent.value.text,
@@ -42,6 +43,7 @@ const getBarcode = async () => {
     size: (currentComponent.value.w + currentComponent.value.h) / 2,
   });
   currentComponent.value.src = data.data;
+  loading.value = false;
   addToHistory('Reset qrcode config');
 };
 </script>

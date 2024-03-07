@@ -33,21 +33,12 @@
 </template>
 
 <script setup lang="ts">
-import type { Resolution } from '@/api/modules/ink/resolution/types';
 import { stageConfig } from '../../data/stage';
-import { getResolutionList, loading, resolutionList } from './data';
+import { getResolutionList, loading, resolutionList, selectResolution } from './data';
 
 onMounted(() => {
   getResolutionList();
 });
-
-const selectResolution = (item: Resolution) => {
-  stageConfig.value.resolutionId = item.resolutionId;
-  stageConfig.value.w = item.width;
-  stageConfig.value.h = item.height;
-  stageConfig.value.scale = item.scale;
-  stageConfig.value.resolutionId = item.resolutionId;
-};
 </script>
 
 <style lang="scss" scoped>

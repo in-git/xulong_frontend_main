@@ -5,15 +5,15 @@
 </template>
 
 <script setup lang="ts">
+import textPng from '../../assets/text.png';
 import type { ShapeType } from '../../types/types';
-import { componentList } from '../data';
-
+import { componentList, dynamicComponentList } from '../data';
 const props = defineProps<{
   type: ShapeType;
 }>();
 
 const getImage = (): string => {
-  const target = componentList.find(e => {
+  const target = dynamicComponentList.concat(componentList).find(e => {
     if (e.type === props.type) {
       return e;
     }
@@ -21,6 +21,9 @@ const getImage = (): string => {
   });
   if (target) {
     return target.image;
+  }
+  if (props.type === 'd-text') {
+    return textPng;
   }
   return '';
 };

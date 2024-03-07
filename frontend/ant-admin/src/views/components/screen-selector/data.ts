@@ -51,5 +51,7 @@ export const createScreen = (screen: ScreenType) => {
   });
 
   currentStage.value = screenList.value[0];
+  console.log(currentStage.value);
+
   currentStage.value.active = true;
 };

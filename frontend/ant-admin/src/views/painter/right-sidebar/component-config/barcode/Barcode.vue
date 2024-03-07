@@ -19,6 +19,14 @@
         <div>Line color</div>
         <ColorPicker @change="resetImage" v-model="currentComponent.textColor" />
       </a-flex>
+      <template v-if="currentComponent.type === 'barcode'">
+        <a-divider />
+        <a-flex>
+          <a-button @click="resetImage" block type="primary" :loading="!currentComponent.src">
+            Redraw
+          </a-button>
+        </a-flex>
+      </template>
     </a-card>
   </div>
 </template>

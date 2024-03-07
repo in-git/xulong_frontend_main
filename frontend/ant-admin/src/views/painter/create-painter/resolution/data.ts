@@ -10,5 +10,12 @@ export const getResolutionList = async () => {
   const { data } = await listResolution();
   resolutionList.value = data.rows;
   loading.value = false;
-  stageConfig.value.resolutionId = data.rows[0].resolutionId;
+  selectResolution(data.rows[0]);
+};
+export const selectResolution = (item: Resolution) => {
+  stageConfig.value.resolutionId = item.resolutionId;
+  stageConfig.value.w = item.width;
+  stageConfig.value.h = item.height;
+  stageConfig.value.scale = item.scale;
+  stageConfig.value.resolutionId = item.resolutionId;
 };

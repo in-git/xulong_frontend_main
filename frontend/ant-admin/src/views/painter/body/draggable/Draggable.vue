@@ -99,7 +99,12 @@
           </div>
         </div>
         <div v-else-if="v.type === 'barcode'" class="h-100">
-          <img :src="v.src" class="w-100 h-100" />
+          <template v-if="v.src">
+            <img :src="v.src" class="w-100 h-100" />
+          </template>
+          <div class="w-100 h-100 flex flex-s text-16" v-else>
+            <LoadingOutlined spin />
+          </div>
         </div>
         <div v-else-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">
           <img :src="imagePng" width="20" />

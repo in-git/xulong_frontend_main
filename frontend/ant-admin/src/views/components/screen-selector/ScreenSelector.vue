@@ -17,7 +17,7 @@ import { createScreen, screenTypes, type ScreenType } from './data';
 const props = withDefaults(
   defineProps<{
     mode?: 'multiple' | 'single';
-    screen: ScreenType;
+    screen?: ScreenType;
   }>(),
   {
     mode: 'single',
@@ -25,6 +25,7 @@ const props = withDefaults(
 );
 const emit = defineEmits(['select', 'update:screen']);
 const current = ref<ScreenType[]>([]);
+
 const selectScreen = (item: ScreenType) => {
   if (props.mode === 'multiple') {
     current.value.push(item);
@@ -39,9 +40,10 @@ const selectScreen = (item: ScreenType) => {
 watch(
   props,
   () => {
-    current.value = [props.screen];
-    createScreen(props.screen);
-    console.log(current.value);
+    if (props.screen) {
+      current.value = [props.screen];
+      createScreen(props.screen);
+    }
   },
   {
     deep: true,
