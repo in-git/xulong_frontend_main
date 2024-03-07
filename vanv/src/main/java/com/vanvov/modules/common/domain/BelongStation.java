@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.io.Serializable;
+
 /**
  * @author HuangYongLang
  * @version 1.0
@@ -14,7 +16,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @Getter
 @ToString
-public class BelongStation {
+public class BelongStation implements Serializable {
     /**
      * 编号
      */

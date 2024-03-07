@@ -174,14 +174,23 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                             // 切换基站推送
                                             PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
                                             packet.setQueueId(str);
-                                            redisCacheService.publish(t1.getNum(), RedisKey.GROUP_SEND_QUEUE, packet);
+                                            //redisCacheService.publish(t1.getNum(), RedisKey.GROUP_SEND_QUEUE, packet);
+                                            //已超过半个小时,设置为取消
+                                            queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.CANCEL).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+                                            logger.error("NONE_{}: QUEUE CANCEL. {}", t.getTagCode(), t);
                                         });
                             } else {
                                 //已超过半个小时,设置为超时
                                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
                             }
                         }
+                    } else {
+                        //NONE
+                        logger.error("NONE_{}: NOT FOUND QUEUE. {}", t.getTagCode(), t);
                     }
+                } else {
+                    //NONE
+                    logger.error("NONE_{}: QUEUE_ID IS NULL. {}", t.getTagCode(), t);
                 }
                 redisCacheService.deleteObject(str);
             });
