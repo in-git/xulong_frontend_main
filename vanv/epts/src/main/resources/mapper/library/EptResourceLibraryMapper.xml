@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.library.mapper.EptResourceLibraryMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptResourceLibraryResult" type="com.vanvov.modules.library.vo.EptResourceLibraryVo">
+        <id property="resId" column="res_id"/>
+        <result property="name" column="name"/>
+        <result property="type" column="type"/>
+        <result property="lang" column="lang"/>
+        <result property="word" column="word"/>
+        <result property="uri" column="uri"/>
+        <result property="md5" column="md5"/>
+        <result property="format" column="format"/>
+        <result property="bytes" column="bytes"/>
+        <result property="oss" column="oss"/>
+        <result property="status" column="status"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="sizeId" column="size_id"/>
+        <result property="reason" column="reason"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptResourceLibrary_Column_List">
+        res_id , name , `type` , `lang` , word , uri , md5 , `format` , bytes , oss , status , dept_id , size_id ,
+        reason , create_by , create_time , update_by , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptResourceLibraryResult">
+        select
+        <include refid="EptResourceLibrary_Column_List"/>
+        from ept_resource_library
+        <where>
+            <if test="ew.name != null  and ew.name != ''">
+                and name like concat('%', #{ew.name}, '%')
+            </if>
+            <if test="ew.type != null  and ew.type != ''">
+                and type = #{ew.type}
+            </if>
+            <if test="ew.lang != null  and ew.lang != ''">
+                and lang = #{ew.lang}
+            </if>
+            <if test="ew.word != null  and ew.word != ''">
+                and word like concat('%', #{ew.word}, '%')
+            </if>
+            <if test="ew.format != null  and ew.format != ''">
+                and format = #{ew.format}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

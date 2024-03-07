@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.light.mapper.EptQueueLightMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptQueueLightResult" type="com.vanvov.modules.light.vo.EptQueueLightVo">
+        <id property="queueId" column="queue_id"/>
+        <result property="tagCode" column="tag_code"/>
+        <result property="stationNum" column="station_num"/>
+        <result property="lightTimes" column="light_times"/>
+        <result property="sendTime" column="send_time"/>
+        <result property="doneTime" column="done_time"/>
+        <result property="retryTimes" column="retry_times"/>
+        <result property="status" column="status"/>
+        <result property="deptId" column="dept_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptQueueLight_Column_List">
+        queue_id , tag_code , station_num , light_times , send_time , done_time , retry_times , status , dept_id
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptQueueLightResult">
+        select
+        <include refid="EptQueueLight_Column_List"/>
+        from ept_queue_light
+        <where>
+            <if test="ew.tagCode != null  and ew.tagCode != ''">
+                and tag_code = #{ew.tagCode}
+            </if>
+            <if test="ew.stationNum != null  and ew.stationNum != ''">
+                and station_num = #{ew.stationNum}
+            </if>
+            <if test="ew.lightTimes != null ">
+                and light_times = #{ew.lightTimes}
+            </if>
+            <if test="ew.sendTime != null ">
+                and send_time = #{ew.sendTime}
+            </if>
+            <if test="ew.doneTime != null ">
+                and done_time = #{ew.doneTime}
+            </if>
+            <if test="ew.retryTimes != null ">
+                and retry_times = #{ew.retryTimes}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

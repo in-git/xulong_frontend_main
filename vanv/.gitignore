@@ -11,6 +11,7 @@
 *-logs/
 # Generated files
 */target/
+*/src/test/
 src/test/
 logs
 # Java class files

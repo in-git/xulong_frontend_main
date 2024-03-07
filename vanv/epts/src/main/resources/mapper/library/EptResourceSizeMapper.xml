@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.library.mapper.EptResourceSizeMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptResourceSizeResult" type="com.vanvov.modules.library.vo.EptResourceSizeVo">
+        <id property="sizeId" column="size_id"/>
+        <result property="sizeDesc" column="size_desc"/>
+        <result property="width" column="width"/>
+        <result property="height" column="height"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptResourceSize_Column_List">
+        size_id , size_desc , width , height , create_time , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptResourceSizeResult">
+        select
+        <include refid="EptResourceSize_Column_List"/>
+        from ept_resource_size
+        <where>
+            <if test="ew.sizeDesc != null  and ew.sizeDesc != ''">
+                and size_desc = #{ew.sizeDesc}
+            </if>
+            <if test="ew.width != null ">
+                and width = #{ew.width}
+            </if>
+            <if test="ew.height != null ">
+                and height = #{ew.height}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>
