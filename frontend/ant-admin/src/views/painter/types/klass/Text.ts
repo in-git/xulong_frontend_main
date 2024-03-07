@@ -1,4 +1,5 @@
 import { COLOR } from '../enum';
+import type { DraggableProps } from '../types';
 import { Shape } from './BaseShape';
 
 export class Text extends Shape {
@@ -65,11 +66,12 @@ export class Text extends Shape {
   wordSpacing: number = 0;
   color: COLOR = COLOR.WHITE;
 
-  constructor(config: Partial<Text>) {
+  constructor(config?: Partial<Text>) {
     super(config);
     this.type = 'text';
     this.w = 80;
     this.h = 20;
+
     this.backgroundColor = COLOR.WHITE;
     this.color = COLOR.BLACK;
     for (const key in config) {
@@ -78,6 +80,11 @@ export class Text extends Shape {
       }
     }
   }
-
-  createText() {}
+}
+/* 动态条形码 */
+export class DText extends Text {
+  constructor(config?: Partial<DraggableProps>) {
+    super(config);
+    this.type = 'd-text';
+  }
 }

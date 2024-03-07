@@ -28,13 +28,12 @@
         v-model:x="v.x"
         v-model:y="v.y"
         v-model:z="v.z"
-        :minWidth="5"
-        :minHeight="5"
+        :minWidth="v.minWidth"
+        :minHeight="v.minHeight"
         :parent="`.${item.id}`"
         :scale="stageConfig.scale"
         :handles-type="painterStore.$state.handleType"
         :handles-size="painterStore.$state.handleSize"
-        class-name-active="component-active"
         class="component-item"
         :draggable="v.draggable"
         :resizable="v.resizable"
@@ -45,13 +44,16 @@
         @dragstop="dragstop(v)"
         @resizestop="resizestop(v)"
         :lockAspectRatio="v.lockAspectRatio"
-        :class="[{ active: v.id === currentComponent?.id }, 'vdr']"
+        :class="['vdr']"
         @deactivated="onComponentDeactivated(v)"
       >
+        <div
+          class="component-status"
+          :class="[{ active: v.id === currentComponent?.id }, v.hasBorder ? 'has-border' : '']"
+        ></div>
         <!-- Text -->
         <div
           v-if="v.type === 'text'"
-          :contenteditable="v.edit"
           @dblclick="editText(v)"
           class="w-100 h-100"
           :id="`component-${v.id}`"
@@ -64,6 +66,7 @@
             v-model="v.text"
             v-input-select
             :class="[v.textPosition]"
+            :style="getTextStyle(v)"
           ></textarea>
           <div class="w-100 h-100" :class="[v.textPosition]" v-else :style="getTextStyle(v)">
             {{ v.text }}
@@ -82,13 +85,36 @@
           <img :src="v.src" class="w-100 h-100" />
         </div>
         <div v-if="v.type === 'barcode'">
-          <img :src="v.src" :onload="barcodeLoaded(v)" class="w-100 h-100" />
+          <img :src="v.src" class="w-100 h-100" />
         </div>
         <div v-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">
           <img :src="imagePng" width="20" />
           <div class="text-12 text-nowrap">
             <div class="mt-8">Dblclick</div>
           </div>
+        </div>
+        <!-- Dynamic components -->
+        <div
+          v-if="v.type === 'd-barcode'"
+          class="flex align-center justify-center h-100 flex-col flex-nowrap overflow-hidden"
+        >
+          <div class="text-16 text-nowrap">
+            <CloudOutlined class="text-999" />
+            <SwapRightOutlined class="text-999" />
+            <BarcodeOutlined />
+          </div>
+          <div class="text-10">Barcode</div>
+        </div>
+        <div
+          v-else-if="v.type === 'd-qrcode'"
+          class="flex align-center justify-center h-100 flex-col flex-nowrap overflow-hidden"
+        >
+          <div class="text-16 text-nowrap">
+            <CloudOutlined class="text-999" />
+            <SwapRightOutlined class="text-999" />
+            <QrcodeOutlined />
+          </div>
+          <div class="text-10">Qrcode</div>
         </div>
       </VueDraggable>
     </VueDraggable>
@@ -97,6 +123,12 @@
 
 <script setup lang="ts">
 import { usePainterStore } from '@/store/painter/painter';
+import {
+  BarcodeOutlined,
+  CloudOutlined,
+  QrcodeOutlined,
+  SwapRightOutlined,
+} from '@ant-design/icons-vue';
 import VueDraggable from 'draggable-resizable-vue3';
 import imagePng from '../../assets/image.png';
 import { currentComponent, currentStage, screenList } from '../../data/components';
@@ -105,7 +137,7 @@ import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import { painterConfig } from '../data';
-import { barcodeLoaded, editText, getTextStyle } from './data';
+import { editText, getTextStyle } from './data';
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;

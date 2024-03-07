@@ -36,6 +36,7 @@ export class Qrcode extends Shape {
     this.lockAspectRatio = true;
     this.handles = ['tr', 'tl', 'bl', 'br'];
     this.src = config.src;
+    this.minWidth = 40;
   }
 }
 
@@ -43,10 +44,11 @@ export class Qrcode extends Shape {
 export class DQrcode extends Qrcode {
   size: number;
 
-  constructor(config: Partial<DraggableProps>) {
+  constructor(config: Partial<DraggableProps | Qrcode>) {
     super(config);
-    this.size = 40;
+    this.size = config.size;
     this.type = 'd-qrcode';
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.w = config.w || 80;
+    this.h = config.h || 80;
   }
 }

@@ -20,12 +20,13 @@
         </div>
       </a-flex>
       <a-divider class="my-12"></a-divider>
-      <a-flex>
+      <a-flex wrap="wrap">
         <a-checkbox v-model:checked="currentComponent.draggable">Draggable</a-checkbox>
         <a-checkbox v-model:checked="currentComponent.resizable">Resizable</a-checkbox>
         <a-checkbox v-model:checked="currentComponent.lockAspectRatio">
           Ratio of equality
         </a-checkbox>
+        <a-checkbox v-model:checked="currentComponent.hasBorder">Border</a-checkbox>
       </a-flex>
       <!-- more -->
       <template #extra>

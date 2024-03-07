@@ -34,9 +34,9 @@ export class Barcode extends Shape {
     this.src = config.src;
     this.w = config.w || 80;
     this.h = config.h || 20;
-    this.lockAspectRatio = true;
   }
 }
+
 /* 动态条形码 */
 export class DBarcode extends Barcode {
   constructor(config: Partial<DraggableProps>) {

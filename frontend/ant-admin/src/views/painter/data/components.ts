@@ -5,11 +5,11 @@ import {
   type QrcodeParams,
 } from '@/api/utils/image';
 import { COLOR } from '../types/enum';
-import { Barcode } from '../types/klass/Barcode';
-import { ImageShape } from '../types/klass/Image';
-import { Qrcode } from '../types/klass/Qrcode';
+import { Barcode, DBarcode } from '../types/klass/Barcode';
+import { DImageShape, ImageShape } from '../types/klass/Image';
+import { DQrcode, Qrcode } from '../types/klass/Qrcode';
 import { Rect } from '../types/klass/Rect';
-import { Text } from '../types/klass/Text';
+import { DText, Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
 
 type ShapeMap = {
@@ -109,7 +109,7 @@ export const shapeMap: ShapeMap = {
       showText: false,
       text: 'ESL_SYSTEM',
       textColor: 'black',
-      w: 80,
+      w: 120,
       h: 20,
       margin: 0,
     };
@@ -127,13 +127,32 @@ export const shapeMap: ShapeMap = {
       );
     };
   },
-  'd-qrcode': function () {
-    throw new Error('Function not implemented.');
+  'd-qrcode'() {
+    currentStage.value.components?.push(
+      new DQrcode({
+        w: 80,
+        h: 80,
+        size: 80,
+      }),
+    );
   },
-  'd-text': function () {
-    throw new Error('Function not implemented.');
+  'd-text'() {
+    currentStage.value.components?.push(new DText());
   },
-  'd-barcode': function () {
-    throw new Error('Function not implemented.');
+  'd-barcode'() {
+    currentStage.value.components?.push(
+      new DBarcode({
+        w: 120,
+        h: 30,
+      }),
+    );
+  },
+  'd-image'() {
+    currentStage.value.components?.push(
+      new DImageShape({
+        w: 60,
+        h: 60,
+      }),
+    );
   },
 };

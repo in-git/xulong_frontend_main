@@ -16,8 +16,8 @@ export class Shape implements DraggableProps {
   grid: [number, number] = [1, 1];
   disableUserSelect: boolean = false;
   preventDeactivation: boolean = false;
-  minWidth: number = 10;
-  minHeight: number = 10;
+  minWidth: number = 5;
+  minHeight: number = 5;
   active: boolean = false;
   draggable: boolean = true;
   lockAspectRatio: boolean = false;
@@ -25,7 +25,7 @@ export class Shape implements DraggableProps {
   parent: boolean = false;
   handles: HandlesType[] = [];
   handlesType: 'borders' | 'custom' | 'handles ' = 'borders';
-  handlesBorder!: string;
+  hasBorder!: boolean;
   showGrid: boolean = false;
   gridColor: string = '';
   show: boolean = false;
@@ -43,5 +43,7 @@ export class Shape implements DraggableProps {
     }
     this.id = nanoid(8);
     this.z = getZIndex();
+    this.hasBorder = false;
+    this.backgroundColor = COLOR.WHITE;
   }
 }

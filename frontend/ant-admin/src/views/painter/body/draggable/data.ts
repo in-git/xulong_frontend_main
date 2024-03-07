@@ -20,13 +20,3 @@ export const editText = (config: DraggableProps) => {
   config.draggable = false;
   config.resizable = false;
 };
-export const barcodeLoaded = (config: DraggableProps) => {
-  const image = new Image();
-  image.src = config.src;
-  console.log('11');
-
-  // image.onload = () => {
-  //   config.w = image.width + 1;
-  //   config.h = image.height + 1;
-  // };
-};

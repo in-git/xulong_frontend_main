@@ -17,3 +17,9 @@ export class ImageShape extends Shape {
     this.src = config.src;
   }
 }
+export class DImageShape extends Shape {
+  constructor(config?: Partial<DraggableProps | ImageShape>) {
+    super(config);
+    this.type = 'd-image';
+  }
+}

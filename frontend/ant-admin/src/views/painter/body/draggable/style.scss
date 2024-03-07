@@ -1,6 +1,6 @@
 .active {
-	background: white;
-	border: 1px solid var(--primary) !important;
+	background: #00a7fb18 !important;
+	outline: 1px solid #00a7fbcc !important;
 }
 
 .stage-active {
@@ -17,9 +17,9 @@
 	z-index: 10;
 	left: 0;
 }
-.component-active {
-	border: 1px solid var(--primary) !important;
-}
+// .component-active {
+// 	border: 1px solid var(--primary) !important;
+// }
 .component-item {
 	border: 1px dashed #ddd;
 }
@@ -27,7 +27,19 @@ textarea {
 	resize: none;
 	border: none;
 	padding: 0;
+	&::-webkit-scrollbar {
+		width: 2px;
+	}
 }
-.rect {
-	outline: 1px solid;
+.component-status {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	background-color: transparent;
+}
+.has-border {
+	outline: 1px solid #000;
 }

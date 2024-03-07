@@ -11,6 +11,7 @@ export type ShapeType =
   | 'video'
   | 'd-qrcode'
   | 'd-text'
+  | 'd-image'
   | 'd-barcode';
 
 export type TextPosition =
@@ -63,9 +64,9 @@ export interface DraggableProps {
   /* 控制手柄 */
   handles: Array<HandlesType>;
   handlesType: 'borders' | 'custom' | 'handles ';
-  handlesBorder: string;
   showGrid: boolean;
   gridColor: string;
+  hasBorder: boolean;
 
   /* 隐藏图形 */
   show: boolean;

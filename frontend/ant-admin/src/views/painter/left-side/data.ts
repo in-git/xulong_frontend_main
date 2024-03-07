@@ -10,7 +10,6 @@ import type { ShapeType } from '../types/types';
 
 interface Component {
   label: string;
-  value: ShapeType;
   type: ShapeType;
   image: string;
 }
@@ -26,38 +25,49 @@ export const createShape = (item: Component) => {
 export const componentList: Component[] = [
   {
     label: 'Text',
-    value: 'text',
     type: 'text',
     image: textPng,
   },
   {
     label: 'Rect',
-    value: 'rect',
     type: 'rect',
     image: rectPng,
   },
   {
     label: 'Image',
-    value: 'image',
     type: 'image',
     image: imagePng,
   },
   {
     label: 'Video',
-    value: 'video',
     type: 'video',
     image: videoPng,
   },
   {
     label: 'Qrcode',
-    value: 'qrcode',
     type: 'qrcode',
     image: qrcodePng,
   },
   {
     label: 'Barcode',
     type: 'barcode',
-    value: 'barcode',
+    image: barcodePng,
+  },
+];
+export const dynamicComponentList: Component[] = [
+  {
+    label: 'Image',
+    type: 'd-image',
+    image: imagePng,
+  },
+  {
+    label: 'Qrcode',
+    type: 'd-qrcode',
+    image: qrcodePng,
+  },
+  {
+    label: 'Barcode',
+    type: 'd-barcode',
     image: barcodePng,
   },
 ];
