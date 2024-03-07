@@ -6,6 +6,7 @@ import {
 } from '@/api/utils/image';
 import { COLOR } from '../types/enum';
 import { Barcode } from '../types/klass/Barcode';
+import { ImageShape } from '../types/klass/Image';
 import { Qrcode } from '../types/klass/Qrcode';
 import { Rect } from '../types/klass/Rect';
 import { Text } from '../types/klass/Text';
@@ -91,11 +92,16 @@ export const shapeMap: ShapeMap = {
       }),
     );
   },
-  video: function () {
-    throw new Error('Function not implemented.');
+  video() {
+    return;
   },
-  image: function () {
-    throw new Error('Function not implemented.');
+  image() {
+    currentStage.value.components?.push(
+      new ImageShape({
+        w: 60,
+        h: 60,
+      }),
+    );
   },
   async barcode() {
     let query: BarcodeParams = {

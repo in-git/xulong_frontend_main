@@ -27,6 +27,38 @@
           Ratio of equality
         </a-checkbox>
       </a-flex>
+      <!-- more -->
+      <template #extra>
+        <a-button type="link" @click="more = !more">
+          <EllipsisOutlined />
+        </a-button>
+      </template>
+      <Transition name="fade">
+        <div v-if="more">
+          <a-divider class="my-12">
+            <span class="text-12 text-999">Border config</span>
+          </a-divider>
+          <a-flex justify="space-between">
+            <div>Handles type</div>
+            <a-segmented
+              :options="handlesTypeOptions"
+              v-model:value="store.$state.handleType"
+            ></a-segmented>
+          </a-flex>
+
+          <a-divider class="my-12" />
+          <a-flex justify="space-between">
+            <div>Handles type</div>
+            <a-slider
+              style="width: 120px"
+              :options="handlesTypeOptions"
+              v-model:value="store.$state.handleSize"
+              :max="20"
+              :min="8"
+            ></a-slider>
+          </a-flex>
+        </div>
+      </Transition>
     </a-card>
 
     <template v-if="currentComponent">
@@ -41,9 +73,14 @@
 </template>
 
 <script setup lang="ts">
+import { usePainterStore } from '@/store/painter/painter';
 import { currentComponent } from '../../data/components';
+import { handlesTypeOptions } from './data';
 import RectVue from './rect/Rect.vue';
 import TextVue from './text/Text.vue';
+const more = ref(true);
+
+const store = usePainterStore();
 </script>
 
 <style lang="scss" scoped>

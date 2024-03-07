@@ -6,12 +6,7 @@
       </div>
       <div class="flex align-center gc-4">
         <template v-if="currentComponent">
-          <Icon
-            tips="Delete"
-            @on-click="deleteShape(currentComponent.id)"
-            color="var(--red)"
-            v-if="copied.length > 0"
-          >
+          <Icon tips="Delete" @on-click="deleteShape(currentComponent.id)" color="var(--red)">
             <DeleteOutlined />
           </Icon>
           <Icon tips="Paste" @on-click="paste" v-if="copied.length > 0">

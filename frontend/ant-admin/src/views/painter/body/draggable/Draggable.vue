@@ -32,7 +32,8 @@
         :minHeight="5"
         :parent="`.${item.id}`"
         :scale="stageConfig.scale"
-        handles-type="borders"
+        :handles-type="painterStore.$state.handleType"
+        :handles-size="painterStore.$state.handleSize"
         class-name-active="component-active"
         class="component-item"
         :draggable="v.draggable"
@@ -80,13 +81,21 @@
         <div v-if="v.type === 'barcode'">
           <img :src="v.src" :onload="barcodeLoaded(v)" class="w-100 h-100" />
         </div>
+        <div v-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">
+          <img :src="imagePng" width="20" />
+          <div class="text-12 text-nowrap">
+            <div class="mt-8">Dblclick</div>
+          </div>
+        </div>
       </VueDraggable>
     </VueDraggable>
   </div>
 </template>
 
 <script setup lang="ts">
+import { usePainterStore } from '@/store/painter/painter';
 import VueDraggable from 'draggable-resizable-vue3';
+import imagePng from '../../assets/image.png';
 import { currentComponent, currentStage, screenList } from '../../data/components';
 import { addToHistory } from '../../data/redo';
 import { stageConfig } from '../../data/stage';
@@ -94,11 +103,12 @@ import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import { painterConfig } from '../data';
 import { barcodeLoaded, editText, getTextStyle } from './data';
-
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;
 };
+
+const painterStore = usePainterStore();
 const dragstop = (data: DraggableProps) => {
   addToHistory(`Move ${data.type}`);
 };
