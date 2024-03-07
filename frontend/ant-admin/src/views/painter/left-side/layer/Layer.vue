@@ -2,18 +2,14 @@
   <div class="layer">
     <a-empty v-if="currentStage.components && currentStage.components.length === 0"></a-empty>
     <template v-else>
-      <TransitionGroup name="list" ref="layerRef">
+      <ul name="list" ref="layerRef">
         <li
-          v-for="item in sortArr"
+          v-for="(item, key) in sortArr"
           :class="{ active: currentComponent?.id === item.id }"
           class="flex gc-4 align-center justify-between mb-4"
           @click="selectLayer(item)"
           :id="`layer-${item.id}`"
-          :draggable="true"
-          @dragstart="dragstart(item)"
-          @drop="drop(item)"
-          @dragover="e => e.preventDefault()"
-          :key="item.z"
+          :key="item.id"
         >
           <div class="flex gc-6 align-center">
             <ShapeIcon :type="item.type!"></ShapeIcon>
@@ -21,40 +17,30 @@
               {{ item.type }}
             </div>
           </div>
-          <div>
-            {{ item.z }}
+          <div class="flex action gc-4">
+            <Icon size="12px" @on-click="toTop(item.id)" padding="6px">
+              <ToTopOutlined />
+            </Icon>
+            <Icon size="12px" @on-click="toBottom(item.id)" padding="6px">
+              <VerticalAlignBottomOutlined />
+            </Icon>
+            <Icon size="12px" color="var(--red)" @on-click="deleteShape(item.id)" padding="6px">
+              <DeleteFilled></DeleteFilled>
+            </Icon>
           </div>
         </li>
-      </TransitionGroup>
+      </ul>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ToTopOutlined, VerticalAlignBottomOutlined } from '@ant-design/icons-vue';
+import { deleteShape, toBottom, toTop } from '../../data/actions';
 import { currentComponent, currentStage } from '../../data/components';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import ShapeIcon from './ShapeIcon.vue';
-
-const layerRef = ref();
-
-let dragData: DraggableProps | undefined = undefined;
-
-const dragstart = (item: DraggableProps) => {
-  dragData = item;
-};
-const drop = (item: DraggableProps) => {
-  console.log('drop');
-  if (currentStage.value.components && dragData) {
-    const item1 = currentStage.value.components.indexOf(item);
-    const item2 = currentStage.value.components.indexOf(dragData);
-    let temp: any = currentStage.value.components[item1].z;
-    currentStage.value.components[item1].z = currentStage.value.components[item2].z;
-    currentStage.value.components[item2].z = temp;
-
-    console.log(currentStage.value.components);
-  }
-};
 
 const selectLayer = (item: DraggableProps) => {
   currentComponent.value = item;
@@ -63,7 +49,7 @@ const selectLayer = (item: DraggableProps) => {
 
 const sortArr = computed(() => {
   return currentStage.value.components?.sort((a: DraggableProps, b: DraggableProps) => {
-    return a.z - b.z;
+    return b.z - a.z;
   });
 });
 </script>
@@ -78,6 +64,10 @@ const sortArr = computed(() => {
     border: 1px solid transparent;
     &:hover {
       background: #f5f2f3;
+      .action {
+        opacity: 1;
+        color: #444;
+      }
     }
   }
   li.active {
@@ -86,6 +76,9 @@ const sortArr = computed(() => {
     div {
       color: var(--primary);
     }
+  }
+  .action {
+    opacity: 0;
   }
 }
 .list-enter-active,

@@ -1,3 +1,6 @@
+import { previewQrCode, type QrcodeParams } from '@/api/utils/image';
+import { COLOR } from '../types/enum';
+import { Qrcode } from '../types/klass/Qrcode';
 import { Rect } from '../types/klass/Rect';
 import { Text } from '../types/klass/Text';
 import type { DraggableProps, ShapeType } from '../types/types';
@@ -64,17 +67,41 @@ export const shapeMap: ShapeMap = {
       }),
     );
   },
+  async qrcode() {
+    const query: QrcodeParams = {
+      text: 'ESL',
+      size: 80,
+      bgcolor: COLOR.WHITE,
+      textColor: COLOR.BLACK,
+      margin: 0,
+    };
+    const { data } = await previewQrCode(query);
+    console.log(data);
+
+    currentStage.value.components?.push(
+      new Qrcode({
+        w: 80,
+        h: 80,
+        src: data.data,
+      }),
+    );
+  },
   video: function () {
     throw new Error('Function not implemented.');
   },
   image: function () {
     throw new Error('Function not implemented.');
   },
-
-  qrcode: function () {
+  barcode: function () {
     throw new Error('Function not implemented.');
   },
-  barcode: function () {
+  'd-qrcode': function () {
+    throw new Error('Function not implemented.');
+  },
+  'd-text': function () {
+    throw new Error('Function not implemented.');
+  },
+  'd-barcode': function () {
     throw new Error('Function not implemented.');
   },
 };

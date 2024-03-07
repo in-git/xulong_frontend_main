@@ -63,13 +63,15 @@ export class Text extends Shape {
 
   /* 单词的间距 */
   wordSpacing: number = 0;
+  color: COLOR = COLOR.WHITE;
 
   constructor(config: Partial<Text>) {
     super(config);
     this.type = 'text';
     this.w = 80;
     this.h = 20;
-
+    this.backgroundColor = COLOR.WHITE;
+    this.color = COLOR.BLACK;
     for (const key in config) {
       if (config[key]) {
         this[key] = config[key];

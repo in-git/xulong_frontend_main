@@ -6,6 +6,14 @@
       </div>
       <div class="flex align-center gc-4">
         <template v-if="currentComponent">
+          <Icon
+            tips="Delete"
+            @on-click="deleteShape(currentComponent.id)"
+            color="var(--red)"
+            v-if="copied.length > 0"
+          >
+            <DeleteOutlined />
+          </Icon>
           <Icon tips="Paste" @on-click="paste" v-if="copied.length > 0">
             <SnippetsOutlined />
           </Icon>
@@ -50,10 +58,16 @@
 </template>
 
 <script setup lang="ts">
-import { CopyOutlined, DownOutlined, SnippetsOutlined } from '@ant-design/icons-vue';
+import {
+  CopyOutlined,
+  DeleteOutlined,
+  DownOutlined,
+  SnippetsOutlined,
+} from '@ant-design/icons-vue';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import { nanoid } from 'nanoid';
+import { deleteShape } from '../../data/actions';
 import { copied, currentComponent, currentStage, getZIndex } from '../../data/components';
 import { stageConfig } from '../../data/stage';
 import History from './History.vue';

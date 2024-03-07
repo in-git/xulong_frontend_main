@@ -2,7 +2,16 @@ import type { COLOR, DEVICE_COLOR } from './enum';
 
 export type HandlesType = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br';
 
-export type ShapeType = 'text' | 'rect' | 'qrcode' | 'barcode' | 'image' | 'video';
+export type ShapeType =
+  | 'text'
+  | 'rect'
+  | 'qrcode'
+  | 'barcode'
+  | 'image'
+  | 'video'
+  | 'd-qrcode'
+  | 'd-text'
+  | 'd-barcode';
 
 export type TextPosition =
   | 'flex-q'

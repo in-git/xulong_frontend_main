@@ -19,23 +19,27 @@ withDefaults(
     tips?: string;
     placement?: TooltipPlacement;
     background?: string;
+    size?: string;
+    padding?: string;
   }>(),
   {
     background: '#e2e2e2c9',
+    size: '16px',
+    padding: '8px',
   },
 );
 </script>
 
 <style lang="scss" scoped>
 .component-icon {
-  padding: 0 8px;
-  height: 32px;
+  padding: v-bind(padding);
   display: inline-flex;
   align-items: center;
+  line-height: initial;
   justify-content: center;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: v-bind(size);
   color: v-bind(color);
   &:hover {
     background: v-bind(background);

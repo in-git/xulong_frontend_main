@@ -12,5 +12,6 @@ export class Rect extends Shape {
   constructor(config: Partial<DraggableProps>) {
     super(config);
     this.type = 'rect';
+    this.backgroundColor = COLOR.WHITE;
   }
 }
