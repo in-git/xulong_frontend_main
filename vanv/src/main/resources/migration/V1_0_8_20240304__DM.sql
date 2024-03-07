@@ -1,0 +1,126 @@
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备', '1', '1', 'device', 'media', 1, 0, 'C', '0', '0', 'media:device:list', '#', 'admin', sysdate(), '', null, 'LCD设备菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'media:device:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'media:device:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'media:device:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'media:device:remove',       '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD设备导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'media:device:export',       '#', 'admin', sysdate(), '', null, '');
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD下发记录', '1', '1', 'queue', 'media', 1, 0, 'C', '0', '0', 'media:queue:list', '#', 'admin', sysdate(), '', null, 'LCD下发记录菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD下发记录查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'media:queue:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD下发记录新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'media:queue:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD下发记录修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'media:queue:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('LCD下发记录删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'media:queue:remove',       '#', 'admin', sysdate(), '', null, '');
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材尺寸', '1', '1', 'size', 'library', 1, 0, 'C', '0', '0', 'library:size:list', '#', 'admin', sysdate(), '', null, '素材尺寸菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材尺寸查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'library:size:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材尺寸新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'library:size:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材尺寸修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'library:size:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材尺寸删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'library:size:remove',       '#', 'admin', sysdate(), '', null, '');
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材库', '1', '1', 'library', 'library', 1, 0, 'C', '0', '0', 'library:library:list', '#', 'admin', sysdate(), '', null, '素材库菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材库查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'library:library:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材库新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'library:library:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材库修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'library:library:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('素材库删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'library:library:remove',       '#', 'admin', sysdate(), '', null, '');
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('闪灯记录', '1', '1', 'light', 'queue', 1, 0, 'C', '0', '0', 'queue:light:list', '#', 'admin', sysdate(), '', null, '闪灯记录菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('闪灯记录查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'queue:light:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('闪灯记录新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'queue:light:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('闪灯记录修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'queue:light:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('闪灯记录删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'queue:light:remove',       '#', 'admin', sysdate(), '', null, '');
+
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('升级记录', '1', '1', 'upgrade', 'queue', 1, 0, 'C', '0', '0', 'queue:upgrade:list', '#', 'admin', sysdate(), '', null, '升级记录菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('升级记录查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'queue:upgrade:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('升级记录新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'queue:upgrade:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('升级记录修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'queue:upgrade:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('升级记录删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'queue:upgrade:remove',       '#', 'admin', sysdate(), '', null, '');

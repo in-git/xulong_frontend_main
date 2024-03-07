@@ -95,7 +95,12 @@ public class SysTaskJob {
         LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).eq(EptStation::getStatus, OnlineStatus.OFF_LINE);
         stationService.list(wrapper).forEach(t -> {
-            Map<String, Object> object = new HashMap<>();
+            Map<String, Object> object;
+            if (redisCacheService.hashKey(RedisKey.JSON_STATION_OFFLINE, t.getStationNum())) {
+                object = redisCacheService.getHash(RedisKey.JSON_STATION_OFFLINE, t.getStationNum());
+            } else {
+                object = new HashMap<>();
+            }
             object.put("belong", t.getBelongSn());
             redisCacheService.addHash(RedisKey.JSON_STATION_OFFLINE, t.getStationNum(), object);
         });
@@ -117,12 +122,10 @@ public class SysTaskJob {
                     object.setStationNum(string);
                     object.setBelongSn(belong);
                     object.setReqTarget((byte) 0);
-                    logger.info("RESET 主题：{}  内容:{}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue));
-                    if (mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue))) {
-                        // 下次推送在15分钟以后
-                        value.put("sec", dateTime.plusMinutes(15).toEpochSecond(ZoneOffset.of("+8")));
-                        redisCacheService.addHash(RedisKey.JSON_STATION_OFFLINE, string, value);
-                    }
+                    logger.info("OFFLINE 主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
+                    // 下次推送在15分钟以后
+                    value.put("sec", now + 15 * 60);
+                    redisCacheService.addHash(RedisKey.JSON_STATION_OFFLINE, string, value);
                 }
             }
         }
@@ -159,7 +162,7 @@ public class SysTaskJob {
                 object.setStationNum(string);
                 object.setBelongSn((byte) 0);
                 object.setReqTarget((byte) 0);
-                logger.info("主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
+                logger.info("RESET 主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
             }
         }
     }

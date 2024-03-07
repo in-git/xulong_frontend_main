@@ -30,9 +30,9 @@ captcha:
 ali:
   id: LTAI5tLr3sv2UQE9tAooZ1YJ
   key: 8LuOyRxqQzvOkPFcDcHRiye0kRNynS
-  stsEndpoint: sts.cn-shenzhen.aliyuncs.com
-  ossEndpoint: oss-cn-shenzhen.aliyuncs.com
-  bucket: esltop
+  stsEndpoint: sts.cn-qingdao.aliyuncs.com
+  ossEndpoint: oss-cn-qingdao.aliyuncs.com
+  bucket: cn-sunlux-esltop
 
 # 开发环境配置
 server:

@@ -28,6 +28,7 @@ import java.io.File;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component
 public class ProgramService implements CommandLineRunner {
+    private final VanvConfig config;
     private final ISysJobService sysJobService;
     private final MqttService mqttService;
     private final HomeService homeService;
@@ -56,6 +57,8 @@ public class ProgramService implements CommandLineRunner {
         if (!file.isFile() || !file.exists()) {
             homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
         }
+        // 启动参数
+        log.info("SSO:{} OSS:{} HTTP_PRE_URL:{}", config.isSso() ? "Y" : "N", config.isOss() ? "Y" : "N", VanvConfig.getHttpPreURL());
     }
 
     /**

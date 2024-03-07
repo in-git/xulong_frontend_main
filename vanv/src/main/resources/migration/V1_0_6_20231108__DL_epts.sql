@@ -1,5 +1,7 @@
 -- 用户
 ALTER TABLE `sys_user` ADD `timezone` varchar(100) DEFAULT '' COMMENT '时区' AFTER `lang`;
+-- 尺寸
+ALTER TABLE `ept_resolution` MODIFY COLUMN code varchar(3) NULL DEFAULT NULL COMMENT '型号代码';
 -- 商品
 ALTER TABLE `ept_goods` ADD `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）' AFTER `department`;
 ALTER TABLE `ept_goods` ADD KEY `ept_barcode_index` (`bar_code`) USING BTREE;

@@ -189,7 +189,7 @@ public class RedisMessageListener implements MessageListener {
                             if (count2 > 0) {
                                 // 读取数据
                                 List<TagUpgrade> upgrades = redisCacheService.lPop(key2, 3);
-                                //TODO 非在册升级任务
+                                // TODO 非在册升级任务
                                 for (TagUpgrade upgrade : upgrades) {
                                     logger.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
                                     if (!mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
@@ -307,7 +307,7 @@ public class RedisMessageListener implements MessageListener {
             whiteList.setPacketSn(StrUtils.shortId());
             // 名单发送失败
             if (!mqttService.sendEx(whiteList.sendAddr(), JSON.toJSONBytes(whiteList, JSONWriter.Feature.NotWriteDefaultValue))) {
-                //TODO MQTT 消息推送失败
+                // TODO MQTT 消息推送失败
                 log.error("MQTT 消息推送失败. {}", num);
                 return;
             }
@@ -319,7 +319,7 @@ public class RedisMessageListener implements MessageListener {
             // 启动线程检测名单状态
             executorService.schedule(() -> {
                 if (!"Y".equals(redisCacheService.getObjectCache(RECV))) {
-                    //TODO 未在指定时间内收到基站名单响应,执行切换策略
+                    // TODO 未在指定时间内收到基站名单响应,执行切换策略
                     log.error("未在指定时间内收到基站名单响应,执行切换策略. {}", num);
                 }
             }, 15, TimeUnit.SECONDS);

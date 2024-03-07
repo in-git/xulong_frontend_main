@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.queue.mapper.EptMediaQueueMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptMediaQueueResult" type="com.vanvov.modules.queue.vo.EptMediaQueueVo">
+        <id property="queueId" column="queue_id"/>
+        <result property="mediaId" column="media_id"/>
+        <result property="resolutionId" column="resolution_id"/>
+        <result property="goodsId" column="goods_id"/>
+        <result property="goodsName" column="goods_name"/>
+        <result property="barCode" column="bar_code"/>
+        <result property="retailPrice" column="retail_price"/>
+        <result property="memberPrice" column="member_price"/>
+        <result property="salePrice" column="sale_price"/>
+        <result property="sendTime" column="send_time"/>
+        <result property="doneTime" column="done_time"/>
+        <result property="retryTimes" column="retry_times"/>
+        <result property="status" column="status"/>
+        <result property="triggerType" column="trigger_type"/>
+        <result property="deptId" column="dept_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptMediaQueue_Column_List">
+        queue_id , media_id , resolution_id , goods_id , goods_name , bar_code , retail_price , member_price ,
+        sale_price , send_time , done_time , retry_times , status , trigger_type , dept_id
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptMediaQueueResult">
+        select
+        <include refid="EptMediaQueue_Column_List"/>
+        from ept_media_queue
+        <where>
+            <if test="ew.mediaId != null  and ew.mediaId != ''">
+                and media_id = #{ew.mediaId}
+            </if>
+            <if test="ew.resolutionId != null ">
+                and resolution_id = #{ew.resolutionId}
+            </if>
+            <if test="ew.goodsId != null ">
+                and goods_id = #{ew.goodsId}
+            </if>
+            <if test="ew.goodsName != null  and ew.goodsName != ''">
+                and goods_name like concat('%', #{ew.goodsName}, '%')
+            </if>
+            <if test="ew.barCode != null  and ew.barCode != ''">
+                and bar_code = #{ew.barCode}
+            </if>
+            <if test="ew.retailPrice != null ">
+                and retail_price = #{ew.retailPrice}
+            </if>
+            <if test="ew.memberPrice != null ">
+                and member_price = #{ew.memberPrice}
+            </if>
+            <if test="ew.salePrice != null ">
+                and sale_price = #{ew.salePrice}
+            </if>
+            <if test="ew.sendTime != null ">
+                and send_time = #{ew.sendTime}
+            </if>
+            <if test="ew.doneTime != null ">
+                and done_time = #{ew.doneTime}
+            </if>
+            <if test="ew.retryTimes != null ">
+                and retry_times = #{ew.retryTimes}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+            <if test="ew.triggerType != null  and ew.triggerType != ''">
+                and trigger_type = #{ew.triggerType}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

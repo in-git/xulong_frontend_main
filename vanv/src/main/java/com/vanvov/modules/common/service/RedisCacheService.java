@@ -184,6 +184,15 @@ public class RedisCacheService {
         addHash(key, hashKey, object, 0, null);
     }
 
+
+    /**
+     * @param key     键
+     * @param hashKey 值
+     */
+    public boolean hashKey(String key, String hashKey) {
+        return redisTemplate.opsForHash().hasKey(key, hashKey);
+    }
+
     /**
      * @param key     索引键
      * @param hashKey hash键名
