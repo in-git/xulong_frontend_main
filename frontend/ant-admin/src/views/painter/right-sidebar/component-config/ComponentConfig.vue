@@ -69,11 +69,14 @@
       <template v-else-if="currentComponent.type === 'rect'">
         <RectVue></RectVue>
       </template>
-      <template v-if="currentComponent.type?.includes('qrcode')">
+      <template v-else-if="currentComponent.type?.includes('qrcode')">
         <QrcodeVue></QrcodeVue>
       </template>
-      <template v-if="currentComponent.type?.includes('barcode')">
+      <template v-else-if="currentComponent.type?.includes('barcode')">
         <BarcodeVue></BarcodeVue>
+      </template>
+      <template v-else-if="currentComponent.type?.includes('video')">
+        <VideoVue></VideoVue>
       </template>
     </template>
   </div>
@@ -87,6 +90,7 @@ import { handlesTypeOptions } from './data';
 import QrcodeVue from './qrcode/Qrcode.vue';
 import RectVue from './rect/Rect.vue';
 import TextVue from './text/Text.vue';
+import VideoVue from './video/Video.vue';
 const more = ref(false);
 
 const store = usePainterStore();

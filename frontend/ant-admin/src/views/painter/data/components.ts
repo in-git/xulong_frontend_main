@@ -10,6 +10,7 @@ import { DImageShape, ImageShape } from '../types/klass/Image';
 import { DQrcode, Qrcode } from '../types/klass/Qrcode';
 import { Rect } from '../types/klass/Rect';
 import { DText, Text } from '../types/klass/Text';
+import { Video } from '../types/klass/Video';
 import type { DraggableProps, ShapeType } from '../types/types';
 
 type ShapeMap = {
@@ -93,7 +94,12 @@ export const shapeMap: ShapeMap = {
     );
   },
   video() {
-    return;
+    currentStage.value.components?.push(
+      new Video({
+        w: 140,
+        h: 60,
+      }),
+    );
   },
   image() {
     currentStage.value.components?.push(

@@ -78,6 +78,8 @@ declare module 'vue' {
     Icon: typeof import('./components/icon/Icon.vue')['default']
     InboxOutlined: typeof import('@ant-design/icons-vue')['InboxOutlined']
     InfoCircleFilled: typeof import('@ant-design/icons-vue')['InfoCircleFilled']
+    Loading: typeof import('./components/loading/Loading.vue')['default']
+    LoadingOutlined: typeof import('@ant-design/icons-vue')['LoadingOutlined']
     PlusOutlined: typeof import('@ant-design/icons-vue')['PlusOutlined']
     ReloadOutlined: typeof import('@ant-design/icons-vue')['ReloadOutlined']
     RightOutlined: typeof import('@ant-design/icons-vue')['RightOutlined']

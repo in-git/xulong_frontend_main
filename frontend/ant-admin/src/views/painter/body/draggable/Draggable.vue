@@ -81,13 +81,27 @@
             outlineColor: v.borderColor,
           }"
         ></div>
-        <div v-if="v.type === 'qrcode'" class="h-100">
+        <div v-else-if="v.type === 'qrcode'" class="h-100">
+          <template v-if="v.src">
+            <img :src="v.src" class="w-100 h-100" />
+          </template>
+          <div class="w-100 h-100 flex flex-s text-16" v-else>
+            <LoadingOutlined spin />
+          </div>
+        </div>
+        <div v-else-if="v.type === 'video'" class="h-100">
+          <video class="w-100 h-100" v-if="v.src">
+            <source :src="v.src" />
+          </video>
+          <div v-else class="w-100 h-100 text-center">
+            <img :src="videoPng" width="32" />
+            <div class="text-12 text-999">Dblclick to Select video</div>
+          </div>
+        </div>
+        <div v-else-if="v.type === 'barcode'" class="h-100">
           <img :src="v.src" class="w-100 h-100" />
         </div>
-        <div v-if="v.type === 'barcode'" class="h-100">
-          <img :src="v.src" class="w-100 h-100" />
-        </div>
-        <div v-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">
+        <div v-else-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">
           <img :src="imagePng" width="20" />
           <div class="text-12 text-nowrap">
             <div class="mt-8">Dblclick</div>
@@ -95,7 +109,18 @@
         </div>
         <!-- Dynamic components -->
         <div
-          v-if="v.type === 'd-barcode'"
+          v-else-if="v.type === 'd-image'"
+          class="flex align-center justify-center h-100 flex-col flex-nowrap overflow-hidden"
+        >
+          <div class="text-16 text-nowrap">
+            <CloudOutlined class="text-999" />
+            <SwapRightOutlined class="text-999" />
+            <img :src="imagePng" width="16" />
+          </div>
+          <div class="text-10">Image</div>
+        </div>
+        <div
+          v-else-if="v.type === 'd-barcode'"
           class="flex align-center justify-center h-100 flex-col flex-nowrap overflow-hidden"
         >
           <div class="text-16 text-nowrap">
@@ -131,6 +156,7 @@ import {
 } from '@ant-design/icons-vue';
 import VueDraggable from 'draggable-resizable-vue3';
 import imagePng from '../../assets/image.png';
+import videoPng from '../../assets/video.png';
 import { currentComponent, currentStage, screenList } from '../../data/components';
 import { addToHistory } from '../../data/redo';
 import { stageConfig } from '../../data/stage';
@@ -138,6 +164,7 @@ import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import { painterConfig } from '../data';
 import { editText, getTextStyle } from './data';
+
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;

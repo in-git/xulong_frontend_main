@@ -15,6 +15,12 @@
         <div>Line color</div>
         <ColorPicker @change="getBarcode" v-model="currentComponent.textColor" />
       </a-flex>
+      <a-divider />
+      <a-flex>
+        <a-button @click="getBarcode" block type="primary" :loading="!currentComponent.value.src">
+          Redraw
+        </a-button>
+      </a-flex>
     </a-card>
   </div>
 </template>
@@ -27,6 +33,7 @@ import { addToHistory } from '@/views/painter/data/redo';
 
 const getBarcode = async () => {
   if (!currentComponent.value || currentComponent.value.type === 'd-qrcode') return;
+  currentComponent.value.src = '';
   const { data } = await previewQrCode({
     bgcolor: currentComponent.value.backgroundColor,
     text: currentComponent.value.text,
