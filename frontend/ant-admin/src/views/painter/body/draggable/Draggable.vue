@@ -53,7 +53,7 @@
         ></div>
         <!-- Text -->
         <div
-          v-if="v.type === 'text'"
+          v-if="v.type === 'text' || v.type === 'd-text'"
           @dblclick="editText(v)"
           class="w-100 h-100"
           :id="`component-${v.id}`"
@@ -69,7 +69,7 @@
             :style="getTextStyle(v)"
           ></textarea>
           <div class="w-100 h-100" :class="[v.textPosition]" v-else :style="getTextStyle(v)">
-            {{ v.text }}
+            <span v-html="highlightText(v.text)"></span>
           </div>
         </div>
         <!-- Rect -->
@@ -142,7 +142,10 @@ const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;
 };
-
+function highlightText(input: string): string {
+  const pattern = /{{([^{}]*)}}/g;
+  return input.replace(pattern, '<span style="color:var(--blue)">$1</span>');
+}
 const painterStore = usePainterStore();
 const dragstop = (data: DraggableProps) => {
   addToHistory(`Move ${data.type}`);

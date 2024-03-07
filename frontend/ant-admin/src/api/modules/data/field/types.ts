@@ -10,3 +10,18 @@ export interface Field {
   deptId?: string;
   storeName?: any;
 }
+export interface ExpandField {
+  fieldId: string;
+  fieldCode: string;
+  fieldName: string;
+  fieldType: string;
+  status: string;
+  share: string;
+  isDel: string;
+  deptId?: string;
+  createBy: string;
+  createTime: string;
+  updateBy?: string;
+  updateTime?: string;
+  remark?: string;
+}

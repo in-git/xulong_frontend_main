@@ -4,8 +4,9 @@ import qrcodePng from '../assets/qrcode.png';
 import rectPng from '../assets/rect.png';
 import textPng from '../assets/text.png';
 import videoPng from '../assets/video.png';
-import { shapeMap } from '../data/components';
+import { currentStage, shapeMap } from '../data/components';
 import { addToHistory } from '../data/redo';
+import { DText } from '../types/klass/Text';
 import type { ShapeType } from '../types/types';
 
 interface Component {
@@ -13,13 +14,19 @@ interface Component {
   type: ShapeType;
   image: string;
 }
-
-export const createShape = (item: Component) => {
-  const createFunction = shapeMap[item.type];
+export const createDynamicText = (text: string) => {
+  currentStage.value.components?.push(
+    new DText({
+      text,
+    }),
+  );
+};
+export const createShape = (type: ShapeType) => {
+  const createFunction = shapeMap[type];
   if (createFunction) {
     createFunction();
   }
-  addToHistory(`Create ${item.type}`);
+  addToHistory(`Create ${type}`);
 };
 
 export const componentList: Component[] = [

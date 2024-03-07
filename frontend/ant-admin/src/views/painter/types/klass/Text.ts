@@ -86,5 +86,8 @@ export class DText extends Text {
   constructor(config?: Partial<DraggableProps>) {
     super(config);
     this.type = 'd-text';
+    if (config) {
+      this.text = `{{${config.text}}}`;
+    }
   }
 }

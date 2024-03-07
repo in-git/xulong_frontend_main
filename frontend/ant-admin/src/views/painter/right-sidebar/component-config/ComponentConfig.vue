@@ -63,7 +63,7 @@
     </a-card>
 
     <template v-if="currentComponent">
-      <template v-if="currentComponent.type === 'text'">
+      <template v-if="currentComponent.type === 'text' || currentComponent.type === 'd-text'">
         <TextVue></TextVue>
       </template>
       <template v-else-if="currentComponent.type === 'rect'">

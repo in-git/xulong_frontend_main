@@ -1,6 +1,6 @@
 import type { Feedback, IQuery, ITableResponse } from '@/api/config/types';
 import axios from 'axios';
-import type { Field } from './types';
+import type { ExpandField, Field } from './types';
 
 // 查询商品字段列表
 export const listField = (query?: IQuery) => {
@@ -19,4 +19,11 @@ export const createField = (data: Field) => {
 // 修改商品字段
 export const updateField = (data: Field) => {
   return axios.put('/goods/field', data);
+};
+export const expandFields = (loadAll = true) => {
+  return axios.get<Feedback<ExpandField[]>>('/goods/goods/findGoodsExpandFields', {
+    params: {
+      loadAll,
+    },
+  });
 };
