@@ -109,9 +109,9 @@ export const shapeMap: ShapeMap = {
       showText: false,
       text: 'ESL_SYSTEM',
       textColor: 'black',
-      w: 120,
-      h: 20,
       margin: 0,
+      h: 40,
+      w: 120,
     };
 
     const { data } = await previewBarCode(query);
@@ -121,8 +121,9 @@ export const shapeMap: ShapeMap = {
       currentStage.value.components?.push(
         new Barcode({
           src: data.data,
-          w: image.width + 1,
-          h: image.height + 1,
+          ...query,
+          w: image.width || 120 + 1,
+          h: image.height || 40 + 1,
         }),
       );
     };

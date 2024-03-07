@@ -10,7 +10,7 @@ export interface Field {
   deptId?: string;
   storeName?: any;
 }
-export interface ExpandField {
+export interface AdditionalField {
   fieldId: string;
   fieldCode: string;
   fieldName: string;

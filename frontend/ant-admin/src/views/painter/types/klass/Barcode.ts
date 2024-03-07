@@ -21,19 +21,19 @@ export class Barcode extends Shape {
   /* 预览图，上传时需要清除 */
   src: string;
 
-  constructor(config: Partial<DraggableProps>) {
+  constructor(config: Partial<DraggableProps | Barcode>) {
     super(config);
 
     this.type = 'barcode';
-    this.margin = 0;
 
     this.bgcolor = config.bgcolor;
-    this.showText = config.showText;
+    this.showText = false;
     this.textColor = config.textColor;
     this.text = config.text;
     this.src = config.src;
     this.w = config.w || 80;
     this.h = config.h || 20;
+    this.margin = config.margin;
   }
 }
 

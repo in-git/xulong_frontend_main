@@ -24,9 +24,16 @@
       title="Dynamic text"
       :body-style="{ maxHeight: '516px', overflow: 'auto' }"
     >
-      <ul class="component-list dynamic-list">
+      <template #extra>
+        <a-tooltip title="Update local fields">
+          <a-button type="link" @click="getFieldList(true)">
+            <ReloadOutlined />
+          </a-button>
+        </a-tooltip>
+      </template>
+      <ul class="component-list dynamic-list" ref="dynamicRef">
         <li
-          v-for="item in fieldList"
+          v-for="(item, key) in painterStore.$state.additionalFields"
           :key="item.fieldId"
           @click="createDynamicText(item.fieldName)"
         >
@@ -42,14 +49,32 @@
 
 <script setup lang="ts">
 import { expandFields } from '@/api/modules/data/field/field';
-import type { ExpandField } from '@/api/modules/data/field/types';
+import { usePainterStore } from '@/store/painter/painter';
+import { ReloadOutlined } from '@ant-design/icons-vue';
+import { useSortable } from '@vueuse/integrations/useSortable';
 import textPng from '../../assets/text.png';
 import { componentList, createDynamicText, createShape, dynamicComponentList } from '../data';
 
-const fieldList = ref<ExpandField[]>([]);
-onMounted(async () => {
+const dynamicRef = ref();
+const painterStore = usePainterStore();
+
+const getFieldList = async (update = false) => {
   const { data } = await expandFields(true);
-  fieldList.value = data.data || [];
+  if (update) {
+    painterStore.$state.additionalFields = [];
+  }
+  if (painterStore.$state.additionalFields.length === 0) {
+    painterStore.$state.additionalFields = data.data || [];
+  }
+};
+
+onMounted(async () => {
+  await getFieldList();
+  nextTick(() => {
+    useSortable(dynamicRef, painterStore.$state.additionalFields, {
+      animation: 200,
+    });
+  });
 });
 </script>
 

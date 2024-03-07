@@ -81,10 +81,10 @@
             outlineColor: v.borderColor,
           }"
         ></div>
-        <div v-if="v.type === 'qrcode'">
+        <div v-if="v.type === 'qrcode'" class="h-100">
           <img :src="v.src" class="w-100 h-100" />
         </div>
-        <div v-if="v.type === 'barcode'">
+        <div v-if="v.type === 'barcode'" class="h-100">
           <img :src="v.src" class="w-100 h-100" />
         </div>
         <div v-if="v.type === 'image'" class="flex flex-s flex-col h-100 text-999">

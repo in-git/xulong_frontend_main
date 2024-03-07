@@ -63,11 +63,17 @@
     </a-card>
 
     <template v-if="currentComponent">
-      <template v-if="currentComponent.type === 'text' || currentComponent.type === 'd-text'">
+      <template v-if="currentComponent.type?.includes('text')">
         <TextVue></TextVue>
       </template>
       <template v-else-if="currentComponent.type === 'rect'">
         <RectVue></RectVue>
+      </template>
+      <template v-if="currentComponent.type?.includes('qrcode')">
+        <QrcodeVue></QrcodeVue>
+      </template>
+      <template v-if="currentComponent.type?.includes('barcode')">
+        <BarcodeVue></BarcodeVue>
       </template>
     </template>
   </div>
@@ -76,7 +82,9 @@
 <script setup lang="ts">
 import { usePainterStore } from '@/store/painter/painter';
 import { currentComponent } from '../../data/components';
+import BarcodeVue from './barcode/Barcode.vue';
 import { handlesTypeOptions } from './data';
+import QrcodeVue from './qrcode/Qrcode.vue';
 import RectVue from './rect/Rect.vue';
 import TextVue from './text/Text.vue';
 const more = ref(false);
