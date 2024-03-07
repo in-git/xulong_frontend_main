@@ -45,7 +45,7 @@
         @dragstop="dragstop(v)"
         @resizestop="resizestop(v)"
         :lockAspectRatio="v.lockAspectRatio"
-        :class="[{ active: v.id === currentComponent?.id }]"
+        :class="[{ active: v.id === currentComponent?.id }, 'vdr']"
         @deactivated="onComponentDeactivated(v)"
       >
         <!-- Text -->
@@ -72,8 +72,11 @@
         <!-- Rect -->
         <div
           v-if="v.type === 'rect'"
-          class="w-100 h-100"
-          :style="{ background: v.backgroundColor }"
+          class="w-100 h-100 rect"
+          :style="{
+            background: v.backgroundColor,
+            outlineColor: v.borderColor,
+          }"
         ></div>
         <div v-if="v.type === 'qrcode'">
           <img :src="v.src" class="w-100 h-100" />

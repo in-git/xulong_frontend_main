@@ -78,7 +78,7 @@ import { currentComponent } from '../../data/components';
 import { handlesTypeOptions } from './data';
 import RectVue from './rect/Rect.vue';
 import TextVue from './text/Text.vue';
-const more = ref(true);
+const more = ref(false);
 
 const store = usePainterStore();
 </script>

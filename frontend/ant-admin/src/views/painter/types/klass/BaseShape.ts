@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid';
 import { getZIndex } from '../../data/components';
+import { COLOR } from '../enum';
 import type { DraggableProps, HandlesType, ShapeType } from '../types';
 
 export class Shape implements DraggableProps {
@@ -30,6 +31,7 @@ export class Shape implements DraggableProps {
   show: boolean = false;
   lock: boolean = false;
   icon!: string;
+  borderColor: COLOR = COLOR.BLACK;
   components?: DraggableProps[] | [] = [];
   /*  */
   [key: string]: any;

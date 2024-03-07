@@ -8,6 +8,11 @@
           v-model="currentComponent.backgroundColor"
         ></ColorPicker>
       </a-flex>
+      <a-divider class="my-12"></a-divider>
+      <a-flex justify="space-between">
+        <div>Border color</div>
+        <ColorPicker v-model="currentComponent.borderColor"></ColorPicker>
+      </a-flex>
     </a-card>
   </div>
 </template>

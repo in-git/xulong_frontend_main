@@ -21,10 +21,13 @@
 	border: 1px solid var(--primary) !important;
 }
 .component-item {
-	border: 1px solid #aaa;
+	border: 1px dashed #ddd;
 }
 textarea {
 	resize: none;
 	border: none;
 	padding: 0;
+}
+.rect {
+	outline: 1px solid;
 }
