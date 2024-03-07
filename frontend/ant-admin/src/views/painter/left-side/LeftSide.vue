@@ -13,8 +13,8 @@
           <a-card :bordered="false" title="Base Component">
             <ul class="component-list">
               <li v-for="item in componentList" :key="item.value" @click="createShape(item)">
-                <img :src="item.image" width="32" alt="" />
-                <div class="mt-4 text-999">{{ item.label }}</div>
+                <img :src="item.image" width="24" alt="" />
+                <div class="text-999 text-12">{{ item.label }}</div>
               </li>
             </ul>
           </a-card>
@@ -60,12 +60,12 @@ const activeKey = ref('Component');
   .component-list {
     display: grid;
     gap: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(64px, 0.33fr));
+    grid-template-columns: repeat(auto-fit, minmax(48px, 0.33fr));
     li {
       width: 100%;
       text-align: center;
       background: #f7f7f7;
-      min-height: 64px;
+      min-height: 36px;
       padding: 4px 0;
       border-radius: var(--radius);
       cursor: pointer;

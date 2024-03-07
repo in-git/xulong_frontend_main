@@ -1,5 +1,11 @@
-import { previewQrCode, type QrcodeParams } from '@/api/utils/image';
+import {
+  previewBarCode,
+  previewQrCode,
+  type BarcodeParams,
+  type QrcodeParams,
+} from '@/api/utils/image';
 import { COLOR } from '../types/enum';
+import { Barcode } from '../types/klass/Barcode';
 import { Qrcode } from '../types/klass/Qrcode';
 import { Rect } from '../types/klass/Rect';
 import { Text } from '../types/klass/Text';
@@ -76,7 +82,6 @@ export const shapeMap: ShapeMap = {
       margin: 0,
     };
     const { data } = await previewQrCode(query);
-    console.log(data);
 
     currentStage.value.components?.push(
       new Qrcode({
@@ -92,8 +97,29 @@ export const shapeMap: ShapeMap = {
   image: function () {
     throw new Error('Function not implemented.');
   },
-  barcode: function () {
-    throw new Error('Function not implemented.');
+  async barcode() {
+    let query: BarcodeParams = {
+      bgcolor: 'white',
+      showText: false,
+      text: 'ESL_SYSTEM',
+      textColor: 'black',
+      w: 80,
+      h: 20,
+      margin: 0,
+    };
+
+    const { data } = await previewBarCode(query);
+    const image = new Image();
+    image.src = data.data || '';
+    image.onload = () => {
+      currentStage.value.components?.push(
+        new Barcode({
+          src: data.data,
+          w: image.width + 1,
+          h: image.height + 1,
+        }),
+      );
+    };
   },
   'd-qrcode': function () {
     throw new Error('Function not implemented.');

@@ -77,6 +77,9 @@
         <div v-if="v.type === 'qrcode'">
           <img :src="v.src" class="w-100 h-100" />
         </div>
+        <div v-if="v.type === 'barcode'">
+          <img :src="v.src" :onload="barcodeLoaded(v)" class="w-100 h-100" />
+        </div>
       </VueDraggable>
     </VueDraggable>
   </div>
@@ -90,7 +93,7 @@ import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import { painterConfig } from '../data';
-import { editText, getTextStyle } from './data';
+import { barcodeLoaded, editText, getTextStyle } from './data';
 
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;

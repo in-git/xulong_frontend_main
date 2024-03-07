@@ -20,9 +20,9 @@ export type QrcodeParams = {
   margin: number;
 };
 
-export function previewBarCode(data: BarcodeParams) {
+export const previewBarCode = (data: BarcodeParams) => {
   return axios.post<Feedback>(`/template/template/previewBarCode`, data);
-}
+};
 /* 预览二维码 */
 export const previewQrCode = (data: QrcodeParams) => {
   return axios.post<Feedback>(`/template/template/previewQrCode`, data);
