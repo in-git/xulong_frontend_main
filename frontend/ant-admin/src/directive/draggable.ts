@@ -1,4 +1,4 @@
-import { range } from '@/utils/common/utils';
+import { range } from '@/utils/data/math';
 
 /* 使用:
     需要在元素上添加 data-drag就能拖动
@@ -25,7 +25,7 @@ export default {
         const mouseXEnd = e.clientX;
         const mouseYEnd = e.clientY;
         const moveX = mouseXEnd - mouseXStart + rectLeft;
-        const { top, width, height, left } = el.getBoundingClientRect();
+        const { width, height } = el.getBoundingClientRect();
         const moveY = mouseYEnd - mouseYStart + rectTop;
         el.style.top = `${moveY}px`;
         el.style.left = `${moveX}px`;

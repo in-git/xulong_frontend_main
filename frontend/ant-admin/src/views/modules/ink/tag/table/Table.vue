@@ -144,4 +144,3 @@ const edit = (tag: Tag) => {
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/ink/tag/types

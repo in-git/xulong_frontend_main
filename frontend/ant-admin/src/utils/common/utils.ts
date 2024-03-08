@@ -10,38 +10,6 @@ export const copyText = (text: string) => {
   document.body.removeChild(copyContent);
 };
 
-/**
- * @description 复制
- * @param {*} id DOM ID
- */
-export const copyDomText = (node: HTMLElement) => {
-  const createRange = document.createRange();
-  createRange.selectNodeContents(node);
-  const selection = document.getSelection() as Selection;
-  selection.removeAllRanges();
-  selection.addRange(createRange);
-  document.execCommand('Copy');
-  selection.removeAllRanges();
-};
-
-export const createStyle = (code: string) => {
-  const style = document.createElement('style');
-  // for Chrome Firefox Opera Safari
-  style.appendChild(document.createTextNode(code));
-  // for IE
-  // style.styleSheet.cssText = code;
-  const head = document.getElementsByTagName('head')[0];
-  head.appendChild(style);
-};
-export const openLink = (href: string) => {
-  const link = document.createElement('a') as HTMLAnchorElement;
-  link.href = href;
-  link.target = '_blank';
-  document.body.append(link);
-  link.click();
-  setTimeout(() => link.parentNode?.removeChild(link));
-};
-
 export const importImage = (src: string) => {
   return new URL(src, import.meta.url).href;
 };
@@ -49,16 +17,6 @@ export const importImage = (src: string) => {
 export const importAssets = (src: string) => {
   return importImage(`../assets/${src}`);
 };
-
-export function range(loc: number, min: number, max: number) {
-  if (loc > max) {
-    return max;
-  }
-  if (loc < min) {
-    return min;
-  }
-  return loc;
-}
 
 /**
  * 描述:过滤布尔值
@@ -79,15 +37,7 @@ export const formatDate = (time?: Date) => {
   return newTime;
 };
 
-export function intersect(rectA: DOMRect, rectB: DOMRect) {
-  return !(
-    rectB.y + rectB.height < rectA.y ||
-    rectB.x > rectA.x + rectA.width ||
-    rectB.y > rectA.y + rectA.height ||
-    rectB.x + rectB.width < rectA.x
-  );
-}
-export function getCurrentTime() {
+export const getCurrentTime = () => {
   const now = new Date();
   const options: Intl.DateTimeFormatOptions = {
     hour12: false,
@@ -95,12 +45,13 @@ export function getCurrentTime() {
     minute: 'numeric',
   };
   return now.toLocaleTimeString('zh-CN', options);
-}
-export function getCurrentDateTime(): {
+};
+
+export const getCurrentDateTime = (): {
   time: string;
   date: string;
   week: string;
-} {
+} => {
   const now = new Date();
   const month = now.getMonth() + 1;
   const date = now.getDate();
@@ -110,12 +61,8 @@ export function getCurrentDateTime(): {
   const weekString = `星期${'日一二三四五六'[day]}`;
 
   return { time, date: `${month}月${date}日`, week: weekString };
-}
+};
 
 export const getBooleanText = (bool: boolean) => {
   return bool ? '是' : '否';
-};
-
-export const setProp = (variable: string, value: any) => {
-  document.documentElement.style.setProperty(variable, value);
 };

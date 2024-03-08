@@ -52,4 +52,3 @@ const confirm = async () => {
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/data/field/field

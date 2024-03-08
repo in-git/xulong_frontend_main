@@ -32,3 +32,20 @@ export const splitRectangle = (
 
   return result;
 };
+export const intersect = (rectA: DOMRect, rectB: DOMRect) => {
+  return !(
+    rectB.y + rectB.height < rectA.y ||
+    rectB.x > rectA.x + rectA.width ||
+    rectB.y > rectA.y + rectA.height ||
+    rectB.x + rectB.width < rectA.x
+  );
+};
+export const range = (loc: number, min: number, max: number) => {
+  if (loc > max) {
+    return max;
+  }
+  if (loc < min) {
+    return min;
+  }
+  return loc;
+};

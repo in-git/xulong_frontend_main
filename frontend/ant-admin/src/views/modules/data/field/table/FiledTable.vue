@@ -145,4 +145,3 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped></style>
-@/api/modules/data/field/field@/api/modules/data/field/types

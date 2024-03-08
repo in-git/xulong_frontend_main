@@ -86,6 +86,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SaveOutlined: typeof import('@ant-design/icons-vue')['SaveOutlined']
+    Selection: typeof import('./components/selection/Selection.vue')['default']
     SettingOutlined: typeof import('@ant-design/icons-vue')['SettingOutlined']
     UndoOutlined: typeof import('@ant-design/icons-vue')['UndoOutlined']
     UserOutlined: typeof import('@ant-design/icons-vue')['UserOutlined']

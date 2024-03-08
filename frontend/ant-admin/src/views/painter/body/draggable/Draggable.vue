@@ -3,7 +3,7 @@
     <VueDraggable
       v-for="item in screenList"
       @activated="onStageActivated(item)"
-      :class="[`${item.id}`]"
+      :id="[`${item.id}`]"
       :key="item.id"
       v-model:x="item.x"
       v-model:y="item.y"
@@ -30,7 +30,7 @@
         v-model:z="v.z"
         :minWidth="v.minWidth"
         :minHeight="v.minHeight"
-        :parent="`.${item.id}`"
+        :parent="`#${item.id}`"
         :scale="stageConfig.scale"
         :handles-type="painterStore.$state.handleType"
         :handles-size="painterStore.$state.handleSize"
