@@ -22,7 +22,7 @@ export class Shape implements DraggableProps {
   draggable: boolean = true;
   lockAspectRatio: boolean = false;
   resizable: boolean = true;
-  parent: boolean = false;
+  parentId: string = '';
   handles: HandlesType[] = [];
   handlesType: 'borders' | 'custom' | 'handles ' = 'borders';
   hasBorder!: boolean;

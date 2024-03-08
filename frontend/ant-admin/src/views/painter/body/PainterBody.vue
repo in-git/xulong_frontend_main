@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-1 painter-body">
+  <div class="flex-1 painter-body relative">
     <ToolbarVue @to-center="center"></ToolbarVue>
     <div @wheel="onWheel" class="draggable-container" @mousedown="movePainter">
       <div

@@ -7,12 +7,12 @@
       :body-style="{ height: '600px', overflowY: 'auto' }"
       :loading="loading"
     >
-      <a-row :gutter="8">
+      <a-row :gutter="16">
         <a-col
           v-for="(item, key) in resolutionList"
           :key="key"
           :span="6"
-          class="mb-8"
+          class="mb-16 cursor-pointer card"
           :title="item.description"
           @click="selectResolution(item)"
         >
