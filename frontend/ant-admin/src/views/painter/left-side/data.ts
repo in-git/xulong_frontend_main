@@ -24,11 +24,13 @@ export const createDynamicText = (text: string) => {
 };
 
 export const createShape = (type: ShapeType) => {
-  const createFunction = shapeMap[type];
-  if (createFunction) {
-    createFunction();
-  }
-  addToHistory(`Create ${type}`);
+  nextTick(() => {
+    const createFunction = shapeMap[type];
+    if (createFunction) {
+      createFunction();
+    }
+    addToHistory(`Create ${type}`);
+  });
 };
 
 export const componentList: Component[] = [
