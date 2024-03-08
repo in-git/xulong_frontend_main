@@ -1,28 +1,37 @@
 <template>
-  <div class="router-tabs mt-4">
-    <a-tabs
-      @edit="deleteTab"
-      type="editable-card"
-      hideAdd
-      @change="tabClick"
-      v-model:activeKey="currentTab"
-    >
-      <a-tab-pane
-        :closable="item.closeable"
-        :tab="item.title"
-        v-for="item in routerHistory"
+  <div class="router-tabs flex align-center">
+    <div class="tabs gc-4" ref="tagRef">
+      <div
+        v-for="(item, key) in routerHistory"
         :key="item.name"
-      ></a-tab-pane>
-    </a-tabs>
+        class="tab"
+        :class="{ active: key === 1 }"
+        @click="tabClick(item.name)"
+        @contextmenu="setContextmenu(item)"
+      >
+        <span class="mr-4 text-12">{{ item.name }}</span>
+        <span class="text-12 close" @click="deleteTab(item.name)">
+          <CloseOutlined />
+        </span>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { contextmenuConfig } from '@/components/contextmenu/bus';
 import router from '@/router';
-import type { Key } from 'ant-design-vue/es/_util/type';
-import { createRouterHistory, currentTab, routerHistory } from './tabs';
+import { CloseOutlined } from '@ant-design/icons-vue';
+import { useSortable } from '@vueuse/integrations/useSortable';
+import { createRouterHistory, routerHistory, type RouterHistory } from './tabs';
 
-const tabClick = (item: Key) => {
+const tagRef = ref();
+nextTick(() => {
+  useSortable(tagRef, routerHistory, {
+    animation: 200,
+  });
+});
+const tabClick = (item: string) => {
   routerHistory.value.forEach(e => {
     if (e.name === item) {
       router.push({
@@ -31,8 +40,26 @@ const tabClick = (item: Key) => {
     }
   });
 };
-
-const deleteTab = (item: any) => {
+const setContextmenu = (item: RouterHistory) => {
+  const e = window.event as MouseEvent;
+  e.preventDefault();
+  contextmenuConfig.value = {
+    show: true,
+    left: e.x,
+    top: e.y,
+    target: e.target as HTMLElement,
+    data: [
+      {
+        title: 'Close',
+        icon: markRaw(CloseOutlined),
+        action() {
+          console.log('====');
+        },
+      },
+    ],
+  };
+};
+const deleteTab = (item: string) => {
   routerHistory.value = routerHistory.value.filter(e => e.name !== item);
   const lastIndex = routerHistory.value.length - 1;
   if (lastIndex === 1 || !routerHistory.value[lastIndex]) return;
@@ -41,9 +68,5 @@ const deleteTab = (item: any) => {
 </script>
 
 <style lang="scss" scoped>
-.router-tabs {
-  background: #f8f8f8;
-  width: 100%;
-  overflow-x: auto;
-}
+@import './style';
 </style>

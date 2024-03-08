@@ -66,6 +66,7 @@ declare module 'vue' {
     AUploadDragger: typeof import('ant-design-vue/es')['UploadDragger']
     CheckOutlined: typeof import('@ant-design/icons-vue')['CheckOutlined']
     CloseOutlined: typeof import('@ant-design/icons-vue')['CloseOutlined']
+    Contextmenu: typeof import('./components/contextmenu/Contextmenu.vue')['default']
     DeleteFilled: typeof import('@ant-design/icons-vue')['DeleteFilled']
     DesktopOutlined: typeof import('@ant-design/icons-vue')['DesktopOutlined']
     DownloadOutlined: typeof import('@ant-design/icons-vue')['DownloadOutlined']

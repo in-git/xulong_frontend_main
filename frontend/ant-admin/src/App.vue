@@ -29,6 +29,7 @@
         <component :data="item.data" :is="item.component"></component>
       </Draggable>
     </div>
+    <Contextmenu />
   </ConfigProvider>
 </template>
 
@@ -38,6 +39,7 @@ import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import en_US from 'ant-design-vue/es/locale/en_US';
 import axios from 'axios';
+import Contextmenu from './components/contextmenu/Contextmenu.vue';
 import { langOptions } from './data/options/lang';
 import { useLangStore } from './store/lang/lang';
 import { pageStore } from './store/page/utils';
