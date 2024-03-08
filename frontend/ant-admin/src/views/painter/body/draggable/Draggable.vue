@@ -51,5 +51,18 @@ const onStageActivated = (item: DraggableProps) => {
 </script>
 
 <style lang="scss" scoped>
-@import './style';
+.stage-active {
+  outline: 1px solid var(--pink) !important;
+}
+
+.disabled {
+  background: #e0e0e0a8;
+  border: 1px solid transparent;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  left: 0;
+}
 </style>

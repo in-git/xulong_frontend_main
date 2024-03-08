@@ -77,7 +77,7 @@ export const shapeMap: ShapeMap = {
   },
   async qrcode() {
     const query: QrcodeParams = {
-      text: 'ESL',
+      text: 'ESL_SYSTEM',
       size: 80,
       bgcolor: COLOR.WHITE,
       textColor: COLOR.BLACK,
@@ -90,6 +90,7 @@ export const shapeMap: ShapeMap = {
         w: 80,
         h: 80,
         src: data.data,
+        ...query,
       }),
     );
   },
@@ -113,7 +114,7 @@ export const shapeMap: ShapeMap = {
     let query: BarcodeParams = {
       bgcolor: 'white',
       showText: false,
-      text: 'ESL_SYSTEM',
+      text: '1000',
       textColor: 'black',
       margin: 0,
       h: 40,

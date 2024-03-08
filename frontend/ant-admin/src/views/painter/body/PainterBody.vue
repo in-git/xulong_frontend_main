@@ -29,7 +29,7 @@ import Selection from '@/components/selection/Selection.vue';
 import VueDraggable from 'draggable-resizable-vue3';
 import { nanoid } from 'nanoid';
 import type { CSSProperties } from 'vue';
-import { currentStage } from '../data/components';
+import { currentComponent, currentStage } from '../data/components';
 import { stageConfig } from '../data/stage';
 import { movePainter, toCenter } from './data';
 import DraggableVue from './draggable/Draggable.vue';
@@ -108,7 +108,7 @@ const selectedEnd = (data: string[]) => {
     com.x -= groupConfig.value.x;
     com.y -= groupConfig.value.y;
   });
-  console.log(groupConfig.value);
+  currentComponent.value = undefined;
 };
 const containerStyle = computed((): CSSProperties => {
   return {

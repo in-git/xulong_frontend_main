@@ -3,6 +3,7 @@ import { defineStore } from 'pinia';
 interface Painter {
   handleType: 'handles' | 'borders';
   handleSize: number;
+  dashed: boolean;
   additionalFields: AdditionalField[];
 }
 const usePainterStore = defineStore('painter', {
@@ -10,6 +11,7 @@ const usePainterStore = defineStore('painter', {
     handleType: 'borders',
     handleSize: 14,
     additionalFields: [],
+    dashed: true,
   }),
   persist: true,
 });

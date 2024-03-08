@@ -3,14 +3,18 @@
     <a-card title="Qrcode config">
       <a-flex justify="space-between">
         <div>Text</div>
-        <a-input v-model:value="currentComponent.text" style="width: 120px" />
+        <a-input
+          v-model:value="currentComponent.text"
+          style="width: 120px"
+          :disabled="currentComponent.type === 'd-qrcode'"
+        />
       </a-flex>
-      <a-divider class="my-8" />
+      <a-divider class="my-12" />
       <a-flex justify="space-between">
         <div>Background</div>
         <ColorPicker @change="getBarcode" v-model="currentComponent.backgroundColor" />
       </a-flex>
-      <a-divider class="my-8" />
+      <a-divider class="my-12" />
       <a-flex justify="space-between">
         <div>Line color</div>
         <ColorPicker @change="getBarcode" v-model="currentComponent.textColor" />

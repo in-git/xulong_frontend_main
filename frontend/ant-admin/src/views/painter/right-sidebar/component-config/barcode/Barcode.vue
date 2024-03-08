@@ -7,6 +7,7 @@
           @change="resetImage"
           v-model:value.lazy="currentComponent.text"
           style="width: 120px"
+          :disabled="currentComponent.type === 'd-barcode'"
         />
       </a-flex>
       <a-divider class="my-8" />
@@ -41,7 +42,7 @@ const resetImage = async () => {
   if (!currentComponent.value || currentComponent.value.type === 'd-barcode') return;
   const { data } = await previewBarCode({
     bgcolor: currentComponent.value.backgroundColor,
-    text: currentComponent.value.text,
+    text: currentComponent.value.text || 1000,
     textColor: currentComponent.value.textColor,
     margin: 0,
     showText: false,

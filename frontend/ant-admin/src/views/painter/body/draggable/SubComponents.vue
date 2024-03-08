@@ -24,7 +24,7 @@
       @dragstop="dragstop(v)"
       @resizestop="resizestop(v)"
       :lockAspectRatio="v.lockAspectRatio"
-      :class="['vdr']"
+      :class="['vdr', painterStore.$state.dashed ? 'dashed' : 'no-border']"
       @deactivated="onComponentDeactivated(v)"
     >
       <div
@@ -55,13 +55,13 @@
       <!-- Rect -->
       <div
         v-if="v.type === 'rect'"
-        class="w-100 h-100 rect"
+        class="w-100 h-100"
         :style="{
           background: v.backgroundColor,
           outlineColor: v.borderColor,
         }"
       ></div>
-      <div v-else-if="v.type === 'qrcode'" class="h-100">
+      <div v-else-if="v.type === 'qrcode'" class="h-100 w-100">
         <template v-if="v.src">
           <img :src="v.src" class="w-100 h-100" />
         </template>
@@ -208,5 +208,15 @@ textarea {
 }
 .has-border {
   outline: 1px solid #000;
+}
+.active {
+  // background: #00a7fb18 !important;
+  outline: 1px solid #00a7fbcc !important;
+}
+.dashed {
+  border: 1px dashed #999 !important;
+}
+.no-border {
+  border: 1px solid !important;
 }
 </style>

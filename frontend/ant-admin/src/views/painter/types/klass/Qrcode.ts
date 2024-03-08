@@ -23,18 +23,18 @@ export class Qrcode extends Shape {
   /* 错误等级 */
   errorCorrectionLevel: string;
 
-  constructor(config: Partial<DraggableProps>) {
+  constructor(config: Partial<DraggableProps | Qrcode>) {
     super(config);
-    this.text = '1010';
-    this.size = 40;
-    this.margin = 0;
+
+    this.size = config.size;
+    this.margin = config.margin;
     this.errorCorrectionLevel = 'H';
     this.icon = '';
-    this.w = this.size;
-    this.h = this.size;
+    this.w = config.size;
+    this.h = config.size;
     this.type = 'qrcode';
     this.lockAspectRatio = true;
-    this.handles = ['tr', 'tl', 'bl', 'br'];
+    this.text = config.text;
     this.src = config.src;
     this.minWidth = 40;
   }
