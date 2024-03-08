@@ -23,23 +23,3 @@
 .component-item {
 	border: 1px dashed #ddd;
 }
-textarea {
-	resize: none;
-	border: none;
-	padding: 0;
-	&::-webkit-scrollbar {
-		width: 2px;
-	}
-}
-.component-status {
-	width: 100%;
-	height: 100%;
-	position: absolute;
-	left: 0;
-	top: 0;
-	pointer-events: none;
-	background-color: transparent;
-}
-.has-border {
-	outline: 1px solid #000;
-}

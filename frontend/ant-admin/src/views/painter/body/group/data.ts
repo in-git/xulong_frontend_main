@@ -1,3 +1,4 @@
+import { currentStage } from '../../data/components';
 import type { DraggableProps } from '../../types/types';
 
 export interface DraggableGroup {
@@ -6,10 +7,11 @@ export interface DraggableGroup {
   w: number;
   h: number;
   scale: number;
+  id: string;
   allowSelection: boolean;
   selectedComponents: DraggableProps[];
 }
-export const groupConfig = ref<DraggableGroup>({
+const groupObject = {
   x: 0,
   y: 0,
   w: 0,
@@ -17,4 +19,35 @@ export const groupConfig = ref<DraggableGroup>({
   allowSelection: false,
   selectedComponents: [],
   scale: 1,
+  id: '',
+};
+export const groupConfig = ref<DraggableGroup>({
+  ...groupObject,
 });
+
+export const removeChildrenFromGroup = () => {
+  if (groupConfig.value.selectedComponents.length === 0) {
+    return;
+  }
+
+  groupConfig.value.selectedComponents.forEach(component => {
+    component.draggable = true;
+    component.resizable = true;
+    component.x += groupConfig.value.x;
+    component.y += groupConfig.value.y;
+    currentStage.value.components?.push({
+      ...component,
+    });
+  });
+
+  groupConfig.value = {
+    x: 0,
+    y: 0,
+    w: 0,
+    h: 0,
+    allowSelection: false,
+    selectedComponents: [],
+    scale: 1,
+    id: '',
+  };
+};

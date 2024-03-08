@@ -5,6 +5,7 @@
       class="p-8"
       :bordered="false"
       :body-style="{ height: '600px', overflowY: 'auto' }"
+      :loading="loading"
     >
       <a-row :gutter="8">
         <a-col
@@ -15,10 +16,7 @@
           :title="item.description"
           @click="selectResolution(item)"
         >
-          <a-card
-            :loading="loading"
-            :class="{ active: stageConfig.resolutionId === item.resolutionId }"
-          >
+          <a-card :class="{ active: stageConfig.resolutionId === item.resolutionId }">
             <a-descriptions :title="item.description" :column="1">
               <a-descriptions-item label="Width">{{ item.width }}</a-descriptions-item>
               <a-descriptions-item label="Height">{{ item.height }}</a-descriptions-item>

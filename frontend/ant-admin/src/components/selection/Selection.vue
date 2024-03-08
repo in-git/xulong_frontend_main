@@ -13,7 +13,6 @@
 
 <script setup lang="ts">
 import { intersect } from '@/utils/data/math';
-import { currentComponent } from '@/views/painter/data/components';
 import { computed, nextTick, onMounted, onUnmounted, ref, type CSSProperties } from 'vue';
 
 type Selection = {
@@ -37,7 +36,7 @@ const selectionConfig = ref<Selection>({
   allow: true,
 });
 
-defineProps<{
+const props = defineProps<{
   disable: boolean;
 }>();
 const clear = () => {
@@ -48,6 +47,7 @@ const clear = () => {
 };
 
 const onmousedown = (event: MouseEvent) => {
+  if (props.disable) return;
   const startX = event.x;
   const startY = event.y;
   const targetDom = event.target as HTMLElement;
@@ -57,10 +57,11 @@ const onmousedown = (event: MouseEvent) => {
   if (!targetDom.hasAttribute('data-selection')) {
     selectedKey.value.clear();
   }
-  emit('start');
+
   if (!targetDom.hasAttribute('data-selection-area')) {
     return;
   }
+  emit('start');
   selectionConfig.value.show = true;
   const onmousemove = (e: MouseEvent) => {
     const width = e.x - startX;
@@ -68,7 +69,7 @@ const onmousedown = (event: MouseEvent) => {
     const targets = document.querySelectorAll('[data-selection]');
 
     if (targets.length === 0) {
-      currentComponent.value = undefined;
+      return;
     }
 
     nextTick(() => {
