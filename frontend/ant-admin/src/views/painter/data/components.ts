@@ -52,7 +52,7 @@ export const currentStage = ref<DraggableProps>({
   disabled: false,
   gridColor: '',
   components: [],
-  backgroundColor: '',
+  backgroundColor: COLOR.WHITE,
 });
 
 export const getZIndex = () => {

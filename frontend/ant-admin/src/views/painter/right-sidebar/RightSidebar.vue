@@ -13,6 +13,12 @@
         </template>
         <ComponentConfig />
       </a-tab-pane>
+      <a-tab-pane key="group">
+        <template #tab>
+          <span class="text-12">Group</span>
+        </template>
+        <GroupVue />
+      </a-tab-pane>
     </a-tabs>
   </div>
 </template>
@@ -21,6 +27,8 @@
 import ComponentConfig from './component-config/ComponentConfig.vue';
 import { panel } from './data';
 import StageConfig from './stage-config/StageConfig.vue';
+
+import GroupVue from './group/Group.vue';
 </script>
 
 <style lang="scss" scoped>

@@ -87,6 +87,7 @@ const onmousedown = (event: MouseEvent) => {
         }
       });
     });
+
     selectionConfig.value.left = width < 0 ? startX + width : startX;
     selectionConfig.value.top = height < 0 ? startY + height : startY;
     selectionConfig.value.width = Math.abs(width);
@@ -96,9 +97,13 @@ const onmousedown = (event: MouseEvent) => {
   const onmouseup = () => {
     document.removeEventListener('mousemove', onmousemove);
     document.removeEventListener('mouseup', onmouseup);
+
     selectionConfig.value.show = false;
     selectionConfig.value.width = 0;
     selectionConfig.value.height = 0;
+    selectionConfig.value.left = 0;
+    selectionConfig.value.top = 0;
+
     emit('update:selectedKeys', Array.from(selectedKey.value));
     emit('end', Array.from(selectedKey.value));
   };

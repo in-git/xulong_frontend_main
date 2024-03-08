@@ -12,7 +12,8 @@
       :resizable="false"
       class="group-border"
     >
-      <SubComponents :children="data.selectedComponents" :id="id" />
+      <div class="mask" @mousedown="mousedown"></div>
+      <SubComponents :children="data.selectedComponents" :parentId="id" />
     </VueDraggable>
   </div>
 </template>
@@ -20,15 +21,18 @@
 <script setup lang="ts">
 import VueDraggable from 'draggable-resizable-vue3';
 import { stageConfig } from '../../data/stage';
+import { panel } from '../../right-sidebar/data';
 import SubComponents from '../draggable/SubComponents.vue';
 import type { DraggableGroup } from './data';
 
-const props = defineProps<{
+defineProps<{
   data: DraggableGroup;
   id: string;
 }>();
 
-console.log(props.id);
+const mousedown = () => {
+  panel.value = 'group';
+};
 </script>
 
 <style lang="scss" scoped>
@@ -36,6 +40,14 @@ console.log(props.id);
   .group-border {
     outline: 1px solid var(--primary);
     border: none;
+  }
+  .mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
   }
 }
 </style>

@@ -21,7 +21,7 @@
       }"
     >
       <div class="disabled" v-if="!item.active"></div>
-      <SubComponents :children="item.components || []" :id="item.id" />
+      <SubComponents :children="item.components || []" :parentId="item.id" />
       <GroupVue :data="groupConfig" :id="item.id" />
       <!--  -->
     </VueDraggable>
@@ -46,7 +46,7 @@ const onStageActivated = (item: DraggableProps) => {
   item.active = true;
 
   currentStage.value = item;
-  panel.value = 'stage';
+  // panel.value = 'stage';
 };
 </script>
 

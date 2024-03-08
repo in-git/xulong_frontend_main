@@ -2,7 +2,13 @@
   <div class="flex-1 painter-body">
     <ToolbarVue @to-center="center"></ToolbarVue>
     <div @wheel="onWheel" class="draggable-container" @mousedown="movePainter">
-      <div class="parent" :style="containerStyle" data-selection-area ref="containerRef">
+      <div
+        class="parent"
+        @mousedown.self="panel = 'stage'"
+        :style="containerStyle"
+        data-selection-area
+        ref="containerRef"
+      >
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
@@ -31,6 +37,7 @@ import { nanoid } from 'nanoid';
 import type { CSSProperties } from 'vue';
 import { currentComponent, currentStage } from '../data/components';
 import { stageConfig } from '../data/stage';
+import { panel } from '../right-sidebar/data';
 import { movePainter, toCenter } from './data';
 import DraggableVue from './draggable/Draggable.vue';
 import { groupConfig, removeChildrenFromGroup } from './group/data';
@@ -61,7 +68,6 @@ const onWheel = (e: WheelEvent) => {
 };
 
 const selectedEnd = (data: string[]) => {
-  console.log('end');
   if (data.length === 0) return;
   if (currentStage.value.components) {
     currentStage.value.components = currentStage.value.components.filter(component => {
@@ -109,6 +115,7 @@ const selectedEnd = (data: string[]) => {
     com.y -= groupConfig.value.y;
   });
   currentComponent.value = undefined;
+  panel.value = 'group';
 };
 const containerStyle = computed((): CSSProperties => {
   return {

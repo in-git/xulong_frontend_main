@@ -61,10 +61,11 @@
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
         <div>Text Position</div>
-        <Grid
+        <GridVue
+          :options="textPositionOptions"
           @change="addToHistory('Change text config')"
           v-model="currentComponent.textPosition"
-        ></Grid>
+        ></GridVue>
       </a-flex>
       <a-divider class="my-16"></a-divider>
       <a-flex justify="space-between">
@@ -76,15 +77,13 @@
 </template>
 
 <script setup lang="ts">
+import GridVue from '@/components/grid/Grid.vue';
 import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentComponent } from '@/views/painter/data/components';
 import { addToHistory } from '@/views/painter/data/redo';
-import Grid from './Grid.vue';
 import StyleVue from './Style.vue';
-
+import { textPositionOptions } from './data';
 const inputMode = ref(false);
-
-const method = () => {};
 </script>
 
 <style lang="scss" scoped>

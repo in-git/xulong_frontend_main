@@ -10,7 +10,7 @@
       v-model:z="v.z"
       :minWidth="v.minWidth"
       :minHeight="v.minHeight"
-      :parent="`#${props.id}`"
+      :parent="`#${parentId}`"
       :scale="stageConfig.scale"
       :handles-type="painterStore.$state.handleType"
       :handles-size="painterStore.$state.handleSize"
@@ -162,7 +162,7 @@ const resizing = (x: number, y: number, w: number, h: number) => {
 };
 const props = defineProps<{
   children: DraggableProps[];
-  id?: string;
+  parentId: string;
 }>();
 
 const onComponentActivated = (item: DraggableProps) => {

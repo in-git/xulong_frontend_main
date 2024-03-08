@@ -60,7 +60,7 @@ export interface DraggableProps {
   /* 是否允许调整大小 */
   resizable: boolean;
   /* 是否允许拖出框外 */
-  parent: boolean;
+  parentId: string;
   /* 控制手柄 */
   handles: Array<HandlesType>;
   handlesType: 'borders' | 'custom' | 'handles ';
@@ -68,7 +68,7 @@ export interface DraggableProps {
   gridColor: string;
   hasBorder: boolean;
   /* 背景颜色 */
-  backgroundColor: COLOR;
+  backgroundColor?: COLOR;
   /* 隐藏图形 */
   show: boolean;
   /* 锁定图形，禁止任何操作 */
@@ -80,7 +80,7 @@ export interface DraggableProps {
   [key: string]: any;
 }
 
-export interface Stage extends Partial<DraggableProps> {
+export interface Stage extends DraggableProps {
   /* 设备颜色 */
   deviceColor: DEVICE_COLOR;
   /* 模板名 */

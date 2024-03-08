@@ -1,1 +1,1 @@
-export const panel = ref<'component' | 'stage'>('stage');
+export const panel = ref<'component' | 'stage' | 'group'>('stage');
