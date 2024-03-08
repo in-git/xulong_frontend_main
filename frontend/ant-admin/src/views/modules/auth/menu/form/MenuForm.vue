@@ -47,14 +47,7 @@
                     </div>
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
-                <a-form-item label="Auth" required name="perms">
-                  <div class="flex justify-right">
-                    <div style="width: 200px" class="flex justify-right">
-                      <a-input v-model:value="menuForm.perms" :options="isOption" />
-                    </div>
-                  </div>
-                </a-form-item>
+
                 <a-divider></a-divider>
                 <a-form-item label="Icon" required>
                   <div class="flex justify-right">
@@ -71,6 +64,14 @@
                         ></IconSelector>
                       </template>
                     </a-popover>
+                  </div>
+                </a-form-item>
+                <a-divider></a-divider>
+                <a-form-item label="Auth" name="perms">
+                  <div class="flex justify-right">
+                    <div style="width: 200px" class="flex justify-right">
+                      <a-input v-model:value="menuForm.perms" :options="isOption" />
+                    </div>
                   </div>
                 </a-form-item>
                 <a-divider></a-divider>

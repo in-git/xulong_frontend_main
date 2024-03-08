@@ -13,10 +13,15 @@ export const productQuery = ref<IQuery>({
   //   orderByColumn: 'tag_code',
   pageSize: 20,
 });
+
 export const productData = ref<Product[]>([]);
+
 export const productKeys = ref<Key[]>([]);
+
 export const loadProductData = async () => {
+  tableLoading.value = true;
   const { data } = await listGoods();
+
   productData.value = data.rows;
   tableLoading.value = false;
   productQuery.value.total = data.total;

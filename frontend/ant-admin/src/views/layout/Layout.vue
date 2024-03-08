@@ -61,7 +61,7 @@ import { AppstoreOutlined } from '@ant-design/icons-vue';
 import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
 import { ref } from 'vue';
 import LayoutHeader from './header/LayoutHeader.vue';
-import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
+import { getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
 import MenuVue from './menus/Menu.vue';
 import TabsVue from './tabs/Tabs.vue';
 import { createRouterHistory, routerHistory } from './tabs/tabs';
@@ -76,6 +76,7 @@ const selectedKeys = ref<string[]>([]);
 const select = (data: SelectInfo) => {
   const name = data.key.toString();
   const { title } = data.item;
+  console.log('====');
 
   if (router.hasRoute(name)) {
     router.push({
@@ -167,7 +168,7 @@ watch(
     };
     findSubMenus(authStore.$state.menus, component);
     if (target) {
-      menuList.value = convert(target);
+      // menuList.value = convert(target);
       console.log(menuList.value);
     } else {
       return;

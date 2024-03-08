@@ -22,12 +22,19 @@
         selectedRowKeys: productKeys,
         onChange,
       }"
-      rowKey="any"
-    ></a-table>
+      rowKey="goodsId"
+    >
+      <template #bodyCell="{ record, column }">
+        <template v-if="column.key === 'imgSrc'">
+          <a-image :src="record.imgSrc"></a-image>
+        </template>
+      </template>
+    </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { Product } from '@/api/modules/data/product/types';
 import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
@@ -57,7 +64,7 @@ const columns =
 const pageChange = (
   pagination: TablePaginationConfig,
   filters: Record<string, FilterValue>,
-  sorter: SorterResult<any> | SorterResult<any>[],
+  sorter: SorterResult<Product> | SorterResult<Product>[],
 ) => {
   productQuery.value.pageNum = pagination.current;
   productQuery.value.pageSize = pagination.pageSize;
