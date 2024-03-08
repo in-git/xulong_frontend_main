@@ -15,8 +15,9 @@
           <Icon tips="Copy component" @on-click="copy">
             <CopyOutlined />
           </Icon>
+          <a-divider type="vertical"></a-divider>
         </template>
-        <a-divider type="vertical"></a-divider>
+
         <History />
         <template v-for="(item, key) in functions" :key="key">
           <a-tooltip :title="item.tip">
@@ -25,7 +26,6 @@
             </div>
           </a-tooltip>
         </template>
-
         <a-divider type="vertical"></a-divider>
         <!--  -->
         <a-dropdown>
@@ -47,6 +47,8 @@
             </a-menu>
           </template>
         </a-dropdown>
+        <a-divider type="vertical"></a-divider>
+        <PreviewVue />
       </div>
     </div>
   </a-card>
@@ -65,6 +67,7 @@ import { nanoid } from 'nanoid';
 import { deleteShape } from '../../data/actions';
 import { copied, currentComponent, currentStage, getZIndex } from '../../data/components';
 import { stageConfig } from '../../data/stage';
+import PreviewVue from '../preview/Preview.vue';
 import History from './History.vue';
 import { functions, viewOptions } from './data';
 

@@ -14,6 +14,7 @@ interface Component {
   type: ShapeType;
   image: string;
 }
+
 export const createDynamicText = (text: string) => {
   currentStage.value.components?.push(
     new DText({
@@ -21,6 +22,7 @@ export const createDynamicText = (text: string) => {
     }),
   );
 };
+
 export const createShape = (type: ShapeType) => {
   const createFunction = shapeMap[type];
   if (createFunction) {

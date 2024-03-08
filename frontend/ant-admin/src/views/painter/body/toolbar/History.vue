@@ -17,6 +17,7 @@
               :class="{ active: key === pointer }"
               @click="selectLog(key)"
               class="flex justify-between align-center"
+              ref="logRef"
             >
               <div>
                 <a-tag>{{ key }}</a-tag>
@@ -55,6 +56,8 @@ import { screenList } from '../../data/components';
 import { clear, logs, pointer, recover, unRedo, undo } from '../../data/redo';
 
 const historyRef = ref<null | HTMLElement>();
+
+const logRef = ref<HTMLElement[] | null>();
 const visible = ref(false);
 const selectLog = (index: number) => {
   const data = recover(index);
@@ -64,9 +67,15 @@ const selectLog = (index: number) => {
 };
 watch([visible, pointer], () => {
   nextTick(() => {
-    if (historyRef.value) {
-      historyRef.value.scrollTo({
-        top: historyRef.value.scrollHeight,
+    // if (historyRef.value) {
+    //   historyRef.value.scrollTo({
+    //     top: historyRef.value.scrollHeight,
+    //   });
+    // }
+    if (logRef.value) {
+      const el = logRef.value[pointer.value];
+      el.scrollIntoView({
+        behavior: 'smooth',
       });
     }
   });

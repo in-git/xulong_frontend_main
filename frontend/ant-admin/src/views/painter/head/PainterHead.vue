@@ -16,6 +16,7 @@
         v-focus
         type="text"
         v-model="stageConfig.name"
+        v-input-select
         v-else
       />
     </div>

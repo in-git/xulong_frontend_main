@@ -40,7 +40,7 @@ export interface DraggableProps {
   y: number;
   z: number;
   /* 控制水平|垂直移动 */
-  axis: 'x' | 'y' | 'both';
+  axis: 'both' | 'x' | 'y';
   /* 步进，[x,y]轴 */
   grid: [number, number];
   /* 禁止用户选择里面的内容 */
@@ -67,7 +67,8 @@ export interface DraggableProps {
   showGrid: boolean;
   gridColor: string;
   hasBorder: boolean;
-
+  /* 背景颜色 */
+  backgroundColor: COLOR;
   /* 隐藏图形 */
   show: boolean;
   /* 锁定图形，禁止任何操作 */
@@ -79,17 +80,7 @@ export interface DraggableProps {
   [key: string]: any;
 }
 
-export interface Stage {
-  /* 价签的宽度 */
-  w: number;
-  /* 价签的高度 */
-  h: number;
-  /* 模板ID,由外部传入 */
-  id: string;
-  /* 背景颜色 */
-  backgroundColor: COLOR;
-  /* 放大倍数 */
-  scale: number;
+export interface Stage extends Partial<DraggableProps> {
   /* 设备颜色 */
   deviceColor: DEVICE_COLOR;
   /* 模板名 */
@@ -101,22 +92,9 @@ export interface Stage {
   /* 商品ID */
   goodsId: string;
   /* 屏幕类型 */
-  type: 0 | 1;
+  screenType: 0 | 1;
   /* 版本号 */
   version: string;
-  /*
-    0:不分屏
-    1:左右分屏
-    2:上下分屏
-  */
-  split: '0' | '1' | '2';
-  /* 子模板 */
-  subs: Stage[];
-  /* 组件列表 */
-  components: HandlesType[];
-  /* 别名 */
-  alias?: 'a' | 'b';
-  x: number;
-  y: number;
+  /* Disable  screen */
   disable: boolean;
 }

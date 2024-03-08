@@ -1,12 +1,12 @@
 <template>
-  <a-tooltip :title="tips" :placement="placement">
-    <div class="relative">
+  <div class="relative">
+    <a-tooltip :title="tips" :placement="placement">
       <div class="component-icon" @click="emit('onClick')">
         <slot></slot>
       </div>
-      <slot name="dropdown"></slot>
-    </div>
-  </a-tooltip>
+    </a-tooltip>
+    <slot name="dropdown"></slot>
+  </div>
 </template>
 
 <script setup lang="ts">

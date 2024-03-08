@@ -50,13 +50,13 @@
 
           <a-divider class="my-12" />
           <a-flex justify="space-between">
-            <div>Handles type</div>
+            <div>Handles size</div>
             <a-slider
               style="width: 120px"
               :options="handlesTypeOptions"
               v-model:value="store.$state.handleSize"
               :max="20"
-              :min="8"
+              :min="1"
             ></a-slider>
           </a-flex>
 
