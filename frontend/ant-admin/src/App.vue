@@ -41,7 +41,6 @@ import axios from 'axios';
 import { langOptions } from './data/options/lang';
 import { useLangStore } from './store/lang/lang';
 import { pageStore } from './store/page/utils';
-
 const langStore = useLangStore();
 const page = pageStore();
 const theme = computed(() => {

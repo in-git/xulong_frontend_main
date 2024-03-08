@@ -4,8 +4,8 @@ import { stageConfig } from '../data/stage';
 export const painterConfig = ref({
   allowDrag: false,
 });
-
-export const dragPainter = (de: MouseEvent) => {
+/* mo */
+export const movePainter = (de: MouseEvent) => {
   if (painterConfig.value.allowDrag) {
     const domRect = {
       x: 0,

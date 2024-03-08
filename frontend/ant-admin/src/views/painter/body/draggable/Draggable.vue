@@ -22,6 +22,7 @@
     >
       <div class="disabled" v-if="!item.active"></div>
       <VueDraggable
+        :data-selection="v.id"
         v-for="(v, k) in item.components"
         v-model:w="v.w"
         v-model:h="v.h"
@@ -147,6 +148,8 @@
           <div class="text-10">Qrcode</div>
         </div>
       </VueDraggable>
+      <GroupVue :data="groupConfig" />
+      <!--  -->
     </VueDraggable>
   </div>
 </template>
@@ -168,8 +171,10 @@ import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
 import { painterConfig } from '../data';
+import GroupVue from '../group/Group.vue';
 import { editText, getTextStyle } from './data';
 
+import { groupConfig } from '../group/data';
 const dragging = (x: number, y: number) => {
   // currentComponent.value!.x = x;
   // currentComponent.value!.y = y;

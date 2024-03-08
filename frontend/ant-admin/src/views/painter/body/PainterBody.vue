@@ -1,8 +1,8 @@
 <template>
   <div class="flex-1 painter-body">
     <ToolbarVue @to-center="center"></ToolbarVue>
-    <div @wheel="onWheel" class="draggable-container" @mousedown.stop="dragPainter">
-      <div class="parent" :style="containerStyle" ref="containerRef">
+    <div @wheel="onWheel" class="draggable-container" @mousedown="movePainter">
+      <div class="parent" :style="containerStyle" data-selection-area ref="containerRef">
         <VueDraggable
           :key="stageConfig.id"
           v-model:w="stageConfig.w"
@@ -20,17 +20,20 @@
         </VueDraggable>
       </div>
     </div>
+    <Selection :disable="groupConfig.allowSelection" @end="selectedEnd" @start="selectedStart" />
   </div>
 </template>
 
 <script setup lang="ts">
+import Selection from '@/components/selection/Selection.vue';
 import VueDraggable from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
+import { currentStage } from '../data/components';
 import { stageConfig } from '../data/stage';
-import { dragPainter, toCenter } from './data';
+import { movePainter, toCenter } from './data';
 import DraggableVue from './draggable/Draggable.vue';
+import { groupConfig } from './group/data';
 import ToolbarVue from './toolbar/Toolbar.vue';
-
 const containerRef = ref();
 
 onMounted(() => {
@@ -54,6 +57,49 @@ const onWheel = (e: WheelEvent) => {
   }
 };
 
+const selectedStart = () => {};
+const selectedEnd = (data: string[]) => {
+  if (currentStage.value.components) {
+    currentStage.value.components = currentStage.value.components.filter(component => {
+      if (data.includes(component.id)) {
+        groupConfig.value.selectedComponents.push({
+          ...component,
+        });
+        return false;
+      }
+      return component;
+    });
+  }
+  // currentComponent.value = undefined;
+
+  const xArr = groupConfig.value.selectedComponents.reduce<number[]>((acc, element) => {
+    acc.push(element.x);
+    return acc;
+  }, []);
+  const maxRight = groupConfig.value.selectedComponents.reduce<number[]>((arr, item) => {
+    arr.push(item.x + item.w);
+    return arr;
+  }, []);
+  const maxTop = groupConfig.value.selectedComponents.reduce<number[]>((arr, item) => {
+    arr.push(item.y + item.h);
+    return arr;
+  }, []);
+  const yArr = groupConfig.value.selectedComponents.reduce<number[]>((acc, element) => {
+    acc.push(element.y);
+    return acc;
+  }, []);
+
+  const left = Math.min(...xArr);
+
+  const top = Math.min(...yArr);
+
+  groupConfig.value.x = left;
+  groupConfig.value.w = Math.max(...maxRight) - left;
+  groupConfig.value.y = top;
+  groupConfig.value.h = Math.max(...maxTop) - top;
+
+  console.log(groupConfig.value);
+};
 const containerStyle = computed((): CSSProperties => {
   return {
     transform: `scale(${stageConfig.value.scale})`,

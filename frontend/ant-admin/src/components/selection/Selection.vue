@@ -1,74 +1,112 @@
 <template>
-  <div v-if="selectionConfig.show" ref="dom" class="selection" :style="style">
-    <!-- 
+  <div v-if="selectionConfig.show">
+    <div ref="selectionRef" class="selection" :style="style">
+      <!-- 
      使用：
      在父元素添加 data-selection-area 属性
      在子元素添加 data-selection =${id}
   -->
-    <!--  -->
+      <!--  -->
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { intersect } from '@/utils/data/math';
+import { currentComponent } from '@/views/painter/data/components';
 import { computed, nextTick, onMounted, onUnmounted, ref, type CSSProperties } from 'vue';
-import { selectedKey, selectionConfig } from './bus';
 
-const dom = ref();
+type Selection = {
+  left: number;
+  top: number;
+  show: boolean;
+  width: number;
+  height: number;
+  allow: boolean;
+};
+
+const selectionRef = ref<HTMLDivElement>();
+const selectedKey = ref<Set<string>>(new Set());
+const emit = defineEmits(['update:selectedKeys', 'start', 'end']);
+const selectionConfig = ref<Selection>({
+  left: 0,
+  top: 0,
+  show: false,
+  width: 0,
+  height: 0,
+  allow: true,
+});
+
+defineProps<{
+  disable: boolean;
+}>();
 const clear = () => {
-  selectionConfig.value.show = false;
   document.onmouseup = null;
   document.onmousemove = null;
   selectionConfig.value.width = 0;
   selectionConfig.value.height = 0;
 };
-onMounted(() => {
-  document.onmousedown = event => {
-    const startX = event.pageX;
-    const startY = event.pageY;
-    const targetDom = event.target as HTMLElement;
 
-    if (!targetDom.hasAttribute('data-selection')) {
-      selectedKey.value.clear();
-    }
-    if (!targetDom.hasAttribute('data-selection-area')) {
-      return;
-    }
-    const onmousemove = (e: MouseEvent) => {
-      const width = e.pageX - startX;
-      const height = e.pageY - startY;
-      const targets = document.querySelectorAll('[data-selection]');
-      if (targets.length === 0) return;
-      nextTick(() => {
-        const domEl = dom.value as HTMLDivElement;
+const onmousedown = (event: MouseEvent) => {
+  const startX = event.x;
+  const startY = event.y;
+  const targetDom = event.target as HTMLElement;
+  if (!selectionConfig.value.allow) {
+    return;
+  }
+  if (!targetDom.hasAttribute('data-selection')) {
+    selectedKey.value.clear();
+  }
+  emit('start');
+  if (!targetDom.hasAttribute('data-selection-area')) {
+    return;
+  }
+  selectionConfig.value.show = true;
+  const onmousemove = (e: MouseEvent) => {
+    const width = e.x - startX;
+    const height = e.y - startY;
+    const targets = document.querySelectorAll('[data-selection]');
 
-        if (!domEl) return;
-        const r2 = domEl.getBoundingClientRect();
-        Array.from(targets).forEach(element => {
-          const r1 = element.getBoundingClientRect();
-          const targetId = element.getAttribute('data-selection') || '';
-          if (intersect(r1, r2)) {
-            selectedKey.value.add(targetId);
-          } else {
-            selectedKey.value.delete(targetId);
-          }
-        });
+    if (targets.length === 0) {
+      currentComponent.value = undefined;
+    }
+
+    nextTick(() => {
+      const domEl = selectionRef.value;
+
+      if (!domEl) return;
+      const r2 = domEl.getBoundingClientRect();
+      Array.from(targets).forEach(element => {
+        const r1 = element.getBoundingClientRect();
+        const targetId = element.getAttribute('data-selection') || '';
+        if (intersect(r1, r2)) {
+          selectedKey.value.add(targetId);
+        } else {
+          selectedKey.value.delete(targetId);
+        }
       });
-      selectionConfig.value.left = width < 0 ? startX + width : startX;
-      selectionConfig.value.top = height < 0 ? startY + height : startY;
-      selectionConfig.value.width = Math.abs(width);
-      selectionConfig.value.height = Math.abs(height);
-      selectionConfig.value.show = true;
-    };
-
-    const onmouseup = () => {
-      document.removeEventListener('mousemove', onmousemove);
-      document.removeEventListener('mouseup', onmouseup);
-      selectionConfig.value.show = false;
-    };
-    document.addEventListener('mousemove', onmousemove);
-    document.addEventListener('mouseup', onmouseup);
+    });
+    selectionConfig.value.left = width < 0 ? startX + width : startX;
+    selectionConfig.value.top = height < 0 ? startY + height : startY;
+    selectionConfig.value.width = Math.abs(width);
+    selectionConfig.value.height = Math.abs(height);
   };
+
+  const onmouseup = () => {
+    document.removeEventListener('mousemove', onmousemove);
+    document.removeEventListener('mouseup', onmouseup);
+    selectionConfig.value.show = false;
+    selectionConfig.value.width = 0;
+    selectionConfig.value.height = 0;
+    emit('update:selectedKeys', Array.from(selectedKey.value));
+    emit('end', Array.from(selectedKey.value));
+  };
+  document.addEventListener('mousemove', onmousemove);
+  document.addEventListener('mouseup', onmouseup);
+};
+
+onMounted(() => {
+  document.addEventListener('mousedown', onmousedown);
 });
 
 onUnmounted(() => {
@@ -87,8 +125,8 @@ const style = computed((): CSSProperties => {
 <style lang="scss" scoped>
 .selection {
   position: fixed;
-  z-index: 100;
-  background-color: #81b3f565;
-  border: 1px solid var(--blue);
+  z-index: 1000;
+  background-color: #ddeafc65;
+  border: 1px solid var(--primary);
 }
 </style>

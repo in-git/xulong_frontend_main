@@ -1,5 +1,6 @@
 import { DragOutlined } from '@ant-design/icons-vue';
 import { painterConfig } from '../data';
+import { groupConfig } from '../group/data';
 
 export const functions = [
   {
@@ -7,12 +8,17 @@ export const functions = [
     icon: markRaw(DragOutlined),
     action() {
       painterConfig.value.allowDrag = !painterConfig.value.allowDrag;
+      groupConfig.value.allowSelection = !groupConfig.value.allowSelection;
     },
     active: () => painterConfig.value.allowDrag,
   },
 ];
 
 export const viewOptions = [
+  {
+    value: 0.6,
+    label: '60%',
+  },
   {
     value: 1,
     label: '100%',
