@@ -197,7 +197,6 @@ watch(
 <style scoped lang="scss">
 .logo {
   height: 64px;
-  border: 1px solid #eee;
 }
 
 .layout {

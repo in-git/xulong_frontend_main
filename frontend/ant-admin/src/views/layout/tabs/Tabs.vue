@@ -10,7 +10,7 @@
         @contextmenu="setContextmenu(item)"
       >
         <span class="mr-4 text-12">{{ item.name }}</span>
-        <span class="text-12 close" @click="deleteTab(item.name)">
+        <span class="text-12 close" @click="deleteTab(item.name)" v-show="item.closeable">
           <CloseOutlined />
         </span>
       </div>

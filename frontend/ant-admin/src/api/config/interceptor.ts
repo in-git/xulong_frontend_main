@@ -47,8 +47,11 @@ axios.interceptors.response.use(
     return response;
   },
   error => {
+    console.log();
     if (error.toString().includes('Network Error')) {
       message.warn('Network Error');
+    } else {
+      message.error(error.message);
     }
     return Promise.reject(error);
   },
