@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { logout } from '@/api/config/utils';
+import { logout } from '@/api/utils/system';
 import Icon from '@/components/icon/Icon.vue';
 import { openWin } from '@/data/config/window';
 import { langOptions } from '@/data/options/lang';

@@ -10,9 +10,11 @@ export const login = (account: Account) => {
 export const userProfile = () => {
   return axios.get<Feedback<UserInfo>>('/system/user/profile');
 };
+
 export const updateProfile = (data: Partial<UserProfile>) => {
   return axios.put<Feedback<UserProfile>>('/system/user/profile', data);
 };
+
 // Reset user's password
 export const updatePassword = (oldPassword: string, newPassword: string) => {
   return axios.put<Feedback>('/system/user/profile/updatePwd', {
@@ -21,7 +23,6 @@ export const updatePassword = (oldPassword: string, newPassword: string) => {
   });
 };
 
-/*  */
 export const listUser = (query: IQuery) => {
   return axios.get<ITableResponse<UserProfile>>('/system/user/list', {
     params: query,

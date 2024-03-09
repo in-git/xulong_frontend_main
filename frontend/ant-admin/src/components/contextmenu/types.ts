@@ -9,7 +9,8 @@ export type ContextmenuConfig = {
   left: number;
   top: number;
   show: boolean;
-  data: ContextmenuData[];
+  contextmenu: ContextmenuData[];
   /* 目标节点,右键菜单挂到这个位置 */
   target?: HTMLElement | undefined;
+  data: any;
 };

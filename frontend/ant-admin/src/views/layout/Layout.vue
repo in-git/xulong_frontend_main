@@ -38,7 +38,7 @@
               <RouterView v-slot="{ Component }">
                 <transition name="slide-fade">
                   <KeepAlive>
-                    <component :is="Component"></component>
+                    <component :is="Component" :key="routerKey"></component>
                   </KeepAlive>
                 </transition>
               </RouterView>
@@ -64,7 +64,7 @@ import LayoutHeader from './header/LayoutHeader.vue';
 import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
 import MenuVue from './menus/Menu.vue';
 import TabsVue from './tabs/Tabs.vue';
-import { createRouterHistory, routerHistory } from './tabs/tabs';
+import { createRouterHistory, routerHistory, routerKey } from './tabs/tabs';
 
 const authStore = useAuthStore();
 const page = pageStore();

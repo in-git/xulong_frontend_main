@@ -7,5 +7,6 @@ export const contextmenuConfig = ref<ContextmenuConfig>({
   show: false,
   data: [],
   target: undefined,
+  contextmenu: [],
 });
 export const showContextMenu = () => {};

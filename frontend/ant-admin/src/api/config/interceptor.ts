@@ -3,7 +3,7 @@ import { getToken } from '@/store/user/utils';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
-import { logout } from './utils';
+import { logout } from '../utils/system';
 
 if (import.meta.env.VITE_BASEURL) {
   axios.defaults.baseURL = import.meta.env.VITE_BASEURL;

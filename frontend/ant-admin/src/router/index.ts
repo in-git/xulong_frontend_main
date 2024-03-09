@@ -1,4 +1,15 @@
+import { getToken } from '@/store/user/utils';
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
+// 引入进度条插件
+import NProgress from 'nprogress';
+// 引入对应css样式
+import 'nprogress/nprogress.css';
+
+NProgress.configure({
+  easing: 'ease', // 动画方式
+  showSpinner: false, // 是否显示加载ico
+});
+
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
@@ -42,10 +53,19 @@ const router = createRouter({
   routes,
 });
 
-// router.beforeEach(async (to, from, next) => {
-//   const token = getToken();
-//   if (!token) {
-//     next();
-//   }
-// });
+router.beforeEach(async (to, from, next) => {
+  const token = getToken();
+  NProgress.start();
+
+  if (!token) {
+    next();
+    return;
+  } else {
+    console.log('=========');
+    next();
+  }
+});
+router.afterEach(() => {
+  NProgress.done();
+});
 export default router;

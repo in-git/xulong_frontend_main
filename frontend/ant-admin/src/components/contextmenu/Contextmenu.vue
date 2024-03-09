@@ -2,7 +2,7 @@
   <div v-if="contextmenuConfig.show" ref="targetEl" class="contextmenu" :style="style">
     <ul>
       <li
-        v-for="(item, key) in contextmenuConfig.data"
+        v-for="(item, key) in contextmenuConfig.contextmenu"
         :key="key"
         class="flex align-center"
         :class="{ disabled: item.disabled }"
@@ -46,6 +46,7 @@ const style = computed(() => {
 onClickOutside(targetEl, () => {
   contextmenuConfig.value.show = false;
 });
+
 const run = (item: ContextmenuData) => {
   item.action();
   contextmenuConfig.value.show = false;

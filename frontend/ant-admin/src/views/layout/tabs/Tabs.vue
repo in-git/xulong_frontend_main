@@ -5,7 +5,7 @@
         v-for="(item, key) in routerHistory"
         :key="item.name"
         class="tab"
-        :class="{ active: key === 1 }"
+        :class="{ active: item.name === currentTab }"
         @click="tabClick(item.name)"
         @contextmenu="setContextmenu(item)"
       >
@@ -21,9 +21,16 @@
 <script setup lang="ts">
 import { contextmenuConfig } from '@/components/contextmenu/bus';
 import router from '@/router';
-import { CloseOutlined } from '@ant-design/icons-vue';
+import { CloseOutlined, DeleteOutlined, ReloadOutlined } from '@ant-design/icons-vue';
 import { useSortable } from '@vueuse/integrations/useSortable';
-import { createRouterHistory, routerHistory, type RouterHistory } from './tabs';
+import nProgress from 'nprogress';
+import {
+  createRouterHistory,
+  currentTab,
+  routerHistory,
+  routerKey,
+  type RouterHistory,
+} from './tabs';
 
 const tagRef = ref();
 nextTick(() => {
@@ -48,15 +55,29 @@ const setContextmenu = (item: RouterHistory) => {
     left: e.x,
     top: e.y,
     target: e.target as HTMLElement,
-    data: [
+    contextmenu: [
       {
         title: 'Close',
         icon: markRaw(CloseOutlined),
+        action() {},
+      },
+      {
+        title: 'Close others',
+        icon: markRaw(DeleteOutlined),
+        action() {},
+      },
+      {
+        title: 'Reload',
+        icon: markRaw(ReloadOutlined),
         action() {
-          console.log('====');
+          nProgress.start();
+          routerKey.value = !routerKey.value;
+          nProgress.done();
+          console.log('load', routerKey.value);
         },
       },
     ],
+    data: item,
   };
 };
 const deleteTab = (item: string) => {
