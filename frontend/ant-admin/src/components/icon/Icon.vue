@@ -38,6 +38,7 @@ withDefaults(
   line-height: initial;
   justify-content: center;
   border-radius: 4px;
+  line-height: v-bind(size);
   cursor: pointer;
   font-size: v-bind(size);
   color: v-bind(color);

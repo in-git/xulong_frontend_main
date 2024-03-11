@@ -37,9 +37,15 @@
               <a-form-item label="Ip" name="loginIp">
                 <a-input v-model:value="userModel.loginIp" disabled></a-input>
               </a-form-item>
-              <div class="text-center form-save">
+              <!-- <div class="text-center form-save">
                 <a-button html-type="submit" type="primary" size="middle">Save</a-button>
-              </div>
+              </div> -->
+              <a-row>
+                <a-col :span="4"></a-col>
+                <a-col :span="12">
+                  <a-button type="primary" htmlType="submit">Save</a-button>
+                </a-col>
+              </a-row>
             </a-flex>
           </a-form>
         </div>
@@ -78,9 +84,12 @@
           </a-form-item>
 
           <a-divider></a-divider>
-          <div class="text-center form-save">
-            <a-button html-type="submit" type="primary" size="middle">Save</a-button>
-          </div>
+          <a-row>
+            <a-col :span="6"></a-col>
+            <a-col :span="12">
+              <a-button type="primary" htmlType="submit">Save</a-button>
+            </a-col>
+          </a-row>
         </a-form>
       </a-tab-pane>
     </a-tabs>

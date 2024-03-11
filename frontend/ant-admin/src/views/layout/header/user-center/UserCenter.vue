@@ -104,16 +104,11 @@ onClickOutside(userCenterRef, () => {
 
 <style lang="scss" scoped>
 .user-center {
-  position: absolute;
   width: 320px;
   height: fit-content;
   background: white;
-  right: 0;
-  top: calc(100% + 12px);
-  box-shadow: 0 6px 16px 0 #0404040f;
+  // box-shadow: 0 6px 16px 0 #0404040f;
   line-height: initial;
-  padding: 12px 16px;
-  z-index: 10;
   border-radius: var(--radius);
   h3 {
     color: #090c14;
@@ -123,5 +118,8 @@ onClickOutside(userCenterRef, () => {
     padding-bottom: 0;
     background: #f3f3f3;
   }
+}
+::v-deep(.ant-card) {
+  box-shadow: none;
 }
 </style>

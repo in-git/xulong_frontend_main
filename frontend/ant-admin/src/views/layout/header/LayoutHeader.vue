@@ -15,17 +15,18 @@
       <Icon color="#1677FF" tips="设置" @click="showPageSetting">
         <SettingFilled />
       </Icon>
-      <Icon>
-        <div class="flex gc-6 text-14" @click="showUserCenter = true">
-          <UserOutlined />
-          <span>{{ userStore.$state.userInfo.userName }}</span>
-          <DownOutlined />
-        </div>
-        <!-- Components -->
-        <template #dropdown>
-          <UserCenter v-if="showUserCenter" @close="showUserCenter = false"></UserCenter>
+      <a-popover trigger="click" placement="bottomLeft" :overlayStyle="{ padding: 0, margin: 0 }">
+        <Icon>
+          <div class="flex gc-6 align-center text-14" @click="showUserCenter = true">
+            <UserOutlined />
+            <span>{{ userStore.$state.userInfo.userName }}</span>
+            <DownOutlined class="text-12" />
+          </div>
+        </Icon>
+        <template #content>
+          <UserCenter @close="showUserCenter = false"></UserCenter>
         </template>
-      </Icon>
+      </a-popover>
     </div>
   </div>
 </template>

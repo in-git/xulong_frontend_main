@@ -1,12 +1,11 @@
 <template>
   <div class="system-form">
-    <h1 class="text-bold text-24 mb-24">
-      Edit
-      <a-tag class="text-16">{{ productFrom.goodsName }}</a-tag>
-    </h1>
+    <a-card class="mb-8">
+      <h1 class="text-bold text-20">Edit Product</h1>
+    </a-card>
     <a-card :body-style="{ minHeight: '500px' }">
       <a-form
-        :label-col="{ span: 3 }"
+        :label-col="{ span: 4 }"
         size="middle"
         :model="productFrom"
         :wrapper-col="{
@@ -35,13 +34,13 @@
           <!-- time -->
           <a-tab-pane key="time" tab="Time">
             <a-form-item label="Promotion begin">
-              <a-time-picker v-model:value="productFrom.promotionBegin" />
+              <a-time-picker class="w-100" v-model:value="productFrom.promotionBegin" />
             </a-form-item>
             <a-form-item label="Promotion end">
-              <a-time-picker v-model:value="productFrom.promotionEnd" />
+              <a-time-picker class="w-100" v-model:value="productFrom.promotionEnd" />
             </a-form-item>
             <a-form-item label="Shelf life">
-              <a-time-picker v-model:value="productFrom.shelfLife" />
+              <a-time-picker class="w-100" v-model:value="productFrom.shelfLife" />
             </a-form-item>
           </a-tab-pane>
           <!-- extra -->
@@ -61,8 +60,8 @@
           </a-tab-pane>
         </a-tabs>
         <a-row>
-          <a-col :span="3"></a-col>
-          <a-col :span="24 - 3">
+          <a-col :span="4"></a-col>
+          <a-col :span="20">
             <SaveVue :mode="!!productFrom.goodsId" />
           </a-col>
         </a-row>
