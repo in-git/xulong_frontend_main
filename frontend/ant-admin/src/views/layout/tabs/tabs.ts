@@ -15,7 +15,9 @@ export const defaultRouterInfo = {
 };
 export const currentTab = ref<string>('welcome');
 export const routerKey = ref<boolean>(false);
+
 export const routerHistory = ref<RouterHistory[]>([defaultRouterInfo]);
+
 export const createRouterHistory = (history: RouterHistory) => {
   const isExist = routerHistory.value.find(e => {
     if (e.name === history.name) {

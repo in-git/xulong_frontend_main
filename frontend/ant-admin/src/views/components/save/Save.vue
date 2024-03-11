@@ -1,5 +1,5 @@
 <template>
-  <div class="form-save mx-24" :class="[position]">
+  <div class="form-save">
     <a-button type="primary" size="middle" htmlType="submit" v-bind="$attrs">
       <template #icon>
         <SaveOutlined />
@@ -14,11 +14,8 @@
 withDefaults(
   defineProps<{
     mode: boolean;
-    position?: 'left' | 'right' | 'center';
   }>(),
-  {
-    position: 'center',
-  },
+  {},
 );
 </script>
 

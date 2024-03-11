@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div class="relative animate__animated animate__zoomIn">
     <a-tooltip :title="tips" :placement="placement">
       <div class="component-icon" @click="emit('onClick')">
         <slot></slot>

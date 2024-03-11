@@ -1,36 +1,52 @@
 <template>
-  <div class="system-form">
-    <a-space class="w-100" direction="vertical">
-      <a-card>
-        <h1 class="text-bold text-24">
-          Edit
-          <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
-        </h1>
-      </a-card>
-      <a-form layout="horizontal" @finish="submit" :model="menuForm">
+  <div class="system-form relative">
+    <a-form
+      layout="horizontal"
+      @finish="submit"
+      :model="menuForm"
+      :label-col="{
+        span: 6,
+      }"
+      :wrapper-col="{
+        span: 16,
+        offset: 2,
+      }"
+    >
+      <a-space class="w-100" direction="vertical">
+        <div class="form-head">
+          <a-card>
+            <a-flex justify="space-between" :align="'center'">
+              <h1 class="text-bold text-24">
+                Edit
+                <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
+              </h1>
+              <SaveVue :mode="!!menuForm.menuId"></SaveVue>
+            </a-flex>
+          </a-card>
+        </div>
+
         <a-row :gutter="12">
-          <a-col :span="24">
+          <a-col :span="16">
             <a-flex vertical :gap="12">
               <a-card title="Edit Menu Info">
                 <a-form-item label="Menu Name" required name="menuName">
-                  <div class="text-right">
-                    <a-input v-model:value="menuForm.menuName" style="width: 200px"></a-input>
+                  <div>
+                    <a-input
+                      placeholder="Please enter menu name"
+                      v-model:value="menuForm.menuName"
+                    ></a-input>
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
+
                 <a-form-item label="Order" required name="orderNum">
                   <div class="text-right">
-                    <a-input-number
-                      v-model:value="menuForm.orderNum"
-                      style="width: 200px"
-                    ></a-input-number>
+                    <a-input-number v-model:value="menuForm.orderNum"></a-input-number>
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
 
                 <a-form-item label="Type" required name="menuType">
                   <div class="flex justify-right">
-                    <div style="width: 200px" class="flex justify-right">
+                    <div>
                       <a-segmented
                         button-style="solid"
                         v-model:value="menuForm.menuType"
@@ -39,16 +55,15 @@
                     </div>
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
+
                 <a-form-item label="Visible" required name="visible">
                   <div class="flex justify-right">
-                    <div style="width: 200px" class="flex justify-right">
+                    <div>
                       <a-radio-group v-model:value="menuForm.visible" :options="isOption" />
                     </div>
                   </div>
                 </a-form-item>
 
-                <a-divider></a-divider>
                 <a-form-item label="Icon" required>
                   <div class="flex justify-right">
                     <a-popover
@@ -56,7 +71,7 @@
                       :overlayInnerStyle="{ padding: 0 }"
                       v-model:open="popover"
                     >
-                      <a-input v-model:value="menuForm.icon" style="width: 200px"></a-input>
+                      <a-input v-model:value="menuForm.icon"></a-input>
                       <template #content>
                         <IconSelector
                           @close="popover = false"
@@ -66,40 +81,41 @@
                     </a-popover>
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
+
                 <a-form-item label="Auth" name="perms">
-                  <div class="flex justify-right">
-                    <div style="width: 200px" class="flex justify-right">
-                      <a-input v-model:value="menuForm.perms" :options="isOption" />
-                    </div>
+                  <div>
+                    <a-input v-model:value="menuForm.perms" :options="isOption" />
                   </div>
                 </a-form-item>
-                <a-divider></a-divider>
+
                 <a-form-item label="Parent" name="parentId" required>
                   <div class="flex justify-right">
-                    <div style="width: 200px" class="flex justify-right">
+                    <div>
                       <a-segmented v-model:value="parentSelector" :options="parentOptions" />
                     </div>
                   </div>
                 </a-form-item>
+                <Transition name="fade">
+                  <div v-if="menuForm.menuType === 'C'">
+                    <a-form-item label="Router Path" required>
+                      <div>
+                        <a-input v-model:value="menuForm.path"></a-input>
+                      </div>
+                    </a-form-item>
+
+                    <a-form-item label="Component" required>
+                      <div>
+                        <a-input v-model:value="menuForm.component"></a-input>
+                      </div>
+                    </a-form-item>
+                  </div>
+                </Transition>
               </a-card>
             </a-flex>
-            <a-card title="Category Config" v-if="menuForm.menuType === 'C'" class="mt-8">
-              <a-form-item label="Router Path" required>
-                <div class="text-right">
-                  <a-input v-model:value="menuForm.path" style="width: 200px"></a-input>
-                </div>
-              </a-form-item>
-              <a-divider></a-divider>
-              <a-form-item label="Component" required>
-                <div class="text-right">
-                  <a-input v-model:value="menuForm.component" style="width: 200px"></a-input>
-                </div>
-              </a-form-item>
-            </a-card>
           </a-col>
-          <a-col :span="24" class="mt-12" v-if="parentSelector === '1'">
-            <a-card>
+
+          <a-col :span="8">
+            <a-card v-if="parentSelector === '1'">
               <template #title>
                 <h4 class="text-999 text-18">Select Parent</h4>
               </template>
@@ -118,11 +134,20 @@
                 ></a-tree>
               </div>
             </a-card>
+            <a-card v-else>
+              <a-result>
+                <template #title>
+                  <div class="text-12">At the top of this menu is the home page</div>
+                </template>
+                <template #icon>
+                  <HomeFilled />
+                </template>
+              </a-result>
+            </a-card>
           </a-col>
         </a-row>
-        <SaveVue :mode="!!menuForm.menuId"></SaveVue>
-      </a-form>
-    </a-space>
+      </a-space>
+    </a-form>
   </div>
 </template>
 
@@ -144,7 +169,6 @@ const treeData = ref();
 const popover = ref(false);
 
 const checkParent = (checked: any) => {
-  console.log(checked);
   menuForm.value.parentId = checked[0] || '0';
 };
 const submit = async () => {
@@ -164,8 +188,6 @@ watch(
   () => {
     treeData.value = buildTree(menuRawData.value);
     selectedKeys.value = [menuForm.value.parentId];
-    console.log(menuForm.value.parentId);
-
     parentSelector.value = menuForm.value.parentId === '0' ? '0' : '1';
   },
   {
@@ -176,15 +198,12 @@ watch(
 </script>
 
 <style lang="scss" scoped>
-::v-deep(.ant-form-item) {
-  margin-bottom: 0;
-}
-::v-deep(.ant-divider-horizontal) {
-  margin: 14px 0;
-}
 .tree-data {
   height: 340px;
   background: white;
   overflow-y: auto;
+}
+.text-orange {
+  color: orange;
 }
 </style>

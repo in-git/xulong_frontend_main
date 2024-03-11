@@ -10,7 +10,6 @@ export const recordData = ref<any>();
 export const recordKeys = ref<Key[]>([]);
 export const loadRecordData = async () => {
   const { data } = await listRecord();
-  console.log(data);
 
   recordData.value = data.rows;
   recordQuery.value.total = data.total;

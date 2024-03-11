@@ -39,6 +39,7 @@ nextTick(() => {
   });
 });
 const tabClick = (item: string) => {
+  currentTab.value = item;
   routerHistory.value.forEach(e => {
     if (e.name === item) {
       router.push({
@@ -46,6 +47,15 @@ const tabClick = (item: string) => {
       });
     }
   });
+};
+
+const deleteTab = (item: string) => {
+  routerHistory.value = routerHistory.value.filter(e => e.name !== item);
+  const lastIndex = routerHistory.value.length - 1;
+  if (lastIndex === -1 || !routerHistory.value[lastIndex]) {
+    return;
+  }
+  createRouterHistory(routerHistory.value[lastIndex]);
 };
 const setContextmenu = (item: RouterHistory) => {
   const e = window.event as MouseEvent;
@@ -59,7 +69,9 @@ const setContextmenu = (item: RouterHistory) => {
       {
         title: 'Close',
         icon: markRaw(CloseOutlined),
-        action() {},
+        action() {
+          deleteTab(contextmenuConfig.value.data.name);
+        },
       },
       {
         title: 'Close others',
@@ -73,18 +85,11 @@ const setContextmenu = (item: RouterHistory) => {
           nProgress.start();
           routerKey.value = !routerKey.value;
           nProgress.done();
-          console.log('load', routerKey.value);
         },
       },
     ],
     data: item,
   };
-};
-const deleteTab = (item: string) => {
-  routerHistory.value = routerHistory.value.filter(e => e.name !== item);
-  const lastIndex = routerHistory.value.length - 1;
-  if (lastIndex === 1 || !routerHistory.value[lastIndex]) return;
-  createRouterHistory(routerHistory.value[lastIndex]);
 };
 </script>
 

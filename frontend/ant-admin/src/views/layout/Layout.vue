@@ -38,7 +38,7 @@
               <RouterView v-slot="{ Component }">
                 <transition name="slide-fade">
                   <KeepAlive>
-                    <component :is="Component" :key="routerKey"></component>
+                    <component :is="Component"></component>
                   </KeepAlive>
                 </transition>
               </RouterView>
@@ -64,7 +64,7 @@ import LayoutHeader from './header/LayoutHeader.vue';
 import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
 import MenuVue from './menus/Menu.vue';
 import TabsVue from './tabs/Tabs.vue';
-import { createRouterHistory, routerHistory, routerKey } from './tabs/tabs';
+import { createRouterHistory, routerHistory } from './tabs/tabs';
 
 const authStore = useAuthStore();
 const page = pageStore();
@@ -159,7 +159,6 @@ onMounted(async () => {
   findSubMenus(authStore.$state.menus, component);
   if (target) {
     menuList.value = convert(target);
-    console.log(menuList.value);
   }
 });
 

@@ -119,7 +119,6 @@ const getStations = async () => {
   if (data.data) {
     stations.value = data.data;
   }
-  console.log(data.data);
 };
 
 onMounted(() => {

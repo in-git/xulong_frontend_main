@@ -32,5 +32,4 @@ export const loadUserData = async () => {
   tableLoading.value = false;
   userData.value = data.rows;
   userQuery.value.total = data.total;
-  console.log(data);
 };

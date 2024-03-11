@@ -20,7 +20,6 @@ export const loadRoleData = async () => {
   roleData.value = data.data;
   roleQuery.value.total = data.data.length;
   tableLoading.value = false;
-  console.log(data);
 };
 export const roleColumns: DefaultColumn = [
   {

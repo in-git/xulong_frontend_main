@@ -85,7 +85,6 @@ const columns =
     return e.default;
   });
 const del = async (id: string) => {
-  console.log(id);
   Modal.confirm({
     title: 'Are you sure?',
     centered: true,

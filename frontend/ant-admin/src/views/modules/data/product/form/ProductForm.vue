@@ -60,7 +60,12 @@
             </a-form-item>
           </a-tab-pane>
         </a-tabs>
-        <SaveVue :mode="!!productFrom.goodsId" />
+        <a-row>
+          <a-col :span="3"></a-col>
+          <a-col :span="24 - 3">
+            <SaveVue :mode="!!productFrom.goodsId" />
+          </a-col>
+        </a-row>
       </a-form>
     </a-card>
   </div>
