@@ -62,7 +62,7 @@
         <a-row>
           <a-col :span="4"></a-col>
           <a-col :span="20">
-            <SaveVue :mode="!!productFrom.goodsId" />
+            <FormSave :mode="productFrom.goodsId" />
           </a-col>
         </a-row>
       </a-form>
@@ -72,7 +72,7 @@
 
 <script setup lang="ts">
 import { isOption } from '@/data/options/system';
-import SaveVue from '@/views/components/save/Save.vue';
+import FormSave from '@/views/components/form-save/FormSave.vue';
 import { productFrom } from './data';
 </script>
 

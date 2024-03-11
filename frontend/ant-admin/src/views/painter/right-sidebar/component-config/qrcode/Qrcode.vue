@@ -34,13 +34,14 @@ import { previewQrCode } from '@/api/utils/image';
 import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentComponent } from '@/views/painter/data/components';
 import { addToHistory } from '@/views/painter/data/redo';
+import { COLOR } from '@/views/painter/types/enum';
 const loading = ref(false);
 const getBarcode = async () => {
   if (!currentComponent.value || currentComponent.value.type === 'd-qrcode') return;
   currentComponent.value.src = '';
   loading.value = true;
   const { data } = await previewQrCode({
-    bgcolor: currentComponent.value.backgroundColor,
+    bgcolor: currentComponent.value.backgroundColor || COLOR.BLACK,
     text: currentComponent.value.text,
     textColor: currentComponent.value.textColor,
     margin: 0,

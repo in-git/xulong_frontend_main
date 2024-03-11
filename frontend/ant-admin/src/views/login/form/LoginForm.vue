@@ -19,6 +19,29 @@
             placeholder="Please input your username"
             allowClear
           />
+          <div class="mt-12">
+            <a-dropdown trigger="click">
+              <a class="ant-dropdown-link" @click.prevent>
+                <HistoryOutlined />
+                History
+                <DownOutlined />
+              </a>
+              <template #overlay>
+                <a-menu v-if="history.accountHistory.length > 0">
+                  <a-menu-item
+                    v-for="item in history.accountHistory"
+                    :key="item.username"
+                    @click="selectAccount(item)"
+                  >
+                    <div class="flex justify-between">
+                      <span>{{ item.username }}</span>
+                    </div>
+                  </a-menu-item>
+                </a-menu>
+                <a-empty v-else></a-empty>
+              </template>
+            </a-dropdown>
+          </div>
         </a-form-item>
 
         <a-form-item
@@ -50,29 +73,6 @@
                   size="small"
                 ></a-select>
               </div>
-            </div>
-            <div class="flex gc-4">
-              <a-dropdown trigger="click">
-                <a class="ant-dropdown-link" @click.prevent>
-                  <HistoryOutlined />
-                  History
-                  <DownOutlined />
-                </a>
-                <template #overlay>
-                  <a-menu v-if="history.accountHistory.length > 0">
-                    <a-menu-item
-                      v-for="item in history.accountHistory"
-                      :key="item.username"
-                      @click="selectAccount(item)"
-                    >
-                      <div class="flex justify-between">
-                        <span>{{ item.username }}</span>
-                      </div>
-                    </a-menu-item>
-                  </a-menu>
-                  <a-empty v-else></a-empty>
-                </template>
-              </a-dropdown>
             </div>
           </div>
         </a-form-item>

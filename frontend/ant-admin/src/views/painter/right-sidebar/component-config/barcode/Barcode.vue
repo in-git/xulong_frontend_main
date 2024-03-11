@@ -41,7 +41,7 @@ import { addToHistory } from '@/views/painter/data/redo';
 const resetImage = async () => {
   if (!currentComponent.value || currentComponent.value.type === 'd-barcode') return;
   const { data } = await previewBarCode({
-    bgcolor: currentComponent.value.backgroundColor,
+    bgcolor: currentComponent.value.backgroundColor || '',
     text: currentComponent.value.text || 1000,
     textColor: currentComponent.value.textColor,
     margin: 0,

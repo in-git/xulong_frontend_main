@@ -20,7 +20,7 @@
                 Edit
                 <a-tag class="text-16">{{ menuForm.menuName }}</a-tag>
               </h1>
-              <SaveVue :mode="!!menuForm.menuId"></SaveVue>
+              <FormSave :mode="menuForm.menuId"></FormSave>
             </a-flex>
           </a-card>
         </div>
@@ -157,7 +157,8 @@ import { closeWin } from '@/data/config/window';
 import { isOption } from '@/data/options/system';
 import { buildTree } from '@/utils/data/tree';
 import IconSelector from '@/views/components/icon-selector/IconSelector.vue';
-import SaveVue from '@/views/components/save/Save.vue';
+
+import FormSave from '@/views/components/form-save/FormSave.vue';
 import { message } from 'ant-design-vue';
 import { menuRawData } from '../table/data';
 import { menuForm, menuTypeOptions, parentOptions } from './data';

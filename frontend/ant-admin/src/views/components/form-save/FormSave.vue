@@ -13,7 +13,7 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    mode: boolean;
+    mode: string;
   }>(),
   {},
 );
