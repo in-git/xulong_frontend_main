@@ -10,8 +10,6 @@ export const uploadVideo = async () => {
     try {
       const data = await ossUpload(videoFile, "/upload/common/");
       // const result = await updateFile(videoFile);
-      console.log(data.url);
-
       currentShape.value.src = data.url;
     } catch (error) {
       // console.log(error);

@@ -21,7 +21,7 @@
                   :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
                 ></component>
               </template>
-              {{ t[item.children[0].meta.title] }}
+              {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
             </a-menu-item>
           </div>
         </template>

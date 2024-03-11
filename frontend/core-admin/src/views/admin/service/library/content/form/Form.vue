@@ -1,0 +1,108 @@
+<template>
+  <div>
+    <a-card class="mb-12">
+      <a-button type="text" @click="showLibraryForm = true">返回</a-button>
+    </a-card>
+    <a-card :bordered="false">
+      <a-form
+        :model="libraryForm"
+        :wrapper-col-props="{
+          span: 8
+        }"
+        :label-col-props="{
+          span: 4
+        }"
+        @submit="submit"
+      >
+        <a-form-item label="File" required field="uri">
+          <a-upload
+            v-if="!libraryForm.uri"
+            v-model:file-list="fileList"
+            :auto-upload="false"
+            draggable
+            :limit="1"
+            :image-preview="true"
+            @change="fileChange"
+          ></a-upload>
+
+          <div v-else class="preview flex-1 relative">
+            <img :src="libraryForm.uri" width="100" />
+            <div class="absolute">
+              <a-button type="primary" status="danger" @click="clear">
+                <IconDelete />
+              </a-button>
+            </div>
+          </div>
+        </a-form-item>
+
+        <a-form-item label="Name" required field="name">
+          <a-input v-model="libraryForm.name"></a-input>
+        </a-form-item>
+        <a-form-item label="Type" required field="type">
+          <a-input v-model="libraryForm.type"></a-input>
+        </a-form-item>
+        <a-row>
+          <a-col :span="8" :offset="4">
+            <a-button type="primary" html-type="submit">Save</a-button>
+          </a-col>
+        </a-row>
+      </a-form>
+    </a-card>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { uploadFileToLibrary } from "@/api/service/library/library";
+import { ossUpload } from "@/api/service/utils";
+import { Message } from "@arco-design/web-vue";
+import { currentLibrarySize } from "../../sidebar/data";
+import { fileList, libraryForm, showLibraryForm } from "./data";
+
+const fileChange = () => {
+  libraryForm.value.uri = fileList.value[0]?.url || "empty";
+};
+
+const clear = () => {
+  libraryForm.value.uri = "";
+  fileList.value = [];
+};
+const submit = async () => {
+  const file = fileList.value[0];
+  if (file.file) {
+    const { url } = await ossUpload(file.file, "/upload/common/");
+    libraryForm.value.uri = url;
+    libraryForm.value.sizeId = `${currentLibrarySize.value}`;
+    libraryForm.value.bytes = file.file?.size || 0;
+    const { msg } = await uploadFileToLibrary(libraryForm.value);
+    Message.success(msg);
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+.file-upload {
+  width: 100%;
+  height: 180px;
+  background: var(--color-fill-1);
+  border: 1px dashed #ddd;
+  .upload {
+    width: 100%;
+    background-color: none;
+    height: fit-content;
+  }
+  input {
+    opacity: 0;
+    position: absolute;
+  }
+}
+.preview {
+  background: var(--color-fill-1);
+  padding: 12px;
+  width: 100%;
+  border: 1px dashed #ddd;
+  .absolute {
+    top: 0;
+    right: 0;
+  }
+}
+</style>

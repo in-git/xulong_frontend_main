@@ -10,6 +10,7 @@ export const useUploadFile = (accept?: string) => {
       if (files?.length === 1) {
         res(files[0]!);
       }
+      input.remove();
     };
   });
 };

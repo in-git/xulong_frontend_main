@@ -98,6 +98,7 @@ import Audit from "./Audit.vue";
 const userInfo = computed(() => {
   return getUserInfo();
 });
+
 const router = useRouter();
 const t = translate("系统主页");
 const audit = ref({

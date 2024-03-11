@@ -135,8 +135,10 @@ export const ossRequest = (): Promise<IResponse<OssResponse>> => {
     method: "get"
   });
 };
+
 export const ossUpload = async (file: File, path: string) => {
   const { data: ossData } = await ossRequest();
+
   const ossConfig: OSS.Options = {
     accessKeyId: ossData.accessKeyId,
     accessKeySecret: ossData.accessKeySecret,
@@ -152,6 +154,9 @@ export const ossUpload = async (file: File, path: string) => {
       "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryGTuMLzXcmYqWQYmv"
     }
   };
-  const data = await client.put(`${path}${file.name}`, file, options);
+  const fullName = `${path}${file.name}`;
+
+  const data = await client.put(fullName, file, options);
+  await client.putACL(fullName, "public-read");
   return data;
 };

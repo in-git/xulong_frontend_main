@@ -1,0 +1,27 @@
+export interface LibrarySize {
+  sizeId: string;
+  sizeDesc: string;
+  width: number;
+  height: number;
+  createTime: string;
+  updateTime?: any;
+}
+export interface Library {
+  resId: string;
+  name: string;
+  type: string;
+  lang: string;
+  word: string;
+  uri: string;
+  md5: string;
+  format: string;
+  bytes: number;
+  oss: string;
+  status: string;
+  deptId: string;
+  sizeId: string | number;
+  createBy: string;
+  createTime: string;
+  updateBy?: any;
+  updateTime?: any;
+}

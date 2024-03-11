@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import { SvgEnumType } from "@/types/SvgShape";
 
-const props = defineProps({
+defineProps({
   type: String,
   stroke: String,
   strokeWidth: [Number, String],
