@@ -2,9 +2,7 @@ import { Library } from "@/api/service/library/types";
 import { FileItem } from "@arco-design/web-vue";
 import { ref } from "vue";
 
-// eslint-disable-next-line import/prefer-default-export
-export const library = ref<Library[]>([]);
-export const libraryForm = ref<Library>({
+const libraryObj: Library = {
   resId: "",
   name: "",
   type: "0",
@@ -20,7 +18,16 @@ export const libraryForm = ref<Library>({
   sizeId: "",
   createBy: "",
   createTime: ""
+};
+export const library = ref<Library[]>([]);
+export const libraryForm = ref<Library>({
+  ...libraryObj
 });
 
 export const fileList = ref<FileItem[]>([]);
 export const showLibraryForm = ref(true);
+export const resetLibraryForm = () => {
+  libraryForm.value = {
+    ...libraryObj
+  };
+};

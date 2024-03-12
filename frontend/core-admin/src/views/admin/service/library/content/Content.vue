@@ -1,61 +1,104 @@
 <template>
   <div class="flex-1 library-content">
-    <a-card class="mb-8" :bordered="false">
-      <h3 class="mb-24">File manager</h3>
-      <div class="flex align-center gc-4">
-        <a-button type="primary" @click="showLibraryForm = false">Create</a-button>
-        <a-divider direction="vertical"></a-divider>
-        <template v-if="libraryForm.resId">
-          <a-button type="text" @click="editItem">
-            <IconEdit />
+    <a-card>
+      <h3>File manager</h3>
+      <div v-if="showLibraryForm" class="flex align-center gc-4 mt-24 justify-between">
+        <div class="flex gc-4">
+          <a-button type="primary" @click="create">Create</a-button>
+          <a-divider direction="vertical"></a-divider>
+          <a-button @click="getList">
+            <IconRefresh />
           </a-button>
-          <a-button type="text" status="danger">
-            <IconDelete />
-          </a-button>
-        </template>
-      </div>
-    </a-card>
-    <a-card v-if="showLibraryForm" :bordered="false">
-      <div class="flex gc-4 flex-wrap">
-        <div v-for="(item, key) in list" :key="key" class="flex-item" @click="select(item)">
-          <a-card hoverable :class="{ active: item.resId === libraryForm.resId }">
-            <template #cover>
-              <img height="120" :src="item.uri" style="object-fit: contain" class="p-12" />
-            </template>
-            <div class="text-center">
-              {{ item.name }}
-              <div>
-                {{ item.sizeId }}
-              </div>
-            </div>
-          </a-card>
+          <template v-if="libraryForm.resId">
+            <a-button type="text" @click="editItem">
+              <IconEdit />
+            </a-button>
+            <InDelete @ok="deleteItem">
+              <IconDelete />
+            </InDelete>
+          </template>
         </div>
+        <a-pagination
+          show-total
+          :current="query.pageNum"
+          :total="query.total"
+          :page-size="query.pageSize"
+          @update:current="updateCurrent"
+        />
       </div>
     </a-card>
-    <FormVue v-else></FormVue>
+    <div class="mt-8">
+      <a-card v-if="showLibraryForm" :bordered="false" :loading="loading">
+        <div class="flex gc-4 flex-wrap">
+          <div v-for="(item, key) in list" :key="key" class="flex-item" @click="select(item)">
+            <a-card hoverable :class="{ active: item.resId === libraryForm.resId }">
+              <template #cover>
+                <img height="120" :src="item.uri" style="object-fit: contain" class="p-12" />
+              </template>
+              <div class="text-center">
+                {{ item.name }}
+              </div>
+            </a-card>
+          </div>
+        </div>
+      </a-card>
+      <FormVue v-else></FormVue>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { libraryList } from "@/api/service/library/library";
+import { deleteLibrary, libraryList } from "@/api/service/library/library";
 import { Library } from "@/api/service/library/types";
+import { IQueryParams } from "@/interface/http/IAxios";
+import InDelete from "@/views/admin/components/InDelete.vue";
+import { Message } from "@arco-design/web-vue";
+import { useCloned, useEventBus } from "@vueuse/core";
 import { onMounted, ref } from "vue";
 import FormVue from "./form/Form.vue";
-import { libraryForm, showLibraryForm } from "./form/data";
+import { libraryForm, resetLibraryForm, showLibraryForm } from "./form/data";
 
+const bus = useEventBus("library");
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 20,
+  total: 0
+});
+const loading = ref(true);
 const list = ref<Library[]>([]);
+
 const getList = async () => {
-  const { rows } = await libraryList();
+  loading.value = true;
+  const { rows, total } = await libraryList(query.value);
   list.value = rows;
+  loading.value = false;
+  query.value.total = total;
 };
 onMounted(() => {
   getList();
 });
+bus.on(() => {
+  getList();
+});
+/*  */
+const updateCurrent = (index: number) => {
+  query.value.pageNum = index;
+  getList();
+};
+const create = () => {
+  resetLibraryForm();
+  showLibraryForm.value = false;
+};
 const editItem = () => {
   showLibraryForm.value = !showLibraryForm.value;
 };
 const select = (item: Library) => {
-  libraryForm.value = item;
+  libraryForm.value = useCloned(item).cloned.value;
+};
+
+const deleteItem = async () => {
+  const { msg } = await deleteLibrary([libraryForm.value.resId]);
+  Message.success(msg);
 };
 </script>
 
@@ -67,7 +110,7 @@ const select = (item: Library) => {
   border: 1px solid var(--primary) !important;
 }
 .flex-item {
-  flex-basis: 100px;
+  flex-basis: 160px;
   cursor: pointer;
 }
 </style>

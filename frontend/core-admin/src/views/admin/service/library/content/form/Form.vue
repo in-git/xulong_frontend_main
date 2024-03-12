@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card class="mb-12">
+    <a-card class="mb-12" :bordered="false">
       <a-button type="text" @click="showLibraryForm = true">返回</a-button>
     </a-card>
     <a-card :bordered="false">
@@ -52,12 +52,14 @@
 </template>
 
 <script setup lang="ts">
-import { uploadFileToLibrary } from "@/api/service/library/library";
+import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
+import { useEventBus } from "@vueuse/core";
 import { currentLibrarySize } from "../../sidebar/data";
 import { fileList, libraryForm, showLibraryForm } from "./data";
 
+const bus = useEventBus("library");
 const fileChange = () => {
   libraryForm.value.uri = fileList.value[0]?.url || "empty";
 };
@@ -68,14 +70,19 @@ const clear = () => {
 };
 const submit = async () => {
   const file = fileList.value[0];
-  if (file.file) {
+  if (libraryForm.value.resId) {
+    const { msg } = await updateLibrary(libraryForm.value);
+    Message.success(msg);
+  } else if (file.file) {
     const { url } = await ossUpload(file.file, "/upload/common/");
     libraryForm.value.uri = url;
     libraryForm.value.sizeId = `${currentLibrarySize.value}`;
     libraryForm.value.bytes = file.file?.size || 0;
-    const { msg } = await uploadFileToLibrary(libraryForm.value);
+    const { msg } = await createLibrary(libraryForm.value);
     Message.success(msg);
   }
+  showLibraryForm.value = !showLibraryForm.value;
+  bus.emit();
 };
 </script>
 

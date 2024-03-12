@@ -34,7 +34,7 @@
           <template #icon>
             <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
           </template>
-          <a-menu-item v-for="v in item.children" :key="`${v.component}`">
+          <a-menu-item v-for="v in item.children" v-show="!v.hidden" :key="`${v.component}`">
             <template #icon>
               <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
             </template>
