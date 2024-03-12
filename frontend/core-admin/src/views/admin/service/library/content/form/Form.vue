@@ -38,9 +38,11 @@
         <a-form-item label="Name" required field="name">
           <a-input v-model="libraryForm.name"></a-input>
         </a-form-item>
+
         <a-form-item label="Type" required field="type">
-          <a-input v-model="libraryForm.type"></a-input>
+          <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
         </a-form-item>
+
         <a-row>
           <a-col :span="8" :offset="4">
             <a-button type="primary" html-type="submit">Save</a-button>
@@ -57,13 +59,13 @@ import { ossUpload } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { currentLibrarySize } from "../../sidebar/data";
+import { typeOptions } from "../data";
 import { fileList, libraryForm, showLibraryForm } from "./data";
 
 const bus = useEventBus("library");
 const fileChange = () => {
   libraryForm.value.uri = fileList.value[0]?.url || "empty";
 };
-
 const clear = () => {
   libraryForm.value.uri = "";
   fileList.value = [];
@@ -76,7 +78,7 @@ const submit = async () => {
   } else if (file.file) {
     const { url } = await ossUpload(file.file, "/upload/common/");
     libraryForm.value.uri = url;
-    libraryForm.value.sizeId = `${currentLibrarySize.value}`;
+    libraryForm.value.sizeId = `${currentLibrarySize.value?.sizeId}`;
     libraryForm.value.bytes = file.file?.size || 0;
     const { msg } = await createLibrary(libraryForm.value);
     Message.success(msg);

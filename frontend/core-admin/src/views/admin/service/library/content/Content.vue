@@ -17,6 +17,14 @@
               <IconDelete />
             </InDelete>
           </template>
+          <a-divider direction="vertical"></a-divider>
+          <a-select
+            v-model="query.type"
+            :options="typeOptions"
+            style="width: 120px"
+            @change="getList"
+          >
+          </a-select>
         </div>
         <a-pagination
           show-total
@@ -54,7 +62,9 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { useCloned, useEventBus } from "@vueuse/core";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
+import { currentLibrarySize } from "../sidebar/data";
+import { typeOptions } from "./data";
 import FormVue from "./form/Form.vue";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "./form/data";
 
@@ -62,7 +72,9 @@ const bus = useEventBus("library");
 const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 20,
-  total: 0
+  total: 0,
+  sizeId: "",
+  type: ""
 });
 const loading = ref(true);
 const list = ref<Library[]>([]);
@@ -100,6 +112,13 @@ const deleteItem = async () => {
   const { msg } = await deleteLibrary([libraryForm.value.resId]);
   Message.success(msg);
 };
+
+watch(currentLibrarySize, () => {
+  query.value.sizeId = currentLibrarySize.value?.sizeId;
+  console.log(query.value.sizeId);
+
+  getList();
+});
 </script>
 
 <style lang="scss" scoped>

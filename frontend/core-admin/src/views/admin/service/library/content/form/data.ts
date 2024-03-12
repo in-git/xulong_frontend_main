@@ -27,6 +27,7 @@ export const libraryForm = ref<Library>({
 export const fileList = ref<FileItem[]>([]);
 export const showLibraryForm = ref(true);
 export const resetLibraryForm = () => {
+  fileList.value = [];
   libraryForm.value = {
     ...libraryObj
   };
