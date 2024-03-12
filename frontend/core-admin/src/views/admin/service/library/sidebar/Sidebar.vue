@@ -5,7 +5,7 @@
         <div :selected-keys="currentLibrarySize">
           <ul class="list">
             <li
-              v-for="item in list"
+              v-for="item in sizeList"
               :key="item.sizeId"
               class="flex justify-between align-center"
               :class="{ active: item.sizeId === currentLibrarySize?.sizeId }"
@@ -14,7 +14,7 @@
               <div>{{ item.sizeDesc }}</div>
               <div class="actions flex gc-4 align-center">
                 <IconEdit @click="edit(item)" />
-                <InDelete>
+                <InDelete @ok="deleteItem(item)">
                   <IconDelete />
                 </InDelete>
               </div>
@@ -30,21 +30,22 @@
       </a-card>
     </div>
     <a-modal v-model:visible="visible" unmount-on-close title="编辑表单" :footer="false">
-      <LibrarySizeVue ref="librarySizeRef"></LibrarySizeVue>
+      <LibrarySizeVue ref="librarySizeRef" @close="submit"></LibrarySizeVue>
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { librarySizeList } from "@/api/service/library/size";
+import { deleteLibrarySize, librarySizeList } from "@/api/service/library/size";
 import { LibrarySize } from "@/api/service/library/types";
 import InDelete from "@/views/admin/components/InDelete.vue";
+import { Message } from "@arco-design/web-vue";
 import { nextTick, onMounted, ref } from "vue";
-import { currentLibrarySize } from "./data";
+import { currentLibrarySize, sizeList } from "./data";
 import LibrarySizeVue from "./form/LibrarySize.vue";
 
 const librarySizeRef = ref();
-const list = ref<LibrarySize[]>([]);
+
 const visible = ref(false);
 
 const edit = (item: LibrarySize) => {
@@ -54,11 +55,20 @@ const edit = (item: LibrarySize) => {
 
 const getList = () => {
   librarySizeList().then((res) => {
-    list.value = res.rows;
-    if (list.value.length > 0) {
-      currentLibrarySize.value = list.value[0]!;
+    sizeList.value = res.rows;
+    if (sizeList.value.length > 0) {
+      currentLibrarySize.value = sizeList.value[0]!;
     }
   });
+};
+const submit = () => {
+  visible.value = false;
+  getList();
+};
+const deleteItem = async (item: LibrarySize) => {
+  const { msg } = await deleteLibrarySize([item.sizeId]);
+  Message.success(msg);
+  getList();
 };
 
 const editSize = () => {

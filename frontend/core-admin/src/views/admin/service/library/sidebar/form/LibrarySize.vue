@@ -28,6 +28,7 @@ import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import { currentLibrarySize } from "../data";
 
+const emit = defineEmits(["close"]);
 const libraryObj: LibrarySize = {
   sizeId: "",
   sizeDesc: "",
@@ -42,6 +43,7 @@ const submit = async (e: any) => {
   if (!e.errors) {
     const { msg } = await createLibrarySize(librarySizeForm.value);
     Message.success(msg);
+    emit("close");
   }
 };
 

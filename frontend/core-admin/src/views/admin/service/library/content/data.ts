@@ -29,4 +29,3 @@ export const typeOptions = [
     value: "5"
   }
 ];
-// 0 图片 1 视频 2 字体 3 文档 4 归档 5 其他

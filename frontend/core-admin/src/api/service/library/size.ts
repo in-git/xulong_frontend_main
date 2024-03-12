@@ -8,6 +8,13 @@ export function librarySizeList() {
     method: "get"
   });
 }
+
+export function deleteLibrarySize(ids: string[]) {
+  return http.request({
+    url: `/library/size/${ids.join(",")}`,
+    method: "delete"
+  });
+}
 export function createLibrarySize(data: LibrarySize) {
   return http.request({
     url: `/library/size`,

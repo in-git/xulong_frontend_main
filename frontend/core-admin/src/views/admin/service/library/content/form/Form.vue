@@ -38,6 +38,9 @@
         <a-form-item label="Name" required field="name">
           <a-input v-model="libraryForm.name"></a-input>
         </a-form-item>
+        <a-form-item label="Size" required field="sizeId">
+          <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
+        </a-form-item>
 
         <a-form-item label="Type" required field="type">
           <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
@@ -58,11 +61,12 @@ import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { currentLibrarySize } from "../../sidebar/data";
+import { currentLibrarySize, sizeList } from "../../sidebar/data";
 import { typeOptions } from "../data";
 import { fileList, libraryForm, showLibraryForm } from "./data";
 
 const bus = useEventBus("library");
+
 const fileChange = () => {
   libraryForm.value.uri = fileList.value[0]?.url || "empty";
 };
@@ -86,6 +90,13 @@ const submit = async () => {
   showLibraryForm.value = !showLibraryForm.value;
   bus.emit();
 };
+
+const sizeOptions = sizeList.value.map((e) => {
+  return {
+    label: e.sizeDesc,
+    value: e.sizeId
+  };
+});
 </script>
 
 <style lang="scss" scoped>
