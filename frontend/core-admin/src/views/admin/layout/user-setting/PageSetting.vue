@@ -34,7 +34,11 @@
         </a-form-item>
 
         <a-form-item field="logo" label="LOGO">
-          <a-image
+          <div class="upload" @click.self.stop="showFileSelector = true">
+            <a-upload v-if="!form.logo" draggable></a-upload>
+            <a-image v-else :src="form.logo" width="200"> </a-image>
+          </div>
+          <!-- <a-image
             v-if="!!form.logo"
             :src="form.logo"
             :preview="false"
@@ -52,22 +56,29 @@
           <a-button v-else @click="upload">
             {{ tc["上传"] }}
             <IconUpload />
-          </a-button>
+          </a-button> -->
         </a-form-item>
       </a-card>
     </a-form>
+
+    <FileSelector
+      v-model:visible="showFileSelector"
+      v-model:selectedList="form.logo"
+      @change="setAvatar"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
+import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
-import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { onMounted, onUnmounted, ref } from "vue";
+import FileSelector from "../../components/file-selector/FileSelector.vue";
 import { pageSetting, showUserModal } from "../bus";
 
+const showFileSelector = ref();
 const t = translate("用户管理");
 const tc = translate("公共模块");
 
@@ -86,7 +97,11 @@ const submit = async (val: any) => {
   pageSetting.value.title = form.value.title;
   pageSetting.value.logo = form.value.logo;
 };
-
+const setAvatar = (library: Library[]) => {
+  if (library[0] && library[0].uri) {
+    form.value.logo = library[0].uri;
+  }
+};
 onMounted(async () => {
   const { logo, title } = pageSetting.value;
   form.value.logo = logo;
@@ -101,15 +116,16 @@ onMounted(async () => {
 onUnmounted(() => {
   window.onmousedown = null;
 });
-const upload = async () => {
-  const file = await useUploadFile("image/*");
-  const result = await updateFile(file);
-  form.value.logo = result.data.data;
-};
 </script>
 
 <style lang="scss" scoped>
 .page-setting {
   background-color: #f8f8f8;
+}
+.upload {
+  padding: 0 12px;
+  * {
+    pointer-events: none;
+  }
 }
 </style>

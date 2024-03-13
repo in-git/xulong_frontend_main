@@ -115,7 +115,7 @@ const deleteItem = async () => {
 
 watch(currentLibrarySize, () => {
   query.value.sizeId = currentLibrarySize.value?.sizeId;
-  console.log(query.value.sizeId);
+  console.log(currentLibrarySize.value);
 
   getList();
 });

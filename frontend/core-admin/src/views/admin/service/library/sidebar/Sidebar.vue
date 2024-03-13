@@ -56,7 +56,7 @@ const edit = (item: LibrarySize) => {
 const getList = () => {
   librarySizeList().then((res) => {
     sizeList.value = res.rows;
-    if (sizeList.value.length > 0) {
+    if (sizeList.value && sizeList.value.length > 0) {
       currentLibrarySize.value = sizeList.value[0]!;
     }
   });
