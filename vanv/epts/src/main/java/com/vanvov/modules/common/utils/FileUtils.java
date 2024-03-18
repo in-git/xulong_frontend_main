@@ -5,9 +5,10 @@ import com.vanvov.common.exception.CustomI18nException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -172,47 +173,5 @@ public final class FileUtils extends FileUtil {
      */
     public static File touchFile(String path, Object name, String format) {
         return new File(correctPath(path) + name + correctFormat(format));
-    }
-
-    /**
-     * 删除文件
-     *
-     * @param path   文件路径
-     * @param name   文件名
-     * @param format 文件格式
-     */
-    public static void removeFile(String path, Object name, String format) {
-        File file = new File(correctPath(path) + name + correctFormat(format));
-        if (file.exists() && file.isFile()) {
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-        }
-    }
-
-    /**
-     * 读取远程文件
-     *
-     * @param uri 文件地址
-     */
-    public static byte[] remoteFile(String uri) throws IOException {
-        HttpURLConnection connection = null;
-        InputStream inputStream = null;
-        try {
-            URL url = new URL(uri);
-            connection = (HttpURLConnection) url.openConnection();
-            connection.setDoOutput(true);
-            connection.setReadTimeout(15 * 1000);
-            connection.setConnectTimeout(5 * 1000);
-            inputStream = connection.getInputStream();
-
-            return inputStream.readAllBytes();
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-        }
     }
 }

@@ -1,4 +1,4 @@
-package com.vanvov.utils.paint;
+package com.vanvov.images.rgb;
 
 import lombok.Getter;
 

@@ -42,6 +42,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/system/user/profile")
 public class SysProfileController {
+    private final VanvConfig config;
     private final ISysRoleService roleService;
     private final ISysUserService userService;
     private final TokenService tokenService;
@@ -70,6 +71,7 @@ public class SysProfileController {
         ajax.put("user", jo);
         ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));
+        ajax.put("oss", config.isOss());
         return ajax;
     }
 

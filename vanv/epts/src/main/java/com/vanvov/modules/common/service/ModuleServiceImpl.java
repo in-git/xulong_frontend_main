@@ -16,12 +16,15 @@ import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.properties.AliProperties;
+import com.vanvov.images.rgb.RGBPixels;
+import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
@@ -30,6 +33,8 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
+import com.vanvov.modules.queue.domain.EptMediaQueue;
+import com.vanvov.modules.queue.service.IEptMediaQueueService;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
@@ -38,8 +43,6 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
-import com.vanvov.utils.paint.RGBPixels;
-import com.vanvov.utils.paint.ShakeRGB;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -88,6 +91,8 @@ public class ModuleServiceImpl implements IModuleService {
     private final IEptResolutionService resolutionService;
 
     private final IEptSendQueueService queueService;
+
+    private final IEptMediaQueueService mediaQueueService;
 
     private final RedisCacheService redisCacheService;
 
@@ -186,12 +191,43 @@ public class ModuleServiceImpl implements IModuleService {
             log.error("TEMPLATE RENDER: [{}] 更新失败", t.getTagCode());
             return;
         }
-        if (photo == null) return;
+        // 队列ID
+        long queueId = StrUtils.snowId();
+        // LCD下发记录
+        if (photo == null) {
+            EptMediaQueue media = new EptMediaQueue();
+            // 任务ID
+            media.setQueueId(queueId);
+            // LCD编码
+            media.setMediaId(t.getTagCode());
+            // 商品ID
+            media.setGoodsId((Long) goods.get("goodsId"));
+            // 商品条码
+            media.setBarCode((String) goods.get("barCode"));
+            // 商品名称
+            media.setGoodsName((String) goods.get("goodsName"));
+            // 商品零售价
+            media.setRetailPrice((BigDecimal) goods.get("retailPrice"));
+            // 下发门店
+            media.setDeptId(t.getDeptId());
+            // 下发尺寸
+            media.setResolutionId(t.getResolutionId());
+            // 下发时间
+            media.setSendTime(new Date());
+            // 下发类型
+            media.setTriggerType(triggerType);
+            // 数据版本
+            media.setNLast(t.getNLast());
+            // 状态
+            media.setStatus(QueueStatus.UPDATING);
+            if (!mediaQueueService.save(media)) {
+                log.error("LCD下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
+            }
+            return;
+        }
         // 查询绑定的基站
         String num = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, t.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("");
         EptSendQueue queue = new EptSendQueue();
-        // 队列ID
-        long queueId = StrUtils.snowId();
         queue.setQueueId(queueId);
         // 读取流水ID
         String key = RedisKey.PRICE_TAG_SN_INCREMENT + t.getTagCode();
@@ -209,11 +245,11 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setTagCode(t.getTagCode());
         // 设置待更新
         queue.setStatus(QueueStatus.READY);
-        // 下发商品ID
+        // 商品ID
         queue.setGoodsId((Long) goods.get("goodsId"));
-        // 下发条码
+        // 商品条码
         queue.setBarCode((String) goods.get("barCode"));
-        // 下发商品名称
+        // 商品名称
         queue.setGoodsName((String) goods.get("goodsName"));
         // 商品零售价
         queue.setRetailPrice((BigDecimal) goods.get("retailPrice"));
@@ -643,31 +679,28 @@ public class ModuleServiceImpl implements IModuleService {
                 // 非mp4格式
                 if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4"))) {
                     try {
-                        byte[] bytes = FileUtils.remoteFile(output);
-                        // 已转码
-                        if (bytes != null) {
-                            ff.stop();
-                            ff.release();
-                            log.info("{} 已存在转码文件.", output);
-                            return;
-                        }
-                    } catch (IOException ignored) {
+                        HttpHelper.remoteFile(output, t -> t);
+                        ff.stop();
+                        ff.release();
+                        log.info("{} 已存在转码文件.", output);
+                        return;
+                    } catch (RuntimeException ignored) {
                     }
                 }
 
                 // 分辨率等比缩放
                 if (ff.getImageWidth() > width) {
-                    height = (int) (height * (attribute.getWidth() / (float) ff.getImageWidth()));
+                    height = (int) (height * (width / (float) ff.getImageWidth()));
                 } else if (ff.getImageHeight() > height) {
-                    width = (int) (width * (attribute.getHeight() / (float) ff.getImageHeight()));
+                    width = (int) (width * (height / (float) ff.getImageHeight()));
                 }
                 log.info("转码 {} width:{} height:{} {}", output, width, height, ff.getFrameRate());
 
                 // 读取视频内容
                 byte[] bytes;
                 try {
-                    bytes = FileUtils.remoteFile(vURL);
-                } catch (IOException ignored) {
+                    bytes = HttpHelper.remoteFile(vURL, t -> t);
+                } catch (RuntimeException ignored) {
                     ff.stop();
                     ff.release();
                     log.error("GET VIDEO ERROR! {}", vURL);
@@ -966,7 +999,7 @@ public class ModuleServiceImpl implements IModuleService {
                         rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), builder.toString());
                     } else {
                         int nLast = t1.getNLast() + 1;
-                        t1.setNLast(nLast < 10 ? nLast : 1);
+                        t1.setNLast(nLast < 0x80 ? nLast : 0x01);
                         rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), null);
                     }
                 }

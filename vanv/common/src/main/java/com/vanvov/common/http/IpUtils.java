@@ -1,4 +1,4 @@
-package com.vanvov.common.utils.ip;
+package com.vanvov.common.http;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -9,7 +9,7 @@ import javax.servlet.http.HttpServletRequest;
  *
  * @author vanv
  */
-public class IpUtils {
+public final class IpUtils {
     /**
      * 获取客户端地址
      *

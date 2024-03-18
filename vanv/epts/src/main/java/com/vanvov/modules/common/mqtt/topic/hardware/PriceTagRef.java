@@ -19,11 +19,16 @@ public class PriceTagRef extends PriceTagCode {
     /**
      * 原基站编码
      */
-    private String origStationNum;
+    private String num;
 
-    public PriceTagRef(String tagCode, int packetSn, String origStationNum) {
+    /**
+     * 队列ID
+     */
+    private String queueId;
+
+    public PriceTagRef(String tagCode, int packetSn, String num) {
         super(tagCode);
         this.packetSn = packetSn;
-        this.origStationNum = origStationNum;
+        this.num = num;
     }
 }

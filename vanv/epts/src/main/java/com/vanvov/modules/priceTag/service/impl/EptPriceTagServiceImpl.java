@@ -21,6 +21,7 @@ import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
@@ -401,14 +402,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 模版名称
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
         if (templateIds.length > 0 || templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery()
-                    .select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
-                    .eq(EptTemplate::getMajor, "0")
+            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0")
                     // 查询本门店下的模板
-                    .eq(EptTemplate::getDeptId, deptId)
-                    .and(wr -> wr.eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds))
-                            .or(templates.length > 0, wr1 -> wr1.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))))
-                    .list();
+                    .eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds)).or(templates.length > 0, wr1 -> wr1.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))).list();
             Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
             mTemplate.putAll(collected);
@@ -943,12 +939,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (attr == null && iUrl != null && !iUrl.isEmpty()) {
                 // MD5计算
                 try {
-                    byte[] bytes = FileUtils.remoteFile(iUrl);
                     picture.put("PictureUrl", iUrl);
                     picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
-                    picture.put("PictureMD5", DigestUtils.md5Hex(bytes));
-                } catch (IOException ignored) {
-                    log.warn("Not found image: {}", iUrl);
+                    picture.put("PictureMD5", HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex));
+                } catch (RuntimeException e) {
+                    log.error("Not found image: {}", iUrl, e);
                 }
             } else if (attr != null) {
                 JSONObject video = new JSONObject();
@@ -983,13 +978,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         t.put("VideoNo", i++);
                         t.put("VideoUrl", string);
                         t.put("VideoName", vName);
-                        byte[] bytes = FileUtils.remoteFile(string);
                         // MD5计算
-                        t.put("VideoMD5", DigestUtils.md5Hex(bytes));
+                        t.put("VideoMD5", HttpHelper.remoteFile(string, DigestUtils::md5Hex));
 
                         videoList.add(t);
-                    } catch (IOException e) {
-                        log.warn("Not found video: {}", string);
+                    } catch (RuntimeException e) {
+                        log.error("Not found video: {}", string, e);
                     }
                 }
                 video.put("VideoList", videoList);
@@ -1008,7 +1002,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         int y1 = cropTop ? 0 : attr.getY() + attr.getHeight();
                         int y2 = cropTop ? attr.getY() : subs.getHeight();
                         // 读取背景图
-                        byte[] bytes = FileUtils.remoteFile(iUrl);
+                        byte[] bytes = HttpHelper.remoteFile(iUrl, t -> t);
                         BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
                         // 裁剪
                         ImageFilter cropFilter = new CropImageFilter(0, y1, image.getWidth(), y2 - y1);

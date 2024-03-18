@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.filter.RepeatedlyRequestWrapper;
-import com.vanvov.common.utils.http.HttpHelper;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.framework.interceptor.RepeatSubmitInterceptor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -51,8 +52,7 @@ public class SameUrlDataInterceptor extends RepeatSubmitInterceptor {
     public boolean isRepeatSubmit(HttpServletRequest request) {
         String nowParams = "";
         if (request instanceof RepeatedlyRequestWrapper) {
-            RepeatedlyRequestWrapper repeatedlyRequest = (RepeatedlyRequestWrapper) request;
-            nowParams = HttpHelper.getBodyString(repeatedlyRequest);
+            nowParams = HttpHelper.stream2byte(((RepeatedlyRequestWrapper) request).getInputStream(), t -> new String(t, StandardCharsets.UTF_8));
         }
 
         // body参数为空，获取Parameter的数据

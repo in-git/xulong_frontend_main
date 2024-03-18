@@ -12,6 +12,7 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptProperties;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -605,7 +606,7 @@ public final class ImageUtils {
         try {
             BufferedImage image;
             if (src.startsWith(Constants.HTTP) || src.startsWith(Constants.HTTPS) || src.startsWith("/")) {
-                byte[] bytes = FileUtils.remoteFile(src.startsWith("/") ? VanvConfig.getHttpPre() + src : src);
+                byte[] bytes = HttpHelper.remoteFile(src.startsWith("/") ? VanvConfig.getHttpPre() + src : src, t -> t);
                 image = ImageIO.read(new ByteArrayInputStream(bytes));
             } else {
                 src = src.startsWith("data:image") ? src.substring(src.indexOf(",") + 1) : src;

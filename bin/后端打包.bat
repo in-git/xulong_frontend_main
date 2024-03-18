@@ -1,6 +1,7 @@
+chcp 65001
 @echo off
 
-cd ../vanv
-mvn package -Dmaven.test.skip=true -Pwindows -Dxjar.password=SUNLUX@2023
+cd ../vanv/epts
+mvn package -Dmaven.test.skip=true -Pwindows -Dxjar.password=SUNLUX2023
 
 pause

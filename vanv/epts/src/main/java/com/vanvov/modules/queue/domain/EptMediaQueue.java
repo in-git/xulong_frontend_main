@@ -2,6 +2,8 @@ package com.vanvov.modules.queue.domain;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.enums.TriggerType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -89,12 +91,17 @@ public class EptMediaQueue implements Serializable {
     /**
      * 刷新状态(1更新中 2已完成 4已超时)
      */
-    private String status;
+    private QueueStatus status;
 
     /**
      * 触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)
      */
-    private String triggerType;
+    private TriggerType triggerType;
+
+    /**
+     * 数据版本
+     */
+    private Integer nLast;
 
     /**
      * 门店ID

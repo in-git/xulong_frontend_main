@@ -5,9 +5,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.http.IpUtils;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.MessageUtils;
-import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.manager.factory.AsyncFactory;
 import com.vanvov.framework.web.service.TokenService;
@@ -48,12 +48,12 @@ public class SuccessHandlerAspect {
     /**
      * 查询
      */
-    @Pointcut("execution(public Object com.vanvov.modules..controller.*.list(..))||execution(public Object com.vanvov.modules..controller.*.market(..))")
+    @Pointcut("execution(public Object com.vanvov.modules..controller.*.list(..))||execution(public Object com.vanvov.modules..controller.*.market(..))||execution(public Object com.vanvov.modules..controller.*.groupsList(..))")
     public void list() {
     }
 
     /**
-     * 新增/修嘎
+     * 新增/修改
      */
     @Pointcut("execution(public Object com.vanvov.modules..controller.*.add(..))||execution(public Object com.vanvov.modules..controller.*.edit(..))||execution(public Object com.vanvov.modules..controller.*.query(..))")
     public void edit() {

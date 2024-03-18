@@ -176,7 +176,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     if (t.isNProto()) {
                         wrapper
                                 // 温度
-                                .set(EptPriceTag::getCentigrade, t.getCelsius())
+                                .set(EptPriceTag::getCentigrade, t.getCelsius() > 0x80 ? 0 : t.getCelsius())
                                 // 电压
                                 .set(EptPriceTag::getSoc, t.getSoc())
                                 // 版本
@@ -185,7 +185,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                         // 电量+温度+功率+速率
                         if (((byte) 1) == t.getFlag()) {
                             // 温度
-                            wrapper.set(EptPriceTag::getCentigrade, t.getValue1());
+                            wrapper.set(EptPriceTag::getCentigrade, t.getValue1() > 0x80 ? 0 : t.getValue1());
                             // 电量
                             short soc;
                             if (0xff == t.getValue0()) {

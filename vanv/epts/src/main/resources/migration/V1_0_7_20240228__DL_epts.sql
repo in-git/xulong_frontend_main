@@ -58,7 +58,7 @@ CREATE TABLE `ept_media_device` (
     `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
     `resolution_id` bigint(20) NOT NULL COMMENT '尺寸',
     `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
-    `n_last` bigint(20) DEFAULT 0 NULL COMMENT '已刷新版本',
+    `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
     `fw_version` varchar(20) DEFAULT NULL COMMENT '固件版本',
     `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
     `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
@@ -88,6 +88,7 @@ CREATE TABLE `ept_media_queue` (
   `retry_times` tinyint(2) DEFAULT NULL COMMENT '重试次数',
   `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1更新中 2已完成 4已超时)',
   `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)',
+  `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
    PRIMARY KEY (`queue_id`) USING BTREE
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='LCD下发记录';
@@ -126,3 +127,20 @@ CREATE TABLE `ept_queue_light` (
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
    PRIMARY KEY (`queue_id`) USING BTREE
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='闪灯记录';
+
+--
+-- Table structure for table `ept_app_version`
+--
+
+CREATE TABLE `ept_app_version` (
+  `version_name` varchar(20) NOT NULL COMMENT 'APP版本名称',
+  `number` bigint(20) NOT NULL COMMENT 'APP版本号',
+  `file_size` bigint(20) DEFAULT 0 COMMENT '文件大小',
+  `file_uri` varchar(255) NOT NULL DEFAULT '' COMMENT '链接地址',
+  `platform` char(1) NOT NULL DEFAULT '0' COMMENT '平台类型(0 Android 1 IOS)',
+  `force` char(1) NOT NULL DEFAULT 'N' COMMENT '强制更新 (Y是 N否)',
+  `note` varchar(255) NULL DEFAULT '' COMMENT '更新明细',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_time` datetime DEFAULT current_timestamp() COMMENT '更新时间',
+   PRIMARY KEY (`version_name`) USING BTREE
+)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'APP版本信息';

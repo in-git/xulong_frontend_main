@@ -21,7 +21,7 @@ public class MQTaskStatus extends MQBody {
      */
     private byte taskFlag;
     /**
-     * 0:直接推送价签 1:需唤醒价签
+     * 0:名单非空 1:名单为空
      */
     private Byte taskListNull;
     /**
@@ -43,8 +43,12 @@ public class MQTaskStatus extends MQBody {
         private short packetSn;
         /**
          * 执行状态
+         * 0x00: 任务完成
+         * 0x01~0x7F: 点名超时次数
+         * 0x80: 旧任务替换新任务
+         * 0x81~0xFF: 推图超时次数
          */
-        private byte state;
+        private short state;
 
         public String getTagCode() {
             // 不足10位补0

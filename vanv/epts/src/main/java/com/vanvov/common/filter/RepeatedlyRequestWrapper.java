@@ -1,6 +1,7 @@
 package com.vanvov.common.filter;
 
-import com.vanvov.common.utils.http.HttpHelper;
+
+import com.vanvov.common.http.HttpHelper;
 
 import javax.servlet.ReadListener;
 import javax.servlet.ServletInputStream;
@@ -11,7 +12,6 @@ import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 
 /**
  * 构建可重复读取inputStream的request
@@ -25,12 +25,11 @@ public class RepeatedlyRequestWrapper extends HttpServletRequestWrapper {
         super(request);
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
-
-        body = HttpHelper.getBodyString(request).getBytes(StandardCharsets.UTF_8);
+        body = HttpHelper.stream2byte(request.getInputStream(), t -> t);
     }
 
     @Override
-    public BufferedReader getReader() throws IOException {
+    public BufferedReader getReader() {
         return new BufferedReader(new InputStreamReader(getInputStream()));
     }
 

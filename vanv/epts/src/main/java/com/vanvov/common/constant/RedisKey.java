@@ -87,6 +87,11 @@ public class RedisKey {
     public static final String GROUP_SEND_QUEUE = PREFIX + "GROUP_SEND_QUEUE:";
 
     /**
+     * 超时推图任务
+     */
+    public static final String GROUP_RE_SEND_QUEUE = PREFIX + "GROUP_RE_SEND_QUEUE:";
+
+    /**
      * 固件更新
      */
     public static final String GROUP_SEND_UPGRADE = PREFIX + "GROUP_SEND_UPGRADE:";

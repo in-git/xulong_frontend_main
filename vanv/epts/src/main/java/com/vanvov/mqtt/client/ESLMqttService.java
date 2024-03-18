@@ -60,7 +60,7 @@ public abstract class ESLMqttService extends MqttClient implements MqttCallbackE
     private MqttConnectOptions getOptions(@NotNull String username, String password) {
         MqttConnectOptions connOpts = new MqttConnectOptions();
         connOpts.setUserName(username);
-        if (password != null && password.length() > 0) {
+        if (password != null && !password.isEmpty()) {
             connOpts.setPassword(password.toCharArray());
         }
         // 最大并发消息发送量

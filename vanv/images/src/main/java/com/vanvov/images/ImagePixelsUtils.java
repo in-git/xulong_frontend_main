@@ -1,7 +1,7 @@
-package com.vanvov.utils;
+package com.vanvov.images;
 
 
-import com.vanvov.utils.paint.ShakeRGB;
+import com.vanvov.images.rgb.ShakeRGB;
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;

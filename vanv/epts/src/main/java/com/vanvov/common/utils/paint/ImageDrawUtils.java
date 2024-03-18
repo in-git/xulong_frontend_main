@@ -2,11 +2,11 @@ package com.vanvov.common.utils.paint;
 
 import com.google.zxing.WriterException;
 import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.utils.paint.ShakeRGB;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

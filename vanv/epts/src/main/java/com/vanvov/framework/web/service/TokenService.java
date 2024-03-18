@@ -1,13 +1,14 @@
 package com.vanvov.framework.web.service;
 
 import cn.hutool.core.util.IdUtil;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.http.IpUtils;
 import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.framework.config.properties.TokenProperties;
 import eu.bitwalker.useragentutils.UserAgent;
 import io.jsonwebtoken.Claims;
@@ -156,7 +157,7 @@ public class TokenService {
         UserAgent userAgent = UserAgent.parseUserAgentString(ServletUtils.getRequest().getHeader("User-Agent"));
         String ip = IpUtils.getIpAddr(ServletUtils.getRequest());
         loginUser.setIpaddr(ip);
-        loginUser.setLoginLocation(AddressUtils.getRealAddressByIP(ip));
+        loginUser.setLoginLocation(AddressUtils.getRealAddressByIP(VanvConfig.isAddressEnabled(), ip));
         loginUser.setBrowser(userAgent.getBrowser().getName());
         loginUser.setOs(userAgent.getOperatingSystem().getName());
     }

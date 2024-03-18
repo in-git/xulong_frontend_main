@@ -1,9 +1,10 @@
 package com.vanvov.framework.manager.factory;
 
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.http.IpUtils;
 import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.ip.IpUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.manager.AsyncManager;
 import com.vanvov.system.domain.SysLoginLog;
@@ -42,7 +43,7 @@ public class AsyncFactory {
         AsyncManager.me().execute(new TimerTask() {
             @Override
             public void run() {
-                String address = AddressUtils.getRealAddressByIP(ip);
+                String address = AddressUtils.getRealAddressByIP(VanvConfig.isAddressEnabled(), ip);
                 String str = getBlock(ip) + address + getBlock(username) + getBlock(message);
                 // 打印信息到日志
                 sys_user_logger.info(str);
@@ -78,7 +79,7 @@ public class AsyncFactory {
             @Override
             public void run() {
                 // 远程查询操作地点
-                log.setLocation(AddressUtils.getRealAddressByIP(log.getIp()));
+                log.setLocation(AddressUtils.getRealAddressByIP(VanvConfig.isAddressEnabled(), log.getIp()));
                 SpringUtils.getBean(ISysOperaLogService.class).save(log);
             }
         }));

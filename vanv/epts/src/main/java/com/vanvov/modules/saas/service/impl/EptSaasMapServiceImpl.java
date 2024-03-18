@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.common.utils.http.HttpUtils;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
@@ -23,6 +23,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -140,12 +141,10 @@ public class EptSaasMapServiceImpl extends ServiceImpl<EptSaasMapMapper, EptSaas
             String sign = StrUtils.sign(map.getSid(), encrypt, map.getSid(), timestamp);
 
             String params = "uid=" + map.getUid() + "&sign=" + sign + "&timestamp=" + timestamp;
-            String str = HttpUtils.get(map.getNotice(), params);
-
-            if (str.isEmpty() || 200 != JSON.parseObject(str).getInteger("status")) {
-                lambdaUpdate().set(EptSaasMap::getRetryTm, retryTm == -1 ? 15 : retryTm * 2).set(EptSaasMap::getUpdateTime, LocalDateTime.now()).eq(EptSaasMap::getUid, map.getUid()).update();
-            } else {
+            if (HttpHelper.get(map.getNotice(), params, StandardCharsets.UTF_8, s -> true)) {
                 lambdaUpdate().set(EptSaasMap::getRetryTm, -1).eq(EptSaasMap::getUid, map.getUid()).update();
+            } else {
+                lambdaUpdate().set(EptSaasMap::getRetryTm, retryTm == -1 ? 15 : retryTm * 2).set(EptSaasMap::getUpdateTime, LocalDateTime.now()).eq(EptSaasMap::getUid, map.getUid()).update();
             }
         }
     }

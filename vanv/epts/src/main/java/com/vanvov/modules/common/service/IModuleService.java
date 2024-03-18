@@ -4,13 +4,13 @@ package com.vanvov.modules.common.service;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.enums.TriggerType;
+import com.vanvov.images.rgb.RGBPixels;
+import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
-import com.vanvov.utils.paint.RGBPixels;
-import com.vanvov.utils.paint.ShakeRGB;
 
 import java.awt.image.BufferedImage;
 import java.util.List;

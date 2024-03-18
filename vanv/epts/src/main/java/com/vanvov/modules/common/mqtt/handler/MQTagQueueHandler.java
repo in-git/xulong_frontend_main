@@ -12,7 +12,8 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,10 +25,11 @@ import java.util.List;
  * @create: 2021-10-12 14:22
  * @remark
  */
-@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service("eptUpdateReceived")
 public class MQTagQueueHandler implements MqttMessageHandler {
+    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
+
     private final IEptStationService stationService;
 
     private final IEptSendQueueService queueService;
@@ -38,6 +40,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
     public void process(JSONObject jo) {
         Long queueId = jo.getLong("queueId");
         if (queueId == null) {
+            logger.error("RECEIVED: QUEUE_ID IS NULL. {}", jo);
             return;
         }
         // 更新基站下发次数
@@ -60,6 +63,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
         }
 
         if (!redisCacheService.hashObject(RedisKey.PRICE_TAG_REF_QUEUE_ID + queueId)) {
+            logger.error("RECEIVED: QUEUE_ID NOT HASH OBJECT. {}", jo);
             return;
         }
         // 设置更新中状态

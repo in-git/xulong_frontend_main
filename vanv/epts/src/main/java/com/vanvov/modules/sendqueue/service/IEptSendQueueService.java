@@ -1,11 +1,11 @@
 package com.vanvov.modules.sendqueue.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagQueues;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
-
-import java.util.Map;
+import com.vanvov.modules.sendqueue.vo.SendQueueGroup;
 
 /**
  * @author vanv
@@ -50,5 +50,5 @@ public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSe
     /**
      * 按批次查询
      */
-    Map<String, Object> groupsList(EptSendQueueVo vo);
+    IPage<SendQueueGroup> groupsList(EptSendQueueVo vo);
 }

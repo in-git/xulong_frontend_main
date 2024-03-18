@@ -150,6 +150,14 @@ public class EptMediaQueueVo extends PramsVo implements Serializable {
     private String triggerType;
 
     /**
+     * 数据版本
+     */
+    @ApiModelProperty("数据版本")
+    @FieldExecuteAttr(1)
+    @ExcelIgnore
+    private Integer nLast;
+
+    /**
      * 门店ID
      */
     @ApiModelProperty("门店ID")

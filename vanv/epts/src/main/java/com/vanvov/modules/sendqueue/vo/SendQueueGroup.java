@@ -1,5 +1,6 @@
 package com.vanvov.modules.sendqueue.vo;
 
+import com.vanvov.modules.common.annotation.TimeZone;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -35,6 +36,7 @@ public class SendQueueGroup {
     /**
      * 时间
      */
+    @TimeZone
     private Date createTime;
     /**
      * 批次

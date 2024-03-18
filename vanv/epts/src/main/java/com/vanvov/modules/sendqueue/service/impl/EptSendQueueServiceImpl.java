@@ -36,7 +36,6 @@ import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -211,8 +210,34 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @Override
     public boolean issued(PriceTagQueues queue) {
         if (mqttService.sendEx(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
-            logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
+            // 云存储配置
+            String bucket = properties.getBucket();
+            // 存储节点
+            String endpoint = properties.getOssEndpoint();
+            // 前置URL
+            final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
+            // 相对路径
+            final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+            //logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
             for (PriceTagPacket topic : queue.getTags()) {
+                // DISPLAY_BEGIN
+                TagQueue _topic = new TagQueue(topic.getTagCode());
+                // 任务ID
+                _topic.setQueueId(String.valueOf(topic.getQueueId()));
+                // 标识
+                _topic.setPacketSn(topic.getPacketSn());
+                // 基站编号
+                _topic.setStationNum(queue.getStationNum());
+                // 下发图片
+                StringBuilder builder = new StringBuilder();
+                for (int i = 1; i <= 2; i++) {
+                    builder.append(httpPre).append(relativePath).append("/").append(_topic.getTagCode()).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
+                }
+                _topic.setImageStr(builder.toString());
+                // 发送标识
+                _topic.setStatus((byte) 0);
+                logger.info("[DISPLAY REISSUE ID] 主题：{}  内容:{}", _topic.sendAddr(), JSON.toJSONString(_topic));
+                //DISPLAY_END
                 // 设置状态为更新中
                 lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();
 
@@ -224,13 +249,13 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             }
             return true;
         }
-        logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
+        logger.warn("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
         return false;
     }
 
     @GenParamValue
     @Override
-    public Map<String, Object> groupsList(EptSendQueueVo vo) {
+    public IPage<SendQueueGroup> groupsList(EptSendQueueVo vo) {
         IPage<EptSendQueueVo> page = new Page<>();
         if (vo == null) {
             vo = new EptSendQueueVo();
@@ -249,12 +274,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             t.setTriggerDesc(TriggerType.findTrigger(t.getTriggerType()));
         }).collect(Collectors.toList());
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("code", HttpStatus.OK.value());
-        map.put("msg", "SUCCESS");
-        map.put("total", (int) iPage.getTotal());
-        map.put("rows", groups);
-
-        return map;
+        iPage.setRecords(groups);
+        return iPage;
     }
 }

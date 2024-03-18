@@ -6,6 +6,7 @@ import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.modules.common.domain.BelongStation;
@@ -31,10 +32,7 @@ import org.springframework.data.redis.connection.Message;
 import org.springframework.data.redis.connection.MessageListener;
 import org.springframework.stereotype.Component;
 
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -138,7 +136,7 @@ public class RedisMessageListener implements MessageListener {
                                         int end = value.size() - 1;
                                         for (int i = 0; i < end; i++) {
                                             PriceTagPacket packet = value.get(i);
-                                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.CANCEL).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
+                                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, QueueError.REPLACED_NEW_TASK).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
                                         }
                                         return value.get(end);
                                     }
@@ -238,7 +236,7 @@ public class RedisMessageListener implements MessageListener {
                             if (error - tError > 0) continue;
 
                             try {
-                                TimeUnit.MILLISECONDS.sleep(1000L);
+                                TimeUnit.MILLISECONDS.sleep(2000L);
                             } catch (InterruptedException ignored) {
                             }
 
@@ -254,12 +252,12 @@ public class RedisMessageListener implements MessageListener {
                                 return;
                             }
                         }
-                    } catch (Exception ignored) {
-                        logger.error("TASK EXCEPTION. {}", num);
+                    } catch (Exception e) {
+                        logger.error("TASK EXCEPTION. {}", num, e);
                         redisCacheService.deleteObject(ALIVE);
+                        return;
                     }
-                    // 未全部下发异常终止
-                    log.error("{} 未全部下发异常终止!", num);
+                    log.info("{} 未全部下发,循环已终止!", num);
                 }, 1, TimeUnit.SECONDS);
             }
         }
@@ -311,7 +309,6 @@ public class RedisMessageListener implements MessageListener {
             }
             logger.info("[WHITE] 主题：{}  内容:{}", whiteList.sendAddr(), JSON.toJSONString(whiteList));
             // 标记白名单已推送,设置等待基站15s
-            redisCacheService.setObjectCache(RECV, "Y");
             whites.stream().map(t -> String.format("%010d", t.getId())).forEach(t -> redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + num, t));
             redisCacheService.setObjectCache(RECV, "N", 15, TimeUnit.SECONDS);
             // 启动线程检测名单状态
@@ -323,64 +320,80 @@ public class RedisMessageListener implements MessageListener {
                     Set<BelongStation> belongStationSets = redisCacheService.getSetAll(belongs);
                     // 已用过的基站
                     String EACH_IN = RedisKey.EACH_STATION_IN_STATION + num + ":";
-                    belongStationSets.stream()
+                    Optional<BelongStation> station = belongStationSets.stream()
                             // 过滤出未下发过的基站
                             .filter(t -> !redisCacheService.hashObject(EACH_IN + num))
                             // 获取第一个
-                            .min(Comparator.comparing(BelongStation::getBelong)).ifPresent(t -> {
-                                // 非在册下发任务、更新任务、闪灯任务
-                                String NO_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
-                                String NOT_ENROLL_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + num;
-                                String NOT_ENROLL_LIGHT = RedisKey.GROUP_NOT_ENROLL_LIGHT + num;
-                                // 在册下发任务、更新任务、闪灯任务
-                                String ENROLL_QUEUE = RedisKey.GROUP_SEND_QUEUE + num;
-                                String ENROLL_UPGRADE = RedisKey.GROUP_SEND_UPGRADE + num;
-                                String ENROLL_LIGHT = RedisKey.GROUP_SEND_LIGHT + num;
+                            .min(Comparator.comparing(BelongStation::getBelong));
 
-                                // 新下发任务KEY
-                                String KEY_QUEUE = RedisKey.GROUP_SEND_QUEUE + t.getNum();
-                                // 新升级任务KEY
-                                String KEY_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + t.getNum();
-                                // 新闪灯任务KEY
-                                String KEY_LIGHT = RedisKey.GROUP_SEND_LIGHT + t.getNum();
-                                // 新临时名单
-                                String KEY_IN_LIST = RedisKey.GROUP_STATION_WHITE_IN_LIST + t.getNum();
-                                redisCacheService.popAll(NO_ENROLL_QUEUE).forEach(t1 -> {
-                                    // 临时名单
-                                    redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
-                                    redisCacheService.rPush(KEY_QUEUE, t1);
-                                });
-                                redisCacheService.popAll(NOT_ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(t.getNum())).forEach(t1 -> {
-                                    ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                                        // 临时名单
-                                        redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
-                                    });
-                                    redisCacheService.rPush(KEY_UPGRADE, t1);
-                                });
-                                redisCacheService.popAll(NOT_ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(t.getNum())).forEach(t1 -> {
-                                    // 临时名单
-                                    redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
-                                    redisCacheService.rPush(KEY_LIGHT, t1);
-                                });
+                    // 非在册下发任务、更新任务、闪灯任务
+                    String NOT_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
+                    String NOT_ENROLL_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + num;
+                    String NOT_ENROLL_LIGHT = RedisKey.GROUP_NOT_ENROLL_LIGHT + num;
+                    // 在册下发任务、更新任务、闪灯任务
+                    String ENROLL_QUEUE = RedisKey.GROUP_SEND_QUEUE + num;
+                    String ENROLL_UPGRADE = RedisKey.GROUP_SEND_UPGRADE + num;
+                    String ENROLL_LIGHT = RedisKey.GROUP_SEND_LIGHT + num;
 
-                                redisCacheService.popAll(ENROLL_QUEUE).forEach(t1 -> {
-                                    // 临时名单
-                                    redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
-                                    redisCacheService.rPush(KEY_QUEUE, t1);
-                                });
-                                redisCacheService.popAll(ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(t.getNum())).forEach(t1 -> {
-                                    ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                                        // 临时名单
-                                        redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
-                                    });
-                                    redisCacheService.rPush(KEY_UPGRADE, t1);
-                                });
-                                redisCacheService.popAll(ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(t.getNum())).forEach(t1 -> {
-                                    // 临时名单
-                                    redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
-                                    redisCacheService.rPush(KEY_LIGHT, t1);
-                                });
-                            });
+                    String nNum = station.map(BelongStation::getNum).orElse(null);
+                    // 任务设置超时
+                    if (nNum == null) {
+                        redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> {
+                            String queueId = ((PriceTagPacket) t).getQueueId();
+                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
+                            logger.warn("{} => {} TIMEOUT_{}", num, ((PriceTagPacket) t).getTagCode(), t);
+                        });
+                        redisCacheService.popAll(ENROLL_QUEUE).forEach(t -> {
+                            String queueId = ((PriceTagPacket) t).getQueueId();
+                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
+                            logger.warn("{} => {} TIMEOUT_{}", num, ((PriceTagPacket) t).getTagCode(), t);
+                        });
+                        return;
+                    }
+                    // 新下发任务KEY
+                    String KEY_QUEUE = RedisKey.GROUP_SEND_QUEUE + nNum;
+                    // 新升级任务KEY
+                    String KEY_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + nNum;
+                    // 新闪灯任务KEY
+                    String KEY_LIGHT = RedisKey.GROUP_SEND_LIGHT + nNum;
+                    // 新临时名单
+                    String KEY_IN_LIST = RedisKey.GROUP_STATION_WHITE_IN_LIST + nNum;
+                    redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t1 -> {
+                        // 临时名单
+                        redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
+                        redisCacheService.rPush(KEY_QUEUE, t1);
+                    });
+                    redisCacheService.popAll(NOT_ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
+                        ((TagUpgrade) t1).getTags().forEach(t2 -> {
+                            // 临时名单
+                            redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
+                        });
+                        redisCacheService.rPush(KEY_UPGRADE, t1);
+                    });
+                    redisCacheService.popAll(NOT_ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(nNum)).forEach(t1 -> {
+                        // 临时名单
+                        redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
+                        redisCacheService.rPush(KEY_LIGHT, t1);
+                    });
+
+                    redisCacheService.popAll(ENROLL_QUEUE).forEach(t1 -> {
+                        // 临时名单
+                        redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
+                        redisCacheService.rPush(KEY_QUEUE, t1);
+                    });
+                    redisCacheService.popAll(ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
+                        ((TagUpgrade) t1).getTags().forEach(t2 -> {
+                            // 临时名单
+                            redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
+                        });
+                        redisCacheService.rPush(KEY_UPGRADE, t1);
+                    });
+                    redisCacheService.popAll(ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(nNum)).forEach(t1 -> {
+                        // 临时名单
+                        redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
+                        redisCacheService.rPush(KEY_LIGHT, t1);
+                    });
+
                 }
             }, 15, TimeUnit.SECONDS);
             return;
