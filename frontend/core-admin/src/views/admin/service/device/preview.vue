@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { saveAndSend } from "@/api/service/device/device";
+import { saveAndSend } from "@/api/service/priceTag/priceTag";
 import translate from "@/hook/useTranslate";
 import { Message } from "@arco-design/web-vue";
 import { computed, ref } from "vue";

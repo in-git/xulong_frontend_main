@@ -49,9 +49,9 @@
 </template>
 
 <script setup lang="ts">
-import { preview } from "@/api/service/device/device";
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
+import { preview } from "@/api/service/priceTag/priceTag";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";

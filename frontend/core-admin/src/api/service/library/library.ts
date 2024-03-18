@@ -2,7 +2,6 @@ import http from "@/api/config/http";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Library } from "./types";
 
-// eslint-disable-next-line import/prefer-default-export
 export function libraryList(query: IQueryParams) {
   return http.request({
     url: `/library/library/list`,

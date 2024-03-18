@@ -89,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { queryResolution } from "@/api/service/device/device";
+import { queryResolution } from "@/api/service/priceTag/priceTag";
 import { IResolution } from "@/api/service/resolution/types";
 import { copyTemplate, listMarket } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";

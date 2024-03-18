@@ -1,41 +1,12 @@
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import http from "@/api/config/http";
+import { IQueryParams, IResponse } from "@/interface/http/IAxios";
 
-// eslint-disable-next-line import/no-cycle
-import http from "../../config/http";
-import { Tag } from "../priceTag/types";
-import { IResolution } from "../resolution/types";
-
-// 查询商品信息列表
-
-export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
+// 删除价签管理
+// eslint-disable-next-line import/prefer-default-export
+export function mediaDeviceList(query: IQueryParams): Promise<IResponse<any>> {
   return http.request({
-    url: "/resolution/resolution/list",
+    url: `/media/device/list`,
     method: "get",
     params: query
-  });
-}
-
-export function queryResolution(): Promise<ITableResponse<IResolution>> {
-  return http.request({
-    url: "/resolution/resolution/query",
-    method: "get"
-  });
-}
-
-// 保存下发
-export function saveAndSend(data: Partial<Tag> & { goodsList: any[] }) {
-  return http.request({
-    url: "/priceTag/priceTag/saveAndSend",
-    method: "put",
-    data
-  });
-}
-
-// 预览图片
-export function preview(params: { goodsList: any[]; templateId?: string; tagCode: string }) {
-  return http.request({
-    url: "/priceTag/priceTag/preview",
-    method: "post",
-    data: params
   });
 }

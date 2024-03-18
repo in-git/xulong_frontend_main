@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { preview } from "@/api/service/device/device";
+import { preview } from "@/api/service/priceTag/priceTag";
 import { listTemplate } from "@/api/service/template/template";
 import { EMAJOR, ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";

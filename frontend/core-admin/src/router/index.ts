@@ -83,6 +83,16 @@ export const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/admin/service/sendqueue/sendqueue.vue")
       },
       {
+        path: "/lcd-queue",
+        name: "lcd-queue",
+        component: () => import("@/views/admin/service/lcd-queue/lcd-queue.vue")
+      },
+      {
+        path: "/lcd-device",
+        name: "lcd-device",
+        component: () => import("@/views/admin/service/lcd-device/lcd-device.vue")
+      },
+      {
         path: "/library",
         name: "library",
         component: () => import("@/views/admin/service/library/library.vue")

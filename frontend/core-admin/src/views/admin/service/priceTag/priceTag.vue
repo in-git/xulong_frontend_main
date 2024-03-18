@@ -338,12 +338,12 @@
 </template>
 
 <script setup lang="ts">
-import { queryResolution } from "@/api/service/device/device";
 import {
   addPriceTag,
   downloadFile,
   listPriceTag,
   manifestFile,
+  queryResolution,
   relations,
   updatePriceTag
 } from "@/api/service/priceTag/priceTag";
