@@ -1,0 +1,152 @@
+<template>
+  <div>
+    <a-row :gutter="24">
+      <a-col :span="12">
+        <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
+          <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationList">
+            <template #option="{ record }">
+              <a-button @click="selectNewStation(record)">
+                <IconCheck />
+              </a-button>
+            </template>
+          </a-table>
+        </a-card>
+      </a-col>
+      <a-col :span="12">
+        <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
+          <a-form-item
+            field="stationName"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['基站名称']"
+            :message="tc['必填']"
+          >
+            <a-input v-model="stationForm.stationName" />
+          </a-form-item>
+          <a-form-item
+            field="stationNum"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['基站编码']"
+          >
+            <a-input v-model="stationForm.stationNum" />
+          </a-form-item>
+          <a-form-item field="stationIp" :label="t['基站IP']">
+            <a-auto-complete v-model="stationForm.stationIp" :data="IPData" />
+          </a-form-item>
+          <a-form-item
+            field="mac"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['MAC地址']"
+          >
+            <a-auto-complete v-model="stationForm.mac" :data="MacData" />
+          </a-form-item>
+          <a-form-item>
+            <div class="flex justify-between w-100">
+              <a-button type="outline" html-type="submit">
+                {{ t["确定"] }}
+              </a-button>
+              <a-popover trigger="click" position="tr">
+                <template #content>
+                  <div style="width: 300px">
+                    <div class="flex flex-col gr-4">
+                      <h3>{{ t["更新基站"] }}</h3>
+                      <a-select v-model="upgradeConfig.type" :options="updateOptions"></a-select>
+                      <a-button @click="upload">
+                        {{ tc["上传文件"] }}
+                        <IconUpload />
+                      </a-button>
+                      <div class="flex flex-nowrap">
+                        <div class="text-nowrap">{{ t["文件"] }}</div>
+                        <a-tag>
+                          {{ upgradeConfig.uri || t["未上传"] }}
+                        </a-tag>
+                      </div>
+
+                      <a-button type="primary" @click="upgrade">
+                        {{ t["上传"] }}
+                      </a-button>
+                    </div>
+                  </div>
+                </template>
+                <a-button v-if="stationForm.stationId"> {{ tc["更新"] }}<IconCaretUp /> </a-button>
+              </a-popover>
+            </div>
+          </a-form-item>
+        </a-form>
+      </a-col>
+    </a-row>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { addStation, updateStation, upgradeStation } from "@/api/service/station/station";
+import { NewStation } from "@/api/service/station/types";
+import { updateFile } from "@/api/service/utils";
+import useTableConfig from "@/hook/useTableConfig";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { useUploadFile } from "@/utils/file";
+import { ref } from "vue";
+import { newStationColumns, showStation } from "../data";
+import { stationColumns } from "../table/data";
+import { stationForm } from "./data";
+
+const newColumns = useTranslateTable("基站管理", newStationColumns);
+const t = translate("基站管理");
+const tc = translate("公共模块");
+const IPData = ["192.168.0.164"];
+const MacData = ["46:90:52:5D:32:1E"];
+const newStationList = ref<Array<NewStation>>();
+const { comTableConfig } = useTableConfig(stationColumns);
+
+const upgradeConfig = ref({
+  type: 0,
+  uri: null,
+  id: ""
+});
+
+const handleSubmit = async () => {
+  if (stationForm.value.stationId) {
+    const res = await updateStation(stationForm.value);
+  } else {
+    const res = await addStation(stationForm.value);
+  }
+  showStation.value = false;
+};
+
+const updateOptions = [
+  {
+    label: t.value["网关应用"],
+    value: 0
+  },
+  {
+    label: t.value["基站射频"],
+    value: 1
+  },
+  {
+    label: "webSocket",
+    value: 2
+  }
+];
+
+const selectNewStation = (item: NewStation) => {
+  stationForm.value.stationIp = item.stationIp;
+  stationForm.value.stationNum = item.stationNum;
+  stationForm.value.mac = item.mac;
+};
+const upload = async () => {
+  const file = await useUploadFile();
+  const result = await updateFile(file);
+  upgradeConfig.value.uri = result.data.data as any;
+};
+
+/**
+ * 注释: 基站升级
+ *
+ * */
+const upgrade = async () => {
+  upgradeConfig.value.id = stationForm.value.stationId;
+  const result = await upgradeStation(upgradeConfig.value);
+};
+</script>
+
+<style lang="scss" scoped></style>
+../data
