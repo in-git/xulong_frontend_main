@@ -118,8 +118,9 @@
           class="w-100 h-100"
           :class="[item.textPosition]"
           data-contextmenu
-          v-text="item.text"
-        ></div>
+        >
+          {{ item.text }}
+        </div>
         <textarea
           v-else
           v-model="item.text"
@@ -200,14 +201,14 @@
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
           data-contextmenu
-          @dblclick="uploadFile('image/*')"
+          @dblclick="showFileSelector = true"
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
         <div
           v-else
           :style="{ transform: `rotate(${item.rotate}deg)` }"
-          @dblclick="uploadFile('image/*')"
+          @dblclick="showFileSelector = true"
         >
           <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" />
         </div>
@@ -254,7 +255,7 @@ import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties, nextTick } from "vue";
 import AuxiliaryLine from "./AuxiliaryLine.vue";
 import SvgContainer from "./SvgContainer.vue";
-import { uploadFile } from "./shape-config/image.event";
+import { showFileSelector } from "./shape-config/image.event";
 import { svgStyle } from "./shape-config/svg.event";
 import {
   getTextStyle,

@@ -32,13 +32,11 @@
     </div>
     <!-- <ShapeTools /> -->
     <Split></Split>
+    <FileSelector v-model:visible="showFileSelector" @change="setImage" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { IShapeProps } from "@/interface/shape/IShape";
-import { findShapeById } from "@/store/events/shape.actions";
-
 import { dragBoxConfig, mouseDirection, multipleSelectMode, selectSet } from "@/data/bus/shapes";
 import {
   currentStage,
@@ -50,11 +48,15 @@ import {
   updateStage
 } from "@/data/bus/stage";
 import "@/event/event.keydown";
+import { IShapeProps } from "@/interface/shape/IShape";
+import { findShapeById } from "@/store/events/shape.actions";
 import { collide, range } from "@/utils/utils";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
+import { setImage, showFileSelector } from "./shape-config/image.event";
 import Split from "./split/Split.vue";
 
 const offset = ref({
