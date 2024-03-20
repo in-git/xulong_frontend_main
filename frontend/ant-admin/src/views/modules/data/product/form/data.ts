@@ -1,6 +1,7 @@
 import type { Product } from '@/api/modules/data/product/types';
 import { openWin } from '@/data/config/window';
 import ProductForm from './ProductForm.vue';
+
 const productObj = {
   goodsId: '',
   goodsName: '',

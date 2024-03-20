@@ -57,6 +57,7 @@ const emit = defineEmits([
 
 const reset = () => {
   searchText.value = '';
+  emit('update:keyword', '');
   emit('reset');
 };
 watch(

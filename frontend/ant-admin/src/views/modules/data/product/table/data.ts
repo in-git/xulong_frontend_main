@@ -6,12 +6,17 @@ import type { DefaultColumn } from '@/types/management';
 
 import type { Key } from 'ant-design-vue/es/table/interface';
 
-export const productQuery = ref<IQuery>({
+interface ProductQuery {
+  goodsName: string;
+}
+
+export const productQuery = ref<IQuery<ProductQuery>>({
   pageNum: 1,
   total: 0,
   isAsc: 'desc',
   //   orderByColumn: 'tag_code',
   pageSize: 20,
+  goodsName: '',
 });
 
 export const productData = ref<Product[]>([]);
@@ -20,7 +25,7 @@ export const productKeys = ref<Key[]>([]);
 
 export const loadProductData = async () => {
   tableLoading.value = true;
-  const { data } = await listGoods();
+  const { data } = await listGoods(productQuery.value);
 
   productData.value = data.rows;
   tableLoading.value = false;

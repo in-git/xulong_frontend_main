@@ -13,7 +13,7 @@
       </a-layout-header>
 
       <a-layout-content>
-        <div class="flex gc-4 h-100">
+        <div class="flex h-100">
           <div class="sub-menus px-4">
             <template v-if="menuList.length > 0">
               <div class="my-12 text-12 text-999 text-bold text-center">
@@ -32,9 +32,9 @@
             <a-empty v-else class="mt-24" description="Please select the parent router"></a-empty>
           </div>
 
-          <div class="flex-1">
+          <div class="flex-1 pl-4">
             <TabsVue></TabsVue>
-            <div style="height: calc(100% - 48px); overflow-y: auto">
+            <div style="height: calc(100% - 48px); overflow-y: auto" v-if="reloadKey">
               <RouterView v-slot="{ Component }">
                 <transition name="slide-fade">
                   <KeepAlive>
@@ -64,7 +64,7 @@ import LayoutHeader from './header/LayoutHeader.vue';
 import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
 import MenuVue from './menus/Menu.vue';
 import TabsVue from './tabs/Tabs.vue';
-import { createRouterHistory, routerHistory } from './tabs/tabs';
+import { createRouterHistory, reloadKey, routerHistory } from './tabs/tabs';
 
 const authStore = useAuthStore();
 const page = pageStore();

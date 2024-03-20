@@ -13,7 +13,7 @@
       "
       :custom-row="customRow"
       :scroll="{ y: page.$state.pagination.height }"
-      :loading="fieldLoading"
+      :loading="tableLoading"
       :size="page.$state.table.size"
       :sticky="page.$state.table.sticky"
       @change="pageChange"
@@ -82,14 +82,8 @@ import type {
 } from 'ant-design-vue/es/table/interface';
 import { editFieldForm } from './data';
 
-import {
-  fieldData,
-  fieldLoading,
-  fieldQuery,
-  filedColumns,
-  filedKeys,
-  loadFieldData,
-} from './data';
+import { tableLoading } from '@/data/table/config';
+import { fieldData, fieldQuery, filedColumns, filedKeys, loadFieldData } from './data';
 
 const page = pageStore();
 

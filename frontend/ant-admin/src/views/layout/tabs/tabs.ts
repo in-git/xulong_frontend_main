@@ -35,3 +35,4 @@ export const createRouterHistory = (history: RouterHistory) => {
     name: history.name,
   });
 };
+export const reloadKey = ref(true);

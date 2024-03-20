@@ -1,6 +1,6 @@
 <template>
   <div class="router-tabs flex align-center">
-    <div class="tabs gc-4" ref="tagRef">
+    <div class="tabs gc-4 flex-1" ref="tagRef">
       <div
         v-for="(item, key) in routerHistory"
         :key="item.name"
@@ -15,6 +15,9 @@
         </span>
       </div>
     </div>
+    <div class="system-icon" @click="reload">
+      <ReloadOutlined />
+    </div>
   </div>
 </template>
 
@@ -27,12 +30,13 @@ import nProgress from 'nprogress';
 import {
   createRouterHistory,
   currentTab,
+  reloadKey,
   routerHistory,
-  routerKey,
   type RouterHistory,
 } from './tabs';
 
 const tagRef = ref();
+
 nextTick(() => {
   useSortable(tagRef, routerHistory, {
     animation: 200,
@@ -57,6 +61,15 @@ const deleteTab = (item: string) => {
   }
   createRouterHistory(routerHistory.value[lastIndex]);
 };
+
+const reload = () => {
+  nProgress.start();
+  reloadKey.value = false;
+  nextTick(() => {
+    reloadKey.value = true;
+  });
+  nProgress.done();
+};
 const setContextmenu = (item: RouterHistory) => {
   const e = window.event as MouseEvent;
   e.preventDefault();
@@ -76,15 +89,15 @@ const setContextmenu = (item: RouterHistory) => {
       {
         title: 'Close others',
         icon: markRaw(DeleteOutlined),
-        action() {},
-      },
-      {
-        title: 'Reload',
-        icon: markRaw(ReloadOutlined),
         action() {
-          nProgress.start();
-          routerKey.value = !routerKey.value;
-          nProgress.done();
+          const name: string = contextmenuConfig.value.data.name;
+          console.log(name, item.name);
+
+          routerHistory.value = routerHistory.value.filter((e, i) => {
+            if (name === e.name || i === 0) {
+              return e;
+            }
+          });
         },
       },
     ],

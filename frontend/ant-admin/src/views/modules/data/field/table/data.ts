@@ -1,6 +1,7 @@
 import type { IQuery } from '@/api/config/types';
 import { listField } from '@/api/modules/data/field/field';
 import type { Field } from '@/api/modules/data/field/types';
+import { tableLoading } from '@/data/table/config';
 import type { DefaultColumn } from '@/types/management';
 import { useCloned } from '@vueuse/core';
 import type { Key } from 'ant-design-vue/es/vc-table/interface';
@@ -33,7 +34,6 @@ const queryObj: IQuery & {
 };
 
 export const fieldQuery = ref<IQuery>(queryObj);
-export const fieldLoading = ref(false);
 export const filedKeys = ref<Key[]>([]);
 
 export const optionalList = [];
@@ -50,9 +50,11 @@ export const editFieldForm = (item: Field) => {
   openFieldForm();
 };
 export const loadFieldData = async () => {
-  fieldLoading.value = true;
+  console.log('load');
+
+  tableLoading.value = true;
   const { data } = await listField(fieldQuery.value);
   fieldData.value = data.rows;
-  fieldLoading.value = false;
+  tableLoading.value = false;
   fieldQuery.value.total = data.total;
 };

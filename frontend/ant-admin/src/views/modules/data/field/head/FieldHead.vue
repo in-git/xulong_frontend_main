@@ -9,6 +9,7 @@
       v-model:keyword="fieldQuery.fieldName"
       placeholder="Please input field name"
       @clear="reset"
+      @reload="loadFieldData"
     >
       <a-popconfirm
         placement="bottom"

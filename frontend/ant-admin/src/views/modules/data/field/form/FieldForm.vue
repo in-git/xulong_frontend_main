@@ -1,57 +1,40 @@
 <template>
   <div class="system-form">
-    <a-card class="mb-12">
+    <a-card class="mb-8">
       <h1 class="text-bold text-24">
         Edit
         <a-tag class="text-16">{{ fieldForm.fieldName }}</a-tag>
       </h1>
     </a-card>
-    <a-form
-      :model="fieldForm"
-      @finish="finish"
-      :label-col="{
-        span: 4,
-      }"
-      :wrapper-col="{
-        span: 8,
-        offset: 1,
-      }"
-    >
+    <a-form :model="fieldForm" @finish="finish" layout="vertical">
       <a-space direction="vertical" :size="16" class="w-100">
         <a-card>
           <a-form-item label="Field name" name="fieldName">
             <a-input
-              class="w-100"
               placeholder="Please input field name"
               v-model:value="fieldForm.fieldName"
+              style="width: 200px"
             ></a-input>
           </a-form-item>
 
           <a-form-item label="Status" name="status">
-            <div class="flex justify-right">
-              <a-radio-group v-model:value="fieldForm.status" button-style="solid">
-                <a-radio-button v-for="item in statusOptions" :key="item.value" :value="item.value">
-                  {{ item.label }}
-                </a-radio-button>
-              </a-radio-group>
-            </div>
+            <a-radio-group
+              v-model:value="fieldForm.status"
+              button-style="solid"
+              :options="statusOptions"
+            ></a-radio-group>
           </a-form-item>
-
           <a-form-item label="Field type" name="fieldType">
-            <div class="flex justify-right">
-              <a-radio-group v-model:value="fieldForm.fieldType" button-style="solid">
-                <a-radio-button v-for="item in filedOptions" :key="item.value" :value="item.value">
-                  {{ item.label }}
-                </a-radio-button>
-              </a-radio-group>
-            </div>
+            <a-radio-group v-model:value="fieldForm.fieldType" button-style="solid">
+              <a-radio-button v-for="item in filedOptions" :key="item.value" :value="item.value">
+                {{ item.label }}
+              </a-radio-button>
+            </a-radio-group>
           </a-form-item>
-
+          <a-divider></a-divider>
           <a-row>
-            <a-col :span="8" :offset="5">
-              <div class="text-right">
-                <FormSave :mode="fieldForm.fieldId"></FormSave>
-              </div>
+            <a-col :span="8">
+              <FormSave :mode="fieldForm.fieldId"></FormSave>
             </a-col>
           </a-row>
         </a-card>
