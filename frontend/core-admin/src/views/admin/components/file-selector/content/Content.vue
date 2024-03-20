@@ -147,6 +147,7 @@ const select = (item: Library) => {
 const deleteItem = async () => {
   const { msg } = await deleteLibrary([libraryForm.value.resId]);
   Message.success(msg);
+  getList();
 };
 
 watch(currentLibrarySize, () => {

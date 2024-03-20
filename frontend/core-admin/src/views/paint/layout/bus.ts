@@ -50,8 +50,6 @@ export const onDrop = async (e: DragEvent) => {
       stageConfig.value.h = currentStage.value.h;
       // data.subs.forEach((v: IStage) => {
       //   if (v.alias === "a") {
-      //     console.log(v);
-
       //     currentStage.value.components = v.components;
       //   }
       // });
@@ -61,7 +59,6 @@ export const onDrop = async (e: DragEvent) => {
       stageConfig.value.id = "";
     } catch (error) {
       // 没有导入正确的数据
-      console.log(error);
     }
   }
   Array.from(files).forEach(async (file) => {

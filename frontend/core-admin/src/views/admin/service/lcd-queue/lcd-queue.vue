@@ -1,5 +1,8 @@
 <template>
-  <div class="lcd-queue">lcd-queue</div>
+  <div class="lcd-queue">
+    <a-card class="mb-8"> 下发记录 </a-card>
+    <a-table></a-table>
+  </div>
 </template>
 
 <script setup lang="ts">

@@ -114,8 +114,6 @@ const preview = () => {
 };
 
 const exportJson = () => {
-  console.log(stageConfig.value);
-
   downloadText(JSON.stringify(stageConfig.value), "CONFIG.json");
 };
 </script>

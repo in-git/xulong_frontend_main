@@ -78,6 +78,11 @@ export const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/admin/service/resolution/resolution.vue")
       },
       {
+        path: "/light-queue",
+        name: "light-queue",
+        component: () => import("@/views/admin/service/light-queue/light-queue.vue")
+      },
+      {
         path: "/sendqueue",
         name: "sendqueue",
         component: () => import("@/views/admin/service/sendqueue/sendqueue.vue")

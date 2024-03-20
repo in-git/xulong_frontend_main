@@ -48,7 +48,7 @@
 
         <a-row>
           <a-col :span="8" :offset="4">
-            <a-button type="primary" html-type="submit">Save</a-button>
+            <a-button type="primary" html-type="submit" :loading="loading">Save</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -61,12 +61,13 @@ import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
+import { ref } from "vue";
 import { currentLibrarySize, sizeList } from "../../sidebar/data";
 import { typeOptions } from "../data";
 import { fileList, libraryForm, showLibraryForm } from "./data";
 
 const bus = useEventBus("library");
-
+const loading = ref(false);
 const fileChange = () => {
   libraryForm.value.uri = fileList.value[0]?.url || "empty";
 };
@@ -76,6 +77,7 @@ const clear = () => {
 };
 const submit = async () => {
   const file = fileList.value[0];
+  loading.value = true;
   if (libraryForm.value.resId) {
     const { msg } = await updateLibrary(libraryForm.value);
     Message.success(msg);
@@ -89,6 +91,7 @@ const submit = async () => {
   }
   showLibraryForm.value = !showLibraryForm.value;
   bus.emit();
+  loading.value = false;
 };
 
 const sizeOptions = sizeList.value.map((e) => {

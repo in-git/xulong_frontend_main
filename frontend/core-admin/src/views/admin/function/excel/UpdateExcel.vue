@@ -81,7 +81,7 @@ const list: Types[] = [
     desc: "录入一批标签到系统",
     type: 0,
     async download() {
-      await fileTemplate("/priceTag/priceTag/warehouse/xlsx", 0);
+      await fileTemplate("/priceTag/priceTag/warehouse/xlsx");
       Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
@@ -97,13 +97,13 @@ const list: Types[] = [
     type: 0,
     desc: `同时绑定一批(商品,模板,标签),且更新标签`,
     async download() {
-      await fileTemplate("/priceTag/priceTag/xlsx", 1);
+      await fileTemplate("/priceTag/priceTag/xlsx");
       Message.success("success");
     },
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/xlsx", "1");
+      const result = await updateFile(file, "/priceTag/priceTag/xlsx");
       getResult(result.data);
     },
     auth: true
@@ -112,8 +112,10 @@ const list: Types[] = [
     title: "商品批量添加",
     type: 0,
     desc: "录入一批商品到系统",
-    download() {
-      fileTemplate("/goods/goods/xlsx", 0);
+    async download() {
+      await fileTemplate("/goods/goods/xlsx", {
+        type: "0"
+      });
       Message.success("success");
     },
     url: "/goods/goods/xlsx",
@@ -129,7 +131,9 @@ const list: Types[] = [
     type: 0,
     desc: "修改一批商品价格,且更新标签",
     async download() {
-      await fileTemplate("/goods/goods/xlsx", 1);
+      await fileTemplate("/goods/goods/xlsx", {
+        type: "1"
+      });
       Message.success("success");
     },
     url: "/goods/goods/xlsx",

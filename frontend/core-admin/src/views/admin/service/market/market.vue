@@ -117,7 +117,8 @@ const query = ref<Required<IQueryParams>>({
   resolutionId: "",
   total: 0,
   isAsc: "desc",
-  orderByColumn: "create_time"
+  orderByColumn: "create_time",
+  scoped: "0"
 });
 const cardList = ref<ITemplate[]>([]);
 /* 分辨率列表 */
