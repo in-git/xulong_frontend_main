@@ -22,7 +22,7 @@
         selectedRowKeys: stationKeys,
         onChange,
       }"
-      rowKey="any"
+      rowKey="stationId"
     ></a-table>
   </div>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <div class="form-save">
-    <a-button type="primary" size="middle" htmlType="submit" v-bind="$attrs">
+    <a-button type="primary" size="middle" htmlType="submit" v-bind="$attrs" :loading="loading">
       <template #icon>
         <SaveOutlined />
       </template>
@@ -14,6 +14,7 @@
 withDefaults(
   defineProps<{
     mode: string;
+    loading: boolean;
   }>(),
   {},
 );

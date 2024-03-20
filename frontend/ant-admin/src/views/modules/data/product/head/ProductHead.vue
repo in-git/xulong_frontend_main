@@ -6,7 +6,7 @@
       @create="create"
       @reload="loadProductData"
       @search="loadProductData"
-      v-model:keyword="productQuery.goodsName"
+      v-model:keyword="productQuery.keyword"
     ></TableHead>
   </div>
 </template>

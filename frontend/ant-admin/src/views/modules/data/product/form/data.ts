@@ -23,6 +23,7 @@ export const showProductForm = () => {
     component: markRaw(ProductForm),
     w: 1200,
     h: 800,
+    id: 'product',
   });
 };
 export const resetProductForm = () => {

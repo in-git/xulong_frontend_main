@@ -34,3 +34,12 @@ export interface Product {
   tagCount?: any;
   expands?: any;
 }
+export interface ExpandsFields {
+  expandId?: any;
+  goodsId?: any;
+  fieldId: string;
+  value?: any;
+  fieldCode: string;
+  fieldName: string;
+  status: string;
+}

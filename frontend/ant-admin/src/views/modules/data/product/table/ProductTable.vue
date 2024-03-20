@@ -28,6 +28,14 @@
         <template v-if="column.key === 'imgSrc'">
           <a-image :src="record.imgSrc"></a-image>
         </template>
+        <template v-else-if="column.key === 'optional'">
+          <a-dropdown-button trigger="click" @click="editProductForm(record as Product)">
+            <div>Edit</div>
+            <template #overlay>
+              <Contextmenu :menu-list="dropdownList" :record="record" />
+            </template>
+          </a-dropdown-button>
+        </template>
       </template>
     </a-table>
   </div>
@@ -38,13 +46,22 @@ import type { Product } from '@/api/modules/data/product/types';
 import { tableLoading } from '@/data/table/config';
 import { findColumnByName } from '@/store/columns/utils';
 import { pageStore } from '@/store/page/utils';
+import Contextmenu from '@/views/components/contextmenu/Contextmenu.vue';
 import type {
   FilterValue,
   Key,
   SorterResult,
   TablePaginationConfig,
 } from 'ant-design-vue/es/table/interface';
-import { loadProductData, productColumns, productData, productKeys, productQuery } from './data';
+import { productColumns } from './columns';
+import {
+  dropdownList,
+  editProductForm,
+  loadProductData,
+  productData,
+  productKeys,
+  productQuery,
+} from './data';
 
 const page = pageStore();
 
