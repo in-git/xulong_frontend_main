@@ -43,5 +43,6 @@ const disableGroup = computed(() => {
   border-left: 1px solid #ddd;
   height: 100%;
   width: 380px;
+  overflow-y: auto;
 }
 </style>

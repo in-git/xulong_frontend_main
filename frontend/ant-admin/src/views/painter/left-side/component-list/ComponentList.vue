@@ -23,6 +23,7 @@
       class="mt-8"
       title="Dynamic text"
       :body-style="{ maxHeight: '516px', overflow: 'auto' }"
+      :loading="loading"
     >
       <template #extra>
         <a-tooltip title="Update local fields">
@@ -33,9 +34,9 @@
       </template>
       <ul class="component-list dynamic-list" ref="dynamicRef">
         <li
-          v-for="(item, key) in painterStore.$state.additionalFields"
+          v-for="item in painterStore.$state.additionalFields"
           :key="item.fieldId"
-          @click="createDynamicText(item.fieldName)"
+          @click="createDynamicText(item.fieldName, item.fieldType)"
         >
           <img :src="textPng" width="24" />
           <div class="text-10 text-999 text-nowrap">
@@ -57,8 +58,10 @@ import { componentList, createDynamicText, createShape, dynamicComponentList } f
 
 const dynamicRef = ref();
 const painterStore = usePainterStore();
+const loading = ref(false);
 
 const getFieldList = async (update = false) => {
+  loading.value = true;
   const { data } = await expandFields(true);
   if (update) {
     painterStore.$state.additionalFields = [];
@@ -66,6 +69,7 @@ const getFieldList = async (update = false) => {
   if (painterStore.$state.additionalFields.length === 0) {
     painterStore.$state.additionalFields = data.data || [];
   }
+  loading.value = false;
 };
 
 onMounted(async () => {

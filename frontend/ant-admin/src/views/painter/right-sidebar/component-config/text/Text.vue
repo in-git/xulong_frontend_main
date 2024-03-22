@@ -73,6 +73,7 @@
         <StyleVue></StyleVue>
       </a-flex>
     </a-card>
+    <Decimals v-if="currentComponent.type === 'd-text' && currentComponent.fieldType === '1'" />
   </div>
 </template>
 
@@ -81,9 +82,12 @@ import GridVue from '@/components/grid/Grid.vue';
 import ColorPicker from '@/views/components/color-picker/ColorPicker.vue';
 import { currentComponent } from '@/views/painter/data/components';
 import { addToHistory } from '@/views/painter/data/redo';
-import StyleVue from './Style.vue';
 import { textPositionOptions } from './data';
+import Decimals from './Decimals.vue';
+import StyleVue from './Style.vue';
+
 const inputMode = ref(false);
+console.log(currentComponent.value);
 </script>
 
 <style lang="scss" scoped>

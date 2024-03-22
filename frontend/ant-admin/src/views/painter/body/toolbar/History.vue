@@ -67,13 +67,8 @@ const selectLog = (index: number) => {
 };
 watch([visible, pointer], () => {
   nextTick(() => {
-    // if (historyRef.value) {
-    //   historyRef.value.scrollTo({
-    //     top: historyRef.value.scrollHeight,
-    //   });
-    // }
     if (logRef.value) {
-      const el = logRef.value[pointer.value];
+      const el = logRef.value[pointer.value - 1];
       el?.scrollIntoView({
         behavior: 'smooth',
       });

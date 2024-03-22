@@ -31,8 +31,7 @@
       <!-- more -->
       <template #extra>
         <a-button type="link" @click="more = !more">
-          <RightOutlined v-if="!more" />
-          <DownOutlined v-else />
+          <SettingOutlined />
         </a-button>
       </template>
       <Transition name="fade">

@@ -15,10 +15,11 @@ interface Component {
   image: string;
 }
 
-export const createDynamicText = (text: string) => {
+export const createDynamicText = (text: string, fieldType: string) => {
   currentStage.value.components?.push(
     new DText({
       text,
+      fieldType,
     }),
   );
 };

@@ -37,7 +37,17 @@ export const viewOptions = [
   },
 ];
 export const copy = () => {
-  if (currentComponent.value) copied.value = [useCloned(currentComponent.value).cloned.value];
+  copied.value = [];
+  if (groupConfig.value.selectedComponents.length > 0) {
+    copied.value = useCloned(
+      groupConfig.value.selectedComponents.map(e => {
+        e.draggable = true;
+        e.resizable = true;
+        return e;
+      }),
+    ).cloned.value;
+  } else if (currentComponent.value)
+    copied.value = [useCloned(currentComponent.value).cloned.value];
   message.success('Copied');
 };
 export const paste = () => {

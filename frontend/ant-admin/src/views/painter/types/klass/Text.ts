@@ -64,6 +64,7 @@ export class Text extends Shape {
 
   /* 单词的间距 */
   wordSpacing: number = 0;
+  /* Text color */
   color: COLOR = COLOR.WHITE;
 
   constructor(config?: Partial<Text>) {
@@ -81,13 +82,38 @@ export class Text extends Shape {
     }
   }
 }
+
+export interface DecimalsConfig {
+  /* 字体大小 */
+  fontSize: number;
+  color: string;
+  /* 保留的小数位 */
+  toFixed: number;
+  /* 对齐，上标，下标 */
+  align: 'superscript' | 'subscript' | 'normal';
+  /* 是否具有小数点 */
+  includeDecimal: boolean;
+  /* 是否显示小数位 */
+  hasDecimal: boolean;
+}
 /* 动态条形码 */
 export class DText extends Text {
-  constructor(config?: Partial<DraggableProps>) {
+  decimal?: DecimalsConfig;
+  fieldType: '0' | '1' | '2' = '0';
+  constructor(config?: Partial<DraggableProps | DText>) {
     super(config);
     this.type = 'd-text';
     if (config) {
       this.text = `{{${config.text}}}`;
+      this.fieldType = config.fieldType;
     }
+    this.decimal = {
+      fontSize: 12,
+      color: '',
+      toFixed: 2,
+      align: 'normal',
+      includeDecimal: true,
+      hasDecimal: true,
+    };
   }
 }
