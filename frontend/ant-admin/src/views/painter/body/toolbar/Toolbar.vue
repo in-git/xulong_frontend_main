@@ -61,38 +61,16 @@ import {
   DownOutlined,
   SnippetsOutlined,
 } from '@ant-design/icons-vue';
-import { useCloned } from '@vueuse/core';
-import { message } from 'ant-design-vue';
-import { nanoid } from 'nanoid';
 import { deleteShape } from '../../data/actions';
-import { copied, currentComponent, currentStage, getZIndex } from '../../data/components';
+import { copied, currentComponent } from '../../data/components';
 import { stageConfig } from '../../data/stage';
 import PreviewVue from '../preview/Preview.vue';
 import History from './History.vue';
-import { functions, viewOptions } from './data';
+import { copy, functions, paste, viewOptions } from './data';
 
 const emit = defineEmits(['to-center']);
 const toCenter = () => {
   emit('to-center');
-};
-
-const copy = () => {
-  if (currentComponent.value) copied.value = [useCloned(currentComponent.value).cloned.value];
-  message.success('Copied');
-};
-const paste = () => {
-  copied.value.forEach(e => {
-    if (!currentStage.value || !currentStage.value.components) return;
-    else {
-      e.x += 2;
-      e.y += 2;
-      e.id = nanoid(8);
-      e.z = getZIndex();
-      currentStage.value.components.push({
-        ...e,
-      });
-    }
-  });
 };
 </script>
 

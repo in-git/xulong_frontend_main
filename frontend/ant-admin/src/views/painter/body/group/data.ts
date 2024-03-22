@@ -37,7 +37,7 @@ export const deleteGroup = () => {
     scale: 1,
     id: '',
   };
-  panel.value = 'group';
+  panel.value = 'stage';
 };
 export const removeChildrenFromGroup = () => {
   if (groupConfig.value.selectedComponents.length === 0) {

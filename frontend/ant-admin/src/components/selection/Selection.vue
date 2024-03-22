@@ -47,7 +47,9 @@ const clear = () => {
 };
 
 const onmousedown = (event: MouseEvent) => {
-  if (props.disable) return;
+  console.log(props.disable);
+
+  if (!props.disable) return;
   const startX = event.x;
   const startY = event.y;
   const targetDom = event.target as HTMLElement;

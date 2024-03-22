@@ -22,7 +22,7 @@ app.use(plugins);
 app.use(directives);
 
 app.use(ArcoVue);
-app.use(pinia);
-app.use(ArcoVueIcon);
 
+app.use(ArcoVueIcon);
+app.use(pinia);
 app.mount("#app");

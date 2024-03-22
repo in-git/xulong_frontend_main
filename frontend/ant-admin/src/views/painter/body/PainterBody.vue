@@ -1,5 +1,6 @@
 <template>
-  <div class="flex-1 painter-body relative">
+  <div class="flex-1 painter-body relative" id="painter-parent">
+    <Ruler />
     <ToolbarVue @to-center="center"></ToolbarVue>
     <div @wheel="onWheel" class="draggable-container" @mousedown="movePainter">
       <div
@@ -20,6 +21,7 @@
           :draggable="false"
           :style="{ background: stageConfig.backgroundColor }"
           class="no-border"
+          :class="{ 'parent-disabled': allowDrag }"
         >
           <div class="resolution">{{ stageConfig.w }} x{{ stageConfig.h }}</div>
           <DraggableVue />
@@ -38,9 +40,10 @@ import type { CSSProperties } from 'vue';
 import { currentComponent, currentStage } from '../data/components';
 import { stageConfig } from '../data/stage';
 import { panel } from '../right-sidebar/data';
-import { movePainter, toCenter } from './data';
+import { allowDrag, movePainter, toCenter } from './data';
 import DraggableVue from './draggable/Draggable.vue';
 import { groupConfig, removeChildrenFromGroup } from './group/data';
+import Ruler from './ruler/Ruler.vue';
 import ToolbarVue from './toolbar/Toolbar.vue';
 const containerRef = ref();
 

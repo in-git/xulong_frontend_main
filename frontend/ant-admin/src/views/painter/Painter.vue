@@ -22,6 +22,8 @@ import RightSidebar from './right-sidebar/RightSidebar.vue';
 
 import CreatePainter from './create-painter/CreatePainter.vue';
 import { isFinished } from './painter';
+
+import './data/keyboard';
 </script>
 
 <style lang="scss" scoped>

@@ -1,5 +1,9 @@
 import { DragOutlined } from '@ant-design/icons-vue';
-import { painterConfig } from '../data';
+import { useCloned } from '@vueuse/core';
+import { message } from 'ant-design-vue';
+import { nanoid } from 'nanoid';
+import { copied, currentComponent, currentStage, getZIndex } from '../../data/components';
+import { allowDrag } from '../data';
 import { groupConfig } from '../group/data';
 
 export const functions = [
@@ -7,10 +11,10 @@ export const functions = [
     tip: 'Drag panel',
     icon: markRaw(DragOutlined),
     action() {
-      painterConfig.value.allowDrag = !painterConfig.value.allowDrag;
+      allowDrag.value = !allowDrag.value;
       groupConfig.value.allowSelection = !groupConfig.value.allowSelection;
     },
-    active: () => painterConfig.value.allowDrag,
+    active: () => allowDrag.value,
   },
 ];
 
@@ -32,3 +36,21 @@ export const viewOptions = [
     label: '200%',
   },
 ];
+export const copy = () => {
+  if (currentComponent.value) copied.value = [useCloned(currentComponent.value).cloned.value];
+  message.success('Copied');
+};
+export const paste = () => {
+  copied.value.forEach(e => {
+    if (!currentStage.value || !currentStage.value.components) return;
+    else {
+      e.x += 2;
+      e.y += 2;
+      e.id = nanoid(8);
+      e.z = getZIndex();
+      currentStage.value.components.push({
+        ...e,
+      });
+    }
+  });
+};

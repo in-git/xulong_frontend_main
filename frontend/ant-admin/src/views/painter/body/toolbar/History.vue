@@ -74,7 +74,7 @@ watch([visible, pointer], () => {
     // }
     if (logRef.value) {
       const el = logRef.value[pointer.value];
-      el.scrollIntoView({
+      el?.scrollIntoView({
         behavior: 'smooth',
       });
     }

@@ -1,13 +1,11 @@
 import { useElementBounding } from '@vueuse/core';
 import { stageConfig } from '../data/stage';
 
-export const painterConfig = ref({
-  allowDrag: false,
-});
+export const allowDrag = ref(false);
 
 /* Move painter */
 export const movePainter = (de: MouseEvent) => {
-  if (painterConfig.value.allowDrag) {
+  if (allowDrag.value) {
     const domRect = {
       x: 0,
       y: 0,

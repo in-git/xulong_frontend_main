@@ -146,7 +146,7 @@ import { addToHistory } from '../../data/redo';
 import { stageConfig } from '../../data/stage';
 import { panel } from '../../right-sidebar/data';
 import type { DraggableProps } from '../../types/types';
-import { painterConfig } from '../data';
+import { allowDrag } from '../data';
 import { editText, getTextStyle } from './data';
 
 const painterStore = usePainterStore();
@@ -160,14 +160,14 @@ const resizing = (x: number, y: number, w: number, h: number) => {
   // currentComponent.value!.w = w;
   // currentComponent.value!.h = h;
 };
-const props = defineProps<{
+defineProps<{
   children: DraggableProps[];
   parentId: string;
 }>();
 
 const onComponentActivated = (item: DraggableProps) => {
   currentComponent.value = item;
-  painterConfig.value.allowDrag = false;
+  allowDrag.value = false;
 };
 
 const onComponentDeactivated = (config: DraggableProps) => {};
