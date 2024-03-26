@@ -1,5 +1,6 @@
 package com.vanvov.modules.app.controller;
 
+import com.vanvov.common.annotation.AuthIgnore;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.app.domain.EptAppVersion;
 import com.vanvov.modules.app.service.IEptAppVersionService;
@@ -97,6 +98,8 @@ public class EptAppVersionController {
      * @param platform 平台类型
      * @param integer  版号
      */
+    @AuthIgnore
+    @GetMapping("latest")
     @SuccessHandle
     public Object latest(@RequestParam("platform") String platform, @RequestParam("code") Integer integer) {
         return iEptAppVersionService.latest(platform, integer);

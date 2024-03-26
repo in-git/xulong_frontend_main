@@ -235,8 +235,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                 }
                 _topic.setImageStr(builder.toString());
                 // 发送标识
-                _topic.setStatus((byte) 0);
-                logger.info("[DISPLAY REISSUE ID] 主题：{}  内容:{}", _topic.sendAddr(), JSON.toJSONString(_topic));
+                _topic.setStatus(queue.getStatus());
+                logger.info("[DISPLAY{} REISSUE ID] 主题：{}  内容:{}", (byte) 0 == _topic.getStatus() ? "" : " RE", _topic.sendAddr(), JSON.toJSONString(_topic));
                 //DISPLAY_END
                 // 设置状态为更新中
                 lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();

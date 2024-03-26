@@ -28,27 +28,27 @@ public class EptAppVersionVo extends PramsVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * A版本名称
+     * 版本名称
      */
-    private String versionName;
+    private String name;
 
     /**
      * A版本号
      */
-    @FieldExecuteAttr(required = "A版本号不能为空")
-    private Long number;
+    @FieldExecuteAttr(required = "版本号不能为空")
+    private Long version;
 
     /**
      * 文件大小
      */
     @FieldExecuteAttr
-    private Long fileSize;
+    private Long bytes;
 
     /**
      * 链接地址
      */
     @FieldExecuteAttr(required = "链接地址不能为空")
-    private String fileUri;
+    private String uri;
 
     /**
      * 平台类型(0 Android 1 IOS)
@@ -59,7 +59,7 @@ public class EptAppVersionVo extends PramsVo implements Serializable {
     /**
      * 强制更新 (Y是 N否)
      */
-    private String force;
+    private String forceUpdate;
 
     /**
      * 更新明细

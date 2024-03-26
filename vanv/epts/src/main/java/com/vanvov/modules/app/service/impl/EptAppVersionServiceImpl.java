@@ -52,7 +52,7 @@ public class EptAppVersionServiceImpl extends ServiceImpl<EptAppVersionMapper, E
     @Override
     public EptAppVersionVo latest(String platform, Integer integer) {
         LambdaQueryWrapper<EptAppVersion> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(EptAppVersion::getPlatform, platform).ge(EptAppVersion::getNumber, integer).orderByDesc(EptAppVersion::getCreateTime);
+        wrapper.eq(EptAppVersion::getPlatform, platform).gt(EptAppVersion::getVersion, integer).orderByDesc(EptAppVersion::getCreateTime);
         EptAppVersion version = baseMapper.selectList(wrapper).stream().findFirst().orElse(null);
         if (version == null) return null;
         return CglibBeanCopierUtils.copyProperties(version, EptAppVersionVo.class);

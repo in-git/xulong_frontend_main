@@ -3,19 +3,19 @@
 <mapper namespace="com.vanvov.modules.app.mapper.EptAppVersionMapper">
     <!-- 查询列表字段 -->
     <resultMap id="EptAppVersionResult" type="com.vanvov.modules.app.vo.EptAppVersionVo">
-        <id property="versionName" column="version_name"/>
-        <result property="number" column="number"/>
-        <result property="fileSize" column="file_size"/>
-        <result property="fileUri" column="file_uri"/>
+        <id property="name" column="name"/>
+        <result property="version" column="version"/>
+        <result property="bytes" column="bytes"/>
+        <result property="uri" column="uri"/>
         <result property="platform" column="platform"/>
-        <result property="force" column="force"/>
+        <result property="forceUpdate" column="force_update"/>
         <result property="note" column="note"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptAppVersion_Column_List">
-        version_name , number , file_size , file_uri , platform , `force` , note , create_time , update_time
+        name , version , bytes , uri , platform , force_update , note , create_time , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptAppVersionResult">
@@ -24,7 +24,7 @@
         from ept_app_version
         <where>
             <if test="ew.platform != null  and ew.platform != ''">
-                and type = #{ew.type}
+                and platform = #{ew.platform}
             </if>
         </where>
     </select>

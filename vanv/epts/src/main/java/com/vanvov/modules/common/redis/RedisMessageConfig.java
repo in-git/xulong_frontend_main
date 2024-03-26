@@ -35,6 +35,8 @@ public class RedisMessageConfig {
         container.setConnectionFactory(connectionFactory);
         // 推图
         container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_SEND_QUEUE));
+        // 推图超时
+        container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_RE_SEND_QUEUE));
         // 固件升级
         container.addMessageListener(listenerAdapter, new PatternTopic(RedisKey.GROUP_SEND_UPGRADE));
         // 上等

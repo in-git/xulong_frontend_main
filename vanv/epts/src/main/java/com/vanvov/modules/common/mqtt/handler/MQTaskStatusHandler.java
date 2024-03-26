@@ -9,7 +9,6 @@ import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.modules.common.domain.BelongStation;
 import com.vanvov.modules.common.mqtt.domain.MQTaskStatus;
-import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
 import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagRef;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -65,8 +64,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
             log.warn("NOT FOUND STATION ON DB. {}", jo);
             return;
         }
-        boolean CANCEL = null == object.getTaskListNull() || ((byte) 0 != object.getTaskListNull());
-        if (CANCEL) {
+        if (null == object.getTaskListNull() || ((byte) 0 != object.getTaskListNull())) {
             // 名单状态
             String num = object.getStationNum();
             String RECV = RedisKey.GROUP_STATION_WHITE_RECV + num;
@@ -77,6 +75,8 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 redisCacheService.deleteObject(ENROLL);
                 logger.info("{} CANCEL ENROLL_WHITE_NAME. {}", num, object);
 
+                // 超时任务
+                String key0 = RedisKey.GROUP_RE_SEND_QUEUE + num;
                 // 推图任务
                 String key1 = RedisKey.GROUP_SEND_QUEUE + num;
                 // 固件更新
@@ -103,29 +103,17 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     Object[] objects = redisCacheService.lPop(NOT_ENROLL_LIGHT, lCount.intValue()).toArray(Object[]::new);
                     redisCacheService.rPushAll(key3, objects);
                 }
-
+                // 剩余重推任务
+                Long count0 = redisCacheService.countList(key0);
                 // 剩余推图任务
                 Long count1 = redisCacheService.countList(key1);
                 // 剩余固件升级任务
                 Long count2 = redisCacheService.countList(key2);
                 // 剩余闪灯任务
                 Long count3 = redisCacheService.countList(key3);
-                log.info("RECV: {} => {} , {} => {} , {} => {}", key1, count1, key2, count2, key3, count3);
+                log.info("RECV: {} => {} , {} => {} , {} => {} , {} => {}", key0, count0, key1, count1, key2, count2, key3, count3);
                 // 还有任务则发送名单重推
-                redisCacheService.publish(num, RedisKey.GROUP_TASK_RUN, count1 + count2 + count3);
-                //
-                Set<PriceTagRef> objects = redisCacheService.getSetAll(RedisKey.EACH_STATION_IN_PRICE_TAG_TOPIC + object.getStationNum());
-                for (PriceTagRef ref : objects) {
-                    // 临时名单
-                    redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_IN_LIST + ref.getNum(), ref.getTagCode());
-                    // 切换基站推送
-                    PriceTagPacket packet = new PriceTagPacket(ref.getTagCode(), ref.getPacketSn());
-                    packet.setQueueId(ref.getQueueId());
-                    logger.warn("{} => {} DO_RE_PUSH_{} {}", object.getStationNum(), ref.getNum(), ref.getTagCode(), packet);
-                    redisCacheService.publish(ref.getNum(), RedisKey.GROUP_SEND_QUEUE, packet);
-                    // 移除下发的数据
-                    redisCacheService.delHashSet(RedisKey.EACH_STATION_IN_PRICE_TAG_TOPIC + object.getStationNum(), ref);
-                }
+                redisCacheService.publish(num, RedisKey.GROUP_TASK_RUN, count0 + count1 + count2 + count3);
             }
         }
 
@@ -152,6 +140,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 // 价签刷新次数
                                 priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                             }
+                            // 从白名单中移除
                         } else {
                             // 组网顺序
                             String belongs = RedisKey.GROUP_STATION_BELONG + object.getStationNum();
@@ -187,21 +176,11 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 if (belongStation == null) {
                                     queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
                                 } else {
-                                    // 立即重推
-                                    if (t.getState() < 0x80 || CANCEL) {
-                                        // 临时名单
-                                        redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_IN_LIST + belongStation.getNum(), t.getTagCode());
-                                        // 切换基站推送
-                                        PriceTagPacket packet = new PriceTagPacket(t.getTagCode(), t.getPacketSn());
-                                        packet.setQueueId(queueId);
-                                        logger.warn("{} => {} CALL_RE_PUSH_{} {}", object.getStationNum(), belongStation.getNum(), t.getTagCode(), t);
-                                        redisCacheService.publish(belongStation.getNum(), RedisKey.GROUP_SEND_QUEUE, packet);
-                                    } else {
-                                        PriceTagRef ref = new PriceTagRef(t.getTagCode(), t.getPacketSn(), belongStation.getNum());
-                                        ref.setQueueId(queueId);
-                                        redisCacheService.addHashSet(RedisKey.EACH_STATION_IN_PRICE_TAG_TOPIC + object.getStationNum(), ref);
-                                        logger.warn("{} => {} WAIT_RE_PUSH_{} {}", object.getStationNum(), belongStation.getNum(), t.getTagCode(), t);
-                                    }
+                                    logger.info("{} => {} CALL_RE_PUSH_{} {}", object.getStationNum(), belongStation.getNum(), t.getTagCode(), t);
+                                    // 超时重推
+                                    PriceTagRef ref = new PriceTagRef(t.getTagCode(), t.getPacketSn(), belongStation.getNum());
+                                    ref.setQueueId(queueId);
+                                    redisCacheService.publish(belongStation.getNum(), RedisKey.GROUP_RE_SEND_QUEUE, ref);
                                 }
                             } else {
                                 //已超过半个小时,设置为超时

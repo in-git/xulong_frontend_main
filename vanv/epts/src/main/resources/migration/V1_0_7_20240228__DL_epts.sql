@@ -133,14 +133,14 @@ CREATE TABLE `ept_queue_light` (
 --
 
 CREATE TABLE `ept_app_version` (
-  `version_name` varchar(20) NOT NULL COMMENT 'APP版本名称',
-  `number` bigint(20) NOT NULL COMMENT 'APP版本号',
-  `file_size` bigint(20) DEFAULT 0 COMMENT '文件大小',
-  `file_uri` varchar(255) NOT NULL DEFAULT '' COMMENT '链接地址',
+  `name` varchar(20) NOT NULL COMMENT '版本名称',
+  `version` bigint(20) NOT NULL COMMENT '版本号',
+  `bytes` bigint(20) DEFAULT 0 COMMENT '文件大小',
+  `uri` varchar(255) NOT NULL DEFAULT '' COMMENT '链接地址',
   `platform` char(1) NOT NULL DEFAULT '0' COMMENT '平台类型(0 Android 1 IOS)',
-  `force` char(1) NOT NULL DEFAULT 'N' COMMENT '强制更新 (Y是 N否)',
+  `force_update` char(1) NOT NULL DEFAULT 'N' COMMENT '强制更新 (Y是 N否)',
   `note` varchar(255) NULL DEFAULT '' COMMENT '更新明细',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   `update_time` datetime DEFAULT current_timestamp() COMMENT '更新时间',
-   PRIMARY KEY (`version_name`) USING BTREE
+   PRIMARY KEY (`name`,`platform`) USING BTREE
 )engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'APP版本信息';

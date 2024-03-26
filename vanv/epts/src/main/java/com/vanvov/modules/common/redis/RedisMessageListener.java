@@ -35,6 +35,7 @@ import org.springframework.stereotype.Component;
 import java.util.*;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -67,6 +68,83 @@ public class RedisMessageListener implements MessageListener {
 
 
     /**
+     * @param key  缓存数据KEY
+     * @param rows 读取行数
+     * @param func 回调
+     */
+    private <T> T remove_duplicates(String key, int rows, Function<List<PriceTagPacket>, T> func) {
+        // 读取重推数据
+        List<PriceTagPacket> objects = redisCacheService.lPop(key, rows);
+        // 去重
+        List<PriceTagPacket> packets = objects.stream().collect(Collectors.groupingBy(PriceTagPacket::getTagCode)).values().stream().map(value -> {
+            // 超过一条
+            if (value.size() > 1) {
+                int end = value.size() - 1;
+                for (int i = 0; i < end; i++) {
+                    PriceTagPacket packet = value.get(i);
+                    sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, QueueError.REPLACED_NEW_TASK).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
+                }
+                return value.get(end);
+            }
+            return value.get(0);
+        }).collect(Collectors.toList());
+
+        return func.apply(packets);
+    }
+
+    /**
+     * @param packets 下发数据
+     * @param num     下发基站
+     * @param type    下发标识
+     */
+    private boolean queues_issued(List<PriceTagPacket> packets, String num, byte type) {
+        if (packets == null || packets.isEmpty()) return false;
+        // 云存储配置
+        String bucket = properties.getBucket();
+        // 存储节点
+        String endpoint = properties.getOssEndpoint();
+        // 前置URL
+        String preURL = (config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        // 构建批量下发数据
+        PriceTagQueues queue = new PriceTagQueues();
+        // 任务ID
+        queue.setQueueId("" + StrUtils.snowId());
+        // 下发价签
+        queue.setTags(packets);
+        // 图片资源前缀
+        queue.setImageStr(preURL);
+        // 基站编号
+        queue.setStationNum(num);
+        // 发送标识
+        queue.setStatus(type);
+
+        if (!sendQueueService.issued(queue)) {
+            log.error("QUEUES_SEND_ERROR ===> {} {}", queue, type);
+            return true;
+        }
+        // 已用过此基站
+        String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
+        for (PriceTagPacket packet : packets) {
+            String KEY = EACH_IN + packet.getTagCode() + ":" + num;
+            if (!redisCacheService.hashObject(KEY)) {
+                redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 设置超时
+     *
+     * @param packet 任务
+     */
+    private void queue_timeout(String num, PriceTagPacket packet) {
+        String queueId = packet.getQueueId();
+        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
+        logger.warn("{} => {} TIMEOUT_{}", num, packet.getTagCode(), packet);
+    }
+
+    /**
      * @param num 基站编码
      */
     private void execCacheTask(String num) {
@@ -82,6 +160,9 @@ public class RedisMessageListener implements MessageListener {
                 executorService.schedule(() -> {
                     // 名单
                     String ENROLL = RedisKey.GROUP_STATION_WHITE_ENROLL + num;
+
+                    // 超时重推任务
+                    String RE_QUEUE = RedisKey.GROUP_RE_SEND_QUEUE + num;
 
                     // 非在册下发任务
                     String NO_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
@@ -101,12 +182,19 @@ public class RedisMessageListener implements MessageListener {
                     int error = 0;
                     try {
                         while (error < 120 && (!Thread.currentThread().isInterrupted())) {
+                            // 超时推图任务
+                            Long count0 = redisCacheService.countList(RE_QUEUE);
                             // 剩余推图任务
                             Long count1 = redisCacheService.countList(ENROLL_QUEUE);
                             // 剩余固件升级任务
                             Long count2 = redisCacheService.countList(ENROLL_UPGRADE);
                             // 剩余闪灯任务
                             Long count3 = redisCacheService.countList(ENROLL_LIGHT);
+
+                            // 超时任务
+                            if (remove_duplicates(RE_QUEUE, count0.intValue(), packetList -> queues_issued(packetList, num, (byte) 1))) {
+                                error++;
+                            }
 
                             // 白名单状态
                             boolean object = "Y".equals(redisCacheService.getObjectCache(RECV));
@@ -121,65 +209,18 @@ public class RedisMessageListener implements MessageListener {
                             int tError = error;
                             // 读取推图数据
                             if (count1 > 0) {
-                                // 云存储配置
-                                String bucket = properties.getBucket();
-                                // 存储节点
-                                String endpoint = properties.getOssEndpoint();
-                                // 前置URL
-                                String preURL = (config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
                                 // 读取数据
-                                List<PriceTagPacket> tags = redisCacheService.lPop(ENROLL_QUEUE, 100);
-                                // 去重
-                                List<PriceTagPacket> packets = tags.stream().collect(Collectors.groupingBy(PriceTagPacket::getTagCode)).values().stream().map(value -> {
-                                    // 超过一条
-                                    if (value.size() > 1) {
-                                        int end = value.size() - 1;
-                                        for (int i = 0; i < end; i++) {
-                                            PriceTagPacket packet = value.get(i);
-                                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, QueueError.REPLACED_NEW_TASK).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
-                                        }
-                                        return value.get(end);
-                                    }
-                                    return value.get(0);
-                                }).collect(Collectors.toList());
-
-                                packets = packets.stream().filter(t -> {
+                                List<PriceTagPacket> packets = remove_duplicates(ENROLL_QUEUE, 100, packetList -> packetList.stream().filter(t -> {
                                     // 在名单之后转入的任务,存入非在册任务列表
                                     if (!redisCacheService.hashSetKey(ENROLL, t.getTagCode())) {
                                         redisCacheService.rPush(NO_ENROLL_QUEUE, t);
                                         return false;
                                     }
                                     return true;
-                                }).collect(Collectors.toList());
+                                }).collect(Collectors.toList()));
 
-                                if (!packets.isEmpty()) {
-                                    // 构建批量下发数据
-                                    PriceTagQueues queue = new PriceTagQueues();
-                                    // 任务ID
-                                    queue.setQueueId("" + StrUtils.snowId());
-                                    // 下发价签
-                                    queue.setTags(packets);
-                                    // 图片资源前缀
-                                    queue.setImageStr(preURL);
-                                    // 基站编号
-                                    queue.setStationNum(num);
-                                    // 发送标识
-                                    queue.setStatus((byte) 0);
-
-                                    // TODO 推送失败，执行切换策略
-                                    if (!sendQueueService.issued(queue)) {
-                                        log.error("SEND_ERROR ===> {}", queue);
-                                        error++;
-                                    } else {
-                                        // 已用过此基站
-                                        String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
-                                        for (PriceTagPacket packet : packets) {
-                                            String KEY = EACH_IN + packet.getTagCode() + ":" + num;
-                                            if (!redisCacheService.hashObject(KEY)) {
-                                                redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
-                                            }
-                                        }
-                                    }
+                                if (queues_issued(packets, num, (byte) 0)) {
+                                    error++;
                                 }
                             }
 
@@ -239,14 +280,14 @@ public class RedisMessageListener implements MessageListener {
                                 TimeUnit.MILLISECONDS.sleep(2000L);
                             } catch (InterruptedException ignored) {
                             }
-
+                            count0 = redisCacheService.countList(RE_QUEUE);
                             count1 = redisCacheService.countList(ENROLL_QUEUE);
                             count2 = redisCacheService.countList(ENROLL_UPGRADE);
                             count3 = redisCacheService.countList(ENROLL_LIGHT);
 
-                            log.info("THREAD: {} => {} , {} => {} , {} => {}", ENROLL_QUEUE, count1, ENROLL_UPGRADE, count2, ENROLL_LIGHT, count3);
+                            log.info("THREAD: {} => {} , {} => {} , {} => {} , {} => {}", RE_QUEUE, count0, ENROLL_QUEUE, count1, ENROLL_UPGRADE, count2, ENROLL_LIGHT, count3);
                             // 所有任务已完成,终止线程
-                            if (count1 == 0 && count2 == 0 && count3 == 0) {
+                            if (count0 == 0 && count1 == 0 && count2 == 0 && count3 == 0) {
                                 redisCacheService.deleteObject(ALIVE);
                                 log.info("{} PUSH FINISH.", num);
                                 return;
@@ -334,20 +375,15 @@ public class RedisMessageListener implements MessageListener {
                     String ENROLL_QUEUE = RedisKey.GROUP_SEND_QUEUE + num;
                     String ENROLL_UPGRADE = RedisKey.GROUP_SEND_UPGRADE + num;
                     String ENROLL_LIGHT = RedisKey.GROUP_SEND_LIGHT + num;
+                    // 超时任务
+                    String RE_QUEUE = RedisKey.GROUP_RE_SEND_QUEUE + num;
 
                     String nNum = station.map(BelongStation::getNum).orElse(null);
                     // 任务设置超时
                     if (nNum == null) {
-                        redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> {
-                            String queueId = ((PriceTagPacket) t).getQueueId();
-                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
-                            logger.warn("{} => {} TIMEOUT_{}", num, ((PriceTagPacket) t).getTagCode(), t);
-                        });
-                        redisCacheService.popAll(ENROLL_QUEUE).forEach(t -> {
-                            String queueId = ((PriceTagPacket) t).getQueueId();
-                            sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
-                            logger.warn("{} => {} TIMEOUT_{}", num, ((PriceTagPacket) t).getTagCode(), t);
-                        });
+                        redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> queue_timeout(num, (PriceTagPacket) t));
+                        redisCacheService.popAll(ENROLL_QUEUE).forEach(t -> queue_timeout(num, (PriceTagPacket) t));
+                        redisCacheService.popAll(RE_QUEUE).forEach(t -> queue_timeout(num, (PriceTagPacket) t));
                         return;
                     }
                     // 新下发任务KEY
@@ -365,7 +401,7 @@ public class RedisMessageListener implements MessageListener {
                     });
                     redisCacheService.popAll(NOT_ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
                         ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                            // 临时名单
+                            //TODO 临时名单
                             redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
                         });
                         redisCacheService.rPush(KEY_UPGRADE, t1);
@@ -383,7 +419,7 @@ public class RedisMessageListener implements MessageListener {
                     });
                     redisCacheService.popAll(ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
                         ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                            // 临时名单
+                            //TODO 临时名单
                             redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
                         });
                         redisCacheService.rPush(KEY_UPGRADE, t1);
@@ -439,7 +475,7 @@ public class RedisMessageListener implements MessageListener {
 
         // 数据KEY值
         String key = string + name;
-        if (RedisKey.GROUP_SEND_QUEUE.equals(string)) {
+        if (RedisKey.GROUP_SEND_QUEUE.equals(string) || RedisKey.GROUP_RE_SEND_QUEUE.equals(string)) {
             redisCacheService.rPush(key, t.getObject("topic", PriceTagPacket.class));
         } else if (RedisKey.GROUP_SEND_UPGRADE.equals(string)) {
             redisCacheService.rPush(key, t.getObject("topic", TagUpgrade.class));

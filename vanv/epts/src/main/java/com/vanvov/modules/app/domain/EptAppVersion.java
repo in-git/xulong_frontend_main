@@ -27,25 +27,25 @@ public class EptAppVersion implements Serializable {
 
 
     /**
-     * A版本名称
+     * 版本名称
      */
-    @TableId(value = "version_name")
-    private String versionName;
+    @TableId(value = "name")
+    private String name;
 
     /**
-     * A版本号
+     * 版本号
      */
-    private Long number;
+    private Long version;
 
     /**
      * 文件大小
      */
-    private Long fileSize;
+    private Long bytes;
 
     /**
      * 链接地址
      */
-    private String fileUri;
+    private String uri;
 
     /**
      * 平台类型(0 Android 1 IOS)
@@ -55,7 +55,7 @@ public class EptAppVersion implements Serializable {
     /**
      * 强制更新 (Y是 N否)
      */
-    private String force;
+    private String forceUpdate;
 
     /**
      * 更新明细
