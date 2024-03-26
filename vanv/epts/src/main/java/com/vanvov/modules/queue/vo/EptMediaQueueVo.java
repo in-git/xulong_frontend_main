@@ -130,8 +130,7 @@ public class EptMediaQueueVo extends PramsVo implements Serializable {
     @ApiModelProperty("重试次数")
     @FieldExecuteAttr
     @ExcelProperty("重试次数")
-    @ContentStyle(dataFormat = 2)
-    private BigDecimal retryTimes;
+    private Integer retryTimes;
 
     /**
      * 刷新状态(1更新中 2已完成 4已超时)

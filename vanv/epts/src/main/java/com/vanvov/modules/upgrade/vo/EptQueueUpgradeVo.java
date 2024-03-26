@@ -4,7 +4,6 @@ import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
-import com.alibaba.excel.annotation.write.style.ContentStyle;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.common.converter.CustomLongConverter;
@@ -15,7 +14,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -72,8 +70,7 @@ public class EptQueueUpgradeVo extends PramsVo implements Serializable {
      */
     @FieldExecuteAttr
     @ExcelProperty("重试次数")
-    @ContentStyle(dataFormat = 2)
-    private BigDecimal retryTimes;
+    private Integer retryTimes;
 
     /**
      * 固件版本

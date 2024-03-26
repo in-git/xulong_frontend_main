@@ -107,17 +107,17 @@ public class RedisKey {
     public static final String GROUP_STATION_BELONG = PREFIX + "GROUP_STATION_BELONG:";
 
     /**
-     * 基站白名单
+     * 临时名单
+     */
+    public static final String GROUP_STATION_WHITE_ACROSS = PREFIX + "GROUP_STATION_WHITE_ACROSS:";
+
+    /**
+     * 白名单状态
      */
     public static final String GROUP_STATION_WHITE_RECV = PREFIX + "GROUP_STATION_WHITE_RECV:";
 
     /**
-     * 在册名单
-     */
-    public static final String GROUP_STATION_WHITE_ENROLL = PREFIX + "GROUP_STATION_WHITE_ENROLL:";
-
-    /**
-     * 已接收在册名单
+     * 已收名单
      */
     public static final String GROUP_STATION_WHITE_ENROLL_RECV = PREFIX + "GROUP_STATION_WHITE_ENROLL_RECV:";
 
@@ -135,11 +135,6 @@ public class RedisKey {
      * 非在册名单闪灯任务
      */
     public static final String GROUP_NOT_ENROLL_LIGHT = PREFIX + "GROUP_NOT_ENROLL_LIGHT:";
-
-    /**
-     * 临时名单
-     */
-    public static final String GROUP_STATION_WHITE_IN_LIST = PREFIX + "GROUP_STATION_WHITE_IN_LIST:";
 
     /**
      * 基站上报的信号值

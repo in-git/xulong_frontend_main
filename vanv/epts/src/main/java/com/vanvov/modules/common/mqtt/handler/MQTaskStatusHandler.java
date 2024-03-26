@@ -55,6 +55,15 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
     private final RedisCacheService redisCacheService;
 
+    /**
+     * 从白名单中移除
+     *
+     * @param ENROLL_RECV 白名单
+     */
+    private void remove_white(String ENROLL_RECV, String tagCode) {
+        redisCacheService.delHashSet(ENROLL_RECV, tagCode);
+    }
+
     @Override
     public void process(JSONObject jo) {
         MQTaskStatus object = jo.toJavaObject(MQTaskStatus.class);
@@ -68,11 +77,13 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
             // 名单状态
             String num = object.getStationNum();
             String RECV = RedisKey.GROUP_STATION_WHITE_RECV + num;
-            String ENROLL = RedisKey.GROUP_STATION_WHITE_ENROLL + num;
+            String ENROLL = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + num;
             if (redisCacheService.hashObject(RECV)) {
-                // 清除白名单
+                // 清除白名单状态
                 redisCacheService.deleteObject(RECV);
+                // 清除白名单
                 redisCacheService.deleteObject(ENROLL);
+
                 logger.info("{} CANCEL ENROLL_WHITE_NAME. {}", num, object);
 
                 // 超时任务
@@ -117,12 +128,17 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
             }
         }
 
+        // 白名单
+        String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + object.getStationNum();
+
         Long deptId = station.getDeptId();
         // 更新基站状态
         stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationNum, object.getStationNum()).update();
         // 图片下发
         if (object.getTaskFlag() == 0) {
             object.getTypeTaskAttr().forEach(t -> {
+                remove_white(ENROLL_RECV, t.getTagCode());
+
                 // 查询队列ID
                 String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
@@ -140,7 +156,12 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 // 价签刷新次数
                                 priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                             }
-                            // 从白名单中移除
+                        } else if (t.getState() >= 0x01 && t.getState() <= 0x7f) {
+                            logger.info("{} => {} WHITE_CALL_RE_PUSH_{} {}", object.getStationNum(), object.getStationNum(), t.getTagCode(), t);
+                            // 超时重推
+                            PriceTagRef ref = new PriceTagRef(t.getTagCode(), t.getPacketSn(), object.getStationNum());
+                            ref.setQueueId(queueId);
+                            redisCacheService.publish(object.getStationNum(), RedisKey.GROUP_RE_SEND_QUEUE, ref);
                         } else {
                             // 组网顺序
                             String belongs = RedisKey.GROUP_STATION_BELONG + object.getStationNum();
@@ -188,10 +209,10 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                             }
                         }
                     } else {
-                        logger.info("{} NOT FOUND QUEUE. {}", t.getTagCode(), t);
+                        logger.warn("{} NOT FOUND QUEUE IN DATABASE. {}", t.getTagCode(), t);
                     }
                 } else {
-                    logger.info("{} QUEUE_ID NULL. {}", t.getTagCode(), t);
+                    logger.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);
                 }
                 redisCacheService.deleteObject(str);
             });
@@ -201,6 +222,8 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
         // 固件升级
         if (object.getTaskFlag() == 1) {
             object.getTypeTaskAttr().forEach(t -> {
+                remove_white(ENROLL_RECV, t.getTagCode());
+
                 if (t.getState() == 0) {
                     // 与tagCode匹配的价签
                     LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
@@ -219,6 +242,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
         // 闪灯
         if (object.getTaskFlag() == 2) {
+            object.getTypeTaskAttr().forEach(t -> remove_white(ENROLL_RECV, t.getTagCode()));
             log.info("LIGHT TASK: {}", object);
         }
     }

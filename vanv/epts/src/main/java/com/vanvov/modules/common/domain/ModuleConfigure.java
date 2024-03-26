@@ -1,6 +1,5 @@
 package com.vanvov.modules.common.domain;
 
-import cn.hutool.core.lang.Snowflake;
 import com.vanvov.common.enums.TriggerType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,7 +19,6 @@ import java.util.Set;
 @Getter
 @Setter
 public class ModuleConfigure {
-    private final static Snowflake snowflake = new Snowflake(1, 2);
     /**
      * 触发类型
      */
@@ -60,9 +58,9 @@ public class ModuleConfigure {
         return fields == null ? new HashMap<>() : fields;
     }
 
-    public ModuleConfigure(TriggerType trigger) {
+    public ModuleConfigure(TriggerType trigger, String batchName) {
         this.trigger = trigger;
-        this.batchName = snowflake.nextIdStr();
+        this.batchName = batchName;
     }
 
     public boolean isProduct() {

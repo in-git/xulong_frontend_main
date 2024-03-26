@@ -303,7 +303,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tagId);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptPriceTag::getTagId, tagId);
     }
 
     @GenParamValue
@@ -503,7 +503,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND), EptPriceTag::getTagId, tags);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptPriceTag::getTagId, tags);
 
         return tags.length;
     }
@@ -523,7 +523,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 待入库价签
         List<String> strings = list.stream().map(t -> t.get(code)).collect(Collectors.toList());
         // 已存在价签
-        Set<String> priceTags = lambdaQuery().select(EptPriceTag::getTagCode).isNotNull(EptPriceTag::getTagCode).list().stream().map(t -> t.getTagCode().strip()).collect(Collectors.toSet());
+        Set<String> priceTags = lambdaQuery().select(EptPriceTag::getTagCode).isNotNull(EptPriceTag::getTagCode).list().stream().map(t -> StrUtils.subAfterStr(t.getTagCode().strip(), 10)).collect(Collectors.toSet());
         // 尺寸
         Map<String, EptResolution> mResolution = mSizeList();
         // 型号匹配
@@ -538,7 +538,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             JSONObject object = new JSONObject();
             object.put("index", index++);
 
-            if (priceTags.contains(string)) {
+            if (priceTags.contains(StrUtils.subAfterStr(string, 10))) {
                 exists++;
                 object.put("name", string);
                 object.put("msg", MessageUtils.message(locale, "shift.tagCode.exists"));
@@ -740,7 +740,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
             FlashLight light = new FlashLight(t.getTagCode());
             light.setStationNum(num);
-            light.setQueueId("" + StrUtils.snowId());
+            light.setQueueId(StrUtils.snowIdStr());
             light.setColorLight(color);
             light.setFlashTimes(times);
             light.setPacketSn(StrUtils.shortId());

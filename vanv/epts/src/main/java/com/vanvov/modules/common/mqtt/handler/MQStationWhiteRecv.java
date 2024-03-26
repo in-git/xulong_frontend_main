@@ -31,27 +31,29 @@ public class MQStationWhiteRecv implements MqttMessageHandler {
     private final RedisCacheService redisCacheService;
 
     @Override
+
     public void process(JSONObject jo) {
         MQWhiteRecv recv = jo.toJavaObject(MQWhiteRecv.class);
         // 基站编号
         String name = recv.getStationNum();
+
         // 设置白名单
         List<GwWhiteList.TagWhite> whites = recv.getListTags();
-        // 接收名单数量
-        int size = whites.size();
-        // 名单溢出
-        boolean OVERFLOW = recv.getRecListLen() > size;
 
-        whites.stream().map(t -> String.format("%010d", t.getId())).forEach(t -> {
-            redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + name, t);
+        // 名单
+        String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + name;
+
+        whites.forEach(t -> {
+            // 加入白名单
+            String string = String.format("%010d", t.getId());
+            redisCacheService.addHashSet(ENROLL_RECV, string);
             // 临时名单移除
-            log.debug("DEL WHITE IN: {}", redisCacheService.delHashSet(RedisKey.GROUP_STATION_WHITE_IN_LIST + name, t));
-            // 记录历史名单
-            if (OVERFLOW) redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + name, t);
+            redisCacheService.delHashSet(RedisKey.GROUP_STATION_WHITE_ACROSS + name, string);
         });
+
         // 名单状态长期生效
         redisCacheService.setObjectCache(RedisKey.GROUP_STATION_WHITE_RECV + name, "Y");
         logger.info("[{}] RECV ENROLL_WHITE_NAME. {}", name, JSON.toJSONString(recv, JSONWriter.Feature.NotWriteEmptyArray));
-        redisCacheService.publish(name, RedisKey.GROUP_TASK_RUN, size);
+        redisCacheService.publish(name, RedisKey.GROUP_TASK_RUN, whites.size());
     }
 }

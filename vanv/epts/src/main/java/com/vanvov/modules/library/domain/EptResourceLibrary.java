@@ -73,6 +73,11 @@ public class EptResourceLibrary implements Serializable {
     private Long bytes;
 
     /**
+     * 类型（0私有 1共享）
+     */
+    private String share;
+
+    /**
      * 云存储(0是 1否)
      */
     private String oss;

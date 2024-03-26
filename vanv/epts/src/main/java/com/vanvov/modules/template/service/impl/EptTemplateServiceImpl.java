@@ -157,7 +157,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             log.info("{} 无需即刻渲染", subs.getName());
             return template;
         }
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE), EptPriceTag::getTemplateId, id);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getTemplateId, id);
         return template;
     }
 

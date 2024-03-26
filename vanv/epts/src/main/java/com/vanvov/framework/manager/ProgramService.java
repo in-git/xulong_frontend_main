@@ -70,8 +70,6 @@ public class ProgramService implements CommandLineRunner {
         redisCache.dropKeys(RedisKey.GROUP_STATION_BELONG + "*");
         // 清除名单发送标记
         redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_RECV + "*");
-        // 清除名单
-        redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_ENROLL + "*");
         // 清除已点名单
         redisCache.dropKeys(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + "*");
         // 清除线程

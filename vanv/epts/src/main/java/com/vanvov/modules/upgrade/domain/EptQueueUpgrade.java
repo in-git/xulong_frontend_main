@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -54,7 +53,7 @@ public class EptQueueUpgrade implements Serializable {
     /**
      * 重试次数
      */
-    private BigDecimal retryTimes;
+    private Integer retryTimes;
 
     /**
      * 固件版本

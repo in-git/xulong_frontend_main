@@ -1,6 +1,6 @@
 package com.vanvov.modules.common.utils;
 
-import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.lang.Snowflake;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigInteger;
@@ -17,6 +17,7 @@ import java.util.regex.Pattern;
  * @date 2022/12/29
  */
 public class StrUtils extends StringUtils {
+    private final static Snowflake snowflake = new Snowflake(1, 2);
     /**
      * 资源路径前缀
      */
@@ -65,7 +66,18 @@ public class StrUtils extends StringUtils {
      * @return 生成两个字节范围长的的整型
      */
     public static int shortId() {
-        return (int) (Math.random() * Math.round(Short.MAX_VALUE * 2 - 1) + 1);
+        return (int) (Math.random() * Math.round((float) (Short.MAX_VALUE * 2 - 1)) + 1);
+    }
+
+    /**
+     * 生成雪花ID
+     */
+    public static long snowId() {
+        return snowflake.nextId();
+    }
+
+    public static String snowIdStr() {
+        return snowflake.nextIdStr();
     }
 
     /**
@@ -78,13 +90,6 @@ public class StrUtils extends StringUtils {
         return (str.length() > length) ? str.substring(str.length() - length) : str;
     }
 
-    /**
-     * 生成雪花ID
-     */
-
-    public static long snowId() {
-        return IdUtil.getSnowflake(1, 1).nextId();
-    }
 
     /**
      * 判断是否为整数

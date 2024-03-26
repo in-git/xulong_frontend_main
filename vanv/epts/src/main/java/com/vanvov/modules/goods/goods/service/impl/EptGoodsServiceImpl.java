@@ -92,16 +92,15 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (priceTags != null && !priceTags.isEmpty()) {
 
                 Map<Long, List<EptPriceTag>> mTags = priceTags.stream().map(t -> {
-                            if (t.getGoodsId() == null) {
-                                return t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> {
-                                    EptPriceTag copied = CglibBeanCopierUtils.copyProperties(t, EptPriceTag.class);
-                                    copied.setGoodsId(t1.getLong("value"));
-                                    return copied;
-                                });
-                            }
-                            return Stream.of(t);
-                        }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList()))
-                        .orElse(new ArrayList<>()).stream().filter(t -> t.getGoodsId() != null).collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
+                    if (t.getGoodsId() == null) {
+                        return t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> {
+                            EptPriceTag copied = CglibBeanCopierUtils.copyProperties(t, EptPriceTag.class);
+                            copied.setGoodsId(t1.getLong("value"));
+                            return copied;
+                        });
+                    }
+                    return Stream.of(t);
+                }).reduce(Stream::concat).map(t -> t.collect(Collectors.toList())).orElse(new ArrayList<>()).stream().filter(t -> t.getGoodsId() != null).collect(Collectors.groupingBy(EptPriceTag::getGoodsId));
 
                 iPage.setRecords(stream.peek(t -> {
                     if (mTags.containsKey(t.getGoodsId())) {
@@ -271,7 +270,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 下发数据
         if (count > 0) {
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
         }
         // 全部更新失败
@@ -444,7 +443,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 下发
         if (count > 0) {
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""));
         }
         throw new CustomI18nException("goods.batch.error", message);
@@ -574,7 +573,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
         }
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, objects);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects);
 
         Locale locale = tokenService.getBrowseLocale();
         // 错误消息

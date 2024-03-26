@@ -14,6 +14,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -246,7 +247,7 @@ public class EptGoodsController {
             iEptGoodsExpandService.saveBatch(expands);
         }
         // 下发关联的价签
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE), EptPriceTag::getGoodsId, vo.getGoodsId());
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, vo.getGoodsId());
         return vo;
     }
 

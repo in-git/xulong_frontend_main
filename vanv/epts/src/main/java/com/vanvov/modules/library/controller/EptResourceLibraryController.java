@@ -87,6 +87,8 @@ public class EptResourceLibraryController {
         vo.setMd5("NONE");
         // 设置云存储
         vo.setOss("0");
+        // 打回状态甚至为审核中
+        vo.setStatus("2".equals(vo.getStatus()) ? "1" : vo.getStatus());
         if (!iEptResourceLibraryService.editVo(vo, EptResourceLibrary.class)) {
             throw new CustomI18nException();
         }
@@ -111,16 +113,22 @@ public class EptResourceLibraryController {
      */
     @PreAuthorize("hasRole('admin')")
     @PostMapping("reject")
-    public Object reject(EptResourceLibraryVo library) {
-        return iEptResourceLibraryService.reject(library);
+    public Object reject(@RequestBody EptResourceLibraryVo library) {
+        if (!iEptResourceLibraryService.reject(library)) {
+            throw new CustomI18nException();
+        }
+        return library;
     }
 
     /**
      * 素材审核通过
      */
     @PreAuthorize("hasRole('admin')")
-    @GetMapping("through")
+    @GetMapping("through/{resIds}")
     public Object through(@NotEmpty(message = "主键不能为空") @PathVariable Long[] resIds) {
-        return iEptResourceLibraryService.through(resIds);
+        if (!iEptResourceLibraryService.through(resIds)) {
+            throw new CustomI18nException();
+        }
+        return resIds;
     }
 }

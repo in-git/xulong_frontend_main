@@ -317,7 +317,7 @@ public class QuartzJobs {
             return tmp;
         }, (v1, v2) -> v1));
 
-        ModuleConfigure configure = new ModuleConfigure(TriggerType.TIMER_UPDATE);
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.TIMER_UPDATE, StrUtils.snowIdStr());
         configure.setFields(fields);
         if ("0".equals(type)) {
             configure.setType("1");

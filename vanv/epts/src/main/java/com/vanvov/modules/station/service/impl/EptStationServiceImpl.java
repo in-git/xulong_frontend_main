@@ -166,6 +166,11 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         return recover(list(wrapper).stream().map(EptStation::getStationId).toArray(Long[]::new));
     }
 
+    /**
+     * 入库
+     *
+     * @param bytes 字节流
+     */
     @SneakyThrows
     @Override
     public Object warehouse(byte[] bytes, LoginUser user) {
@@ -202,7 +207,14 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             station.setStatus(OnlineStatus.OFF_LINE.getValue());
             // 门店ID
             station.setDeptId(0L);
-
+            // 清除Redis缓存
+            Object value = redisCache.getCacheMapValue(RedisKey.JSON_STATION_NEWS, string);
+            if (value != null) {
+                station.setMac(((MQStationInfo) value).getVersion());
+                station.setStationIp(((MQStationInfo) value).getStationIp());
+                station.setFwVersion(((MQStationInfo) value).getVersion());
+                redisCache.deleteMapField(RedisKey.JSON_STATION_NEWS, string);
+            }
             stationList.add(station);
         }
         int sum = 0;
@@ -219,6 +231,11 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         return jo;
     }
 
+    /**
+     * 转移
+     *
+     * @param bytes 字节流
+     */
     @SneakyThrows
     @Override
     public Object shift(byte[] bytes, LoginUser user) {

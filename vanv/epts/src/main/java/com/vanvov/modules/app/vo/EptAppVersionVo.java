@@ -27,6 +27,8 @@ public class EptAppVersionVo extends PramsVo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    private Long id;
+
     /**
      * 版本名称
      */

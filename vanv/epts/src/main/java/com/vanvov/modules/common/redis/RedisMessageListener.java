@@ -32,7 +32,10 @@ import org.springframework.data.redis.connection.Message;
 import org.springframework.data.redis.connection.MessageListener;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
@@ -108,7 +111,7 @@ public class RedisMessageListener implements MessageListener {
         // 构建批量下发数据
         PriceTagQueues queue = new PriceTagQueues();
         // 任务ID
-        queue.setQueueId("" + StrUtils.snowId());
+        queue.setQueueId(StrUtils.snowIdStr());
         // 下发价签
         queue.setTags(packets);
         // 图片资源前缀
@@ -119,7 +122,7 @@ public class RedisMessageListener implements MessageListener {
         queue.setStatus(type);
 
         if (!sendQueueService.issued(queue)) {
-            log.error("QUEUES_SEND_ERROR ===> {} {}", queue, type);
+            log.error("MQTT ISSUED FAILED! {} {}", num, type);
             return true;
         }
         // 已用过此基站
@@ -159,13 +162,13 @@ public class RedisMessageListener implements MessageListener {
 
                 executorService.schedule(() -> {
                     // 名单
-                    String ENROLL = RedisKey.GROUP_STATION_WHITE_ENROLL + num;
+                    String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + num;
 
                     // 超时重推任务
                     String RE_QUEUE = RedisKey.GROUP_RE_SEND_QUEUE + num;
 
                     // 非在册下发任务
-                    String NO_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
+                    //String NO_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
                     // 非在册更新任务
                     String NOT_ENROLL_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + num;
                     // 非在册闪灯任务
@@ -192,7 +195,10 @@ public class RedisMessageListener implements MessageListener {
                             Long count3 = redisCacheService.countList(ENROLL_LIGHT);
 
                             // 超时任务
-                            if (remove_duplicates(RE_QUEUE, count0.intValue(), packetList -> queues_issued(packetList, num, (byte) 1))) {
+                            List<PriceTagPacket> timeoutPackets = remove_duplicates(RE_QUEUE, count0.intValue(), packetList -> packetList);
+                            if (queues_issued(timeoutPackets, num, (byte) 1)) {
+                                // 数据推送失败,任务重新入列
+                                timeoutPackets.forEach(packet -> redisCacheService.rPush(RE_QUEUE + num, packet));
                                 error++;
                             }
 
@@ -211,15 +217,18 @@ public class RedisMessageListener implements MessageListener {
                             if (count1 > 0) {
                                 // 读取数据
                                 List<PriceTagPacket> packets = remove_duplicates(ENROLL_QUEUE, 100, packetList -> packetList.stream().filter(t -> {
-                                    // 在名单之后转入的任务,存入非在册任务列表
-                                    if (!redisCacheService.hashSetKey(ENROLL, t.getTagCode())) {
-                                        redisCacheService.rPush(NO_ENROLL_QUEUE, t);
+                                    if (!redisCacheService.hashSetKey(ENROLL_RECV, t.getTagCode())) {
+                                        // 不在名单中转移到重推列表
+                                        redisCacheService.rPush(RE_QUEUE, t);
+                                        //redisCacheService.rPush(NO_ENROLL_QUEUE, t);
                                         return false;
                                     }
                                     return true;
                                 }).collect(Collectors.toList()));
 
                                 if (queues_issued(packets, num, (byte) 0)) {
+                                    // 数据推送失败,任务重新入列
+                                    packets.forEach(packet -> redisCacheService.rPush(RedisKey.GROUP_SEND_QUEUE + num, packet));
                                     error++;
                                 }
                             }
@@ -253,7 +262,7 @@ public class RedisMessageListener implements MessageListener {
 
                                 lights = lights.stream().filter(t -> {
                                     // 在名单之后转入的任务,存入非在册任务列表
-                                    if (!redisCacheService.hashSetKey(ENROLL, t.getTagCode())) {
+                                    if (!redisCacheService.hashSetKey(ENROLL_RECV, t.getTagCode())) {
                                         redisCacheService.rPush(NOT_ENROLL_LIGHT, t);
                                         return false;
                                     }
@@ -308,64 +317,60 @@ public class RedisMessageListener implements MessageListener {
      * @param num 基站编码
      */
     private synchronized void doWhitelist(String num) {
-        // 白名单状态
+        // 白名单状态标识
         String RECV = RedisKey.GROUP_STATION_WHITE_RECV + num;
-        // 已使用名单
+        // 已生效白名单
         String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + num;
         // 临时名单
-        String IN_LIST = RedisKey.GROUP_STATION_WHITE_IN_LIST + num;
+        String ENROLL_ACROSS = RedisKey.GROUP_STATION_WHITE_ACROSS + num;
 
-        boolean object = redisCacheService.hashObject(RECV);
-        if (!object) {
+        // 当前基未进入白名单周期
+        if (!redisCacheService.hashObject(RECV)) {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptPriceTag::getTagCode).apply(" station_id = (select station_id from ept_station where station_num = '" + num + "')");
-            List<GwWhiteList.TagWhite> whites = priceTagService.list(wrapper).stream().map(t1 -> StrUtils.subAfterStr(t1.getTagCode(), 10)).map(Long::parseLong).filter(t1 -> t1 < 4294967295L).map(GwWhiteList.TagWhite::new).collect(Collectors.toList());
+            // 此基站绑定价签
+            Set<Long> whiteSet = priceTagService.list(wrapper).stream().map(t -> StrUtils.subAfterStr(t.getTagCode(), 10)).map(Long::parseLong).filter(t -> t < 4294967295L).collect(Collectors.toSet());
 
-            // 获取临时名单
-            Set<String> objects = redisCacheService.getSetAll(IN_LIST);
+            // 追加名单
+            Set<String> objects = redisCacheService.getSetAll(ENROLL_ACROSS);
             if (!objects.isEmpty()) {
-                List<GwWhiteList.TagWhite> tagWhites = objects.stream().map(Long::parseLong).filter(t1 -> t1 < 4294967295L).map(GwWhiteList.TagWhite::new).collect(Collectors.toList());
-                whites.addAll(tagWhites);
+                whiteSet.addAll(objects.stream().map(Long::parseLong).filter(t -> t < 4294967295L).collect(Collectors.toSet()));
             }
 
+            // 过滤已下发的价签
+            List<GwWhiteList.TagWhite> whites = whiteSet.stream().filter(t -> !redisCacheService.hashSetKey(ENROLL_RECV, String.format("%010d", t))).map(GwWhiteList.TagWhite::new).collect(Collectors.toList());
             if (whites.isEmpty()) {
-                logger.warn("whitelist is empty! {}", num);
+                log.info("待下发的白名单列表为空. {}", num);
                 return;
             }
-
-            // 过滤基站已接收过的名单
-            if (redisCacheService.countHashSet(ENROLL_RECV) > 0) {
-                whites = whites.stream().filter(t -> !redisCacheService.hashSetKey(ENROLL_RECV, String.format("%010d", t.getId()))).collect(Collectors.toList());
-            }
-
             GwWhiteList whiteList = new GwWhiteList();
             whiteList.setStationNum(num);
             whiteList.setListTags(whites);
             whiteList.setListLen(whites.size());
             whiteList.setPacketSn(StrUtils.shortId());
-            // 名单发送失败
+
             if (!mqttService.sendEx(whiteList.sendAddr(), JSON.toJSONBytes(whiteList, JSONWriter.Feature.NotWriteDefaultValue))) {
                 log.error("MQTT 消息推送失败. {}", num);
                 return;
             }
             logger.info("[WHITE] 主题：{}  内容:{}", whiteList.sendAddr(), JSON.toJSONString(whiteList));
+
             // 标记白名单已推送,设置等待基站15s
-            whites.stream().map(t -> String.format("%010d", t.getId())).forEach(t -> redisCacheService.addHashSet(RedisKey.GROUP_STATION_WHITE_ENROLL + num, t));
             redisCacheService.setObjectCache(RECV, "N", 15, TimeUnit.SECONDS);
             // 启动线程检测名单状态
             executorService.schedule(() -> {
                 if (!"Y".equals(redisCacheService.getObjectCache(RECV))) {
-                    log.error("未在指定时间内收到基站名单响应,执行切换策略. {}", num);
+                    logger.error("未在指定时间内收到基站名单响应,执行切换策略. {}", num);
                     // 组网顺序
                     String belongs = RedisKey.GROUP_STATION_BELONG + num;
                     Set<BelongStation> belongStationSets = redisCacheService.getSetAll(belongs);
                     // 已用过的基站
                     String EACH_IN = RedisKey.EACH_STATION_IN_STATION + num + ":";
-                    Optional<BelongStation> station = belongStationSets.stream()
+                    String nNum = belongStationSets.stream()
                             // 过滤出未下发过的基站
                             .filter(t -> !redisCacheService.hashObject(EACH_IN + num))
                             // 获取第一个
-                            .min(Comparator.comparing(BelongStation::getBelong));
+                            .min(Comparator.comparing(BelongStation::getBelong)).map(BelongStation::getNum).orElse(null);
 
                     // 非在册下发任务、更新任务、闪灯任务
                     String NOT_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
@@ -375,10 +380,9 @@ public class RedisMessageListener implements MessageListener {
                     String ENROLL_QUEUE = RedisKey.GROUP_SEND_QUEUE + num;
                     String ENROLL_UPGRADE = RedisKey.GROUP_SEND_UPGRADE + num;
                     String ENROLL_LIGHT = RedisKey.GROUP_SEND_LIGHT + num;
-                    // 超时任务
+                    // 超时下发任务
                     String RE_QUEUE = RedisKey.GROUP_RE_SEND_QUEUE + num;
 
-                    String nNum = station.map(BelongStation::getNum).orElse(null);
                     // 任务设置超时
                     if (nNum == null) {
                         redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> queue_timeout(num, (PriceTagPacket) t));
@@ -386,6 +390,7 @@ public class RedisMessageListener implements MessageListener {
                         redisCacheService.popAll(RE_QUEUE).forEach(t -> queue_timeout(num, (PriceTagPacket) t));
                         return;
                     }
+
                     // 新下发任务KEY
                     String KEY_QUEUE = RedisKey.GROUP_SEND_QUEUE + nNum;
                     // 新升级任务KEY
@@ -393,43 +398,49 @@ public class RedisMessageListener implements MessageListener {
                     // 新闪灯任务KEY
                     String KEY_LIGHT = RedisKey.GROUP_SEND_LIGHT + nNum;
                     // 新临时名单
-                    String KEY_IN_LIST = RedisKey.GROUP_STATION_WHITE_IN_LIST + nNum;
-                    redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t1 -> {
+                    String KEY_ACROSS = RedisKey.GROUP_STATION_WHITE_ACROSS + nNum;
+
+                    // 迁移非在册推图任务
+                    redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> {
                         // 临时名单
-                        redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
-                        redisCacheService.rPush(KEY_QUEUE, t1);
+                        redisCacheService.addHashSet(KEY_ACROSS, ((PriceTagPacket) t).getTagCode());
+                        redisCacheService.rPush(KEY_QUEUE, t);
                     });
+                    // 迁移非在册升级任务
                     redisCacheService.popAll(NOT_ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
                         ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                            //TODO 临时名单
-                            redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
+                            // 临时名单
+                            redisCacheService.addHashSet(KEY_ACROSS, t2.getTagCode());
                         });
                         redisCacheService.rPush(KEY_UPGRADE, t1);
                     });
+                    // 迁移非在册闪灯任务
                     redisCacheService.popAll(NOT_ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(nNum)).forEach(t1 -> {
                         // 临时名单
-                        redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
+                        redisCacheService.addHashSet(KEY_ACROSS, ((FlashLight) t1).getTagCode());
                         redisCacheService.rPush(KEY_LIGHT, t1);
                     });
-
+                    // 迁移在册任务
                     redisCacheService.popAll(ENROLL_QUEUE).forEach(t1 -> {
                         // 临时名单
-                        redisCacheService.addHashSet(KEY_IN_LIST, ((PriceTagPacket) t1).getTagCode());
+                        redisCacheService.addHashSet(KEY_ACROSS, ((PriceTagPacket) t1).getTagCode());
                         redisCacheService.rPush(KEY_QUEUE, t1);
                     });
+                    // 迁移在册升级任务
                     redisCacheService.popAll(ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
                         ((TagUpgrade) t1).getTags().forEach(t2 -> {
-                            //TODO 临时名单
-                            redisCacheService.addHashSet(KEY_IN_LIST, t2.getTagCode());
+                            // 临时名单
+                            redisCacheService.addHashSet(KEY_ACROSS, t2.getTagCode());
                         });
                         redisCacheService.rPush(KEY_UPGRADE, t1);
                     });
+                    // 迁移在册闪灯任务
                     redisCacheService.popAll(ENROLL_LIGHT).stream().peek(t1 -> ((FlashLight) t1).setStationNum(nNum)).forEach(t1 -> {
                         // 临时名单
-                        redisCacheService.addHashSet(KEY_IN_LIST, ((FlashLight) t1).getTagCode());
+                        redisCacheService.addHashSet(KEY_ACROSS, ((FlashLight) t1).getTagCode());
                         redisCacheService.rPush(KEY_LIGHT, t1);
                     });
-
+                    doWhitelist(nNum);
                 }
             }, 15, TimeUnit.SECONDS);
             return;
@@ -454,6 +465,7 @@ public class RedisMessageListener implements MessageListener {
         if (RedisKey.GROUP_TASK_RUN.equals(string)) {
             Integer integer = t.getInteger("topic");
             if (integer == 0) {
+                // 移除白名单标识
                 redisCacheService.deleteObject(RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + name);
                 return;
             }

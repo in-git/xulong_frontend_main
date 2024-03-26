@@ -25,11 +25,12 @@ public class EptAppVersion implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    @TableId(value = "id")
+    private Long id;
 
     /**
      * 版本名称
      */
-    @TableId(value = "name")
     private String name;
 
     /**

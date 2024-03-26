@@ -3,7 +3,8 @@
 <mapper namespace="com.vanvov.modules.app.mapper.EptAppVersionMapper">
     <!-- 查询列表字段 -->
     <resultMap id="EptAppVersionResult" type="com.vanvov.modules.app.vo.EptAppVersionVo">
-        <id property="name" column="name"/>
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
         <result property="version" column="version"/>
         <result property="bytes" column="bytes"/>
         <result property="uri" column="uri"/>
@@ -15,7 +16,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptAppVersion_Column_List">
-        name , version , bytes , uri , platform , force_update , note , create_time , update_time
+        id , name , version , bytes , uri , platform , force_update , note , create_time , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptAppVersionResult">

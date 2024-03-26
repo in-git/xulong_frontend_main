@@ -43,6 +43,16 @@ public class RedisCacheService {
     }
 
     /**
+     * KEY 重命名
+     *
+     * @param key  原始KEY
+     * @param nKey 新KEy
+     */
+    public void rename(String key, String nKey) {
+        redisTemplate.rename(key, nKey);
+    }
+
+    /**
      * @param key    键
      * @param object 值
      * @param expire 超时
@@ -146,7 +156,7 @@ public class RedisCacheService {
         if (countHashSet(key) > 0) {
             return redisTemplate.opsForSet().members(key);
         }
-        return new HashSet<T>();
+        return new HashSet<>();
     }
 
     /**

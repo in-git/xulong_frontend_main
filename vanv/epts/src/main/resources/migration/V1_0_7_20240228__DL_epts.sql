@@ -27,6 +27,7 @@ CREATE TABLE `ept_resource_library` (
   `md5` varchar(32) NOT NULL DEFAULT '' COMMENT 'MD5',
   `format` varchar(20) NULL DEFAULT NULL COMMENT '格式',
   `bytes` bigint(20) NOT NULL DEFAULT 0 COMMENT '字节大小',
+  `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）',
   `oss` char(1) NOT NULL DEFAULT '0' COMMENT '云存储(0是 1否)',
   `status` char(1)  DEFAULT '1' COMMENT '状态（0生效 1审核中 2驳回）',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
@@ -133,14 +134,70 @@ CREATE TABLE `ept_queue_light` (
 --
 
 CREATE TABLE `ept_app_version` (
-  `name` varchar(20) NOT NULL COMMENT '版本名称',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `name` varchar(50) NOT NULL COMMENT '版本名称',
   `version` bigint(20) NOT NULL COMMENT '版本号',
   `bytes` bigint(20) DEFAULT 0 COMMENT '文件大小',
-  `uri` varchar(255) NOT NULL DEFAULT '' COMMENT '链接地址',
-  `platform` char(1) NOT NULL DEFAULT '0' COMMENT '平台类型(0 Android 1 IOS)',
-  `force_update` char(1) NOT NULL DEFAULT 'N' COMMENT '强制更新 (Y是 N否)',
+  `uri` varchar(255) NOT NULL DEFAULT '' COMMENT '链接',
+  `platform` char(1) NOT NULL DEFAULT '0' COMMENT '平台(0:Android 1:IOS)',
+  `force_update` char(1) NOT NULL DEFAULT '1' COMMENT '强制更新 (0:是 1:否)',
   `note` varchar(255) NULL DEFAULT '' COMMENT '更新明细',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   `update_time` datetime DEFAULT current_timestamp() COMMENT '更新时间',
-   PRIMARY KEY (`name`,`platform`) USING BTREE
+   PRIMARY KEY (`id`) USING BTREE,
+   UNIQUE KEY (`name`,`platform`) USING BTREE
 )engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'APP版本信息';
+
+--
+-- Table structure for table `ept_popularize_seat`
+--
+
+CREATE TABLE `ept_popularize_seat` (
+   `seat_id` bigint(20) NOT NULL COMMENT 'ID',
+   `name` varchar(50) NOT NULL COMMENT '名称',
+   `width` int(11) NOT NULL DEFAULT 0 COMMENT '宽',
+   `height` int(11) NOT NULL DEFAULT 0 COMMENT '高',
+   `uri` varchar(120) NOT NULL DEFAULT '' COMMENT '预览',
+   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+   `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+   PRIMARY KEY (`seat_id`) USING BTREE,
+   UNIQUE KEY (`name`,`dept_id`) USING BTREE
+)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '营销位';
+
+--
+-- Table structure for table `ept_popularize`
+--
+CREATE TABLE `ept_popularize`(
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `seat_id` bigint(20) NOT NULL COMMENT '营销位',
+  `context_list` json NOT NULL COMMENT '营销内容',
+  `dept_id` bigint(20)  DEFAULT NULL COMMENT '门店ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  CONSTRAINT `ept_popularize_seat_id_FK` FOREIGN KEY (`seat_id`) REFERENCES `ept_popularize_seat` (`seat_id`) ON DELETE CASCADE
+)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '营销内容';
+
+--
+-- Table structure for table `ept_popularize_publish`
+--
+CREATE TABLE `ept_popularize_publish`(
+  `publish_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `seat_id` bigint(20) NOT NULL COMMENT '营销位',
+  `type` char(1) NOT NULL DEFAULT '0' COMMENT '类型(0:素材 1:创意)',
+  `publish` bigint(20) NOT NULL COMMENT '投放内容(素材或创意)',
+  `publish_ref` json NOT NULL COMMENT '投放参数',
+  `standing` char(1) NOT NULL DEFAULT '1' COMMENT '常驻(0:是 1:否)',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`publish_id`) USING BTREE,
+  CONSTRAINT `ept_popularize_publish_seat_id_FK` FOREIGN KEY (`seat_id`) REFERENCES `ept_popularize_seat` (`seat_id`) ON DELETE CASCADE
+)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '营销投放';

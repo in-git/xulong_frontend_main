@@ -113,6 +113,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         return (int) queues.stream().map(t -> {
             // 重发次数
             int retryTimes = t.getRetryTimes() == null ? 1 : (t.getRetryTimes() + 1);
+            t.setErr(null);
             t.setSendTime(new Date());
             t.setStatus(QueueStatus.READY);
             t.setRetryTimes(retryTimes);

@@ -57,7 +57,7 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     public boolean reject(EptResourceLibraryVo library) {
         LambdaUpdateWrapper<EptResourceLibrary> wrapper = new LambdaUpdateWrapper<>();
         wrapper.set(EptResourceLibrary::getStatus, "2").set(EptResourceLibrary::getReason, library.getReason())
-                .eq(EptResourceLibrary::getDeptId, library.getDeptId()).eq(EptResourceLibrary::getResId, library.getResId());
+                .eq(EptResourceLibrary::getStatus, "1").eq(EptResourceLibrary::getDeptId, library.getDeptId()).eq(EptResourceLibrary::getResId, library.getResId());
         return baseMapper.update(wrapper) > 0;
     }
 
@@ -67,7 +67,8 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
             return false;
         }
         LambdaUpdateWrapper<EptResourceLibrary> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(ids.length == 1, EptResourceLibrary::getResId, ids[0]).in(ids.length > 1, EptResourceLibrary::getResId, Arrays.asList(ids));
+        wrapper.set(EptResourceLibrary::getStatus, "0")
+                .eq(EptResourceLibrary::getStatus, "1").eq(ids.length == 1, EptResourceLibrary::getResId, ids[0]).in(ids.length > 1, EptResourceLibrary::getResId, Arrays.asList(ids));
         return baseMapper.update(wrapper) > 0;
     }
 }

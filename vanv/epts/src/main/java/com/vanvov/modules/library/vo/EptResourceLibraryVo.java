@@ -6,7 +6,9 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.vanvov.common.converter.CustomLongConverter;
+import com.vanvov.modules.common.annotation.EasyRewrite;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
@@ -91,6 +93,14 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
     @FieldExecuteAttr/*(required = "字节大小不能为空")*/
     @ExcelProperty(value = "字节大小", converter = CustomLongConverter.class)
     private Long bytes;
+
+    /**
+     * 类型（0私有 1共享）
+     */
+    @ExcelIgnore
+    @I18n("poi.head.goods.share")
+    @EasyRewrite(value = "share")
+    private String share;
 
     /**
      * 云存储(0是 1否)

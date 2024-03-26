@@ -80,8 +80,7 @@ public class EptQueueLightVo extends PramsVo implements Serializable {
      */
     @FieldExecuteAttr
     @ExcelProperty("重试次数")
-    @ContentStyle(dataFormat = 2)
-    private BigDecimal retryTimes;
+    private Integer retryTimes;
 
     /**
      * 刷新状态(1指令待发送 2指令发送中 3指令已完成 4指令已超时)
