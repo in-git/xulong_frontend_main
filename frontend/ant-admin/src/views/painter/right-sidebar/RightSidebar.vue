@@ -1,10 +1,10 @@
 <template>
-  <div class="right-sidebar px-8">
+  <div class="right-sidebar">
     <a-tabs v-model:active-key="panel">
       <a-tab-pane key="stage">
         <StageConfig />
         <template #tab>
-          <span class="text-12">Stage Config</span>
+          <span class="text-12 ml-8">Stage Config</span>
         </template>
       </a-tab-pane>
       <a-tab-pane key="component" :disabled="!currentComponent">
@@ -43,6 +43,13 @@ const disableGroup = computed(() => {
   border-left: 1px solid #ddd;
   height: 100%;
   width: 380px;
+  position: relative;
   overflow-y: auto;
+  ::v-deep(.ant-tabs-nav) {
+    position: sticky !important;
+    z-index: 10;
+    background: white;
+    top: 0;
+  }
 }
 </style>

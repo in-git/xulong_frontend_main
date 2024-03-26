@@ -4,6 +4,7 @@ import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 import { ref } from "vue";
 
 const t = translate("商品信息");
+
 export const fixedFields: Array<TableColumnData> = [
   // { title: "index", dataIndex: "index", slotName: "index", width: 50 },
   { title: "商品图片", dataIndex: "goodsPhoto", width: 180 },

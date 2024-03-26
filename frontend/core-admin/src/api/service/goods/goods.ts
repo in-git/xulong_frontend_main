@@ -1,11 +1,11 @@
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQueryParams, IResponse } from "@/interface/http/IAxios";
 import http from "../../config/http";
 import { fileTemplate } from "../utils";
 import { Goods } from "./types";
 
 // 查询商品信息列表
 
-export function listGoods(query?: IQueryParams): Promise<ITableResponse<Goods>> {
+export function listGoods(query?: IQueryParams) {
   return http.request({
     url: "/goods/goods/list",
     method: "get",

@@ -37,7 +37,8 @@ const goods = ref({
 });
 onMounted(() => {
   listGoods({
-    pageSize: 20
+    pageSize: 20,
+    total: 0
   }).then((res) => {
     goods.value.list = res.rows;
     goods.value.total = res.total;

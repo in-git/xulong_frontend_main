@@ -12,7 +12,7 @@ const libraryObj: Library = {
   md5: "",
   format: "",
   bytes: 0,
-  oss: "",
+  oss: "0",
   status: "",
   deptId: "",
   sizeId: "",
@@ -32,3 +32,13 @@ export const resetLibraryForm = () => {
     ...libraryObj
   };
 };
+export const storeOptions = [
+  {
+    label: "Cloud",
+    value: "0"
+  },
+  {
+    label: "Local",
+    value: "1"
+  }
+];

@@ -62,7 +62,11 @@
           <a-divider class="my-12" />
           <a-flex justify="space-between">
             <div>Dashed</div>
-            <a-switch v-model:checked="store.$state.dashed"></a-switch>
+            <a-switch
+              v-model:checked="store.$state.dashed"
+              :checked-value="'solid'"
+              :un-checked-value="'dashed'"
+            ></a-switch>
           </a-flex>
         </div>
       </Transition>

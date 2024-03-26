@@ -83,7 +83,8 @@ const getCategory = async () => {
   if (categoryList.value.length === 0) {
     const data = await listCategory({
       orderByColumn: "create_time",
-      isAsc: "desc"
+      isAsc: "desc",
+      total: 0
     });
     categoryList.value = data.rows.map((e) => {
       return {

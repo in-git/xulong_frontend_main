@@ -21,7 +21,7 @@
           </div>
         </div>
         <div>
-          <a-button @click="allocate">分配</a-button>
+          <a-button v-auth="getUserInfo()" @click="allocate">分配</a-button>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
         </div>
       </div>
@@ -50,6 +50,7 @@ import { NewStation } from "@/api/service/station/types";
 import { scopeOptions } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import Allocate from "./allocate/Allocate.vue";

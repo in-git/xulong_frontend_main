@@ -45,6 +45,9 @@
         <a-form-item label="Type" required field="type">
           <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
         </a-form-item>
+        <a-form-item label="Position" required field="oss">
+          <a-radio-group v-model="libraryForm.oss" :options="storeOptions"></a-radio-group>
+        </a-form-item>
 
         <a-row>
           <a-col :span="8" :offset="4">
@@ -64,7 +67,7 @@ import { useEventBus } from "@vueuse/core";
 import { ref } from "vue";
 import { currentLibrarySize, sizeList } from "../../sidebar/data";
 import { typeOptions } from "../data";
-import { fileList, libraryForm, showLibraryForm } from "./data";
+import { fileList, libraryForm, showLibraryForm, storeOptions } from "./data";
 
 const bus = useEventBus("library");
 const loading = ref(false);

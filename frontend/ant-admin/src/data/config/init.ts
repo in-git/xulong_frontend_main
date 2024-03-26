@@ -35,7 +35,6 @@ export const loadLocalModules = () => {
 export const loadMenus = () => {
   try {
     const userData = localStorage.getItem('auth');
-
     const { menus } = JSON.parse(userData!);
     createRouters(menus);
   } catch (error) {}

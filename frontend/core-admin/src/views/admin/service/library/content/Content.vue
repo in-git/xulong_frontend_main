@@ -3,7 +3,7 @@
     <a-card>
       <h3>File manager</h3>
       <div v-if="showLibraryForm" class="flex align-center gc-4 mt-24 justify-between">
-        <div class="flex gc-4">
+        <div class="flex gc-4 align-center">
           <a-button type="primary" @click="create">Create</a-button>
           <a-divider direction="vertical"></a-divider>
           <a-button @click="getList">
@@ -74,7 +74,8 @@ const query = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   sizeId: "",
-  type: ""
+  type: "",
+  oss: "0"
 });
 const loading = ref(true);
 const list = ref<Library[]>([]);

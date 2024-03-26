@@ -48,6 +48,7 @@ export class Interceptors {
           Message.warning(res.msg);
           // setHttpWarning("请求错误", report);
         }
+
         /* 成功返回 */
         if (res.code !== 200) {
           return res.msg;
@@ -64,6 +65,7 @@ export class Interceptors {
           // window.location.href = "/";
           return;
         }
+
         let code = -110;
         if (error && error.response && error.response.status) {
           code = error.response.status;

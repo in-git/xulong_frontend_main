@@ -14,7 +14,6 @@
       :scale="stageConfig.scale"
       :handles-type="painterStore.$state.handleType"
       :handles-size="painterStore.$state.handleSize"
-      class="component-item"
       :draggable="v.draggable"
       :resizable="v.resizable"
       @activated="onComponentActivated(v)"
@@ -24,13 +23,11 @@
       @dragstop="dragstop(v)"
       @resizestop="resizestop(v)"
       :lockAspectRatio="v.lockAspectRatio"
-      :class="['vdr', painterStore.$state.dashed ? 'dashed' : 'no-border']"
+      :style="{ border: `1px ${painterStore.$state.dashed} ${v.borderColor} !important` }"
+      :class="['vdr']"
       @deactivated="onComponentDeactivated(v)"
     >
-      <div
-        class="component-status"
-        :class="[{ active: v.id === currentComponent?.id }, v.hasBorder ? 'has-border' : '']"
-      ></div>
+      <div class="component-status" :class="[{ active: v.id === currentComponent?.id }]"></div>
       <!-- Text -->
       <div
         v-if="v.type === 'text' || v.type === 'd-text'"
@@ -58,7 +55,6 @@
         class="w-100 h-100"
         :style="{
           background: v.backgroundColor,
-          outlineColor: v.borderColor,
         }"
       ></div>
       <div v-else-if="v.type === 'qrcode'" class="h-100 w-100">
