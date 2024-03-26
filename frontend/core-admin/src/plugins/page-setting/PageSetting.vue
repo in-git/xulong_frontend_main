@@ -1,5 +1,5 @@
 <template>
-  <div v-auth="userInfo" class="setting-logo" @click="pageSetting = true">
+  <div v-auth class="setting-logo" @click="pageSetting = true">
     <IconSettings :size="24"></IconSettings>
   </div>
 

@@ -3,7 +3,7 @@
     <a-card :bordered="false">
       <div class="flex justify-between">
         <div class="flex gc-4">
-          <a-button v-auth="userInfo" type="primary" @click="openModal">
+          <a-button v-auth type="primary" @click="openModal">
             {{ t["新增"] }}
           </a-button>
           <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />

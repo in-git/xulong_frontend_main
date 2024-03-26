@@ -37,7 +37,7 @@
     </a-card>
     <div class="mt-8">
       <a-card v-if="showLibraryForm" :bordered="false" :loading="loading">
-        <div class="flex gc-4 flex-wrap">
+        <div v-if="list.length > 0" class="flex gc-4 flex-wrap">
           <div v-for="(item, key) in list" :key="key" class="flex-item" @click="select(item)">
             <a-card hoverable :class="{ active: item.resId === libraryForm.resId }">
               <template #cover>
@@ -49,6 +49,7 @@
             </a-card>
           </div>
         </div>
+        <a-empty v-else />
       </a-card>
       <FormVue v-else></FormVue>
     </div>

@@ -9,7 +9,7 @@
       </template>
       <template #optional="{ record }">
         <a-button>同步商品素材</a-button>
-        <a-button type="text">编辑</a-button>
+        <a-button type="text" @click="editProduct(record.goodsId)">编辑</a-button>
         <InDelete @ok="del(record.goodsId)">
           <a-button status="danger" type="text">删除</a-button>
         </InDelete>
@@ -24,7 +24,7 @@ import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted } from "vue";
 import columns from "./columns";
-import { goodsData, loadGoods, loading } from "./data";
+import { editProduct, goodsData, loadGoods, loading } from "./data";
 
 onMounted(async () => {
   await loadGoods();

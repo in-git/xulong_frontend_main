@@ -9,7 +9,7 @@
         <a-doption :disabled="selectedKeys.length == 0" @click="flashModal = true"
           >{{ t["闪灯"] }}
         </a-doption>
-        <a-doption v-auth="userInfo" @click="upgradeHardware"> {{ t["上传固件"] }}</a-doption>
+        <a-doption v-auth @click="upgradeHardware"> {{ t["上传固件"] }}</a-doption>
       </template>
     </a-dropdown>
     <a-modal v-model:visible="hardwareModel" :title="t['操作']" :footer="false">

@@ -7,12 +7,7 @@
             {{ tc["新增"] }}
           </a-button>
           <a-popover trigger="click">
-            <a-button
-              v-auth="userInfo"
-              class="ml-4 px-6"
-              type="text"
-              :disabled="selectedKeys.length !== 1"
-            >
+            <a-button v-auth class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
               导出编码
               <template #icon> <IconExport /> </template>
             </a-button>

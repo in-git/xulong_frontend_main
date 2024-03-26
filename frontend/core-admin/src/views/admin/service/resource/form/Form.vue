@@ -1,13 +1,15 @@
 <template>
   <div class="form">
+    <a-modal> </a-modal>
     <a-drawer
-      title="Basic Drawer"
+      v-model:visible="productDraw"
+      title="Edit product"
       placement="right"
       :closable="false"
-      :open="open"
       :get-container="false"
+      width="600px"
       :style="{ position: 'absolute' }"
-      @close="open = false"
+      @close="productDraw = false"
     >
       <p>Some contents...</p>
     </a-drawer>
@@ -15,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { open } from "./data";
+import { productDraw } from "./data";
 </script>
 
 <style lang="scss" scoped></style>

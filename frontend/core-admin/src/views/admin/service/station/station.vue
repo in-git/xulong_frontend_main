@@ -3,7 +3,7 @@
     <a-card :bordered="false" class="mb-12">
       <div class="flex justify-between">
         <div class="flex gc-4">
-          <a-button type="primary" @click="openModal">
+          <a-button v-auth type="primary" @click="openModal">
             {{ tc["新增"] }}
           </a-button>
           <a-button @click="getStationList">
@@ -22,7 +22,7 @@
         </div>
         <div>
           <a-button v-auth="getUserInfo()" @click="allocate">分配</a-button>
-          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+          <InDelete v-auth :disabled="selectedKeys.length <= 0" @ok="delByIds" />
         </div>
       </div>
     </a-card>

@@ -3,9 +3,9 @@
     <a-row :gutter="24">
       <a-col :span="12">
         <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
-          <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationList">
+          <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
             <template #option="{ record }">
-              <a-button @click="selectNewStation(record)">
+              <a-button type="text" @click="selectNewStation(record)">
                 <IconCheck />
               </a-button>
             </template>
@@ -78,23 +78,28 @@
 </template>
 
 <script setup lang="ts">
-import { addStation, updateStation, upgradeStation } from "@/api/service/station/station";
+import {
+  addStation,
+  getStationNews,
+  updateStation,
+  upgradeStation
+} from "@/api/service/station/station";
 import { NewStation } from "@/api/service/station/types";
 import { updateFile } from "@/api/service/utils";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/data";
 import { stationForm } from "./data";
 
+const newStationData = ref<NewStation[]>([]);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("基站管理");
 const tc = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
-const newStationList = ref<Array<NewStation>>();
 const { comTableConfig } = useTableConfig(stationColumns);
 
 const upgradeConfig = ref({
@@ -126,7 +131,11 @@ const updateOptions = [
     value: 2
   }
 ];
-
+onMounted(async () => {
+  const data = await getStationNews();
+  console.log(data);
+  newStationData.value = data.data;
+});
 const selectNewStation = (item: NewStation) => {
   stationForm.value.stationIp = item.stationIp;
   stationForm.value.stationNum = item.stationNum;
@@ -144,9 +153,8 @@ const upload = async () => {
  * */
 const upgrade = async () => {
   upgradeConfig.value.id = stationForm.value.stationId;
-  const result = await upgradeStation(upgradeConfig.value);
+  await upgradeStation(upgradeConfig.value);
 };
 </script>
 
 <style lang="scss" scoped></style>
-../data

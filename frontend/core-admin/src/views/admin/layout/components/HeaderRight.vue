@@ -13,7 +13,7 @@
       {{ t["批量更新"] }}
     </a-button>
     <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
-    <a-button v-auth="userInfo" type="text" @click="audit.visible = true"> 审核 </a-button>
+    <a-button v-auth type="text" @click="audit.visible = true"> 审核 </a-button>
 
     <a-popover position="br" trigger="click">
       <a-button type="outline">
@@ -34,13 +34,13 @@
             </span>
           </a-divider> -->
 
-          <a-button v-auth="userInfo" long>
+          <a-button v-auth long>
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
           </a-button>
 
-          <a-button v-auth="userInfo" long @click="updateTranslationFile">
+          <a-button v-auth long @click="updateTranslationFile">
             {{ t["更新翻译"] }}
           </a-button>
         </a-space>
