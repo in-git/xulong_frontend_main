@@ -6,11 +6,13 @@ import { goodsForm, productDraw } from "../form/data";
 
 interface GoodsData {
   data: Goods[];
+  selectedKeys: string[];
 }
 
 export const loading = ref(false);
 export const goodsData = ref<GoodsData>({
-  data: []
+  data: [],
+  selectedKeys: []
 });
 
 export const goodsQuery = ref<IQueryParams>({

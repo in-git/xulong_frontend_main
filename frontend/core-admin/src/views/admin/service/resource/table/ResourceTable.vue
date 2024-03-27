@@ -1,6 +1,27 @@
 <template>
   <div class="resource-table px-8">
-    <a-table table-layout-fixed :data="goodsData.data" :loading="loading" :columns="goodsColumns">
+    <a-table
+      v-model:selectedKeys="goodsData.selectedKeys"
+      table-layout-fixed
+      :data="goodsData.data"
+      :loading="loading"
+      :columns="goodsColumns"
+      :bordered="false"
+      size="medium"
+      :scroll="{ y: '760px' }"
+      page-position="bottom"
+      row-key="fieldId"
+      :pagination="{
+        pageSize: goodsQuery.pageSize,
+        total: goodsQuery.total,
+        current: goodsQuery.pageNum,
+        showJumper: true,
+        showPageSize: true,
+        showTotal: true
+      }"
+      @page-change="pageChange"
+      @page-size-change="pageSizeChange"
+    >
       <template #video>
         <icon-plus />
       </template>
@@ -24,7 +45,7 @@ import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted } from "vue";
 import columns from "./columns";
-import { editProduct, goodsData, loadGoods, loading } from "./data";
+import { editProduct, goodsData, goodsQuery, loadGoods, loading } from "./data";
 
 onMounted(async () => {
   await loadGoods();
@@ -43,6 +64,16 @@ const goodsColumns = columns.map((e) => {
   e.align = "center";
   return e;
 });
+
+const pageChange = (index: number) => {
+  goodsQuery.value.pageNum = index;
+  loadGoods();
+};
+
+const pageSizeChange = (size: number) => {
+  goodsQuery.value.pageSize = size;
+  loadGoods();
+};
 </script>
 
 <style lang="scss" scoped></style>

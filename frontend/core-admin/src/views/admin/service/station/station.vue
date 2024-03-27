@@ -21,7 +21,7 @@
           </div>
         </div>
         <div>
-          <a-button v-auth @click="allocate">分配</a-button>
+          <a-button @click="allocate">分配</a-button>
           <span v-auth>
             <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
           </span>

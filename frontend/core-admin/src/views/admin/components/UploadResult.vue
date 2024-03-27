@@ -50,13 +50,16 @@ import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
 const t = translate("价签管理");
-defineProps<{ suc: number; unknown: number; sum: number; unAuths: number; tips: [] }>();
-// withDefaults(defineProps<{ suc: number; unknown: number; sum: number; unAuths: number }>(), {
-//   suc: 0,
-//   unknown: 0,
-//   sum: 0,
-//   unAuths: 0
-// });
+withDefaults(
+  defineProps<Partial<{ suc: number; unknown: number; sum: number; unAuths: number; tips: any }>>(),
+  {
+    suc: 0,
+    unknown: 0,
+    sum: 0,
+    unAuths: 0,
+    tips: []
+  }
+);
 
 const errorColumns: TableColumnData[] = [
   { title: t.value["门店名称"], dataIndex: "name", align: "center" },

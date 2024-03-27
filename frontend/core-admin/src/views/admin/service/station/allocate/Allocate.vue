@@ -12,7 +12,7 @@
           </div>
         </div>
       </a-tab-pane>
-      <a-tab-pane key="allocate" v-auth title="入库">
+      <a-tab-pane key="allocate" title="入库" :disabled="!getUserInfo().admin">
         <div
           class="upload flex flex-s flex-col"
           @click="uploadFile('/station/station/warehouse/xlsx')"
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
@@ -59,8 +60,8 @@ const uploadFile = async (url: string) => {
   const { data } = await updateFile(file, url);
 
   result.value = data.data;
+
   if (data.code === 200) {
-    Message.success(data.msg);
     modal.value = true;
   } else {
     Message.warning(data.msg);

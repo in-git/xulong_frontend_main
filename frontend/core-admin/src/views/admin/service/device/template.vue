@@ -76,7 +76,8 @@ const query = ref<Required<IQueryParams>>({
   templateName: "",
   major: EMAJOR.MAIN,
   orderByColumn: "create_time",
-  isAsc: "desc"
+  isAsc: "desc",
+  scoped: "0"
 });
 const getList = async () => {
   loading.value = true;
