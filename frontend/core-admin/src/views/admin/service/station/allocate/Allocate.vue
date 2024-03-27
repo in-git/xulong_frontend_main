@@ -12,7 +12,7 @@
           </div>
         </div>
       </a-tab-pane>
-      <a-tab-pane key="allocate" title="入库">
+      <a-tab-pane key="allocate" v-auth title="入库">
         <div
           class="upload flex flex-s flex-col"
           @click="uploadFile('/station/station/warehouse/xlsx')"
@@ -31,24 +31,37 @@
         </div>
       </a-tab-pane>
     </a-tabs>
+
+    <a-modal v-model:visible="modal" title="Result">
+      <template v-if="result">
+        <UploadResult v-bind="result" />
+      </template>
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
+import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
+import { ref } from "vue";
 //
 const transferTemplateDownload = async () => {
   await fileTemplate("/station/station/shift/xlsx");
   Message.success("Success");
 };
 
+const modal = ref(false);
+const result = ref();
 const uploadFile = async (url: string) => {
   const file = await useUploadFile(".xlsx");
   const { data } = await updateFile(file, url);
+
+  result.value = data.data;
   if (data.code === 200) {
     Message.success(data.msg);
+    modal.value = true;
   } else {
     Message.warning(data.msg);
   }

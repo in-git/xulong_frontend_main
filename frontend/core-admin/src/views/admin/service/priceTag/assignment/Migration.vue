@@ -12,41 +12,9 @@
       </div>
     </div>
     <a-modal v-model:visible="visible" :title="t['结果']">
-      <div class="flex gc-8">
-        <a-card class="flex-1">
-          <a-statistic
-            :title="t['成功']"
-            :value="uploadResult.success"
-            animation
-            :value-style="{ color: '#0fbf60' }"
-          >
-          </a-statistic>
-        </a-card>
-        <a-card class="flex-1">
-          <a-statistic :title="t['总数']" :value="uploadResult.total" show-group-separator>
-          </a-statistic>
-        </a-card>
-        <a-card class="flex-1">
-          <a-statistic
-            :title="t['失败']"
-            :value="uploadResult.unknown"
-            show-group-separator
-            :value-style="{ color: 'red' }"
-          >
-          </a-statistic>
-        </a-card>
-        <a-card class="flex-1">
-          <a-statistic
-            :title="t['无权限']"
-            :value="uploadResult.unAuths"
-            show-group-separator
-            :value-style="{ color: 'orange' }"
-          >
-          </a-statistic>
-        </a-card>
+      <div v-if="visible" class="flex gc-8">
+        <UploadResult v-bind="uploadResult"></UploadResult>
       </div>
-      <a-divider>{{ t["错误原因"] }}</a-divider>
-      <a-table :data="uploadResult.tips" :columns="errorColumns"></a-table>
     </a-modal>
   </div>
 </template>
@@ -55,24 +23,14 @@
 import { fileTemplate, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
-import { Message, TableColumnData } from "@arco-design/web-vue";
+import UploadResult from "@/views/admin/components/UploadResult.vue";
+import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
 const t = translate("价签管理");
 const visible = ref(false);
-const errorColumns: TableColumnData[] = [
-  { title: t.value["门店名称"], dataIndex: "name", align: "center" },
-  { title: t.value["错误原因"], dataIndex: "msg", align: "center" },
-  { title: t.value["行号"], dataIndex: "index", align: "center" }
-];
 
-const uploadResult = ref({
-  success: 0,
-  total: 0,
-  unknown: 0,
-  unAuths: 0,
-  tips: []
-});
+const uploadResult = ref();
 const download = async () => {
   await fileTemplate("/priceTag/priceTag/shift/xlsx");
 };
@@ -83,16 +41,8 @@ const upload = async () => {
     Message.warning(data.msg);
     return;
   }
-  const { suc, sum, unknown, unAuths, tips } = data.data;
-
+  uploadResult.value = data.data;
   visible.value = true;
-  uploadResult.value.success = suc;
-  uploadResult.value.total = sum;
-
-  uploadResult.value.unknown = unknown;
-  uploadResult.value.unAuths = unAuths;
-  uploadResult.value.tips = tips || [];
-
   // Modal.success({
   //   'title':''
   // })

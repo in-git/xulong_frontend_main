@@ -133,7 +133,6 @@ const updateOptions = [
 ];
 onMounted(async () => {
   const data = await getStationNews();
-  console.log(data);
   newStationData.value = data.data;
 });
 const selectNewStation = (item: NewStation) => {
