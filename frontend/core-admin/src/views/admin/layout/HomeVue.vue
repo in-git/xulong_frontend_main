@@ -2,11 +2,6 @@
   <a-layout class="main-layout">
     <a-layout-sider :collapsed="collapsed" :width="280">
       <SidebarVue />
-      <!-- trigger -->
-      <template #trigger="{ collapsed }">
-        <IconCaretRight v-if="collapsed"></IconCaretRight>
-        <IconCaretLeft v-else></IconCaretLeft>
-      </template>
     </a-layout-sider>
     <a-layout>
       <a-layout-header class="px-16 layout-header">
@@ -24,7 +19,6 @@
               :size="18"
               @click="collapsed = !collapsed"
             />
-            {{ t[currentNavigation.meta.title] || currentNavigation.meta.title }}
           </div>
           <!-- 右侧 -->
           <HeaderRight />
@@ -47,11 +41,9 @@
 <script lang="ts" setup>
 import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
-import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
-import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
 import { onMounted } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
 import SidebarVue from "./SidebarVue.vue";

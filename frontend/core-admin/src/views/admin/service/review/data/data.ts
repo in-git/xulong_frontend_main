@@ -1,0 +1,15 @@
+import { Library } from "@/api/service/library/types";
+import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { ref } from "vue";
+
+export const reviewData = ref<TableConfig<Library>>({
+  data: [],
+  loading: true,
+  rowKey: "resId"
+});
+export const reviewQuery = ref<IQueryParams>({
+  total: 0,
+  pageNum: 1,
+  pageSize: 20
+});
+export const reviewKeys = ref<number[]>([]);

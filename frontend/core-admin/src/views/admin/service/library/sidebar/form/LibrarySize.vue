@@ -9,7 +9,7 @@
           <a-input-number v-model="librarySizeForm.width"></a-input-number>
         </a-form-item>
         <a-form-item label="Height" field="height">
-          <a-input-number v-model="librarySizeForm.width"></a-input-number>
+          <a-input-number v-model="librarySizeForm.height"></a-input-number>
         </a-form-item>
         <a-row>
           <a-col :span="5" :offset="5">

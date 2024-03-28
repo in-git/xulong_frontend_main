@@ -103,6 +103,11 @@ export const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/admin/service/resource/resource.vue")
       },
       {
+        path: "/review",
+        name: "review",
+        component: () => import("@/views/admin/service/review/review.vue")
+      },
+      {
         path: "/library",
         name: "library",
         component: () => import("@/views/admin/service/library/library.vue")
