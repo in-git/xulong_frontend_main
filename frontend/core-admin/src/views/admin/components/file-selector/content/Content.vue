@@ -23,6 +23,12 @@
               :options="typeOptions"
               style="width: 120px"
               @change="getList"
+            />
+            <a-select
+              v-model="query.scoped"
+              :options="scopeOptions"
+              style="width: 120px"
+              @change="getList"
             >
             </a-select>
           </div>
@@ -60,7 +66,7 @@
               :body-style="{ padding: 0 }"
             >
               <template #cover>
-                <img :src="item.uri" style="object-fit: cover" class="p-12 w-100" height="64" />
+                <img :src="item.uri" style="object-fit: contain" class="p-12" height="64" />
               </template>
               <div class="text-center">
                 {{ item.name }}
@@ -77,6 +83,7 @@
 <script setup lang="ts">
 import { deleteLibrary, libraryList } from "@/api/service/library/library";
 import { Library } from "@/api/service/library/types";
+import { scopeOptions } from "@/data/system/selection";
 import { IQueryParams } from "@/interface/http/IAxios";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
@@ -91,12 +98,16 @@ const bus = useEventBus("library");
 
 const emit = defineEmits(["update:selectedList", "update:visible", "change"]);
 
+const props = defineProps<{
+  max?: number;
+}>();
 const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 20,
   total: 0,
   sizeId: "",
-  type: ""
+  type: "",
+  scoped: "3"
 });
 const loading = ref(true);
 const list = ref<Library[]>([]);
@@ -135,6 +146,12 @@ const confirm = () => {
 };
 const select = (item: Library) => {
   libraryForm.value = useCloned(item).cloned.value;
+  console.log(props.max);
+
+  if (!props.max) return;
+  if (props.max >= selectedImages.value.length) {
+    selectedImages.value.pop();
+  }
   if (selectedImages.value.includes(item)) {
     selectedImages.value = selectedImages.value.filter((e) => {
       return e.resId !== item.resId;

@@ -23,9 +23,11 @@
         </div>
 
         <template #extra>
-          <a-button type="text" @click="editSize">
-            <icon-plus />
-          </a-button>
+          <div v-auth>
+            <a-button type="text" @click="editSize">
+              <icon-plus />
+            </a-button>
+          </div>
         </template>
       </a-card>
     </div>

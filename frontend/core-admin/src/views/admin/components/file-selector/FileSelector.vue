@@ -3,7 +3,7 @@
     <HeadVue v-bind="$attrs" />
     <div class="flex-1 flex h-100">
       <SidebarVue />
-      <ContentVue v-bind="$attrs" />
+      <ContentVue v-bind="$attrs" :max="max" />
     </div>
   </div>
 </template>
@@ -13,9 +13,15 @@ import ContentVue from "./content/Content.vue";
 import HeadVue from "./head/Head.vue";
 import SidebarVue from "./sidebar/Sidebar.vue";
 
-defineProps<{
-  visible: boolean | undefined;
-}>();
+withDefaults(
+  defineProps<{
+    visible: boolean | undefined;
+    max?: number;
+  }>(),
+  {
+    max: 1
+  }
+);
 </script>
 
 <style lang="scss" scoped>

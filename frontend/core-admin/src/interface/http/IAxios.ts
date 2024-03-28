@@ -4,7 +4,7 @@ export interface IQueryParams {
   isAsc?: "desc" | "asc" | string;
   orderByColumn?: string;
   total: number;
-  scoped?: "0" | "1";
+  scoped?: string;
   [key: string]: any;
 }
 /*  */
