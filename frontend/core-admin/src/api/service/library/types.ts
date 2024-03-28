@@ -7,7 +7,7 @@ export interface LibrarySize {
   updateTime?: any;
 }
 export interface Library {
-  resId: string;
+  resId: number;
   name: string;
   type: string;
   lang: string;
@@ -24,4 +24,8 @@ export interface Library {
   createTime: string;
   updateBy?: any;
   updateTime?: any;
+}
+export interface RejectData {
+  resId: string;
+  reason: string;
 }

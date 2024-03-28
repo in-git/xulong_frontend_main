@@ -47,6 +47,7 @@ export class Interceptors {
         if (res.code === 500) {
           Message.warning(res.msg);
           // setHttpWarning("请求错误", report);
+          return res.msg;
         }
 
         /* 成功返回 */

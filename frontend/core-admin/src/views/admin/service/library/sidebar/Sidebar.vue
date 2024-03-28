@@ -12,7 +12,7 @@
               @click="select(item)"
             >
               <div>{{ item.sizeDesc }}</div>
-              <div class="actions flex gc-4 align-center">
+              <div v-auth class="actions flex gc-4 align-center">
                 <IconEdit @click="edit(item)" />
                 <InDelete @ok="deleteItem(item)">
                   <IconDelete />

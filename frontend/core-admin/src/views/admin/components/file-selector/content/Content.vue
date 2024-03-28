@@ -107,7 +107,8 @@ const query = ref<IQueryParams>({
   total: 0,
   sizeId: "",
   type: "",
-  scoped: "3"
+  scoped: "3",
+  status: "0"
 });
 const loading = ref(true);
 const list = ref<Library[]>([]);
@@ -146,7 +147,6 @@ const confirm = () => {
 };
 const select = (item: Library) => {
   libraryForm.value = useCloned(item).cloned.value;
-  console.log(props.max);
 
   if (!props.max) return;
   if (props.max >= selectedImages.value.length) {

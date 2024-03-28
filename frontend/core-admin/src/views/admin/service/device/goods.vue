@@ -38,8 +38,8 @@
       </a-table>
       <template #extra>
         <a-input-search
-          v-model="query.goodsName"
-          :placeholder="t['商品名称']"
+          v-model="query.keyword"
+          :placeholder="`${t['商品名称']},${t['条形码']}`"
           @keydown.enter="search"
           @search="search"
         ></a-input-search>
@@ -74,8 +74,9 @@ const queryObject: IQueryParams = {
   pageSize: 20,
   total: 0,
   orderByColumn: "goods_id",
-  goodsName: "",
-  isAsc: "desc"
+  keyword: "",
+  isAsc: "desc",
+  mType: [0, 1, 2, 3, 4]
 };
 
 const query = ref({

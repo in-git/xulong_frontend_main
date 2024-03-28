@@ -89,6 +89,7 @@ import { updateFile } from "@/api/service/utils";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
+import { resp } from "@/utils/form";
 import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/data";
@@ -152,7 +153,7 @@ const upload = async () => {
  * */
 const upgrade = async () => {
   upgradeConfig.value.id = stationForm.value.stationId;
-  await upgradeStation(upgradeConfig.value);
+  resp(upgradeStation, upgradeConfig.value);
 };
 </script>
 

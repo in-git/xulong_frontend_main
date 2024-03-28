@@ -76,7 +76,9 @@ const query = ref<IQueryParams>({
   total: 0,
   sizeId: "",
   type: "",
-  oss: "0"
+  oss: "0",
+  status: "0",
+  scope: "3"
 });
 const loading = ref(true);
 const list = ref<Library[]>([]);

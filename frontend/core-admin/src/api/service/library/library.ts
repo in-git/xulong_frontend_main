@@ -1,6 +1,6 @@
 import http from "@/api/config/http";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { Library } from "./types";
+import { Library, RejectData } from "./types";
 
 export function libraryList(query: IQueryParams) {
   return http.request({
@@ -26,9 +26,24 @@ export function updateLibrary(data: Library) {
   });
 }
 
-export const deleteLibrary = (ids: string[]) => {
+export const deleteLibrary = (ids: number[]) => {
   return http.request({
     url: `/library/library/${ids.join(",")}`,
     method: "delete"
+  });
+};
+
+export const libraryThrough = (ids: number[]) => {
+  return http.request({
+    url: `/library/library/through/${ids.join(",")}`,
+    method: "get"
+  });
+};
+
+export const reject = (data: RejectData) => {
+  return http.request({
+    url: `/library/library/reject`,
+    method: "post",
+    data
   });
 };

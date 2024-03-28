@@ -7,7 +7,8 @@ export default [
   },
   {
     title: "URI",
-    dataIndex: "uri"
+    dataIndex: "uri",
+    slotName: "image"
   },
   {
     title: "文件大小",
@@ -16,14 +17,6 @@ export default [
   {
     title: "状态",
     dataIndex: "status"
-  },
-  {
-    title: "部门ID",
-    dataIndex: "deptId"
-  },
-  {
-    title: "大小ID",
-    dataIndex: "sizeId"
   },
   {
     title: "原因",

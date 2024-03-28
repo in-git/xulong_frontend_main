@@ -43,10 +43,24 @@ export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, 
     Message.warning(res.msg);
   }
 };
+
+export const resp = async (func: any, ...arg: any) => {
+  const data = await func(...arg);
+  if (data.code === 200) Message.success(data.msg);
+  else {
+    Message.warning(data.msg);
+  }
+};
+
 export const formatColumns = (columns: TableColumnData[]) => {
   return columns.map((e) => {
     e.ellipsis = true;
-    e.slotName = e.dataIndex;
+    e.tooltip = true;
+    e.align = "center";
+    if (!e.slotName) {
+      e.slotName = e.dataIndex;
+      e.tooltip = false;
+    }
     return e;
   });
 };

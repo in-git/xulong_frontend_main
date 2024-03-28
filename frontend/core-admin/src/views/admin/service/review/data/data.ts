@@ -7,9 +7,12 @@ export const reviewData = ref<TableConfig<Library>>({
   loading: true,
   rowKey: "resId"
 });
+
 export const reviewQuery = ref<IQueryParams>({
   total: 0,
   pageNum: 1,
-  pageSize: 20
+  pageSize: 20,
+  name: "",
+  scope: "3"
 });
 export const reviewKeys = ref<number[]>([]);
