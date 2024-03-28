@@ -1,5 +1,5 @@
 import { IResponse, ITableResponse } from "@/interface/http/IAxios";
-import { Message } from "@arco-design/web-vue";
+import { Message, TableColumnData } from "@arco-design/web-vue";
 
 export const generateColumns = (columns: Array<any>) => {
   return columns.map((item) => {
@@ -42,4 +42,11 @@ export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, 
   } else {
     Message.warning(res.msg);
   }
+};
+export const formatColumns = (columns: TableColumnData[]) => {
+  return columns.map((e) => {
+    e.ellipsis = true;
+    e.slotName = e.dataIndex;
+    return e;
+  });
 };

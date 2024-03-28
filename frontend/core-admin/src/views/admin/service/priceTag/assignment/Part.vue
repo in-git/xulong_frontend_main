@@ -2,18 +2,8 @@
   <div class="part flex">
     <div class="tags pl-4">
       <a-card>
-        <template #title>
-          <span class="text-12">{{ t["已选择的标签"] }} 【{{ selectedKeys.length }}】</span>
-        </template>
-        <ul v-if="selectedList.length > 0">
-          <li v-for="(item, key) in selectedList" :key="key" class="flex align-center gc-6">
-            <img :src="devicePng" width="20" />
-            <div>{{ item.slice(10, 18) }}</div>
-          </li>
-        </ul>
-        <div v-else class="text-center text-999 empty">
-          <a-empty> {{ t["没有选择任何价签"] }} </a-empty>
-        </div>
+        <a-statistic :title="t['已选择的标签']" :value="selectedKeys.length" animation>
+        </a-statistic>
       </a-card>
     </div>
     <div class="px-14 flex align-center">
@@ -52,7 +42,6 @@
 import { transportPart } from "@/api/service/priceTag/priceTag";
 import { options } from "@/api/service/store/store";
 import arrowPng from "@/assets/image/arrow-double-right.png";
-import devicePng from "@/assets/image/device.png";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
