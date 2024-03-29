@@ -12,22 +12,26 @@ const queryObject: IQueryParams = {
   pageSize: 10,
   scope: "3"
 };
+
 export const stationQuery = ref<IQueryParams>({
   ...queryObject
 });
+
 export const stationData = ref<Station[]>([]);
+
 export const newStationColumns = [
   { title: "基站编码", dataIndex: "stationNum" },
   { title: "基站IP", dataIndex: "stationIp" },
   { title: "操作", dataIndex: "option" }
 ];
+
 export const getStationList = async () => {
   stationLoading.value = true;
   try {
     const { rows, total } = await listStation({
       pageNum: stationQuery.value.pageNum,
       pageSize: stationQuery.value.pageSize,
-      orderByColumn: "create_time",
+      orderByColumn: "station_id",
       isAsc: "desc",
       scope: stationQuery.value.scope,
       total: 0

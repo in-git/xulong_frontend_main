@@ -1,10 +1,11 @@
 <template>
-  <div class="light-queue">
-    <a-card class="mb-8"> 闪灯记录 </a-card>
-    <a-table></a-table>
+  <div>
+    <TableVue></TableVue>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import TableVue from "./table/Table.vue";
+</script>
 
 <style lang="scss" scoped></style>
