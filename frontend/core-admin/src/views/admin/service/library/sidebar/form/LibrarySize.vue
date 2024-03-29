@@ -1,7 +1,7 @@
 <template>
   <div class="library-size">
     <a-card :bordered="false">
-      <a-form :model="librarySizeForm" :label-col-props="{ span: 5 }" @submit="submit">
+      <a-form :model="librarySizeForm" :label-col-props="{ span: 5 }" @submit-success="submit">
         <a-form-item label="Name" field="name">
           <a-input v-model="librarySizeForm.sizeDesc"></a-input>
         </a-form-item>

@@ -13,7 +13,7 @@
         </a-card>
       </a-col>
       <a-col :span="12">
-        <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
+        <a-form :model="stationForm" layout="vertical" @submit-success-success="handleSubmit">
           <a-form-item
             field="stationName"
             :rules="{ required: true, message: tc['校验失败'] }"

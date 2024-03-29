@@ -6,7 +6,7 @@
         :model="form"
         :label-col-props="{ span: 4 }"
         layout="vertical"
-        @submit="submit"
+        @submit-success="submit"
       >
         <div>
           <div>

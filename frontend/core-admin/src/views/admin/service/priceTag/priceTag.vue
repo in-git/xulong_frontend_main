@@ -225,7 +225,7 @@
       width="500px"
     >
       <a-card :bordered="false">
-        <a-form :model="form" :wrapper-col-props="{ span: 16 }" @submit="updateTag">
+        <a-form :model="form" :wrapper-col-props="{ span: 16 }" @submit-success="updateTag">
           <a-form-item
             field="tagCode"
             :rules="{
@@ -354,7 +354,6 @@ import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
-import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
@@ -391,9 +390,8 @@ const queryObject = {
   mType: [0, 1, 2, 3, 4, 5],
   orderByColumn: "tag_code",
   keyword: "",
-  scope: 3
+  scope: "3"
 };
-const userInfo = getUserInfo();
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const columnsData = ref<TableColumnData[]>([]);
@@ -594,8 +592,7 @@ const setColumns = () => {
   }
 };
 
-const updateTag = async (val: any) => {
-  if (val.errors) return;
+const updateTag = async () => {
   if (form.value.tagId) {
     const res = await updatePriceTag(form.value);
     getResult(res, getList, form.value);

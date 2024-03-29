@@ -8,7 +8,7 @@
       :label-col-props="{
         span: 6
       }"
-      @submit="submit"
+      @submit-success="submit"
     >
       <a-card :bordered="false">
         <template #title>
@@ -86,10 +86,7 @@ const form = ref({
   title: "",
   logo: ""
 });
-const submit = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
+const submit = async () => {
   const result = await updateDetails(form.value);
   getResult(result, null, null);
   document.title = form.value.title;

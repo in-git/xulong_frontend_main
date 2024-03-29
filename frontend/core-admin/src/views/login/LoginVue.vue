@@ -12,7 +12,7 @@
           autocomplete="off"
           layout="vertical"
           size="large"
-          @submit="onFinish"
+          @submit-success="onFinish"
         >
           <a-space direction="vertical" fill :size="16">
             <a-form-item
@@ -139,10 +139,7 @@ if (!isProduction) {
   };
 }
 
-const onFinish = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
+const onFinish = async () => {
   loading.value = true;
   try {
     const result = await login(formState.value.username, formState.value.password);

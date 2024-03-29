@@ -63,7 +63,7 @@
         size="medium"
         :model="form"
         auto-label-width
-        @submit-success="handleSubmit"
+        @submit-success-success="handleSubmit"
       >
         <a-form-item
           field="storeName"
@@ -187,10 +187,7 @@ const pageSizeChange = (size: number) => {
  * 注释: 提交
  *
  * */
-const handleSubmit = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
+const handleSubmit = async () => {
   let result = null;
   if (form.value.id) {
     result = await updateStore(form.value);

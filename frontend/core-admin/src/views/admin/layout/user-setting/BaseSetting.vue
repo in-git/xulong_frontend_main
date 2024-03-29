@@ -8,7 +8,7 @@
       :label-col-props="{
         span: 6
       }"
-      @submit="submit"
+      @submit-success="submit"
     >
       <a-card :bordered="false" class="mb-12">
         <template #title>
@@ -85,12 +85,8 @@ getUserProfile().then((res) => {
   form.value.avatar = data.user.avatar;
 });
 
-const submit = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
+const submit = async () => {
   const result = await updateUserProfile(form.value);
-
   if (result.code === 200) {
     getResult(result, null, null);
     showUserModal.value = false;

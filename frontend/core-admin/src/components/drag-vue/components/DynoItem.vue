@@ -132,7 +132,7 @@ export default /* #__PURE__ */ defineComponent({
     scale: {
       type: [Number, Array],
       default: 1,
-      validator: (val: any) => {
+      validator: () => {
         if (typeof val === "number") {
           return val > 0;
         }
@@ -150,7 +150,7 @@ export default /* #__PURE__ */ defineComponent({
     handles: {
       type: Array,
       default: () => ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"],
-      validator: (val: any) => {
+      validator: () => {
         const s = new Set(["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"]);
         return new Set(val.filter((h: any) => s.has(h))).size === val.length;
       }
@@ -209,7 +209,7 @@ export default /* #__PURE__ */ defineComponent({
     const parentWidth: any = ref(null);
     const aspectFactor: any = ref(null);
     const enabled = ref(props.active);
-    const setNativeDrag = (val: any) => {
+    const setNativeDrag = () => {
       // Enable the html5 dragstart event
       if (!val && !!root.value) {
         root.value.ondragstart = () => false;

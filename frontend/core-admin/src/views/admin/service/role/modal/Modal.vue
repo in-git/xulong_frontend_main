@@ -30,7 +30,7 @@
       </div>
       <div class="base-info">
         <a-card class="w-100" :bordered="false" :title="t['基本信息']">
-          <a-form :model="formModal" auto-label-width :layout="'vertical'" @submit="save">
+          <a-form :model="formModal" auto-label-width :layout="'vertical'" @submit-success="save">
             <a-form-item
               :label="t['角色名称']"
               field="roleName"

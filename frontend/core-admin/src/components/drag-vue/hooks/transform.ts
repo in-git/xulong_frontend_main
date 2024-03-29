@@ -1,11 +1,6 @@
-import { watch } from 'vue';
-import {
-  calcDragLimits,
-  calcResizeLimits,
-  restrictToBounds,
-  snapToGrid,
-} from '../utils/bounds';
-import { computeHeight, computeWidth, getBoundSize } from '../utils/dom';
+import { watch } from "vue";
+import { calcDragLimits, calcResizeLimits, restrictToBounds, snapToGrid } from "../utils/bounds";
+import { computeHeight, computeWidth, getBoundSize } from "../utils/dom";
 
 /**
  *
@@ -37,16 +32,8 @@ type ParamsType = {
   content: any;
 };
 export default function useTransform(params: ParamsType) {
-  const {
-    props,
-    resizing,
-    dragging,
-    domRect,
-    aspectFactor,
-    parentWidth,
-    parentHeight,
-    content,
-  } = params;
+  const { props, resizing, dragging, domRect, aspectFactor, parentWidth, parentHeight, content } =
+    params;
   const updateBounds = () => {
     if (props.parent) {
       // eslint-disable-next-line no-param-reassign
@@ -82,14 +69,14 @@ export default function useTransform(params: ParamsType) {
     // eslint-disable-next-line no-param-reassign
     domRect.height = heightTmp;
   };
-  const changeWidth = (val: any) => {
+  const changeWidth = () => {
     if (resizing.value || dragging.value) {
       return;
     }
     updateBounds();
     let newVal = val;
     // should calculate with scale 1.
-    if (val === 'auto') {
+    if (val === "auto") {
       // eslint-disable-next-line prefer-destructuring
       newVal = getBoundSize(content.value.children)[0];
     }
@@ -103,19 +90,18 @@ export default function useTransform(params: ParamsType) {
     );
     let bottomTmp = domRect.bottom;
     if (props.lockAspectRatio) {
-      bottomTmp =
-        domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
+      bottomTmp = domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
     }
     updateDomRect(rightTmp, bottomTmp);
   };
-  const changeHeight = (val: any) => {
+  const changeHeight = () => {
     if (resizing.value || dragging.value) {
       return;
     }
     updateBounds();
     let newVal = val;
     // should calculate with scale 1.
-    if (val === 'auto') {
+    if (val === "auto") {
       // eslint-disable-next-line prefer-destructuring
       newVal = getBoundSize(content.value.children)[1];
     }
@@ -129,60 +115,41 @@ export default function useTransform(params: ParamsType) {
     );
     let rightTmp = domRect.right;
     if (props.lockAspectRatio) {
-      rightTmp =
-        domRect.right - (domRect.bottom - bottomTmp) * aspectFactor.value;
+      rightTmp = domRect.right - (domRect.bottom - bottomTmp) * aspectFactor.value;
     }
     updateDomRect(rightTmp, bottomTmp);
   };
 
-  const moveHorizontally = (val: any) => {
+  const moveHorizontally = () => {
     if (resizing.value || dragging.value) {
       return;
     }
     if (props.parent) {
       // eslint-disable-next-line no-param-reassign
-      domRect.bounds = calcDragLimits(
-        domRect,
-        parentHeight.value,
-        parentWidth.value,
-        props.grid
-      );
+      domRect.bounds = calcDragLimits(domRect, parentHeight.value, parentWidth.value, props.grid);
     }
     // should calculate with scale 1.
     // eslint-disable-next-line no-unused-vars
     const [deltaX, _] = snapToGrid(props.grid, val, domRect.top, 1);
     // eslint-disable-next-line no-param-reassign
-    domRect.left = restrictToBounds(
-      deltaX,
-      domRect.bounds.minLeft,
-      domRect.bounds.maxLeft
-    );
+    domRect.left = restrictToBounds(deltaX, domRect.bounds.minLeft, domRect.bounds.maxLeft);
     // eslint-disable-next-line no-param-reassign
     domRect.right = parentWidth.value - domRect.width - domRect.left;
   };
 
-  const moveVertically = (val: any) => {
+  const moveVertically = () => {
     if (resizing.value || dragging.value) {
       return;
     }
     if (props.parent) {
       // eslint-disable-next-line no-param-reassign
-      domRect.bounds = calcDragLimits(
-        domRect,
-        parentHeight.value,
-        parentWidth.value,
-        props.grid
-      );
+      domRect.bounds = calcDragLimits(domRect, parentHeight.value, parentWidth.value, props.grid);
     }
     // should calculate with scale 1.
     // eslint-disable-next-line no-unused-vars
     const [_, deltaY] = snapToGrid(props.grid, domRect.left, val, 1);
     // eslint-disable-next-line no-param-reassign
-    domRect.top = restrictToBounds(
-      deltaY,
-      domRect.bounds.minTop,
-      domRect.bounds.maxTop
-    );
+    domRect.top = restrictToBounds(deltaY, domRect.bounds.minTop, domRect.bounds.maxTop);
     // eslint-disable-next-line no-param-reassign
     domRect.bottom = parentHeight.value - domRect.height - domRect.top;
   };

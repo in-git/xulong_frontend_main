@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-form :model="form" auto-label-width @submit="saveOrUpdate">
+    <a-form :model="form" auto-label-width @submit-success="saveOrUpdate">
       <a-form-item
         field="templateName"
         :label="t['模板名称']"
@@ -87,10 +87,7 @@ const ts = translate("商品信息");
 const refTemplateOptions = ref<SelectOptionData[]>([]);
 
 /* 保存或者更新 */
-async function saveOrUpdate(val: any) {
-  if (val.errors) {
-    return;
-  }
+async function saveOrUpdate() {
   const result = await updateTemplate(form.value);
   resetForm();
 }

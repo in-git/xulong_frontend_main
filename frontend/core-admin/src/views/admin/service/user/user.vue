@@ -57,7 +57,7 @@
         :auto-label-width="true"
         layout="vertical"
         size="medium"
-        @submit="save"
+        @submit-success="save"
       >
         <a-form-item
           :rules="{ required: true, message: tc['校验失败'] }"

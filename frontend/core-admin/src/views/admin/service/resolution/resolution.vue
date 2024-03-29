@@ -79,7 +79,7 @@
       </a-table>
     </a-card>
     <a-modal v-model:visible="showModal" :title="t['操作']" :footer="false">
-      <a-form :model="formModal" layout="vertical" @submit="save">
+      <a-form :model="formModal" layout="vertical" @submit-success="save">
         <a-row :gutter="12">
           <a-col :span="12">
             <a-form-item
@@ -228,7 +228,8 @@ function getList() {
   loading.value = true;
   listResolution({
     pageNum: query.value.pageNum,
-    pageSize: query.value.pageSize
+    pageSize: query.value.pageSize,
+    total: 0
   })
     .then((res) => {
       tableData.value = res.rows;
@@ -275,17 +276,15 @@ async function delByIds(id: string) {
  * 注释: 保存
  *
  * */
-const save = async (val: any) => {
-  if (!val.errors) {
-    let result = null;
-    if (formModal.value.resolutionId) {
-      result = await updateResolution(formModal.value);
-    } else {
-      result = await addResolution(formModal.value);
-    }
-    getResult(result, getList, null);
-    showModal.value = false;
+const save = async () => {
+  let result = null;
+  if (formModal.value.resolutionId) {
+    result = await updateResolution(formModal.value);
+  } else {
+    result = await addResolution(formModal.value);
   }
+  getResult(result, getList, null);
+  showModal.value = false;
 };
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;

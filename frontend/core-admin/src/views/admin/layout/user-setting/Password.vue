@@ -8,7 +8,7 @@
       :label-col-props="{
         span: 6
       }"
-      @submit="submit"
+      @submit-success="submit"
     >
       <a-card :bordered="false">
         <template #title>
@@ -55,10 +55,7 @@ const form = ref({
   newPassword: ""
 });
 
-const submit = async (val: any) => {
-  if (val.errors) {
-    return;
-  }
+const submit = async () => {
   const result = await updateUserPwd(form.value.oldPassword, form.value.newPassword);
   if (result.code === 200) {
     getResult(result, null, null);

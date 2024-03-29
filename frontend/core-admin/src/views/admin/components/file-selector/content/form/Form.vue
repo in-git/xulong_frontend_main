@@ -12,7 +12,7 @@
         :label-col-props="{
           span: 4
         }"
-        @submit="submit"
+        @submit-success="submit"
       >
         <a-form-item label="File" required field="uri">
           <a-upload

@@ -85,7 +85,7 @@
         :label-col-props="{ span: 8 }"
         layout="vertical"
         size="large"
-        @submit="submit"
+        @submit-success="submit"
       >
         <a-form-item
           field="fieldName"

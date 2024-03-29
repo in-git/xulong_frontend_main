@@ -129,7 +129,7 @@
       width="600px"
       @close="resetForm"
     >
-      <a-form :model="form" auto-label-width @submit="saveOrUpdate">
+      <a-form :model="form" auto-label-width @submit-success="saveOrUpdate">
         <a-form-item
           field="templateName"
           :label="t['模板名称']"
@@ -369,10 +369,7 @@ onMounted(async () => {
 });
 
 /* 保存或者更新 */
-async function saveOrUpdate(val: any) {
-  if (val.errors) {
-    return;
-  }
+async function saveOrUpdate() {
   const result = await updateTemplate(form.value);
   modelBox.value = false;
   getResult(result.code, result.msg);

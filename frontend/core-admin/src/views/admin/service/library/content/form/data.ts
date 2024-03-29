@@ -3,7 +3,7 @@ import { FileItem } from "@arco-design/web-vue";
 import { ref } from "vue";
 
 const libraryObj: Library = {
-  resId: "",
+  resId: -1,
   name: "",
   type: "0",
   lang: "zh",

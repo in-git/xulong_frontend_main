@@ -56,7 +56,7 @@
         layout="vertical"
         size="medium"
         required
-        @submit="save"
+        @submit-success="save"
       >
         <a-form-item :label="t['菜单名称']" field="menuName" required>
           <a-input v-model="formData.menuName"></a-input>
