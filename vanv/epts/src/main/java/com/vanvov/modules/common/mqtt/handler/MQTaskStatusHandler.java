@@ -156,12 +156,6 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 // 价签刷新次数
                                 priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                             }
-                        } else if (t.getState() >= 0x01 && t.getState() <= 0x7f) {
-                            logger.info("{} => {} WHITE_CALL_RE_PUSH_{} {}", object.getStationNum(), object.getStationNum(), t.getTagCode(), t);
-                            // 超时重推
-                            PriceTagRef ref = new PriceTagRef(t.getTagCode(), t.getPacketSn(), object.getStationNum());
-                            ref.setQueueId(queueId);
-                            redisCacheService.publish(object.getStationNum(), RedisKey.GROUP_RE_SEND_QUEUE, ref);
                         } else {
                             // 组网顺序
                             String belongs = RedisKey.GROUP_STATION_BELONG + object.getStationNum();
