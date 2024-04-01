@@ -32,10 +32,10 @@ export const clearToken = () => {
  *
  * */
 export const deleteUserInfo = () => {
-  const store = storeToRefs(userStore());
-  // setLanguage("", "");
-  clearToken();
-  store.userInfo.value = null;
+  const store = userStore();
+  store.$state.token = "";
+  store.$state.userInfo = null;
+  store.$state.nickname = "";
 };
 
 /**

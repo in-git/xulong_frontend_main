@@ -6,7 +6,7 @@ export const auth = (app: App) => {
   app.directive("auth", {
     beforeMount(el: HTMLElement, config) {
       const isAdmin = getUserInfo();
-      if (!isAdmin.admin) {
+      if (isAdmin && !isAdmin.admin) {
         el.style.display = "none";
       }
     }

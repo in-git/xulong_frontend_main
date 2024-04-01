@@ -84,11 +84,11 @@ import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { getLangList, setLang } from "@/i18n";
 import { getTheme } from "@/store/modules/system/system.utils";
-import { deleteUserInfo, getUserInfo } from "@/store/modules/user/utils";
+import { userStore } from "@/store/modules/user/user";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 import { computed, onBeforeMount, onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
 import { showUserModal } from "../bus";
 
 import { showExcel } from "../../function/excel/bus";
@@ -99,7 +99,6 @@ const userInfo = computed(() => {
   return getUserInfo();
 });
 
-const router = useRouter();
 const t = translate("系统主页");
 const audit = ref({
   visible: false
@@ -111,9 +110,12 @@ const audit = ref({
  * */
 const langList = ref([] as Array<any>);
 const logout = () => {
-  deleteUserInfo();
-  router.push("/");
+  const store = userStore();
   localStorage.setItem("lang", "");
+  store.$state.token = "";
+  store.$state.userInfo = null;
+  store.$state.nickname = "";
+
   window.location.reload();
 };
 
