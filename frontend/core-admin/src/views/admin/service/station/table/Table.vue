@@ -33,9 +33,11 @@
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>
-            <InDelete @ok="delByIds(record.stationId)">
-              {{ tc["删除"] }}
-            </InDelete>
+            <span v-auth>
+              <InDelete @ok="delByIds(record.stationId)">
+                {{ tc["删除"] }}
+              </InDelete>
+            </span>
           </div>
         </template>
       </a-table>
