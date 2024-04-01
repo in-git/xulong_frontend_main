@@ -1,9 +1,10 @@
 import { Library } from "@/api/service/library/types";
+import { IQueryParams } from "@/interface/http/IAxios";
 import { FileItem } from "@arco-design/web-vue";
 import { ref } from "vue";
 
 const libraryObj: Library = {
-  resId: -1,
+  resId: undefined,
   name: "",
   type: "0",
   lang: "zh",
@@ -19,6 +20,12 @@ const libraryObj: Library = {
   createBy: "",
   createTime: ""
 };
+
+export const libraryQuery = ref<IQueryParams>({
+  pageNum: 0,
+  pageSize: 0,
+  total: 0
+});
 export const library = ref<Library[]>([]);
 export const libraryForm = ref<Library>({
   ...libraryObj

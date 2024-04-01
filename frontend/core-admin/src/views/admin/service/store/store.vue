@@ -63,7 +63,7 @@
         size="medium"
         :model="form"
         auto-label-width
-        @submit-success-success="handleSubmit"
+        @submit-success="handleSubmit"
       >
         <a-form-item
           field="storeName"

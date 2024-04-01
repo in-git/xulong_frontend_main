@@ -114,6 +114,7 @@ const logout = () => {
   deleteUserInfo();
   router.push("/");
   localStorage.setItem("lang", "");
+  window.location.reload();
 };
 
 const host = import.meta.env.VITE_BASEURL;

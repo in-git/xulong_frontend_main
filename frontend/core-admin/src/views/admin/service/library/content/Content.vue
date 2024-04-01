@@ -25,6 +25,14 @@
             @change="getList"
           >
           </a-select>
+
+          <a-select
+            v-model="query.scope"
+            :options="scopeOptions"
+            style="width: 120px"
+            @change="getList"
+          >
+          </a-select>
         </div>
         <a-pagination
           show-total
@@ -59,6 +67,7 @@
 <script setup lang="ts">
 import { deleteLibrary, libraryList } from "@/api/service/library/library";
 import { Library } from "@/api/service/library/types";
+import { scopeOptions } from "@/data/system/selection";
 import { IQueryParams } from "@/interface/http/IAxios";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
@@ -76,8 +85,7 @@ const query = ref<IQueryParams>({
   total: 0,
   sizeId: "",
   type: "",
-  oss: "0",
-  status: "0",
+  status: "",
   scope: "3"
 });
 const loading = ref(true);
@@ -113,8 +121,10 @@ const select = (item: Library) => {
 };
 
 const deleteItem = async () => {
+  if (!libraryForm.value.resId) return;
   const { msg } = await deleteLibrary([libraryForm.value.resId]);
   Message.success(msg);
+  getList();
 };
 
 watch(currentLibrarySize, () => {

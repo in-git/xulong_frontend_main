@@ -7,7 +7,7 @@ export interface LibrarySize {
   updateTime?: any;
 }
 export interface Library {
-  resId: number;
+  resId: number | undefined;
   name: string;
   type: string;
   lang: string;
@@ -16,8 +16,8 @@ export interface Library {
   md5: string;
   format: string;
   bytes: number;
-  oss: string;
-  status: string;
+  oss?: string;
+  status?: string;
   deptId: string;
   sizeId: string | number;
   createBy: string;

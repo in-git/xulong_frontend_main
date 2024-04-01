@@ -3,7 +3,7 @@
     <div>
       <a-card title="分类" :bordered="false">
         <div :selected-keys="currentLibrarySize">
-          <ul class="list">
+          <ul v-if="sizeList.length > 0" class="list">
             <li
               v-for="item in sizeList"
               :key="item.sizeId"
@@ -20,6 +20,9 @@
               </div>
             </li>
           </ul>
+          <div v-else>
+            <a-empty />
+          </div>
         </div>
 
         <template #extra>

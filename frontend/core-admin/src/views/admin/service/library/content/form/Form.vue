@@ -12,7 +12,7 @@
         :label-col-props="{
           span: 4
         }"
-        @submit-success-success="submit"
+        @submit-success="submit"
       >
         <a-form-item label="File" required field="uri">
           <a-upload
@@ -78,15 +78,19 @@ const clear = () => {
   libraryForm.value.uri = "";
   fileList.value = [];
 };
+
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
+
   if (libraryForm.value.resId) {
     const { msg } = await updateLibrary(libraryForm.value);
     Message.success(msg);
-  } else if (file.file) {
+  } else {
+    if (!file.file) return;
     const { url } = await ossUpload(file.file, "/upload/common/");
     libraryForm.value.uri = url;
+
     libraryForm.value.sizeId = `${currentLibrarySize.value?.sizeId}`;
     libraryForm.value.bytes = file.file?.size || 0;
     const { msg } = await createLibrary(libraryForm.value);
