@@ -62,6 +62,7 @@ import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
+  createDVideo,
   createDynamicBarcode,
   createDynamicImage,
   createDynamicQrcode,
@@ -72,6 +73,7 @@ import {
   createText
 } from "@/store/events/shape.create";
 import {
+  IconCamera,
   IconFontColors,
   IconImage,
   IconPaste,
@@ -101,6 +103,13 @@ const dynamicImageList = ref([
     icon: markRaw(IconQrcode),
     event() {
       createDynamicQrcode();
+    }
+  },
+  {
+    text: t.value["视频"],
+    icon: markRaw(IconCamera),
+    event() {
+      createDVideo();
     }
   },
   {

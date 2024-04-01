@@ -1,30 +1,30 @@
 export default {
   className: {
     type: String,
-    default: 'vdr',
+    default: "vdr"
   },
   classNameDraggable: {
     type: String,
-    default: 'draggable',
+    default: "draggable"
   },
   classNameActive: {
     type: String,
-    default: 'active',
+    default: "active"
   },
   classNameDragging: {
     type: String,
-    default: 'dragging',
+    default: "dragging"
   },
   classNameResizing: {
     type: String,
-    default: 'resizing',
+    default: "resizing"
   },
   classNameHandle: {
     type: String,
-    default: 'handle',
+    default: "handle"
   },
   classNameResizable: {
     type: String,
-    default: 'resizable',
-  },
+    default: "resizable"
+  }
 };

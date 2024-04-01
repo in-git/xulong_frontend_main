@@ -11,7 +11,7 @@ import { DynamicText, TextShape } from "@/types/TextShape";
 import { currentStage } from "../../data/bus/stage";
 import { addShape, getMaxIndex } from "./shape.actions";
 
-import { VideoShape } from "../../types/VideoShape";
+import { DVideoShape, VideoShape } from "../../types/VideoShape";
 
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {
@@ -107,7 +107,7 @@ export const createImage = async (src?: string) => {
 };
 /* 创建动态图片类型 */
 
-export const createDynamicImage = async (src?: string) => {
+export const createDynamicImage = async () => {
   const imageConfig = new DImageShape();
   createShape(imageConfig);
   return imageConfig;
@@ -137,6 +137,12 @@ export const createDynamicText = async (
 
 export const createVideo = () => {
   const config = new VideoShape();
+  createShape(config);
+};
+
+export const createDVideo = () => {
+  const config = new DVideoShape();
+  console.log(config);
 
   createShape(config);
 };

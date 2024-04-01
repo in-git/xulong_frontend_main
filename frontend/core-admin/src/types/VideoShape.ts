@@ -1,6 +1,7 @@
+// eslint-disable-next-line max-classes-per-file
 import { IType } from "@/interface/shape/IShape";
 import { BaseShape } from "./BaseShape";
-// eslint-disable-next-line import/prefer-default-export
+
 export class VideoShape extends BaseShape {
   src: string;
 
@@ -12,3 +13,13 @@ export class VideoShape extends BaseShape {
     this.h = 40;
   }
 }
+export class DVideoShape extends VideoShape {
+  constructor() {
+    super();
+    this.type = IType.DVIDEO;
+  }
+}
+
+export default {
+  VideoShape
+};

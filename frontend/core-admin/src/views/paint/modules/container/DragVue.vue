@@ -228,6 +228,20 @@
           name="image-alt"
         ></IconImage>
       </div>
+      <!-- 动态视频 -->
+      <div
+        v-if="item.type === 'd-video'"
+        data-shape="video"
+        class="flex flex-s"
+        data-contextmenu
+        :style="componentStyle(item)"
+      >
+        <IconVideoCamera
+          style="pointer-events: none; color: black"
+          data-contextmenu
+          name="image-alt"
+        ></IconVideoCamera>
+      </div>
     </DynoItem>
     <!-- position -->
 
