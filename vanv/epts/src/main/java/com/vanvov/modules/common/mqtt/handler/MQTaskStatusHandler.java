@@ -149,6 +149,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     if (queue != null) {
                         // 0x00:更新成功 0x80:新任务替换旧任务
                         if (t.getState() == 0 || t.getState() == 0x80) {
+                            logger.info("{}_{} COMPLETE_STATE. {}", t.getTagCode(), t.getPacketSn(), t.getState());
                             // 设置为已更新
                             if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                                 // 商品刷新次数
@@ -203,10 +204,10 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                             }
                         }
                     } else {
-                        logger.warn("{} NOT FOUND QUEUE IN DATABASE. {}", t.getTagCode(), t);
+                        log.warn("{} NOT FOUND QUEUE IN DATABASE. {}", t.getTagCode(), t);
                     }
                 } else {
-                    logger.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);
+                    log.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);
                 }
                 redisCacheService.deleteObject(str);
             });
