@@ -130,7 +130,7 @@ public class RedisMessageListener implements MessageListener {
         for (PriceTagPacket packet : packets) {
             String KEY = EACH_IN + packet.getTagCode() + ":" + num;
             if (!redisCacheService.hashObject(KEY)) {
-                redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
             }
         }
         return false;
@@ -249,7 +249,7 @@ public class RedisMessageListener implements MessageListener {
                                         for (PriceTagCode t : upgrade.getTags()) {
                                             priceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
                                             String KEY = EACH_IN + t.getTagCode() + ":" + num;
-                                            redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                                            redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
                                         }
                                     }
                                 }
@@ -278,7 +278,7 @@ public class RedisMessageListener implements MessageListener {
                                         error++;
                                     } else {
                                         String KEY = EACH_IN + light.getTagCode() + ":" + num;
-                                        redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                                        redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
                                     }
                                 }
                             }
