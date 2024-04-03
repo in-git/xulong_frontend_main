@@ -70,7 +70,7 @@ public class RouterVo {
         this.name = getRouteName(node);
         this.path = getRouterPath(node);
         this.component = getRouterComponent(node);
-        MetaVo tMeta = new MetaVo(node.getMenuName(), node.getIcon(), 1 == node.getIsCache());
+        MetaVo tMeta = new MetaVo(node.getMenuName(), node.getIcon(), 1 == node.getIsCache(), 0 == node.getIsFrame() ? node.getPath() : null);
         if (isMenuFrame(node)) {
             List<RouterVo> childrenList = new ArrayList<>();
             RouterVo children = new RouterVo();

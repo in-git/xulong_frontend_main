@@ -102,7 +102,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
             throw new CustomI18nException("menu.super.oneself");
         }
         // 外链
-        if (0 == vo.getIsFrame() && StrUtils.isURL(vo.getPath())) {
+        if (0 == vo.getIsFrame() && !StrUtils.isURL(vo.getPath())) {
             throw new CustomI18nException("menu.path.error");
         }
         LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<SysMenu>().select(SysMenu::getMenuId).ne(vo.getMenuId() != null, SysMenu::getMenuId, vo.getMenuId()).eq(SysMenu::getMenuName, vo.getMenuName()).eq(SysMenu::getParentId, vo.getParentId());

@@ -29,10 +29,16 @@ public class MetaVo {
      */
     private boolean noCache;
 
-    public MetaVo(String title, String icon, boolean noCache) {
+    /**
+     * 超链接
+     */
+    private String link;
+
+    public MetaVo(String title, String icon, boolean noCache, String link) {
         this.title = title;
         this.icon = icon;
         this.noCache = noCache;
+        this.link = link;
     }
 
 }
