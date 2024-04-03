@@ -5,8 +5,14 @@
     </div>
     <a-menu :selected-keys="useKeys">
       <div v-for="(item, key) in menuList" :key="key">
+        <a-menu-item v-if="item.meta && item.meta.link">
+          <template #icon>
+            <icon-link />
+          </template>
+          <a :href="item.meta.link" target="_blank"> {{ item.meta.title }}</a>
+        </a-menu-item>
         <a-sub-menu
-          v-if="item.name"
+          v-else-if="item.name"
           v-show="!item.hidden"
           :key="item.meta.path"
           :title="t[item.meta.title] || item.meta.title"
@@ -29,6 +35,7 @@
             {{ t[m.meta.title] || m.meta.title }}
           </a-menu-item>
         </a-sub-menu>
+
         <a-menu-item
           v-else
           v-show="!item.hidden"
@@ -71,9 +78,11 @@ const useKeys = ref<string[]>([]);
 
 const onClickMenuItem = async (item: Routers) => {
   currentNavigation.value = item;
-  router.push({
-    path: `/${item.component}/`
-  });
+  if (router.hasRoute(item.component)) {
+    router.push({
+      path: `/${item.component}/`
+    });
+  }
 };
 
 const getPath = (item: any) => {
@@ -95,4 +104,10 @@ watch(
 );
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+a {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+</style>
