@@ -58,6 +58,13 @@
           {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
         </a-menu-item>
       </div>
+
+      <a-menu-item v-if="userInfo.platform === 'YI_JIE_TONG'">
+        <template #icon>
+          <icon-link />
+        </template>
+        <a href="https://pricetag.ejtjq.com/#/ad/image">易捷通</a>
+      </a-menu-item>
     </a-menu>
   </div>
 </template>
@@ -66,6 +73,7 @@
 import { Routers } from "@/api/service/system/types";
 import { currentNavigation } from "@/data/bus/system";
 import translate from "@/hook/useTranslate";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { menuList } from "@/views/login/routers";
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
@@ -76,6 +84,7 @@ import logo from "./logo";
 const t = translate("菜单");
 const router = useRouter();
 const loading = ref(false);
+const userInfo = getUserInfo();
 
 const comLogo = computed(() => {
   return pageSetting.value.logo || logo;

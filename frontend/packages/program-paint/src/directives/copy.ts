@@ -6,7 +6,7 @@ export const copy = (app: App) => {
     beforeMount(el, binding) {
       el.targetContent = binding.value;
       el.addEventListener("click", () => {
-        if (!el.targetContent) return console.warn("没有需要复制的目标内容");
+        if (!el.targetContent) return "";
         // 创建textarea标签
         const textarea = document.createElement("textarea");
         // 设置相关属性
