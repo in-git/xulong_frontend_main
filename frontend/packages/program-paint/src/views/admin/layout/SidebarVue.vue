@@ -63,7 +63,7 @@
         <template #icon>
           <icon-link />
         </template>
-        <a href="https://pricetag.ejtjq.com/#/ad/image">LCD</a>
+        <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
       </a-menu-item>
     </a-menu>
   </div>
