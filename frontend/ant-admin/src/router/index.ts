@@ -20,6 +20,7 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: 'Login' },
     component: () => import('../views/login/Login.vue'),
   },
+
   {
     path: '/layout',
     name: 'layout',
@@ -40,6 +41,12 @@ export const routes: RouteRecordRaw[] = [
     path: '/painter',
     name: 'painter',
     component: () => import('@/views/painter/Painter.vue'),
+  },
+  {
+    path: '/springboard',
+    name: 'springboard',
+    meta: { title: 'springboard' },
+    component: () => import('../views/page/springboard/Springboard.vue'),
   },
   {
     path: '/:pathMatch(.*)',

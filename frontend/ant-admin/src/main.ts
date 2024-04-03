@@ -14,6 +14,7 @@ import './style/index.scss';
 
 /* Load dynamic vue components for router */
 loadMenus();
+
 const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);

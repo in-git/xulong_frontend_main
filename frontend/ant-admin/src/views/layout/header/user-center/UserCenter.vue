@@ -45,7 +45,9 @@
               <template #icon>
                 <TranslationOutlined />
               </template>
-              <a-menu-item v-for="item in langOptions">{{ item.label }}</a-menu-item>
+              <a-menu-item v-for="item in langOptions" :key="item.value">
+                {{ item.key }}
+              </a-menu-item>
             </a-sub-menu>
           </a-menu>
         </div>

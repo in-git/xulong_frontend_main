@@ -27,7 +27,7 @@ export const createRouters = (data: UserRouters[]) => {
     if (!e.meta || (e.children && e.children.length > 0)) {
       createRouters(e.children);
     } else {
-      if (!router.hasRoute(e.component) && e.path) {
+      if (e.component && !router.hasRoute(e.component) && e.path) {
         const [module, name] = e.component.split('/');
         router.addRoute('layout', {
           name: e.name,

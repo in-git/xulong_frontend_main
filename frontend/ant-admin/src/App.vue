@@ -38,11 +38,12 @@ import Draggable from '@/components/draggable/Draggable.vue';
 import { win } from '@/data/config/window';
 import { ConfigProvider } from 'ant-design-vue';
 import en_US from 'ant-design-vue/es/locale/en_US';
-import axios from 'axios';
 import Contextmenu from './components/contextmenu/Contextmenu.vue';
 import { langOptions } from './data/options/lang';
+import { loadLanguagePack, setAxiosConfig } from './initialization';
 import { useLangStore } from './store/lang/lang';
 import { pageStore } from './store/page/utils';
+
 const langStore = useLangStore();
 const page = pageStore();
 const theme = computed(() => {
@@ -54,23 +55,18 @@ const theme = computed(() => {
   };
 });
 
-const setAxiosConfig = () => {
-  /* timeout */
-  axios.defaults.timeout = page.$state.timeout;
-  axios.defaults.baseURL = page.$state.baseUrl;
-};
-
 const close = (id?: string) => {
   win.value = win.value.filter(e => e.id !== id);
 };
 
 onMounted(async () => {
   setAxiosConfig(); /* Load dynamic vue components for router */
+  loadLanguagePack();
 });
 
 const getLang = () => {
   return (
-    langOptions.find(e => {
+    langOptions.value.find(e => {
       if (langStore.$state.locale === e.value) {
         return e;
       }
