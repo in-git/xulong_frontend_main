@@ -168,7 +168,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                             // 点名失败、发送失败、更新超时,根据信号、基站编号切换基站
                             if (sendTime.isAfter(LocalDateTime.now())) {
                                 // 已用过的基站
-                                String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG + t.getTagCode() + ":";
+                                String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG + t.getTagCode() + "_" + t.getPacketSn() + ":";
                                 // 根据上报的信号值计算基站排序
                                 String EACH_SIGNAL = RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode() + ":";
                                 // 信号值

@@ -128,9 +128,9 @@ public class RedisMessageListener implements MessageListener {
         // 已用过此基站
         String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
         for (PriceTagPacket packet : packets) {
-            String KEY = EACH_IN + packet.getTagCode() + ":" + num;
+            String KEY = EACH_IN + packet.getTagCode() + "_" + packet.getPacketSn() + ":" + num;
             if (!redisCacheService.hashObject(KEY)) {
-                redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
+                redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
             }
         }
         return false;
@@ -248,8 +248,8 @@ public class RedisMessageListener implements MessageListener {
                                         String fwCode = upgrade.getFwCode();
                                         for (PriceTagCode t : upgrade.getTags()) {
                                             priceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
-                                            String KEY = EACH_IN + t.getTagCode() + ":" + num;
-                                            redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
+                                            String KEY = EACH_IN + t.getTagCode() + "_" + upgrade.getPacketSn() + ":" + num;
+                                            redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
                                         }
                                     }
                                 }
@@ -277,8 +277,8 @@ public class RedisMessageListener implements MessageListener {
                                     if (!mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
                                         error++;
                                     } else {
-                                        String KEY = EACH_IN + light.getTagCode() + ":" + num;
-                                        redisCacheService.setObjectCache(KEY, "Y", 60, TimeUnit.SECONDS);
+                                        String KEY = EACH_IN + light.getTagCode() + "_" + light.getPacketSn() + ":" + num;
+                                        redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
                                     }
                                 }
                             }
