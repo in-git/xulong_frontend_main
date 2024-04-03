@@ -10,7 +10,8 @@ export const currentNavigation = ref<Routers>({
     title: "首页",
     icon: "",
     noCache: false,
-    path: ""
+    path: "",
+    link: ""
   },
   name: "",
   path: "",

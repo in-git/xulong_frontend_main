@@ -7,6 +7,7 @@ export type navItem = {
     title: string;
     icon: string;
     noCache: boolean;
+    link: string;
   };
   name: string;
   path: string;
