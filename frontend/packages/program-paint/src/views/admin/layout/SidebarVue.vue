@@ -32,7 +32,17 @@
                 <component :is="getIcon(m.meta.icon)"></component>
               </div>
             </template>
-            {{ t[m.meta.title] || m.meta.title }}
+
+            <a-menu-item v-if="m.meta && m.meta.link">
+              <template #icon>
+                <icon-link />
+              </template>
+              <a :href="m.meta.link" target="_blank"> {{ m.meta.title }}</a>
+            </a-menu-item>
+
+            <span v-else>
+              {{ t[m.meta.title] || m.meta.title }}
+            </span>
           </a-menu-item>
         </a-sub-menu>
 
