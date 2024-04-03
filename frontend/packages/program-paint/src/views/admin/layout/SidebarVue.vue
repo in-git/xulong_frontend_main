@@ -14,6 +14,7 @@
           <template #icon>
             <component :is="getIcon(item.meta.icon)"></component>
           </template>
+          {{ item }}
           <a-menu-item
             v-for="m in item.children"
             v-show="!m.hidden"
@@ -29,7 +30,7 @@
           </a-menu-item>
         </a-sub-menu>
         <a-menu-item
-          v-if="!item.name"
+          v-else
           v-show="!item.hidden"
           :key="getPath(item)"
           @click="onClickMenuItem(item.children[0])"
@@ -62,6 +63,7 @@ const loading = ref(false);
 const comLogo = computed(() => {
   return pageSetting.value.logo || logo;
 });
+
 const load = () => {
   loading.value = false;
 };

@@ -19,6 +19,7 @@ interface Meta {
   icon: string;
   path: string;
   noCache: boolean;
+  link: string;
 }
 export interface Routers {
   id: string;

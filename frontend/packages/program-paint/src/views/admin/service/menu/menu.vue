@@ -51,6 +51,7 @@
         <a-form-item :label="t['菜单名称']" field="menuName">
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
+
         <!-- <a-form-item label="父级">
           <a-tree
             :expanded-keys="[]"
@@ -64,6 +65,12 @@
         <!-- <a-form-item>
           <a-button @click="setParent" status="danger"> 设为根目录 </a-button>
         </a-form-item> -->
+        <a-form-item label="类型" field="menuType">
+          <a-radio-group v-model="formData.menuType" :options="menuTypeOptions"></a-radio-group>
+        </a-form-item>
+        <a-form-item label="是否为链接" field="isFrame">
+          <a-radio-group v-model="formData.isFrame" :options="isOptions"></a-radio-group>
+        </a-form-item>
         <a-form-item field="orderNum" :label="t['排序']">
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
@@ -76,7 +83,7 @@
         <a-form-item field="icon" :label="t['图标']">
           <a-input v-model="formData.icon"></a-input>
         </a-form-item>
-        <a-form-item field="visible" :label="t['是否显示']">
+        <a-form-item field="visible" label="是否显示">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
@@ -91,15 +98,16 @@
 </template>
 
 <script setup lang="ts">
-import { listMenu } from "@/api/service/system/menu";
-import { ref, onMounted } from "vue";
 import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
-import { getResult } from "@/utils/form";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IMenu } from "@/api/service/menu/types";
+import { listMenu } from "@/api/service/system/menu";
+import translate, { useTranslateTable } from "@/hook/useTranslate";
+import { getResult } from "@/utils/form";
+import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { formData, resetForm, showForm } from "./form";
 import { columns } from "./columns";
+import { isOptions, menuTypeOptions } from "./data";
+import { formData, resetForm, showForm } from "./form";
 /**
  * 注释:构造递归结构
  *
@@ -127,6 +135,7 @@ function buildTree(data: Array<any>, parentId = "0") {
   }
   return result;
 }
+
 /**
  * 注释: 获取列表
  *

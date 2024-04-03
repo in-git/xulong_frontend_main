@@ -12,9 +12,12 @@ export const routerPush = (path?: string) => {
   });
 };
 export const menuList = ref<Routers[]>([]);
+
 export const getMenus = async () => {
   const res = await getRouters();
   if (res.code === 200) {
+    console.log(res.data);
+
     menuList.value = res.data.filter((item: any) => item.path);
   }
 };

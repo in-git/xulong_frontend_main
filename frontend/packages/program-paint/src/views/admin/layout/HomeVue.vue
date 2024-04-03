@@ -5,6 +5,7 @@
       :collapsible="false"
       :width="280"
       style="max-width: 600px; min-width: 150px"
+      theme="dark"
     >
       <SidebarVue />
       <!-- trigger -->
@@ -113,7 +114,7 @@ onMounted(async () => {
     z-index: 100;
   }
 }
-.main-layout v:deep(.arco-layout-sider) .logo {
+.main-layout :deep(.arco-layout-sider) .logo {
   height: 32px;
 }
 .main-layout :deep(.arco-layout-header) {

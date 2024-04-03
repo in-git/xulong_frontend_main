@@ -6,7 +6,7 @@ export interface IMenu {
   orderNum: number;
   path: string;
   component: string;
-  isFrame: string;
+  isFrame: 1 | 0;
   isCache: string;
   menuType: string;
   visible: string;

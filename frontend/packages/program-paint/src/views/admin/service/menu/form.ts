@@ -11,7 +11,7 @@ const formObject: IMenu = {
   orderNum: undefined as any,
   path: "",
   component: "",
-  isFrame: "1",
+  isFrame: 1,
   isCache: "1",
   menuType: "目录",
   visible: "0",
