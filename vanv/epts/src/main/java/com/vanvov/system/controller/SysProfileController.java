@@ -13,6 +13,8 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.saas.domain.EptSaasMap;
+import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.system.domain.SysRole;
@@ -43,11 +45,12 @@ import java.util.stream.Collectors;
 @RequestMapping("/system/user/profile")
 public class SysProfileController {
     private final VanvConfig config;
-    private final ISysRoleService roleService;
-    private final ISysUserService userService;
-    private final TokenService tokenService;
-    private final ISysMenuService menuService;
-    private final IEptStoreService storeService;
+    private final ISysRoleService iSysRoleService;
+    private final ISysUserService iSysUserService;
+    private final TokenService tokenservice;
+    private final ISysMenuService iSysMenuService;
+    private final IEptStoreService iEptStoreService;
+    private final IEptSaasMapService iEptSaasMapService;
 
     /**
      * 个人信息
@@ -55,7 +58,7 @@ public class SysProfileController {
     @SuccessHandle
     @GetMapping
     public Object profile() {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        LoginUser loginUser = tokenservice.getLoginUser(ServletUtils.getRequest());
         SysUser sysUser = loginUser.getUser();
         Map<String, Object> ajax = new HashMap<>();
         SysUserVo target = new SysUserVo();
@@ -65,12 +68,16 @@ public class SysProfileController {
         if (!loginUser.hasAnyRole("admin", "common", "manager")) {
             LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptStore::getStoreNo).eq(EptStore::getId, sysUser.getDeptId());
-            JSONPath.set(jo, "$.storeNo", storeService.getOneOpt(wrapper).map(EptStore::getStoreNo).orElse(null));
+            JSONPath.set(jo, "$.storeNo", iEptStoreService.getOneOpt(wrapper).map(EptStore::getStoreNo).orElse(null));
+            LambdaQueryWrapper<EptSaasMap> queryWrapper = new LambdaQueryWrapper<>();
+            // 标识
+            queryWrapper.select(EptSaasMap::getPlatform).eq(EptSaasMap::getDeptId, sysUser.getDeptId());
+            JSONPath.set(jo, "$.platform", iEptSaasMapService.getOneOpt(queryWrapper).map(EptSaasMap::getPlatform).orElse("SUNLUX"));
         }
 
         ajax.put("user", jo);
-        ajax.put("roleGroup", roleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
-        ajax.put("menus", menuService.buildMenuTreeSelect(menuService.mList(new SysMenuVo())));
+        ajax.put("roleGroup", iSysRoleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
+        ajax.put("menus", iSysMenuService.buildMenuTreeSelect(iSysMenuService.mList(new SysMenuVo())));
         ajax.put("oss", config.isOss());
         return ajax;
     }
@@ -81,15 +88,15 @@ public class SysProfileController {
     @SuccessHandle
     @PutMapping
     public Object updateProfile(@RequestBody SysUserVo vo) {
-        userService.checkPhoneEmailUnique(vo);
-        if (userService.updateById(CglibBeanCopierUtils.copyProperties(vo, SysUser.class))) {
+        iSysUserService.checkPhoneEmailUnique(vo);
+        if (iSysUserService.updateById(CglibBeanCopierUtils.copyProperties(vo, SysUser.class))) {
             // 更新缓存用户信息
-            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+            LoginUser loginUser = tokenservice.getLoginUser(ServletUtils.getRequest());
             loginUser.getUser().setNickName(vo.getNickName());
             loginUser.getUser().setTelephone(vo.getTelephone());
             loginUser.getUser().setEmail(vo.getEmail());
             loginUser.getUser().setSex(vo.getSex());
-            tokenService.setLoginUser(loginUser);
+            tokenservice.setLoginUser(loginUser);
             return vo;
         }
         throw new CustomI18nException();
@@ -101,7 +108,7 @@ public class SysProfileController {
     @SuccessHandle
     @PutMapping("/updatePwd")
     public Object updatePassword(String oldPassword, String newPassword) {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        LoginUser loginUser = tokenservice.getLoginUser(ServletUtils.getRequest());
         String password = loginUser.getUser().getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password)) {
             throw new CustomI18nException("user.pwd.update.not.match");
@@ -113,10 +120,10 @@ public class SysProfileController {
         String encryptPassword = SecurityUtils.encryptPassword(newPassword);
         // 用户密码
         loginUser.getUser().setPassword(encryptPassword);
-        LambdaUpdateChainWrapper<SysUser> wrapper = userService.lambdaUpdate();
+        LambdaUpdateChainWrapper<SysUser> wrapper = iSysUserService.lambdaUpdate();
         wrapper.set(SysUser::getPassword, encryptPassword).eq(SysUser::getUserName, loginUser.getUsername());
         if (wrapper.update()) {
-            tokenService.setLoginUser(loginUser);
+            tokenservice.setLoginUser(loginUser);
             return newPassword;
         }
         throw new CustomI18nException("user.pwd.update.failed");
@@ -130,7 +137,7 @@ public class SysProfileController {
     public Object avatar(@RequestParam("file") MultipartFile file) throws IOException {
         if (file.isEmpty()) throw new CustomI18nException("io.output.error");
 
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        LoginUser loginUser = tokenservice.getLoginUser(ServletUtils.getRequest());
 
         String format = "png";
         String rename = RandomStringUtils.randomAlphabetic(10);
@@ -140,10 +147,10 @@ public class SysProfileController {
         // 用户头像
         loginUser.getUser().setAvatar(avatar);
 
-        LambdaUpdateChainWrapper<SysUser> wrapper = userService.lambdaUpdate();
+        LambdaUpdateChainWrapper<SysUser> wrapper = iSysUserService.lambdaUpdate();
         wrapper.set(SysUser::getAvatar, avatar).eq(SysUser::getUserName, loginUser.getUsername());
         if (wrapper.update()) {
-            tokenService.setLoginUser(loginUser);
+            tokenservice.setLoginUser(loginUser);
             return avatar;
         }
         throw new CustomI18nException();

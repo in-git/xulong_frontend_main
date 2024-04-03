@@ -130,7 +130,7 @@ public class RedisMessageListener implements MessageListener {
         for (PriceTagPacket packet : packets) {
             String KEY = EACH_IN + packet.getTagCode() + "_" + packet.getPacketSn() + ":" + num;
             if (!redisCacheService.hashObject(KEY)) {
-                redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
+                redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
             }
         }
         return false;
@@ -220,7 +220,6 @@ public class RedisMessageListener implements MessageListener {
                                     if (!redisCacheService.hashSetKey(ENROLL_RECV, t.getTagCode())) {
                                         // 不在名单中转移到重推列表
                                         redisCacheService.rPush(RE_QUEUE, t);
-                                        //redisCacheService.rPush(NO_ENROLL_QUEUE, t);
                                         return false;
                                     }
                                     return true;
@@ -249,7 +248,7 @@ public class RedisMessageListener implements MessageListener {
                                         for (PriceTagCode t : upgrade.getTags()) {
                                             priceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
                                             String KEY = EACH_IN + t.getTagCode() + "_" + upgrade.getPacketSn() + ":" + num;
-                                            redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
+                                            redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
                                         }
                                     }
                                 }
@@ -278,7 +277,7 @@ public class RedisMessageListener implements MessageListener {
                                         error++;
                                     } else {
                                         String KEY = EACH_IN + light.getTagCode() + "_" + light.getPacketSn() + ":" + num;
-                                        redisCacheService.setObjectCache(KEY, "Y", 5, TimeUnit.MINUTES);
+                                        redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
                                     }
                                 }
                             }
@@ -365,10 +364,10 @@ public class RedisMessageListener implements MessageListener {
                     String belongs = RedisKey.GROUP_STATION_BELONG + num;
                     Set<BelongStation> belongStationSets = redisCacheService.getSetAll(belongs);
                     // 已用过的基站
-                    String EACH_IN = RedisKey.EACH_STATION_IN_STATION + num + ":";
+                    String EACH_IN = RedisKey.EACH_STATION_IN_STATION + num;
                     String nNum = belongStationSets.stream()
                             // 过滤出未下发过的基站
-                            .filter(t -> !redisCacheService.hashObject(EACH_IN + num))
+                            .filter(t -> !redisCacheService.hashSetKey(EACH_IN, t.getNum()))
                             // 获取第一个
                             .min(Comparator.comparing(BelongStation::getBelong)).map(BelongStation::getNum).orElse(null);
 
@@ -391,6 +390,9 @@ public class RedisMessageListener implements MessageListener {
                         return;
                     }
 
+                    redisCacheService.addHashSet(RedisKey.EACH_STATION_IN_STATION + num, nNum);
+                    redisCacheService.addHashSet(RedisKey.EACH_STATION_IN_STATION + nNum, nNum);
+
                     // 新下发任务KEY
                     String KEY_QUEUE = RedisKey.GROUP_SEND_QUEUE + nNum;
                     // 新升级任务KEY
@@ -401,10 +403,10 @@ public class RedisMessageListener implements MessageListener {
                     String KEY_ACROSS = RedisKey.GROUP_STATION_WHITE_ACROSS + nNum;
 
                     // 迁移非在册推图任务
-                    redisCacheService.popAll(NOT_ENROLL_QUEUE).forEach(t -> {
+                    redisCacheService.popAll(NOT_ENROLL_QUEUE).stream().filter(t1 -> !redisCacheService.hashObject(RedisKey.EACH_STATION_IN_PRICE_TAG + ((PriceTagPacket) t1).getTagCode() + "_" + ((PriceTagPacket) t1).getPacketSn() + ":" + nNum)).forEach(t1 -> {
                         // 临时名单
-                        redisCacheService.addHashSet(KEY_ACROSS, ((PriceTagPacket) t).getTagCode());
-                        redisCacheService.rPush(KEY_QUEUE, t);
+                        redisCacheService.addHashSet(KEY_ACROSS, ((PriceTagPacket) t1).getTagCode());
+                        redisCacheService.rPush(KEY_QUEUE, t1);
                     });
                     // 迁移非在册升级任务
                     redisCacheService.popAll(NOT_ENROLL_UPGRADE).stream().peek(t1 -> ((TagUpgrade) t1).setStationNum(nNum)).forEach(t1 -> {
@@ -421,7 +423,7 @@ public class RedisMessageListener implements MessageListener {
                         redisCacheService.rPush(KEY_LIGHT, t1);
                     });
                     // 迁移在册任务
-                    redisCacheService.popAll(ENROLL_QUEUE).forEach(t1 -> {
+                    redisCacheService.popAll(ENROLL_QUEUE).stream().filter(t1 -> !redisCacheService.hashObject(RedisKey.EACH_STATION_IN_PRICE_TAG + ((PriceTagPacket) t1).getTagCode() + "_" + ((PriceTagPacket) t1).getPacketSn() + ":" + nNum)).forEach(t1 -> {
                         // 临时名单
                         redisCacheService.addHashSet(KEY_ACROSS, ((PriceTagPacket) t1).getTagCode());
                         redisCacheService.rPush(KEY_QUEUE, t1);
