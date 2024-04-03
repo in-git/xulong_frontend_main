@@ -63,7 +63,7 @@
         <template #icon>
           <icon-link />
         </template>
-        <a href="https://pricetag.ejtjq.com/#/ad/image">易捷通</a>
+        <a href="https://pricetag.ejtjq.com/#/ad/image">LCD</a>
       </a-menu-item>
     </a-menu>
   </div>
