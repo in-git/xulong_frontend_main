@@ -21,7 +21,9 @@ export const goodsQuery = ref<IQueryParams>({
   total: 0,
   pageNum: 1,
   pageSize: 10,
-  keyword: ""
+  keyword: "",
+  orderByColumn: "goods_id",
+  isAsc: "desc"
 });
 export const goodsKeys = ref<string[]>([]);
 export const loadGoods = async () => {
