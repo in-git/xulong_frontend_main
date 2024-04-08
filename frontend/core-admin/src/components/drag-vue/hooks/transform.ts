@@ -69,7 +69,7 @@ export default function useTransform(params: ParamsType) {
     // eslint-disable-next-line no-param-reassign
     domRect.height = heightTmp;
   };
-  const changeWidth = () => {
+  const changeWidth = (val: any) => {
     if (resizing.value || dragging.value) {
       return;
     }
@@ -94,7 +94,7 @@ export default function useTransform(params: ParamsType) {
     }
     updateDomRect(rightTmp, bottomTmp);
   };
-  const changeHeight = () => {
+  const changeHeight = (val: any) => {
     if (resizing.value || dragging.value) {
       return;
     }
@@ -120,7 +120,7 @@ export default function useTransform(params: ParamsType) {
     updateDomRect(rightTmp, bottomTmp);
   };
 
-  const moveHorizontally = () => {
+  const moveHorizontally = (val: any) => {
     if (resizing.value || dragging.value) {
       return;
     }
@@ -137,7 +137,7 @@ export default function useTransform(params: ParamsType) {
     domRect.right = parentWidth.value - domRect.width - domRect.left;
   };
 
-  const moveVertically = () => {
+  const moveVertically = (val: any) => {
     if (resizing.value || dragging.value) {
       return;
     }

@@ -2,24 +2,24 @@
   <div class="mt-8 flex gc-8">
     <a-space direction="vertical" fill>
       <a-space size="large" fill>
-        <a-input-number v-model="currentShape.x" :min="0" style="width: 80px">
+        <a-input-number v-model.number="currentShape.x" :min="0" style="width: 80px" size="mini">
           <template #prefix>
             <span class="text-12 text-999">X</span>
           </template>
         </a-input-number>
-        <a-input-number v-model="currentShape.y" :min="0" style="width: 80px">
+        <a-input-number v-model="currentShape.y" :min="0" style="width: 80px" size="mini">
           <template #prefix>
             <span class="text-12 text-999">Y</span>
           </template>
         </a-input-number>
       </a-space>
       <a-space size="large" fill>
-        <a-input-number v-model="currentShape.w" :min="0" style="width: 80px">
+        <a-input-number v-model="currentShape.w" :min="0" style="width: 80px" size="mini">
           <template #prefix>
             <span class="text-12 text-999">W</span>
           </template>
         </a-input-number>
-        <a-input-number v-model="currentShape.h" :min="0" style="width: 80px">
+        <a-input-number v-model="currentShape.h" :min="0" style="width: 80px" size="mini">
           <template #prefix>
             <span class="text-12 text-999">H</span>
           </template>
@@ -60,18 +60,8 @@
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
-
-const enableUpdate = ref(false);
 
 const t = translate("模板模块");
-watch(
-  currentShape,
-  () => {
-    enableUpdate.value = true;
-  },
-  { deep: true }
-);
 </script>
 
 <style lang="scss" scoped>
