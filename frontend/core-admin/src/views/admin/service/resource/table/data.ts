@@ -7,12 +7,14 @@ import { goodsForm, productDraw } from "../form/data";
 interface GoodsData {
   data: Goods[];
   selectedKeys: string[];
+  current: Goods | undefined;
 }
 
 export const loading = ref(false);
 export const goodsData = ref<GoodsData>({
   data: [],
-  selectedKeys: []
+  selectedKeys: [],
+  current: undefined
 });
 
 export const goodsQuery = ref<IQueryParams>({
@@ -21,6 +23,7 @@ export const goodsQuery = ref<IQueryParams>({
   pageSize: 10,
   keyword: ""
 });
+export const goodsKeys = ref<string[]>([]);
 export const loadGoods = async () => {
   loading.value = true;
   const data = await listGoods(goodsQuery.value);
@@ -32,4 +35,7 @@ export const editProduct = async (id: string) => {
   productDraw.value = true;
   const data = await getGoods(id);
   goodsForm.value = data.data;
+};
+export const cellClick = (data: any) => {
+  goodsData.value.current = data;
 };

@@ -1,33 +1,6 @@
 <template>
   <div>
     <a-form ref="staticForm" size="medium" :model="form" layout="vertical">
-      <div class="upload flex flex-s">
-        <div>
-          <a-form-item field="goodsPhoto">
-            <div v-if="form.goodsPhoto" class="cursor-pointer flex flex-col gr-12">
-              <a-image
-                v-if="!!form.goodsPhoto"
-                height="100"
-                :src="form.goodsPhoto"
-                :preview="false"
-                @click="uploadImage"
-              ></a-image>
-              <div class="text-center">
-                <a-button status="danger" @click="form.goodsPhoto = ''">
-                  <icon-close />
-                </a-button>
-              </div>
-            </div>
-            <div v-else class="text-center">
-              <a-button type="primary" @click="uploadImage">
-                {{ t["点击上传"] }}
-                <icon-upload />
-              </a-button>
-              <div class="text-999 mt-12">{{ t["商品图片"] }}</div>
-            </div>
-          </a-form-item>
-        </div>
-      </div>
       <!--  -->
       <div class="grid">
         <a-form-item field="barCode" required :label="t['条形码']">
@@ -148,10 +121,7 @@
 </template>
 
 <script setup lang="ts">
-import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { getToken } from "@/store/modules/user/utils";
-import { useUploadFile } from "@/utils/file";
 import { ref, watch } from "vue";
 
 import { queryCategory } from "@/api/service/goods/category";
@@ -212,21 +182,6 @@ const validate = async () => {
 bus.on(() => {
   validate();
 });
-const uploadConfig = ref({
-  host: "/v2/sys/api/upload",
-  headers: {
-    Authorization: `Bearer ${getToken()}`
-  }
-});
-// onMounted(() => {
-//   getCategory();
-// });
-
-const uploadImage = async () => {
-  const file = await useUploadFile("image/*");
-  const result = await updateFile(file, uploadConfig.value.host);
-  form.value.goodsPhoto = result.data.data;
-};
 
 watch(categoryList, () => {
   getCategory();

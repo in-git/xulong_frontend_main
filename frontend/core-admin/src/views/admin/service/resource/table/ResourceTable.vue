@@ -10,7 +10,7 @@
       size="medium"
       :scroll="{ y: '760px' }"
       page-position="bottom"
-      row-key="fieldId"
+      row-key="goodsId"
       :pagination="{
         pageSize: goodsQuery.pageSize,
         total: goodsQuery.total,
@@ -19,16 +19,25 @@
         showPageSize: true,
         showTotal: true
       }"
+      :row-selection="{
+        selectedRowKeys: goodsKeys
+      }"
+      @cell-click="cellClick"
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
     >
       <template #video>
-        <a-button @click="visible = true">
+        <a-button @click="videoVisible = true">
           <icon-plus />
         </a-button>
       </template>
-      <template #imageSrc>
-        <icon-plus />
+      <template #goodsPhoto="{ record }">
+        <div @click="photoVisible = true">
+          <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
+          <a-button v-else>
+            <icon-plus />
+          </a-button>
+        </div>
       </template>
       <template #optional="{ record }">
         <a-button>同步商品素材</a-button>
@@ -39,27 +48,47 @@
       </template>
     </a-table>
 
-    <FileSelector v-model:visible="visible" :max="1" />
+    <FileSelector v-model:visible="photoVisible" :max="1" @change="setPhoto" />
+    <FileSelector v-model:visible="videoVisible" :max="1" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { delGoods } from "@/api/service/goods/goods";
+import { delGoods, updateGoods } from "@/api/service/goods/goods";
+import { Library } from "@/api/service/library/types";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import columns from "./columns";
-import { editProduct, goodsData, goodsQuery, loadGoods, loading } from "./data";
+import {
+  cellClick,
+  editProduct,
+  goodsData,
+  goodsKeys,
+  goodsQuery,
+  loadGoods,
+  loading
+} from "./data";
 
 onMounted(async () => {
   await loadGoods();
 });
+const setPhoto = async (library: Library[]) => {
+  const src = library[0].uri;
+  if (src && goodsData.value.current) {
+    goodsData.value.current.goodsPhoto = src;
+    const data = await updateGoods(goodsData.value.current);
+    if (data.code === 200) {
+      Message.success(data.msg);
+    }
+  }
+};
+const photoVisible = ref(false);
+const videoVisible = ref(false);
 
-const visible = ref(false);
 const del = async (id: string) => {
   const { msg } = await delGoods([id]);
-
   await loadGoods();
   Message.success(msg);
 };

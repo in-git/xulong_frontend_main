@@ -32,11 +32,11 @@ export interface Goods {
   productionDate: string;
   warehouse: string;
   freightSpace: string;
-  share: '0' | '1';
+  share: "0" | "1";
   grade: string;
   mode: string;
   origin: string;
-  disable:boolean
+  disable: boolean;
 }
 
 export interface GoodsCategory {
