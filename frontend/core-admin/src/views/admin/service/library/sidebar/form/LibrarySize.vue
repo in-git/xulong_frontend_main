@@ -23,24 +23,15 @@
 
 <script setup lang="ts">
 import { createLibrarySize } from "@/api/service/library/size";
-import { LibrarySize } from "@/api/service/library/types";
 import { Message } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+import { onMounted } from "vue";
 import { currentLibrarySize } from "../data";
+import { libraryObj, librarySizeForm } from "./data";
 
 const emit = defineEmits(["close"]);
-const libraryObj: LibrarySize = {
-  sizeId: "",
-  sizeDesc: "",
-  width: 0,
-  height: 0,
-  createTime: ""
-};
-const librarySizeForm = ref<LibrarySize>({
-  ...libraryObj
-});
+
 const submit = async (e: any) => {
-  if (!e.errors) {
+  if (!e.errors && currentLibrarySize.value) {
     const { msg } = await createLibrarySize(librarySizeForm.value);
     Message.success(msg);
     emit("close");

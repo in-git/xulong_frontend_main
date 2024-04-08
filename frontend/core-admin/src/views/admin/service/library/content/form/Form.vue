@@ -22,6 +22,7 @@
             draggable
             :limit="1"
             :image-preview="true"
+            :accept="accept()"
             @change="fileChange"
           ></a-upload>
 
@@ -38,8 +39,8 @@
         <a-form-item label="Name" required field="name">
           <a-input v-model="libraryForm.name"></a-input>
         </a-form-item>
-        <a-form-item label="Size" required field="sizeId">
-          <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
+        <a-form-item label="Size" field="sizeId">
+          <a-select v-model="libraryForm.sizeId" :options="sizeOptions" disabled></a-select>
         </a-form-item>
 
         <a-form-item label="Type" required field="type">
@@ -64,7 +65,7 @@ import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { currentLibrarySize, sizeList } from "../../sidebar/data";
 import { typeOptions } from "../data";
 import { fileList, libraryForm, showLibraryForm, storeOptions } from "./data";
@@ -74,11 +75,22 @@ const loading = ref(false);
 const fileChange = () => {
   libraryForm.value.uri = fileList.value[0]?.url || "empty";
 };
+onMounted(() => {
+  libraryForm.value.sizeId = `${currentLibrarySize.value?.sizeId}`;
+});
+
 const clear = () => {
   libraryForm.value.uri = "";
   fileList.value = [];
 };
-
+const accept = () => {
+  const mime: any = {
+    "0": "image/*",
+    "1": "video/*",
+    "2": "*.ttf,*.otf"
+  };
+  return mime[libraryForm.value.type];
+};
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
@@ -91,8 +103,8 @@ const submit = async () => {
     const { url } = await ossUpload(file.file, "/upload/common/");
     libraryForm.value.uri = url;
 
-    libraryForm.value.sizeId = `${currentLibrarySize.value?.sizeId}`;
     libraryForm.value.bytes = file.file?.size || 0;
+
     const { msg } = await createLibrary(libraryForm.value);
     Message.success(msg);
   }

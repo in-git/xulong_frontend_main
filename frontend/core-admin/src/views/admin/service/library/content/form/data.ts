@@ -3,6 +3,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { FileItem } from "@arco-design/web-vue";
 import { ref } from "vue";
 
+// 类型（0图片 1视频 2字体 3文档 4归档 5其他
 const libraryObj: Library = {
   resId: undefined,
   name: "",
