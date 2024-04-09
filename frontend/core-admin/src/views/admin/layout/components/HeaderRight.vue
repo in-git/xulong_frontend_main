@@ -1,8 +1,11 @@
 <template>
   <div class="flex gc-24 align-center">
-    <a-button @click="showExcel = true">
-      {{ t["批量更新"] }}
-    </a-button>
+    <a-tooltip :content="t['批量更新']">
+      <a-button shape="circle" @click="showExcel = true">
+        <IconFile />
+      </a-button>
+    </a-tooltip>
+
     <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
     <a-button v-auth shape="circle" @click="audit.visible = true"> <IconCheck /> </a-button>
 

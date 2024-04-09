@@ -1,0 +1,72 @@
+<template>
+  <a-card class="card mt-12" :bordered="false" :loading="libraryTable.loading">
+    <a-grid
+      v-if="libraryTable.data.length > 0"
+      :cols="{ xs: 4, sm: 3, md: 4, lg: 4, xl: 5, xxl: 6 }"
+      :col-gap="12"
+      :row-gap="12"
+    >
+      <a-grid-item v-for="(item, key) in libraryTable.data" :key="key">
+        <a-card>
+          <template v-if="deptId === item.deptId" #actions>
+            <span @click="editLibrary(`${item.resId}`)"> <IconEdit /> </span>
+            <span class="icon-hover"> <IconMore /> </span>
+          </template>
+          <template #cover>
+            <div class="text-center p-8 media">
+              <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
+              <video v-else-if="1" controls :src="item.uri" height="120"></video>
+            </div>
+          </template>
+          <a-card-meta>
+            <template #title>
+              <a-badge color="green" :count="1" dot :offset="[6, -2]">
+                <span class="text-999 text-12">可用</span>
+              </a-badge>
+            </template>
+            <template #description>
+              大小: <a-tag>{{ item.bytes }}kb</a-tag>
+            </template>
+            <template #avatar>
+              <div>
+                {{ item.name }}
+              </div>
+            </template>
+          </a-card-meta>
+        </a-card>
+      </a-grid-item>
+    </a-grid>
+    <a-empty v-else></a-empty>
+  </a-card>
+</template>
+
+<script setup lang="ts">
+import { userStore } from "@/store/modules/user/user";
+import { onMounted } from "vue";
+import { editLibrary, listLibrary, listLibrarySize } from "../data/curd";
+import { libraryTable } from "../data/table";
+
+const store = userStore();
+const { deptId } = store.$state.userInfo;
+console.log(deptId);
+
+onMounted(async () => {
+  await listLibrary();
+  await listLibrarySize();
+});
+</script>
+
+<style lang="scss" scoped>
+::v-deep(.arco-card-meta-footer) {
+  margin-top: 8px;
+}
+.media {
+  height: 120px;
+  overflow: hidden;
+  img,
+  video {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+</style>

@@ -1,0 +1,86 @@
+<template>
+  <div>
+    <a-breadcrumb class="mb-12">
+      <a-breadcrumb-item>
+        <IconApps />
+      </a-breadcrumb-item>
+      <a-breadcrumb-item>Home</a-breadcrumb-item>
+      <a-breadcrumb-item>Library</a-breadcrumb-item>
+    </a-breadcrumb>
+    <div class="flex-1 card-head">
+      <a-card :bordered="false">
+        <template #title> 素材列表 </template>
+
+        <a-form
+          :model="libraryQuery"
+          :wrapper-col-props="{ span: 4 }"
+          :label-col-props="{ span: 2 }"
+          label-align="left"
+        >
+          <a-row :gutter="12" class="border-bottom">
+            <a-col :span="6">
+              <a-form-item field="value2" label="选择类型" label-col-flex="80px">
+                <a-select
+                  v-model="libraryQuery.type"
+                  :options="typeOptions"
+                  @change="listLibrary"
+                />
+              </a-form-item>
+            </a-col>
+            <a-col :span="6">
+              <a-form-item field="value2" label="选择尺寸" label-col-flex="80px">
+                <a-select
+                  v-model="libraryQuery.sizeId"
+                  :options="librarySizeData"
+                  @change="listLibrary"
+                >
+                </a-select>
+              </a-form-item>
+            </a-col>
+            <a-col :span="6">
+              <a-form-item field="value1" label="选择门店" label-col-flex="80px">
+                <a-radio-group
+                  v-model="libraryQuery.scope"
+                  :type="'button'"
+                  :options="scopeOptions"
+                  @change="listLibrary"
+                ></a-radio-group>
+              </a-form-item>
+            </a-col>
+            <a-col :span="6">
+              <div class="flex gc-12 justify-right">
+                <a-button status="danger">删除</a-button>
+                <a-button type="primary" @click="listLibrary">查询</a-button>
+              </div>
+            </a-col>
+            <a-col>
+              <div class="flex justify-between align-center mb-12">
+                <div>
+                  <a-button type="primary" @click="createLibrary">
+                    <template #icon>
+                      <IconPlus />
+                    </template>
+                    创建
+                  </a-button>
+                </div>
+                <a-pagination show-total :total="libraryQuery.total"></a-pagination>
+              </div>
+            </a-col>
+          </a-row>
+        </a-form>
+      </a-card>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { createLibrary, listLibrary } from "../data/curd";
+import { scopeOptions, typeOptions } from "../data/options";
+import { libraryQuery, librarySizeData } from "../data/table";
+</script>
+
+<style lang="scss" scoped>
+.card-head {
+  white-space: nowrap;
+}
+</style>

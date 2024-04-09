@@ -15,6 +15,7 @@ export function deleteLibrarySize(ids: string[]) {
     method: "delete"
   });
 }
+
 export function createLibrarySize(data: LibrarySize) {
   return http.request({
     url: `/library/size`,
@@ -22,3 +23,18 @@ export function createLibrarySize(data: LibrarySize) {
     data
   });
 }
+
+export function updateLibrarySize(data: LibrarySize) {
+  return http.request({
+    url: `/library/size`,
+    method: "put",
+    data
+  });
+}
+
+export const getLibrarySize = (id: string) => {
+  return http.request({
+    url: `/library/size/${id}`,
+    method: "get"
+  });
+};

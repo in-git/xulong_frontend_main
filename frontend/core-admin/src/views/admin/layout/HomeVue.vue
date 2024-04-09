@@ -3,7 +3,7 @@
     <a-layout>
       <a-layout-header class="px-16 layout-header">
         <div class="flex justify-between align-center h-100">
-          <div class="text-center p-8">
+          <div class="text-center">
             <img
               v-if="!collapsed"
               fit="fill"
@@ -18,7 +18,7 @@
       </a-layout-header>
       <KeepAlive>
         <a-layout>
-          <a-layout-sider :collapsed="collapsed" :width="280">
+          <a-layout-sider :collapsed="collapsed" :width="240">
             <SidebarVue />
           </a-layout-sider>
           <a-layout-content>
@@ -92,7 +92,6 @@ onMounted(async () => {
 
 .main-layout :deep(.arco-layout-header) {
   height: 64px;
-  background: var(--color-neutral-1);
 }
 
 .main-layout :deep(.arco-layout-content) {

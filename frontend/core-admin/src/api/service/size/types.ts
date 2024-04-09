@@ -1,5 +1,5 @@
 export interface SystemSize {
-  sizeId: number;
+  sizeId: string;
   sizeDesc: string;
   width: number;
   height: number;

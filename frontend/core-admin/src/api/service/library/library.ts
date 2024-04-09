@@ -26,6 +26,13 @@ export function updateLibrary(data: Library) {
   });
 }
 
+export function getLibrary(id: string) {
+  return http.request({
+    url: `/library/library/${id}`,
+    method: "get"
+  });
+}
+
 export const deleteLibrary = (ids: number[]) => {
   return http.request({
     url: `/library/library/${ids.join(",")}`,

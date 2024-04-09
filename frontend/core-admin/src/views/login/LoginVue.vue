@@ -50,6 +50,7 @@
 <script setup lang="ts">
 import { getUserProfile, login } from "@/api/service/user";
 import { setLang } from "@/i18n";
+import { userStore } from "@/store/modules/user/user";
 import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/user/utils";
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -112,9 +113,12 @@ onMounted(async () => {
   if (!token) return;
   if (token.length > 0) {
     setToken(token);
-    const userInfo = await getUserProfile();
-    setUserInfo(userInfo.data.user);
-    setLang(userInfo.data.user.lang);
+
+    const store = userStore();
+    const data = await getUserProfile();
+    setUserInfo(data.data.user);
+    setLang(data.data.user.lang);
+    store.$state.userInfo = data.data;
     gotoHome();
   }
 });

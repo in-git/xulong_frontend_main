@@ -7,7 +7,7 @@ export interface LibrarySize {
   updateTime?: any;
 }
 export interface Library {
-  resId: number | undefined;
+  resId: string | undefined;
   name: string;
   type: "0" | "1" | "2" | "3" | "4" | "5";
   lang: string;

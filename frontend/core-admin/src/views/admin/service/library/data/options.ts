@@ -29,3 +29,23 @@ export const typeOptions = [
     value: "5"
   }
 ];
+export const scopeOptions = [
+  {
+    label: "所有",
+    value: "3"
+  },
+  {
+    label: "本门店",
+    value: "0"
+  }
+];
+export const storeOptions = [
+  {
+    label: "OSS",
+    value: "0"
+  },
+  {
+    label: "本地",
+    value: "1"
+  }
+];

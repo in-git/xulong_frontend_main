@@ -8,10 +8,34 @@
       <template #title> 查询表格 </template>
       <TableHead />
       <a-table
+        row-key="sizeId"
+        :row-selection="{
+          selectedRowKeys: sizeKeys
+        }"
+        :loading="sizeTable.loading"
         :data="sizeTable.data"
         :bordered="false"
         :columns="formatColumns(columns.sizeColumns)"
-      ></a-table>
+      >
+        <template #operation="{ record }">
+          <div class="flex gc-4 justify-center">
+            <a-dropdown-button size="mini" @click="sizeEdit(record.sizeId)">
+              <IconEdit />
+
+              <template #content>
+                <a-menu>
+                  <a-menu-item @click="sizeDelete(record.sizeId)">
+                    <template #icon>
+                      <IconDelete />
+                    </template>
+                    删除
+                  </a-menu-item>
+                </a-menu>
+              </template>
+            </a-dropdown-button>
+          </div>
+        </template>
+      </a-table>
     </a-card>
   </div>
 </template>
@@ -20,8 +44,8 @@
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
-import { sizeList } from "../data/curd";
-import { sizeTable } from "../data/table";
+import { sizeDelete, sizeEdit, sizeList } from "../data/curd";
+import { sizeKeys, sizeTable } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 onMounted(async () => {

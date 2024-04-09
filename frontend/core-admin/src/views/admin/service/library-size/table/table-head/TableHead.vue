@@ -32,17 +32,17 @@
         </a-row>
       </a-form>
 
-      <div class="my-12">
+      <div class="my-24">
         <a-row>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary"
-                >新建
+              <a-button type="primary" @click="sizeCreate">
+                新建
                 <template #icon>
                   <IconPlus />
                 </template>
               </a-button>
-              <a-button>查询</a-button>
+              <a-button @click="sizeList">刷新</a-button>
             </div>
           </a-col>
         </a-row>
@@ -53,6 +53,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { sizeCreate, sizeList } from "../../data/curd";
 
 const form = ref({
   value: ""

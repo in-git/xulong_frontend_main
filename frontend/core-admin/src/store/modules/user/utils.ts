@@ -35,7 +35,6 @@ export const deleteUserInfo = () => {
   const store = userStore();
   store.$state.token = "";
   store.$state.userInfo = null;
-  store.$state.nickname = "";
 };
 
 /**
@@ -53,20 +52,4 @@ export const setToken = (token: string) => {
  * */
 export const getToken = () => {
   return storeToRefs(userStore()).token.value;
-};
-
-/**
- * 注释: 获取用户昵称，用于聊天
- *
- * */
-export const getNickname = () => {
-  return storeToRefs(userStore()).nickname.value;
-};
-
-/**
- * 注释: 设置用户昵称
- *
- * */
-export const setNickname = (name: string) => {
-  storeToRefs(userStore()).nickname.value = name;
 };

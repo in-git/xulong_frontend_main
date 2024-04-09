@@ -1,9 +1,5 @@
 const sizeColumns = [
   {
-    title: "ID",
-    dataIndex: "sizeId"
-  },
-  {
     title: "描述",
     dataIndex: "sizeDesc"
   },

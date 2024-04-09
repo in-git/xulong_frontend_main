@@ -3,7 +3,7 @@ import { ref } from "vue";
 
 export const sizeShowForm = ref(false);
 const form: SystemSize = {
-  sizeId: 0,
+  sizeId: "",
   sizeDesc: "",
   width: 0,
   height: 0,
