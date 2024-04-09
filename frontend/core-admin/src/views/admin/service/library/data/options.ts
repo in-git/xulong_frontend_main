@@ -1,10 +1,6 @@
 // eslint-disable-next-line import/prefer-default-export
 export const typeOptions = [
   {
-    label: "所有",
-    value: ""
-  },
-  {
     label: "图片",
     value: "0"
   },

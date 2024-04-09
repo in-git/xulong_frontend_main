@@ -33,7 +33,7 @@ export function getLibrary(id: string) {
   });
 }
 
-export const deleteLibrary = (ids: number[]) => {
+export const deleteLibrary = (ids: string[]) => {
   return http.request({
     url: `/library/library/${ids.join(",")}`,
     method: "delete"

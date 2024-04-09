@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-100 px-12 py-12 library-size relative">
+  <div class="flex flex-col h-100 library-size relative p-12">
     <a-breadcrumb class="mb-12">
       <a-breadcrumb-item>
         <IconApps />

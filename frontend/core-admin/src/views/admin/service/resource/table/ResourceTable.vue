@@ -48,8 +48,8 @@
       </template>
     </a-table>
 
-    <FileSelector v-model:visible="photoVisible" :max="1" @change="setPhoto" />
-    <FileSelector v-model:visible="videoVisible" :max="1" />
+    <FileSelector v-model:visible="photoVisible" type="0" :max="1" @change="setPhoto" />
+    <FileSelector v-model:visible="videoVisible" type="1" :max="1" />
   </div>
 </template>
 

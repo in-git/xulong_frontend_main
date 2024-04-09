@@ -1,10 +1,10 @@
-import { getLibrary, libraryList } from "@/api/service/library/library";
+import { deleteLibrary, getLibrary, libraryList } from "@/api/service/library/library";
 import { librarySizeList } from "@/api/service/library/size";
 import { LibrarySize } from "@/api/service/library/types";
+import { resp } from "@/utils/form";
 import { libraryForm, showLibraryForm } from "./form";
 import { libraryQuery, librarySizeData, libraryTable } from "./table";
 
-// eslint-disable-next-line import/prefer-default-export
 export const listLibrary = async () => {
   libraryTable.value.loading = true;
   const data = await libraryList(libraryQuery.value);
@@ -28,4 +28,8 @@ export const editLibrary = async (id: string) => {
   const data = await getLibrary(id);
   libraryForm.value = data.data;
   showLibraryForm.value = true;
+};
+export const delLibrary = async (id: string) => {
+  await resp(deleteLibrary, [id]);
+  listLibrary();
 };

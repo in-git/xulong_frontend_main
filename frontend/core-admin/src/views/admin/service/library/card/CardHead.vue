@@ -19,9 +19,18 @@
         >
           <a-row :gutter="12" class="border-bottom">
             <a-col :span="6">
+              <a-form-item field="value2" label="图片名字" label-col-flex="80px">
+                <a-input
+                  v-model="libraryQuery.name"
+                  allow-clear
+                  @change="listLibrary"
+                /> </a-form-item
+            ></a-col>
+            <a-col :span="6">
               <a-form-item field="value2" label="选择类型" label-col-flex="80px">
                 <a-select
                   v-model="libraryQuery.type"
+                  allow-clear
                   :options="typeOptions"
                   @change="listLibrary"
                 />
@@ -31,27 +40,26 @@
               <a-form-item field="value2" label="选择尺寸" label-col-flex="80px">
                 <a-select
                   v-model="libraryQuery.sizeId"
+                  allow-clear
                   :options="librarySizeData"
                   @change="listLibrary"
                 >
                 </a-select>
               </a-form-item>
             </a-col>
+
             <a-col :span="6">
               <a-form-item field="value1" label="选择门店" label-col-flex="80px">
-                <a-radio-group
-                  v-model="libraryQuery.scope"
-                  :type="'button'"
-                  :options="scopeOptions"
-                  @change="listLibrary"
-                ></a-radio-group>
+                <div class="flex justify-between w-100">
+                  <a-radio-group
+                    v-model="libraryQuery.scope"
+                    :type="'button'"
+                    :options="scopeOptions"
+                    @change="listLibrary"
+                  ></a-radio-group>
+                  <a-button type="primary" @click="listLibrary">查询</a-button>
+                </div>
               </a-form-item>
-            </a-col>
-            <a-col :span="6">
-              <div class="flex gc-12 justify-right">
-                <a-button status="danger">删除</a-button>
-                <a-button type="primary" @click="listLibrary">查询</a-button>
-              </div>
             </a-col>
             <a-col>
               <div class="flex justify-between align-center mb-12">

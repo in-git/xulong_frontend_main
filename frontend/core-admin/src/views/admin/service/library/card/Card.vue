@@ -9,8 +9,10 @@
       <a-grid-item v-for="(item, key) in libraryTable.data" :key="key">
         <a-card>
           <template v-if="deptId === item.deptId" #actions>
-            <span @click="editLibrary(`${item.resId}`)"> <IconEdit /> </span>
-            <span class="icon-hover"> <IconMore /> </span>
+            <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
+            <a-popconfirm content="确定删除吗" position="bottom" @ok="delLibrary(item.resId)">
+              <span> <IconDelete /> </span>
+            </a-popconfirm>
           </template>
           <template #cover>
             <div class="text-center p-8 media">
@@ -43,13 +45,11 @@
 <script setup lang="ts">
 import { userStore } from "@/store/modules/user/user";
 import { onMounted } from "vue";
-import { editLibrary, listLibrary, listLibrarySize } from "../data/curd";
+import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
 import { libraryTable } from "../data/table";
 
 const store = userStore();
 const { deptId } = store.$state.userInfo;
-console.log(deptId);
-
 onMounted(async () => {
   await listLibrary();
   await listLibrarySize();
