@@ -1,5 +1,5 @@
 <template>
-  <div class="container p-12">
+  <div class="table-container">
     <a-card
       :bordered="false"
       :body-style="{ padding: '0 12px' }"
@@ -54,9 +54,10 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
-.container {
+.table-container {
   height: 100%;
   background-color: white;
+  padding: 12px;
   ::v-deep(.arco-card-header) {
     border: none;
   }

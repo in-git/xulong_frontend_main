@@ -1,11 +1,19 @@
 <template>
-  <div>
-    <ReviewTable />
+  <div class="p-12">
+    <a-breadcrumb class="mb-12">
+      <a-breadcrumb-item>
+        <IconApps />
+      </a-breadcrumb-item>
+      <a-breadcrumb-item>主页</a-breadcrumb-item>
+      <a-breadcrumb-item>素材审核</a-breadcrumb-item>
+    </a-breadcrumb>
+
+    <TableVue />
   </div>
 </template>
 
 <script setup lang="ts">
-import ReviewTable from "./table/ReviewTable.vue";
+import TableVue from "./table/table.vue";
 </script>
 
 <style lang="scss" scoped></style>

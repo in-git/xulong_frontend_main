@@ -1,23 +1,19 @@
-/* ！！！ */
 hr {
   background-color: #eee;
   border: none;
   height: 1px;
   width: 100%;
 }
-/* ！！！ */
 .border-bottom {
   border-bottom: 1px solid #eee;
 }
 
-/* ！！！ */
 .fullscreen {
   width: 100vw;
   height: 100vh;
   top: 0;
   left: 0;
 }
-/* ！！！ */
 .mask {
   box-shadow: 0 0 500px 1000px #0f0f0f93;
 }
@@ -47,4 +43,12 @@ hr {
 
 .module-container {
   background: white;
+}
+.table-container {
+  height: 100%;
+  background-color: white;
+  padding: 12px;
+  ::v-deep(.arco-card-header) {
+    border: none;
+  }
 }

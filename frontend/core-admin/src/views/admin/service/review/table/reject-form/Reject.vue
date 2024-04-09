@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { rejectLib } from "../data/curd";
+import { rejectLib } from "../../data/curd";
 import { reasonForm, showRejectModal } from "./data";
 
 const submit = () => {
