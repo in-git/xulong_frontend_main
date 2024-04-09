@@ -1,15 +1,15 @@
 <template>
   <div>
-    <a-form :model="sizeForm" layout="vertical" @submit-success="submit">
+    <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item label="宽度" required>
-          <a-input-number v-model="sizeForm.width"></a-input-number>
+        <a-form-item label="Label1">
+          <a-input></a-input>
         </a-form-item>
-        <a-form-item label="高度" required>
-          <a-input-number v-model="sizeForm.height"></a-input-number>
+        <a-form-item label="Label2">
+          <a-input-number></a-input-number>
         </a-form-item>
-        <a-form-item label="描述" required>
-          <a-textarea v-model="sizeForm.sizeDesc"></a-textarea>
+        <a-form-item label="Label3">
+          <a-textarea></a-textarea>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
@@ -18,19 +18,18 @@
 </template>
 
 <script setup lang="ts">
-import { createLibrarySize, updateLibrarySize } from "@/api/service/library/size";
 import { resp } from "@/utils/form";
 import { ref } from "vue";
 import { list } from "../data/curd";
-import { showForm, sizeForm } from "../data/form";
+import { form, showForm } from "../data/form";
 
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (sizeForm.value.sizeId) {
-    await resp(updateLibrarySize, sizeForm.value);
+  if (form.value.id) {
+    await resp(undefined, form.value);
   } else {
-    await resp(createLibrarySize, sizeForm.value);
+    await resp(undefined, form.value);
   }
   loading.value = false;
   list();

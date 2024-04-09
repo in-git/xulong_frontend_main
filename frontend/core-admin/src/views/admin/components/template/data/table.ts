@@ -3,8 +3,6 @@ import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const table = ref<TableConfig<SystemSize>>({
-  // 这里根据实际情况修改
-  // 作用：勾选的唯一标识
   rowKey: "",
   data: [],
   loading: false

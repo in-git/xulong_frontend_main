@@ -36,7 +36,7 @@
         <a-row>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="sizeCreate">
+              <a-button type="primary" @click="create">
                 新建
                 <template #icon>
                   <IconPlus />
@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { list, sizeCreate } from "../../data/curd";
+import { create, list } from "../../data/curd";
 
 const form = ref({
   value: ""

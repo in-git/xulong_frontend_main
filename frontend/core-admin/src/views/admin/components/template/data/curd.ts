@@ -1,5 +1,5 @@
 import { showForm, sizeResetForm } from "./form";
-import { sizeKeys, table } from "./table";
+import { keys, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -7,15 +7,15 @@ export const list = async () => {
 };
 
 export const edit = async (id?: string) => {
-  const targetId = id || sizeKeys.value[0];
+  const targetId = id || keys.value[0];
   showForm.value = true;
 };
-export const sizeCreate = async () => {
+export const create = async () => {
   sizeResetForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || sizeKeys.value;
+  const targetId = [id] || keys.value;
   await list();
-  sizeKeys.value = [];
+  keys.value = [];
 };

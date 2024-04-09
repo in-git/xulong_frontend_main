@@ -1,21 +1,13 @@
-import type { SystemSize } from "@/api/service/size/types";
 import { ref } from "vue";
 
 export const showForm = ref(false);
-const form: SystemSize = {
-  sizeId: "",
-  sizeDesc: "",
-  width: 0,
-  height: 0,
-  createTime: null,
-  updateTime: null
-};
-export const sizeForm = ref<SystemSize>({
-  ...form
+const formObj: any = {};
+export const form = ref<any>({
+  ...formObj
 });
 
 export const sizeResetForm = () => {
-  sizeForm.value = {
-    ...form
+  form.value = {
+    ...formObj
   };
 };
