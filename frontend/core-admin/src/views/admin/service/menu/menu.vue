@@ -108,7 +108,7 @@
         <a-form-item field="menuType" label="路由">
           <a-input v-model="formData.path" :options="typeOptions"></a-input>
         </a-form-item>
-        <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms" required>
+        <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms">
           <a-input v-model="formData.perms"></a-input>
         </a-form-item>
         <a-form-item field="visible" label="是否显示">

@@ -1,62 +1,45 @@
 <template>
-  <div class="flex gc-8 align-center">
-    <a-dropdown>
-      <a-button>{{ t["主题"] }} <icon-caret-down /> </a-button>
-      <template #content>
-        <div style="width: 120px" class="px-16">
-          <a-doption @click="setTheme('light')">{{ t["明亮"] }}</a-doption>
-          <a-doption @click="setTheme('dark')">{{ t["黑暗"] }}</a-doption>
-        </div>
-      </template>
-    </a-dropdown>
-    <a-button type="text" @click="showExcel = true">
+  <div class="flex gc-24 align-center">
+    <a-button @click="showExcel = true">
       {{ t["批量更新"] }}
     </a-button>
     <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
-    <a-button v-auth type="text" @click="audit.visible = true"> 审核 </a-button>
+    <a-button v-auth shape="circle" @click="audit.visible = true"> <IconCheck /> </a-button>
 
-    <a-popover position="br" trigger="click">
-      <a-button type="outline">
+    <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
+      <a-button shape="circle">
         <icon-translate :size="18" />
-        <icon-caret-down />
       </a-button>
       <template #content>
-        <a-space fill direction="vertical" style="width: 120px" class="text-center">
-          <a-button v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
+        <a-menu>
+          <a-menu-item v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
             <div v-if="item.value === '中文'">Chinese</div>
             <div v-else>
               {{ item.value }}
             </div>
-          </a-button>
-          <!-- <a-divider :type="'double'">
-            <span class="text-12 text-nowrap">
-              {{ t["语言选择"] }}
-            </span>
-          </a-divider> -->
-
-          <a-button v-auth long>
+          </a-menu-item>
+          <a-menu-item v-auth>
             <a :href="langFile" download="file.xlsx" target="_blank">
               {{ t["翻译文件"] }}<icon-download />
             </a>
-          </a-button>
-
-          <a-button v-auth long @click="updateTranslationFile">
+          </a-menu-item>
+          <a-menu-item v-auth @click="updateTranslationFile">
             {{ t["更新翻译"] }}
-          </a-button>
-        </a-space>
+          </a-menu-item>
+        </a-menu>
       </template>
-    </a-popover>
-    <a-divider direction="vertical"></a-divider>
+    </a-dropdown>
+
     <a-dropdown :popup-max-height="false" position="br">
-      <div class="cursor-pointer"><IconUser /> {{ userInfo?.userName }} <IconDown /></div>
+      <a-button shape="circle">
+        <div class="cursor-pointer"><IconUser /></div>
+      </a-button>
+
       <template #content>
         <div class="user-info">
-          <div class="flex align-center justify-between">
-            <IconUser :size="16" />
-            <div>
-              <div class="text-16">{{ userInfo?.userName }}</div>
-              <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
-            </div>
+          <div>
+            <div class="text-16">{{ userInfo?.userName }}</div>
+            <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
           </div>
           <a-divider margin="12px"></a-divider>
           <a-doption @click="showUserModal = true">
@@ -83,12 +66,11 @@
 import { updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { getLangList, setLang } from "@/i18n";
-import { getTheme } from "@/store/modules/system/system.utils";
 import { userStore } from "@/store/modules/user/user";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
-import { computed, onBeforeMount, onMounted, ref } from "vue";
+import { computed, onBeforeMount, ref } from "vue";
 import { showUserModal } from "../bus";
 
 import { showExcel } from "../../function/excel/bus";
@@ -134,19 +116,6 @@ const updateTranslationFile = async () => {
   }
 };
 
-/**
- * 注释:切换主题
- *
- * */
-const setTheme = (theme: string) => {
-  document.body.setAttribute("arco-theme", theme || "dark");
-  const themeConfig = getTheme();
-  themeConfig.value = theme;
-};
-onMounted(() => {
-  const themeConfig = getTheme();
-  document.body.setAttribute("arco-theme", themeConfig.value);
-});
 onBeforeMount(async () => {
   langList.value = await getLangList();
 });
@@ -170,5 +139,9 @@ onBeforeMount(async () => {
 .user-info {
   width: 160px;
   padding: 8px 16px;
+}
+::v-deep(.arco-btn) {
+  background: white;
+  border: 1px solid #ddd;
 }
 </style>

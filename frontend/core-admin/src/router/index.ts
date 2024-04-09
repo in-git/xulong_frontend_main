@@ -111,6 +111,11 @@ export const routes: Array<RouteRecordRaw> = [
         path: "/library",
         name: "library",
         component: () => import("@/views/admin/service/library/library.vue")
+      },
+      {
+        path: "/library-size",
+        name: "library-size",
+        component: () => import("@/views/admin/service/library-size/library-size.vue")
       }
     ]
   },

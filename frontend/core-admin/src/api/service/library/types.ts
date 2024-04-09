@@ -9,7 +9,7 @@ export interface LibrarySize {
 export interface Library {
   resId: number | undefined;
   name: string;
-  type: string;
+  type: "0" | "1" | "2" | "3" | "4" | "5";
   lang: string;
   word: string;
   uri: string;

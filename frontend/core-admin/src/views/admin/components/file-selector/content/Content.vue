@@ -50,30 +50,38 @@
       </template>
     </a-card>
     <div class="mt-8">
-      <a-card
-        v-if="showLibraryForm"
-        :bordered="false"
-        :loading="loading"
-        :body-style="{ padding: 0 }"
-      >
-        <div class="flex gc-4 flex-wrap">
+      <a-card v-if="showLibraryForm" :bordered="false" :loading="loading">
+        <div v-if="list.length > 0" class="flex gc-4 flex-wrap">
           <div v-for="(item, key) in list" :key="key" class="flex-item" @click="select(item)">
             <a-card
-              :bordered="false"
               hoverable
-              style="border: 1px solid transparent"
-              :class="{ active: selectedImages.includes(item) }"
-              :body-style="{ padding: 0 }"
+              :class="{ active: item.resId === libraryForm.resId }"
+              :body-style="{ padding: '8px 0' }"
             >
               <template #cover>
-                <img :src="item.uri" style="object-fit: contain" class="p-12" height="64" />
+                <div v-if="item.type === '0'" class="text-center">
+                  <a-image fit="contain" :src="item.uri" width="120" height="120"> </a-image>
+                </div>
+                <video
+                  v-else-if="item.type === '1'"
+                  :src="item.uri"
+                  height="120"
+                  width="120"
+                  muted
+                  autoplay
+                  controls
+                ></video>
+                <div v-else>
+                  <IconFile />
+                </div>
               </template>
-              <div class="text-center">
+              <div class="text-center pt-8" style="border-top: 1px solid #ddd">
                 {{ item.name }}
               </div>
             </a-card>
           </div>
         </div>
+        <a-empty v-else />
       </a-card>
       <FormVue v-else></FormVue>
     </div>
@@ -180,7 +188,7 @@ watch(currentLibrarySize, () => {
   border: 1px solid var(--primary) !important;
 }
 .flex-item {
-  flex-basis: 84px;
+  flex-basis: 160px;
   border: 1px solid transparent;
   cursor: pointer;
 }

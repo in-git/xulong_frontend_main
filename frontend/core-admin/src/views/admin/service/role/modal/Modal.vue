@@ -47,7 +47,7 @@
                 :max-length="50"
               ></a-input>
             </a-form-item>
-            <a-form-item field="roleKey" :label="t['权限字符']" required>
+            <a-form-item field="roleKey" :label="t['权限字符']">
               <a-input v-model="formModal.roleKey"></a-input>
             </a-form-item>
             <a-form-item field="roleSort" :label="t['排序']" required>

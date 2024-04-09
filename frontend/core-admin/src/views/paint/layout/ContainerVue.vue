@@ -41,7 +41,6 @@ import {
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import { getTheme } from "@/store/modules/system/system.utils";
 import { DynamicText } from "@/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
@@ -142,8 +141,6 @@ onMounted(async () => {
   /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
-  const theme = getTheme();
-  document.body.setAttribute("arco-theme", theme.value || "dark");
 });
 onUnmounted(() => {
   window.oncontextmenu = null;

@@ -1,16 +1,5 @@
 <template>
   <div>
-    <div class="text-center p-8">
-      <img
-        v-if="!collapsed"
-        fit="fill"
-        :preview="false"
-        :src="comLogo"
-        class="w-100"
-        height="80"
-        @load="load"
-      />
-    </div>
     <a-menu v-model:open-keys="openKeys" :collapsed="collapsed" @menu-item-click="onClickMenuItem">
       <template v-for="item in menuList" :key="item.id">
         <template v-if="!item.meta">
@@ -51,10 +40,9 @@ import { getRouters } from "@/api/service/system/menu";
 import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import { computed, onMounted, ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { collapsed, pageSetting } from "./bus";
-import logo from "./logo";
+import { collapsed } from "./bus";
 
 function convertToCamelCase(input: string): string {
   return input
@@ -79,14 +67,7 @@ interface Routers {
 const openKeys = ref([]);
 const t = translate("菜单");
 const router = useRouter();
-const loading = ref(false);
 
-const comLogo = computed(() => {
-  return pageSetting.value.logo || logo;
-});
-const load = () => {
-  loading.value = false;
-};
 const useKeys = ref<string[]>([]);
 const menuList = ref<Routers[]>([]);
 
@@ -121,5 +102,3 @@ watch(
   }
 );
 </script>
-
-<style></style>

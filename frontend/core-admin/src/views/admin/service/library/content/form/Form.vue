@@ -87,7 +87,7 @@ const accept = () => {
   const mime: any = {
     "0": "image/*",
     "1": "video/*",
-    "2": "*.ttf,*.otf"
+    "2": ".ttf, .otf, .woff, .woff2"
   };
   return mime[libraryForm.value.type];
 };

@@ -1,31 +1,26 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout-sider :collapsed="collapsed" :width="280">
-      <SidebarVue />
-    </a-layout-sider>
     <a-layout>
       <a-layout-header class="px-16 layout-header">
-        <div class="flex justify-between align-center">
-          <div class="flex flex-s gc-4">
-            <icon-menu-fold
-              v-if="collapsed"
-              class="cursor-pointer"
-              :size="18"
-              @click="collapsed = !collapsed"
-            />
-            <icon-menu-unfold
-              v-else
-              class="cursor-pointer"
-              :size="18"
-              @click="collapsed = !collapsed"
+        <div class="flex justify-between align-center h-100">
+          <div class="text-center p-8">
+            <img
+              v-if="!collapsed"
+              fit="fill"
+              :preview="false"
+              :src="comLogo"
+              height="40"
+              @load="error"
             />
           </div>
-          <!-- 右侧 -->
           <HeaderRight />
         </div>
       </a-layout-header>
       <KeepAlive>
         <a-layout>
+          <a-layout-sider :collapsed="collapsed" :width="280">
+            <SidebarVue />
+          </a-layout-sider>
           <a-layout-content>
             <router-view></router-view>
           </a-layout-content>
@@ -41,22 +36,23 @@
 <script lang="ts" setup>
 import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
-import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
-import { onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
 import SidebarVue from "./SidebarVue.vue";
 import { collapsed, pageSetting } from "./bus";
 import HeaderRight from "./components/HeaderRight.vue";
+import logoPng from "./logo";
 import UserSetting from "./user-setting/UserSetting.vue";
 
-const t = translate("菜单");
-
-/**
- * 注释: 初始化语言
- *
- * */
+const loading = ref(false);
+const comLogo = computed(() => {
+  return pageSetting.value.logo || logoPng;
+});
+const error = () => {
+  loading.value = false;
+};
 const initLang = async () => {
   const userInfo = await getUserProfile();
   const { lang } = userInfo.data.user;
@@ -85,35 +81,28 @@ onMounted(async () => {
 <style scoped lang="scss">
 .main-layout {
   height: 100vh;
-  background: var(--color-fill-2);
-  border: 1px solid var(--color-border);
   .layout-header {
-    // background-color: #232324 !important;
-    // color: white;
-    color: var(--color-text-1);
     position: sticky;
     top: 0;
+    background: white !important;
     z-index: 100;
+    border-bottom: 1px solid #ddd;
   }
 }
-.main-layout v:deep(.arco-layout-sider) .logo {
-  height: 32px;
-}
+
 .main-layout :deep(.arco-layout-header) {
   height: 64px;
-  line-height: 64px;
-  background: var(--color-neutral-2);
-}
-.main-layout :deep(.arco-layout-footer) {
-  height: 48px;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 48px;
-}
-.main-layout :deep(.arco-layout-content) {
-  font-weight: 400;
-  font-size: 14px;
   background: var(--color-neutral-1);
+}
+
+.main-layout :deep(.arco-layout-content) {
+  font-size: 14px;
+  background: var(--color-neutral-2);
   padding: 8px;
+}
+::v-deep(.arco-layout-sider) {
+  border-right: 1px solid #ddd;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
 }
 </style>
