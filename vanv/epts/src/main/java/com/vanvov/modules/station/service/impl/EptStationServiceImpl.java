@@ -498,11 +498,11 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).eq(EptStation::getDeptId, deptId);
         List<EptStation> stationList = baseMapper.selectList(wrapper);
 
-        stationList.forEach(name -> {
+        stationList.stream().map(EptStation::getStationNum).forEach(name -> {
             // 同一组网基站顺序
             String belongs = RedisKey.GROUP_STATION_BELONG + name;
             redisCacheService.deleteObject(belongs);
-            Set<String> strings = stationList.stream().filter(t -> !name.equals(t)).sorted(Comparator.comparing(EptStation::getBelongSn)).map(EptStation::getStationNum).collect(Collectors.toSet());
+            Set<String> strings = stationList.stream().filter(t -> !name.equals(t.getStationNum())).sorted(Comparator.comparing(EptStation::getBelongSn)).map(EptStation::getStationNum).collect(Collectors.toSet());
             short index = 1;
             for (String s : strings) {
                 redisCacheService.addHashSet(belongs, new BelongStation(s, index++));
