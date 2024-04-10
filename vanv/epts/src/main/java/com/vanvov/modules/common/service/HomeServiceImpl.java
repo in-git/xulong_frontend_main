@@ -308,6 +308,7 @@ public class HomeServiceImpl implements HomeService {
         for (EptStore t : iEptStoreService.list(wrapper)) {
             log.info("Station network distribution: {} => {}", t.getStoreName(), t.getStoreNo());
             stationService.belongNetwork(t.getId());
+            stationService.belongNetworkCache(t.getId());
         }
     }
 }

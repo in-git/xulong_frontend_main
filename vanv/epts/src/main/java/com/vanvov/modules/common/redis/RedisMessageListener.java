@@ -313,7 +313,7 @@ public class RedisMessageListener implements MessageListener {
      * @param num     基站编号
      * @param strings 目标基站列表
      */
-    private void moveTask(String num, Set<String> strings) {
+    private void offline_move_task(String num, Set<String> strings) {
         String ENROLL_QUEUE = RedisKey.GROUP_SEND_QUEUE + num;
         String RE_ENROLL_QUEUE = RedisKey.GROUP_RE_SEND_QUEUE + num;
         // 组网顺序
@@ -363,7 +363,7 @@ public class RedisMessageListener implements MessageListener {
         });
         // 有新任务则递归
         if (redisCacheService.countList(ENROLL_QUEUE) + redisCacheService.countList(RE_ENROLL_QUEUE) > 0) {
-            moveTask(num, strings);
+            offline_move_task(num, strings);
         }
     }
 
@@ -416,7 +416,7 @@ public class RedisMessageListener implements MessageListener {
                 if (!"Y".equals(redisCacheService.getObjectCache(RECV))) {
                     logger.error("未在指定时间内收到基站名单响应,执行切换策略. {}", num);
                     Set<String> strings = new HashSet<>();
-                    moveTask(num, strings);
+                    offline_move_task(num, strings);
                     strings.forEach(this::doWhitelist);
                     redisCacheService.deleteObject(RECV);
                 }

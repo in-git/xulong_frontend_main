@@ -474,7 +474,6 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
                 }
             }
         }
-        belongNetworkCache(deptId);
     }
 
     @Override
