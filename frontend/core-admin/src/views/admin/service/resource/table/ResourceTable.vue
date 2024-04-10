@@ -26,32 +26,44 @@
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
     >
-      <template #video>
-        <a-button @click="videoVisible = true">
-          <icon-plus />
-        </a-button>
+      <template #video="{ record }">
+        <div class="flex gc-12 justify-center h-100 align-center">
+          <video
+            v-if="record.goodsVideo"
+            width="90"
+            class="flex-1"
+            height="120"
+            controls
+            :src="record.goodsVideo"
+          ></video>
+          <div class="create-button" @click="setVideo">
+            <icon-plus />
+          </div>
+        </div>
       </template>
 
       <template #goodsPhoto="{ record }">
-        <div @click="photoVisible = true">
+        <div class="flex justify-center">
           <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
-          <a-button v-else>
+          <div class="create-button" @click="setImage">
             <icon-plus />
-          </a-button>
+          </div>
         </div>
       </template>
 
       <template #optional="{ record }">
-        <a-button>同步商品素材</a-button>
-        <a-button type="text" @click="editProduct(record.goodsId)">编辑</a-button>
-        <InDelete @ok="del(record.goodsId)">
-          <a-button status="danger" type="text">删除</a-button>
-        </InDelete>
+        <a-dropdown-button>
+          <a-button>同步</a-button>
+          <template #content>
+            <a-menu style="width: 120px">
+              <a-menu-item @ok="del(record.goodsId)"> 删除</a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown-button>
       </template>
     </a-table>
 
-    <FileSelector v-model:visible="photoVisible" type="0" :max="1" @change="setPhoto" />
-    <FileSelector v-model:visible="videoVisible" type="1" :max="1" />
+    <FileSelector v-model:visible="selector.show" :type="selector.type" :max="1" @change="setSrc" />
   </div>
 </template>
 
@@ -59,35 +71,42 @@
 import { delGoods, updateGoods } from "@/api/service/goods/goods";
 import { Library } from "@/api/service/library/types";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import columns from "./columns";
-import {
-  cellClick,
-  editProduct,
-  goodsData,
-  goodsKeys,
-  goodsQuery,
-  loadGoods,
-  loading
-} from "./data";
+import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "./data";
 
 onMounted(async () => {
   await loadGoods();
 });
-const setPhoto = async (library: Library[]) => {
+
+const selector = ref({
+  type: "",
+  show: false,
+  key: "goodsPhoto" // videoPhoto
+});
+
+const setSrc = async (library: Library[]) => {
   const src = library[0].uri;
   if (src && goodsData.value.current) {
-    goodsData.value.current.goodsPhoto = src;
+    (goodsData.value.current as any)[selector.value.key] = src;
     const data = await updateGoods(goodsData.value.current);
     if (data.code === 200) {
       Message.success(data.msg);
     }
   }
 };
-const photoVisible = ref(false);
-const videoVisible = ref(false);
+
+const setVideo = async () => {
+  selector.value.type = "1";
+  selector.value.show = true;
+  selector.value.key = "goodsVideo";
+};
+const setImage = async () => {
+  selector.value.type = "0";
+  selector.value.show = true;
+  selector.value.key = "goodsPhoto";
+};
 
 const del = async (id: string) => {
   const { msg } = await delGoods([id]);
@@ -113,4 +132,13 @@ const pageSizeChange = (size: number) => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.create-button {
+  display: flex;
+  align-items: center;
+  border: 1px dashed #ddd;
+  justify-content: center;
+  height: 80px;
+  width: 60px;
+}
+</style>

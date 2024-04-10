@@ -7,6 +7,8 @@ import { libraryQuery, librarySizeData, libraryTable } from "./table";
 
 export const listLibrary = async () => {
   libraryTable.value.loading = true;
+  console.log(libraryQuery.value.type);
+
   const data = await libraryList(libraryQuery.value);
   libraryTable.value.data = data.rows;
   libraryTable.value.loading = false;

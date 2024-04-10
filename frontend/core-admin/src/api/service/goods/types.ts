@@ -19,6 +19,7 @@ export interface Goods {
   department: string;
   category: string;
   model: string;
+  goodsVideo: string;
   tagCount: TagStatistics[];
 
   /*  */

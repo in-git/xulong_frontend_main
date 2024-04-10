@@ -11,11 +11,11 @@ import { selectedLibrary } from "./card/data";
 import HeadVue from "./head/Head.vue";
 
 const emit = defineEmits(["update:visible", "change"]);
-const props = withDefaults(
+withDefaults(
   defineProps<{
     visible: boolean | undefined;
     limit?: number;
-    type?: "0" | "1";
+    type?: "0" | "1" | string;
   }>(),
   {
     limit: 1,

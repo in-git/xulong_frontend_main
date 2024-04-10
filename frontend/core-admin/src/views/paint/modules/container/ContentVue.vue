@@ -32,7 +32,12 @@
     </div>
     <!-- <ShapeTools /> -->
     <Split></Split>
-    <FileSelector v-model:visible="showFileSelector" @change="setImage" />
+    <FileSelector
+      v-model:visible="fileSelectorConfig.show"
+      :type="fileSelectorConfig.type"
+      :limit="1"
+      @change="setMediaSrc"
+    />
   </div>
 </template>
 
@@ -56,7 +61,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
-import { setImage, showFileSelector } from "./shape-config/image.event";
+import { fileSelectorConfig, setMediaSrc } from "./shape-config/image.event";
 import Split from "./split/Split.vue";
 
 const offset = ref({
@@ -246,7 +251,7 @@ const mousedown = (event: MouseEvent) => {
       });
     }
   };
-  const mouseup = (evt: MouseEvent) => {
+  const mouseup = () => {
     /* 清空宽高，不然下次点击会显示出来 */
     selectionConfig.value.width = 0;
     selectionConfig.value.height = 0;

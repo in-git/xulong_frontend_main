@@ -55,7 +55,7 @@
         data-shape
         data-contextmenu
         :style="componentStyle(item)"
-        @dblclick="uploadVideo"
+        @dblclick="setVideo"
       >
         <video
           v-if="!!item.src"
@@ -201,15 +201,11 @@
           v-if="!item.cacheSrc"
           class="text-12 flex flex-s no-image"
           data-contextmenu
-          @dblclick="showFileSelector = true"
+          @dblclick="setImage"
         >
           <div data-contextmenu>{{ t["上传"] }}</div>
         </div>
-        <div
-          v-else
-          :style="{ transform: `rotate(${item.rotate}deg)` }"
-          @dblclick="showFileSelector = true"
-        >
+        <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="setImage">
           <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" />
         </div>
       </div>
@@ -269,7 +265,7 @@ import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties, nextTick } from "vue";
 import AuxiliaryLine from "./AuxiliaryLine.vue";
 import SvgContainer from "./SvgContainer.vue";
-import { showFileSelector } from "./shape-config/image.event";
+import { setImage, setVideo } from "./shape-config/image.event";
 import { svgStyle } from "./shape-config/svg.event";
 import {
   getTextStyle,
@@ -278,7 +274,6 @@ import {
   onTextFocus,
   onTextKeyDown
 } from "./shape-config/text.event";
-import { uploadVideo } from "./shape-config/video.event";
 
 const t = translate("模板模块");
 /**

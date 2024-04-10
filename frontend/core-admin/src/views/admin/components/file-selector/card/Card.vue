@@ -59,16 +59,15 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import { onMounted, ref } from "vue";
+import { onMounted } from "vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
 
 const props = defineProps<{
   limit: number;
-  type: "0" | "1";
+  type: "0" | "1" | string;
 }>();
-const preview = ref(false);
 const selectItem = (item: Library) => {
   if (props.limit <= selectedLibrary.value.length) {
     selectedLibrary.value.shift();
