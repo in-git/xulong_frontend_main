@@ -2,7 +2,7 @@ import { Library } from "@/api/service/library/types";
 import { ref } from "vue";
 
 export const libraryForm = ref<Library>({
-  resId: undefined,
+  resId: "",
   name: "",
   type: "0",
   lang: "zh",
@@ -14,6 +14,8 @@ export const libraryForm = ref<Library>({
   deptId: "",
   sizeId: "",
   createBy: "",
-  createTime: ""
+  createTime: "",
+  share: "0",
+  status: "0"
 });
 export const showLibraryForm = ref(false);

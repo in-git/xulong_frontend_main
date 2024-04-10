@@ -7,7 +7,12 @@
   </div>
 
   <div class="flex justify-between">
-    <a-pagination :total="libraryQuery.total"></a-pagination>
+    <a-pagination
+      :total="libraryQuery.total"
+      :current="libraryQuery.pageNum"
+      :page-size="libraryQuery.pageSize"
+      @change="change"
+    ></a-pagination>
     <a-card :bordered="false">
       <a-button type="primary" :disabled="selectedLibrary.length === 0" @click="emit('change')">
         确定
@@ -18,9 +23,15 @@
 
 <script setup lang="ts">
 import { selectedLibrary } from "../card/data";
+import { listLibrary } from "../data/curd";
 import { libraryQuery } from "../data/table";
 
 const emit = defineEmits(["update:visible", "change"]);
+
+const change = (current: number) => {
+  libraryQuery.value.pageNum = current;
+  listLibrary();
+};
 </script>
 
 <style lang="scss" scoped>
