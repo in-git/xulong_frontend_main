@@ -81,8 +81,8 @@ import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
+import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "../data/data";
 import columns from "./columns";
-import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "./data";
 import TableHead from "./head/ResourceHead.vue";
 
 onMounted(async () => {
@@ -153,3 +153,4 @@ const pageSizeChange = (size: number) => {
   cursor: pointer;
 }
 </style>
+../data/data

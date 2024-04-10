@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { productDraw } from "./data";
+import { productDraw } from "../data/form";
 </script>
 
 <style lang="scss" scoped></style>

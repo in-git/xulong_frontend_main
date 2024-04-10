@@ -5,7 +5,7 @@
         <IconApps />
       </a-breadcrumb-item>
       <a-breadcrumb-item>Home</a-breadcrumb-item>
-      <a-breadcrumb-item>Library</a-breadcrumb-item>
+      <a-breadcrumb-item>商品素材</a-breadcrumb-item>
     </a-breadcrumb>
 
     <ResourceTable />

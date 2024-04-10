@@ -35,5 +35,6 @@ export const goodsForm = ref<Goods>({
   grade: "",
   mode: "",
   origin: "",
-  disable: false
+  disable: false,
+  goodsVideo: ""
 });

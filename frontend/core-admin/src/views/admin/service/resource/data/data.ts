@@ -2,7 +2,7 @@ import { getGoods, listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref } from "vue";
-import { goodsForm, productDraw } from "../form/data";
+import { goodsForm, productDraw } from "./form";
 
 interface GoodsData {
   data: Goods[];
@@ -26,6 +26,7 @@ export const goodsQuery = ref<IQueryParams>({
   isAsc: "desc"
 });
 export const goodsKeys = ref<string[]>([]);
+
 export const loadGoods = async () => {
   loading.value = true;
   const data = await listGoods(goodsQuery.value);
