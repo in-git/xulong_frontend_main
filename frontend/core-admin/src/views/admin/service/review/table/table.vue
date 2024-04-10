@@ -39,6 +39,9 @@
             </template>
           </a-dropdown-button>
         </template>
+        <template #uri="{ record }">
+          <img :src="record.uri" height="80" alt="" />
+        </template>
         <template #status="{ record }">
           <a-badge :color="getStatus(record.status).color"></a-badge>
           {{ getStatus(record.status).title }}
@@ -56,7 +59,7 @@ import { allow, delLibrary, getLibraryList } from "../data/curd";
 import TableHead from "./table-head/TableHead.vue";
 
 import { reviewData, reviewKeys, reviewQuery } from "../data/data";
-import { statusList } from "../data/options";
+import { reviewStatusList } from "../data/options";
 import { reasonForm, showRejectModal } from "./reject-form/data";
 
 onMounted(() => {
@@ -67,7 +70,7 @@ const reject = (id: string) => {
   showRejectModal.value = true;
 };
 const getStatus = (status: string) => {
-  return statusList[Number(status)];
+  return reviewStatusList[Number(status)];
 };
 </script>
 

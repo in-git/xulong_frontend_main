@@ -12,7 +12,7 @@ export const getLibraryList = async () => {
   reviewData.value.loading = false;
 };
 
-export const delLibrary = async (id?: number) => {
+export const delLibrary = async (id?: string) => {
   const ids = id ? [id] : reviewKeys.value;
   const data = await deleteLibrary(ids);
   Message.success(data.msg);

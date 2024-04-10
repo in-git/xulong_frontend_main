@@ -7,8 +7,7 @@ export default [
   },
   {
     title: "URI",
-    dataIndex: "uri",
-    slotName: "image"
+    dataIndex: "uri"
   },
   {
     title: "文件大小",

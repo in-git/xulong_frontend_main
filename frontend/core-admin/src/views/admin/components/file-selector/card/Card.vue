@@ -20,7 +20,7 @@
           @click="selectItem(item)"
         >
           <a-card
-            :class="{ active: selectedLibrary.includes(item) }"
+            :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
             :body-style="{ padding: '8px' }"
           >
             <template #cover>
@@ -39,10 +39,12 @@
             <a-card-meta>
               <template #title>
                 <div class="flex align-center">
-                  <a-badge color="green" dot> </a-badge>
-                  <span class="mx-14">
-                    {{ item.name }}
-                  </span>
+                  <span class="mr-14"> {{ item.name }} </span>
+                  <a-badge :color="reviewStatusList[item.status].color" dot>
+                    <span class="text-12 text-10 text-999">{{
+                      reviewStatusList[item.status].title
+                    }}</span>
+                  </a-badge>
                 </div>
               </template>
               <template #description>
@@ -59,6 +61,8 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
+import { reviewStatusList } from "@/views/admin/service/review/data/options";
+import { Message } from "@arco-design/web-vue";
 import { onMounted } from "vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
@@ -69,6 +73,10 @@ const props = defineProps<{
   type: "0" | "1" | string;
 }>();
 const selectItem = (item: Library) => {
+  if (item.status !== "0") {
+    Message.warning("审核中");
+    return;
+  }
   if (props.limit <= selectedLibrary.value.length) {
     selectedLibrary.value.shift();
   }
@@ -107,5 +115,7 @@ onMounted(async () => {
 }
 .active {
   border: 1px solid var(--primary);
+}
+.disabled {
 }
 </style>

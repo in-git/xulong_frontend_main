@@ -2,7 +2,7 @@ import { deleteLibrary, getLibrary, libraryList } from "@/api/service/library/li
 import { librarySizeList } from "@/api/service/library/size";
 import { LibrarySize } from "@/api/service/library/types";
 import { resp } from "@/utils/form";
-import { libraryForm, showLibraryForm } from "./form";
+import { libraryForm, resetLibraryForm, showLibraryForm } from "./form";
 import { libraryQuery, librarySizeData, libraryTable } from "./table";
 
 export const listLibrary = async () => {
@@ -22,6 +22,7 @@ export const listLibrarySize = async () => {
   });
 };
 export const createLibrary = () => {
+  resetLibraryForm();
   showLibraryForm.value = true;
 };
 export const editLibrary = async (id: string) => {

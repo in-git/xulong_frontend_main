@@ -5,11 +5,10 @@
       table-layout-fixed
       :data="goodsData.data"
       :loading="loading"
-      :columns="goodsColumns"
+      :columns="formatColumns(columns)"
       :bordered="false"
       size="medium"
       :scroll="{ y: '760px' }"
-      page-position="bottom"
       row-key="goodsId"
       :pagination="{
         pageSize: goodsQuery.pageSize,
@@ -43,7 +42,7 @@
       </template>
 
       <template #goodsPhoto="{ record }">
-        <div class="flex justify-center">
+        <div class="flex justify-center align-center gc-10">
           <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
           <div class="create-button" @click="setImage">
             <icon-plus />
@@ -70,6 +69,7 @@
 <script setup lang="ts">
 import { delGoods, updateGoods } from "@/api/service/goods/goods";
 import { Library } from "@/api/service/library/types";
+import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
@@ -114,13 +114,6 @@ const del = async (id: string) => {
   Message.success(msg);
 };
 
-const goodsColumns = columns.map((e) => {
-  e.ellipsis = true;
-  e.slotName = e.dataIndex;
-  e.align = "center";
-  return e;
-});
-
 const pageChange = (index: number) => {
   goodsQuery.value.pageNum = index;
   loadGoods();
@@ -138,7 +131,7 @@ const pageSizeChange = (size: number) => {
   align-items: center;
   border: 1px dashed #ddd;
   justify-content: center;
-  height: 80px;
+  height: 60px;
   width: 60px;
 }
 </style>

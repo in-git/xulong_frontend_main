@@ -15,4 +15,4 @@ export const reviewQuery = ref<IQueryParams>({
   name: "",
   scope: "3"
 });
-export const reviewKeys = ref<number[]>([]);
+export const reviewKeys = ref<string[]>([]);

@@ -1,15 +1,18 @@
 // eslint-disable-next-line import/prefer-default-export
-export const statusList = [
+export const reviewStatusList = [
   {
     title: "生效中",
-    color: "green"
+    color: "green",
+    status: "0"
   },
   {
     title: "审核中",
-    color: "orange "
+    color: "orange ",
+    status: "1"
   },
   {
     title: "驳回",
-    color: "red"
+    color: "red",
+    status: "2"
   }
 ];

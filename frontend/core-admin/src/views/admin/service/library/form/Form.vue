@@ -15,8 +15,11 @@
         ></a-upload>
         <!-- <input v-model="libraryForm.uri" /> -->
       </a-form-item>
-      <a-form-item label="图片名" required field="name">
+      <a-form-item label="文件名" required field="name">
         <a-input v-model="libraryForm.name"></a-input>
+      </a-form-item>
+      <a-form-item label="是否共享" required field="name">
+        <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
       </a-form-item>
       <a-form-item label="尺寸ID" field="sizeId">
         <a-select v-model="libraryForm.sizeId" :options="librarySizeData"></a-select>
@@ -34,6 +37,7 @@
 <script setup lang="ts">
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
+import { isList } from "@/data/system/selection";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { libraryForm, showLibraryForm } from "../data/form";
