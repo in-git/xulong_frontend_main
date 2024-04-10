@@ -332,6 +332,14 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     attribute.setImg((String) photo);
                     break;
+                case "d-video":
+                    Object video = obj.get("goodsVideo");
+                    if (video == null) {
+                        continue;
+                    }
+                    String videoURI = ((String) video).startsWith("/") ? VanvConfig.getHttpPre() + video : (String) video;
+                    attribute.setImg(videoURI);
+                    break;
                 default:
                     String text = attribute.getText();
                     if (StrUtils.isFloat(value)) {
@@ -580,7 +588,7 @@ public class ModuleServiceImpl implements IModuleService {
                 attributeLists.addAll(dynamic);
 
                 try {
-                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor());
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), mode);
                     if (mode) {
                         mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> log.debug("{} => {}", integer, rgbPixels));
                     } else {
@@ -903,7 +911,7 @@ public class ModuleServiceImpl implements IModuleService {
                     rAttr(dynamic, obj, false);
                     attributeLists.addAll(dynamic);
                     try {
-                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor());
+                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), mode);
                         // 纵轴偏移
                         if ((offsetX + cache.getWidth()) > width) {
                             offsetX = 0;

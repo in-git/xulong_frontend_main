@@ -86,9 +86,10 @@ public final class ImageDrawUtils {
      * @param attributes  待绘制的元素
      * @param maxSize     最大允许的尺寸
      * @param deviceColor 颜色
+     * @param mode        绘制模式
      * @return 绘制后的数据字节
      */
-    public static List<EptTemplateBytes> drawElements(List<EptAttribute> attributes, int maxSize, String deviceColor) throws WriterException {
+    public static List<EptTemplateBytes> drawElements(List<EptAttribute> attributes, int maxSize, String deviceColor, boolean mode) throws WriterException {
         List<EptTemplateBytes> eptTemplateBytes = new ArrayList<>();
         for (EptAttribute attribute : attributes) {
             // 支持绘制的图形
@@ -122,7 +123,7 @@ public final class ImageDrawUtils {
                 continue;
             }
             // 根据视频大小绘制一张黑底白字图
-            if ("video".equalsIgnoreCase(type)) {
+            if ("video".equalsIgnoreCase(type) || "d-video".equalsIgnoreCase(type)) {
                 attribute.setText("VIDEO");
                 attribute.setBgColor("black");
                 attribute.setTextColor("white");
@@ -152,7 +153,7 @@ public final class ImageDrawUtils {
                     // 缩放
                     image = ImageUtils.imageScale(image, attribute.getWidth(), attribute.getHeight());
                     // 静态图保持原图
-                    if (!attribute.isKeep() && "image".equalsIgnoreCase(type)) {
+                    if (!mode || !attribute.isKeep() && "image".equalsIgnoreCase(type)) {
                         eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
                         log.info("耗时:{}ms w:{} h:{}", System.currentTimeMillis() - t1, image.getWidth(), image.getHeight());
                     } else {

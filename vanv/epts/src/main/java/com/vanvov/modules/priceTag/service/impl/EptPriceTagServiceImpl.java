@@ -910,7 +910,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (baseMapper.update(uWrapper) > 0) {
             // 当前价签版本与上报版本不一致
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTemplateId, EptPriceTag::getImgSrc, EptPriceTag::getNLast).eq(EptPriceTag::getTagCode, id);
+            wrapper.select(EptPriceTag::getTemplateId, EptPriceTag::getImgSrc, EptPriceTag::getNLast, EptPriceTag::getRef).eq(EptPriceTag::getTagCode, id);
             EptPriceTag object = baseMapper.selectOne(wrapper);
             // 没有查询出对应的价签
             if (object == null) {
@@ -926,7 +926,15 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             EptTemplateSubs subs = iModuleService.readCacheTemplate(object.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
             // 处理视频
             List<EptAttribute> attributes = (subs.getAttributes() == null || subs.getAttributes().isEmpty()) ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
-            EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType())).findFirst().orElse(null);
+            EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType()) || "d-video".equals(t.getType())).findFirst().orElse(null);
+            // 动态视频
+            if (attr != null && "d-video".equals(attr.getType())) {
+                Object[] values = object.getRef().toJavaList(JSONObject.class).stream().map(t -> t.getLong("value")).toArray(Long[]::new);
+                LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
+                tWrapper.select(EptGoods::getGoodsVideo).isNotNull(EptGoods::getGoodsVideo).eq(values.length == 1, EptGoods::getGoodsId, values[0]).in(values.length > 1, EptGoods::getGoodsId, values);
+                String string = iEptGoodsService.list(tWrapper).stream().map(EptGoods::getGoodsVideo).collect(Collectors.joining("#"));
+                attr.setImg(string);
+            }
             //图片数据
             JSONObject picture = new JSONObject();
             // 背景图高度
