@@ -1,15 +1,13 @@
 <template>
   <div v-show="visible" v-if="visible" class="file-selector flex flex-col">
     <HeadVue @change="onChange" @update:visible="emit('update:visible', false)"></HeadVue>
-    <CardVue :limit="limit"></CardVue>
+    <CardVue :limit="limit" :type="type"></CardVue>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
 import CardVue from "./card/Card.vue";
 import { selectedLibrary } from "./card/data";
-import { libraryQuery } from "./data/table";
 import HeadVue from "./head/Head.vue";
 
 const emit = defineEmits(["update:visible", "change"]);
@@ -28,9 +26,6 @@ const onChange = () => {
   emit("change", selectedLibrary.value);
   emit("update:visible", false);
 };
-onMounted(() => {
-  libraryQuery.value.type = props.type;
-});
 </script>
 
 <style lang="scss" scoped>

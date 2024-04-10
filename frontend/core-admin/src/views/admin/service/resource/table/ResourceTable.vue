@@ -31,6 +31,7 @@
           <icon-plus />
         </a-button>
       </template>
+
       <template #goodsPhoto="{ record }">
         <div @click="photoVisible = true">
           <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
@@ -39,6 +40,7 @@
           </a-button>
         </div>
       </template>
+
       <template #optional="{ record }">
         <a-button>同步商品素材</a-button>
         <a-button type="text" @click="editProduct(record.goodsId)">编辑</a-button>

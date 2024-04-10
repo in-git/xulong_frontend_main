@@ -19,16 +19,20 @@
           class="card-item"
           @click="selectItem(item)"
         >
-          <a-card :class="{ active: selectedLibrary.includes(item) }">
+          <a-card
+            :class="{ active: selectedLibrary.includes(item) }"
+            :body-style="{ padding: '8px' }"
+          >
             <template #cover>
               <div class="text-center p-8 media">
                 <a-image
                   v-if="item.type === '0'"
-                  height="120"
+                  height="80"
                   width="120"
                   fit="contain"
                   :src="item.uri"
-                />
+                >
+                </a-image>
                 <video v-else-if="1" controls :src="item.uri" height="120"></video>
               </div>
             </template>
@@ -55,14 +59,16 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
-import { libraryTable } from "../data/table";
+import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
 
 const props = defineProps<{
   limit: number;
+  type: "0" | "1";
 }>();
+const preview = ref(false);
 const selectItem = (item: Library) => {
   if (props.limit <= selectedLibrary.value.length) {
     selectedLibrary.value.shift();
@@ -71,6 +77,7 @@ const selectItem = (item: Library) => {
 };
 
 onMounted(async () => {
+  libraryQuery.value.type = props.type;
   await listLibrary();
   await listLibrarySize();
 });
@@ -88,6 +95,10 @@ onMounted(async () => {
 .media {
   height: 120px;
   overflow: hidden;
+  border-bottom: 1px solid #ddd;
+  &:hover {
+    background: #f8f8f8;
+  }
   img,
   video {
     height: 100%;
