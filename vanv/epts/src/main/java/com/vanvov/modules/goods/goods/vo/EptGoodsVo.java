@@ -276,7 +276,7 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @I18n("poi.head.refreshTimes")
     private Long refreshTimes;
     /**
-     * 商品图片(多张用分号隔开)
+     * 商品图片
      */
 
     @Manifest(21)
@@ -285,6 +285,16 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     @I18n("poi.head.goods.photo")
     @ColumnWidth(80)
     private String goodsPhoto;
+
+    /**
+     * 商品视频
+     */
+    @Manifest(24)
+    @ResourceURL
+    @ExcelProperty
+    @I18n("poi.head.goods.video")
+    @ColumnWidth(80)
+    private String goodsVideo;
 
     /**
      * 商品类别

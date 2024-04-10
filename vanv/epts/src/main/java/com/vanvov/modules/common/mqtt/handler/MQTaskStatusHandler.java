@@ -32,6 +32,7 @@ import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author HuangYongLang
@@ -95,13 +96,6 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 // 闪灯任务
                 String key3 = RedisKey.GROUP_SEND_LIGHT + num;
 
-                // 非在册名单任务转移
-                String NO_ENROLL_QUEUE = RedisKey.GROUP_NOT_ENROLL_QUEUE + num;
-                Long qCount = redisCacheService.countList(NO_ENROLL_QUEUE);
-                if (qCount > 0) {
-                    Object[] objects = redisCacheService.lPop(NO_ENROLL_QUEUE, qCount.intValue()).toArray(Object[]::new);
-                    redisCacheService.rPushAll(key1, objects);
-                }
                 String NOT_ENROLL_UPGRADE = RedisKey.GROUP_NOT_ENROLL_UPGRADE + num;
                 Long uCount = redisCacheService.countList(NOT_ENROLL_UPGRADE);
                 if (uCount > 0) {
@@ -130,6 +124,8 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
         // 白名单
         String ENROLL_RECV = RedisKey.GROUP_STATION_WHITE_ENROLL_RECV + object.getStationNum();
+        // 标记基站在线
+        redisCacheService.setObjectCache(RedisKey.GROUP_STATION_STATE + object.getStationNum(), OnlineStatus.ON_LINE.getValue(), 30, TimeUnit.MINUTES);
 
         Long deptId = station.getDeptId();
         // 更新基站状态
@@ -175,6 +171,8 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 BelongStation belongStation = belongStationSets.stream()
                                         // 过滤出未下发过的基站
                                         .filter(t1 -> !redisCacheService.hashObject(EACH_IN + t1.getNum()))
+                                        // 在线的基站
+                                        .filter(t1 -> "0".equals(redisCacheService.getObjectCache(RedisKey.GROUP_STATION_STATE + t1.getNum())))
                                         // 根据信号重新排序
                                         .peek(t1 -> {
                                             // 信号值
@@ -206,10 +204,10 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     } else {
                         log.warn("{} NOT FOUND QUEUE IN DATABASE. {}", t.getTagCode(), t);
                     }
+                    redisCacheService.deleteObject(str);
                 } else {
                     log.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);
                 }
-                redisCacheService.deleteObject(str);
             });
             return;
         }

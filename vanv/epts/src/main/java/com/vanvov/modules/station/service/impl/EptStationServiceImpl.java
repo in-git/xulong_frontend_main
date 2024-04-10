@@ -10,7 +10,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
-import com.vanvov.common.core.redis.RedisCache;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -18,8 +17,10 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.BelongStation;
 import com.vanvov.modules.common.mqtt.domain.MQStationInfo;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -42,6 +43,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -59,7 +61,7 @@ import java.util.stream.Collectors;
 public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStation> implements IEptStationService {
     private final TokenService tokenService;
 
-    private final RedisCache redisCache;
+    private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
 
@@ -96,7 +98,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
 
     @Override
     public List<MQStationInfo> listNews() {
-        Map<String, MQStationInfo> map = redisCache.getCacheMap(RedisKey.JSON_STATION_NEWS);
+        Map<String, MQStationInfo> map = redisCacheService.getHashAll(RedisKey.JSON_STATION_NEWS);
         if (map == null || map.isEmpty()) return new ArrayList<>();
         return new ArrayList<>(map.values());
     }
@@ -117,6 +119,8 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
 
             func.accept(update(wrapper));
         }
+        // 标记基站状态
+        redisCacheService.setObjectCache(RedisKey.GROUP_STATION_STATE + num, status.getValue(), 30, TimeUnit.MINUTES);
         keys.remove(num);
     }
 
@@ -208,12 +212,12 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             // 门店ID
             station.setDeptId(0L);
             // 清除Redis缓存
-            Object value = redisCache.getCacheMapValue(RedisKey.JSON_STATION_NEWS, string);
+            Object value = redisCacheService.getHash(RedisKey.JSON_STATION_NEWS, string);
             if (value != null) {
                 station.setMac(((MQStationInfo) value).getVersion());
                 station.setStationIp(((MQStationInfo) value).getStationIp());
                 station.setFwVersion(((MQStationInfo) value).getVersion());
-                redisCache.deleteMapField(RedisKey.JSON_STATION_NEWS, string);
+                redisCacheService.deleteHash(RedisKey.JSON_STATION_NEWS, string);
             }
             stationList.add(station);
         }
@@ -277,8 +281,12 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         // 转移列表
         Map<Long, List<Long>> shift = new HashMap<>();
 
+        // 源门店
+        Set<Long> source = new HashSet<>();
+
         int index = 2, unAuths = 0, unknown = 0;
         List<JSONObject> objects = new ArrayList<>();
+
         for (DomainShift t : maps) {
             JSONObject object = new JSONObject();
             object.put("index", index++);
@@ -323,18 +331,27 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
                 objects.add(object);
                 continue;
             }
+
             // 当前基站所在门店ID
             Long id = parents.get(t.getStoreNo());
             List<Long> groups = shift.containsKey(id) ? shift.get(id) : new ArrayList<>();
 
             groups.add(tMap.get(t.getTagCode()));
             shift.put(id, groups);
+
+            source.add(parents.get(string));
         }
 
         int sum = 0;
         // 执行迁移操作
         for (Map.Entry<Long, List<Long>> entry : shift.entrySet()) {
             sum += refModify(entry.getKey(), entry.getValue().toArray(Long[]::new));
+            // 重置基站组网缓存
+            belongNetworkCache(entry.getKey());
+        }
+        // 重置基站组网缓存
+        for (Long id : source) {
+            belongNetworkCache(id);
         }
 
         JSONObject jo = new JSONObject();
@@ -380,7 +397,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             info.setVersion(t.getFwVersion());
             info.setTime(new Date());
             return info;
-        }).forEach(t -> redisCache.setCacheMapValue(RedisKey.JSON_STATION_NEWS, t.getStationNum(), t));
+        }).forEach(t -> redisCacheService.addHash(RedisKey.JSON_STATION_NEWS, t.getStationNum(), t));
 
         // 离线的重新通知基站重新上报
         final long sec = LocalDateTime.now().plusMinutes(3).toEpochSecond(ZoneOffset.of("+8"));
@@ -390,7 +407,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             map.put("sec", sec);
             map.put("times", 0L);
             // 已删除列表中
-            redisCache.setCacheMapValue(RedisKey.JSON_STATION_DELETE, t.getStationNum(), map);
+            redisCacheService.addHash(RedisKey.JSON_STATION_DELETE, t.getStationNum(), map);
             GwApi object = new GwApi();
             object.setStationNum(t.getStationNum());
             // 未入网状态
@@ -457,6 +474,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
                 }
             }
         }
+        belongNetworkCache(deptId);
     }
 
     @Override
@@ -475,4 +493,21 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         return StrUtils.version2integer(gw) >= StrUtils.version2integer("1.3.0");
     }
 
+    @Override
+    public void belongNetworkCache(Long deptId) {
+        LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).eq(EptStation::getDeptId, deptId);
+        List<EptStation> stationList = baseMapper.selectList(wrapper);
+
+        stationList.forEach(name -> {
+            // 同一组网基站顺序
+            String belongs = RedisKey.GROUP_STATION_BELONG + name;
+            redisCacheService.deleteObject(belongs);
+            Set<String> strings = stationList.stream().filter(t -> !name.equals(t)).sorted(Comparator.comparing(EptStation::getBelongSn)).map(EptStation::getStationNum).collect(Collectors.toSet());
+            short index = 1;
+            for (String s : strings) {
+                redisCacheService.addHashSet(belongs, new BelongStation(s, index++));
+            }
+        });
+    }
 }

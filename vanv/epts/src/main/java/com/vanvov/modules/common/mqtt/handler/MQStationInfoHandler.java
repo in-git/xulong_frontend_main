@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @description: 处理基站上报
@@ -59,6 +60,8 @@ public class MQStationInfoHandler implements MqttMessageHandler {
                 .eq(EptStation::getStationNum, object.getStationNum());
 
         stationService.update(updateWrapper);
+        // 标记基站在线
+        redisCache.setCacheObject(RedisKey.GROUP_STATION_STATE + object.getStationNum(), OnlineStatus.ON_LINE.getValue(), 30, TimeUnit.MINUTES);
         // 从离线列表中移除
         redisCache.deleteMapField(RedisKey.JSON_STATION_OFFLINE, object.getStationNum());
     }

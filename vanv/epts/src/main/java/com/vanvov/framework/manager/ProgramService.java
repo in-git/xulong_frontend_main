@@ -76,6 +76,8 @@ public class ProgramService implements CommandLineRunner {
         redisCache.dropKeys(RedisKey.GROUP_THREAD_ALIVE + "*");
         // 清除组网
         redisCache.dropKeys(RedisKey.GROUP_STATION_BELONG + "*");
+        // 清除基站在线状态
+        redisCache.dropKeys(RedisKey.GROUP_STATION_STATE + "*");
         shutdownAsyncManager();
     }
 

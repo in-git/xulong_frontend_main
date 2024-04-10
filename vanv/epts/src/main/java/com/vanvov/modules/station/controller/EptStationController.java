@@ -163,6 +163,8 @@ public class EptStationController {
         }
         // 组网分配
         iEptStationService.belongNetwork(vo.getDeptId());
+        // 重置组网
+        iEptStationService.belongNetworkCache(vo.getDeptId());
         return target;
     }
 
@@ -196,6 +198,10 @@ public class EptStationController {
         if (!iEptStationService.removeByIds(Arrays.asList(stationIds))) {
             throw new CustomI18nException();
         }
+        // 移除组网
+        list.stream().map(t -> RedisKey.GROUP_STATION_BELONG + t.getStationNum()).forEach(redisCache::deleteObject);
+        // 重置组网
+        list.stream().map(EptStation::getDeptId).distinct().forEach(iEptStationService::belongNetworkCache);
         // 解绑基站
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getStationId, stationIds);
         iEptStationService.removed(list);

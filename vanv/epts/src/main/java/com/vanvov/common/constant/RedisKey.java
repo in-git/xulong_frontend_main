@@ -107,6 +107,11 @@ public class RedisKey {
     public static final String GROUP_STATION_BELONG = PREFIX + "GROUP_STATION_BELONG:";
 
     /**
+     * 基站状态
+     */
+    public static final String GROUP_STATION_STATE = PREFIX + "GROUP_STATION_STATE:";
+
+    /**
      * 临时名单
      */
     public static final String GROUP_STATION_WHITE_ACROSS = PREFIX + "GROUP_STATION_WHITE_ACROSS:";
@@ -120,11 +125,6 @@ public class RedisKey {
      * 已收名单
      */
     public static final String GROUP_STATION_WHITE_ENROLL_RECV = PREFIX + "GROUP_STATION_WHITE_ENROLL_RECV:";
-
-    /**
-     * 非在册名单推图任务
-     */
-    public static final String GROUP_NOT_ENROLL_QUEUE = PREFIX + "GROUP_NOT_ENROLL_QUEUE:";
 
     /**
      * 非在册名单升级任务
@@ -142,12 +142,7 @@ public class RedisKey {
     public static final String EACH_SIGNAL_FROM_STATION = PREFIX + "EACH_SIGNAL_FROM_STATION:";
 
     /**
-     * 已使用基站值
-     */
-    public static final String EACH_STATION_IN_PRICE_TAG = PREFIX + "EACH_STATION_IN_PRICE_TAG:";
-
-    /**
      * 已使用基站
      */
-    public static final String EACH_STATION_IN_STATION = PREFIX + "EACH_STATION_IN_STATION:";
+    public static final String EACH_STATION_IN_PRICE_TAG = PREFIX + "EACH_STATION_IN_PRICE_TAG:";
 }

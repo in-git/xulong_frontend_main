@@ -93,4 +93,10 @@ public interface IEptStationService extends ICommonService<EptStation, EptStatio
      */
     boolean isNewProto(String num);
 
+    /**
+     * 组网缓存
+     *
+     * @param deptId 门店ID
+     */
+    void belongNetworkCache(Long deptId);
 }

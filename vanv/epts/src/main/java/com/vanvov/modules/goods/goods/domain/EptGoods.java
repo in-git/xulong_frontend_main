@@ -144,10 +144,16 @@ public class EptGoods implements Serializable {
     private Long refreshTimes;
 
     /**
-     * 商品图片(多张用分号隔开)
+     * 商品图片
      */
     @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String goodsPhoto;
+
+    /**
+     * 商品视频
+     */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
+    private String goodsVideo;
 
     /**
      * 商品类别

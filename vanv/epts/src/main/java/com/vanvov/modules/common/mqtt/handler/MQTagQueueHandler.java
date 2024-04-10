@@ -62,11 +62,14 @@ public class MQTagQueueHandler implements MqttMessageHandler {
             return;
         }
 
-        if (!redisCacheService.hashObject(RedisKey.PRICE_TAG_REF_QUEUE_ID + queueId)) {
+        String REF_KEY = RedisKey.PRICE_TAG_REF_QUEUE_ID + queueId;
+        if (!redisCacheService.hashObject(REF_KEY)) {
             logger.error("RECEIVED: QUEUE_ID NOT HASH OBJECT. {}", jo);
             return;
         }
         // 设置更新中状态
         queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, queueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
+        // 删除队列映射价签
+        redisCacheService.deleteObject(REF_KEY);
     }
 }

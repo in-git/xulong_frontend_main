@@ -72,6 +72,8 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
         // 更新基站信号范围内价签个数与基站的状态
         long range = object.getTags().stream().map(MQPriceTagInfo.TagInfo::getTagCode).distinct().count();
         stationService.lambdaUpdate().set(EptStation::getRangeTag, range).set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationId, id).update();
+        // 标记基站在线
+        redisCacheService.setObjectCache(RedisKey.GROUP_STATION_STATE + object.getStationNum(), OnlineStatus.ON_LINE.getValue(), 30, TimeUnit.MINUTES);
         // 新协议转换
         List<JSONObject> tags = jo.getObject("tags", new TypeReference<>() {
         });
@@ -134,6 +136,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                             priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getLastUpdateTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                         }
                     }
+                    redisCacheService.deleteObject(str);
                 }
             }
             // 与tagCode匹配的价签

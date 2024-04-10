@@ -321,6 +321,6 @@ public class RedisCacheService {
         if (Boolean.FALSE.equals(redisTemplate.hasKey(key))) {
             return new ArrayList<>();
         }
-        return redisTemplate.opsForList().range(key, 0, -1);
+        return redisTemplate.opsForList().leftPop(key, countList(key));
     }
 }
