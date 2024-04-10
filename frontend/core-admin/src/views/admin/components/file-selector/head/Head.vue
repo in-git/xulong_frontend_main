@@ -6,25 +6,32 @@
     </div>
   </div>
 
-  <div class="flex justify-between">
-    <a-pagination
-      :total="libraryQuery.total"
-      :current="libraryQuery.pageNum"
-      :page-size="libraryQuery.pageSize"
-      @change="change"
-    ></a-pagination>
-    <a-card :bordered="false">
-      <a-button type="primary" :disabled="selectedLibrary.length === 0" @click="emit('change')">
-        确定
-      </a-button>
-    </a-card>
+  <div class="flex justify-between py-8 px-14">
+    <div class="flex">
+      <a-select
+        v-model="libraryQuery.sizeId"
+        style="width: 180px"
+        :options="librarySizeData"
+        @change="listLibrary"
+      >
+      </a-select>
+      <a-pagination
+        :total="libraryQuery.total"
+        :current="libraryQuery.pageNum"
+        :page-size="libraryQuery.pageSize"
+        @change="change"
+      ></a-pagination>
+    </div>
+    <a-button type="primary" :disabled="selectedLibrary.length === 0" @click="emit('change')">
+      确定
+    </a-button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { selectedLibrary } from "../card/data";
 import { listLibrary } from "../data/curd";
-import { libraryQuery } from "../data/table";
+import { libraryQuery, librarySizeData } from "../data/table";
 
 const emit = defineEmits(["update:visible", "change"]);
 

@@ -1,66 +1,74 @@
 <template>
-  <div class="resource-table px-8">
-    <a-table
-      v-model:selectedKeys="goodsData.selectedKeys"
-      table-layout-fixed
-      :data="goodsData.data"
-      :loading="loading"
-      :columns="formatColumns(columns)"
+  <div class="table-container">
+    <a-card
       :bordered="false"
-      size="medium"
-      :scroll="{ y: '760px' }"
-      row-key="goodsId"
-      :pagination="{
-        pageSize: goodsQuery.pageSize,
-        total: goodsQuery.total,
-        current: goodsQuery.pageNum,
-        showJumper: true,
-        showPageSize: true,
-        showTotal: true
-      }"
-      :row-selection="{
-        selectedRowKeys: goodsKeys
-      }"
-      @cell-click="cellClick"
-      @page-change="pageChange"
-      @page-size-change="pageSizeChange"
+      :body-style="{ padding: '0 12px' }"
+      :header-style="{ padding: '0 12px' }"
     >
-      <template #video="{ record }">
-        <div class="flex gc-12 justify-center h-100 align-center">
-          <video
-            v-if="record.goodsVideo"
-            width="90"
-            class="flex-1"
-            height="120"
-            controls
-            :src="record.goodsVideo"
-          ></video>
-          <div class="create-button" @click="setVideo">
-            <icon-plus />
+      <template #title> 查询表格 </template>
+      <TableHead />
+      <a-table
+        v-model:selectedKeys="goodsData.selectedKeys"
+        table-layout-fixed
+        :data="goodsData.data"
+        :loading="loading"
+        :columns="formatColumns(columns)"
+        :bordered="false"
+        size="medium"
+        :scroll="{ y: '760px' }"
+        row-key="goodsId"
+        :pagination="{
+          pageSize: goodsQuery.pageSize,
+          total: goodsQuery.total,
+          current: goodsQuery.pageNum,
+          showJumper: true,
+          showPageSize: true,
+          showTotal: true
+        }"
+        :row-selection="{
+          selectedRowKeys: goodsKeys
+        }"
+        @cell-click="cellClick"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
+        <template #video="{ record }">
+          <div class="flex gc-12 justify-center h-100 align-center">
+            <video
+              v-if="record.goodsVideo"
+              width="90"
+              class="flex-1"
+              height="120"
+              controls
+              :src="record.goodsVideo"
+            ></video>
+            <div class="create-button" @click="setVideo">
+              <icon-plus />
+            </div>
           </div>
-        </div>
-      </template>
+        </template>
 
-      <template #goodsPhoto="{ record }">
-        <div class="flex justify-center align-center gc-10">
-          <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
-          <div class="create-button" @click="setImage">
-            <icon-plus />
+        <template #goodsPhoto="{ record }">
+          <div class="flex justify-center align-center gc-10">
+            <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
+            <div class="create-button" @click="setImage">
+              <icon-plus />
+            </div>
           </div>
-        </div>
-      </template>
+        </template>
 
-      <template #optional="{ record }">
-        <a-dropdown-button>
-          <a-button>同步</a-button>
-          <template #content>
-            <a-menu style="width: 120px">
-              <a-menu-item @ok="del(record.goodsId)"> 删除</a-menu-item>
-            </a-menu>
-          </template>
-        </a-dropdown-button>
-      </template>
-    </a-table>
+        <template #optional="{ record }">
+          <a-dropdown-button>
+            <a-button>同步</a-button>
+            <template #content>
+              <a-menu style="width: 120px">
+                <a-menu-item @ok="del(record.goodsId)"> 删除</a-menu-item>
+              </a-menu>
+            </template>
+          </a-dropdown-button>
+        </template>
+      </a-table>
+    </a-card>
 
     <FileSelector v-model:visible="selector.show" :type="selector.type" :max="1" @change="setSrc" />
   </div>
@@ -75,6 +83,7 @@ import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import columns from "./columns";
 import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "./data";
+import TableHead from "./head/ResourceHead.vue";
 
 onMounted(async () => {
   await loadGoods();
@@ -126,6 +135,14 @@ const pageSizeChange = (size: number) => {
 </script>
 
 <style lang="scss" scoped>
+.table-container {
+  height: 100%;
+  background-color: white;
+  padding: 12px;
+  ::v-deep(.arco-card-header) {
+    border: none;
+  }
+}
 .create-button {
   display: flex;
   align-items: center;
@@ -133,5 +150,6 @@ const pageSizeChange = (size: number) => {
   justify-content: center;
   height: 60px;
   width: 60px;
+  cursor: pointer;
 }
 </style>

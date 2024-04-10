@@ -1,6 +1,13 @@
 <template>
   <div class="relative">
-    <ResourceHead />
+    <a-breadcrumb class="mb-12">
+      <a-breadcrumb-item>
+        <IconApps />
+      </a-breadcrumb-item>
+      <a-breadcrumb-item>Home</a-breadcrumb-item>
+      <a-breadcrumb-item>Library</a-breadcrumb-item>
+    </a-breadcrumb>
+
     <ResourceTable />
     <FormVue />
   </div>
@@ -8,7 +15,7 @@
 
 <script setup lang="ts">
 import FormVue from "./form/Form.vue";
-import ResourceHead from "./head/ResourceHead.vue";
+
 import ResourceTable from "./table/ResourceTable.vue";
 </script>
 

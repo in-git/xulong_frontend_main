@@ -18,7 +18,7 @@ export interface Library {
   md5: string;
   format: string;
   bytes: number;
-  oss?: string;
+  oss: "0" | "1";
   status: "0" | "1" | "2";
   deptId: string;
   sizeId: string | number;

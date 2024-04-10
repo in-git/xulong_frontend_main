@@ -16,12 +16,15 @@ const formObj: Library = {
   createBy: "",
   createTime: "",
   share: "0",
-  status: "1"
+  status: "1",
+  oss: "0"
 };
 export const libraryForm = ref<Library>({
   ...formObj
 });
 export const showLibraryForm = ref(false);
 export const resetLibraryForm = () => {
-  libraryForm.value = formObj;
+  libraryForm.value = {
+    ...formObj
+  };
 };

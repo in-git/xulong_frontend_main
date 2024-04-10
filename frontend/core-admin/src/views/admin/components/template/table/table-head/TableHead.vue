@@ -36,13 +36,13 @@
         <a-row>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="create">
+              <a-button type="primary">
                 新建
                 <template #icon>
                   <IconPlus />
                 </template>
               </a-button>
-              <a-button @click="list">刷新</a-button>
+              <a-button>刷新</a-button>
             </div>
           </a-col>
         </a-row>
@@ -53,7 +53,6 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { create, list } from "../../data/curd";
 
 const form = ref({
   value: ""
