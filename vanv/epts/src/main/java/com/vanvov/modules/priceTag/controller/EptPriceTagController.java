@@ -403,7 +403,7 @@ public class EptPriceTagController {
         if (tagCode == null || tagCode.isEmpty()) {
             throw new CustomI18nException("tag.code.empty");
         }
-        EptPriceTag[] tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(EptPriceTag::getTagCode, tagCode).oneOpt().map(t -> new EptPriceTag[]{t}).orElse(new EptPriceTag[0]);
+        EptPriceTag[] tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId, EptPriceTag::getDeptId).eq(EptPriceTag::getTagCode, tagCode).oneOpt().map(t -> new EptPriceTag[]{t}).orElse(new EptPriceTag[0]);
         if (tags.length == 0) {
             throw new CustomI18nException("data.queue.empty", tagCode);
         }
@@ -419,7 +419,7 @@ public class EptPriceTagController {
         if (ids == null || ids.length == 0) {
             throw new CustomI18nException("tag.code.empty");
         }
-        List<EptPriceTag> tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId).eq(ids.length == 1, EptPriceTag::getTagId, ids[0]).in(ids.length > 1, EptPriceTag::getTagId, Arrays.asList(ids)).list();
+        List<EptPriceTag> tags = iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagCode, EptPriceTag::getStationId, EptPriceTag::getDeptId).eq(ids.length == 1, EptPriceTag::getTagId, ids[0]).in(ids.length > 1, EptPriceTag::getTagId, Arrays.asList(ids)).list();
         if (tags.isEmpty()) {
             throw new CustomI18nException("data.queue.empty", Arrays.asList(ids));
         }

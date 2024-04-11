@@ -2,12 +2,12 @@ package com.vanvov.modules.light.domain;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.vanvov.common.enums.QueueStatus;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -44,7 +44,7 @@ public class EptQueueLight implements Serializable {
     /**
      * 闪灯次数
      */
-    private BigDecimal lightTimes;
+    private Integer lightTimes;
 
     /**
      * 下发时间
@@ -64,7 +64,7 @@ public class EptQueueLight implements Serializable {
     /**
      * 刷新状态(1指令待发送 2指令发送中 3指令已完成 4指令已超时)
      */
-    private String status;
+    private QueueStatus status;
 
     /**
      * 门店ID

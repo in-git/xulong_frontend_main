@@ -18,6 +18,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
@@ -42,6 +43,8 @@ import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.DomainShift;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.light.domain.EptQueueLight;
+import com.vanvov.modules.light.service.IEptQueueLightService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -104,6 +107,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final IEptTemplateService iEptTemplateService;
 
     private final IEptGoodsService iEptGoodsService;
+
+    private final IEptQueueLightService iEptQueueLightService;
 
     private final IModuleService iModuleService;
 
@@ -734,6 +739,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (mStation.isEmpty()) {
             throw new CustomI18nException("tag.gateway.not.found", Arrays.stream(tags).map(EptPriceTag::getTagCode).collect(Collectors.toList()));
         }
+        // 所有已发送队列
+        List<Long> queues = new ArrayList<>();
         int count = 0;
         for (EptPriceTag t : tags) {
             String num = mStation.get(t.getStationId());
@@ -751,11 +758,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 continue;
             }
 
-            // TODO 闪灯任务记录
+            EptQueueLight queueLight = new EptQueueLight();
+            queueLight.setQueueId(Long.parseLong(light.getQueueId()));
+            queueLight.setTagCode(t.getTagCode());
+            queueLight.setStationNum(num);
+            queueLight.setLightTimes(times);
+            queueLight.setSendTime(new Date());
+            queueLight.setRetryTimes(0);
+            queueLight.setStatus(QueueStatus.READY);
+            queueLight.setDeptId(t.getDeptId());
+            // 闪灯记录
+            iEptQueueLightService.save(queueLight);
+
             log.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, JSONWriter.Feature.NotWriteDefaultValue));
             if (mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
+                queues.add(queueLight.getQueueId());
                 count++;
             }
+        }
+        if (count > 0) {
+            LambdaUpdateWrapper<EptQueueLight> wrapper = new LambdaUpdateWrapper<>();
+            wrapper.set(EptQueueLight::getStatus, QueueStatus.READY).eq(queues.size() == 1, EptQueueLight::getQueueId, queues.get(0)).in(queues.size() > 1, EptQueueLight::getQueueId, queues);
+            iEptQueueLightService.update(wrapper);
         }
         return count;
     }

@@ -55,7 +55,10 @@ public class MQTagQueueHandler implements MqttMessageHandler {
                 String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
                 String tQueueId = redisCacheService.getObjectCache(str);
-                if (tQueueId == null) continue;
+                if (tQueueId == null) {
+                    logger.error("RECEIVED: NOT FOUND QUEUE_ID BY {}", str);
+                    continue;
+                }
                 // 设置更新中状态
                 queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, tQueueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
             }
