@@ -1,6 +1,5 @@
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
-import { praseStrEmpty } from "@/utils/utils";
 import { IUser } from "./types";
 
 // 查询用户列表
@@ -39,7 +38,7 @@ export function updateUser(data: Partial<IUser>) {
 // 查询用户详细
 export function getUser(userId: string) {
   return http.request({
-    url: `/system/user/${praseStrEmpty(userId)}`,
+    url: `/system/user/${userId}`,
     method: "get"
   });
 }

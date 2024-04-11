@@ -12,6 +12,13 @@
       :bordered="false"
       class="table-container mt-12"
       :columns="formatColumns(columns.columns)"
+      ,
+      :pagination="{
+        current: query.pageNum,
+        total: query.total,
+        pageSize: query.pageSize
+      }"
+      @page-change="pageChange"
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
@@ -40,12 +47,17 @@ import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
-import { keys, table } from "../data/table";
+import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 onMounted(async () => {
   await list();
 });
+
+const pageChange = (page: number) => {
+  query.value.pageNum = page;
+  list();
+};
 </script>
 
 <style lang="scss" scoped></style>

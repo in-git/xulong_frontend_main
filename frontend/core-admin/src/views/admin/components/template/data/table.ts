@@ -1,15 +1,14 @@
-import type { SystemSize } from "@/api/service/size/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const table = ref<TableConfig<SystemSize>>({
+export const table = ref<TableConfig<any>>({
   rowKey: "",
   data: [],
   loading: false
 });
 
 // 查询参数
-export const sizeQuery = ref<IQueryParams>({
+export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0
