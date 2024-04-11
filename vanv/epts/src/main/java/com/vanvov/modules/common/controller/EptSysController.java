@@ -323,9 +323,9 @@ public class EptSysController {
     public Object redirect() {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         // 是否局域网运行
-        boolean ipv4 = "false".equals(System.getProperty("ipv4", "false"));
+        boolean ipv4 = "Y".equals(System.getProperty("cloud"));
         // 获取IP
-        String domain = System.getProperty("domain", ipv4 ? AddressUtils.getHostIp() : AddressUtils.getHostIPv4());
+        String domain = ipv4 ? AddressUtils.getHostIPv4() : AddressUtils.getHostIp();
         return "http://" + domain + "/#/?token=" + tokenService.createToken(loginUser);
     }
 

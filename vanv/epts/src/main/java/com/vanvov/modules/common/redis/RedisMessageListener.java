@@ -19,7 +19,6 @@ import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
-import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -56,8 +55,6 @@ public class RedisMessageListener implements MessageListener {
     private final MqttService mqttService;
 
     private final IEptPriceTagService priceTagService;
-
-    private final IEptStationService stationService;
 
     private final IEptSendQueueService sendQueueService;
 
@@ -265,7 +262,6 @@ public class RedisMessageListener implements MessageListener {
                                 // 已用过此基站
                                 String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
                                 for (FlashLight light : lights) {
-                                    // TODO 闪灯任务记录
                                     logger.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, JSONWriter.Feature.NotWriteDefaultValue));
                                     if (!mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
                                         error++;

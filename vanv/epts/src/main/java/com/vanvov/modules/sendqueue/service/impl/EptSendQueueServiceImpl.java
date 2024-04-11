@@ -240,7 +240,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                 logger.info("[DISPLAY{} REISSUE ID] 主题：{}  内容:{}", (byte) 0 == _topic.getStatus() ? "" : " RE", _topic.sendAddr(), JSON.toJSONString(_topic));
                 //DISPLAY_END
                 // 设置状态为更新中
-                lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();
+                lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).ne(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();
 
                 String sn = topic.getTagCode() + "_" + topic.getPacketSn();
                 // 价签映射队列

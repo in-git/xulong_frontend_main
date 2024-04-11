@@ -778,7 +778,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
         if (count > 0) {
             LambdaUpdateWrapper<EptQueueLight> wrapper = new LambdaUpdateWrapper<>();
-            wrapper.set(EptQueueLight::getStatus, QueueStatus.READY).eq(queues.size() == 1, EptQueueLight::getQueueId, queues.get(0)).in(queues.size() > 1, EptQueueLight::getQueueId, queues);
+            wrapper.set(EptQueueLight::getStatus, QueueStatus.UPDATING).eq(queues.size() == 1, EptQueueLight::getQueueId, queues.get(0)).in(queues.size() > 1, EptQueueLight::getQueueId, queues);
             iEptQueueLightService.update(wrapper);
         }
         return count;

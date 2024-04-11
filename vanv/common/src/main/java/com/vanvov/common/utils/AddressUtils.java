@@ -31,13 +31,14 @@ public final class AddressUtils {
      * 获取公网IP
      */
     public static String getHostIPv4() {
-        return HttpHelper.get("https://www.taobao.com/help/getip.php", "", StandardCharsets.UTF_8, s -> {
+        return HttpHelper.get("https://api.ipify.org", "format=json", StandardCharsets.UTF_8, s -> {
             Pattern compile = Pattern.compile("[0-9.]{7,15}");
             Matcher matcher = compile.matcher(s);
-            if (!matcher.find()) {
-                throw new RuntimeException("Could not found ipv4.");
+            String ipv4 = matcher.find() ? matcher.group() : System.getProperty("domain", "");
+            if ("".equals(ipv4)) {
+                throw new RuntimeException("utils.ipv4.pub.error");
             }
-            return matcher.group();
+            return ipv4;
         });
     }
 
