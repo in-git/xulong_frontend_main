@@ -71,7 +71,13 @@
                     创建
                   </a-button>
                 </div>
-                <a-pagination show-total :total="libraryQuery.total"></a-pagination>
+                <a-pagination
+                  show-total
+                  :total="libraryQuery.total"
+                  :page-size="libraryQuery.pageSize"
+                  :current="libraryQuery.pageNum"
+                  @change="onChange"
+                ></a-pagination>
               </div>
             </a-col>
           </a-row>
@@ -85,6 +91,11 @@
 import { createLibrary, listLibrary } from "../data/curd";
 import { scopeOptions, typeOptions } from "../data/options";
 import { libraryQuery, librarySizeData } from "../data/table";
+
+const onChange = (page: number) => {
+  libraryQuery.value.pageNum = page;
+  listLibrary();
+};
 </script>
 
 <style lang="scss" scoped>

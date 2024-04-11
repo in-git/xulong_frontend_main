@@ -15,7 +15,7 @@ const formObj: Library = {
   sizeId: "",
   createBy: "",
   createTime: "",
-  share: "0",
+  share: "1",
   status: "1",
   oss: "0"
 };
