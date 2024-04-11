@@ -23,6 +23,7 @@ export const allow = async (id?: number) => {
   const ids = id ? [id] : reviewKeys.value;
   await resp(libraryThrough, ids);
   getLibraryList();
+  reviewKeys.value = [];
 };
 export const rejectLib = async (data: RejectData) => {
   await resp(reject, data);

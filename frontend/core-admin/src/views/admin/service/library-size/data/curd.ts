@@ -17,10 +17,12 @@ export const sizeEdit = async (id?: string) => {
   sizeForm.value = data.data;
   sizeShowForm.value = true;
 };
+
 export const sizeCreate = async () => {
   sizeResetForm();
   sizeShowForm.value = true;
 };
+
 export const sizeDelete = async (id?: string) => {
   const targetId = [id] || sizeKeys.value;
   await resp(deleteLibrarySize, targetId);

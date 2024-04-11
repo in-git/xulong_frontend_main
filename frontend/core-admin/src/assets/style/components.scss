@@ -29,17 +29,6 @@ hr {
   background-size: cover;
   background-repeat: no-repeat;
 }
-@media screen and (min-width: 1280px) {
-  .table-container {
-    min-width: none;
-    height: 830px !important;
-  }
-}
-@media screen and (max-width: 1280px) {
-  .table-container {
-    min-height: 760px !important;
-  }
-}
 
 .module-container {
   background: white;

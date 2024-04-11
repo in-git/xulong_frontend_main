@@ -19,14 +19,15 @@
           selectedRowKeys: reviewKeys,
           showCheckedAll: true
         }"
+        page-position="tr"
         :pagination="{
           pageSize: reviewQuery.pageSize,
           total: reviewQuery.total,
           current: reviewQuery.pageNum,
           showJumper: true,
-          showPageSize: true,
           showTotal: true
         }"
+        @page-change="pageChange"
       >
         <template #optional="{ record }">
           <a-dropdown-button size="mini" @click.stop="allow(record.resId)">
@@ -40,7 +41,8 @@
           </a-dropdown-button>
         </template>
         <template #uri="{ record }">
-          <img :src="record.uri" height="80" alt="" />
+          <img v-if="record.type === '0'" :src="record.uri" height="80" />
+          <video v-else-if="record.type === '1'" controls :src="record.uri" height="80"></video>
         </template>
         <template #status="{ record }">
           <a-badge :color="getStatus(record.status).color"></a-badge>
@@ -65,6 +67,11 @@ import { reasonForm, showRejectModal } from "./reject-form/data";
 onMounted(() => {
   getLibraryList();
 });
+
+const pageChange = (page: number) => {
+  reviewQuery.value.pageNum = page;
+  getLibraryList();
+};
 const reject = (id: string) => {
   reasonForm.value.resId = id;
   showRejectModal.value = true;

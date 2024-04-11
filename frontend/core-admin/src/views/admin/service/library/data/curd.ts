@@ -12,12 +12,14 @@ export const listLibrary = async () => {
   libraryTable.value.loading = false;
   libraryQuery.value.total = data.total;
 };
+
 export const listLibrarySize = async () => {
   const data = await librarySizeList({
     pageNum: 1,
     pageSize: 40,
     total: 0
   });
+
   librarySizeData.value = data.rows.map((e: LibrarySize) => {
     return {
       label: e.sizeDesc,
@@ -25,15 +27,18 @@ export const listLibrarySize = async () => {
     };
   });
 };
+
 export const createLibrary = () => {
   resetLibraryForm();
   showLibraryForm.value = true;
 };
+
 export const editLibrary = async (id: string) => {
   const data = await getLibrary(id);
   libraryForm.value = data.data;
   showLibraryForm.value = true;
 };
+
 export const delLibrary = async (id: string) => {
   await resp(deleteLibrary, [id]);
   listLibrary();

@@ -2,47 +2,43 @@
   <div class="table-head">
     <div class="container flex-1">
       <a-form
-        :model="{}"
+        :model="reviewQuery"
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="value1" label="Value 1" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
+            <a-form-item field="name" label="素材名称" label-col-flex="80px">
+              <a-input v-model="reviewQuery.name" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-form-item field="value2" label="Value 2" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
+            <a-form-item field="type" label="素材类型" label-col-flex="80px">
+              <a-select v-model="reviewQuery.type" allow-clear :options="typeOptions" />
             </a-form-item>
           </a-col>
-          <a-col :span="6">
-            <a-form-item field="value3" label="Value 3" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
+          <!-- <a-col :span="6">
+            <a-form-item field="type" label="素材尺寸" label-col-flex="80px">
+              <a-select v-model="reviewQuery.sizeId" allow-clear :options="typeOptions" />
             </a-form-item>
-          </a-col>
+          </a-col> -->
           <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button>刷新</a-button>
-              <a-button type="primary">查询</a-button>
-            </div>
+            <a-button type="primary" class="ml-12" @click="getLibraryList">查询</a-button>
           </a-col>
         </a-row>
       </a-form>
 
       <div class="mb-24">
-        <a-row>
+        <a-row justify="space-between">
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary">
-                新建
-                <template #icon>
-                  <IconPlus />
-                </template>
-              </a-button>
-              <a-button>刷新</a-button>
+              <a-button @click="getLibraryList">刷新</a-button>
+            </div>
+          </a-col>
+          <a-col :span="6">
+            <div class="text-right">
+              <a-button type="outline" @click="allow()">批量通过</a-button>
             </div>
           </a-col>
         </a-row>
@@ -52,11 +48,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-
-const form = ref({
-  value: ""
-});
+import { typeOptions } from "../../../library/data/options";
+import { allow, getLibraryList } from "../../data/curd";
+import { reviewQuery } from "../../data/data";
 </script>
 
 <style lang="scss" scoped>
