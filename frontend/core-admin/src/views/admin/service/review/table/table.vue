@@ -45,6 +45,7 @@
         {{ getStatus(record.status).title }}
       </template>
     </a-table>
+    <Reject></Reject>
   </div>
 </template>
 
@@ -58,6 +59,7 @@ import TableHead from "./table-head/TableHead.vue";
 import { reviewData, reviewKeys, reviewQuery } from "../data/data";
 import { reviewStatusList } from "../data/options";
 import { reasonForm, showRejectModal } from "./reject-form/data";
+import Reject from "./reject-form/Reject.vue";
 
 onMounted(() => {
   getLibraryList();
@@ -85,4 +87,3 @@ const getStatus = (status: string) => {
   }
 }
 </style>
-./reject-form/data
