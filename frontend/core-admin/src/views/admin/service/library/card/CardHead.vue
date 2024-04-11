@@ -49,12 +49,12 @@
             </a-col>
 
             <a-col :span="6">
-              <a-form-item field="value1" label="选择门店" label-col-flex="80px">
+              <a-form-item field="value1" label="共享范围" label-col-flex="80px">
                 <div class="flex justify-between w-100">
                   <a-radio-group
-                    v-model="libraryQuery.scope"
+                    v-model="libraryQuery.share"
                     :type="'button'"
-                    :options="scopeOptions"
+                    :options="shareOptions"
                     @change="listLibrary"
                   ></a-radio-group>
                   <a-button type="primary" @click="listLibrary">查询</a-button>
@@ -89,7 +89,7 @@
 
 <script setup lang="ts">
 import { createLibrary, listLibrary } from "../data/curd";
-import { scopeOptions, typeOptions } from "../data/options";
+import { shareOptions, typeOptions } from "../data/options";
 import { libraryQuery, librarySizeData } from "../data/table";
 
 const onChange = (page: number) => {

@@ -20,12 +20,17 @@
                 <a-select v-model="reviewQuery.type" allow-clear :options="typeOptions" />
               </a-form-item>
             </a-col>
-            <!-- <a-col :span="6">
-            <a-form-item field="type" label="素材尺寸" label-col-flex="80px">
-              <a-select v-model="reviewQuery.sizeId" allow-clear :options="typeOptions" />
-            </a-form-item>
-          </a-col> -->
             <a-col :span="6">
+              <a-form-item field="type" label="审核状态" label-col-flex="80px">
+                <a-select
+                  v-model="reviewQuery.status"
+                  allow-clear
+                  :options="reviewOptions"
+                  @change="getLibraryList"
+                />
+              </a-form-item>
+            </a-col>
+            <a-col :span="6" class="text-right">
               <a-button type="primary" class="ml-12" @click="getLibraryList">查询</a-button>
             </a-col>
           </a-row>
@@ -48,6 +53,7 @@
 import { typeOptions } from "../../../library/data/options";
 import { allow, getLibraryList } from "../../data/curd";
 import { reviewQuery } from "../../data/data";
+import { reviewOptions } from "../../data/options";
 </script>
 
 <style lang="scss" scoped>

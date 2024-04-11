@@ -25,10 +25,10 @@ export const typeOptions = [
     value: "5"
   }
 ];
-export const scopeOptions = [
+export const shareOptions = [
   {
     label: "所有",
-    value: "3"
+    value: "1"
   },
   {
     label: "本门店",

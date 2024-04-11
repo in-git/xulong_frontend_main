@@ -7,7 +7,8 @@ export default [
   },
   {
     title: "URI",
-    dataIndex: "uri"
+    dataIndex: "uri",
+    width: 300
   },
   {
     title: "文件大小",

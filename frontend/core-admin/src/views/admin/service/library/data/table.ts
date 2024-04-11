@@ -18,6 +18,7 @@ export const libraryQuery = ref<IQueryParams>({
   scope: "3",
   name: "",
   type: "",
+  share: "",
   orderByColumn: "res_id",
   isAsc: "desc"
 });

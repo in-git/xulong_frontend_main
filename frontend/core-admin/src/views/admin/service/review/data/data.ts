@@ -14,6 +14,7 @@ export const reviewQuery = ref<IQueryParams>({
   pageSize: 20,
   name: "",
   sizeId: "",
-  scope: "3"
+  scope: "3",
+  status: "0"
 });
 export const reviewKeys = ref<string[]>([]);
