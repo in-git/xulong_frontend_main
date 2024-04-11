@@ -1,13 +1,15 @@
 <template>
   <div class="table-head">
-    <div class="container flex-1">
+    <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
+      <template #title> 表头 </template>
+
       <a-form
         :model="{}"
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
       >
-        <a-row :gutter="12" class="border-bottom">
+        <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="value1" label="Value 1" label-col-flex="80px">
               <a-input v-model="form.value" placeholder="please enter..." />
@@ -32,27 +34,24 @@
         </a-row>
       </a-form>
 
-      <div class="my-24">
-        <a-row>
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary">
-                新建
-                <template #icon>
-                  <IconPlus />
-                </template>
-              </a-button>
-              <a-button>刷新</a-button>
-            </div>
-          </a-col>
-        </a-row>
+      <div>
+        <div class="flex gc-12">
+          <a-button type="primary" @click="showForm = true">
+            新建
+            <template #icon>
+              <IconPlus />
+            </template>
+          </a-button>
+          <a-button>刷新</a-button>
+        </div>
       </div>
-    </div>
+    </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { showForm } from "../../data/form";
 
 const form = ref({
   value: ""
@@ -60,12 +59,7 @@ const form = ref({
 </script>
 
 <style lang="scss" scoped>
-.table-head {
-  ::v-deep(.arco-card-header) {
-    border: none;
-  }
-  ::v-deep(.border-bottom) {
-    border-bottom: 1px solid #ddd;
-  }
+:deep(.arco-card-header) {
+  border: none;
 }
 </style>

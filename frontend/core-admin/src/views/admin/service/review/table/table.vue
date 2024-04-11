@@ -1,55 +1,50 @@
 <template>
-  <div class="table-container">
-    <a-card
+  <div>
+    <TableHead />
+    <a-table
+      v-model:selected-keys="reviewKeys"
+      table-layout-fixed
+      :data="reviewData.data"
+      :loading="reviewData.loading"
+      :columns="formatColumns(columns)"
       :bordered="false"
-      :body-style="{ padding: '0 12px' }"
-      :header-style="{ padding: '0 12px' }"
+      row-key="resId"
+      :row-selection="{
+        selectedRowKeys: reviewKeys,
+        showCheckedAll: true
+      }"
+      sticky-header
+      class="mt-12 table-container"
+      page-position="tr"
+      :pagination="{
+        pageSize: reviewQuery.pageSize,
+        total: reviewQuery.total,
+        current: reviewQuery.pageNum,
+        showJumper: true,
+        showTotal: true
+      }"
+      @page-change="pageChange"
     >
-      <template #title> 素材审核 </template>
-      <TableHead />
-      <a-table
-        v-model:selected-keys="reviewKeys"
-        table-layout-fixed
-        :data="reviewData.data"
-        :loading="reviewData.loading"
-        :columns="formatColumns(columns)"
-        :bordered="false"
-        row-key="resId"
-        :row-selection="{
-          selectedRowKeys: reviewKeys,
-          showCheckedAll: true
-        }"
-        page-position="tr"
-        :pagination="{
-          pageSize: reviewQuery.pageSize,
-          total: reviewQuery.total,
-          current: reviewQuery.pageNum,
-          showJumper: true,
-          showTotal: true
-        }"
-        @page-change="pageChange"
-      >
-        <template #optional="{ record }">
-          <a-dropdown-button size="mini" @click.stop="allow(record.resId)">
-            通过
-            <template #content>
-              <a-menu style="width: 120px">
-                <a-menu-item @click="delLibrary(record.resId)"> 删除 </a-menu-item>
-                <a-menu-item @click="reject(record.resId)"> 驳回 </a-menu-item>
-              </a-menu>
-            </template>
-          </a-dropdown-button>
-        </template>
-        <template #uri="{ record }">
-          <img v-if="record.type === '0'" :src="record.uri" height="80" />
-          <video v-else-if="record.type === '1'" controls :src="record.uri" height="80"></video>
-        </template>
-        <template #status="{ record }">
-          <a-badge :color="getStatus(record.status).color"></a-badge>
-          {{ getStatus(record.status).title }}
-        </template>
-      </a-table>
-    </a-card>
+      <template #optional="{ record }">
+        <a-dropdown-button size="mini" @click.stop="allow(record.resId)">
+          通过
+          <template #content>
+            <a-menu style="width: 120px">
+              <a-menu-item @click="delLibrary(record.resId)"> 删除 </a-menu-item>
+              <a-menu-item @click="reject(record.resId)"> 驳回 </a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown-button>
+      </template>
+      <template #uri="{ record }">
+        <img v-if="record.type === '0'" :src="record.uri" height="80" />
+        <video v-else-if="record.type === '1'" controls :src="record.uri" height="80"></video>
+      </template>
+      <template #status="{ record }">
+        <a-badge :color="getStatus(record.status).color"></a-badge>
+        {{ getStatus(record.status).title }}
+      </template>
+    </a-table>
   </div>
 </template>
 
@@ -84,7 +79,6 @@ const getStatus = (status: string) => {
 <style lang="scss" scoped>
 .table-container {
   height: 100%;
-  background-color: white;
   padding: 12px;
   ::v-deep(.arco-card-header) {
     border: none;

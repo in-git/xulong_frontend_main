@@ -5,15 +5,16 @@
         <IconApps />
       </a-breadcrumb-item>
       <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-      <a-breadcrumb-item>Library</a-breadcrumb-item>
+      <a-breadcrumb-item>模块名</a-breadcrumb-item>
     </a-breadcrumb>
     <TableVue></TableVue>
     <a-drawer
       v-model:visible="showForm"
       popup-container=".library-size"
       title="Edit"
-      width="400px"
+      width="500px"
       :footer="false"
+      :mask-closable="false"
     >
       <FormVue></FormVue>
     </a-drawer>
