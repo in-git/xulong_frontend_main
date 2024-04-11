@@ -13,7 +13,6 @@
         type: 'checkbox',
         onlyCurrent: false
       }"
-      :scroll="{ y: '760px' }"
       page-position="bottom"
       :row-key="table.rowKey"
       :pagination="{

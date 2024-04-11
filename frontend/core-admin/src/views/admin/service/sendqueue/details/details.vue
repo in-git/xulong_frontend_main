@@ -33,7 +33,6 @@
     <a-divider></a-divider>
     <a-table
       v-model:selectedKeys="selectedKeys"
-      :scroll="{ x: '100%', y: '740px' }"
       page-position="bottom"
       :columns="columnsData"
       :loading="loading"
@@ -101,7 +100,7 @@ const queryObject: IQueryParams = {
   batchName: ""
 };
 
-const query = ref<{ [key: string]: any }>({
+const query = ref<IQueryParams>({
   ...queryObject
 });
 function getList() {

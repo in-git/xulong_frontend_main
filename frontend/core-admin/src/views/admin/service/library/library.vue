@@ -22,6 +22,10 @@ import FormVue from "./form/Form.vue";
 </script>
 
 <style lang="scss" scoped>
+.library {
+  overflow-y: auto;
+  height: 100%;
+}
 ::v-deep(.arco-card-header) {
   border: none;
 }

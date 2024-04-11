@@ -1,5 +1,5 @@
 <template>
-  <a-card class="card mt-12" :bordered="false" :loading="libraryTable.loading">
+  <div class="card mt-12" :bordered="false" :loading="libraryTable.loading">
     <a-grid
       v-if="libraryTable.data.length > 0"
       :cols="{ xs: 4, sm: 3, md: 4, lg: 4, xl: 5, xxl: 6 }"
@@ -22,8 +22,13 @@
           </template>
           <a-card-meta>
             <template #title>
-              <a-badge color="green" :count="1" dot :offset="[6, -2]">
-                <span class="text-999 text-12">可用</span>
+              <a-badge
+                :color="reviewStatusList[item.status].color"
+                :count="1"
+                dot
+                :offset="[6, -2]"
+              >
+                <span class="text-999 text-12">{{ reviewStatusList[item.status].title }}</span>
               </a-badge>
             </template>
             <template #description>
@@ -39,12 +44,13 @@
       </a-grid-item>
     </a-grid>
     <a-empty v-else></a-empty>
-  </a-card>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { userStore } from "@/store/modules/user/user";
 import { onMounted } from "vue";
+import { reviewStatusList } from "../../review/data/options";
 import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
 import { libraryTable } from "../data/table";
 
@@ -68,5 +74,10 @@ onMounted(async () => {
     height: 100%;
     object-fit: contain;
   }
+}
+
+.card {
+  overflow-y: auto !important;
+  height: 100%;
 }
 </style>

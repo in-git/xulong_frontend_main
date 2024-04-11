@@ -106,7 +106,6 @@
         v-model:selectedKeys="selectedKeys"
         :loading="loading"
         :size="tagTableConfig.tableConfig.size"
-        :scroll="{ x: '100%', y: `${tagTableConfig.tableConfig.height}px` }"
         :columns="columnsData"
         :page-position="tagTableConfig.tableConfig.pagePosition"
         :bordered="{

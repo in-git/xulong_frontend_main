@@ -81,6 +81,7 @@ onMounted(async () => {
 <style scoped lang="scss">
 .main-layout {
   height: 100vh;
+  overflow-y: hidden;
   .layout-header {
     position: sticky;
     top: 0;
@@ -88,20 +89,20 @@ onMounted(async () => {
     z-index: 100;
     border-bottom: 1px solid #ddd;
   }
-}
-
-.main-layout :deep(.arco-layout-header) {
-  height: 64px;
+  :deep(.arco-layout-header) {
+    height: 64px;
+  }
 }
 
 .main-layout :deep(.arco-layout-content) {
   font-size: 14px;
   background: var(--color-neutral-2);
   padding: 8px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
 }
 ::v-deep(.arco-layout-sider) {
   border-right: 1px solid #ddd;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
+  height: calc(100vh - 64px);
 }
 </style>

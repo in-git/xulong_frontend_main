@@ -35,7 +35,6 @@
         :data="tableData"
         table-layout-fixed
         :row-selection="rowSelection"
-        :scroll="{ y: '760px' }"
         page-position="bottom"
         row-key="fieldId"
         :pagination="{

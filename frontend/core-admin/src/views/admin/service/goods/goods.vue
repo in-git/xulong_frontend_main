@@ -105,7 +105,6 @@
       <a-table
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
-        :scroll="{ x: '100%', y: `${comTableConfig.height}px` }"
         :columns="columnsData"
         :loading="tableLoading"
         :page-position="comTableConfig.pagePosition"

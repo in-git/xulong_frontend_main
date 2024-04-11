@@ -27,7 +27,6 @@
         v-model:selectedKeys="selectedKeys"
         size="medium"
         :bordered="false"
-        :scroll="{ x: '100%', y: '740px' }"
         page-position="bottom"
         :columns="columnsData"
         :data="tableData"

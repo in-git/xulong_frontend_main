@@ -13,7 +13,6 @@
         :data="stationData"
         :row-selection="rowSelection"
         row-key="stationId"
-        :scroll="{ x: '100%', y: '740px' }"
         :pagination="{
           pageSize: stationQuery.pageSize,
           total: stationQuery.total,

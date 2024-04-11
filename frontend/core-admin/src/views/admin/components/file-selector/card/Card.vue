@@ -41,9 +41,9 @@
                 <div class="flex align-center">
                   <span class="mr-14"> {{ item.name }} </span>
                   <a-badge :color="reviewStatusList[item.status].color" dot>
-                    <span class="text-12 text-10 text-999">{{
-                      reviewStatusList[item.status].title
-                    }}</span>
+                    <span class="text-12 text-10 text-999"
+                      >{{ reviewStatusList[item.status].title }}
+                    </span>
                   </a-badge>
                 </div>
               </template>

@@ -45,7 +45,6 @@
         :columns="watchColumn"
         :data="tableData"
         :loading="loading"
-        :scroll="{ y: '720px', x: '100%' }"
         :row-selection="{
           type: 'checkbox',
           showCheckedAll: true,

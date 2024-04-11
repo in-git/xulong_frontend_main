@@ -14,8 +14,6 @@
         :loading="loading"
         :columns="formatColumns(columns)"
         :bordered="false"
-        size="medium"
-        :scroll="{ y: '760px' }"
         row-key="goodsId"
         :pagination="{
           pageSize: goodsQuery.pageSize,
