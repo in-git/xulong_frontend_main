@@ -2,31 +2,25 @@
   <div class="table-head">
     <div class="container flex-1">
       <a-form
-        :model="{}"
+        :model="sizeQuery"
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
       >
         <a-row :gutter="12" class="border-bottom">
           <a-col :span="6">
-            <a-form-item field="value1" label="Value 1" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
+            <a-form-item field="width" label="宽度" label-col-flex="80px">
+              <a-input-number v-model="sizeQuery.width" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-form-item field="value2" label="Value 2" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value3" label="Value 3" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
+            <a-form-item field="height" label="高度" label-col-flex="80px">
+              <a-input-number v-model="sizeQuery.height" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button>刷新</a-button>
-              <a-button type="primary">查询</a-button>
+              <a-button type="primary" @click="sizeList">查询</a-button>
             </div>
           </a-col>
         </a-row>
@@ -52,12 +46,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
 import { sizeCreate, sizeList } from "../../data/curd";
-
-const form = ref({
-  value: ""
-});
+import { sizeQuery } from "../../data/table";
 </script>
 
 <style lang="scss" scoped>

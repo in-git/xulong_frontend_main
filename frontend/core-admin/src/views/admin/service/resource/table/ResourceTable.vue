@@ -57,15 +57,8 @@
           </div>
         </template>
 
-        <template #optional="{ record }">
-          <a-dropdown-button>
-            <a-button>同步</a-button>
-            <template #content>
-              <a-menu style="width: 120px">
-                <a-menu-item @ok="del(record.goodsId)"> 删除</a-menu-item>
-              </a-menu>
-            </template>
-          </a-dropdown-button>
+        <template #optional>
+          <a-button>初始化</a-button>
         </template>
       </a-table>
     </a-card>

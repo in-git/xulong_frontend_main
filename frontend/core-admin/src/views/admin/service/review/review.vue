@@ -4,7 +4,7 @@
       <a-breadcrumb-item>
         <IconApps />
       </a-breadcrumb-item>
-      <a-breadcrumb-item>主页</a-breadcrumb-item>
+      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
       <a-breadcrumb-item>素材审核</a-breadcrumb-item>
     </a-breadcrumb>
 

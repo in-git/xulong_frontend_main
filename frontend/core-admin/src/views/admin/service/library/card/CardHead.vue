@@ -4,7 +4,7 @@
       <a-breadcrumb-item>
         <IconApps />
       </a-breadcrumb-item>
-      <a-breadcrumb-item>Home</a-breadcrumb-item>
+      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
       <a-breadcrumb-item>Library</a-breadcrumb-item>
     </a-breadcrumb>
     <div class="flex-1 card-head">

@@ -15,7 +15,9 @@ interface sizeQuery {}
 export const sizeQuery = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
-  total: 0
+  total: 0,
+  width: undefined,
+  height: undefined
 });
 
 // 已选中的元素数组

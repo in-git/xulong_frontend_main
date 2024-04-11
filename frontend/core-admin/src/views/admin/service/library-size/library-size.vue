@@ -4,8 +4,10 @@
       <a-breadcrumb-item>
         <IconApps />
       </a-breadcrumb-item>
-      <a-breadcrumb-item>Home</a-breadcrumb-item>
-      <a-breadcrumb-item>Library</a-breadcrumb-item>
+      <a-breadcrumb-item>
+        <IconHome />
+      </a-breadcrumb-item>
+      <a-breadcrumb-item>素材列表</a-breadcrumb-item>
     </a-breadcrumb>
     <TableVue></TableVue>
     <a-drawer

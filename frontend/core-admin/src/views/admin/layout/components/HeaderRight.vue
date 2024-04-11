@@ -41,7 +41,7 @@
       <template #content>
         <div class="user-info">
           <div>
-            <div class="text-16">{{ userInfo?.userName }}</div>
+            <div class="text-16 text-center">{{ userInfo?.userName }}</div>
             <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
           </div>
           <a-divider margin="12px"></a-divider>
@@ -99,7 +99,6 @@ const logout = () => {
   localStorage.setItem("lang", "");
   store.$state.token = "";
   store.$state.userInfo = null;
-  store.$state.nickname = "";
 
   window.location.reload();
 };

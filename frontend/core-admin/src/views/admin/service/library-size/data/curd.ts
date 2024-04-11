@@ -5,7 +5,7 @@ import { sizeKeys, sizeQuery, sizeTable } from "./table";
 
 export const sizeList = async () => {
   sizeTable.value.loading = true;
-  const data = await librarySizeList();
+  const data = await librarySizeList(sizeQuery.value);
   sizeTable.value.data = data.rows;
   sizeQuery.value.total = data.total;
   sizeTable.value.loading = false;

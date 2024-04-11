@@ -1,11 +1,13 @@
 import http from "@/api/config/http";
+import { IQueryParams } from "@/interface/http/IAxios";
 import { LibrarySize } from "./types";
 
 // eslint-disable-next-line import/prefer-default-export
-export function librarySizeList() {
+export function librarySizeList(query: IQueryParams) {
   return http.request({
     url: `/library/size/list`,
-    method: "get"
+    method: "get",
+    params: query
   });
 }
 
