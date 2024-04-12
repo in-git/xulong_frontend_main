@@ -2,6 +2,7 @@ package com.vanvov.modules.upgrade.domain;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.vanvov.common.enums.QueueStatus;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -68,7 +69,7 @@ public class EptQueueUpgrade implements Serializable {
     /**
      * 刷新状态(1待升级 2升级中 3已升级 4已超时)
      */
-    private String status;
+    private QueueStatus status;
 
     /**
      * 门店ID

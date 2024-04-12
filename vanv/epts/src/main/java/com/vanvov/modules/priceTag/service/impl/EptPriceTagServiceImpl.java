@@ -742,6 +742,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 所有已发送队列
         List<Long> queues = new ArrayList<>();
         int count = 0;
+        String prefix = RedisKey.PRICE_TAG_SN_INCREMENT;
         for (EptPriceTag t : tags) {
             String num = mStation.get(t.getStationId());
 
@@ -750,7 +751,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             light.setQueueId(StrUtils.snowIdStr());
             light.setColorLight(color);
             light.setFlashTimes(times);
-            light.setPacketSn(StrUtils.shortId());
+            light.setPacketSn(StrUtils.uByteNumber(prefix, t.getTagCode()));
 
             if (iEptStationService.isNewProto(num)) {
                 redisCacheService.publish(num, RedisKey.GROUP_SEND_LIGHT, light);

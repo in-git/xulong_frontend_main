@@ -28,7 +28,8 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service("eptUpdateReceived")
 public class MQTagQueueHandler implements MqttMessageHandler {
-    private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
+    //private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
+    private final static Logger log = LoggerFactory.getLogger("recv-logs");
 
     private final IEptStationService stationService;
 
@@ -38,9 +39,10 @@ public class MQTagQueueHandler implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
+        log.error("RECV_{} {}", jo.getString("stationNum"), jo);
         Long queueId = jo.getLong("queueId");
         if (queueId == null) {
-            logger.error("RECEIVED: QUEUE_ID IS NULL. {}", jo);
+            log.error("RECEIVED: QUEUE_ID IS NULL. {}", jo);
             return;
         }
         // 更新基站下发次数
@@ -57,18 +59,19 @@ public class MQTagQueueHandler implements MqttMessageHandler {
                 // 查找关联的QUEUE：tagCode_SN => queueId
                 String tQueueId = redisCacheService.getObjectCache(str);
                 if (tQueueId == null) {
-                    logger.error("{} RECEIVED: NOT FOUND QUEUE_ID BY {} {}", stationNum, t.getTagCode(), str);
+                    log.error("{} RECEIVED: NOT FOUND QUEUE_ID BY {} {}", stationNum, t.getTagCode(), str);
                     continue;
                 }
                 // 设置更新中状态
-                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, tQueueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
+                boolean update = queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, tQueueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
+                log.error("RECV_{} {} {} {}", stationNum, t.getQueueId(), t.getTagCode(), update);
             }
             return;
         }
 
         String REF_KEY = RedisKey.PRICE_TAG_REF_QUEUE_ID + queueId;
         if (!redisCacheService.hashObject(REF_KEY)) {
-            logger.error("RECEIVED: QUEUE_ID NOT HASH OBJECT. {}", jo);
+            log.error("RECEIVED: QUEUE_ID NOT HASH OBJECT. {}", jo);
             return;
         }
         // 设置更新中状态

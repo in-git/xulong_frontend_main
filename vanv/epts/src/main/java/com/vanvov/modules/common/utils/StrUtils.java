@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.utils;
 
 import cn.hutool.core.lang.Snowflake;
+import com.vanvov.common.utils.spring.SpringUtils;
+import com.vanvov.modules.common.service.RedisCacheService;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigInteger;
@@ -78,6 +80,26 @@ public class StrUtils extends StringUtils {
 
     public static String snowIdStr() {
         return snowflake.nextIdStr();
+    }
+
+    /**
+     * @param prefix  前缀
+     * @param tagCode 价签号
+     * @return 流水号
+     */
+    public static int uByteNumber(String prefix, String tagCode) {
+        RedisCacheService cacheService = SpringUtils.getBean(RedisCacheService.class);
+        // 读取流水ID
+        String key = prefix + tagCode;
+        if (cacheService.hashObject(key)) {
+            // 重置流水号
+            int integer = (Integer) cacheService.getObjectCache(key) + 2;
+            if ((Short.MAX_VALUE - 1) < integer) {
+                cacheService.deleteObject(key);
+            }
+        }
+        cacheService.increment(key, 2);
+        return cacheService.getObjectCache(key);
     }
 
     /**

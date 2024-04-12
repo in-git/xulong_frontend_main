@@ -4,11 +4,12 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagCode;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
 import com.vanvov.modules.common.mqtt.topic.hardware.TagUpgrade;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
@@ -24,6 +25,8 @@ import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.upgrade.domain.EptQueueUpgrade;
+import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.mqtt.client.MqttService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -64,6 +67,8 @@ public class EptFirmwareController {
     private final IEptStationService iEptStationService;
 
     private final IEptResolutionService iEptResolutionService;
+
+    private final IEptQueueUpgradeService iEptQueueUpgradeService;
 
     private final RedisCacheService redisCacheService;
 
@@ -223,7 +228,7 @@ public class EptFirmwareController {
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
-        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
+        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion, EptPriceTag::getDeptId).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
         // 提取尺寸名
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
@@ -288,8 +293,10 @@ public class EptFirmwareController {
                     EptPriceTag t = new EptPriceTag();
                     t.setTagId(tag.getTagId());
                     t.setTagCode(tag.getTagCode());
+                    t.setFwVersion(tag.getFwVersion());
                     t.setFwTarget(fwVersion);
                     t.setRef(tag.getRef());
+                    t.setDeptId(tag.getDeptId());
                     upgradeList.add(t);
                     continue;
                 }
@@ -300,14 +307,20 @@ public class EptFirmwareController {
                     EptPriceTag t = new EptPriceTag();
                     t.setTagId(tag.getTagId());
                     t.setTagCode(tag.getTagCode());
+                    t.setFwVersion(tag.getFwVersion());
                     t.setFwTarget(fwVersion);
                     t.setRef(tag.getRef());
+                    t.setDeptId(tag.getDeptId());
                     upgradeList.add(t);
                 }
             }
 
             if (!upgradeList.isEmpty()) {
-                upgrade.setTags(upgradeList.stream().map(t -> new PriceTagCode(t.getTagCode())).collect(Collectors.toList()));
+                List<PriceTagPacket> packets = upgradeList.stream().map(t -> {
+                    String tagCode = t.getTagCode();
+                    return new PriceTagPacket(tagCode, StrUtils.uByteNumber(RedisKey.PRICE_TAG_SN_INCREMENT, tagCode));
+                }).collect(Collectors.toList());
+                upgrade.setTags(packets);
 
                 // 新协议基站推送白名单
                 if (iEptStationService.isNewProto(num)) {
@@ -316,7 +329,22 @@ public class EptFirmwareController {
                     continue;
                 }
 
-                // TODO 固件更新任务记录
+                List<EptQueueUpgrade> upgrades = upgradeList.stream().map(t -> {
+                    EptQueueUpgrade queueUpgrade = new EptQueueUpgrade();
+                    queueUpgrade.setQueueId(StrUtils.snowId());
+                    queueUpgrade.setTagCode(t.getTagCode());
+                    queueUpgrade.setStationNum(num);
+                    queueUpgrade.setSendTime(new Date());
+                    queueUpgrade.setRetryTimes(0);
+                    queueUpgrade.setFwVersion(t.getFwVersion());
+                    queueUpgrade.setFwTarget(fwVersion);
+                    queueUpgrade.setStatus(QueueStatus.READY);
+                    queueUpgrade.setDeptId(t.getDeptId());
+                    return queueUpgrade;
+                }).collect(Collectors.toList());
+
+                iEptQueueUpgradeService.saveBatch(upgrades);
+
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
                 if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
                     iEptPriceTagService.updateBatchById(upgradeList);

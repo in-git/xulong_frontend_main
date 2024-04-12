@@ -2,7 +2,6 @@ package com.vanvov.modules.common.service;
 
 import com.alibaba.fastjson2.JSONObject;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
@@ -17,7 +16,6 @@ import java.util.concurrent.TimeUnit;
  * @description
  * @date 2023/2/9
  */
-@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @SuppressWarnings(value = {"unchecked", "rawtypes"})
 @Component
@@ -41,6 +39,7 @@ public class RedisCacheService {
     public boolean increment(String key, int step) {
         return increment(key, step, 1);
     }
+
 
     /**
      * KEY 重命名

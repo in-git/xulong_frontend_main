@@ -20,7 +20,7 @@ public class TagUpgrade extends Topic {
     /**
      * 升级价签
      */
-    private List<PriceTagCode> tags;
+    private List<PriceTagPacket> tags;
     /**
      * 升级包地址
      */
@@ -37,6 +37,7 @@ public class TagUpgrade extends Topic {
     /**
      * 任务执行流水号标识
      */
+    @Deprecated
     private int packetSn;
 
     /**

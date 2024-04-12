@@ -229,18 +229,9 @@ public class ModuleServiceImpl implements IModuleService {
         String num = stationService.lambdaQuery().select(EptStation::getStationNum).eq(EptStation::getStationId, t.getStationId()).oneOpt().map(EptStation::getStationNum).orElse("");
         EptSendQueue queue = new EptSendQueue();
         queue.setQueueId(queueId);
-        // 读取流水ID
-        String key = RedisKey.PRICE_TAG_SN_INCREMENT + t.getTagCode();
-        if (redisCacheService.hashObject(key)) {
-            // 重置流水号
-            int integer = (Integer) redisCacheService.getObjectCache(key) + 2;
-            if ((Short.MAX_VALUE - 1) < integer) {
-                redisCacheService.deleteObject(key);
-            }
-        }
-        log.debug("SN:{} => {}", key, redisCacheService.increment(key, 2));
+
         // 任务ID
-        queue.setPacketSn(redisCacheService.getObjectCache(key));
+        queue.setPacketSn(StrUtils.uByteNumber(RedisKey.PRICE_TAG_SN_INCREMENT, t.getTagCode()));
         // 签编码
         queue.setTagCode(t.getTagCode());
         // 设置待更新
