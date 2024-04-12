@@ -204,6 +204,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     } else {
                         log.warn("{} NOT FOUND QUEUE IN DATABASE. {}", t.getTagCode(), t);
                     }
+                    // 删除队列映射
                     redisCacheService.deleteObject(str);
                 } else {
                     log.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);

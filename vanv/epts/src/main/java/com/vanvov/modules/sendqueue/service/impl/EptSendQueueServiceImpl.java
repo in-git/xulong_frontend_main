@@ -3,6 +3,7 @@ package com.vanvov.modules.sendqueue.service.impl;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -194,15 +195,14 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         redisCacheService.setObjectCache(RedisKey.JSON_REF_PRICE_TAG_SEND_QUEUE + t.getQueueId(), topic, 1, TimeUnit.HOURS);
         if (mqttService.send(topic.sendAddr(), JSON.toJSONBytes(topic, JSONWriter.Feature.NotWriteDefaultValue))) {
-            // 设置状态为更新中
-            lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
-            logger.info("[REISSUE ID] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
-
             String sn = topic.getTagCode() + "_" + topic.getPacketSn();
             // 价签映射队列
             redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
             // 队列映射价签
             redisCacheService.setObjectCache(RedisKey.PRICE_TAG_REF_QUEUE_ID + topic.getQueueId(), t.getTagCode(), 1, TimeUnit.HOURS);
+            // 设置状态为更新中
+            lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).eq(EptSendQueue::getQueueId, t.getQueueId()).update();
+            logger.info("[REISSUE ID] 主题：{}  内容:{}", topic.sendAddr(), JSON.toJSONString(topic));
             return true;
         }
         return false;
@@ -220,6 +220,10 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
             // 相对路径
             final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
             //logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
+
+            // 价签映射队列
+            Map<String, String> object = new HashMap<>();
+
             for (PriceTagPacket topic : queue.getTags()) {
                 // DISPLAY_BEGIN
                 TagQueue _topic = new TagQueue(topic.getTagCode());
@@ -239,14 +243,20 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                 _topic.setStatus(queue.getStatus());
                 logger.info("[DISPLAY{} REISSUE ID] 主题：{}  内容:{}", (byte) 0 == _topic.getStatus() ? "" : " RE", _topic.sendAddr(), JSON.toJSONString(_topic));
                 //DISPLAY_END
-                // 设置状态为更新中
-                lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.SENDING).set(EptSendQueue::getPacketSn, topic.getPacketSn()).ne(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, topic.getQueueId()).update();
 
-                String sn = topic.getTagCode() + "_" + topic.getPacketSn();
+                String key = RedisKey.PRICE_TAG_CALL_QUEUE_ID + topic.getTagCode() + "_" + topic.getPacketSn();
+                object.put(key, topic.getQueueId());
+            }
+
+            if (!object.isEmpty()) {
                 // 价签映射队列
-                redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, topic.getQueueId(), 1, TimeUnit.HOURS);
-                // 队列映射价签
-                redisCacheService.setObjectCache(RedisKey.PRICE_TAG_REF_QUEUE_ID + topic.getQueueId(), topic.getTagCode(), 1, TimeUnit.HOURS);
+                redisCacheService.multiObjectCache(object, 1, TimeUnit.HOURS);
+
+                List<Long> values = object.values().stream().map(Long::parseLong).collect(Collectors.toList());
+                LambdaUpdateWrapper<EptSendQueue> wrapper = new LambdaUpdateWrapper<>();
+                wrapper.set(EptSendQueue::getStatus, QueueStatus.SENDING).ne(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(values.size() == 1, EptSendQueue::getQueueId, values.get(0)).in(values.size() > 1, EptSendQueue::getQueueId, values);
+                // 设置状态为更新中
+                baseMapper.update(wrapper);
             }
             return true;
         }

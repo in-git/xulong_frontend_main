@@ -65,12 +65,34 @@ public class RedisCacheService {
         }
     }
 
+
+    /**
+     * 批量写入
+     *
+     * @param object 键/值
+     * @param expire 超时
+     * @param unit   时间单位
+     */
+    public <T> void multiObjectCache(Map<String, T> object, int expire, TimeUnit unit) {
+        redisTemplate.opsForValue().multiSet(object);
+        if (expire > 0) {
+            object.keySet().forEach(t -> redisTemplate.expire(t, expire, unit == null ? TimeUnit.SECONDS : unit));
+        }
+    }
+
     /**
      * @param key    键
      * @param object 值
      */
     public <T> void setObjectCache(String key, T object) {
         setObjectCache(key, object, 0, null);
+    }
+
+    /**
+     * @param object 键/值
+     */
+    public <T> void multiObjectCache(Map<String, T> object) {
+        multiObjectCache(object, 0, null);
     }
 
     /**

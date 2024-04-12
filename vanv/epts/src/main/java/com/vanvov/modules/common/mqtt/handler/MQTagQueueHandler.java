@@ -44,7 +44,8 @@ public class MQTagQueueHandler implements MqttMessageHandler {
             return;
         }
         // 更新基站下发次数
-        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, jo.getString("stationNum")).update();
+        String stationNum = jo.getString("stationNum");
+        stationService.lambdaUpdate().setSql("send_times = IFNULL(send_times,0) + 1").eq(EptStation::getStationNum, stationNum).update();
         // 批量推送
         if (jo.containsKey("tags")) {
             List<PriceTagPacket> tags = jo.getObject("tags", new TypeReference<>() {
@@ -56,7 +57,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
                 // 查找关联的QUEUE：tagCode_SN => queueId
                 String tQueueId = redisCacheService.getObjectCache(str);
                 if (tQueueId == null) {
-                    logger.error("RECEIVED: NOT FOUND QUEUE_ID BY {}", str);
+                    logger.error("{} RECEIVED: NOT FOUND QUEUE_ID BY {} {}", stationNum, t.getTagCode(), str);
                     continue;
                 }
                 // 设置更新中状态
