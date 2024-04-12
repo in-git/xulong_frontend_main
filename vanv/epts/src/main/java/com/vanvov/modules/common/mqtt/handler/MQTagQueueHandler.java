@@ -12,8 +12,7 @@ import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,12 +24,11 @@ import java.util.List;
  * @create: 2021-10-12 14:22
  * @remark
  */
+@Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service("eptUpdateReceived")
 public class MQTagQueueHandler implements MqttMessageHandler {
     //private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
-    private final static Logger log = LoggerFactory.getLogger("recv-logs");
-
     private final IEptStationService stationService;
 
     private final IEptSendQueueService queueService;
@@ -39,7 +37,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
 
     @Override
     public void process(JSONObject jo) {
-        log.error("RECV_{} {}", jo.getString("stationNum"), jo);
+        log.error("RECV_{} DATA: {}", jo.getString("stationNum"), jo);
         Long queueId = jo.getLong("queueId");
         if (queueId == null) {
             log.error("RECEIVED: QUEUE_ID IS NULL. {}", jo);
@@ -64,7 +62,7 @@ public class MQTagQueueHandler implements MqttMessageHandler {
                 }
                 // 设置更新中状态
                 boolean update = queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(EptSendQueue::getQueueId, tQueueId).and(wr -> wr.eq(EptSendQueue::getStatus, QueueStatus.READY).or().eq(EptSendQueue::getStatus, QueueStatus.SENDING)).update();
-                log.error("RECV_{} {} {} {}", stationNum, t.getQueueId(), t.getTagCode(), update);
+                log.error("RECV_{} UPDATE: {} {} {}", stationNum, tQueueId, t.getTagCode(), update);
             }
             return;
         }
