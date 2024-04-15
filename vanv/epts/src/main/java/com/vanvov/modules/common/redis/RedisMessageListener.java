@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSONWriter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueError;
@@ -11,14 +12,23 @@ import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.modules.common.domain.BelongStation;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwWhiteList;
-import com.vanvov.modules.common.mqtt.topic.hardware.*;
+import com.vanvov.modules.common.mqtt.topic.hardware.FlashLight;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
+import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagQueues;
+import com.vanvov.modules.common.mqtt.topic.hardware.TagUpgrade;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.light.domain.EptQueueLight;
+import com.vanvov.modules.light.service.IEptQueueLightService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
+import com.vanvov.modules.station.domain.EptStation;
+import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.upgrade.domain.EptQueueUpgrade;
+import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.mqtt.client.MqttService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -54,9 +64,15 @@ public class RedisMessageListener implements MessageListener {
 
     private final MqttService mqttService;
 
-    private final IEptPriceTagService priceTagService;
+    private final IEptPriceTagService iEptPriceTagService;
 
-    private final IEptSendQueueService sendQueueService;
+    private final IEptStationService iEptStationService;
+
+    private final IEptSendQueueService iEptSendQueueService;
+
+    private final IEptQueueLightService iEptQueueLightService;
+
+    private final IEptQueueUpgradeService iEptQueueUpgradeService;
 
     private final RedisCacheService redisCacheService;
 
@@ -78,7 +94,7 @@ public class RedisMessageListener implements MessageListener {
                 int end = value.size() - 1;
                 for (int i = 0; i < end; i++) {
                     PriceTagPacket packet = value.get(i);
-                    sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, QueueError.REPLACED_NEW_TASK).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
+                    iEptSendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, QueueError.REPLACED_NEW_TASK).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, packet.getQueueId()).update();
                 }
                 return value.get(end);
             }
@@ -114,7 +130,7 @@ public class RedisMessageListener implements MessageListener {
         // 发送标识
         queue.setStatus(type);
 
-        if (!sendQueueService.issued(queue)) {
+        if (!iEptSendQueueService.issued(queue)) {
             log.error("MQTT ISSUED FAILED! {} {}", num, type);
             return true;
         }
@@ -136,7 +152,7 @@ public class RedisMessageListener implements MessageListener {
      */
     private void queue_timeout(String num, PriceTagPacket packet) {
         String queueId = packet.getQueueId();
-        sendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
+        iEptSendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queueId).update();
         logger.warn("{} => {} TIMEOUT_{}", num, packet.getTagCode(), packet);
     }
 
@@ -145,6 +161,11 @@ public class RedisMessageListener implements MessageListener {
      */
     private void execCacheTask(String num) {
         synchronized (RedisMessageListener.class) {
+            // 基站所属门店
+            LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptStation::getDeptId).eq(EptStation::getStationNum, num);
+            Long deptId = iEptStationService.getOneOpt(wrapper).map(EptStation::getDeptId).orElse(0L);
+
             // 执行线程标记
             String ALIVE = RedisKey.GROUP_THREAD_ALIVE + num;
             // 名单状态
@@ -227,21 +248,31 @@ public class RedisMessageListener implements MessageListener {
                             if (count2 > 0) {
                                 // 读取数据
                                 List<TagUpgrade> upgrades = redisCacheService.lPop(ENROLL_UPGRADE, 3);
-                                // TODO 非在册升级任务
                                 for (TagUpgrade upgrade : upgrades) {
                                     logger.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
-                                    if (!mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
-                                        error++;
-                                    } else {
+                                    if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {
                                         // 已用过此基站
                                         String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
                                         String fwCode = upgrade.getFwCode();
-                                        for (PriceTagCode t : upgrade.getTags()) {
-                                            priceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
+
+                                        List<Long> queueList = new ArrayList<>();
+                                        for (PriceTagPacket t : upgrade.getTags()) {
+                                            iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getFwTarget, fwCode).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'").update();
                                             String KEY = EACH_IN + t.getTagCode() + "_" + upgrade.getPacketSn() + ":" + num;
                                             redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                                            // 价签映射队列
+                                            String sn = t.getTagCode() + "_" + t.getPacketSn();
+                                            redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, t.getQueueId(), 1, TimeUnit.HOURS);
+
+                                            queueList.add(Long.parseLong(t.getQueueId()));
                                         }
+                                        // 更新固件升级状态
+                                        LambdaUpdateWrapper<EptQueueUpgrade> updateWrapper = new LambdaUpdateWrapper<>();
+                                        updateWrapper.set(EptQueueUpgrade::getStatus, QueueStatus.UPDATING).eq(queueList.size() == 1, EptQueueUpgrade::getQueueId, queueList.get(0)).in(queueList.size() > 1, EptQueueUpgrade::getQueueId, queueList);
+                                        iEptQueueUpgradeService.update(updateWrapper);
+                                        continue;
                                     }
+                                    error++;
                                 }
                             }
 
@@ -263,12 +294,27 @@ public class RedisMessageListener implements MessageListener {
                                 String EACH_IN = RedisKey.EACH_STATION_IN_PRICE_TAG;
                                 for (FlashLight light : lights) {
                                     logger.info("主题：{}  内容:{}", light.sendAddr(), JSON.toJSONString(light, JSONWriter.Feature.NotWriteDefaultValue));
-                                    if (!mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
-                                        error++;
-                                    } else {
+                                    if (mqttService.send(light.sendAddr(), JSON.toJSONBytes(light))) {
                                         String KEY = EACH_IN + light.getTagCode() + "_" + light.getPacketSn() + ":" + num;
                                         redisCacheService.setObjectCache(KEY, "Y", 15, TimeUnit.MINUTES);
+                                        // 价签映射队列
+                                        String sn = light.getTagCode() + "_" + light.getPacketSn();
+                                        redisCacheService.setObjectCache(RedisKey.PRICE_TAG_CALL_QUEUE_ID + sn, light.getQueueId(), 1, TimeUnit.HOURS);
+                                        // 闪灯任务
+                                        EptQueueLight queueLight = new EptQueueLight();
+                                        queueLight.setQueueId(Long.parseLong(light.getQueueId()));
+                                        queueLight.setTagCode(light.getTagCode());
+                                        queueLight.setStationNum(num);
+                                        queueLight.setLightTimes(light.getFlashTimes());
+                                        queueLight.setSendTime(new Date());
+                                        queueLight.setRetryTimes(0);
+                                        queueLight.setStatus(QueueStatus.READY);
+                                        queueLight.setDeptId(deptId);
+                                        // 闪灯记录
+                                        iEptQueueLightService.save(queueLight);
+                                        continue;
                                     }
+                                    error++;
                                 }
                             }
 
@@ -379,7 +425,7 @@ public class RedisMessageListener implements MessageListener {
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptPriceTag::getTagCode).apply(" station_id = (select station_id from ept_station where station_num = '" + num + "')");
             // 此基站绑定价签
-            Set<Long> whiteSet = priceTagService.list(wrapper).stream().map(t -> StrUtils.subAfterStr(t.getTagCode(), 10)).map(Long::parseLong).filter(t -> t < 4294967295L).collect(Collectors.toSet());
+            Set<Long> whiteSet = iEptPriceTagService.list(wrapper).stream().map(t -> StrUtils.subAfterStr(t.getTagCode(), 10)).map(Long::parseLong).filter(t -> t < 4294967295L).collect(Collectors.toSet());
 
             // 追加名单
             Set<String> objects = redisCacheService.getSetAll(ENROLL_ACROSS);

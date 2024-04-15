@@ -755,7 +755,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
             if (iEptStationService.isNewProto(num)) {
                 redisCacheService.publish(num, RedisKey.GROUP_SEND_LIGHT, light);
-                count += 1;
+                count++;
                 continue;
             }
 
@@ -777,7 +777,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 count++;
             }
         }
-        if (count > 0) {
+
+        if (!queues.isEmpty()) {
             LambdaUpdateWrapper<EptQueueLight> wrapper = new LambdaUpdateWrapper<>();
             wrapper.set(EptQueueLight::getStatus, QueueStatus.UPDATING).eq(queues.size() == 1, EptQueueLight::getQueueId, queues.get(0)).in(queues.size() > 1, EptQueueLight::getQueueId, queues);
             iEptQueueLightService.update(wrapper);

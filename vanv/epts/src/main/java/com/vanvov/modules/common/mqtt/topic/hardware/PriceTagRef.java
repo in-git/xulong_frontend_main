@@ -2,6 +2,7 @@ package com.vanvov.modules.common.mqtt.topic.hardware;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 /**
  * @author HuangYongLang
@@ -11,6 +12,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@ToString
 public class PriceTagRef extends PriceTagCode {
     /**
      * 执行流水号
@@ -20,7 +22,6 @@ public class PriceTagRef extends PriceTagCode {
      * 原基站编码
      */
     private String num;
-
     /**
      * 队列ID
      */

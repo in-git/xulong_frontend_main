@@ -14,7 +14,7 @@ import java.io.Serializable;
  */
 @Getter
 @Setter
-public class PriceTagCode implements Serializable {
+class PriceTagCode implements Serializable {
     private static final long serialVersionUID = 1L;
     /**
      * 价签编码

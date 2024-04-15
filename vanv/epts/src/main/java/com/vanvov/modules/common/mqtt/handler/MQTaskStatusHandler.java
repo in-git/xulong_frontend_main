@@ -13,12 +13,16 @@ import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagRef;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.light.domain.EptQueueLight;
+import com.vanvov.modules.light.service.IEptQueueLightService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.station.domain.EptStation;
 import com.vanvov.modules.station.service.IEptStationService;
+import com.vanvov.modules.upgrade.domain.EptQueueUpgrade;
+import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.mqtt.service.MqttMessageHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -46,13 +50,17 @@ import java.util.concurrent.TimeUnit;
 public class MQTaskStatusHandler implements MqttMessageHandler {
     private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
-    private final IEptSendQueueService queueService;
+    private final IEptSendQueueService iEptSendQueueService;
 
-    private final IEptGoodsService goodsService;
+    private final IEptQueueUpgradeService iEptQueueUpgradeService;
 
-    private final IEptPriceTagService priceTagService;
+    private final IEptQueueLightService iEptQueueLightService;
 
-    private final IEptStationService stationService;
+    private final IEptGoodsService iEptGoodsService;
+
+    private final IEptPriceTagService iEptPriceTagService;
+
+    private final IEptStationService iEptStationService;
 
     private final RedisCacheService redisCacheService;
 
@@ -69,7 +77,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
     public void process(JSONObject jo) {
         MQTaskStatus object = jo.toJavaObject(MQTaskStatus.class);
         // 查看基站是否存在
-        EptStation station = stationService.lambdaQuery().select(EptStation::getStationId, EptStation::getStationNum, EptStation::getDeptId).eq(EptStation::getStationNum, object.getStationNum()).one();
+        EptStation station = iEptStationService.lambdaQuery().select(EptStation::getStationId, EptStation::getStationNum, EptStation::getDeptId).eq(EptStation::getStationNum, object.getStationNum()).one();
         if (station == null) {
             log.warn("NOT FOUND STATION ON DB. {}", jo);
             return;
@@ -129,7 +137,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
 
         Long deptId = station.getDeptId();
         // 更新基站状态
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationNum, object.getStationNum()).update();
+        iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.ON_LINE).eq(EptStation::getStationNum, object.getStationNum()).update();
         // 图片下发
         if (object.getTaskFlag() == 0) {
             object.getTypeTaskAttr().forEach(t -> {
@@ -140,18 +148,18 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 // 查找关联的QUEUE：tagCode_SN => queueId
                 String queueId = redisCacheService.getObjectCache(str);
                 if (queueId != null) {
-                    EptSendQueue queue = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId, EptSendQueue::getSendTime).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).one();
+                    EptSendQueue queue = iEptSendQueueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getGoodsId, EptSendQueue::getSendTime).eq(EptSendQueue::getQueueId, queueId).eq(EptSendQueue::getDeptId, deptId).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING, QueueStatus.TIMEOUT, QueueStatus.CANCEL).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).one();
 
                     if (queue != null) {
                         // 0x00:更新成功 0x80:新任务替换旧任务
                         if (t.getState() == 0 || t.getState() == 0x80) {
                             logger.info("{}_{} COMPLETE_STATE. {}", t.getTagCode(), t.getPacketSn(), t.getState());
                             // 设置为已更新
-                            if (queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
+                            if (iEptSendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.UPDATED).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update()) {
                                 // 商品刷新次数
-                                goodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
+                                iEptGoodsService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").eq(EptGoods::getGoodsId, queue.getGoodsId()).update();
                                 // 价签刷新次数
-                                priceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
+                                iEptPriceTagService.lambdaUpdate().setSql("refresh_times = IFNULL(refresh_times,0) + 1").set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastUpdateTime, new Date()).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, queue.getTagCode()).eq(EptPriceTag::getDeptId, deptId).update();
                             }
                         } else {
                             // 组网顺序
@@ -188,7 +196,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 log.info("{} STATE => {} {}_{} => {}", object.getStationNum(), t.getState(), t.getTagCode(), t.getPacketSn(), belongStation);
                                 // 设置超时
                                 if (belongStation == null) {
-                                    queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+                                    iEptSendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
                                 } else {
                                     logger.info("{} => {} CALL_RE_PUSH_{} {}", object.getStationNum(), belongStation.getNum(), t.getTagCode(), t);
                                     // 超时重推
@@ -198,7 +206,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                                 }
                             } else {
                                 //已超过半个小时,设置为超时
-                                queueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
+                                iEptSendQueueService.lambdaUpdate().set(EptSendQueue::getStatus, QueueStatus.TIMEOUT).set(EptSendQueue::getErr, null).set(EptSendQueue::getDoneTime, new Date()).eq(EptSendQueue::getQueueId, queue.getQueueId()).update();
                             }
                         }
                     } else {
@@ -218,26 +226,56 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
             object.getTypeTaskAttr().forEach(t -> {
                 remove_white(ENROLL_RECV, t.getTagCode());
 
-                if (t.getState() == 0) {
-                    // 与tagCode匹配的价签
-                    LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-                    wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getFwTarget).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'");
-                    priceTagService.list(wrapper).stream().filter(t1 -> StringUtils.isNotBlank(t1.getFwTarget())).forEach(t1 -> {
-                        LambdaUpdateWrapper<EptPriceTag> tWrapper = new LambdaUpdateWrapper<>();
-                        tWrapper.set(EptPriceTag::getFwVersion, t1.getFwTarget()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, t1.getTagCode());
-                        priceTagService.update(tWrapper);
-                    });
+                // 查询队列ID
+                String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
+                // 查找关联的QUEUE：tagCode_SN => queueId
+                String queueId = redisCacheService.getObjectCache(str);
+                if (queueId != null) {
+                    if (t.getState() == 0 || t.getState() == 0x80) {
+                        // 与tagCode匹配的价签
+                        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+                        wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getFwTarget).eq(EptPriceTag::getDeptId, deptId).apply("tag_code REGEXP '^(([0-9]{6})|([0-9]{8})){0,1}" + t.getTagCode() + "$'");
+                        iEptPriceTagService.list(wrapper).stream().filter(t1 -> StringUtils.isNotBlank(t1.getFwTarget())).forEach(t1 -> {
+                            LambdaUpdateWrapper<EptPriceTag> tWrapper = new LambdaUpdateWrapper<>();
+                            tWrapper.set(EptPriceTag::getFwVersion, t1.getFwTarget()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, t1.getTagCode());
+                            iEptPriceTagService.update(tWrapper);
+                        });
+                        iEptQueueUpgradeService.lambdaUpdate().set(EptQueueUpgrade::getStatus, QueueStatus.UPDATED).eq(EptQueueUpgrade::getQueueId, queueId).update();
+                    } else {
+                        // 升级超时
+                        iEptQueueUpgradeService.lambdaUpdate().set(EptQueueUpgrade::getStatus, QueueStatus.TIMEOUT).eq(EptQueueUpgrade::getQueueId, queueId).update();
+                    }
+                    // 删除队列映射
+                    redisCacheService.deleteObject(str);
+                } else {
+                    log.warn("{} NOT FOUND QUEUE_ID IN REDIS.[U] {}", t.getTagCode(), t);
                 }
-                // 固件升级失败处理
-
             });
             return;
         }
 
         // 闪灯
         if (object.getTaskFlag() == 2) {
-            object.getTypeTaskAttr().forEach(t -> remove_white(ENROLL_RECV, t.getTagCode()));
-            log.info("LIGHT TASK: {}", object);
+            object.getTypeTaskAttr().forEach(t -> {
+                remove_white(ENROLL_RECV, t.getTagCode());
+
+                // 查询队列ID
+                String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
+                // 查找关联的QUEUE：tagCode_SN => queueId
+                String queueId = redisCacheService.getObjectCache(str);
+                if (queueId != null) {
+                    if (t.getState() == 0 || t.getState() == 0x80) {
+                        iEptQueueLightService.lambdaUpdate().set(EptQueueLight::getStatus, QueueStatus.UPDATED).eq(EptQueueLight::getQueueId, queueId).update();
+                    } else {
+                        // 闪灯超时
+                        iEptQueueLightService.lambdaUpdate().set(EptQueueLight::getStatus, QueueStatus.TIMEOUT).eq(EptQueueLight::getQueueId, queueId).update();
+                    }
+                    // 删除队列映射
+                    redisCacheService.deleteObject(str);
+                } else {
+                    log.warn("{} NOT FOUND QUEUE_ID IN REDIS.[L] {}", t.getTagCode(), t);
+                }
+            });
         }
     }
 }

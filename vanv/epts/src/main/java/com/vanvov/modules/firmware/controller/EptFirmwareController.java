@@ -316,19 +316,6 @@ public class EptFirmwareController {
             }
 
             if (!upgradeList.isEmpty()) {
-                List<PriceTagPacket> packets = upgradeList.stream().map(t -> {
-                    String tagCode = t.getTagCode();
-                    return new PriceTagPacket(tagCode, StrUtils.uByteNumber(RedisKey.PRICE_TAG_SN_INCREMENT, tagCode));
-                }).collect(Collectors.toList());
-                upgrade.setTags(packets);
-
-                // 新协议基站推送白名单
-                if (iEptStationService.isNewProto(num)) {
-                    redisCacheService.publish(num, RedisKey.GROUP_SEND_UPGRADE, upgrade);
-                    count += upgradeList.size();
-                    continue;
-                }
-
                 List<EptQueueUpgrade> upgrades = upgradeList.stream().map(t -> {
                     EptQueueUpgrade queueUpgrade = new EptQueueUpgrade();
                     queueUpgrade.setQueueId(StrUtils.snowId());
@@ -342,8 +329,25 @@ public class EptFirmwareController {
                     queueUpgrade.setDeptId(t.getDeptId());
                     return queueUpgrade;
                 }).collect(Collectors.toList());
-
+                // 升级记录
                 iEptQueueUpgradeService.saveBatch(upgrades);
+
+                List<PriceTagPacket> packets = upgrades.stream().map(t -> {
+                    String tagCode = t.getTagCode();
+                    int packetSn = StrUtils.uByteNumber(RedisKey.PRICE_TAG_SN_INCREMENT, tagCode);
+                    PriceTagPacket packet = new PriceTagPacket(tagCode, packetSn);
+                    packet.setQueueId("" + t.getQueueId());
+                    return packet;
+                }).collect(Collectors.toList());
+
+                upgrade.setTags(packets);
+
+                // 新协议基站推送白名单
+                if (iEptStationService.isNewProto(num)) {
+                    redisCacheService.publish(num, RedisKey.GROUP_SEND_UPGRADE, upgrade);
+                    count += upgradeList.size();
+                    continue;
+                }
 
                 log.info("主题：{}  内容:{}", upgrade.sendAddr(), JSON.toJSONString(upgrade, JSONWriter.Feature.NotWriteDefaultValue));
                 if (mqttService.send(upgrade.sendAddr(), JSON.toJSONBytes(upgrade, JSONWriter.Feature.NotWriteDefaultValue))) {

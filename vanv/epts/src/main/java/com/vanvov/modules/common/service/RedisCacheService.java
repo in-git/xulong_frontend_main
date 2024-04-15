@@ -42,6 +42,16 @@ public class RedisCacheService {
 
 
     /**
+     * 存在指定前缀缓存值
+     *
+     * @param pattern 字符串前缀
+     */
+    public boolean hasValues(final String pattern) {
+        Set keys = redisTemplate.keys(pattern);
+        return keys != null && !keys.isEmpty();
+    }
+
+    /**
      * KEY 重命名
      *
      * @param key  原始KEY

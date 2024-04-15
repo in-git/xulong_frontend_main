@@ -150,6 +150,7 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     // 记录信号值,过期时间为15分钟
                     redisCacheService.setObjectCache(RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode() + ":" + stationNum, t.getRssi(), 15, TimeUnit.MINUTES);
 
+                    String prefix = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_*";
                     boolean auto = false;
                     // 不是同一个基站且信号值更强时自动切换基站
                     if ("0".equals(tag.getBindMode()) && (!stationId.equals(tag.getStationId())) && t.getRssi() > tag.getRssi()) {
@@ -170,12 +171,12 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     if (auto) {
                         params += 1;
                         wrapper.set(EptPriceTag::getStationId, stationId);
-                        log.info("{} 自动切换基站 {} rssi:{} -> {}", t.getTagCode(), stationNum, tag.getRssi(), (byte) t.getRssi());
                     }
                     // 同一个基站或切换基站
-                    if (Objects.equals(stationId, tag.getStationId()) || auto) {
+                    if (!redisCacheService.hasValues(prefix) && (Objects.equals(stationId, tag.getStationId()) || auto)) {
                         params += 1;
                         wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, (byte) t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
+                        log.info("{} 自动切换基站 {} rssi:{} -> {}", t.getTagCode(), stationNum, tag.getRssi(), (byte) t.getRssi());
                     }
                     if (t.isNProto()) {
                         wrapper

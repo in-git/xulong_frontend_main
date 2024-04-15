@@ -1,6 +1,9 @@
 package com.vanvov.modules.library.controller;
 
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
@@ -29,6 +32,7 @@ import java.util.Arrays;
 @RestController
 @RequestMapping("/library/library")
 public class EptResourceLibraryController {
+    private final TokenService tokenService;
     private final IEptResourceLibraryService iEptResourceLibraryService;
 
     /**
@@ -64,12 +68,13 @@ public class EptResourceLibraryController {
     @PreAuthorize("hasAuthority('library:library:add')")
     @PostMapping
     public Object add(@RequestBody EptResourceLibraryVo vo) {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         // 设置MD5
         vo.setMd5("NONE");
         // 设置云存储
         vo.setOss("0");
         // 设置审核状态
-        vo.setStatus("1");
+        vo.setStatus(loginUser.hasAnyRole("admin", "common", "manager") ? "0" : "1");
         if (!iEptResourceLibraryService.addVo(vo, EptResourceLibrary.class)) {
             throw new CustomI18nException();
         }
