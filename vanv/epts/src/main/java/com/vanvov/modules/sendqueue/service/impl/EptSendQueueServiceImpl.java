@@ -210,48 +210,50 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     @Override
     public boolean issued(PriceTagQueues queue) {
+        // 价签映射队列
+        Map<String, String> object = new HashMap<>();
+
+        for (PriceTagPacket topic : queue.getTags()) {
+            String key = RedisKey.PRICE_TAG_CALL_QUEUE_ID + topic.getTagCode() + "_" + topic.getPacketSn();
+            object.put(key, topic.getQueueId());
+        }
+        // 价签映射队列
+        if (!object.isEmpty()) {
+            redisCacheService.multiObjectCache(object, 1, TimeUnit.HOURS);
+        }
+
         if (mqttService.sendEx(queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
-            // 云存储配置
-            String bucket = properties.getBucket();
-            // 存储节点
-            String endpoint = properties.getOssEndpoint();
-            // 前置URL
-            final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
-            // 相对路径
-            final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
-            //logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
-
-            // 价签映射队列
-            Map<String, String> object = new HashMap<>();
-
-            for (PriceTagPacket topic : queue.getTags()) {
-                // DISPLAY_BEGIN
-                TagQueue _topic = new TagQueue(topic.getTagCode());
-                // 任务ID
-                _topic.setQueueId(String.valueOf(topic.getQueueId()));
-                // 标识
-                _topic.setPacketSn(topic.getPacketSn());
-                // 基站编号
-                _topic.setStationNum(queue.getStationNum());
-                // 下发图片
-                StringBuilder builder = new StringBuilder();
-                for (int i = 1; i <= 2; i++) {
-                    builder.append(httpPre).append(relativePath).append("/").append(_topic.getTagCode()).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
-                }
-                _topic.setImageStr(builder.toString());
-                // 发送标识
-                _topic.setStatus(queue.getStatus());
-                logger.info("[DISPLAY{} REISSUE ID] 主题：{}  内容:{}", (byte) 0 == _topic.getStatus() ? "" : " RE", _topic.sendAddr(), JSON.toJSONString(_topic));
-                //DISPLAY_END
-
-                String key = RedisKey.PRICE_TAG_CALL_QUEUE_ID + topic.getTagCode() + "_" + topic.getPacketSn();
-                object.put(key, topic.getQueueId());
-            }
-
             if (!object.isEmpty()) {
-                // 价签映射队列
-                redisCacheService.multiObjectCache(object, 1, TimeUnit.HOURS);
+                // 云存储配置
+                String bucket = properties.getBucket();
+                // 存储节点
+                String endpoint = properties.getOssEndpoint();
+                // 前置URL
+                final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
+                // 相对路径
+                final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
 
+                //logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
+                for (PriceTagPacket topic : queue.getTags()) {
+                    // DISPLAY_BEGIN
+                    TagQueue _topic = new TagQueue(topic.getTagCode());
+                    // 任务ID
+                    _topic.setQueueId(String.valueOf(topic.getQueueId()));
+                    // 标识
+                    _topic.setPacketSn(topic.getPacketSn());
+                    // 基站编号
+                    _topic.setStationNum(queue.getStationNum());
+                    // 下发图片
+                    StringBuilder builder = new StringBuilder();
+                    for (int i = 1; i <= 2; i++) {
+                        builder.append(httpPre).append(relativePath).append("/").append(_topic.getTagCode()).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
+                    }
+                    _topic.setImageStr(builder.toString());
+                    // 发送标识
+                    _topic.setStatus(queue.getStatus());
+                    logger.info("[DISPLAY{} REISSUE ID] 主题：{}  内容:{}", (byte) 0 == _topic.getStatus() ? "" : " RE", _topic.sendAddr(), JSON.toJSONString(_topic));
+                    //DISPLAY_END
+                }
                 List<Long> values = object.values().stream().map(Long::parseLong).collect(Collectors.toList());
                 LambdaUpdateWrapper<EptSendQueue> wrapper = new LambdaUpdateWrapper<>();
                 wrapper.set(EptSendQueue::getStatus, QueueStatus.SENDING).ne(EptSendQueue::getStatus, QueueStatus.UPDATING).eq(values.size() == 1, EptSendQueue::getQueueId, values.get(0)).in(values.size() > 1, EptSendQueue::getQueueId, values);
