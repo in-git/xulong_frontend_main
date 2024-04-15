@@ -79,4 +79,11 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * 一键共享/取消共享
      */
     int ounTouchShare(LoginUser loginUser, String share);
+
+    /**
+     * 自动给商品匹配素材
+     *
+     * @param deptId 门店ID
+     */
+    int matchLibrary(Long deptId);
 }

@@ -35,6 +35,8 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.library.domain.EptResourceLibrary;
+import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -64,6 +66,8 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> implements IEptGoodsService {
+    private final IEptResourceLibraryService iEptResourceLibraryService;
+
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
@@ -689,5 +693,43 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(EptGoods::getDeptId, deptId);
         return share(updateWrapper, queryWrapper);
+    }
+
+    @Override
+    public int matchLibrary(Long deptId) {
+        // 查询所有素材
+        LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri)
+                .and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1"))
+                .isNotNull(EptResourceLibrary::getUri)
+                .eq(EptResourceLibrary::getStatus, "0")
+                .eq(EptResourceLibrary::getDeptId, deptId);
+        List<EptResourceLibrary> libraries = iEptResourceLibraryService.list(wrapper);
+        // 门店素材为空
+        if (libraries.isEmpty()) {
+            log.warn("门店 {} 没有素材.", deptId);
+            return 0;
+        }
+        // 门店商品
+        LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
+        tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
+                .eq(EptGoods::getDeptId, deptId).and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
+        List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
+        if (goodsList == null || goodsList.isEmpty()) {
+            log.warn("门店 {} 没有素材.", deptId);
+            return 0;
+        }
+        // 图片
+        Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
+        image.putAll(libraries.stream().filter(t -> "0".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getWord, EptResourceLibrary::getUri)));
+
+        // 视频
+        Map<String, String> video = libraries.stream().filter(t -> "1".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
+        video.putAll(libraries.stream().filter(t -> "1".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getWord, EptResourceLibrary::getUri)));
+
+        Set<String> iKeys = image.keySet();
+        Set<String> vKeys = video.keySet();
+
+        return 0;
     }
 }

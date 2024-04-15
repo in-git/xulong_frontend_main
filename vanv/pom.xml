@@ -15,7 +15,6 @@
         <module>images</module>
         <module>common</module>
         <module>epts</module>
-        <module>bxwl</module>
     </modules>
 
     <properties>

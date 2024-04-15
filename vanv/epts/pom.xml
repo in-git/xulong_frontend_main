@@ -22,6 +22,7 @@
         <jwt.version>0.9.1</jwt.version>
         <kaptcha.version>2.3.2</kaptcha.version>
         <mybatis-plus.version>3.5.4.1</mybatis-plus.version>
+        <dynamic.version>4.3.0</dynamic.version>
         <hutool.version>5.8.18</hutool.version>
         <jsoup.version>1.15.4</jsoup.version>
         <bitwalker.version>1.21</bitwalker.version>
@@ -46,6 +47,7 @@
             <artifactId>images</artifactId>
             <version>1.0.0</version>
         </dependency>
+
         <!-- BEGIN 如果想使用 Tomcat 注释掉以下代码 -->
         <!-- SpringBoot Web容器 -->
         <dependency>
@@ -248,6 +250,11 @@
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-extension</artifactId>
             <version>${mybatis-plus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+            <version>${dynamic.version}</version>
         </dependency>
 
         <!-- HTML解析器 -->
@@ -509,7 +516,7 @@
                 <profiles.active>dev</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
-                <remote.ipv4>192.168.0.213</remote.ipv4>
+                <remote.ipv4>192.168.0.166</remote.ipv4>
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>0</mqtt.num>

@@ -211,7 +211,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @Override
     public boolean issued(PriceTagQueues queue) {
         // 延时1秒发布
-        if (mqttService.sendEx("$delayed/1" + queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
+        if (mqttService.sendEx("$delayed/1/" + queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
             // 云存储配置
             String bucket = properties.getBucket();
             // 存储节点

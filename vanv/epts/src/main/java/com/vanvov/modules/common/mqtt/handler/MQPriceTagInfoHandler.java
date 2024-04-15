@@ -150,33 +150,37 @@ public class MQPriceTagInfoHandler implements MqttMessageHandler {
                     // 记录信号值,过期时间为15分钟
                     redisCacheService.setObjectCache(RedisKey.EACH_SIGNAL_FROM_STATION + t.getTagCode() + ":" + stationNum, t.getRssi(), 15, TimeUnit.MINUTES);
 
-                    String prefix = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_*";
+                    LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate();
+                    wrapper.eq(EptPriceTag::getTagId, id);
+
                     boolean auto = false;
-                    // 不是同一个基站且信号值更强时自动切换基站
-                    if ("0".equals(tag.getBindMode()) && (!stationId.equals(tag.getStationId())) && t.getRssi() > tag.getRssi()) {
-                        // 距离上次更新超过30分钟强制切换
-                        LocalDateTime lastOnline = DateTimeUtils.dateToDateTime(tag.getLastOnlineTime()).plusMinutes(30);
-                        if (lastOnline.isAfter(LocalDateTime.now())) {
-                            auto = true;
-                        }
-                        // 原基站下未完成的任务数量为0则可以切换
-                        else if (queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getTagCode, tag.getTagCode()).eq(EptSendQueue::getStationNum, stationNum).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).count() == 0) {
-                            auto = true;
+                    // 无任务执行&自动绑定模式&不是同一个基站
+                    String prefix = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_*";
+                    if (!redisCacheService.hasValues(prefix) && "0".equals(tag.getBindMode()) && !Objects.equals(stationId, tag.getStationId())) {
+                        // 不是同一个基站且信号值更强时自动切换基站
+                        if (t.getRssi() > (tag.getRssi() + 10)) {
+                            // 距离上次更新超过30分钟强制切换
+                            LocalDateTime lastOnline = DateTimeUtils.dateToDateTime(tag.getLastOnlineTime()).plusMinutes(30);
+                            if (lastOnline.isAfter(LocalDateTime.now())) {
+                                auto = true;
+                            }
+                            // 原基站下未完成的任务数量为0则可以切换
+                            else if (queueService.lambdaQuery().select(EptSendQueue::getQueueId).eq(EptSendQueue::getTagCode, tag.getTagCode()).eq(EptSendQueue::getStationNum, stationNum).and(wr -> wr.in(EptSendQueue::getStatus, QueueStatus.SENDING, QueueStatus.UPDATING).ge(EptSendQueue::getSendTime, LocalDateTime.now().minusHours(1))).count() == 0) {
+                                auto = true;
+                            }
                         }
                     }
 
-                    int params = 0;
-                    LambdaUpdateChainWrapper<EptPriceTag> wrapper = priceTagService.lambdaUpdate();
-                    wrapper.eq(EptPriceTag::getTagId, id);
                     if (auto) {
-                        params += 1;
                         wrapper.set(EptPriceTag::getStationId, stationId);
+                        log.info("{} 自动切换基站 {} rssi:{} -> {}", t.getTagCode(), stationNum, tag.getRssi(), (byte) t.getRssi());
                     }
+
+                    int params = 0;
                     // 同一个基站或切换基站
-                    if (!redisCacheService.hasValues(prefix) && (Objects.equals(stationId, tag.getStationId()) || auto)) {
+                    if (Objects.equals(stationId, tag.getStationId()) || auto) {
                         params += 1;
                         wrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getRssi, (byte) t.getRssi()).set(EptPriceTag::getLastOnlineTime, new Date());
-                        log.info("{} 自动切换基站 {} rssi:{} -> {}", t.getTagCode(), stationNum, tag.getRssi(), (byte) t.getRssi());
                     }
                     if (t.isNProto()) {
                         wrapper
