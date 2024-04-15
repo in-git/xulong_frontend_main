@@ -10,7 +10,7 @@ export class Interceptors {
   constructor() {
     this.instance = axios.create({
       baseURL: import.meta.env.VITE_BASEURL,
-      timeout: 10000
+      timeout: 5000
     });
     this.init();
   }

@@ -39,6 +39,7 @@
 import { getRouters } from "@/api/service/system/menu";
 import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
+import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
@@ -72,11 +73,18 @@ const useKeys = ref<string[]>([]);
 const menuList = ref<Routers[]>([]);
 
 onMounted(() => {
-  getRouters().then((res) => {
-    if (res.code === 200) {
-      menuList.value = res.data;
-    }
-  });
+  const token = getToken();
+  if (token)
+    getRouters().then((res) => {
+      if (res.code === 200) {
+        menuList.value = res.data;
+      }
+    });
+  else {
+    router.push({
+      name: "login"
+    });
+  }
 });
 
 const onClickMenuItem = async (item: string) => {

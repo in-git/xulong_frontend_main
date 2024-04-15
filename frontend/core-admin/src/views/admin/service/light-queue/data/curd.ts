@@ -1,9 +1,22 @@
 import { lightQueueList } from "@/api/service/light-queue/light-queue";
-import { lightQueueQuery, lightQueueTable } from "./table";
+import { showForm, sizeResetForm } from "./form";
+import { keys, query, table } from "./table";
 
-export const getLightQueueList = async () => {
-  const data = await lightQueueList(lightQueueQuery.value);
-  lightQueueTable.value.data = data.rows;
+export const list = async () => {
+  table.value.loading = true;
+  const data = await lightQueueList(query.value);
+  table.value.loading = false;
+  table.value.data = data.rows;
 };
 
-export const delLightQueue = () => {};
+export const edit = async (id?: string) => {
+  showForm.value = true;
+};
+export const create = async () => {
+  sizeResetForm();
+  showForm.value = true;
+};
+export const del = async (id?: string) => {
+  await list();
+  keys.value = [];
+};

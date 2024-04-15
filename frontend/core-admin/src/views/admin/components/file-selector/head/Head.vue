@@ -6,25 +6,30 @@
     </div>
   </div>
 
-  <div class="flex justify-between py-8 px-14">
-    <div class="flex">
-      <a-select
-        v-model="libraryQuery.sizeId"
-        style="width: 180px"
-        :options="librarySizeData"
-        @change="listLibrary"
-      >
-      </a-select>
-      <a-pagination
-        :total="libraryQuery.total"
-        :current="libraryQuery.pageNum"
-        :page-size="libraryQuery.pageSize"
-        @change="change"
-      ></a-pagination>
-    </div>
+  <div class="flex justify-between px-12">
+    <a-form
+      :model="{}"
+      :wrapper-col-props="{ span: 4 }"
+      :label-col-props="{ span: 2 }"
+      label-align="left"
+    >
+      <a-form-item label="选择尺寸">
+        <a-select v-model="libraryQuery.sizeId" :options="librarySizeData" @change="listLibrary">
+        </a-select>
+      </a-form-item>
+    </a-form>
     <a-button type="primary" :disabled="selectedLibrary.length === 0" @click="emit('change')">
       确定
     </a-button>
+  </div>
+
+  <div class="mb-12">
+    <a-pagination
+      :total="libraryQuery.total"
+      :current="libraryQuery.pageNum"
+      :page-size="libraryQuery.pageSize"
+      @change="change"
+    ></a-pagination>
   </div>
 </template>
 

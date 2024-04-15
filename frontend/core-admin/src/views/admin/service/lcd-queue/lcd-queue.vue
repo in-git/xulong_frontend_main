@@ -1,18 +1,30 @@
 <template>
-  <div class="lcd-queue">
-    <a-card class="mb-8"> 下发记录 </a-card>
-    <a-table></a-table>
+  <div class="flex flex-col h-100 library-size relative p-12">
+    <a-breadcrumb class="mb-12">
+      <a-breadcrumb-item>
+        <IconApps />
+      </a-breadcrumb-item>
+      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
+      <a-breadcrumb-item>模块名</a-breadcrumb-item>
+    </a-breadcrumb>
+    <TableVue></TableVue>
+    <a-drawer
+      v-model:visible="showForm"
+      popup-container=".library-size"
+      title="Edit"
+      width="500px"
+      :footer="false"
+      :mask-closable="false"
+    >
+      <FormVue></FormVue>
+    </a-drawer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { mediaQueue } from "@/api/service/lcd-queue/lcdQueue";
-import { onMounted } from "vue";
-
-onMounted(async () => {
-  const data = await mediaQueue();
-  console.log(data);
-});
+import { showForm } from "./data/form";
+import FormVue from "./form/Form.vue";
+import TableVue from "./table/table.vue";
 </script>
 
 <style lang="scss" scoped></style>

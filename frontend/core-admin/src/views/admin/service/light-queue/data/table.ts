@@ -1,14 +1,20 @@
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const lightQueueKeys = ref<number[]>([]);
-export const lightQueueQuery = ref<IQueryParams>({
-  pageNum: 0,
-  pageSize: 0,
-  total: 0
-});
-export const lightQueueTable = ref<TableConfig<any>>({
+export const table = ref<TableConfig<any>>({
+  rowKey: "",
   data: [],
-  loading: false,
-  rowKey: ""
+  loading: false
 });
+
+// 查询参数
+export const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  tagCode: "",
+  stationNum: ""
+});
+
+// 已选中的元素数组
+export const keys = ref<string[]>([]);

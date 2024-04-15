@@ -12,7 +12,6 @@
       :bordered="false"
       class="table-container mt-12"
       :columns="formatColumns(columns.columns)"
-      ,
       :pagination="{
         current: query.pageNum,
         total: query.total,
