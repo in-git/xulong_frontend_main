@@ -6,6 +6,7 @@ import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
 import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.library.vo.EptResourceLibraryVo;
@@ -70,7 +71,7 @@ public class EptResourceLibraryController {
     public Object add(@RequestBody EptResourceLibraryVo vo) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         // 设置MD5
-        vo.setMd5("NONE");
+        vo.setMd5(StrUtils.isBlank(vo.getMd5()) ? StrUtils.md5() : vo.getMd5());
         // 设置云存储
         vo.setOss("0");
         // 设置审核状态
@@ -89,7 +90,7 @@ public class EptResourceLibraryController {
     @PutMapping
     public Object edit(@RequestBody EptResourceLibraryVo vo) {
         // 设置MD5
-        vo.setMd5("NONE");
+        vo.setMd5(StrUtils.isBlank(vo.getMd5()) ? StrUtils.md5() : vo.getMd5());
         // 设置云存储
         vo.setOss("0");
         // 打回状态甚至为审核中

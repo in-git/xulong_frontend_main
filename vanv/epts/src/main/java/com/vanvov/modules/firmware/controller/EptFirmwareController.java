@@ -7,7 +7,9 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.mqtt.topic.hardware.PriceTagPacket;
 import com.vanvov.modules.common.mqtt.topic.hardware.TagUpgrade;
@@ -28,6 +30,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.upgrade.domain.EptQueueUpgrade;
 import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.mqtt.client.MqttService;
+import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -73,6 +76,8 @@ public class EptFirmwareController {
     private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
+
+    private final TokenService tokenService;
 
     /**
      * 查询固件版本
@@ -226,6 +231,7 @@ public class EptFirmwareController {
     @SuccessHandle(false)
     @PostMapping("/upgrade")
     public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         List<Long> tags = eptUpgrade.getTags();
         // 所有待处理的价签,按尺寸分组
         Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion, EptPriceTag::getDeptId).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
@@ -326,6 +332,8 @@ public class EptFirmwareController {
                     queueUpgrade.setFwVersion(t.getFwVersion());
                     queueUpgrade.setFwTarget(fwVersion);
                     queueUpgrade.setStatus(QueueStatus.READY);
+                    queueUpgrade.setUsername(sysUser.getUserName());
+                    queueUpgrade.setOperator(sysUser.getNickName());
                     queueUpgrade.setDeptId(t.getDeptId());
                     return queueUpgrade;
                 }).collect(Collectors.toList());

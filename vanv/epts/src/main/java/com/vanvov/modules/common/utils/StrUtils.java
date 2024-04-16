@@ -174,4 +174,18 @@ public class StrUtils extends StringUtils {
         md.update(str.getBytes(StandardCharsets.UTF_8));
         return new BigInteger(1, md.digest()).toString(16);
     }
+
+    /**
+     * 计算MD5值
+     */
+    public static String md5() {
+        String string = snowIdStr();
+        try {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            md.update(string.getBytes(StandardCharsets.UTF_8));
+            return new BigInteger(1, md.digest()).toString(16);
+        } catch (NoSuchAlgorithmException e) {
+            return string;
+        }
+    }
 }

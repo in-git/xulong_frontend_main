@@ -108,6 +108,8 @@ CREATE TABLE `ept_queue_upgrade` (
   `fw_version` varchar(20) NOT NULL COMMENT '固件版本',
   `fw_target` varchar(20) DEFAULT '' COMMENT '升级版本',
   `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1待升级 2升级中 3已升级 4已超时)',
+  `username` varchar(32) NOT NULL COMMENT '账号',
+  `operator` varchar(64)  DEFAULT NULL COMMENT '操作人',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
    PRIMARY KEY (`queue_id`) USING BTREE
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='升级记录';
@@ -130,6 +132,22 @@ CREATE TABLE `ept_queue_light` (
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='闪灯记录';
 
 --
+-- Table structure for table `ept_goods_record`
+--
+CREATE TABLE `ept_goods_record` (
+  `record_id` bigint(20) NOT NULL COMMENT 'ID',
+  `goods_name` varchar(100) DEFAULT NULL COMMENT '商品名称',
+  `platform`   varchar(20) NOT NULL DEFAULT 'SUNLUX' COMMENT '来源标识',
+  `raw_data` text NOT NULL COMMENT '原始数据',
+  `post_data` text NOT NULL COMMENT '提交数据',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `username` varchar(32) NOT NULL COMMENT '账号',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  PRIMARY KEY (`record_id`) USING BTREE
+)ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COMMENT='变价记录';
+
+--
 -- Table structure for table `ept_app_version`
 --
 
@@ -146,7 +164,7 @@ CREATE TABLE `ept_app_version` (
   `update_time` datetime DEFAULT current_timestamp() COMMENT '更新时间',
    PRIMARY KEY (`id`) USING BTREE,
    UNIQUE KEY (`name`,`platform`) USING BTREE
-)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'APP版本信息';
+)ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'APP版本信息';
 
 --
 -- Table structure for table `ept_popularize_seat`
@@ -165,7 +183,7 @@ CREATE TABLE `ept_popularize_seat` (
    `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
    PRIMARY KEY (`seat_id`) USING BTREE,
    UNIQUE KEY (`name`,`dept_id`) USING BTREE
-)engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '营销位';
+)ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '营销位';
 
 --
 -- Table structure for table `ept_popularize`

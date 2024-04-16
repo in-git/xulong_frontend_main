@@ -94,6 +94,20 @@ public class EptQueueUpgradeVo extends PramsVo implements Serializable {
     private String status;
 
     /**
+     * 用户名
+     */
+    @FieldExecuteAttr
+    @ExcelProperty("用户名")
+    private String username;
+
+    /**
+     * 操作人
+     */
+    @FieldExecuteAttr
+    @ExcelProperty("操作人")
+    private String operator;
+
+    /**
      * 门店ID
      */
     @FieldExecuteAttr

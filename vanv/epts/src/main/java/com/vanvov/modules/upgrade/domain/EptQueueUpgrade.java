@@ -72,6 +72,16 @@ public class EptQueueUpgrade implements Serializable {
     private QueueStatus status;
 
     /**
+     * 用户名
+     */
+    private String username;
+
+    /**
+     * 操作人
+     */
+    private String operator;
+
+    /**
      * 门店ID
      */
     private Long deptId;
