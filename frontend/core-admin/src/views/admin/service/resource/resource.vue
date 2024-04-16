@@ -1,6 +1,6 @@
 <template>
   <div class="relative">
-    <a-breadcrumb class="mb-12">
+    <a-breadcrumb>
       <a-breadcrumb-item>
         <IconApps />
       </a-breadcrumb-item>

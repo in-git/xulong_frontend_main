@@ -1,5 +1,5 @@
 <template>
-  <div class="p-12">
+  <div class="pt-4">
     <a-breadcrumb class="mb-12">
       <a-breadcrumb-item>
         <IconApps />

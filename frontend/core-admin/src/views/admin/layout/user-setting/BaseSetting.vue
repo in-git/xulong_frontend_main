@@ -1,35 +1,34 @@
 <template>
-  <div class="base-setting p-16">
+  <div>
     <a-form
       :model="form"
       :wrapper-col-props="{
-        span: 8
+        span: 12
       }"
       :label-col-props="{
         span: 6
       }"
       @submit-success="submit"
     >
-      <a-card :bordered="false" class="mb-12">
-        <template #title>
-          <div class="text-bold">{{ t["个人配置"] }}</div>
-        </template>
-        <template #extra>
-          <a-button type="outline" html-type="submit">
-            {{ tc["保存"] }}
-          </a-button>
-        </template>
+      <a-card :bordered="false">
         <a-form-item field="avatar" label="Avatar" :rules="[{ required: true }]">
-          <a-avatar :image-url="form.avatar" @click="selectFile"></a-avatar>
+          <a-avatar :image-url="form.avatar" :size="64" @click="selectFile"></a-avatar>
           <input v-model="form.avatar" hidden class="absolute" />
         </a-form-item>
-        <a-form-item field="nickName" label="No" :rules="[{ required: true }]">
+        <a-form-item field="nickName" label="门店" :rules="[{ required: true }]">
           <a-input v-model="userInfo.storeNo" disabled />
         </a-form-item>
         <a-form-item field="nickName" :label="t['昵称']" :rules="[{ required: true }]">
           <a-input v-model="form.nickName" />
         </a-form-item>
 
+        <a-row>
+          <a-col :span="12" :offset="6">
+            <a-button type="primary" long html-type="submit">
+              {{ tc["保存"] }}
+            </a-button>
+          </a-col>
+        </a-row>
         <!-- <a-form-item field="nickName" :label="t['头像']" :rules="[{ required: true,  }]">
           <a-avatar :image-url="userInfo.avatar" @click="upload"></a-avatar>
         </a-form-item> -->
@@ -94,9 +93,4 @@ const submit = async () => {
 };
 </script>
 
-<style lang="scss" scoped>
-.base-setting {
-  background-color: #f8f8f8;
-  height: 100%;
-}
-</style>
+<style lang="scss" scoped></style>

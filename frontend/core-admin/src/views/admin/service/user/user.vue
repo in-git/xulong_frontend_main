@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-100 library-size relative p-12">
+  <div class="template-container">
     <a-breadcrumb class="mb-12">
       <a-breadcrumb-item>
         <IconApps />
@@ -10,7 +10,7 @@
     <TableVue></TableVue>
     <a-drawer
       v-model:visible="showForm"
-      popup-container=".library-size"
+      popup-container=".template-container"
       title="编辑用户"
       width="500px"
       :footer="false"

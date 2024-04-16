@@ -1,45 +1,33 @@
 <template>
-  <div v-show="showExcel" class="update-excel flex-s flex">
-    <div class="inner flex flex-col">
-      <div class="mb-12 flex justify-between">
-        <div class="text-center text-bold">
-          {{ t["批量更新"] }}
+  <a-modal
+    v-model:visible="showExcel"
+    :title="t['批量更新']"
+    class="update-excel"
+    width="700px"
+    :footer="false"
+  >
+    <div class="card-list">
+      <a-card
+        v-for="item in list"
+        v-show="item.auth"
+        :key="item.title"
+        :title="t[item.title]"
+        class="w-100"
+      >
+        <div class="text-12 text-444 desc">
+          {{ t[item.desc] }}
         </div>
-        <div>
-          <div class="close" @click="showExcel = false">
-            <IconClose :size="16" />
-          </div>
+        <div class="flex justify-between align-center h-100">
+          <a-button type="outline" @click.stop="item.upload">
+            {{ t["更新"] }}
+          </a-button>
+          <a-button type="primary" @click.stop="item.download">
+            {{ t["下载模板"] }}
+          </a-button>
         </div>
-      </div>
-      <a-divider></a-divider>
-      <div class="flex-1">
-        <div class="card-list">
-          <div
-            v-for="item in list"
-            v-show="item.auth"
-            :key="item.title"
-            class="gc-4 card flex flex-col gr-12"
-            :class="{ active: item.type === current }"
-          >
-            <div>
-              <div class="text-16 text-bold">{{ t[item.title] }}</div>
-            </div>
-            <div class="text-12 text-444 desc">
-              {{ t[item.desc] }}
-            </div>
-            <div class="flex justify-between align-center h-100">
-              <div class="button upload" @click.stop="item.upload">
-                {{ t["更新"] }}
-              </div>
-              <div class="button download" @click.stop="item.download">
-                {{ t["下载模板"] }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </a-card>
     </div>
-  </div>
+  </a-modal>
 </template>
 
 <script setup lang="ts">

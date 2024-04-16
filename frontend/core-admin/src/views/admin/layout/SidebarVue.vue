@@ -88,7 +88,6 @@ onMounted(() => {
 });
 
 const onClickMenuItem = async (item: string) => {
-  // currentNavigation.value = item;
   routes[1].children?.forEach((e) => {
     if (e.name === item) {
       router.push({

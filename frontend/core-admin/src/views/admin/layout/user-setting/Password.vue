@@ -1,9 +1,9 @@
 <template>
-  <div class="password-setting p-16 h-100">
+  <div>
     <a-form
       :model="form"
       :wrapper-col-props="{
-        span: 8
+        span: 12
       }"
       :label-col-props="{
         span: 6
@@ -11,15 +11,6 @@
       @submit-success="submit"
     >
       <a-card :bordered="false">
-        <template #title>
-          <div class="text-bold">{{ t["密码配置"] }}</div>
-        </template>
-        <template #extra>
-          <a-button type="outline" html-type="submit">
-            {{ tc["保存"] }}
-          </a-button>
-        </template>
-
         <a-form-item
           field="oldPassword"
           :label="t['旧密码']"
@@ -35,6 +26,13 @@
         >
           <a-input-password v-model="form.newPassword" />
         </a-form-item>
+        <a-row>
+          <a-col :span="12" :offset="6">
+            <a-button type="primary" long html-type="submit">
+              {{ tc["保存"] }}
+            </a-button>
+          </a-col>
+        </a-row>
       </a-card>
     </a-form>
   </div>

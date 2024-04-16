@@ -4,6 +4,7 @@ import Axios, { AxiosResponse } from "axios";
 import { IColor } from "@/interface/shape/IStage";
 import { getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
+import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
@@ -159,4 +160,11 @@ export const ossUpload = async (file: File, path: string) => {
   const data = await client.put(fullName, file, options);
   await client.putACL(fullName, "public-read");
   return data;
+};
+export const logoff = () => {
+  const store = userStore();
+  localStorage.setItem("lang", "");
+  store.$state.token = "";
+  store.$state.userInfo = null;
+  window.location.reload();
 };

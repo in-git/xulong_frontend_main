@@ -1,6 +1,6 @@
 <template>
-  <div class="flex flex-col h-100 library-size relative p-12">
-    <a-breadcrumb class="mb-12">
+  <div class="template-container">
+    <a-breadcrumb class="px-12 pt-4">
       <a-breadcrumb-item>
         <IconApps />
       </a-breadcrumb-item>
@@ -10,7 +10,7 @@
     <TableVue></TableVue>
     <a-drawer
       v-model:visible="showForm"
-      popup-container=".library-size"
+      popup-container=".template-container"
       title="Edit"
       width="500px"
       :footer="false"

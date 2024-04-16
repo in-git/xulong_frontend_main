@@ -35,25 +35,26 @@
 
     <a-dropdown :popup-max-height="false" position="br">
       <a-button shape="circle">
-        <div class="cursor-pointer"><IconUser /></div>
+        <IconUser class="cursor-pointer" />
       </a-button>
 
       <template #content>
-        <div class="user-info">
-          <div>
-            <div class="text-16 text-center">{{ userInfo?.userName }}</div>
-            <div class="text-12 text-999">{{ userInfo?.telephone }}</div>
-          </div>
-          <a-divider margin="12px"></a-divider>
-          <a-doption @click="showUserModal = true">
-            <IconUser />
-            {{ t["个人中心"] }}
-          </a-doption>
-          <a-doption @click="logout">
-            <IconLayout />
-            {{ t["退出登录"] }}
-          </a-doption>
-        </div>
+        <a-card :bordered="false" :body-style="{ padding: '0' }" :title="userInfo?.userName">
+          <a-menu>
+            <a-menu-item @click="showUserModal = true">
+              {{ t["个人中心"] }}
+              <template #icon>
+                <IconUser />
+              </template>
+            </a-menu-item>
+            <a-menu-item @click="logoff">
+              <template #icon>
+                <IconLayout />
+              </template>
+              {{ t["退出登录"] }}
+            </a-menu-item>
+          </a-menu>
+        </a-card>
       </template>
     </a-dropdown>
 
@@ -66,14 +67,13 @@
 </template>
 
 <script setup lang="ts">
-import { updateFile } from "@/api/service/utils";
+import { logoff, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { getLangList, setLang } from "@/i18n";
-import { userStore } from "@/store/modules/user/user";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
-import { computed, onBeforeMount, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { showUserModal } from "../bus";
 
 import { showExcel } from "../../function/excel/bus";
@@ -94,14 +94,6 @@ const audit = ref({
  *
  * */
 const langList = ref([] as Array<any>);
-const logout = () => {
-  const store = userStore();
-  localStorage.setItem("lang", "");
-  store.$state.token = "";
-  store.$state.userInfo = null;
-
-  window.location.reload();
-};
 
 const host = import.meta.env.VITE_BASEURL;
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
@@ -118,30 +110,12 @@ const updateTranslationFile = async () => {
   }
 };
 
-onBeforeMount(async () => {
+onMounted(async () => {
   langList.value = await getLangList();
 });
 </script>
 
 <style lang="scss" scoped>
-.nav-button {
-  background-color: #333;
-  color: white;
-  line-height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  user-select: none;
-  &:hover {
-    background-color: #444;
-    border: 1px solid #000;
-  }
-}
-.user-info {
-  width: 160px;
-  padding: 8px 16px;
-}
 ::v-deep(.arco-btn) {
   background: white;
   border: 1px solid #ddd;
