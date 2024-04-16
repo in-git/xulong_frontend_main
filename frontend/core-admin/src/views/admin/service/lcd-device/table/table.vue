@@ -10,7 +10,7 @@
       :loading="table.loading"
       :data="table.data"
       :bordered="false"
-      class="table-container mt-12"
+      class="table-container"
       :columns="formatColumns(columns.columns)"
     >
       <template #operation="{ record }">

@@ -67,4 +67,3 @@ const submit = async () => {
   background-color: #f8f8f8;
 }
 </style>
-./bus

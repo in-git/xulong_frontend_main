@@ -6,7 +6,7 @@
           <div class="text-center">
             <img fit="fill" :preview="false" :src="pageSetting.logo" height="40" />
           </div>
-          <HeaderRight />
+          <HeadRight />
         </div>
       </a-layout-header>
       <KeepAlive>
@@ -42,9 +42,10 @@ import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import { onMounted } from "vue";
 import UpdateExcel from "../function/excel/UpdateExcel.vue";
-import HeaderRight from "./components/HeaderRight.vue";
-import UserSetting from "./settings/user-setting/UserSetting.vue";
-import { pageSetting } from "./settings/user-setting/bus";
+import HeadRight from "./head/HeadRight.vue";
+import UserSetting from "./head/user-setting/UserSetting.vue";
+
+import { pageSetting } from "./data";
 import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
 

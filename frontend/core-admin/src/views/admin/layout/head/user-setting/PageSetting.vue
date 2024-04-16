@@ -56,7 +56,8 @@ import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { onMounted, onUnmounted, ref } from "vue";
-import { pageSetting, showUserModal } from "./bus";
+import { pageSetting } from "../../data";
+import { showUserModal } from "./bus";
 
 const showFileSelector = ref();
 const t = translate("用户管理");

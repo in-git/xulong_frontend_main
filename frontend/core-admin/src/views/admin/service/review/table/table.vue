@@ -14,7 +14,7 @@
         showCheckedAll: true
       }"
       sticky-header
-      class="mt-12 table-container"
+      class="table-container"
       page-position="tr"
       :pagination="{
         pageSize: reviewQuery.pageSize,

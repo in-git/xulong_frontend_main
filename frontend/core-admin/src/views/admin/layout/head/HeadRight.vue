@@ -7,7 +7,7 @@
     </a-tooltip>
 
     <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
-    <a-button v-auth shape="circle" @click="audit.visible = true"> <IconCheck /> </a-button>
+    <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
 
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
       <a-button shape="circle">
@@ -69,9 +69,8 @@
         </a-card>
       </template>
     </a-dropdown>
-
-    <a-modal v-if="userInfo?.admin" v-model:visible="audit.visible" width="800px" title="操作">
-      <AuditVue />
+    <a-modal v-model:visible="visible" width="800px" title="操作">
+      <AuditVue v-if="userInfo?.admin" />
     </a-modal>
 
     <FontVue></FontVue>
@@ -85,20 +84,17 @@ import { getLangList, setLang } from "@/i18n";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { showExcel } from "../../function/excel/bus";
 import FontVue from "../../function/font/Font.vue";
-import AuditVue from "../settings/audit/Audit.vue";
-import { showUserModal } from "../settings/user-setting/bus";
 
-const userInfo = computed(() => {
-  return getUserInfo();
-});
+import AuditVue from "./audit/Audit.vue";
+import { showUserModal } from "./user-setting/bus";
+
+const userInfo = getUserInfo();
 
 const t = translate("系统主页");
-const audit = ref({
-  visible: false
-});
+const visible = ref(false);
 
 /**
  * 注释:退出登录
