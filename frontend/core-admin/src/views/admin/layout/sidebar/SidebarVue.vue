@@ -1,9 +1,9 @@
 <template>
   <div>
     <a-menu v-model:open-keys="openKeys" :collapsed="false" @menu-item-click="onClickMenuItem">
-      <template v-for="item in menuList" :key="item.id">
+      <template v-for="item in menuList">
         <template v-if="!item.meta">
-          <div v-show="!item.hidden">
+          <div v-show="!item.hidden" :key="item.id">
             <a-menu-item :key="`${item.children[0].path}`">
               <template #icon>
                 <component
@@ -41,8 +41,9 @@ import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
 function convertToCamelCase(input: string): string {
   return input
@@ -50,36 +51,18 @@ function convertToCamelCase(input: string): string {
     .replace(/^[a-z]/, (match) => match.toUpperCase());
 }
 
-interface Meta {
-  title: string;
-  icon: string;
-  noCache: boolean;
-}
-interface Routers {
-  id: string;
-  path: string;
-  hidden: boolean;
-  component: string;
-  children: Routers[];
-  meta: Meta;
-}
-
 const openKeys = ref([]);
 const t = translate("菜单");
 const router = useRouter();
 
-const useKeys = ref<string[]>([]);
 const menuList = ref<Routers[]>([]);
 
-onMounted(() => {
+onMounted(async () => {
   const token = getToken();
-  if (token)
-    getRouters().then((res) => {
-      if (res.code === 200) {
-        menuList.value = res.data;
-      }
-    });
-  else {
+  if (token) {
+    const data = await getRouters();
+    menuList.value = data.data;
+  } else {
     router.push({
       name: "login"
     });
@@ -89,23 +72,11 @@ onMounted(() => {
 const onClickMenuItem = async (item: string) => {
   routes[1].children?.forEach((e) => {
     if (e.name === item) {
+      breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
       router.push({
         path: `/${item}/`
       });
     }
   });
 };
-
-watch(
-  router.currentRoute,
-  () => {
-    useKeys.value = [];
-    useKeys.value.push(router.currentRoute.value.name?.toString() || "");
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
 </script>
-./settings/user-setting/bus

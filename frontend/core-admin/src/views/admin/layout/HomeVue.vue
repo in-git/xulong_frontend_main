@@ -15,10 +15,12 @@
             <SidebarVue />
           </a-layout-sider>
           <a-layout-content>
-            <div class="pb-8">
+            <div class="pb-12">
               <a-breadcrumb>
                 <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-                <a-breadcrumb-item>模块名</a-breadcrumb-item>
+                <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
+                  {{ item.meta.title }}
+                </a-breadcrumb-item>
               </a-breadcrumb>
             </div>
 
@@ -44,6 +46,7 @@ import HeaderRight from "./components/HeaderRight.vue";
 import UserSetting from "./settings/user-setting/UserSetting.vue";
 import { pageSetting } from "./settings/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
+import { breadcrumbItems } from "./sidebar/data";
 
 const initLang = async () => {
   const userInfo = await getUserProfile();

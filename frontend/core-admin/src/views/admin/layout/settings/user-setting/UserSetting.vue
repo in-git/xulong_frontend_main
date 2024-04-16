@@ -1,14 +1,14 @@
 <template>
-  <a-modal v-model:visible="showUserModal" :title="t['个人中心']" width="700" :footer="false">
+  <a-modal v-model:visible="showUserModal" :title="t['个人中心']" width="700px" :footer="false">
     <a-tabs>
       <a-tab-pane key="base" title="基础配置">
-        <a-card :body-style="{ height: '400px' }"> <BaseSetting /></a-card>
+        <a-card :body-style="{ height: '350px' }"> <BaseSetting /></a-card>
       </a-tab-pane>
       <a-tab-pane key="password" title="基础配置">
-        <a-card :body-style="{ height: '400px' }"> <Password /></a-card>
+        <a-card :body-style="{ height: '350px' }"> <Password /></a-card>
       </a-tab-pane>
       <a-tab-pane key="page" title="页面配置">
-        <a-card :body-style="{ height: '400px' }"> <PageSetting /></a-card>
+        <a-card :body-style="{ height: '350px' }"> <PageSetting /></a-card>
       </a-tab-pane>
     </a-tabs>
   </a-modal>
