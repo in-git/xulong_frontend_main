@@ -54,18 +54,16 @@
           <a-card-meta :title="item.templateName">
             <template #description>
               <div class="flex justify-between align-center">
-                <div class="title">{{ item.templateName.slice(0, 16) }}</div>
+                <div class="title">{{ item.resolutionWidth }}x{{ item.resolutionHeight }}</div>
                 <div class="size">
                   <a-tag>{{ item.resolutionDesc }}</a-tag>
                 </div>
+                <a-button size="mini" type="primary" @click="copy(item.templateId || '')">
+                  {{ t["复制"] }}
+                </a-button>
               </div>
             </template>
           </a-card-meta>
-          <template #actions>
-            <a-button size="mini" type="primary" @click="copy(item.templateId || '')">
-              {{ t["复制"] }}
-            </a-button>
-          </template>
         </a-card>
       </div>
     </a-card>

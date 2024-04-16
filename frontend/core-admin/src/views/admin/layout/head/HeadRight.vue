@@ -74,6 +74,7 @@
     </a-modal>
     <BatchUpdate></BatchUpdate>
     <FontVue></FontVue>
+    <UserSetting />
   </div>
 </template>
 
@@ -88,6 +89,7 @@ import { onMounted, ref } from "vue";
 import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
 import FontVue from "./font/Font.vue";
+import UserSetting from "./user-setting/UserSetting.vue";
 
 import { showBatchUpdate } from "./batch-update/bus";
 import { showUserModal } from "./user-setting/bus";

@@ -1,4 +1,14 @@
 import { ref } from "vue";
 
-// eslint-disable-next-line import/prefer-default-export
 export const showUserModal = ref(false);
+
+interface PageForm {
+  title: string;
+  logo: string;
+  theme: "light" | "dark" | undefined;
+}
+export const pageForm = ref<PageForm>({
+  title: "",
+  logo: "",
+  theme: "dark"
+});

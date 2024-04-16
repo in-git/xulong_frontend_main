@@ -20,13 +20,8 @@ import { onMounted, ref } from "vue";
 const tableData = ref<IAudit[]>([]);
 const columns = [
   { title: "UID", dataIndex: "uid" },
-  // { title: "Parent UID", dataIndex: "parentUid" },
   { title: "Platform", dataIndex: "platform" },
   { title: "Extend Params", dataIndex: "extendParams", tootips: true },
-  // { title: "用户ID", dataIndex: "userId" },
-  // { title: "重试次数", dataIndex: "retryTm" },
-  // { title: "通知", dataIndex: "notice" },
-  // { title: "SID", dataIndex: "sid" },
   { title: "状态", dataIndex: "status", slotName: "status" },
   {
     title: "操作",

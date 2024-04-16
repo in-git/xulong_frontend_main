@@ -1,37 +1,32 @@
 <template>
   <a-layout class="main-layout">
-    <a-layout>
-      <a-layout-header class="px-16 layout-header">
-        <div class="flex justify-between align-center h-100">
-          <div class="text-center">
-            <img fit="fill" :preview="false" :src="pageSetting.logo" height="40" />
-          </div>
-          <HeadRight />
+    <a-layout-header class="px-16 layout-header">
+      <div class="flex justify-between align-center h-100">
+        <div class="text-center">
+          <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
         </div>
-      </a-layout-header>
-      <KeepAlive>
-        <a-layout>
-          <a-layout-sider :width="240">
-            <SidebarVue />
-          </a-layout-sider>
-          <a-layout-content>
-            <div class="pb-12">
-              <a-breadcrumb>
-                <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-                <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-                  {{ item.meta.title }}
-                </a-breadcrumb-item>
-              </a-breadcrumb>
-            </div>
-
-            <router-view></router-view>
-          </a-layout-content>
-        </a-layout>
-      </KeepAlive>
-    </a-layout>
+        <HeadRight />
+      </div>
+    </a-layout-header>
+    <KeepAlive>
+      <a-layout>
+        <a-layout-sider :width="240" :theme="pageForm.theme">
+          <SidebarVue />
+        </a-layout-sider>
+        <a-layout-content>
+          <div class="pb-12">
+            <a-breadcrumb>
+              <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
+              <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
+                {{ item.meta.title }}
+              </a-breadcrumb-item>
+            </a-breadcrumb>
+          </div>
+          <router-view></router-view>
+        </a-layout-content>
+      </a-layout>
+    </KeepAlive>
   </a-layout>
-  <!-- 用户设置 -->
-  <user-setting />
 </template>
 
 <script lang="ts" setup>
@@ -41,9 +36,7 @@ import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import { onMounted } from "vue";
 import HeadRight from "./head/HeadRight.vue";
-import UserSetting from "./head/user-setting/UserSetting.vue";
-
-import { pageSetting } from "./data";
+import { pageForm } from "./head/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
 
@@ -60,9 +53,10 @@ const initLang = async () => {
 const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
-  const { logo, title } = JSON.parse(result.data);
-  pageSetting.value.logo = logo;
-  pageSetting.value.title = title ?? "ESL";
+  const { logo, title, theme } = JSON.parse(result.data);
+  pageForm.value.logo = logo;
+  pageForm.value.theme = theme;
+  pageForm.value.title = title ?? "ESL";
   document.title = title || "ESL";
 };
 
@@ -79,7 +73,6 @@ onMounted(async () => {
   .layout-header {
     position: sticky;
     top: 0;
-    background: white !important;
     z-index: 100;
     border-bottom: 1px solid #ddd;
   }
