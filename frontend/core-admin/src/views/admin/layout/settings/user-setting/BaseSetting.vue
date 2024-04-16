@@ -48,9 +48,9 @@ import { getUserProfile, updateUserProfile } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { computed, ref } from "vue";
-import FileSelector from "../../components/file-selector/FileSelector.vue";
-import { showUserModal } from "../bus";
+import { showUserModal } from "./bus";
 
 const showFileSelector = ref(false);
 const t = translate("用户管理");
@@ -94,3 +94,4 @@ const submit = async () => {
 </script>
 
 <style lang="scss" scoped></style>
+./bus

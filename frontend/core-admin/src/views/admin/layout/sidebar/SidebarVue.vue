@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-menu v-model:open-keys="openKeys" :collapsed="collapsed" @menu-item-click="onClickMenuItem">
+    <a-menu v-model:open-keys="openKeys" :collapsed="false" @menu-item-click="onClickMenuItem">
       <template v-for="item in menuList" :key="item.id">
         <template v-if="!item.meta">
           <div v-show="!item.hidden">
@@ -43,7 +43,6 @@ import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { collapsed } from "./bus";
 
 function convertToCamelCase(input: string): string {
   return input
@@ -109,3 +108,4 @@ watch(
   }
 );
 </script>
+./settings/user-setting/bus

@@ -1,12 +1,5 @@
 <template>
-  <div class="template-container p-12">
-    <a-breadcrumb class="mb-12">
-      <a-breadcrumb-item>
-        <IconApps />
-      </a-breadcrumb-item>
-      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-      <a-breadcrumb-item>固件升级</a-breadcrumb-item>
-    </a-breadcrumb>
+  <div class="template-container">
     <TableVue></TableVue>
     <a-drawer
       v-model:visible="showForm"

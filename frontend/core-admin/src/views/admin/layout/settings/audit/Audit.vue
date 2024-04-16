@@ -36,7 +36,8 @@ const columns = [
 const getList = () => {
   saasMapList({
     pageNum: 1,
-    pageSize: 10
+    pageSize: 10,
+    total: 0
   }).then((res) => {
     tableData.value = res.rows;
   });

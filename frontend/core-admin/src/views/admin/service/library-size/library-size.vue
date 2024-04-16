@@ -1,14 +1,5 @@
 <template>
   <div class="template-container">
-    <a-breadcrumb>
-      <a-breadcrumb-item>
-        <IconApps />
-      </a-breadcrumb-item>
-      <a-breadcrumb-item>
-        <IconHome />
-      </a-breadcrumb-item>
-      <a-breadcrumb-item>素材列表</a-breadcrumb-item>
-    </a-breadcrumb>
     <TableVue></TableVue>
     <a-drawer
       v-model:visible="sizeShowForm"

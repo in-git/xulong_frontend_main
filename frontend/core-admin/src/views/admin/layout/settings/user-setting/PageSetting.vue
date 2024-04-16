@@ -54,9 +54,9 @@ import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { onMounted, onUnmounted, ref } from "vue";
-import FileSelector from "../../components/file-selector/FileSelector.vue";
-import { pageSetting, showUserModal } from "../bus";
+import { pageSetting, showUserModal } from "./bus";
 
 const showFileSelector = ref();
 const t = translate("用户管理");
@@ -100,3 +100,4 @@ onUnmounted(() => {
   }
 }
 </style>
+./bus

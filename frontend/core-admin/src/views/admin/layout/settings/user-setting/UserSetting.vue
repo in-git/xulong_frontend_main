@@ -16,8 +16,8 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { showUserModal } from "../bus";
 import BaseSetting from "./BaseSetting.vue";
+import { showUserModal } from "./bus";
 import PageSetting from "./PageSetting.vue";
 import Password from "./Password.vue";
 
@@ -39,3 +39,4 @@ $hh: 32px;
   padding: 0 12px;
 }
 </style>
+./bus

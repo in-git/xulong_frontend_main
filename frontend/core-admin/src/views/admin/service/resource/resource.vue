@@ -1,13 +1,5 @@
 <template>
   <div class="relative">
-    <a-breadcrumb>
-      <a-breadcrumb-item>
-        <IconApps />
-      </a-breadcrumb-item>
-      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-      <a-breadcrumb-item>商品素材</a-breadcrumb-item>
-    </a-breadcrumb>
-
     <ResourceTable />
     <FormVue />
   </div>

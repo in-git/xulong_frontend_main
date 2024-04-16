@@ -43,7 +43,7 @@ import { updateUserPwd } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { ref } from "vue";
-import { showUserModal } from "../bus";
+import { showUserModal } from "./bus";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");
@@ -67,3 +67,4 @@ const submit = async () => {
   background-color: #f8f8f8;
 }
 </style>
+./bus

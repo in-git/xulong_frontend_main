@@ -1,12 +1,5 @@
 <template>
   <div>
-    <a-breadcrumb class="mb-12">
-      <a-breadcrumb-item>
-        <IconApps />
-      </a-breadcrumb-item>
-      <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-      <a-breadcrumb-item>Library</a-breadcrumb-item>
-    </a-breadcrumb>
     <div class="flex-1 card-head">
       <a-card :bordered="false">
         <template #title> 素材列表 </template>

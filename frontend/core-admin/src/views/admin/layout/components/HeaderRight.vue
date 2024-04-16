@@ -14,22 +14,29 @@
         <icon-translate :size="18" />
       </a-button>
       <template #content>
-        <a-menu>
-          <a-menu-item v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
-            <div v-if="item.value === '中文'">Chinese</div>
-            <div v-else>
-              {{ item.value }}
-            </div>
-          </a-menu-item>
-          <a-menu-item v-auth>
-            <a :href="langFile" download="file.xlsx" target="_blank">
-              {{ t["翻译文件"] }}<icon-download />
-            </a>
-          </a-menu-item>
-          <a-menu-item v-auth @click="updateTranslationFile">
-            {{ t["更新翻译"] }}
-          </a-menu-item>
-        </a-menu>
+        <a-card
+          style="width: 160px"
+          :body-style="{ padding: '0' }"
+          :bordered="false"
+          title="选择语言"
+        >
+          <a-menu>
+            <a-menu-item v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
+              <div v-if="item.value === '中文'">Chinese</div>
+              <div v-else>
+                {{ item.value }}
+              </div>
+            </a-menu-item>
+            <a-menu-item v-auth>
+              <a :href="langFile" download="file.xlsx" target="_blank">
+                {{ t["翻译文件"] }}<icon-download />
+              </a>
+            </a-menu-item>
+            <a-menu-item v-auth @click="updateTranslationFile">
+              {{ t["更新翻译"] }}
+            </a-menu-item>
+          </a-menu>
+        </a-card>
       </template>
     </a-dropdown>
 
@@ -39,7 +46,12 @@
       </a-button>
 
       <template #content>
-        <a-card :bordered="false" :body-style="{ padding: '0' }" :title="userInfo?.userName">
+        <a-card
+          :bordered="false"
+          :body-style="{ padding: '0' }"
+          style="width: 200px"
+          :title="userInfo?.userName"
+        >
           <a-menu>
             <a-menu-item @click="showUserModal = true">
               {{ t["个人中心"] }}
@@ -59,7 +71,7 @@
     </a-dropdown>
 
     <a-modal v-if="userInfo?.admin" v-model:visible="audit.visible" width="800px" title="操作">
-      <Audit />
+      <AuditVue />
     </a-modal>
 
     <FontVue></FontVue>
@@ -74,11 +86,10 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 import { computed, onMounted, ref } from "vue";
-import { showUserModal } from "../bus";
-
 import { showExcel } from "../../function/excel/bus";
 import FontVue from "../../function/font/Font.vue";
-import Audit from "./Audit.vue";
+import AuditVue from "../settings/audit/Audit.vue";
+import { showUserModal } from "../settings/user-setting/bus";
 
 const userInfo = computed(() => {
   return getUserInfo();

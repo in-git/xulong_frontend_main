@@ -33,7 +33,6 @@
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
 
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
@@ -62,7 +61,6 @@ const getResult = (result: any) => {
     Message.warning(result.msg);
   }
 };
-const current = ref();
 const list: Types[] = [
   {
     title: "标签批量新增",
@@ -136,5 +134,23 @@ const list: Types[] = [
 </script>
 
 <style lang="scss" scoped>
-@import "./style";
+.card-list {
+  display: grid;
+  grid-template-columns: 0.5fr 0.5fr;
+  gap: 20px;
+  place-items: center;
+  padding-bottom: 40px;
+}
+.desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* 指定显示的行数 */
+  min-height: 60px;
+  -webkit-box-orient: vertical;
+  background-color: #f5f2f3;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
 </style>

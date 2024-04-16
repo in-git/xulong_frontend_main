@@ -163,8 +163,7 @@ export const ossUpload = async (file: File, path: string) => {
 };
 export const logoff = () => {
   const store = userStore();
+  localStorage.setItem("user", "");
   localStorage.setItem("lang", "");
-  store.$state.token = "";
-  store.$state.userInfo = null;
-  window.location.reload();
+  window.location.href = "/";
 };
