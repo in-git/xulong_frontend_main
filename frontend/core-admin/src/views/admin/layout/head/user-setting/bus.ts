@@ -10,5 +10,15 @@ interface PageForm {
 export const pageForm = ref<PageForm>({
   title: "",
   logo: "",
-  theme: undefined
+  theme: "light"
 });
+export const themeOptions = [
+  {
+    label: "黑暗",
+    value: "dark"
+  },
+  {
+    label: "亮色",
+    value: "light"
+  }
+];

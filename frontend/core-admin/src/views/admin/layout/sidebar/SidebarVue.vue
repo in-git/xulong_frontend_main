@@ -68,7 +68,7 @@ onMounted(async () => {
   }
   const path = route.path as any;
   const currentPath = path.replaceAll("/", "");
-  console.log(currentPath);
+  breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
 });
 
 const onClickMenuItem = async (item: string) => {

@@ -26,13 +26,7 @@
 
         <a-form-item field="logo" label="主题">
           <div class="text-right w-100">
-            <a-switch
-              v-model="pageForm.theme"
-              unchecked-value="dark"
-              checked-value="light"
-              unchecked-text="黑暗"
-              checked-text="默认"
-            ></a-switch>
+            <a-radio-group v-model="pageForm.theme" :options="themeOptions"></a-radio-group>
           </div>
         </a-form-item>
 
@@ -68,7 +62,7 @@ import translate from "@/hook/useTranslate";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
-import { pageForm, showUserModal } from "./bus";
+import { pageForm, showUserModal, themeOptions } from "./bus";
 
 const showFileSelector = ref();
 const t = translate("用户管理");
