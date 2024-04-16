@@ -1,5 +1,5 @@
 <template>
-  <a-layout class="main-layout">
+  <a-layout class="main-layout" :class="pageForm.theme">
     <a-layout-header class="px-16 layout-header">
       <div class="flex justify-between align-center h-100">
         <div class="text-center">
@@ -8,24 +8,22 @@
         <HeadRight />
       </div>
     </a-layout-header>
-    <KeepAlive>
-      <a-layout>
-        <a-layout-sider :width="240" :theme="pageForm.theme">
-          <SidebarVue />
-        </a-layout-sider>
-        <a-layout-content>
-          <div class="pb-12">
-            <a-breadcrumb>
-              <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-              <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-                {{ item.meta.title }}
-              </a-breadcrumb-item>
-            </a-breadcrumb>
-          </div>
-          <router-view></router-view>
-        </a-layout-content>
-      </a-layout>
-    </KeepAlive>
+    <a-layout>
+      <a-layout-sider :width="240" :theme="pageForm.theme">
+        <SidebarVue />
+      </a-layout-sider>
+      <a-layout-content>
+        <div class="pb-12">
+          <a-breadcrumb>
+            <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
+            <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
+              {{ item.meta.title }}
+            </a-breadcrumb-item>
+          </a-breadcrumb>
+        </div>
+        <router-view></router-view>
+      </a-layout-content>
+    </a-layout>
   </a-layout>
 </template>
 
@@ -91,5 +89,11 @@ onMounted(async () => {
 ::v-deep(.arco-layout-sider) {
   border-right: 1px solid #ddd;
   height: calc(100vh - 64px);
+}
+.dark {
+  background-color: var(--color-neutral-10);
+}
+.light {
+  background-color: white;
 }
 </style>
