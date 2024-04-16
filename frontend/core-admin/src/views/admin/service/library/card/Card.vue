@@ -15,9 +15,13 @@
             </a-popconfirm>
           </template>
           <template #cover>
-            <div class="text-center p-8 media">
+            <!-- 封面图片 -->
+            <div v-if="item.status === '0'" class="media">
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
               <video v-else-if="1" controls :src="item.uri" height="120"></video>
+            </div>
+            <div v-else-if="item.status === '2'" class="media reject">
+              {{ item.reason }}
             </div>
           </template>
           <a-card-meta>
@@ -69,13 +73,19 @@ onMounted(async () => {
 .media {
   height: 120px;
   overflow: hidden;
+  padding: 8px;
+  display: flex;
+  place-items: center;
+  place-content: center;
   img,
   video {
     height: 100%;
     object-fit: contain;
   }
 }
-
+.reject {
+  background: #f8f5f2;
+}
 .card {
   overflow-y: auto !important;
   height: 100%;

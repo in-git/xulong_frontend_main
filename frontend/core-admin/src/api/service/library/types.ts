@@ -13,12 +13,14 @@ export interface Library {
   lang: string;
   word: string;
   uri: string;
+  reason?: string;
   /* 0:私有，1：共享 */
   share: "0" | "1";
   md5: string;
   format: string;
   bytes: number;
   oss: "0" | "1";
+  /* 0：正常，1：审核中，2：被驳回 */
   status: "0" | "1" | "2";
   deptId: string;
   sizeId: string | number;
