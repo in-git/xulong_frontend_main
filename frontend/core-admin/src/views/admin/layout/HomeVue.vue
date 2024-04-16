@@ -32,7 +32,6 @@
   </a-layout>
   <!-- 用户设置 -->
   <user-setting />
-  <UpdateExcel></UpdateExcel>
 </template>
 
 <script lang="ts" setup>
@@ -41,7 +40,6 @@ import { getUserProfile } from "@/api/service/user";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import { onMounted } from "vue";
-import UpdateExcel from "../function/excel/UpdateExcel.vue";
 import HeadRight from "./head/HeadRight.vue";
 import UserSetting from "./head/user-setting/UserSetting.vue";
 

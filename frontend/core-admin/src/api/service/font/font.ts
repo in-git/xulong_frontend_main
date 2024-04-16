@@ -9,7 +9,7 @@ export function queryFont(query?: IQueryParams): Promise<ITableResponse<Font>> {
     params: query
   });
 }
-export function font(data?: IQueryParams): Promise<IResponse<Font>> {
+export function font(data?: Partial<IQueryParams>): Promise<IResponse<Font>> {
   return http.request({
     url: "/fonts/fonts",
     method: "post",

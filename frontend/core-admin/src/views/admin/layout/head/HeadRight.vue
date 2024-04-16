@@ -1,7 +1,7 @@
 <template>
   <div class="flex gc-24 align-center">
     <a-tooltip :content="t['批量更新']">
-      <a-button shape="circle" @click="showExcel = true">
+      <a-button shape="circle" @click="showBatchUpdate = true">
         <IconFile />
       </a-button>
     </a-tooltip>
@@ -72,7 +72,7 @@
     <a-modal v-model:visible="visible" width="800px" title="操作">
       <AuditVue v-if="userInfo?.admin" />
     </a-modal>
-
+    <BatchUpdate></BatchUpdate>
     <FontVue></FontVue>
   </div>
 </template>
@@ -85,10 +85,11 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
-import { showExcel } from "../../function/excel/bus";
-import FontVue from "../../function/font/Font.vue";
-
 import AuditVue from "./audit/Audit.vue";
+import BatchUpdate from "./batch-update/BatchUpdate.vue";
+import FontVue from "./font/Font.vue";
+
+import { showBatchUpdate } from "./batch-update/bus";
 import { showUserModal } from "./user-setting/bus";
 
 const userInfo = getUserInfo();
@@ -128,3 +129,4 @@ onMounted(async () => {
   border: 1px solid #ddd;
 }
 </style>
+./batch-update/bus

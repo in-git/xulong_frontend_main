@@ -15,13 +15,13 @@ export interface Routers {
   meta: Meta;
 }
 
-// eslint-disable-next-line import/prefer-default-export
 export const breadcrumbItems = ref<Routers[]>([]);
-export function findRouterByPath(
+
+export const findRouterByPath = (
   path: string,
   routers: Routers[],
   parents: Routers[] = []
-): Routers[] | null {
+): Routers[] | null => {
   // eslint-disable-next-line no-restricted-syntax
   for (const router of routers) {
     // 如果当前路由项的路径与目标路径匹配，则返回包含当前项及其父级的数组
@@ -40,4 +40,4 @@ export function findRouterByPath(
 
   // 如果未找到匹配项，则返回 null
   return null;
-}
+};

@@ -1,6 +1,6 @@
 <template>
   <a-modal
-    v-model:visible="showExcel"
+    v-model:visible="showBatchUpdate"
     :title="t['批量更新']"
     class="update-excel"
     width="700px"
@@ -37,7 +37,7 @@ import { Message } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
-import { showExcel } from "./bus";
+import { showBatchUpdate } from "./bus";
 
 type Types = {
   title: string;

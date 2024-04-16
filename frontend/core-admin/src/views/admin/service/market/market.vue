@@ -44,28 +44,30 @@
       </div>
     </a-card>
     <a-card :loading="loading">
-      <ul v-if="cardList.length > 0" class="list">
-        <li v-for="item in cardList" :key="item.templateId" class="template-list">
-          <div class="image-box">
-            <a-image :src="item.imgSrc" />
-          </div>
-          <div class="mt-12 flex justify-between align-center actions">
-            <div class="flex gc-4 align-center">
-              <div class="title">{{ item.templateName.slice(0, 16) }}</div>
+      <div class="template-list">
+        <a-card v-for="item in cardList" :key="item.templateId" class="w-100">
+          <template #cover>
+            <div class="cover">
+              <a-image height="120px" class="w-100" :src="item.imgSrc" />
             </div>
-            <div class="copy">
-              <a-button type="primary" @click="copy(item.templateId || '')">
-                {{ t["复制"] }}
-              </a-button>
-            </div>
-          </div>
-
-          <div class="size">
-            <a-tag>{{ item.resolutionDesc }}</a-tag>
-          </div>
-        </li>
-      </ul>
-      <a-empty v-else></a-empty>
+          </template>
+          <a-card-meta :title="item.templateName">
+            <template #description>
+              <div class="flex justify-between align-center">
+                <div class="title">{{ item.templateName.slice(0, 16) }}</div>
+                <div class="size">
+                  <a-tag>{{ item.resolutionDesc }}</a-tag>
+                </div>
+              </div>
+            </template>
+          </a-card-meta>
+          <template #actions>
+            <a-button size="mini" type="primary" @click="copy(item.templateId || '')">
+              {{ t["复制"] }}
+            </a-button>
+          </template>
+        </a-card>
+      </div>
     </a-card>
     <a-modal v-model:visible="visible" :title="t['复制模板']" :footer="false" width="400px">
       <div class="my-12">
@@ -118,7 +120,8 @@ const query = ref<Required<IQueryParams>>({
   total: 0,
   isAsc: "desc",
   orderByColumn: "create_time",
-  scoped: "0"
+  scoped: "0",
+  scope: ""
 });
 const cardList = ref<ITemplate[]>([]);
 /* 分辨率列表 */

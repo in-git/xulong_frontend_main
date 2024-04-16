@@ -21,9 +21,9 @@ import { updateFile } from "@/api/service/utils";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
+import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
-import InDelete from "../../components/InDelete.vue";
 import { showFontModal } from "./bus";
 import { columns } from "./columns";
 
