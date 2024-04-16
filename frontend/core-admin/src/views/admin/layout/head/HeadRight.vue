@@ -131,4 +131,3 @@ onMounted(async () => {
   border: 1px solid #ddd;
 }
 </style>
-./batch-update/bus

@@ -40,7 +40,7 @@ import { routes } from "@/router";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
 function convertToCamelCase(input: string): string {
@@ -49,6 +49,7 @@ function convertToCamelCase(input: string): string {
     .replace(/^[a-z]/, (match) => match.toUpperCase());
 }
 
+const route = useRoute();
 const openKeys = ref([]);
 const t = translate("菜单");
 const router = useRouter();
@@ -65,6 +66,9 @@ onMounted(async () => {
       name: "login"
     });
   }
+  const path = route.path as any;
+  const currentPath = path.replaceAll("/", "");
+  console.log(currentPath);
 });
 
 const onClickMenuItem = async (item: string) => {

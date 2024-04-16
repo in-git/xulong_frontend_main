@@ -85,9 +85,6 @@ onMounted(async () => {
 }
 .reject {
   background: #f8f5f2;
-}
-.card {
-  overflow-y: auto !important;
-  height: 100%;
+  color: red;
 }
 </style>
