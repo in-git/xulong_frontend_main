@@ -128,10 +128,6 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/",
     name: "login",
     component: () => import("../views/login/LoginVue.vue")
-  },
-  {
-    path: "/:catchAll(.*)",
-    component: () => import("@/views/admin/function/status/NotFoundComponent.vue")
   }
 ];
 const router = createRouter({

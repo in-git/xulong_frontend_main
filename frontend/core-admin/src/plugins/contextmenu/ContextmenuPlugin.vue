@@ -5,7 +5,6 @@
     :style="style"
     :class="[
       theme,
-      klass,
       filterBoolean(shadow, 'has-shadow', 'no-shadow'),
       filterBoolean(hasBorder, 'has-border')
     ]"
@@ -178,9 +177,6 @@ const style = computed(() => {
     left: `${offset.value.x}px`,
     top: `${offset.value.y}px`
   };
-});
-const klass = computed(() => {
-  return [props.theme ? "light" : "dark"];
 });
 
 onMounted(() => {

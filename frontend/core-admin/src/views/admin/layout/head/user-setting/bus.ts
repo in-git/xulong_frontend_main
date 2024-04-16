@@ -10,5 +10,5 @@ interface PageForm {
 export const pageForm = ref<PageForm>({
   title: "",
   logo: "",
-  theme: "dark"
+  theme: undefined
 });
