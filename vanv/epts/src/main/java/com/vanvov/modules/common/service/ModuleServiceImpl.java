@@ -47,8 +47,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.bytedeco.ffmpeg.global.avcodec;
-import org.bytedeco.javacv.FFmpegFrameGrabber;
-import org.bytedeco.javacv.FFmpegFrameRecorder;
+import org.bytedeco.javacv.Frame;
+import org.bytedeco.javacv.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -58,6 +58,7 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.ParseException;
 import java.util.List;
@@ -660,12 +661,10 @@ public class ModuleServiceImpl implements IModuleService {
 
             // 从远端读取视频
             try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
-                ff.start();
                 // 设置最大码率
                 int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
                 // MP4、分辨率、码率
                 if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
-                    ff.stop();
                     ff.release();
                     log.info("源文件无需转码 {}", vURL);
                     return;
@@ -679,7 +678,6 @@ public class ModuleServiceImpl implements IModuleService {
                 if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4"))) {
                     try {
                         HttpHelper.remoteFile(output, t -> t);
-                        ff.stop();
                         ff.release();
                         log.info("{} 已存在转码文件.", output);
                         return;
@@ -700,7 +698,6 @@ public class ModuleServiceImpl implements IModuleService {
                 try {
                     bytes = HttpHelper.remoteFile(vURL, t -> t);
                 } catch (RuntimeException ignored) {
-                    ff.stop();
                     ff.release();
                     log.error("GET VIDEO ERROR! {}", vURL);
                     return;
@@ -734,7 +731,6 @@ public class ModuleServiceImpl implements IModuleService {
                     input.stop();
                     input.release();
                 }
-                ff.stop();
                 ff.release();
 
                 int index = output.lastIndexOf("/");
@@ -767,6 +763,22 @@ public class ModuleServiceImpl implements IModuleService {
                 log.error("JAVACV:", e);
             }
         }, 500, TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public BufferedImage videoScreenShot(EptAttribute attribute) {
+        try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(attribute.getImg())); Java2DFrameConverter converter = new Java2DFrameConverter()) {
+            ff.start();
+            Frame frame = ff.grabImage();
+            BufferedImage image = converter.convert(frame);
+            image = ImageUtils.imageScale(image, attribute.getWidth(), (int) ((attribute.getWidth() / (float) ff.getImageWidth()) * ff.getImageHeight()));
+            ff.stop();
+            ff.release();
+            return image;
+        } catch (MalformedURLException | FrameGrabber.Exception e) {
+            log.error("CAN NOT INPUT VIDEO.", e);
+        }
+        return null;
     }
 
     /**

@@ -112,6 +112,11 @@ public interface IModuleService {
     void videoTranscode(EptAttribute attribute);
 
     /**
+     * 视频截图
+     */
+    BufferedImage videoScreenShot(EptAttribute attribute);
+
+    /**
      * @param entry     分组价签
      * @param subs      模版数据
      * @param configure 执行参数

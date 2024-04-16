@@ -19,7 +19,7 @@
     <!-- 列表字段 -->
     <sql id="EptQueueUpgrade_Column_List">
         queue_id , tag_code , station_num , send_time , done_time , retry_times , fw_version , fw_target , status ,
-        dept_id
+        username , operator , dept_id
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptQueueUpgradeResult">

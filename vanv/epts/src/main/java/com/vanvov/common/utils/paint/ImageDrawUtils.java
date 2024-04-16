@@ -124,20 +124,26 @@ public final class ImageDrawUtils {
             }
             // 根据视频大小绘制一张黑底白字图
             if ("video".equalsIgnoreCase(type) || "d-video".equalsIgnoreCase(type)) {
-                attribute.setText("VIDEO");
-                attribute.setBgColor("black");
-                attribute.setTextColor("white");
-                attribute.setPosition("flex-s");
-                attribute.setBold(true);
-                attribute.setFontSize(String.valueOf(attribute.getHeight() / 4));
-                BufferedImage text = ImageUtils.drawText(attribute);
-                if (text == null) continue;
-                eptTemplateBytes.add(new EptTemplateBytes(attribute, text));
 
+                BufferedImage image;
                 if (StrUtils.isURL(attribute.getImg())) {
                     IModuleService service = SpringUtils.getBean(IModuleService.class);
+                    // 截图
+                    image = service.videoScreenShot(attribute);
+                    // 转码
                     service.videoTranscode(attribute);
+                } else {
+                    attribute.setText("VIDEO");
+                    attribute.setBgColor("black");
+                    attribute.setTextColor("white");
+                    attribute.setPosition("flex-s");
+                    attribute.setBold(true);
+                    attribute.setFontSize(String.valueOf(attribute.getHeight() / 4));
+                    image = ImageUtils.drawText(attribute);
                 }
+                if (image == null) continue;
+
+                eptTemplateBytes.add(new EptTemplateBytes(attribute, image));
                 continue;
             }
             // 图片

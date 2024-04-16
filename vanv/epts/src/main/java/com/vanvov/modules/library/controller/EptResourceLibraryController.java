@@ -71,7 +71,7 @@ public class EptResourceLibraryController {
     public Object add(@RequestBody EptResourceLibraryVo vo) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         // 设置MD5
-        vo.setMd5(StrUtils.isBlank(vo.getMd5()) ? StrUtils.md5() : vo.getMd5());
+        vo.setMd5(StrUtils.md5());
         // 设置云存储
         vo.setOss("0");
         // 设置审核状态
@@ -90,7 +90,7 @@ public class EptResourceLibraryController {
     @PutMapping
     public Object edit(@RequestBody EptResourceLibraryVo vo) {
         // 设置MD5
-        vo.setMd5(StrUtils.isBlank(vo.getMd5()) ? StrUtils.md5() : vo.getMd5());
+        vo.setMd5(StrUtils.md5());
         // 设置云存储
         vo.setOss("0");
         // 打回状态甚至为审核中

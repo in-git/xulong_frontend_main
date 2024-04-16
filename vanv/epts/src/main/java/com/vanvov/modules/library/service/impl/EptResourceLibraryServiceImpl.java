@@ -52,12 +52,11 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
         return list == null ? new ArrayList<>() : list;
     }
 
-    @GenParamValue
     @Override
     public boolean reject(EptResourceLibraryVo library) {
         LambdaUpdateWrapper<EptResourceLibrary> wrapper = new LambdaUpdateWrapper<>();
         wrapper.set(EptResourceLibrary::getStatus, "2").set(EptResourceLibrary::getReason, library.getReason())
-                .eq(EptResourceLibrary::getStatus, "1").eq(EptResourceLibrary::getDeptId, library.getDeptId()).eq(EptResourceLibrary::getResId, library.getResId());
+                .eq(EptResourceLibrary::getStatus, "1").eq(EptResourceLibrary::getResId, library.getResId());
         return baseMapper.update(wrapper) > 0;
     }
 
