@@ -132,8 +132,7 @@ const submit = async () => {
   } else {
     libraryForm.value.uri = "";
     if (!file.file) return;
-
-    const { url } = await ossUpload(file.file, "/upload/common/");
+    const { url } = await ossUpload(file.file, "/upload/common/", true);
     libraryForm.value.uri = url;
 
     libraryForm.value.bytes = file.file?.size || 0;

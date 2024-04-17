@@ -88,7 +88,7 @@ const modelVisible = ref(false);
 const query = ref<IQueryParams>({
   pageNum: 1,
   total: 0,
-  pageSize: 0
+  pageSize: 20
 });
 
 const reset = () => {

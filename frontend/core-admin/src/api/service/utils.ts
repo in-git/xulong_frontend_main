@@ -4,8 +4,8 @@ import Axios, { AxiosResponse } from "axios";
 import { IColor } from "@/interface/shape/IStage";
 import { getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
-import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
+import { nanoid } from "nanoid";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
 
@@ -137,7 +137,7 @@ export const ossRequest = (): Promise<IResponse<OssResponse>> => {
   });
 };
 
-export const ossUpload = async (file: File, path: string) => {
+export const ossUpload = async (file: File, path: string, randomName = false) => {
   const { data: ossData } = await ossRequest();
 
   const ossConfig: OSS.Options = {
@@ -155,14 +155,18 @@ export const ossUpload = async (file: File, path: string) => {
       "Content-Type": "multipart/form-data; boundary=----WebKitFormBoundaryGTuMLzXcmYqWQYmv"
     }
   };
-  const fullName = `${path}${file.name}`;
+  let fullName = "";
+  if (randomName) {
+    fullName = nanoid();
+  } else {
+    fullName = `${path}${file.name}`;
+  }
 
   const data = await client.put(fullName, file, options);
   await client.putACL(fullName, "public-read");
   return data;
 };
 export const logoff = () => {
-  const store = userStore();
   localStorage.setItem("user", "");
   localStorage.setItem("lang", "");
   window.location.href = "/";
