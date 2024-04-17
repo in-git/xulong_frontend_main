@@ -15,6 +15,8 @@ export const reviewQuery = ref<IQueryParams>({
   name: "",
   sizeId: "",
   scope: "3",
-  status: "0"
+  status: "0",
+  orderByColumn: "res_id",
+  isAsc: "desc"
 });
 export const reviewKeys = ref<string[]>([]);

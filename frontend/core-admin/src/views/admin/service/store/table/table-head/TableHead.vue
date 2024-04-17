@@ -17,7 +17,7 @@
           </a-col>
           <a-col :span="6">
             <a-form-item label="用户名" label-col-flex="80px">
-              <a-input v-model="query.userName" allow-clear />
+              <a-input v-model="query.keyword" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">

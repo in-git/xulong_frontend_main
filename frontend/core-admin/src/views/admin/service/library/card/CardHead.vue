@@ -33,7 +33,7 @@
                 <a-select
                   v-model="libraryQuery.sizeId"
                   allow-clear
-                  :options="librarySizeData"
+                  :options="sizeOptions"
                   @change="listLibrary"
                 >
                 </a-select>
@@ -80,8 +80,8 @@
 
 <script setup lang="ts">
 import { createLibrary, listLibrary } from "../data/curd";
-import { shareOptions, typeOptions } from "../data/options";
-import { libraryQuery, librarySizeData } from "../data/table";
+import { shareOptions, sizeOptions, typeOptions } from "../data/options";
+import { libraryQuery } from "../data/table";
 
 const onChange = (page: number) => {
   libraryQuery.value.pageNum = page;

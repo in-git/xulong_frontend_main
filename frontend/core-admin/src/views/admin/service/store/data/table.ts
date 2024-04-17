@@ -15,9 +15,7 @@ export const query = ref<IQueryParams>({
   isAsc: "desc",
   orderByColumn: "create_time",
   storeName: "",
-  user: {
-    userName: ""
-  }
+  keyword: ""
 });
 
 // 已选中的元素数组

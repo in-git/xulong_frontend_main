@@ -157,7 +157,7 @@ export const ossUpload = async (file: File, path: string, randomName = false) =>
   };
   let fullName = "";
   if (randomName) {
-    fullName = nanoid();
+    fullName = `${nanoid(32)}.${file.name.split(".")[1]}`;
   } else {
     fullName = `${path}${file.name}`;
   }

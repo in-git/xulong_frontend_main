@@ -41,23 +41,16 @@ import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
 import { FileItem, Message } from "@arco-design/web-vue";
-import { computed, ref } from "vue";
+import { nanoid } from "nanoid";
+import { ref } from "vue";
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { storeOptions, typeOptions } from "../data/options";
+import { sizeOptions, storeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
 const loading = ref(false);
 const fileList = ref<FileItem[]>([]);
 
-const sizeOptions = computed(() => {
-  return librarySizeData.value.map((e) => {
-    return {
-      label: e.sizeDesc,
-      value: e.sizeId
-    };
-  });
-});
 const accept = () => {
   const mime: any = {
     "0": "image/*",
@@ -118,7 +111,8 @@ const setUri = async () => {
     return;
   }
   if (fileList.value.length === 1) {
-    libraryForm.value.uri = file.name || "";
+    libraryForm.value.name = file.name || "Untitled";
+    libraryForm.value.uri = nanoid(12);
   }
 };
 

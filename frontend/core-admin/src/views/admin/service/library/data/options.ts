@@ -1,3 +1,6 @@
+import { computed } from "vue";
+import { librarySizeData } from "./table";
+
 // eslint-disable-next-line import/prefer-default-export
 export const typeOptions = [
   {
@@ -45,3 +48,11 @@ export const storeOptions = [
     value: "1"
   }
 ];
+export const sizeOptions = computed(() => {
+  return librarySizeData.value.map((e) => {
+    return {
+      label: e.sizeDesc,
+      value: e.sizeId
+    };
+  });
+});

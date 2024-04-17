@@ -11,7 +11,9 @@
           <template v-if="deptId === item.deptId" #actions>
             <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
             <a-popconfirm content="确定删除吗" position="bottom" @ok="delLibrary(item.resId)">
-              <span> <IconDelete /> </span>
+              <span>
+                <IconDelete />
+              </span>
             </a-popconfirm>
           </template>
           <template #cover>
@@ -20,9 +22,7 @@
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
               <video v-else-if="1" controls :src="item.uri" height="120"></video>
             </div>
-            <div v-else-if="item.status === '1'" class="media audit">
-              {{ item.reason }}
-            </div>
+            <div v-else-if="item.status === '1'" class="media audit">审核中...</div>
             <div v-else-if="item.status === '2'" class="media reject">
               {{ item.reason }}
             </div>
