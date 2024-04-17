@@ -5,6 +5,7 @@ import com.alibaba.excel.annotation.ExcelProperty;
 import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.EasyRewrite;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
@@ -155,4 +156,10 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
      * 更新时间
      */
     private Date updateTime;
+
+    @ExcelProperty
+    @I18n(value = "poi.head.store")
+    @ColumnWidth(20)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
 }

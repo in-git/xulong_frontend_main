@@ -248,6 +248,9 @@ public class EptGoodsController {
         }
         // 下发关联的价签
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, vo.getGoodsId());
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        // 存储变更记录
+        iEptGoodsService.goodsRecord(sysUser, "SUNLUX", vo);
         return vo;
     }
 

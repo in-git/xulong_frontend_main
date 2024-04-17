@@ -43,6 +43,10 @@
             <if test="ew.storeManager != null  and ew.storeManager != ''">
                 and instr(store_manager,#{ew.storeManager}) > 0
             </if>
+            <if test="ew.keyword != null and ew.keyword !=''">
+                and (instr(store_name,#{ew.keyword}) > 0 or
+                id in (select dept_id from sys_user where instr(user_name,#{ew.keyword}) > 0))
+            </if>
         </where>
         <if test="ew.orderByColumn!=null">
             order by ${ew.orderByColumn}

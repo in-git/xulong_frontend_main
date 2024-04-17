@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.goods.record.mapper.EptGoodsRecordMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptGoodsRecordResult" type="com.vanvov.modules.goods.record.vo.EptGoodsRecordVo">
+        <id property="recordId" column="record_id"/>
+        <result property="goodsName" column="goods_name"/>
+        <result property="platform" column="platform"/>
+        <result property="rawData" column="raw_data"/>
+        <result property="postData" column="post_data"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="username" column="username"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptGoodsRecord_Column_List">
+        record_id , goods_name , platform , raw_data , post_data , dept_id , username , create_by , create_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptGoodsRecordResult">
+        select
+        <include refid="EptGoodsRecord_Column_List"/>
+        from ept_goods_record
+        <where>
+            <if test="ew.goodsName != null  and ew.goodsName != ''">
+                and goods_name like concat('%', #{ew.goodsName}, '%')
+            </if>
+            <if test="ew.platform != null  and ew.platform != ''">
+                and platform = #{ew.platform}
+            </if>
+            <if test="ew.rawData != null  and ew.rawData != ''">
+                and raw_data = #{ew.rawData}
+            </if>
+            <if test="ew.postData != null  and ew.postData != ''">
+                and post_data = #{ew.postData}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
+            </if>
+            <if test="ew.username != null  and ew.username != ''">
+                and username like concat('%', #{ew.username}, '%')
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

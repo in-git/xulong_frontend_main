@@ -3,6 +3,7 @@ package com.vanvov.modules.goods.goods.service.impl;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.TypeReference;
+import com.alibaba.fastjson2.filter.SimplePropertyPreFilter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -14,6 +15,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
@@ -35,11 +37,15 @@ import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.goods.goods.vo.EptGoodsVo;
+import com.vanvov.modules.goods.record.domain.EptGoodsRecord;
+import com.vanvov.modules.goods.record.service.IEptGoodsRecordService;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
 import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.saas.domain.EptSaasMap;
+import com.vanvov.modules.saas.mapper.EptSaasMapMapper;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import com.vanvov.system.domain.SysUser;
@@ -73,6 +79,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private final IEptGoodsExpandService iEptGoodsExpandService;
 
     private final IEptGoodsCategoryService iEptGoodsCategoryService;
+
+    private final IEptGoodsRecordService iEptGoodsRecordService;
+
+    private final EptSaasMapMapper saasMapMapper;
 
     private final EptStoreMapper storeMapper;
 
@@ -229,8 +239,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         List<EptGoodsVo> list = RefUtils.refExcel2Object(EptGoodsVo.class, GoodsPriceXls.class, bytes, locale);
         if (list.isEmpty()) throw new CustomI18nException("poi.read.invalid");
 
+        Long deptId = sysUser.getDeptId();
         // 查询本店的所有商品
-        List<EptGoods> goodsLists = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku, EptGoods::getGoodsName).eq(EptGoods::getDeptId, sysUser.getDeptId()).list();
+        List<EptGoods> goodsLists = lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku, EptGoods::getGoodsName).eq(EptGoods::getDeptId, deptId).list();
         Map<String, Long> mGoods = refGoodsMap(goodsLists, true);
         Map<String, Long> mGoodsSku = refGoodsMap(goodsLists, false);
         // 无效条码
@@ -241,6 +252,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             Long id = refGoodsId(mGoods, t.getBarCode());
             if ((id = id == null ? refGoodsId(mGoodsSku, t.getSku()) : id) != null) {
                 t.setGoodsId(id);
+                t.setDeptId(deptId);
                 if (digits(t)) {
                     priceList.add(t.getBarCode() == null ? t.getSku() : t.getBarCode());
                     return null;
@@ -275,6 +287,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         // 下发数据
         if (count > 0) {
             iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
+            // 存储下发记录
+            EptGoodsVo[] tGoodsList = objects.stream().map(t -> CglibBeanCopierUtils.copyProperties(t, EptGoodsVo.class)).collect(Collectors.toList()).toArray(EptGoodsVo[]::new);
+            goodsRecord(sysUser, "SUNLUX", tGoodsList);
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
         }
         // 全部更新失败
@@ -371,6 +386,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 goods.setDeptId(deptId);
                 goods.setCreateBy(sysUser.getUserName());
             } else {
+                goods.setDeptId(deptId);
                 goods.setUpdateBy(sysUser.getUserName());
             }
 
@@ -397,6 +413,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             if (!saveOrUpdate(goods)) {
                 failList.add(goods.getGoodsName());
                 continue;
+            }
+
+            if (id != null) {
+                goodsRecord(sysUser, "SUNLUX", CglibBeanCopierUtils.copyProperties(goods, EptGoodsVo.class));
             }
 
             // 增添分类
@@ -571,6 +591,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
 
             if (update(updateWrapper)) {
+                t.setDeptId(vo.getDeptId());
                 success.add(t);
             } else {
                 failed.add(t.getGoodsId());
@@ -578,6 +599,13 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects);
+        // 记录变价
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        LambdaQueryWrapper<EptSaasMap> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptSaasMap::getPlatform).eq(EptSaasMap::getUid, sysUser.getUserName());
+        EptSaasMap one = saasMapMapper.selectOne(wrapper);
+        String platform = one == null ? "UNKNOWN" : one.getPlatform();
+        goodsRecord(sysUser, platform, success.toArray(EptGoodsVo[]::new));
 
         Locale locale = tokenService.getBrowseLocale();
         // 错误消息
@@ -699,11 +727,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     public int matchLibrary(Long deptId) {
         // 查询所有素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri)
-                .and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1"))
-                .isNotNull(EptResourceLibrary::getUri)
-                .eq(EptResourceLibrary::getStatus, "0")
-                .eq(EptResourceLibrary::getDeptId, deptId);
+        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri).and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1")).isNotNull(EptResourceLibrary::getUri).eq(EptResourceLibrary::getStatus, "0").eq(EptResourceLibrary::getDeptId, deptId);
         List<EptResourceLibrary> libraries = iEptResourceLibraryService.list(wrapper);
         // 门店素材为空
         if (libraries.isEmpty()) {
@@ -712,8 +736,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 门店商品
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
-        tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
-                .eq(EptGoods::getDeptId, deptId).and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
+        tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo).eq(EptGoods::getDeptId, deptId).and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
         if (goodsList == null || goodsList.isEmpty()) {
             log.warn("门店 {} 没有素材.", deptId);
@@ -731,5 +754,46 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Set<String> vKeys = video.keySet();
 
         return 0;
+    }
+
+    @Override
+    public void goodsRecord(SysUser sysUser, String platform, EptGoodsVo... goods) {
+        if (goods == null || goods.length == 0) return;
+        // 商品ID
+        List<Long> idList = Arrays.stream(goods).map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(idList.size() == 1, EptGoods::getGoodsId, idList.get(0)).in(idList.size() > 1, EptGoods::getGoodsId, idList);
+        // 商品数据
+        List<EptGoods> goodsList = baseMapper.selectList(wrapper);
+        if (goodsList == null || goodsList.isEmpty()) return;
+
+        SimplePropertyPreFilter filter = new SimplePropertyPreFilter();
+        filter.getExcludes().add("deptId");
+        filter.getExcludes().add("refreshTimes");
+        filter.getExcludes().add("createBy");
+        filter.getExcludes().add("createTime");
+        filter.getExcludes().add("updateBy");
+        filter.getExcludes().add("updateTime");
+
+        Map<Long, String> tGoods = goodsList.stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> JSON.toJSONString(t, filter)));
+
+        // 数据转换
+        List<EptGoodsRecord> records = Arrays.stream(goods).map(t -> {
+            String rawData = tGoods.get(t.getGoodsId());
+            String postData = JSON.toJSONString(t, filter);
+
+            EptGoodsRecord record = new EptGoodsRecord();
+            record.setGoodsName(t.getGoodsName());
+            record.setPlatform(platform);
+            record.setRawData(rawData == null ? "" : rawData);
+            record.setPostData(postData);
+            record.setDeptId(t.getDeptId());
+            record.setUsername(sysUser.getUserName());
+            record.setCreateBy(sysUser.getNickName());
+            record.setCreateTime(new Date());
+            return record;
+        }).distinct().collect(Collectors.toList());
+        // 批量写入商品操作记录
+        iEptGoodsRecordService.saveBatch(records);
     }
 }

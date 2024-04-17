@@ -86,4 +86,13 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @param deptId 门店ID
      */
     int matchLibrary(Long deptId);
+
+    /**
+     * 记录变价数据
+     *
+     * @param sysUser  操作用户
+     * @param platform 来源标识
+     * @param goods    商品数据
+     */
+    void goodsRecord(SysUser sysUser, String platform, EptGoodsVo... goods);
 }
