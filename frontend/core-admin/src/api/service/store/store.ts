@@ -17,6 +17,13 @@ export function delStore(id: Array<string>) {
     method: "delete"
   });
 }
+// 查询门店
+export function editStore(id: string) {
+  return http.request({
+    url: `/store/store/${id}`,
+    method: "get"
+  });
+}
 // 新增门店
 export function addStore(data: IStore) {
   return http.request({

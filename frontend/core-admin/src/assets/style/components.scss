@@ -49,6 +49,7 @@ hr {
   position: relative;
   display: flex;
   flex-direction: column;
+  height: calc(100% - 36px);
 }
 .system-head {
   display: flex;

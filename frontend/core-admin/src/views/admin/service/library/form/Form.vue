@@ -61,7 +61,7 @@ const sizeOptions = computed(() => {
 const accept = () => {
   const mime: any = {
     "0": "image/*",
-    "1": "video/*",
+    "1": "video/mp4",
     "2": ".ttf, .otf, .woff, .woff2"
   };
   return mime[libraryForm.value.type];
@@ -105,7 +105,6 @@ const checkResource = (file: File) => {
         }
         res(false);
       };
-      video.onerror = () => {};
     }
   });
 };
