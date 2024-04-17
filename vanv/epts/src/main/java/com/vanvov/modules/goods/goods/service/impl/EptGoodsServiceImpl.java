@@ -23,6 +23,7 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.GoodsPriceXls;
 import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.domain.Similar;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -55,6 +56,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.xm.Similarity;
 
 import javax.validation.constraints.NotNull;
 import java.util.*;
@@ -752,8 +754,50 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         Set<String> iKeys = image.keySet();
         Set<String> vKeys = video.keySet();
+        int count = 0;
+        for (EptGoods goods : goodsList) {
+            boolean match = false;
 
-        return 0;
+            String name = goods.getGoodsName();
+            String goodsPhoto = goods.getGoodsPhoto();
+            if (goodsPhoto == null || goodsPhoto.isEmpty()) {
+                String string = iKeys.stream()
+                        .map(t -> new Similar<>(t, Similarity.charBasedSimilarity(t, name)))
+                        .filter(t -> t.getValue() > 0).min((o1, o2) -> (int) (o2.getValue() - o1.getValue()))
+                        .map(Similar::getKey)
+                        .orElse(null);
+                log.info("similarity_1: {} {}", name, string);
+                if (string != null) {
+                    goods.setGoodsPhoto(image.get(string));
+                    match = true;
+                }
+            }
+
+            String goodsVideo = goods.getGoodsVideo();
+            if (goodsVideo == null || goodsVideo.isEmpty()) {
+                String string = vKeys.stream()
+                        .map(t -> new Similar<>(t, Similarity.charBasedSimilarity(t, name)))
+                        .filter(t -> t.getValue() > 0).min((o1, o2) -> (int) (o2.getValue() - o1.getValue()))
+                        .map(Similar::getKey)
+                        .orElse(null);
+                log.info("similarity_2: {} {}", name, string);
+                if (string != null) {
+                    goods.setGoodsVideo(video.get(string));
+                    match = true;
+                }
+
+                if (match) {
+                    LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
+                    updateWrapper.set(EptGoods::getGoodsPhoto, goods.getGoodsPhoto())
+                            .set(EptGoods::getGoodsVideo, goods.getGoodsVideo())
+                            .eq(EptGoods::getGoodsId, goods.getGoodsId());
+
+                    if (baseMapper.update(updateWrapper) > 0) count++;
+                }
+            }
+        }
+
+        return count;
     }
 
     @Override

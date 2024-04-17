@@ -141,8 +141,6 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
         // 图片下发
         if (object.getTaskFlag() == 0) {
             object.getTypeTaskAttr().forEach(t -> {
-                remove_white(ENROLL_RECV, t.getTagCode());
-
                 // 查询队列ID
                 String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
@@ -217,6 +215,9 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 } else {
                     log.warn("{} NOT FOUND QUEUE_ID IN REDIS. {}", t.getTagCode(), t);
                 }
+                if (t.getState() != 0x80) {
+                    remove_white(ENROLL_RECV, t.getTagCode());
+                }
             });
             return;
         }
@@ -224,8 +225,6 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
         // 固件升级
         if (object.getTaskFlag() == 1) {
             object.getTypeTaskAttr().forEach(t -> {
-                remove_white(ENROLL_RECV, t.getTagCode());
-
                 // 查询队列ID
                 String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
@@ -250,6 +249,9 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 } else {
                     log.warn("{} NOT FOUND QUEUE_ID IN REDIS.[U] {}", t.getTagCode(), t);
                 }
+                if (t.getState() != 0x80) {
+                    remove_white(ENROLL_RECV, t.getTagCode());
+                }
             });
             return;
         }
@@ -257,8 +259,6 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
         // 闪灯
         if (object.getTaskFlag() == 2) {
             object.getTypeTaskAttr().forEach(t -> {
-                remove_white(ENROLL_RECV, t.getTagCode());
-
                 // 查询队列ID
                 String str = RedisKey.PRICE_TAG_CALL_QUEUE_ID + t.getTagCode() + "_" + t.getPacketSn();
                 // 查找关联的QUEUE：tagCode_SN => queueId
@@ -274,6 +274,9 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                     redisCacheService.deleteObject(str);
                 } else {
                     log.warn("{} NOT FOUND QUEUE_ID IN REDIS.[L] {}", t.getTagCode(), t);
+                }
+                if (t.getState() != 0x80) {
+                    remove_white(ENROLL_RECV, t.getTagCode());
                 }
             });
         }

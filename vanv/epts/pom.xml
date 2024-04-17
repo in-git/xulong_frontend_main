@@ -340,7 +340,12 @@
             <artifactId>p6spy</artifactId>
             <version>${p6spy.version}</version>
         </dependency>
-
+        <!-- 文本相似度 -->
+        <dependency>
+            <groupId>com.github.shibing624</groupId>
+            <artifactId>similarity</artifactId>
+            <version>1.1.6</version>
+        </dependency>
         <!-- 处理图片解析-->
         <dependency>
             <groupId>com.twelvemonkeys.imageio</groupId>

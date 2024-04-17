@@ -413,4 +413,17 @@ public class EptGoodsController {
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getGoodsId, goodsIds.toArray(Serializable[]::new));
         return goodsIds;
     }
+
+    /**
+     * 自动匹配素材
+     *
+     * @param obj
+     */
+    @GenParamValue
+    @SuccessHandle
+    @PreAuthorize("hasAuthority('goods:goods:edit')")
+    @GetMapping("autoMatch")
+    public Object autoMatch(EptGoods obj) {
+        return iEptGoodsService.matchLibrary(obj.getDeptId());
+    }
 }
