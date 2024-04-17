@@ -83,7 +83,7 @@ const delByIds = async (id: string) => {
   } else {
     ids = selectedKeys.value;
   }
-  const result = await delStation(ids);
+  await delStation(ids);
   selectedKeys.value = [];
 };
 getStationNews().then((res) => {
