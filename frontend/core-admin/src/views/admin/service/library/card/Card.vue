@@ -20,6 +20,9 @@
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
               <video v-else-if="1" controls :src="item.uri" height="120"></video>
             </div>
+            <div v-else-if="item.status === '1'" class="media audit">
+              {{ item.reason }}
+            </div>
             <div v-else-if="item.status === '2'" class="media reject">
               {{ item.reason }}
             </div>
@@ -36,10 +39,10 @@
               </a-badge>
             </template>
             <template #description>
-              大小: <a-tag>{{ item.bytes }}kb</a-tag>
+              大小: <a-tag>{{ bytesToMegabytes(item.bytes) }}Kb</a-tag>
             </template>
             <template #avatar>
-              <div>
+              <div class="text-nowrap">
                 {{ item.name }}
               </div>
             </template>
@@ -64,6 +67,9 @@ onMounted(async () => {
   await listLibrary();
   await listLibrarySize();
 });
+function bytesToMegabytes(bytes: number): string {
+  return (bytes / 1024).toFixed(2);
+}
 </script>
 
 <style lang="scss" scoped>
@@ -77,14 +83,20 @@ onMounted(async () => {
   display: flex;
   place-items: center;
   place-content: center;
+  overflow: hidden;
+  width: 100%;
   img,
   video {
-    height: 100%;
+    width: 100%;
     object-fit: contain;
   }
 }
 .reject {
   background: #f8f5f2;
   color: red;
+}
+.audit {
+  background: #f8f5f2;
+  color: orange;
 }
 </style>

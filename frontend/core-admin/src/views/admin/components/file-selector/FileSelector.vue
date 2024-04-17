@@ -36,10 +36,10 @@ const onChange = () => {
   width: 80%;
   min-width: 900px;
   height: 90%;
-  min-height: 700px;
   background: white;
   z-index: 100;
   border-radius: 4px;
   box-shadow: 0 0 15px #80808081;
+  overflow-y: auto;
 }
 </style>

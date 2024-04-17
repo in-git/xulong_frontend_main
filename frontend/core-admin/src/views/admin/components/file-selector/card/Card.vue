@@ -1,61 +1,47 @@
 <template>
-  <div>
-    <a-card
-      class="card"
-      :bordered="false"
-      :loading="libraryTable.loading"
-      :body-style="{ paddingTop: '0' }"
-    >
-      <a-grid
-        v-if="libraryTable.data.length > 0"
-        :cols="{ xs: 4, sm: 3, md: 4, lg: 4, xl: 5, xxl: 6 }"
-        :col-gap="12"
-        :row-gap="12"
-        class="grid"
+  <div class="h-100">
+    <ul class="grid">
+      <li
+        v-for="(item, key) in libraryTable.data"
+        :key="key"
+        class="card-item"
+        @click="selectItem(item)"
       >
-        <a-grid-item
-          v-for="(item, key) in libraryTable.data"
-          :key="key"
-          class="card-item"
-          @click="selectItem(item)"
+        <a-card
+          :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
+          :body-style="{ padding: '8px', height: 'fit-content' }"
         >
-          <a-card
-            :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
-            :body-style="{ padding: '8px' }"
-          >
-            <template #cover>
-              <div class="text-center p-8 media">
-                <a-image
-                  v-if="item.type === '0'"
-                  height="80"
-                  width="120"
-                  fit="contain"
-                  :src="item.uri"
-                >
-                </a-image>
-                <video v-else-if="1" controls :src="item.uri" height="120"></video>
+          <template #cover>
+            <div class="text-center p-8 media">
+              <a-image
+                v-if="item.type === '0'"
+                height="80"
+                width="120"
+                fit="contain"
+                :src="item.uri"
+              >
+              </a-image>
+              <video v-else-if="1" controls :src="item.uri" height="120"></video>
+            </div>
+          </template>
+          <a-card-meta>
+            <template #title>
+              <div class="flex align-center">
+                <span class="mr-14"> {{ item.name }} </span>
+                <a-badge :color="reviewStatusList[item.status].color" dot>
+                  <span class="text-12 text-10 text-999"
+                    >{{ reviewStatusList[item.status].title }}
+                  </span>
+                </a-badge>
               </div>
             </template>
-            <a-card-meta>
-              <template #title>
-                <div class="flex align-center">
-                  <span class="mr-14"> {{ item.name }} </span>
-                  <a-badge :color="reviewStatusList[item.status].color" dot>
-                    <span class="text-12 text-10 text-999"
-                      >{{ reviewStatusList[item.status].title }}
-                    </span>
-                  </a-badge>
-                </div>
-              </template>
-              <template #description>
-                大小: <a-tag>{{ item.bytes }}kb</a-tag>
-              </template>
-            </a-card-meta>
-          </a-card>
-        </a-grid-item>
-      </a-grid>
-      <a-empty v-else></a-empty>
-    </a-card>
+            <template #description>
+              大小: <a-tag>{{ item.bytes }}kb</a-tag>
+            </template>
+          </a-card-meta>
+        </a-card>
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -93,7 +79,16 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .grid {
   background-color: var(--color-neutral-1);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   padding: 12px;
+  height: 100%;
+  place-content: start;
+  .card-item {
+    height: 200px;
+    width: 180px;
+  }
 }
 ::v-deep(.arco-card-meta-footer) {
   margin-top: 8px;
@@ -115,7 +110,5 @@ onMounted(async () => {
 }
 .active {
   border: 1px solid var(--primary);
-}
-.disabled {
 }
 </style>

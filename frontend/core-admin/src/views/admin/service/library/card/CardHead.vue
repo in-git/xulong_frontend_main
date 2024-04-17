@@ -53,7 +53,7 @@
                   创建
                 </a-button>
                 <a-radio-group
-                  v-model="libraryQuery.share"
+                  v-model="libraryQuery.scope"
                   :type="'button'"
                   :options="shareOptions"
                   @change="listLibrary"

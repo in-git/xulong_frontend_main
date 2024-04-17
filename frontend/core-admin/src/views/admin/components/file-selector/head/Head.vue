@@ -7,18 +7,35 @@
   </div>
 
   <div class="flex justify-between px-12">
-    <a-form
-      :model="{}"
-      :wrapper-col-props="{ span: 4 }"
-      :label-col-props="{ span: 2 }"
-      label-align="left"
-    >
-      <a-form-item label="选择尺寸">
-        <a-select v-model="libraryQuery.sizeId" :options="librarySizeData" @change="listLibrary">
-        </a-select>
-      </a-form-item>
+    <a-form :model="{}" label-align="left" layout="horizontal">
+      <a-row :gutter="12">
+        <a-col :span="6">
+          <a-form-item label="选择尺寸">
+            <a-select
+              v-model="libraryQuery.sizeId"
+              :options="librarySizeData"
+              allow-clear
+              @change="listLibrary"
+            >
+            </a-select>
+          </a-form-item>
+        </a-col>
+        <a-col :span="6">
+          <a-form-item label="素材名称">
+            <a-input v-model="libraryQuery.name" allow-clear> </a-input>
+          </a-form-item>
+        </a-col>
+        <a-col :span="2">
+          <a-button type="primary" @click="listLibrary"> 搜索 </a-button>
+        </a-col>
+      </a-row>
     </a-form>
-    <a-button type="primary" :disabled="selectedLibrary.length === 0" @click="emit('change')">
+    <a-button
+      type="primary"
+      :disabled="selectedLibrary.length === 0"
+      @change="listLibrary"
+      @click="emit('change')"
+    >
       确定
     </a-button>
   </div>

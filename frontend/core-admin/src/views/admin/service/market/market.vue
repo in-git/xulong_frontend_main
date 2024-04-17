@@ -45,10 +45,10 @@
     </a-card>
     <a-card :loading="loading">
       <div class="template-list">
-        <a-card v-for="item in cardList" :key="item.templateId" class="w-100">
+        <a-card v-for="item in cardList" :key="item.templateId">
           <template #cover>
             <div class="cover">
-              <a-image height="120px" class="w-100" :src="item.imgSrc" />
+              <a-image height="120px" :src="item.imgSrc" />
             </div>
           </template>
           <a-card-meta :title="item.templateName">

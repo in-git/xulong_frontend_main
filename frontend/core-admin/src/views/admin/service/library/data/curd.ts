@@ -1,6 +1,5 @@
 import { deleteLibrary, getLibrary, libraryList } from "@/api/service/library/library";
 import { librarySizeList } from "@/api/service/library/size";
-import { LibrarySize } from "@/api/service/library/types";
 import { resp } from "@/utils/form";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "./form";
 import { libraryQuery, librarySizeData, libraryTable } from "./table";
@@ -20,12 +19,7 @@ export const listLibrarySize = async () => {
     total: 0
   });
 
-  librarySizeData.value = data.rows.map((e: LibrarySize) => {
-    return {
-      label: e.sizeDesc,
-      value: e.sizeId
-    };
-  });
+  librarySizeData.value = data.rows;
 };
 
 export const createLibrary = () => {

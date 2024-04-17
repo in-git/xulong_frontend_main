@@ -22,7 +22,10 @@ import FormVue from "./form/Form.vue";
 </script>
 
 <style lang="scss" scoped>
-::v-deep(.arco-card-header) {
+:deep(.arco-card-header) {
   border: none;
+}
+:deep(.arco-badge) {
+  z-index: 0;
 }
 </style>

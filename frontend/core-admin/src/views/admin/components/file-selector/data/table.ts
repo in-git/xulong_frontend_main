@@ -17,6 +17,8 @@ export const libraryQuery = ref<IQueryParams>({
   sizeId: "",
   scope: "3",
   name: "",
-  type: ""
+  type: "",
+  orderByColumn: "res_id",
+  isAsc: "desc"
 });
 export const librarySizeData = ref<SelectOption[]>([]);

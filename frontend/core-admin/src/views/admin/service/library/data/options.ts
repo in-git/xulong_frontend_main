@@ -28,7 +28,7 @@ export const typeOptions = [
 export const shareOptions = [
   {
     label: "所有",
-    value: "1"
+    value: "3"
   },
   {
     label: "本门店",

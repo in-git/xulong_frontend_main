@@ -4,7 +4,7 @@
 .template-list {
   display: grid;
   gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(20%, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15%, 1fr));
   .cover {
     background: #f5f2f3;
     text-align: center;

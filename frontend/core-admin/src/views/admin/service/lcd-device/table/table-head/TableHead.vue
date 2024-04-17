@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 表头 </template>
+      <template #title> LCD设备 </template>
 
       <a-form
         :model="{}"
@@ -15,16 +15,7 @@
               <a-input v-model="form.value" placeholder="please enter..." />
             </a-form-item>
           </a-col>
-          <a-col :span="6">
-            <a-form-item field="value2" label="Value 2" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value3" label="Value 3" label-col-flex="80px">
-              <a-input v-model="form.value" placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
+
           <a-col :span="6">
             <div class="flex gc-12">
               <a-button>刷新</a-button>
