@@ -1,76 +1,46 @@
 <template>
-  <div v-if="show" class="modal flex flex-col px-8">
-    <div class="head flex justify-between align-center">
-      <div class="text-16 text-bold py-8">{{ t["角色分配"] }}</div>
-      <div>
-        <a-button @click="close">
-          <IconClose />
-        </a-button>
-      </div>
-    </div>
-    <div class="flex-1 flex gc-8 px-12">
-      <div class="flex-1 roles flex flex-col gr-12 pt-8">
-        <a-row>
-          <a-col>
+  <div class="modal">
+    <a-card :bordered="false">
+      <a-form :model="formModal" auto-label-width :layout="'vertical'" @submit-success="save">
+        <a-form-item field="roleKey" :label="t['权限字符']">
+          <a-input v-model="formModal.roleKey"></a-input>
+        </a-form-item>
+        <a-form-item field="roleSort" :label="t['排序']" required> div </a-form-item>
+        <a-form-item field="remark" :label="t['备注']">
+          <a-textarea v-model="formModal.remark" auto-size></a-textarea>
+        </a-form-item>
+        <a-form-item :label="t['角色名称']">
+          <div>
             <div>
               <a-checkbox v-model="checkStrictly">父子关联</a-checkbox>
             </div>
-            <a-tree
-              v-model:expanded-keys="expandedKeys"
-              v-model:checked-keys="formModal.menuIds"
-              v-model:half-checked-keys="halfCheckedKeys"
-              block-node
-              :data="treeData"
-              :check-strictly="!checkStrictly"
-              checkable
-              checked-strategy="all"
-            ></a-tree>
-          </a-col>
-        </a-row>
-      </div>
-      <div class="base-info">
-        <a-card class="w-100" :bordered="false" :title="t['基本信息']">
-          <a-form :model="formModal" auto-label-width :layout="'vertical'" @submit-success="save">
-            <a-form-item
-              :label="t['角色名称']"
-              field="roleName"
-              :rules="{
-                required: true,
-                minLength: 2,
-                maxLength: 50,
-                message: tc['校验失败']
-              }"
-            >
-              <a-input
-                v-model="formModal.roleName"
-                :placeholder="t['角色名称']"
-                :max-length="50"
-              ></a-input>
-            </a-form-item>
-            <a-form-item field="roleKey" :label="t['权限字符']">
-              <a-input v-model="formModal.roleKey"></a-input>
-            </a-form-item>
-            <a-form-item field="roleSort" :label="t['排序']" required>
-              <a-input-number v-model="formModal.roleSort"></a-input-number>
-            </a-form-item>
-            <a-form-item field="remark" :label="t['备注']">
-              <a-textarea v-model="formModal.remark" auto-size></a-textarea>
-            </a-form-item>
-            <!-- <a-form-item :label="t['状态']">
-                  <a-radio-group v-model="formModal.status">
-                    <a-radio value="0">{{ t["正常"] }}</a-radio>
-                    <a-radio value="1">{{ t["禁用"] }}</a-radio>
-                  </a-radio-group>
-                </a-form-item> -->
-            <a-form-item>
-              <a-button html-type="submit" type="primary">
-                {{ t["保存"] }}
-              </a-button>
-            </a-form-item>
-          </a-form>
-        </a-card>
-      </div>
-    </div>
+            <a-card class="tree">
+              <a-tree
+                v-model:expanded-keys="expandedKeys"
+                v-model:checked-keys="formModal.menuIds"
+                v-model:half-checked-keys="halfCheckedKeys"
+                block-node
+                :data="treeData"
+                :check-strictly="!checkStrictly"
+                checkable
+                checked-strategy="all"
+              ></a-tree>
+            </a-card>
+          </div>
+        </a-form-item>
+        <a-form-item :label="t['状态']">
+          <a-radio-group v-model="formModal.status">
+            <a-radio value="0">{{ t["正常"] }}</a-radio>
+            <a-radio value="1">{{ t["禁用"] }}</a-radio>
+          </a-radio-group>
+        </a-form-item>
+        <a-form-item>
+          <a-button html-type="submit" type="primary">
+            {{ t["保存"] }}
+          </a-button>
+        </a-form-item>
+      </a-form>
+    </a-card>
   </div>
 </template>
 
@@ -90,9 +60,6 @@ const expandedKeys = ref<[]>([]);
 
 const halfCheckedKeys = ref([]);
 const emit = defineEmits(["update:show", "refresh"]);
-const props = defineProps<{
-  show: boolean;
-}>();
 
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
@@ -118,9 +85,6 @@ const getMenuList = async () => {
   treeData.value = buildTree(data);
 };
 
-const close = () => {
-  emit("update:show", !props.show);
-};
 const save = async (validate: any) => {
   if (!validate.errors) {
     formModal.value.menuIds = Array.from(formModal.value.menuIds) as any;
@@ -135,7 +99,6 @@ const save = async (validate: any) => {
 
     getResult(result, null, formModal.value);
     resetForm();
-    close();
     emit("refresh");
   }
 };

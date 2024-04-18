@@ -1,12 +1,10 @@
 // eslint-disable-next-line import/prefer-default-export
 export const columns = [
   {
-    key: "roleName",
     title: "角色名称",
     dataIndex: "roleName"
   },
   {
-    key: "roleKey",
     title: "权限字符",
     dataIndex: "roleKey"
   },
@@ -32,7 +30,6 @@ export const columns = [
   //   dataIndex: "roleId",
   // },
   {
-    key: "actions",
     title: "操作",
     dataIndex: "actions",
     slotName: "actions"
