@@ -50,6 +50,7 @@ hr {
   display: flex;
   flex-direction: column;
   height: calc(100% - 36px);
+  z-index: 10;
 }
 .system-head {
   display: flex;

@@ -6,6 +6,7 @@ export const list = async () => {
   table.value.loading = true;
   const data = await listStore(query.value);
   table.value.data = data.rows;
+  query.value.total = data.total;
   table.value.loading = false;
 };
 

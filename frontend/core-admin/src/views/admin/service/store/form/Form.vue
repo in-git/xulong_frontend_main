@@ -37,11 +37,6 @@
         >
           <a-input-password v-model="form.password" />
         </a-form-item>
-        <a-form-item>
-          <a-button type="outline" html-type="submit">
-            {{ tc["确定"] }}
-          </a-button>
-        </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
     </a-form>
@@ -49,6 +44,7 @@
 </template>
 
 <script setup lang="ts">
+import { addStore, updateStore } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { ref } from "vue";
@@ -60,13 +56,13 @@ const tc = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (form.value.id) {
-    await resp(undefined, form.value);
+  if (!form.value.id) {
+    await resp(addStore, form.value);
   } else {
-    await resp(undefined, form.value);
+    await resp(updateStore, form.value);
   }
   loading.value = false;
-  list();
+  await list();
   showForm.value = false;
 };
 </script>

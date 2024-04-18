@@ -100,6 +100,9 @@
         <a-form-item field="promotionEnd" :label="t['促销结束']">
           <a-input v-model="form.promotionEnd" allow-clear show-word-limit />
         </a-form-item>
+        <a-form-item field="promotionEnd" label="SKU">
+          <a-input v-model="form.sku" allow-clear show-word-limit />
+        </a-form-item>
         <a-form-item field="productionDate" :label="t['生产日期']">
           <a-input v-model="form.productionDate" allow-clear show-word-limit />
         </a-form-item>

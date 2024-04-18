@@ -29,6 +29,13 @@ export function delField(fieldId: Array<string>): Promise<IResponse<any>> {
   });
 }
 
+export function getField(fieldId: string): Promise<IResponse<any>> {
+  return http.request({
+    url: `/goods/field/${fieldId}`,
+    method: "get"
+  });
+}
+
 // 新增商品字段
 export function addField(data: Field): Promise<IResponse<string>> {
   return http.request({

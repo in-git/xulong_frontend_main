@@ -11,7 +11,7 @@
         >
           <a-row :gutter="12">
             <a-col :span="6">
-              <a-form-item field="value2" label="图片名字" label-col-flex="80px">
+              <a-form-item field="value2" label="素材" label-col-flex="80px">
                 <a-input
                   v-model="libraryQuery.name"
                   allow-clear

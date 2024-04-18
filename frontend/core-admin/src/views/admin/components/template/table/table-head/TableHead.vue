@@ -12,17 +12,17 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="value1" label="Value 1" label-col-flex="80px">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value2" label="Value 2" label-col-flex="80px">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
+              <a-input
+                v-model="query.value"
+                allow-clear
+                placeholder="please enter..."
+                @keydown.enter="list"
+              />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <a-form-item field="value3" label="Value 3" label-col-flex="80px">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
+              <a-input v-model="query.value" allow-clear placeholder="please enter..." />
             </a-form-item>
           </a-col>
           <a-col :span="6">
@@ -50,12 +50,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { list } from "../../data/curd";
 import { showForm } from "../../data/form";
-
-const form = ref({
-  value: ""
-});
+import { query } from "../../data/table";
 </script>
 
 <style lang="scss" scoped>

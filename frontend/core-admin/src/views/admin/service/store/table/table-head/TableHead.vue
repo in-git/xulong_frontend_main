@@ -12,12 +12,12 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item label="门店名称" label-col-flex="80px">
-              <a-input v-model="query.storeName" allow-clear />
+              <a-input v-model="query.storeName" allow-clear @keydown.enter="list" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <a-form-item label="用户名" label-col-flex="80px">
-              <a-input v-model="query.keyword" allow-clear />
+              <a-input v-model="query.keyword" allow-clear @keydown.enter="list" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
@@ -30,7 +30,7 @@
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="showForm = true">
+          <a-button type="primary" @click="create">
             新建
             <template #icon>
               <IconPlus />
@@ -44,8 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { list } from "../../data/curd";
-import { showForm } from "../../data/form";
+import { create, list } from "../../data/curd";
 import { query } from "../../data/table";
 </script>
 
