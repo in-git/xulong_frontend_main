@@ -1,6 +1,7 @@
 package com.vanvov.modules.goods.goods.service;
 
 import com.vanvov.common.core.domain.LoginUser;
+import com.vanvov.modules.common.domain.SimilarResult;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
@@ -85,7 +86,7 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      *
      * @param deptId 门店ID
      */
-    int matchLibrary(Long deptId);
+    List<SimilarResult<String>> matchLibrary(Long deptId);
 
     /**
      * 记录变价数据

@@ -24,6 +24,7 @@ import com.vanvov.modules.common.annotation.GoodsPriceXls;
 import com.vanvov.modules.common.annotation.Manifest;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.domain.Similar;
+import com.vanvov.modules.common.domain.SimilarResult;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -53,6 +54,9 @@ import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import me.yingrui.segment.core.SegmentResult;
+import me.yingrui.segment.core.SegmentWorker;
+import me.yingrui.segment.core.Word;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -726,78 +730,110 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public int matchLibrary(Long deptId) {
+    public List<SimilarResult<String>> matchLibrary(Long deptId) {
+        LambdaQueryWrapper<EptStore> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
+        EptStore store = storeMapper.selectOne(queryWrapper);
+        List<Long> share = new ArrayList<>(List.of(0L));
+        if (store != null) {
+            share.add(store.getParentId());
+        }
+
         // 查询所有素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri).and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1")).isNotNull(EptResourceLibrary::getUri).eq(EptResourceLibrary::getStatus, "0").eq(EptResourceLibrary::getDeptId, deptId);
+        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri, EptResourceLibrary::getType)
+                .and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1"))
+                .isNotNull(EptResourceLibrary::getUri).eq(EptResourceLibrary::getStatus, "0")
+                .and(wr -> wr.eq(EptResourceLibrary::getDeptId, deptId).or(wr1 -> wr1.eq(EptResourceLibrary::getShare, "1").in(EptResourceLibrary::getDeptId, share)));
+
         List<EptResourceLibrary> libraries = iEptResourceLibraryService.list(wrapper);
         // 门店素材为空
         if (libraries.isEmpty()) {
             log.warn("门店 {} 没有素材.", deptId);
-            return 0;
+            return Collections.emptyList();
         }
         // 门店商品
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
-        tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo).eq(EptGoods::getDeptId, deptId).and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
+        tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
+                .eq(EptGoods::getDeptId, deptId)
+                .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
+        //.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "西红柿"));
+
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
+
         if (goodsList == null || goodsList.isEmpty()) {
             log.warn("门店 {} 没有素材.", deptId);
-            return 0;
+            return Collections.emptyList();
         }
+
         // 图片
-        Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
-        image.putAll(libraries.stream().filter(t -> "0".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getWord, EptResourceLibrary::getUri)));
+        Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
 
         // 视频
-        Map<String, String> video = libraries.stream().filter(t -> "1".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
-        video.putAll(libraries.stream().filter(t -> "1".equals(t.getStatus())).collect(Collectors.toMap(EptResourceLibrary::getWord, EptResourceLibrary::getUri)));
+        Map<String, String> video = libraries.stream().filter(t -> "1".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
 
         Set<String> iKeys = image.keySet();
         Set<String> vKeys = video.keySet();
-        int count = 0;
-        for (EptGoods goods : goodsList) {
-            boolean match = false;
 
+        SegmentWorker worker = SpringUtils.getBean("segmentWorker");
+        List<SimilarResult<String>> results = new ArrayList<>();
+
+        for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
+
+            SimilarResult<String> similarResult = new SimilarResult<>(name);
+            // 分词
+            SegmentResult result = worker.segment(name);
+            Set<String> strings = Arrays.stream(result.getWords())
+                    .filter(t -> t.concept().startsWith("n"))
+                    .map(Word::name).collect(Collectors.toSet());
             String goodsPhoto = goods.getGoodsPhoto();
             if (goodsPhoto == null || goodsPhoto.isEmpty()) {
                 String string = iKeys.stream()
-                        .map(t -> new Similar<>(t, Similarity.charBasedSimilarity(t, name)))
-                        .filter(t -> t.getValue() > 0).min((o1, o2) -> (int) (o2.getValue() - o1.getValue()))
-                        .map(Similar::getKey)
-                        .orElse(null);
-                log.info("similarity_1: {} {}", name, string);
+                        .filter(t -> strings.stream().anyMatch(t::contains))
+                        .map(t -> {
+                            if (t.equals(name)) return new Similar<>(t, 1.0);
+                            return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
+                        })
+                        .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
+                        .map(Similar::getKey).orElse(null);
                 if (string != null) {
                     goods.setGoodsPhoto(image.get(string));
-                    match = true;
+                    log.info("photo similarity: {} {} {}", name, string, image.get(string));
+                    similarResult.appendImage(string);
                 }
             }
 
             String goodsVideo = goods.getGoodsVideo();
             if (goodsVideo == null || goodsVideo.isEmpty()) {
                 String string = vKeys.stream()
-                        .map(t -> new Similar<>(t, Similarity.charBasedSimilarity(t, name)))
-                        .filter(t -> t.getValue() > 0).min((o1, o2) -> (int) (o2.getValue() - o1.getValue()))
-                        .map(Similar::getKey)
-                        .orElse(null);
-                log.info("similarity_2: {} {}", name, string);
+                        .filter(t -> strings.stream().anyMatch(t::contains))
+                        .map(t -> {
+                            if (t.equals(name)) return new Similar<>(t, 1.0);
+                            return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
+                        })
+                        .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
+                        .map(Similar::getKey).orElse(null);
                 if (string != null) {
                     goods.setGoodsVideo(video.get(string));
-                    match = true;
+                    log.info("video similarity: {} {} {}", name, string, video.get(string));
+                    similarResult.appendVideo(string);
                 }
 
-                if (match) {
-                    LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
-                    updateWrapper.set(EptGoods::getGoodsPhoto, goods.getGoodsPhoto())
-                            .set(EptGoods::getGoodsVideo, goods.getGoodsVideo())
-                            .eq(EptGoods::getGoodsId, goods.getGoodsId());
+            }
+            if (similarResult.isNotEmpty()) {
+                LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
+                updateWrapper.set(StringUtils.isNotBlank(goods.getGoodsPhoto()), EptGoods::getGoodsPhoto, goods.getGoodsPhoto())
+                        .set(StringUtils.isNotBlank(goods.getGoodsVideo()), EptGoods::getGoodsVideo, goods.getGoodsVideo())
+                        .eq(EptGoods::getGoodsId, goods.getGoodsId());
 
-                    if (baseMapper.update(updateWrapper) > 0) count++;
+                if (baseMapper.update(updateWrapper) > 0) {
+                    results.add(similarResult);
                 }
             }
         }
 
-        return count;
+        return results;
     }
 
     @Override

@@ -346,6 +346,22 @@
             <artifactId>similarity</artifactId>
             <version>1.1.6</version>
         </dependency>
+        <!-- 分词 -->
+        <dependency>
+            <groupId>me.yingrui.mahjong</groupId>
+            <artifactId>lib-segment</artifactId>
+            <version>1.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+            <version>2.11.8</version>
+        </dependency>
+        <dependency>
+            <groupId>org.scala-lang.modules</groupId>
+            <artifactId>scala-parser-combinators_2.11</artifactId>
+            <version>1.0.5</version>
+        </dependency>
         <!-- 处理图片解析-->
         <dependency>
             <groupId>com.twelvemonkeys.imageio</groupId>

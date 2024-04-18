@@ -212,6 +212,9 @@ public class RedisMessageListener implements MessageListener {
                                 // 数据推送失败,任务重新入列
                                 timeoutPackets.forEach(packet -> redisCacheService.rPush(RE_QUEUE + num, packet));
                                 error++;
+                            } else {
+                                // 追加到白名单中
+                                timeoutPackets.forEach(packet -> redisCacheService.addHashSet(ENROLL_RECV, packet.getTagCode()));
                             }
 
                             // 白名单状态
