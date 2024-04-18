@@ -21,18 +21,16 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record.fieldId)">
+          <a-dropdown-button size="mini" trigger="click" @click="edit(record.fieldId)">
             <IconEdit />
 
             <template #content>
-              <a-menu>
-                <a-menu-item @click="del(record.fieldId)">
-                  <template #icon>
-                    <IconDelete />
-                  </template>
-                  删除
-                </a-menu-item>
-              </a-menu>
+              <a-doption @click="del(record.fieldId)">
+                <template #icon>
+                  <IconDelete />
+                </template>
+                删除
+              </a-doption>
             </template>
           </a-dropdown-button>
         </div>

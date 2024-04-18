@@ -99,10 +99,7 @@
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['使用状态']"
         >
-          <a-radio-group v-model="form.status">
-            <a-radio value="0">{{ tc["是"] }}</a-radio>
-            <a-radio value="1">{{ tc["否"] }}</a-radio>
-          </a-radio-group>
+          <a-radio-group v-model="form.status" :options="isList"> </a-radio-group>
         </a-form-item>
 
         <a-form-item
@@ -125,6 +122,7 @@
 <script setup lang="ts">
 import { addField, delField, listField, updateField } from "@/api/service/field/field";
 import { Field } from "@/api/service/field/type";
+import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
@@ -249,7 +247,7 @@ const editItem = (item: Field) => {
   form.value = {
     ...item,
     modal: true,
-    fieldType: Number(item.fieldType)
+    fieldType: item.fieldType
   };
 };
 </script>
