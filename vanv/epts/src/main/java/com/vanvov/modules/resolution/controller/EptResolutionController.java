@@ -40,8 +40,7 @@ public class EptResolutionController {
     /**
      * 查询所有尺寸
      */
-    @ApiOperation("查询所有尺寸")
-    @PreAuthorize("hasAuthority('resolution:resolution:query')")
+    //@PreAuthorize("hasAuthority('resolution:resolution:query')")
     @GetMapping("/query")
     public Object query(EptResolutionVo param) {
         return iEptResolutionService.mList(param).stream().sorted((o1, o2) -> {
@@ -55,8 +54,7 @@ public class EptResolutionController {
     /**
      * 查询尺寸
      */
-    @ApiOperation("查询尺寸")
-    @PreAuthorize("hasPermission(#baseReq,'resolution:resolution:list,resolution:resolution:query')")
+    //@PreAuthorize("hasPermission(#baseReq,'resolution:resolution:list,resolution:resolution:query')")
     @GetMapping("/list")
     public Object list(EptResolutionVo param) {
         IPage<EptResolutionVo> iPage = iEptResolutionService.mListPage(param);

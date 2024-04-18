@@ -29,11 +29,20 @@ import java.util.Arrays;
 public class EptResourceSizeController {
     private final IEptResourceSizeService iEptResourceSizeService;
 
+
+    /**
+     * 查询所有素材尺寸
+     */
+    //@PreAuthorize("hasAuthority('library:size:query')")
+    @GetMapping("/query")
+    public Object query(EptResourceSizeVo param) {
+        return iEptResourceSizeService.mList(param);
+    }
+
     /**
      * 查询素材尺寸
      */
-    @ApiOperation("查询素材尺寸")
-    @PreAuthorize("hasPermission(#baseReq,'library:size:list,library:size:query')")
+    //@PreAuthorize("hasPermission(#baseReq,'library:size:list,library:size:query')")
     @GetMapping("/list")
     public Object list(EptResourceSizeVo param) {
         return iEptResourceSizeService.mListPage(param);
