@@ -31,7 +31,7 @@
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="resetForm">
+          <a-button type="primary" @click="create">
             新建
             <template #icon>
               <IconPlus />
@@ -45,9 +45,8 @@
 </template>
 
 <script setup lang="ts">
-import { list } from "../../data/curd";
+import { create, list } from "../../data/curd";
 import { query } from "../../data/table";
-import { resetForm } from "../../form";
 </script>
 
 <style lang="scss" scoped>

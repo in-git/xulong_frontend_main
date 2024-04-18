@@ -11,18 +11,8 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="userName" label="用户名" label-col-flex="80px">
+            <a-form-item field="userName" label="账号" label-col-flex="80px">
               <a-input v-model="userQuery.userName" allow-clear @keydown.enter="fetchListUser" />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="nickName" label="昵称" label-col-flex="80px">
-              <a-input v-model="userQuery.nickName" allow-clear @keydown.enter="fetchListUser" />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="phonenumber" label="手机号" label-col-flex="80px">
-              <a-input v-model="userQuery.phonenumber" allow-clear @keydown.enter="fetchListUser" />
             </a-form-item>
           </a-col>
           <a-col :span="6">

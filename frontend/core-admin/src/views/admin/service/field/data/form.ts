@@ -5,9 +5,9 @@ export const showForm = ref(false);
 const formObj: Field = {
   fieldId: "",
   fieldName: "",
-  status: "",
+  status: "0",
   isDel: "",
-  fieldType: 0
+  fieldType: "0"
 };
 export const form = ref<Field>({
   ...formObj

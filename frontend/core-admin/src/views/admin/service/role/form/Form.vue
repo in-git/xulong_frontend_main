@@ -32,12 +32,6 @@
           </a-card>
         </div>
       </a-form-item>
-      <a-form-item :label="t['状态']">
-        <a-radio-group v-model="form.status">
-          <a-radio value="0">{{ t["正常"] }}</a-radio>
-          <a-radio value="1">{{ t["禁用"] }}</a-radio>
-        </a-radio-group>
-      </a-form-item>
       <a-form-item>
         <a-button html-type="submit" type="primary">
           {{ t["保存"] }}

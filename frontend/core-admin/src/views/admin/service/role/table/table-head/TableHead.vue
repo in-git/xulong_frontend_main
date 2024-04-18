@@ -26,7 +26,7 @@
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="showForm = true">
+          <a-button type="primary" @click="create">
             新建
             <template #icon>
               <IconPlus />
@@ -40,8 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { list } from "../../data/curd";
-import { showForm } from "../../data/form";
+import { create, list } from "../../data/curd";
 import { query } from "../../data/table";
 </script>
 

@@ -1,6 +1,5 @@
 import { listRole } from "@/api/service/user/roles";
 import { delUser, getUser, listUser } from "@/api/service/user/user";
-import { resp } from "@/utils/form";
 import { resetForm, showForm, userData, userForm } from "./form";
 import { keys, tableData, userQuery } from "./table";
 
@@ -29,9 +28,8 @@ export const create = async () => {
 };
 
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
-
-  await resp(delUser, targetId);
+  const ids = [id!] || keys.value;
+  const data = await delUser(ids);
   await fetchListUser();
   keys.value = [];
 };

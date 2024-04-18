@@ -3,6 +3,6 @@ export interface Field {
   fieldName: string;
   status: string;
   isDel: string;
-  fieldType: number;
+  fieldType: "0" | "1" | "2";
   modal?: boolean;
 }

@@ -1,4 +1,4 @@
-import { getField, listField } from "@/api/service/field/field";
+import { delField, getField, listField } from "@/api/service/field/field";
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -17,12 +17,14 @@ export const edit = async (id?: string) => {
   form.value = data.data;
   showForm.value = true;
 };
-export const resetForm = async () => {
-  resetForm();
-  showForm.value = true;
-};
+
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const ids = [id!] || keys.value;
+  await delField(ids);
   await list();
   keys.value = [];
+};
+export const create = () => {
+  resetForm();
+  showForm.value = true;
 };

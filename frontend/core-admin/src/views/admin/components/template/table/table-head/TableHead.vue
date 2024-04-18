@@ -11,7 +11,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="value1" label="Value 1" label-col-flex="80px">
+            <a-form-item label="Value 1" label-col-flex="80px">
               <a-input
                 v-model="query.value"
                 allow-clear
@@ -21,14 +21,14 @@
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-form-item field="value3" label="Value 3" label-col-flex="80px">
+            <a-form-item label="Value 3" label-col-flex="80px">
               <a-input v-model="query.value" allow-clear placeholder="please enter..." />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button>刷新</a-button>
-              <a-button type="primary">查询</a-button>
+              <a-button @click="list">刷新</a-button>
+              <a-button type="primary" @click="list">查询</a-button>
             </div>
           </a-col>
         </a-row>
@@ -36,13 +36,13 @@
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="showForm = true">
+          <a-button type="primary" @click="create">
             新建
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button>刷新</a-button>
+          <a-button @click="list">刷新</a-button>
         </div>
       </div>
     </a-card>
@@ -50,8 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { list } from "../../data/curd";
-import { showForm } from "../../data/form";
+import { create, list } from "../../data/curd";
 import { query } from "../../data/table";
 </script>
 

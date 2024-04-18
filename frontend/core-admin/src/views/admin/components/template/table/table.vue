@@ -3,7 +3,7 @@
     <TableHead />
     <a-table
       v-model:selected-keys="keys"
-      row-key="sizeId"
+      :row-key="table.rowKey"
       :row-selection="{
         selectedRowKeys: keys
       }"
@@ -21,12 +21,12 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record.sizeId)">
+          <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
 
             <template #content>
               <a-menu>
-                <a-menu-item @click="del(record.sizeId)">
+                <a-menu-item @click="del(record[table.rowKey])">
                   <template #icon>
                     <IconDelete />
                   </template>
