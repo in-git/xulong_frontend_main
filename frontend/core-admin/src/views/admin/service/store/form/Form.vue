@@ -9,6 +9,7 @@
         >
           <a-input v-model="form.storeName" />
         </a-form-item>
+
         <a-form-item
           field="storeManager"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -16,6 +17,7 @@
         >
           <a-input v-model="form.storeManager" />
         </a-form-item>
+
         <a-form-item
           field="telephone"
           :rules="{ required: true, message: tc['校验失败'] }"
@@ -23,13 +25,15 @@
         >
           <a-input v-model="form.telephone" />
         </a-form-item>
+
         <a-form-item
           field="username"
           :rules="{ message: tc['校验失败'], minLength: 2, maxLength: 16 }"
-          :label="t['用户名']"
+          label="账号"
         >
           <a-input v-model="form.username" />
         </a-form-item>
+
         <a-form-item
           field="password"
           :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
@@ -37,6 +41,7 @@
         >
           <a-input-password v-model="form.password" />
         </a-form-item>
+
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
     </a-form>

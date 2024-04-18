@@ -139,7 +139,6 @@ const list: Types[] = [
   grid-template-columns: 0.5fr 0.5fr;
   gap: 20px;
   place-items: center;
-  padding-bottom: 40px;
 }
 .desc {
   overflow: hidden;

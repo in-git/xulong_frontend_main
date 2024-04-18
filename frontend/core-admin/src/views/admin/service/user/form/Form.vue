@@ -24,11 +24,7 @@
       <a-form-item :rules="{ message: tc['校验失败'] }" field="telephone" :label="t['手机号']">
         <a-input v-model="userForm.telephone" />
       </a-form-item>
-      <a-form-item
-        :rules="{ required: true, message: tc['校验失败'] }"
-        field="password"
-        :label="t['密码']"
-      >
+      <a-form-item :rules="{ message: tc['校验失败'] }" field="password" :label="t['密码']">
         <a-input-password v-model="userForm.password" />
       </a-form-item>
 
