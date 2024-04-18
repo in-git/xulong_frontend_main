@@ -59,7 +59,7 @@ const checkStrictly = ref(false);
 
 const submit = async () => {
   loading.value = true;
-  if (form.value.id) {
+  if (!form.value.id) {
     await resp(addRole, form.value);
   } else {
     await resp(updateRole, form.value);

@@ -24,14 +24,12 @@
           <IconEdit />
 
           <template #content>
-            <a-menu>
-              <a-menu-item @click="del(record.sizeId)">
-                <template #icon>
-                  <IconDelete />
-                </template>
-                删除
-              </a-menu-item>
-            </a-menu>
+            <a-doption @click="del(record.roleId)">
+              <template #icon>
+                <IconDelete />
+              </template>
+              删除
+            </a-doption>
           </template>
         </a-dropdown-button>
       </template>

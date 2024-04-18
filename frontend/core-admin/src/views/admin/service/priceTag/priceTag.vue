@@ -259,6 +259,7 @@
             field="resolutionId"
             :rules="{ required: true, message: tc['校验失败'] }"
             :label="t['价签尺寸']"
+            disabled
           >
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
@@ -267,6 +268,7 @@
             field="tagColor"
             :rules="{ required: true, message: tc['校验失败'] }"
             :label="t['价签颜色']"
+            disabled
           >
             <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
           </a-form-item>
@@ -275,6 +277,7 @@
             field="stationId"
             :rules="{ message: tc['校验失败'] }"
             :label="t['选取基站']"
+            disabled
           >
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
@@ -282,7 +285,7 @@
           <!-- <a-form-item field="mac" :label="t['mac']">
           <a-auto-complete v-model="form.mac" :data="macData" />
         </a-form-item> -->
-          <a-form-item field="bindMode" :label="t['绑定模式']">
+          <a-form-item field="bindMode" :label="t['绑定模式']" disabled>
             <a-radio-group v-model="form.bindMode">
               <a-radio value="1">{{ t["手动"] }}</a-radio>
               <a-radio value="0">{{ t["自动"] }}</a-radio>
