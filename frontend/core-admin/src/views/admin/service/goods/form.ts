@@ -33,12 +33,11 @@ const formObject: Goods = {
   productionDate: "",
   warehouse: "",
   freightSpace: "",
-  share: "1",
+  share: "0",
   grade: "",
   mode: "",
   origin: "",
   model: "",
-
   disable: false
 };
 

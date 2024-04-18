@@ -27,6 +27,7 @@
         </a-form-item>
 
         <a-form-item
+          v-if="form.id"
           field="username"
           :rules="{ message: tc['校验失败'], minLength: 2, maxLength: 16 }"
           label="账号"

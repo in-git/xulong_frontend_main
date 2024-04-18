@@ -33,7 +33,7 @@
           v-model="userData.roleIds"
           multiple
           :options="userData.roles"
-          :field-names="{ label: 'roleName', value: 'roleId' }"
+          :field-names="{ label: 'roleName', value: 'roleId', disabled: 'disable' }"
         ></a-select>
       </a-form-item>
 

@@ -1,33 +1,32 @@
 <template>
-  <div class="mt-8 flex gc-8">
-    <a-space direction="vertical" fill>
-      <a-space size="large" fill>
-        <a-input-number v-model.number="currentShape.x" :min="0" style="width: 80px" size="mini">
-          <template #prefix>
-            <span class="text-12 text-999">X</span>
-          </template>
-        </a-input-number>
-        <a-input-number v-model="currentShape.y" :min="0" style="width: 80px" size="mini">
-          <template #prefix>
-            <span class="text-12 text-999">Y</span>
-          </template>
-        </a-input-number>
-      </a-space>
-      <a-space size="large" fill>
-        <a-input-number v-model="currentShape.w" :min="0" style="width: 80px" size="mini">
-          <template #prefix>
-            <span class="text-12 text-999">W</span>
-          </template>
-        </a-input-number>
-        <a-input-number v-model="currentShape.h" :min="0" style="width: 80px" size="mini">
-          <template #prefix>
-            <span class="text-12 text-999">H</span>
-          </template>
-        </a-input-number>
-      </a-space>
+  <div>
+    <a-space size="large" fill>
+      <a-input-number v-model.number="currentShape.x" :min="0" size="mini">
+        <template #prefix>
+          <span class="text-12 text-999">X</span>
+        </template>
+      </a-input-number>
+      <a-input-number v-model="currentShape.y" :min="0" size="mini">
+        <template #prefix>
+          <span class="text-12 text-999">Y</span>
+        </template>
+      </a-input-number>
     </a-space>
 
-    <div class="w-100 flex gc-2 text-nowrap flex-wrap check-box">
+    <a-space size="large" fill class="my-8">
+      <a-input-number v-model="currentShape.w" :min="0" size="mini">
+        <template #prefix>
+          <span class="text-12 text-999">W</span>
+        </template>
+      </a-input-number>
+      <a-input-number v-model="currentShape.h" :min="0" size="mini">
+        <template #prefix>
+          <span class="text-12 text-999">H</span>
+        </template>
+      </a-input-number>
+    </a-space>
+
+    <div>
       <a-checkbox v-model="currentShape.lockAspectRatio">
         <span class="text-12 text-999 text-nowrap">{{ t["宽高比"] }}</span>
       </a-checkbox>
