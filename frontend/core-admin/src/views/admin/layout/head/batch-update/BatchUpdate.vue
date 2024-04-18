@@ -28,6 +28,9 @@
       </a-card>
     </div>
   </a-modal>
+  <a-modal v-model:visible="resultModel" title="结果">
+    <UploadResult v-bind="batchAddTagResult" />
+  </a-modal>
 </template>
 
 <script setup lang="ts">
@@ -37,8 +40,12 @@ import { Message } from "@arco-design/web-vue";
 import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
+import UploadResult from "@/views/admin/components/UploadResult.vue";
+import { ref } from "vue";
 import { showBatchUpdate } from "./bus";
 
+const resultModel = ref(false);
+const batchAddTagResult = ref();
 type Types = {
   title: string;
   type: number;
@@ -73,8 +80,9 @@ const list: Types[] = [
     url: "/priceTag/priceTag/xlsx",
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
-      const result = await updateFile(file, "/priceTag/priceTag/warehouse/xlsx", "0");
-      getResult(result.data);
+      const { data } = await updateFile(file, "/priceTag/priceTag/warehouse/xlsx", "0");
+      resultModel.value = true;
+      batchAddTagResult.value = data.data;
     },
     auth: getAuth()
   },

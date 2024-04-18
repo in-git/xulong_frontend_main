@@ -23,7 +23,6 @@
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="editUser(record.userId)">
             <IconEdit />
-
             <template #content>
               <a-menu>
                 <a-menu-item @click="del(record.sizeId)">
