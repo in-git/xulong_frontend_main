@@ -575,6 +575,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             priceTag.setDeptId(0L);
 
             tagList.add(priceTag);
+            // 加入已存储列表
+            priceTags.add(StrUtils.subAfterStr(string, 10));
         }
 
         int sum = 0;
