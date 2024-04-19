@@ -1,25 +1,5 @@
+import { Role } from "@/api/service/user/types";
 import { ref } from "vue";
-
-interface Role {
-  roleName: string;
-  roleKey: string;
-  roleSort: number;
-  dataScope: string;
-  menuCheckStrictly: boolean;
-  deptCheckStrictly: boolean;
-  status: string;
-  createBy?: any;
-  createTime: string;
-  updateBy?: any;
-  updateTime?: any;
-  remark: string;
-  params: any;
-  flag: boolean;
-  menuIds: any[];
-  deptIds?: any;
-  admin: boolean;
-  roleId: string;
-}
 
 export const showForm = ref(false);
 const formObj: Role = {
@@ -41,7 +21,7 @@ const formObj: Role = {
   remark: "",
   flag: false
 };
-export const form = ref<any>({
+export const form = ref<Role>({
   ...formObj
 });
 

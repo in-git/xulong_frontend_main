@@ -1,5 +1,5 @@
 import { roleMenuTreeselect } from "@/api/service/system/menu";
-import { getRole, listRole } from "@/api/service/user/roles";
+import { delRole, getRole, listRole } from "@/api/service/user/roles";
 import { form, showForm, sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -25,7 +25,8 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const targetId = [id!] || keys.value;
+  await delRole(targetId);
   await list();
   keys.value = [];
 };

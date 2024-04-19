@@ -4,7 +4,7 @@
       <a-form-item label="类型" required field="type">
         <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
       </a-form-item>
-      <a-form-item label="尺寸ID" field="sizeId" required>
+      <a-form-item label="尺寸" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
       <a-form-item label="素材" required field="uri">

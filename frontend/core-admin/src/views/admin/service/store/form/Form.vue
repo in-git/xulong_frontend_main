@@ -36,6 +36,7 @@
         </a-form-item>
 
         <a-form-item
+          v-if="!form.id"
           field="password"
           :rules="{ message: tc['校验失败'], minLength: 6, maxLength: 16 }"
           :label="t['密码']"

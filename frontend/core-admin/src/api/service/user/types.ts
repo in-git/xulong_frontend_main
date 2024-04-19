@@ -21,3 +21,23 @@ export interface IUser {
   deptId: string;
   storeNo: string;
 }
+export interface Role {
+  roleName: string;
+  roleKey: string;
+  roleSort: number;
+  dataScope: string;
+  menuCheckStrictly: boolean;
+  deptCheckStrictly: boolean;
+  status: string;
+  createBy?: any;
+  createTime: string;
+  updateBy?: any;
+  updateTime?: any;
+  remark: string;
+  params: any;
+  flag: boolean;
+  menuIds: any[];
+  deptIds?: any;
+  admin: boolean;
+  roleId: string;
+}

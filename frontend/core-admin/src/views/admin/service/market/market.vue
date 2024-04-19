@@ -1,5 +1,5 @@
 <template>
-  <div ref="market" class="flex flex-col gr-8 market">
+  <div class="flex flex-col gr-8 market">
     <a-card class="head">
       <div class="flex justify-between">
         <div class="flex gc-4 align-center">
@@ -42,13 +42,24 @@
           </a-popover>
         </div>
       </div>
+      <a-row class="mt-12">
+        <a-col>
+          <a-pagination
+            :total="query.total"
+            :current="query.pageNum"
+            :page-size="query.pageSize"
+            @change="change"
+            @page-size-change="onPageSize"
+          ></a-pagination>
+        </a-col>
+      </a-row>
     </a-card>
     <a-card :loading="loading">
       <div class="template-list">
         <a-card v-for="item in cardList" :key="item.templateId">
           <template #cover>
             <div class="cover">
-              <a-image height="120px" :src="item.imgSrc" />
+              <a-image height="100px" width="100%" fit="contain" :src="item.imgSrc" />
             </div>
           </template>
           <a-card-meta :title="item.templateName">
@@ -109,7 +120,6 @@ const newTemplate = ref({
   copyList: [""],
   rename: ""
 });
-const market = ref();
 const query = ref<Required<IQueryParams>>({
   pageSize: 30,
   pageNum: 1,
@@ -121,6 +131,7 @@ const query = ref<Required<IQueryParams>>({
   scoped: "0",
   scope: ""
 });
+
 const cardList = ref<ITemplate[]>([]);
 /* 分辨率列表 */
 const resolutionList = ref<SelectOptionData[]>([]);
@@ -137,12 +148,17 @@ const getList = async () => {
     ...query.value
   });
   loading.value = false;
-  rows.forEach((e: ITemplate) => {
-    cardList.value.push(e);
-  });
+  cardList.value = rows;
   query.value.total = total;
 };
-
+const change = (num: number) => {
+  query.value.pageNum = num;
+  getList();
+};
+const onPageSize = (pageSize: number) => {
+  query.value.pageNum = pageSize;
+  getList();
+};
 const search = () => {
   cardList.value = [];
   getList();
@@ -159,25 +175,9 @@ const clearResolution = () => {
   getList();
 };
 
-const scroll = () => {
-  const marketEl = market.value as HTMLElement;
-  marketEl.onscroll = () => {
-    if (marketEl.scrollTop + marketEl.clientHeight === marketEl.scrollHeight) {
-      const maxPageNum = query.value.total / cardList.value.length;
-      if (query.value.pageNum >= maxPageNum) {
-        Message.warning(t.value["没有更多了"]);
-        return;
-      }
-      query.value.pageNum += 1;
-      getList();
-    }
-  };
-};
-
 onMounted(async () => {
   await getList();
   getResolution();
-  scroll();
 });
 
 const submit = async () => {
