@@ -46,12 +46,8 @@
       </a-button>
 
       <template #content>
-        <a-card
-          :bordered="false"
-          :body-style="{ padding: '0' }"
-          style="width: 200px"
-          :title="userInfo?.userName"
-        >
+        <a-card :bordered="false" style="width: 300px" :title="userInfo?.userName">
+          <a-descriptions :column="1" :data="data"> </a-descriptions>
           <a-menu>
             <a-menu-item @click="showUserModal = true">
               {{ t["个人中心"] }}
@@ -95,7 +91,16 @@ import { showBatchUpdate } from "./batch-update/bus";
 import { showUserModal } from "./user-setting/bus";
 
 const userInfo = getUserInfo();
-
+const data = [
+  {
+    label: "昵称",
+    value: userInfo.nickName
+  },
+  {
+    label: "门店编号",
+    value: userInfo.storeNo
+  }
+];
 const t = translate("系统主页");
 const visible = ref(false);
 
@@ -129,5 +134,8 @@ onMounted(async () => {
 ::v-deep(.arco-btn) {
   background: white;
   border: 1px solid #ddd;
+}
+:deep(.arco-menu-inner) {
+  padding: 0;
 }
 </style>

@@ -5,9 +5,6 @@
         <a-form-item label="字段名">
           <a-input v-model="form.fieldName"></a-input>
         </a-form-item>
-        <a-form-item label="使用状态">
-          <a-radio-group v-model="form.status" :options="isList"></a-radio-group>
-        </a-form-item>
         <a-form-item label="类型">
           <a-radio-group v-model="form.fieldType" :options="filedOptions"></a-radio-group>
         </a-form-item>
@@ -19,7 +16,6 @@
 
 <script setup lang="ts">
 import { addField, updateField } from "@/api/service/field/field";
-import { isList } from "@/data/system/selection";
 import { resp } from "@/utils/form";
 import { ref } from "vue";
 import { list } from "../data/curd";

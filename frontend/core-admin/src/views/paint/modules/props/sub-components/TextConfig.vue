@@ -184,7 +184,7 @@ const wrapOptions = [
     value: "nowrap "
   },
   {
-    label: "普通",
+    label: "自动换行",
     value: "normal"
   },
   {

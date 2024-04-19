@@ -53,7 +53,6 @@ const getPageSetting = async () => {
   if (!result.data) return;
   const { logo, title, theme } = JSON.parse(result.data);
   pageForm.value.logo = logo;
-
   pageForm.value.theme = theme;
   pageForm.value.title = title ?? "ESL";
   document.title = title || "ESL";
