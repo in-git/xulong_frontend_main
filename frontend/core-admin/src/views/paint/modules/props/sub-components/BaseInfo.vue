@@ -2,12 +2,12 @@
   <div>
     <a-space size="large" fill>
       <a-input-number v-model.number="currentShape.x" :min="0" size="mini">
-        <template #prefix>
+        <template #prepend>
           <span class="text-12 text-999">X</span>
         </template>
       </a-input-number>
       <a-input-number v-model="currentShape.y" :min="0" size="mini">
-        <template #prefix>
+        <template #prepend>
           <span class="text-12 text-999">Y</span>
         </template>
       </a-input-number>
@@ -15,12 +15,12 @@
 
     <a-space size="large" fill class="my-8">
       <a-input-number v-model="currentShape.w" :min="0" size="mini">
-        <template #prefix>
+        <template #prepend>
           <span class="text-12 text-999">W</span>
         </template>
       </a-input-number>
       <a-input-number v-model="currentShape.h" :min="0" size="mini">
-        <template #prefix>
+        <template #prepend>
           <span class="text-12 text-999">H</span>
         </template>
       </a-input-number>

@@ -38,65 +38,83 @@
     </a-space>
     <a-divider />
     <a-space fill direction="vertical" size="medium">
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["字体"] }}</div>
-        <a-select
-          v-model="currentShape.fontFamily"
-          :options="fontFamilyList"
-          style="width: 140px"
-          :field-names="{ label: 'title' }"
-          @change="setFontFamily"
-        >
-        </a-select>
-      </a-space>
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <ColorPicker v-model="currentShape.bgcolor"></ColorPicker>
-      </a-space>
-
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["字体颜色"] }}</div>
-        <ColorPicker v-model="currentShape.textColor"></ColorPicker>
-      </a-space>
+      <a-row>
+        <a-col :span="8">
+          <div class="text-12 text-999">{{ t["字体大小"] }}</div>
+        </a-col>
+        <a-col :span="16">
+          <a-input-number v-model="currentShape.fontSize" size="mini" :max="200"> </a-input-number>
+        </a-col>
+      </a-row>
+      <a-row :align="'center'" :gutter="12" justify="end">
+        <a-col :span="8">
+          <div class="text-12 text-999">{{ t["字体"] }}</div>
+        </a-col>
+        <a-col :span="16">
+          <a-select
+            v-model="currentShape.fontFamily"
+            :options="fontFamilyList"
+            :field-names="{ label: 'title' }"
+            size="mini"
+            @change="setFontFamily"
+          >
+            <template #prepend> prepend </template>
+          </a-select>
+        </a-col>
+        <!--  -->
+      </a-row>
+      <a-row>
+        <a-col :span="8">
+          <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
+        </a-col>
+        <a-col :span="16"> <ColorPicker v-model="currentShape.bgcolor"></ColorPicker></a-col>
+      </a-row>
+      <!--  -->
+      <a-row>
+        <a-col :span="8">
+          <div class="text-12 text-999">{{ t["字体颜色"] }}</div>
+        </a-col>
+        <a-col :span="16"> <ColorPicker v-model="currentShape.textColor"></ColorPicker></a-col>
+      </a-row>
+      <!--  -->
+      <a-row>
+        <a-col :span="8">
+          <div class="text-12 text-999">格式</div>
+        </a-col>
+        <a-col :span="16">
+          <a-radio-group v-model="currentShape.wrap" :options="wrapOptions"></a-radio-group
+        ></a-col>
+      </a-row>
     </a-space>
     <a-divider></a-divider>
-    <div class="flex flex-wrap justify-between">
-      <a-button @click="textCheckout">
+    <a-card :body-style="{ padding: '0' }" :bordered="false">
+      <div class="flex flex-wrap justify-between">
+        <a-checkbox v-model="currentShape.overflow">
+          <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
+        </a-checkbox>
+        <a-checkbox v-model="currentShape.bold">
+          <span class="text-12 text-999">{{ t["加粗"] }}</span>
+        </a-checkbox>
+        <div>
+          <a-checkbox v-model="underline" @change="setUnderline">
+            <span class="text-12 text-999">{{ t["下划线"] }}</span>
+          </a-checkbox>
+        </div>
+        <div>
+          <a-checkbox v-model="lineThrough" @change="setLineThrough">
+            <span class="text-12 text-999">{{ t["删除线"] }}</span>
+          </a-checkbox>
+        </div>
+      </div>
+
+      <a-button type="text" @click="textCheckout">
         {{ t["自动宽高"] }}
       </a-button>
-      <a-checkbox v-model="currentShape.overflow">
-        <span class="text-12 text-999">{{ t["超出隐藏"] }}</span>
-      </a-checkbox>
-      <a-checkbox v-model="currentShape.wordWrap">
-        <span class="text-12 text-999">{{ t["单词换行"] }}</span>
-      </a-checkbox>
-      <a-checkbox v-model="wrap" @change="setWhiteSpace">
-        <span class="text-12 text-999">{{ t["原始格式"] }}</span>
-      </a-checkbox>
-      <a-checkbox v-model="currentShape.bold">
-        <span class="text-12 text-999">{{ t["加粗"] }}</span>
-      </a-checkbox>
-      <div>
-        <a-checkbox v-model="underline" @change="setUnderline">
-          <span class="text-12 text-999">{{ t["下划线"] }}</span>
-        </a-checkbox>
-      </div>
-      <div>
-        <a-checkbox v-model="lineThrough" @change="setlineThrough">
-          <span class="text-12 text-999">{{ t["删除线"] }}</span>
-        </a-checkbox>
-      </div>
-    </div>
-    <a-divider></a-divider>
+    </a-card>
+
     <div>
       <div>
         <div class="text-999 flex justify-between w-100 mb-12 align-center">
-          <div>
-            <span class="text-nowrap text-12">{{ t["字体大小"] }}</span>
-            <a-input-number v-model="currentShape.fontSize" :max="200" style="width: 100px">
-            </a-input-number>
-          </div>
-
           <div v-if="currentShape.type === 'd-text'" class="flex justify-between">
             <div class="text-12 title text-nowrap text-999 mr-8">{{ t["显示小数"] }}</div>
             <a-switch v-model="currentShape.decimal.hasDecimal"></a-switch>
@@ -135,7 +153,7 @@ import DynamicConfig from "./components/DynamicConfig.vue";
 const t = translate("模板模块");
 
 const underline = ref(false);
-const wrap = ref(false);
+
 const lineThrough = ref(false);
 function getArabic(number: number): any {
   // eslint-disable-next-line no-restricted-globals
@@ -159,9 +177,21 @@ function getArabic(number: number): any {
 
   return result;
 }
-const setWhiteSpace = () => {
-  currentShape.value.wrap = wrap.value ? "pre" : "normal";
-};
+
+const wrapOptions = [
+  {
+    label: "不换行",
+    value: "nowrap "
+  },
+  {
+    label: "普通",
+    value: "normal"
+  },
+  {
+    label: "原始格式",
+    value: "pre"
+  }
+];
 const toArabic = () => {
   if (currentShape.value.arabic) {
     const number = getArabic(currentShape.value.text);
@@ -171,7 +201,9 @@ const toArabic = () => {
     }
   }
 };
+
 const fontFamilyList = ref<Array<any>>([]);
+
 function textCheckout() {
   const rect = getTextDomRect(currentShape.value as any);
   currentShape.value.w = Math.round(rect.width);
@@ -215,7 +247,7 @@ const setUnderline = () => {
     currentShape.value.decoration = "";
   }
 };
-const setlineThrough = () => {
+const setLineThrough = () => {
   if (currentShape.value.decoration !== "line-through") {
     currentShape.value.decoration = "line-through";
   } else {

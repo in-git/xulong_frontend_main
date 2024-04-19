@@ -31,13 +31,15 @@ export const onTextKeyDown = (id: string) => {
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
+  console.log(item.wrap);
+
   return {
     backgroundColor: item.bgcolor,
     fontSize: `${item.fontSize}px`,
     color: item.textColor,
     // lineHeight: item.lineHeight + "px",
     overflow: filterBoolean(item.overflow, "hidden"),
-    whiteSpace: item.wrap,
+    whiteSpace: `${item.wrap}`,
     fontStyle: item.fontStyle,
     fontWeight: item.bold ? 600 : 400,
     textDecoration: item.decoration,
