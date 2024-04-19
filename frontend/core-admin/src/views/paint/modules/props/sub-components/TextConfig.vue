@@ -95,16 +95,15 @@
         <a-checkbox v-model="currentShape.bold">
           <span class="text-12 text-999">{{ t["加粗"] }}</span>
         </a-checkbox>
-        <div>
-          <a-checkbox v-model="underline" @change="setUnderline">
-            <span class="text-12 text-999">{{ t["下划线"] }}</span>
-          </a-checkbox>
-        </div>
-        <div>
-          <a-checkbox v-model="lineThrough" @change="setLineThrough">
-            <span class="text-12 text-999">{{ t["删除线"] }}</span>
-          </a-checkbox>
-        </div>
+        <a-checkbox v-model="underline" @change="setUnderline">
+          <span class="text-12 text-999">{{ t["下划线"] }}</span>
+        </a-checkbox>
+        <a-checkbox v-model="lineThrough" @change="setLineThrough">
+          <span class="text-12 text-999">{{ t["删除线"] }}</span>
+        </a-checkbox>
+        <a-checkbox v-model="currentShape.wordWrap">
+          <span class="text-12 text-999">{{ t["单词换行"] }}</span>
+        </a-checkbox>
       </div>
 
       <a-button type="text" @click="textCheckout">
@@ -153,6 +152,7 @@ import DynamicConfig from "./components/DynamicConfig.vue";
 const t = translate("模板模块");
 
 const underline = ref(false);
+console.log(currentShape.value);
 
 const lineThrough = ref(false);
 function getArabic(number: number): any {

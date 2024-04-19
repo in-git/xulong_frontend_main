@@ -31,8 +31,6 @@ export const onTextKeyDown = (id: string) => {
  *
  * */
 export const getTextStyle = (item: IShapeProps): CSSProperties => {
-  console.log(item.wrap);
-
   return {
     backgroundColor: item.bgcolor,
     fontSize: `${item.fontSize}px`,
