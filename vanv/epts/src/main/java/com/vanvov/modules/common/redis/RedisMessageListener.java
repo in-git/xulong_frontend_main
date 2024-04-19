@@ -207,7 +207,15 @@ public class RedisMessageListener implements MessageListener {
                             Long count3 = redisCacheService.countList(ENROLL_LIGHT);
 
                             // 超时任务
-                            List<PriceTagPacket> timeoutPackets = remove_duplicates(RE_QUEUE, count0.intValue(), packetList -> packetList);
+                            List<PriceTagPacket> timeoutPackets = remove_duplicates(RE_QUEUE, count0.intValue(), packetList -> packetList.stream().filter(t -> {
+                                // 查看是否在白名单中
+                                if (!redisCacheService.hashSetKey(ENROLL_RECV, t.getTagCode())) {
+                                    return true;
+                                }
+                                // 转移到正常下发列表中
+                                redisCacheService.lPush(ENROLL_QUEUE, t);
+                                return false;
+                            }).collect(Collectors.toList()));
                             if (queues_issued(timeoutPackets, num, (byte) 1)) {
                                 // 数据推送失败,任务重新入列
                                 timeoutPackets.forEach(packet -> redisCacheService.rPush(RE_QUEUE + num, packet));

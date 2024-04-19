@@ -318,12 +318,21 @@ public class RedisCacheService {
     }
 
     /**
-     * 数据入列
+     * 列尾追加数据
      *
      * @param data 值
      */
     public <T> void rPush(String key, T data) {
         redisTemplate.opsForList().rightPush(key, data);
+    }
+
+    /**
+     * 列首插入数据
+     *
+     * @param data 值
+     */
+    public <T> void lPush(String key, T data) {
+        redisTemplate.opsForList().leftPush(key, data);
     }
 
     /**
