@@ -80,7 +80,7 @@ public class EptStoreController {
     @PreAuthorize("hasAuthority('store:store:edit')")
     @PutMapping
     public Object edit(@RequestBody EptStoreVo vo) {
-        return iEptStoreService.updateStoreAccount(vo);
+        return iEptStoreService.editVo(vo, EptStore.class);
     }
 
     /**

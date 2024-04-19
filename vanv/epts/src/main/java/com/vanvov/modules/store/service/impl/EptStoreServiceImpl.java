@@ -3,7 +3,6 @@ package com.vanvov.modules.store.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
-import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.LoginUser;
@@ -58,12 +57,19 @@ import java.util.stream.Stream;
 @Service
 public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> implements IEptStoreService {
     private final ISysUserService userService;
+
     private final SysRoleMapper roleMapper;
+
     private final SysUserRoleMapper userRoleMapper;
+
     private final TokenService tokenService;
+
     private final IEptTemplateService templateService;
+
     private final IEptGoodsCategoryService goodsCategoryService;
+
     private final IEptGoodsFieldService goodsFieldService;
+
     private final IEptGoodsService goodsService;
 
     /**
@@ -99,9 +105,13 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
     @Transactional(rollbackFor = Exception.class)
     @Override
     public EptStoreVo createStoreAccount(EptStoreVo vo, boolean auto) {
-        if (StringUtils.isAnyBlank(vo.getStoreName(), vo.getUsername(), vo.getPassword())) {
-            throw new CustomI18nException("other.store.param.invalid");
+        if (StringUtils.isBlank(vo.getUsername())) {
+            throw new CustomI18nException("store.data.input.username.empty");
         }
+        if (StringUtils.isBlank(vo.getPassword())) {
+            throw new CustomI18nException("store.data.input.password.empty");
+        }
+
         // 判断账号是否存在
         if (userService.count(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUserName, vo.getUsername())) > 0) {
             throw new CustomI18nException("user.account.exists", vo.getUsername());
@@ -148,27 +158,6 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         if (userRoleMapper.insert(userRole) == 0) {
             throw new CustomI18nException("store.user.role.setting.failed");
         }
-        return vo;
-    }
-
-    @Transactional(rollbackFor = Exception.class)
-    @Override
-    public EptStoreVo updateStoreAccount(EptStoreVo vo) {
-        String username = StringUtils.isBlank(vo.getUsername()) ? null : vo.getUsername();
-        String encrypt = StringUtils.isBlank(vo.getPassword()) ? null : SecurityUtils.encryptPassword(vo.getPassword());
-
-        if (username != null || encrypt != null) {
-            LambdaUpdateChainWrapper<SysUser> update = userService.lambdaUpdate().set(username != null, SysUser::getUserName, username).set(encrypt != null, SysUser::getPassword, encrypt).eq(SysUser::getUserId, vo.getUserId());
-
-            if (!update.update()) {
-                throw new CustomI18nException("user.password.update.failed");
-            }
-        }
-
-        if (!editVo(vo, EptStore.class)) {
-            throw new CustomI18nException("store.data.update.failed");
-        }
-
         return vo;
     }
 

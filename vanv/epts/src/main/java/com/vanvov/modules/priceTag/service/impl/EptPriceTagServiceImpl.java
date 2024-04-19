@@ -975,7 +975,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             if (attr == null && iUrl != null && !iUrl.isEmpty()) {
                 // MD5计算
                 try {
-                    picture.put("PictureUrl", iUrl);
+                    picture.put("PictureUrl", iUrl.replace("https", "http"));
                     picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
                     picture.put("PictureMD5", HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex));
                 } catch (RuntimeException e) {
@@ -1012,7 +1012,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     try {
                         JSONObject t = new JSONObject();
                         t.put("VideoNo", i++);
-                        t.put("VideoUrl", string.replaceFirst("https", "http"));
+                        t.put("VideoUrl", string.replace("https", "http"));
                         t.put("VideoName", vName);
                         // MD5计算
                         t.put("VideoMD5", HttpHelper.remoteFile(string, DigestUtils::md5Hex));
@@ -1081,7 +1081,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         String pictureUrl = iUrl.substring(0, index) + iName;
                         String pictureMD5 = DigestUtils.md5Hex(out.toByteArray());
 
-                        picture.put("PictureUrl", pictureUrl);
+                        picture.put("PictureUrl", pictureUrl.replace("https", "http"));
                         picture.put("PictureName", iName);
                         picture.put("PictureMD5", pictureMD5);
                     } catch (IOException ignored) {

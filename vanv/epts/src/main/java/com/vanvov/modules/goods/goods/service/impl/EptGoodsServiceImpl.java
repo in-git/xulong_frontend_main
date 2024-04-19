@@ -54,7 +54,6 @@ import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import me.yingrui.segment.core.SegmentResult;
 import me.yingrui.segment.core.SegmentWorker;
 import me.yingrui.segment.core.Word;
 import org.apache.commons.lang3.StringUtils;
@@ -64,6 +63,7 @@ import org.xm.Similarity;
 
 import javax.validation.constraints.NotNull;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -756,8 +756,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
                 .eq(EptGoods::getDeptId, deptId)
-                .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
-        //.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "西红柿"));
+                .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));//.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "西红柿", "三极管 SS8550"));
 
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
 
@@ -777,31 +776,38 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         SegmentWorker worker = SpringUtils.getBean("segmentWorker");
         List<SimilarResult<String>> results = new ArrayList<>();
 
-        Set<String> words = Arrays.stream(new String[]{"生蚝01", "辣椒01", "彩椒01", "圣女果01"}).collect(Collectors.toSet());
+        Pattern pattern = Pattern.compile("([\\u4e00-\\u9fa5-_&]|[a-zA-Z\\s-_&])+");
+        Set<String> spec = Set.of("&", "-", "_");
+
+        //Set<String> words = Arrays.stream(new String[]{"生蚝01", "辣椒01", "彩椒01", "圣女果01", "三极管 SS8550"}).collect(Collectors.toSet());
         for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
 
             SimilarResult<String> similarResult = new SimilarResult<>(name);
             // 分词
-            SegmentResult result = worker.segment(name);
-            Set<String> strings = Arrays.stream(result.getWords())
+            Set<String> strings = Arrays.stream(worker.segment(name).getWords())
                     .filter(t -> t.concept().toLowerCase().startsWith("n"))
                     .map(Word::name)
+                    .filter(StringUtils::isNotBlank)
+                    .filter(t -> !spec.contains(t))
+                    .filter(t -> pattern.matcher(t).find())
                     .collect(Collectors.toSet());
 
             String goodsPhoto = goods.getGoodsPhoto();
             if (goodsPhoto == null || goodsPhoto.isEmpty()) {
                 String string = iKeys.stream()
                         .filter(t -> strings.stream().anyMatch(t::contains))
-                        .peek(t -> {
-                            if (words.contains(name)) {
-                                log.info("{} {} -> char:{}", name, t, Similarity.charBasedSimilarity(name, t));
-                            }
-                        })
                         .map(t -> {
                             // 完全匹配
                             if (t.equals(name)) return new Similar<>(t, 1.0);
-
+                            // 提取有效文本
+                            Matcher matcher = pattern.matcher(t);
+                            if (matcher.find()) {
+                                String group = matcher.group();
+                                if (StrUtils.isNotBlank(group)) {
+                                    return new Similar<>(t, Similarity.charBasedSimilarity(name, group));
+                                }
+                            }
                             return new Similar<>(t, Similarity.charBasedSimilarity(name, t));
                         })
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
@@ -820,7 +826,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                         .map(t -> {
                             // 完全匹配
                             if (t.equals(name)) return new Similar<>(t, 1.0);
-
+                            // 提取有效文本
+                            Matcher matcher = pattern.matcher(t);
+                            if (matcher.find()) {
+                                String group = matcher.group();
+                                if (StrUtils.isNotBlank(group)) {
+                                    return new Similar<>(t, Similarity.charBasedSimilarity(name, group));
+                                }
+                            }
                             return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
                         })
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
@@ -838,7 +851,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                         .set(StringUtils.isNotBlank(goods.getGoodsVideo()), EptGoods::getGoodsVideo, goods.getGoodsVideo())
                         .eq(EptGoods::getGoodsId, goods.getGoodsId());
 
-                if (true || baseMapper.update(updateWrapper) > 0) {
+                if (/*true || */baseMapper.update(updateWrapper) > 0) {
                     results.add(similarResult);
                 }
             }

@@ -128,7 +128,6 @@ public class EptStoreVo extends PramsVo implements Serializable {
      * 账号
      */
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @FieldExecuteAttr(required = "store.data.input.username.empty")
     @ExcelIgnore
     private String username;
 
