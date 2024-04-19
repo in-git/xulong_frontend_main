@@ -257,18 +257,18 @@
           <!--  -->
           <a-form-item
             field="resolutionId"
-            :rules="{ required: true, message: tc['校验失败'] }"
+            :rules="{ message: tc['校验失败'] }"
             :label="t['价签尺寸']"
-            disabled
+            :disabled="!getUserInfo().admin"
           >
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
           <!--  -->
           <a-form-item
             field="tagColor"
-            :rules="{ required: true, message: tc['校验失败'] }"
+            :rules="{ message: tc['校验失败'] }"
             :label="t['价签颜色']"
-            disabled
+            :disabled="!getUserInfo().admin"
           >
             <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
           </a-form-item>
@@ -277,7 +277,7 @@
             field="stationId"
             :rules="{ message: tc['校验失败'] }"
             :label="t['选取基站']"
-            disabled
+            :disabled="!getUserInfo().admin"
           >
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
@@ -356,6 +356,7 @@ import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
