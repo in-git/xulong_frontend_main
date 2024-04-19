@@ -765,12 +765,11 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             log.warn("门店 {} 没有素材.", deptId);
             return Collections.emptyList();
         }
-
         // 图片
-        Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
+        Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri, (v1, v2) -> v1));
 
         // 视频
-        Map<String, String> video = libraries.stream().filter(t -> "1".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri));
+        Map<String, String> video = libraries.stream().filter(t -> "1".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri, (v1, v2) -> v1));
 
         Set<String> iKeys = image.keySet();
         Set<String> vKeys = video.keySet();
@@ -778,6 +777,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         SegmentWorker worker = SpringUtils.getBean("segmentWorker");
         List<SimilarResult<String>> results = new ArrayList<>();
 
+        Set<String> words = Arrays.stream(new String[]{"生蚝01", "辣椒01", "彩椒01", "圣女果01"}).collect(Collectors.toSet());
         for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
 
@@ -785,15 +785,24 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             // 分词
             SegmentResult result = worker.segment(name);
             Set<String> strings = Arrays.stream(result.getWords())
-                    .filter(t -> t.concept().startsWith("n"))
-                    .map(Word::name).collect(Collectors.toSet());
+                    .filter(t -> t.concept().toLowerCase().startsWith("n"))
+                    .map(Word::name)
+                    .collect(Collectors.toSet());
+
             String goodsPhoto = goods.getGoodsPhoto();
             if (goodsPhoto == null || goodsPhoto.isEmpty()) {
                 String string = iKeys.stream()
                         .filter(t -> strings.stream().anyMatch(t::contains))
+                        .peek(t -> {
+                            if (words.contains(name)) {
+                                log.info("{} {} -> char:{}", name, t, Similarity.charBasedSimilarity(name, t));
+                            }
+                        })
                         .map(t -> {
+                            // 完全匹配
                             if (t.equals(name)) return new Similar<>(t, 1.0);
-                            return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
+
+                            return new Similar<>(t, Similarity.charBasedSimilarity(name, t));
                         })
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
                         .map(Similar::getKey).orElse(null);
@@ -809,7 +818,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 String string = vKeys.stream()
                         .filter(t -> strings.stream().anyMatch(t::contains))
                         .map(t -> {
+                            // 完全匹配
                             if (t.equals(name)) return new Similar<>(t, 1.0);
+
                             return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
                         })
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
@@ -827,7 +838,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                         .set(StringUtils.isNotBlank(goods.getGoodsVideo()), EptGoods::getGoodsVideo, goods.getGoodsVideo())
                         .eq(EptGoods::getGoodsId, goods.getGoodsId());
 
-                if (baseMapper.update(updateWrapper) > 0) {
+                if (true || baseMapper.update(updateWrapper) > 0) {
                     results.add(similarResult);
                 }
             }

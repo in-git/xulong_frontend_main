@@ -1012,7 +1012,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     try {
                         JSONObject t = new JSONObject();
                         t.put("VideoNo", i++);
-                        t.put("VideoUrl", string);
+                        t.put("VideoUrl", string.replaceFirst("https", "http"));
                         t.put("VideoName", vName);
                         // MD5计算
                         t.put("VideoMD5", HttpHelper.remoteFile(string, DigestUtils::md5Hex));
