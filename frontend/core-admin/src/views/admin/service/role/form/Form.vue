@@ -20,7 +20,6 @@
           </div>
           <a-card class="tree w-100">
             <a-tree
-              v-model:expanded-keys="expandedKeys"
               v-model:checked-keys="form.menuIds"
               v-model:half-checked-keys="halfCheckedKeys"
               block-node
@@ -51,7 +50,6 @@ import { form, showForm } from "../data/form";
 import { treeData } from "../data/table";
 
 const halfCheckedKeys = ref([]);
-const expandedKeys = ref<[]>([]);
 const t = translate("角色管理");
 
 const loading = ref(false);

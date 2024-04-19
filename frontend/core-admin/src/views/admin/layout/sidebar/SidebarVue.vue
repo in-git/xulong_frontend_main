@@ -30,6 +30,12 @@
         </a-menu-item>
       </a-sub-menu>
     </template>
+    <a-menu-item v-if="userInfo.$state.userInfo.platform === 'YI_JIE_TONG'">
+      <template #icon>
+        <icon-link />
+      </template>
+      <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
+    </a-menu-item>
   </a-menu>
 </template>
 
@@ -37,6 +43,7 @@
 import { getRouters } from "@/api/service/system/menu";
 import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
+import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { onMounted, ref } from "vue";
@@ -49,6 +56,7 @@ function convertToCamelCase(input: string): string {
     .replace(/^[a-z]/, (match) => match.toUpperCase());
 }
 
+const userInfo = userStore();
 const route = useRoute();
 const openKeys = ref([]);
 const t = translate("菜单");
