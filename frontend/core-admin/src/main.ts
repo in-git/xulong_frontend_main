@@ -13,16 +13,14 @@ import "@arco-design/web-vue/dist/arco.css";
 import "in-less";
 
 const pinia = createPinia();
-const app = createApp(App);
+const app: any = createApp(App);
 
 pinia.use(piniaPluginPersistedstate);
 
 app.use(router);
 app.use(plugins);
 app.use(directives);
-
 app.use(ArcoVue);
-
 app.use(ArcoVueIcon);
 app.use(pinia);
 app.mount("#app");

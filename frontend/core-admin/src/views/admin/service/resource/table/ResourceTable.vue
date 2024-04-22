@@ -54,10 +54,6 @@
             </div>
           </div>
         </template>
-
-        <template #optional>
-          <a-button>初始化</a-button>
-        </template>
       </a-table>
     </a-card>
 

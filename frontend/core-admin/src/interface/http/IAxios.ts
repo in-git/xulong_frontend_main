@@ -3,7 +3,7 @@ export interface IQueryParams {
   pageSize: number;
   isAsc?: "desc" | "asc" | string;
   orderByColumn?: string;
-  total: number;
+  total?: number;
   scope?: string;
   [key: string]: any;
 }

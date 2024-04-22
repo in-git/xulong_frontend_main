@@ -38,7 +38,8 @@ const formObject: Goods = {
   mode: "",
   origin: "",
   model: "",
-  disable: false
+  disable: false,
+  goodsVideo: ""
 };
 
 export const form = ref<Goods>({

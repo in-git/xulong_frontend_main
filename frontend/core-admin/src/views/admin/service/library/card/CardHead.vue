@@ -64,7 +64,7 @@
               <div class="flex justify-right">
                 <a-pagination
                   show-total
-                  :total="libraryQuery.total"
+                  :total="libraryQuery.total!"
                   :page-size="libraryQuery.pageSize"
                   :current="libraryQuery.pageNum"
                   @change="onChange"

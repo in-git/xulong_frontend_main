@@ -38,6 +38,7 @@ const goods = ref({
 onMounted(() => {
   listGoods({
     pageSize: 20,
+    pageNum: 1,
     total: 0
   }).then((res) => {
     goods.value.list = res.rows;

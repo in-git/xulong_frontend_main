@@ -42,7 +42,7 @@
 
   <div class="mb-12">
     <a-pagination
-      :total="libraryQuery.total"
+      :total="libraryQuery.total!"
       :current="libraryQuery.pageNum"
       :page-size="libraryQuery.pageSize"
       @change="change"

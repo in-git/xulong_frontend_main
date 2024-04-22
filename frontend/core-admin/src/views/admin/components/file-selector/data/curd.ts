@@ -13,7 +13,10 @@ export const listLibrary = async () => {
   libraryQuery.value.total = data.total;
 };
 export const listLibrarySize = async () => {
-  const data = await librarySizeList();
+  const data = await librarySizeList({
+    pageNum: 1,
+    pageSize: 30
+  });
   librarySizeData.value = data.rows.map((e: LibrarySize) => {
     return {
       label: e.sizeDesc,

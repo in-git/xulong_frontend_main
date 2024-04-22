@@ -63,7 +63,7 @@ import { categoryList, columns, selectKeys, showCategory } from "./category";
 const t = translate("商品信息");
 const tc = translate("公共模块");
 const categoryName = ref<string>("");
-const target = ref();
+
 const popover = ref();
 const query = ref({
   pageSize: 10,
@@ -109,10 +109,12 @@ const newItem = async () => {
   categoryName.value = "";
   getList();
 };
+const target = ref<any>() as any;
+
 onClickOutside(target, (e) => {
   // eslint-disable-next-line no-shadow
-  const target = e.target as HTMLElement;
-  if (!target.closest(".arco-trigger-popup")) {
+  const el = e.target as HTMLElement;
+  if (!el.closest(".arco-trigger-popup")) {
     showCategory.value = false;
   }
 });
