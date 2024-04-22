@@ -25,4 +25,11 @@ public interface IEptResourceLibraryService extends ICommonService<EptResourceLi
      * @param ids 素材
      */
     boolean through(Long[] ids);
+
+
+    /**
+     * @param deptId   门店ID
+     * @param parentId 父级门店ID
+     */
+    int sync(Long deptId, Long parentId);
 }

@@ -56,4 +56,9 @@ public interface IEptStoreService extends ICommonService<EptStore, EptStoreVo> {
      * 所有上级门店
      */
     Map<String, Long> parents(@NotNull LoginUser user);
+
+    /**
+     * 直属父节点
+     */
+    Long parent(Long deptId);
 }

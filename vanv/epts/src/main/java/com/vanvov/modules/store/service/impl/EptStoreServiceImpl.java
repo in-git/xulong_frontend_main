@@ -312,7 +312,10 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
 
     @Override
     public Map<String, Long> parents(@NotNull LoginUser user) {
-        List<EptStore> stores = lambdaQuery().select(EptStore::getId, EptStore::getParentId, EptStore::getStoreNo).isNotNull(EptStore::getStoreNo).list();
+        LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStore::getId, EptStore::getParentId, EptStore::getStoreNo).isNotNull(EptStore::getStoreNo);
+        List<EptStore> stores = baseMapper.selectList(wrapper);
+
         Map<String, Long> map = new HashMap<>();
         Long id = user.getUser().getDeptId();
         if (!user.hasAnyRole("admin", "common", "manager")) {
@@ -324,5 +327,12 @@ public class EptStoreServiceImpl extends ServiceImpl<EptStoreMapper, EptStore> i
         }
         map.putAll(parents(stores, id).stream().collect(Collectors.toMap(EptStoreParents::getNo, EptStoreParents::getId, (v1, v2) -> v1)));
         return map;
+    }
+
+    @Override
+    public Long parent(Long deptId) {
+        LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
+        return Optional.ofNullable(baseMapper.selectOne(wrapper)).map(EptStore::getParentId).orElse(null);
     }
 }

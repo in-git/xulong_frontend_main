@@ -730,20 +730,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public List<SimilarResult<String>> matchLibrary(Long deptId) {
-        LambdaQueryWrapper<EptStore> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
-        EptStore store = storeMapper.selectOne(queryWrapper);
-        List<Long> share = new ArrayList<>(List.of(0L));
-        if (store != null) {
-            share.add(store.getParentId());
-        }
 
         // 查询所有素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri, EptResourceLibrary::getType)
                 .and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1"))
-                .isNotNull(EptResourceLibrary::getUri).eq(EptResourceLibrary::getStatus, "0")
-                .and(wr -> wr.eq(EptResourceLibrary::getDeptId, deptId).or(wr1 -> wr1.eq(EptResourceLibrary::getShare, "1").in(EptResourceLibrary::getDeptId, share)));
+                .eq(EptResourceLibrary::getStatus, "0")
+                .isNotNull(EptResourceLibrary::getUri)
+                .eq(EptResourceLibrary::getDeptId, deptId);
 
         List<EptResourceLibrary> libraries = iEptResourceLibraryService.list(wrapper);
         // 门店素材为空
