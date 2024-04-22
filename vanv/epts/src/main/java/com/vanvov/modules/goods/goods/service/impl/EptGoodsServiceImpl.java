@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.hankcs.hanlp.HanLP;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
@@ -54,8 +55,6 @@ import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import me.yingrui.segment.core.SegmentWorker;
-import me.yingrui.segment.core.Word;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -756,7 +755,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
                 .eq(EptGoods::getDeptId, deptId)
-                .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));//.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "西红柿", "三极管 SS8550"));
+                .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
+        //.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "生蚝01", "西红柿", "辣椒01", "彩椒01", "圣女果01", "三极管 SS8550"));
 
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
 
@@ -773,27 +773,24 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Set<String> iKeys = image.keySet();
         Set<String> vKeys = video.keySet();
 
-        SegmentWorker worker = SpringUtils.getBean("segmentWorker");
         List<SimilarResult<String>> results = new ArrayList<>();
 
         Pattern pattern = Pattern.compile("([\\u4e00-\\u9fa5-_&]|[a-zA-Z\\s-_&])+");
 
-        //Set<String> words = Arrays.stream(new String[]{"生蚝01", "辣椒01", "彩椒01", "圣女果01", "三极管 SS8550"}).collect(Collectors.toSet());
         for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
 
             SimilarResult<String> similarResult = new SimilarResult<>(name);
             // 分词
-            Set<String> strings = Arrays.stream(worker.segment(name).getWords())
-                    //.filter(t -> t.concept().toLowerCase().startsWith("n"))
-                    .map(Word::name)
-                    .filter(StringUtils::isNotBlank)
-                    .filter(t -> pattern.matcher(t).find())
+            Set<String> strings = HanLP.segment(name).stream()
+                    .filter(t -> t.nature.startsWith('n'))
+                    .map(t -> t.word)
                     .collect(Collectors.toSet());
 
             String goodsPhoto = goods.getGoodsPhoto();
             if (goodsPhoto == null || goodsPhoto.isEmpty()) {
                 String string = iKeys.stream()
+                        // 包含文本
                         .filter(t -> strings.stream().anyMatch(t::contains))
                         .map(t -> {
                             // 完全匹配
@@ -833,7 +830,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                                     return new Similar<>(t, Similarity.charBasedSimilarity(name, group));
                                 }
                             }
-                            return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
+                            return new Similar<>(t, Similarity.charBasedSimilarity(name, t));
                         })
                         .filter(t -> t.getValue() > 0.45f)
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
@@ -851,7 +848,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                         .set(StringUtils.isNotBlank(goods.getGoodsVideo()), EptGoods::getGoodsVideo, goods.getGoodsVideo())
                         .eq(EptGoods::getGoodsId, goods.getGoodsId());
 
-                if (/*true || */baseMapper.update(updateWrapper) > 0) {
+                if (baseMapper.update(updateWrapper) > 0) {
                     results.add(similarResult);
                 }
             }
