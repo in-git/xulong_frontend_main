@@ -777,7 +777,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         List<SimilarResult<String>> results = new ArrayList<>();
 
         Pattern pattern = Pattern.compile("([\\u4e00-\\u9fa5-_&]|[a-zA-Z\\s-_&])+");
-        Set<String> spec = Set.of("&", "-", "_");
 
         //Set<String> words = Arrays.stream(new String[]{"生蚝01", "辣椒01", "彩椒01", "圣女果01", "三极管 SS8550"}).collect(Collectors.toSet());
         for (EptGoods goods : goodsList) {
@@ -786,10 +785,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             SimilarResult<String> similarResult = new SimilarResult<>(name);
             // 分词
             Set<String> strings = Arrays.stream(worker.segment(name).getWords())
-                    .filter(t -> t.concept().toLowerCase().startsWith("n"))
+                    //.filter(t -> t.concept().toLowerCase().startsWith("n"))
                     .map(Word::name)
                     .filter(StringUtils::isNotBlank)
-                    .filter(t -> !spec.contains(t))
                     .filter(t -> pattern.matcher(t).find())
                     .collect(Collectors.toSet());
 
@@ -810,6 +808,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                             }
                             return new Similar<>(t, Similarity.charBasedSimilarity(name, t));
                         })
+                        .filter(t -> t.getValue() > 0.45f)
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
                         .map(Similar::getKey).orElse(null);
                 if (string != null) {
@@ -836,6 +835,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                             }
                             return new Similar<>(t, Similarity.charBasedSimilarity(t, name));
                         })
+                        .filter(t -> t.getValue() > 0.45f)
                         .min((o1, o2) -> (int) ((o2.getValue() - o1.getValue()) * 100.f))
                         .map(Similar::getKey).orElse(null);
                 if (string != null) {

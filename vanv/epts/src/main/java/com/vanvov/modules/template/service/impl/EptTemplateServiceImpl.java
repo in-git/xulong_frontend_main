@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSONPath;
 import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -225,6 +226,28 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             }
             return count;
         }
+        return count;
+    }
+
+    @Override
+    public int autoOSS(Long deptId) {
+        LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptTemplate::getDeptId, deptId).isNotNull(EptTemplate::getTemplateData);
+        List<EptTemplate> templates = baseMapper.selectList(wrapper);
+        if (templates == null || templates.isEmpty()) return 0;
+
+        int count = 0;
+        for (EptTemplate eptTemplate : templates) {
+            JSONObject object = vMigrate(eptTemplate.getTemplateData());
+            if (object == null) continue;
+            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
+            String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> iModuleService.bufferImageToURL(VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), eptTemplate.getTemplateId(), "png", t1));
+
+            LambdaUpdateWrapper<EptTemplate> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.eq(EptTemplate::getTemplateId, eptTemplate.getTemplateId()).set(EptTemplate::getImgSrc, picture);
+            if (baseMapper.update(updateWrapper) > 0) count++;
+        }
+
         return count;
     }
 

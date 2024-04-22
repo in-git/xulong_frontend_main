@@ -41,6 +41,11 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
     int invokeCopyTemplate(List<EptTemplate> list, Long deptId, String rename);
 
     /**
+     * @param deptId 门店ID
+     */
+    int autoOSS(Long deptId);
+
+    /**
      * 拷贝模版
      */
     int copyTemplate(EptTemplateCopyVo vo);
