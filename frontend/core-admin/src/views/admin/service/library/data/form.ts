@@ -17,7 +17,8 @@ const formObj: Library = {
   createTime: "",
   share: "1",
   status: "1",
-  oss: "0"
+  oss: "0",
+  cover: ""
 };
 export const libraryForm = ref<Library>({
   ...formObj

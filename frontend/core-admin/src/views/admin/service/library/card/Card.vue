@@ -38,13 +38,13 @@
                 <span class="text-999 text-12">{{ reviewStatusList[item.status].title }}</span>
               </a-badge>
             </template>
-            <template #description>
-              大小: <a-tag>{{ bytesToMegabytes(item.bytes) }}Kb</a-tag>
-            </template>
+
             <template #avatar>
-              <div class="text-nowrap">
-                {{ item.name }}
-              </div>
+              <a-tooltip :content="item.name">
+                <div class="text-nowrap material-title">
+                  {{ item.name }}
+                </div>
+              </a-tooltip>
             </template>
           </a-card-meta>
         </a-card>
@@ -67,9 +67,6 @@ onMounted(async () => {
   await listLibrary();
   await listLibrarySize();
 });
-function bytesToMegabytes(bytes: number): string {
-  return (bytes / 1024).toFixed(2);
-}
 </script>
 
 <style lang="scss" scoped>
@@ -98,5 +95,10 @@ function bytesToMegabytes(bytes: number): string {
 .audit {
   background: #f8f5f2;
   color: orange;
+}
+.material-title {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>

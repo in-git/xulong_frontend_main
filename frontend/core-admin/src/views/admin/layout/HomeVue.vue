@@ -12,7 +12,7 @@
       <a-layout-sider :width="240" :theme="pageForm.theme">
         <SidebarVue />
       </a-layout-sider>
-      <a-layout-content>
+      <a-layout-content class="drawer relative">
         <div class="pb-12">
           <a-breadcrumb>
             <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
@@ -78,7 +78,9 @@ onMounted(async () => {
     height: 64px;
   }
 }
-
+.drawer {
+  z-index: 100;
+}
 .main-layout :deep(.arco-layout-content) {
   font-size: 14px;
   background: var(--color-neutral-2);

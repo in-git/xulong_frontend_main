@@ -15,7 +15,7 @@ withDefaults(
   defineProps<{
     visible: boolean | undefined;
     limit?: number;
-    type?: "0" | "1" | string;
+    type?: "0" | "1";
   }>(),
   {
     limit: 1,
@@ -24,6 +24,7 @@ withDefaults(
 );
 const onChange = () => {
   emit("change", selectedLibrary.value);
+
   emit("update:visible", false);
 };
 </script>

@@ -49,3 +49,21 @@ export const isJson = (str: string): boolean => {
     return false;
   }
 };
+export const base64toFile = (base64String: string, filename: string): File => {
+  // 解码base64字符串
+  const byteCharacters = atob(base64String);
+  const byteNumbers = new Array(byteCharacters.length);
+  // eslint-disable-next-line no-plusplus
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+
+  // 创建Blob对象
+  const blob = new Blob([byteArray], { type: "application/octet-stream" });
+
+  // 创建文件对象
+  const file = new File([blob], filename, { type: "application/octet-stream" });
+
+  return file;
+};

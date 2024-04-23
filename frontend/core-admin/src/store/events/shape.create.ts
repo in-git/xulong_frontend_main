@@ -142,7 +142,5 @@ export const createVideo = () => {
 
 export const createDVideo = () => {
   const config = new DVideoShape();
-  console.log(config);
-
   createShape(config);
 };

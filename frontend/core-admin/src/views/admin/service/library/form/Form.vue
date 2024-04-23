@@ -1,5 +1,5 @@
 <template>
-  <div v-if="libraryForm" class="form">
+  <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
       <a-form-item label="类型" required field="type">
         <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
@@ -20,6 +20,9 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
+      <a-form-item v-if="libraryForm.cover" label="封面">
+        <img :src="libraryForm.cover" height="120" />
+      </a-form-item>
       <a-form-item label="文件名" required field="name">
         <a-input v-model="libraryForm.name"></a-input>
       </a-form-item>
@@ -33,6 +36,8 @@
 
       <a-button type="primary" html-type="submit" :loading="loading">Save</a-button>
     </a-form>
+
+    <canvas id="canvas" style="display: none" width="320" height="240"></canvas>
   </div>
 </template>
 
@@ -40,6 +45,7 @@
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
+import { base64toFile } from "@/utils/file";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -88,6 +94,20 @@ const checkResource = (file: File) => {
       const video = document.createElement("video");
       video.src = URL.createObjectURL(file);
       video.hidden = true;
+      video.muted = true;
+      video.autoplay = true;
+      const canvas = document.getElementById("canvas") as HTMLCanvasElement;
+      const context = canvas.getContext("2d")!;
+      video.addEventListener("loadeddata", async () => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const base64 = canvas.toDataURL("image/png").replace(`data:image/png;base64,`, "");
+
+        const videoFile = base64toFile(base64, file.name);
+        const { url } = await ossUpload(videoFile, "/upload/common/", true);
+        libraryForm.value.cover = url;
+      });
       // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
         const width = video.videoWidth;
@@ -119,7 +139,6 @@ const setUri = async () => {
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
-
   if (libraryForm.value.resId) {
     const { msg } = await updateLibrary(libraryForm.value);
     Message.success(msg);

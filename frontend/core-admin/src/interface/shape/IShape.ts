@@ -100,7 +100,6 @@ export interface IShapeNavConfigProps {
   title: string;
   type: IType;
   children?: Array<IShapeNavConfigProps>;
-  hotkey: string;
   showSubItems?: boolean;
   event?: any;
 }

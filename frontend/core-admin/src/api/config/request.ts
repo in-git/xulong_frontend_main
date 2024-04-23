@@ -10,7 +10,7 @@ export class Interceptors {
   constructor() {
     this.instance = axios.create({
       baseURL: import.meta.env.VITE_BASEURL,
-      timeout: 5000
+      timeout: 20000
     });
     this.init();
   }
@@ -20,8 +20,10 @@ export class Interceptors {
     // 请求接口拦截器
     this.instance.interceptors.request.use(
       (config: any) => {
-        if (getToken()) {
-          config.headers.Authorization = `Bearer ${getToken()}`;
+        const token = getToken();
+
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
           config.headers.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         }
         return config;

@@ -59,7 +59,6 @@ import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import XCollapse from "@/components/collapse/index.vue";
 import translate from "@/hook/useTranslate";
 import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
-import { mediaPlugin } from "@/plugins/media";
 import {
   createBarcode,
   createDVideo,
@@ -70,14 +69,14 @@ import {
   createImage,
   createQrcode,
   createRect,
-  createText
+  createText,
+  createVideo
 } from "@/store/events/shape.create";
 import {
   IconCamera,
   IconFontColors,
   IconImage,
   IconPaste,
-  IconPlayArrowFill,
   IconQrcode,
   IconScan
 } from "@arco-design/web-vue/es/icon";
@@ -122,22 +121,10 @@ const dynamicImageList = ref([
 ]);
 const allShapeNav = reactive([
   {
-    icon: markRaw(IconPlayArrowFill),
-    title: t.value["多媒体"],
-    showIcon: false,
-    type: IType.SVG,
-    hotkey: "ALT + Q",
-    showSubItems: false,
-    event() {
-      mediaPlugin.value = true;
-    }
-  },
-  {
     icon: markRaw(IconScan),
     title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
-    hotkey: "ALT + E",
     showSubItems: false,
     event() {
       createBarcode();
@@ -148,7 +135,6 @@ const allShapeNav = reactive([
     title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
-    hotkey: "ALT + E",
     showSubItems: false,
     event() {
       createImage();
@@ -159,7 +145,6 @@ const allShapeNav = reactive([
     title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
-    hotkey: "ALT + Q",
     showSubItems: false,
     event() {
       createQrcode();
@@ -170,7 +155,6 @@ const allShapeNav = reactive([
     title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
-    hotkey: "ALT + T",
     showSubItems: false,
     event() {
       createText();
@@ -181,10 +165,19 @@ const allShapeNav = reactive([
     title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
-    hotkey: "ALT + R",
     showSubItems: false,
     event() {
       createRect();
+    }
+  },
+  {
+    title: t.value["视频"],
+    icon: markRaw(IconCamera),
+    type: IType.VIDEO,
+    showIcon: false,
+    showSubItems: false,
+    event() {
+      createVideo();
     }
   }
 ]);

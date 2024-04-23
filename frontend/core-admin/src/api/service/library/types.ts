@@ -28,6 +28,7 @@ export interface Library {
   createTime: string;
   updateBy?: any;
   updateTime?: any;
+  cover: string;
 }
 export interface RejectData {
   resId: string;
