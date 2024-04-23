@@ -104,7 +104,7 @@ const checkResource = (file: File) => {
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const base64 = canvas.toDataURL("image/png").replace(`data:image/png;base64,`, "");
 
-        const videoFile = base64toFile(base64, file.name);
+        const videoFile = base64toFile(base64, `${nanoid()}.png`);
         const { url } = await ossUpload(videoFile, "/upload/common/", true);
         libraryForm.value.cover = url;
       });

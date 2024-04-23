@@ -6,8 +6,8 @@
     </div>
   </div>
 
-  <div class="flex justify-between px-12">
-    <a-form :model="{}" label-align="left" layout="horizontal">
+  <div class="px-12">
+    <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
       <a-row :gutter="12">
         <a-col :span="6">
           <a-form-item label="选择尺寸">
@@ -25,19 +25,19 @@
             <a-input v-model="libraryQuery.name" allow-clear> </a-input>
           </a-form-item>
         </a-col>
-        <a-col :span="2">
-          <a-button type="primary" @click="listLibrary"> 搜索 </a-button>
+        <a-col :span="8">
+          <a-button @click="listLibrary"> 搜索 </a-button>
+          <a-button
+            type="primary"
+            :disabled="selectedLibrary.length === 0"
+            @change="listLibrary"
+            @click="emit('change')"
+          >
+            确定
+          </a-button>
         </a-col>
       </a-row>
     </a-form>
-    <a-button
-      type="primary"
-      :disabled="selectedLibrary.length === 0"
-      @change="listLibrary"
-      @click="emit('change')"
-    >
-      确定
-    </a-button>
   </div>
 
   <div class="mb-12">
