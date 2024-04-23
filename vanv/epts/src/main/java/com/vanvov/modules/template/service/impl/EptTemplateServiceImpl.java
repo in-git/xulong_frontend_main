@@ -6,6 +6,7 @@ import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
@@ -18,6 +19,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
+import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -27,7 +29,6 @@ import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
-import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -264,33 +265,17 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
     @Override
     public void permission(LoginUser loginUser, Long id) {
-        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
-            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptTemplate::getTemplateName, EptTemplate::getDeptId).eq(EptTemplate::getTemplateId, id);
-            EptTemplate template = getOne(wrapper);
-            if (template != null) {
-                SysUser sysUser = loginUser.getUser();
-                if (template.getDeptId() == null || !(template.getDeptId().equals(sysUser.getDeptId()))) {
-                    throw new CustomI18nException("sys.no.permission", template.getTemplateName());
-                }
-            }
-        }
+        List<SFunction<EptTemplate, ?>> params = new ArrayList<>();
+        params.add(EptTemplate::getDeptId);
+        params.add(EptTemplate::getTemplateName);
+        iPermission(loginUser, id, EptTemplate::getTemplateId, t -> new KvObject<>(t.getDeptId(), t.getTemplateName()), params);
     }
 
     @Override
     public void permissions(LoginUser loginUser, Long[] id) {
-        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
-            Long deptId = loginUser.getUser().getDeptId();
-            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
-            // 共享商品
-            wrapper.select(EptTemplate::getTemplateName, EptTemplate::getDeptId).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id));
-
-            List<EptTemplate> templates = list(wrapper);
-            Set<String> strings = templates.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptTemplate::getTemplateName).collect(Collectors.toSet());
-
-            if (!strings.isEmpty()) {
-                throw new CustomI18nException("sys.no.permission", strings);
-            }
-        }
+        List<SFunction<EptTemplate, ?>> params = new ArrayList<>();
+        params.add(EptTemplate::getDeptId);
+        params.add(EptTemplate::getTemplateName);
+        iPermissions(loginUser, id, EptTemplate::getTemplateId, t -> new KvObject<>(t.getDeptId(), t.getTemplateName()), params);
     }
 }

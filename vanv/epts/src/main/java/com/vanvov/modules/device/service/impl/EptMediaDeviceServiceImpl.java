@@ -1,9 +1,12 @@
 package com.vanvov.modules.device.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
@@ -50,4 +53,19 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         return list == null ? new ArrayList<>() : list;
     }
 
+    @Override
+    public void permission(LoginUser loginUser, Long id) {
+        List<SFunction<EptMediaDevice, ?>> params = new ArrayList<>();
+        params.add(EptMediaDevice::getDeptId);
+        params.add(EptMediaDevice::getMediaId);
+        iPermission(loginUser, id, EptMediaDevice::getMediaId, t -> new KvObject<>(t.getDeptId(), t.getMediaId()), params);
+    }
+
+    @Override
+    public void permissions(LoginUser loginUser, Long[] id) {
+        List<SFunction<EptMediaDevice, ?>> params = new ArrayList<>();
+        params.add(EptMediaDevice::getDeptId);
+        params.add(EptMediaDevice::getMediaId);
+        iPermissions(loginUser, id, EptMediaDevice::getMediaId, t -> new KvObject<>(t.getDeptId(), t.getMediaId()), params);
+    }
 }

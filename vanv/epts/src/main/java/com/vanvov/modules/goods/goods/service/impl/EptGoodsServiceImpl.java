@@ -7,6 +7,7 @@ import com.alibaba.fastjson2.filter.SimplePropertyPreFilter;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -23,6 +24,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.GoodsPriceXls;
 import com.vanvov.modules.common.annotation.Manifest;
+import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.domain.Similar;
 import com.vanvov.modules.common.domain.SimilarResult;
@@ -637,34 +639,18 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public void permission(LoginUser loginUser, Long id) {
-        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
-            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId).eq(EptGoods::getGoodsId, id);
-            EptGoods goods = getOne(wrapper);
-            if (goods != null) {
-                SysUser sysUser = loginUser.getUser();
-                if (goods.getDeptId() == null || !(goods.getDeptId().equals(sysUser.getDeptId()))) {
-                    throw new CustomI18nException("sys.no.permission", goods.getGoodsName());
-                }
-            }
-        }
+        List<SFunction<EptGoods, ?>> params = new ArrayList<>();
+        params.add(EptGoods::getDeptId);
+        params.add(EptGoods::getGoodsName);
+        iPermission(loginUser, id, EptGoods::getGoodsId, t -> new KvObject<>(t.getDeptId(), t.getGoodsName()), params);
     }
 
     @Override
     public void permissions(LoginUser loginUser, Long[] id) {
-        if (!loginUser.hasAnyRole("admin", "common", "manager")) {
-            Long deptId = loginUser.getUser().getDeptId();
-            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
-            // 共享商品
-            wrapper.select(EptGoods::getGoodsName, EptGoods::getDeptId).eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id));
-
-            List<EptGoods> goodsList = list(wrapper);
-            Set<String> strings = goodsList.stream().filter(t -> t.getDeptId() == null || !(t.getDeptId().equals(deptId))).map(EptGoods::getGoodsName).collect(Collectors.toSet());
-
-            if (!strings.isEmpty()) {
-                throw new CustomI18nException("sys.no.permission", strings);
-            }
-        }
+        List<SFunction<EptGoods, ?>> params = new ArrayList<>();
+        params.add(EptGoods::getDeptId);
+        params.add(EptGoods::getGoodsName);
+        iPermissions(loginUser, id, EptGoods::getGoodsId, t -> new KvObject<>(t.getDeptId(), t.getGoodsName()), params);
     }
 
     /**

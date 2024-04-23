@@ -59,16 +59,6 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     Map<String, Object> saasGoodsPriceList(EptGoodsVo vo, List<EptGoodsVo> list);
 
     /**
-     * @param id 商品ID
-     */
-    void permission(LoginUser loginUser, Long id);
-
-    /**
-     * 无权限操作列表
-     */
-    void permissions(LoginUser loginUser, Long[] id);
-
-    /**
      * 商品共享属性切换
      *
      * @param id    商品ID

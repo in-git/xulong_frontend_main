@@ -75,6 +75,13 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
     private String uri;
 
     /**
+     * 封面
+     */
+    @FieldExecuteAttr(required = "封面不能为空")
+    @ExcelProperty("封面")
+    private String cover;
+
+    /**
      * MD5
      */
     @FieldExecuteAttr/*(required = "MD5不能为空")*/

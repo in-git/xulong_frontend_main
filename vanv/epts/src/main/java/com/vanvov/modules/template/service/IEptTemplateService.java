@@ -2,7 +2,6 @@ package com.vanvov.modules.template.service;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.vo.EptTemplateCopyVo;
@@ -49,14 +48,4 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * 拷贝模版
      */
     int copyTemplate(EptTemplateCopyVo vo);
-
-    /**
-     * @param id 商品ID
-     */
-    void permission(LoginUser loginUser, Long id);
-
-    /**
-     * 无权限操作列表
-     */
-    void permissions(LoginUser loginUser, Long[] id);
 }

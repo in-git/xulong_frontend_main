@@ -9,6 +9,7 @@
         <result property="lang" column="lang"/>
         <result property="word" column="word"/>
         <result property="uri" column="uri"/>
+        <result property="cover" column="cover"/>
         <result property="md5" column="md5"/>
         <result property="format" column="format"/>
         <result property="bytes" column="bytes"/>
@@ -30,7 +31,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptResourceLibrary_Column_List">
-        res_id , name , `type` , `lang` , word , uri , md5 , `format` , bytes , share , oss , status , dept_id ,
+        res_id , name , `type` , `lang` , word , uri , cover , md5 , `format` , bytes , share , oss , status , dept_id ,
         size_id , reason , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->

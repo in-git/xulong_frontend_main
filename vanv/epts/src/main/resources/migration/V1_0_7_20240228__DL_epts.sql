@@ -24,6 +24,7 @@ CREATE TABLE `ept_resource_library` (
   `lang` varchar(4) NOT NULL DEFAULT 'zh' COMMENT '语种支持（eg:zh、en...）',
   `word` varchar(255) NULL DEFAULT '' COMMENT '关键词',
   `uri` varchar(255) NOT NULL DEFAULT '' COMMENT 'URL',
+  `cover` varchar(255) NOT NULL DEFAULT '' COMMENT '封面',
   `md5` varchar(32) NOT NULL DEFAULT '' COMMENT 'MD5',
   `format` varchar(20) NULL DEFAULT NULL COMMENT '格式',
   `bytes` bigint(20) NOT NULL DEFAULT 0 COMMENT '字节大小',

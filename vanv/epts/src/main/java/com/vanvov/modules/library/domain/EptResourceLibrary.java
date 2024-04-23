@@ -58,6 +58,11 @@ public class EptResourceLibrary implements Serializable {
     private String uri;
 
     /**
+     * 封面
+     */
+    private String cover;
+
+    /**
      * MD5
      */
     private String md5;

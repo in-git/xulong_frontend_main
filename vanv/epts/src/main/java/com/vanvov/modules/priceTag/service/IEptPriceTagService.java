@@ -135,16 +135,6 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     int light(int color, int times, EptPriceTag[] tags);
 
     /**
-     * @param id 商品ID
-     */
-    void permission(LoginUser loginUser, Long id);
-
-    /**
-     * 无权限操作列表
-     */
-    void permissions(LoginUser loginUser, Long[] id);
-
-    /**
      * 多商品映射
      *
      * @param deptId 当前门店ID
