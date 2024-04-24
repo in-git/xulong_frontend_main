@@ -5,7 +5,7 @@
       :body-style="{ padding: '0 12px' }"
       :header-style="{ padding: '0 12px' }"
     >
-      <template #title> 查询表格 </template>
+      <template #title> 尺寸管理 </template>
       <TableHead />
       <a-table
         row-key="sizeId"

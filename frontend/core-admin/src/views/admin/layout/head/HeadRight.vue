@@ -14,12 +14,7 @@
         <icon-translate :size="18" />
       </a-button>
       <template #content>
-        <a-card
-          style="width: 160px"
-          :body-style="{ padding: '0' }"
-          :bordered="false"
-          title="选择语言"
-        >
+        <a-card style="width: 160px" :body-style="{ padding: '0' }" :bordered="false">
           <a-menu>
             <a-menu-item v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
               <div v-if="item.value === '中文'">Chinese</div>
@@ -90,18 +85,20 @@ import UserSetting from "./user-setting/UserSetting.vue";
 import { showBatchUpdate } from "./batch-update/bus";
 import { showUserModal } from "./user-setting/bus";
 
+const t = translate("系统主页");
 const userInfo = getUserInfo();
+
 const data = [
   {
-    label: "昵称",
+    label: t.value["用户昵称"],
     value: userInfo.nickName
   },
   {
-    label: "门店编号",
+    label: t.value["门店编号"],
     value: userInfo.storeNo
   }
 ];
-const t = translate("系统主页");
+
 const visible = ref(false);
 
 /**

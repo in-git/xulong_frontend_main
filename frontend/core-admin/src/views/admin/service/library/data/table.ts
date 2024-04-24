@@ -14,7 +14,7 @@ export const libraryQuery = ref<IQueryParams>({
   pageSize: 20,
   total: 0,
   sizeId: "",
-  scope: "0",
+  scope: "3",
   name: "",
   type: "",
   share: "0",

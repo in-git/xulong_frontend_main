@@ -6,16 +6,6 @@
       <a-form :model="{}" label-align="left">
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="角色名">
-              <a-input
-                v-model="query.roleName"
-                allow-clear
-                placeholder="请输入角色名"
-                @keydown.enter="list"
-              />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
             <div class="flex gc-12">
               <a-button>刷新</a-button>
               <a-button type="primary">查询</a-button>
@@ -41,7 +31,6 @@
 
 <script setup lang="ts">
 import { create, list } from "../../data/curd";
-import { query } from "../../data/table";
 </script>
 
 <style lang="scss" scoped>
