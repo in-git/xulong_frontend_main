@@ -85,6 +85,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -948,10 +949,15 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 仅有背景图
         if (attr == null && iUrl != null && !iUrl.isEmpty()) {
             // MD5计算
+            String md5Hex = redisCacheService.getObjectCache(iUrl);
+            if (md5Hex == null) {
+                md5Hex = HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex);
+            }
+            redisCacheService.setObjectCache(iUrl, md5Hex, 15, TimeUnit.DAYS);
             try {
                 picture.put("PictureUrl", iUrl.replace("https", "http"));
                 picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
-                picture.put("PictureMD5", HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex));
+                picture.put("PictureMD5", md5Hex);
             } catch (RuntimeException e) {
                 log.error("Not found image: {}", iUrl, e);
             }
@@ -989,7 +995,12 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                     t.put("VideoUrl", string.replace("https", "http"));
                     t.put("VideoName", vName);
                     // MD5计算
-                    t.put("VideoMD5", redisCacheService.getObjectCache(string));
+                    String md5Hex = redisCacheService.getObjectCache(string);
+                    if (md5Hex == null) {
+                        md5Hex = HttpHelper.remoteFile(string, DigestUtils::md5Hex);
+                    }
+                    redisCacheService.setObjectCache(string, md5Hex, 15, TimeUnit.DAYS);
+                    t.put("VideoMD5", md5Hex);
 
                     videoList.add(t);
                 } catch (RuntimeException e) {
