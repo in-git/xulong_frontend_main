@@ -6,7 +6,6 @@ import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.utils.StrUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -124,21 +123,16 @@ public final class ImageDrawUtils {
             }
             // 根据视频大小绘制一张黑底白字图
             if ("video".equalsIgnoreCase(type) || "d-video".equalsIgnoreCase(type)) {
-
-                BufferedImage image;
-                if (StrUtils.isURL(attribute.getImg())) {
-                    IModuleService service = SpringUtils.getBean(IModuleService.class);
-                    // 截图
-                    image = service.videoScreenShot(attribute);
-                    // 转码
-                    service.videoTranscode(attribute);
-                } else {
+                IModuleService iModuleService = SpringUtils.getBean(IModuleService.class);
+                iModuleService.videoTranscode(attribute);
+                BufferedImage image = iModuleService.videoScreenShot(attribute);
+                if (image == null) {
                     attribute.setText("VIDEO");
                     attribute.setBgColor("black");
                     attribute.setTextColor("white");
                     attribute.setPosition("flex-s");
                     attribute.setBold(true);
-                    attribute.setFontSize(String.valueOf(attribute.getHeight() / 4));
+                    attribute.setFontSize(String.valueOf(Math.min(attribute.getHeight(), attribute.getWidth()) / 4));
                     image = ImageUtils.drawText(attribute);
                 }
                 if (image == null) continue;
@@ -150,7 +144,7 @@ public final class ImageDrawUtils {
             if ("image".equalsIgnoreCase(type) || "d-image".equalsIgnoreCase(type)) {
                 BufferedImage image = null;
                 try {
-                    image = ImageUtils.readImageSrc(attribute.getImg(), maxSize);
+                    image = ImageUtils.readImageSrc(attribute.getSrc(), maxSize);
                 } catch (Exception e) {
                     log.error("Image loading error!", e);
                 }

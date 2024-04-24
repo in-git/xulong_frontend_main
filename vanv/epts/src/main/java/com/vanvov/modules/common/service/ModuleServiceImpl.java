@@ -31,6 +31,8 @@ import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
+import com.vanvov.modules.library.domain.EptResourceLibrary;
+import com.vanvov.modules.library.mapper.EptResourceLibraryMapper;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.queue.domain.EptMediaQueue;
@@ -45,10 +47,11 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.bytedeco.ffmpeg.global.avcodec;
-import org.bytedeco.javacv.Frame;
-import org.bytedeco.javacv.*;
+import org.bytedeco.javacv.FFmpegFrameGrabber;
+import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -58,8 +61,6 @@ import java.awt.image.BufferedImage;
 import java.io.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.text.ParseException;
 import java.util.List;
 import java.util.*;
@@ -86,6 +87,8 @@ public class ModuleServiceImpl implements IModuleService {
     private final EptPriceTagMapper priceTagMapper;
 
     private final EptGoodsMapper goodsMapper;
+
+    private final EptResourceLibraryMapper libraryMapper;
 
     private final IEptStationService stationService;
 
@@ -322,7 +325,7 @@ public class ModuleServiceImpl implements IModuleService {
                     if (photo == null) {
                         continue;
                     }
-                    attribute.setImg((String) photo);
+                    attribute.setSrc((String) photo);
                     break;
                 case "d-video":
                     Object video = obj.get("goodsVideo");
@@ -330,7 +333,7 @@ public class ModuleServiceImpl implements IModuleService {
                         continue;
                     }
                     String videoURI = ((String) video).startsWith("/") ? VanvConfig.getHttpPre() + video : (String) video;
-                    attribute.setImg(videoURI);
+                    attribute.setSrc(videoURI);
                     break;
                 default:
                     String text = attribute.getText();
@@ -650,37 +653,56 @@ public class ModuleServiceImpl implements IModuleService {
 
     @Override
     public void videoTranscode(EptAttribute attribute) {
+        // 无视频链接
+        if (attribute.getSrc() == null || attribute.getSrc().isEmpty()) {
+            return;
+        }
+        String md5 = redisCacheService.getObjectCache(attribute.getSrc());
+        // 延长缓存时间
+        if (md5 != null) {
+            redisCacheService.setObjectCache(attribute.getSrc(), md5, 15, TimeUnit.DAYS);
+            return;
+        }
         // 异步转码
         executorService.schedule(() -> {
             // 路径
-            String vURL = attribute.getImg();
+            String vURL = attribute.getSrc();
             // 宽度
             int width = attribute.getWidth();
             // 高度
             int height = attribute.getHeight();
-
+            // 获取远程文件
+            ByteArrayInputStream remoteFile = HttpHelper.remoteFile(vURL, ByteArrayInputStream::new);
             // 从远端读取视频
-            try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(vURL))) {
+            try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(remoteFile)) {
+                ff.start();
                 // 设置最大码率
                 int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
                 // MP4、分辨率、码率
                 if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
                     ff.release();
-                    log.info("源文件无需转码 {}", vURL);
+                    // 计算MD5
+                    String md5Hex = DigestUtils.md5Hex(remoteFile);
+                    log.info("{} 源文件无需转码 {}", vURL, md5Hex);
+                    redisCacheService.setObjectCache(attribute.getSrc(), md5Hex, 15, TimeUnit.DAYS);
                     return;
                 }
                 // 转码格式
                 final String format = "mp4";
                 // 文件路径截取
-                int i = vURL.lastIndexOf(".") + 1;
-                String output = vURL.substring(0, i) + format;
+                String output = vURL.substring(0, vURL.lastIndexOf(".") + 1) + format;
                 // 非mp4格式
                 if (!(vURL.endsWith(".mp4") || vURL.endsWith(".MP4"))) {
                     try {
-                        HttpHelper.remoteFile(output, t -> t);
-                        ff.release();
-                        log.info("{} 已存在转码文件.", output);
-                        return;
+                        ByteArrayInputStream tRemoteFile = HttpHelper.remoteFile(output, ByteArrayInputStream::new);
+                        if (tRemoteFile != null && tRemoteFile.available() > 0) {
+                            ff.release();
+                            // 计算MD5
+                            String md5Hex = DigestUtils.md5Hex(tRemoteFile);
+                            redisCacheService.setObjectCache(output, md5Hex, 15, TimeUnit.DAYS);
+                            log.info("{} 已存在转码文件. {}", output, md5Hex);
+                            return;
+                        }
                     } catch (RuntimeException ignored) {
                     }
                 }
@@ -691,47 +713,33 @@ public class ModuleServiceImpl implements IModuleService {
                 } else if (ff.getImageHeight() > height) {
                     width = (int) (width * (height / (float) ff.getImageHeight()));
                 }
-                log.info("转码 {} width:{} height:{} {}", output, width, height, ff.getFrameRate());
-
-                // 读取视频内容
-                byte[] bytes;
-                try {
-                    bytes = HttpHelper.remoteFile(vURL, t -> t);
-                } catch (RuntimeException ignored) {
-                    ff.release();
-                    log.error("GET VIDEO ERROR! {}", vURL);
-                    return;
-                }
 
                 // 临时文件
                 File tFile = FileUtils.createTempFile();
                 // 执行转码
-                try (FFmpegFrameGrabber input = new FFmpegFrameGrabber(new ByteArrayInputStream(bytes)); FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(tFile, width, height, input.getAudioChannels())) {
-                    input.start();
-
+                try (FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(tFile, width, height, ff.getAudioChannels())) {
                     recorder.setVideoCodec(avcodec.AV_CODEC_ID_H264);
                     recorder.setFormat(format);
-                    recorder.setFrameRate(input.getFrameRate());
-                    recorder.setVideoBitrate(Math.min(input.getVideoBitrate(), rate));
-                    recorder.setAspectRatio(input.getAspectRatio());
-                    recorder.setAudioBitrate(input.getAudioBitrate());
-                    recorder.setAudioOptions(input.getAudioOptions());
-                    recorder.setSampleRate(input.getSampleRate());
+                    recorder.setFrameRate(ff.getFrameRate());
+                    recorder.setVideoBitrate(Math.min(ff.getVideoBitrate(), rate));
+                    recorder.setAspectRatio(ff.getAspectRatio());
+                    recorder.setAudioBitrate(ff.getAudioBitrate());
+                    recorder.setAudioOptions(ff.getAudioOptions());
+                    recorder.setSampleRate(ff.getSampleRate());
                     recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
-                    recorder.setAudioChannels(input.getAudioChannels());
+                    recorder.setAudioChannels(ff.getAudioChannels());
                     recorder.start();
                     org.bytedeco.javacv.Frame frame;
                     do {
-                        frame = input.grabFrame();
+                        frame = ff.grabFrame();
                         recorder.record(frame);
                     } while (frame != null);
-                    recorder.stop();
                     recorder.release();
-
-                    input.stop();
-                    input.release();
                 }
                 ff.release();
+                String md5Hex = DigestUtils.md5Hex(new FileInputStream(tFile));
+                log.info("转码 {} width:{} height:{} {} {}", output, width, height, ff.getFrameRate(), md5);
+                redisCacheService.setObjectCache(attribute.getSrc(), md5Hex, 15, TimeUnit.DAYS);
 
                 int index = output.lastIndexOf("/");
                 String filename = output.substring(index);
@@ -767,18 +775,30 @@ public class ModuleServiceImpl implements IModuleService {
 
     @Override
     public BufferedImage videoScreenShot(EptAttribute attribute) {
-        try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new URL(attribute.getImg())); Java2DFrameConverter converter = new Java2DFrameConverter()) {
-            ff.start();
-            Frame frame = ff.grabImage();
-            BufferedImage image = converter.convert(frame);
-            image = ImageUtils.imageScale(image, attribute.getWidth(), (int) ((attribute.getWidth() / (float) ff.getImageWidth()) * ff.getImageHeight()));
-            ff.stop();
-            ff.release();
-            return image;
-        } catch (MalformedURLException | FrameGrabber.Exception e) {
-            log.error("CAN NOT INPUT VIDEO.", e);
+        String string = attribute.getSrc();
+        if (!StrUtils.isURL(string)) {
+            return null;
         }
-        return null;
+        LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getCover).isNotNull(EptResourceLibrary::getCover).eq(EptResourceLibrary::getUri, string);
+        List<EptResourceLibrary> libraries = libraryMapper.selectList(wrapper);
+        if (libraries == null || libraries.isEmpty()) {
+            return null;
+        }
+
+        String cover = libraries.stream().max((o1, o2) -> (int) (o2.getResId() - o1.getResId())).map(EptResourceLibrary::getCover).orElse(null);
+        if (cover == null || cover.isEmpty()) {
+            return null;
+        }
+        BufferedImage read = HttpHelper.remoteFile(cover, t -> {
+            try {
+                return ImageIO.read(new ByteArrayInputStream(t));
+            } catch (IOException e) {
+                log.error("CAN NOT INPUT VIDEO SHOT.", e);
+                return null;
+            }
+        });
+        return ImageUtils.imageScale(read, attribute.getWidth(), (int) ((attribute.getWidth() / (float) read.getWidth()) * read.getHeight()));
     }
 
     /**

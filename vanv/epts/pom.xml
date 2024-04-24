@@ -340,17 +340,17 @@
             <artifactId>p6spy</artifactId>
             <version>${p6spy.version}</version>
         </dependency>
+        <!-- NLP -->
+        <dependency>
+            <groupId>com.hankcs</groupId>
+            <artifactId>hanlp</artifactId>
+            <version>portable-1.8.4</version>
+        </dependency>
         <!-- 文本相似度 -->
         <dependency>
             <groupId>com.github.shibing624</groupId>
             <artifactId>similarity</artifactId>
             <version>1.1.6</version>
-        </dependency>
-        <!-- 分词 -->
-        <dependency>
-            <groupId>me.yingrui.mahjong</groupId>
-            <artifactId>lib-segment</artifactId>
-            <version>1.2</version>
         </dependency>
         <dependency>
             <groupId>org.scala-lang</groupId>
@@ -537,7 +537,7 @@
                 <profiles.active>dev</profiles.active>
                 <logging.level>info</logging.level>
                 <server.port>9020</server.port>
-                <remote.ipv4>192.168.0.166</remote.ipv4>
+                <remote.ipv4>192.168.0.213</remote.ipv4>
                 <redis.index>15</redis.index>
                 <mqtt.pwd>123456</mqtt.pwd>
                 <mqtt.num>0</mqtt.num>

@@ -905,171 +905,175 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 设置LCD为在线状态
         LambdaUpdateWrapper<EptPriceTag> uWrapper = new LambdaUpdateWrapper<>();
         uWrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id);
-        if (baseMapper.update(uWrapper) > 0) {
-            // 当前价签版本与上报版本不一致
-            LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptPriceTag::getTemplateId, EptPriceTag::getImgSrc, EptPriceTag::getNLast, EptPriceTag::getRef).eq(EptPriceTag::getTagCode, id);
-            EptPriceTag object = baseMapper.selectOne(wrapper);
-            // 没有查询出对应的价签
-            if (object == null) {
-                log.info("Not found priceTag: {}", id);
-                return;
-            }
-            // 已经是最后版本的数据
-            if (object.getNLast().equals(nLast)) {
-                log.debug("This is the last version: {} => {}", id, nLast);
-                return;
-            }
-            // 模版数据
-            EptTemplateSubs subs = iModuleService.readCacheTemplate(object.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
-            // 处理视频
-            List<EptAttribute> attributes = (subs.getAttributes() == null || subs.getAttributes().isEmpty()) ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
-            EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType()) || "d-video".equals(t.getType())).findFirst().orElse(null);
-            // 动态视频
-            if (attr != null && "d-video".equals(attr.getType())) {
-                Object[] values = object.getRef().toJavaList(JSONObject.class).stream().map(t -> t.getLong("value")).toArray(Long[]::new);
-                LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
-                tWrapper.select(EptGoods::getGoodsVideo).isNotNull(EptGoods::getGoodsVideo).eq(values.length == 1, EptGoods::getGoodsId, values[0]).in(values.length > 1, EptGoods::getGoodsId, values);
-                String string = iEptGoodsService.list(tWrapper).stream().map(EptGoods::getGoodsVideo).collect(Collectors.joining("#"));
-                attr.setImg(string);
-            }
-            //图片数据
-            JSONObject picture = new JSONObject();
-            // 背景图高度
-            int bgHeight = subs.getHeight();
-            // 背景图纵轴偏移量
-            int offsetY = 0;
-            // 背景图
-            String iUrl = StrUtils.isURL(object.getImgSrc()) ? object.getImgSrc() : VanvConfig.getHttpPre() + object.getImgSrc();
-            // 仅有背景图
-            if (attr == null && iUrl != null && !iUrl.isEmpty()) {
-                // MD5计算
-                try {
-                    picture.put("PictureUrl", iUrl.replace("https", "http"));
-                    picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
-                    picture.put("PictureMD5", HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex));
-                } catch (RuntimeException e) {
-                    log.error("Not found image: {}", iUrl, e);
-                }
-            } else if (attr != null) {
-                JSONObject video = new JSONObject();
-                video.put("X", attr.getX());
-                video.put("Y", attr.getY());
-                video.put("Width", attr.getWidth());
-                video.put("Height", attr.getHeight());
-
-                // 多个视频地址
-                String[] strings = (attr.getImg() == null ? "" : attr.getImg()).split("#");
-
-                JSONArray videoList = new JSONArray();
-                int i = 1;
-                for (String string : strings) {
-                    // 无效URL
-                    if (!StrUtils.isURL(string)) continue;
-                    // 视频名称
-                    int index = string.lastIndexOf("/") + 1;
-                    String vName = string.substring(index);
-                    // 提取名称
-                    Matcher matcher = Pattern.compile(".+(?=\\.[a-zA-Z0-9]+$)").matcher(vName);
-                    if (!(vName.endsWith(".mp4") || vName.endsWith(".MP4"))) {
-                        if (matcher.find()) {
-                            // 名称&格式
-                            vName = matcher.group() + ".mp4";
-                            // 路径
-                            string = string.substring(0, index) + vName;
-                        }
-                    }
-                    try {
-                        JSONObject t = new JSONObject();
-                        t.put("VideoNo", i++);
-                        t.put("VideoUrl", string.replace("https", "http"));
-                        t.put("VideoName", vName);
-                        // MD5计算
-                        t.put("VideoMD5", HttpHelper.remoteFile(string, DigestUtils::md5Hex));
-
-                        videoList.add(t);
-                    } catch (RuntimeException e) {
-                        log.error("Not found video: {}", string, e);
-                    }
-                }
-                video.put("VideoList", videoList);
-                data.put("LabelVideo", video);
-
-                //背景移除屏幕外
-                if (attr.getY() == 0 && attr.getHeight() >= subs.getHeight()) {
-                    offsetY = subs.getHeight();
-                } else {
-                    // 组件距离顶部
-                    int top = attr.getY();
-                    // 组件距离底部
-                    int bottom = subs.getHeight() - (attr.getY() + attr.getHeight());
-                    try {
-                        boolean cropTop = top > bottom;
-                        int y1 = cropTop ? 0 : attr.getY() + attr.getHeight();
-                        int y2 = cropTop ? attr.getY() : subs.getHeight();
-                        // 读取背景图
-                        byte[] bytes = HttpHelper.remoteFile(iUrl, t -> t);
-                        BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
-                        // 裁剪
-                        ImageFilter cropFilter = new CropImageFilter(0, y1, image.getWidth(), y2 - y1);
-                        // 使用裁剪下的部门创建一张图片
-                        Image img = Toolkit.getDefaultToolkit().createImage(new FilteredImageSource(image.getSource(), cropFilter));
-                        BufferedImage cache = new BufferedImage(image.getWidth(), y2 - y1, BufferedImage.TYPE_INT_RGB);
-                        // 用图像的画笔画出图像
-                        Graphics g = cache.getGraphics();
-                        g.drawImage(img, 0, 0, null);
-                        g.dispose();
-
-                        ByteArrayOutputStream out = new ByteArrayOutputStream();
-                        ImageIO.write(cache, "jpeg", out);
-
-                        offsetY = y1;
-                        bgHeight = y2 - y1;
-                        // 裁剪图
-                        int index = iUrl.lastIndexOf("/") + 1;
-                        // 裁剪后的名称
-                        String iName = "CROP_" + iUrl.substring(index);
-
-                        if (!config.isOss()) {
-                            try (FileOutputStream outputStream = new FileOutputStream(VanvConfig.getTemplateTagPath() + "/" + iName)) {
-                                outputStream.write(out.toByteArray());
-                            }
-                        } else {
-                            // 相对路径
-                            String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
-                            // 云存储
-                            OSS oss = SpringUtils.getBean("aliOss");
-                            // 云存储配置
-                            String bucket = properties.getBucket();
-                            String objectName = (relativePath + "/" + iName).replaceFirst("/", "");
-                            PutObjectResult cropImage = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()));
-                            log.debug("==> {}", cropImage);
-                            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
-                            oss.setObjectAcl(request);
-                        }
-
-                        String pictureUrl = iUrl.substring(0, index) + iName;
-                        String pictureMD5 = DigestUtils.md5Hex(out.toByteArray());
-
-                        picture.put("PictureUrl", pictureUrl.replace("https", "http"));
-                        picture.put("PictureName", iName);
-                        picture.put("PictureMD5", pictureMD5);
-                    } catch (IOException ignored) {
-                        log.warn("Not found image: {}", iUrl);
-                    }
-                }
-            }
-            picture.put("X", 0);
-            picture.put("Y", offsetY);
-            picture.put("Width", subs.getWidth());
-            picture.put("Height", bgHeight);
-
-            data.put("LabelPicture", picture);
-            data.put("Nlast", object.getNLast());
-
-            log.info("{}", data.toJSONString(JSONWriter.Feature.NotWriteEmptyArray));
-            func.accept(nLast);
+        if (baseMapper.update(uWrapper) == 0) {
+            log.warn("Invalid LCD number {}", id);
+            return;
         }
+
+        // 当前价签版本与上报版本不一致
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTemplateId, EptPriceTag::getImgSrc, EptPriceTag::getNLast, EptPriceTag::getRef).eq(EptPriceTag::getTagCode, id);
+        EptPriceTag object = baseMapper.selectOne(wrapper);
+        // 没有查询出对应的价签
+        if (object == null) {
+            log.info("Not found priceTag: {}", id);
+            return;
+        }
+        // 数据版本已同步
+        if (object.getNLast().equals(nLast)) {
+            log.debug("This is the last version: {} => {}", id, nLast);
+            return;
+        }
+        // 模版数据
+        EptTemplateSubs subs = iModuleService.readCacheTemplate(object.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
+        // 处理视频
+        List<EptAttribute> attributes = (subs.getAttributes() == null || subs.getAttributes().isEmpty()) ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
+        EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType()) || "d-video".equals(t.getType())).findFirst().orElse(null);
+        // 动态视频
+        if (attr != null && "d-video".equals(attr.getType())) {
+            Object[] values = object.getRef().toJavaList(JSONObject.class).stream().map(t -> t.getLong("value")).toArray(Long[]::new);
+            LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
+            tWrapper.select(EptGoods::getGoodsVideo).isNotNull(EptGoods::getGoodsVideo).eq(values.length == 1, EptGoods::getGoodsId, values[0]).in(values.length > 1, EptGoods::getGoodsId, values);
+            String string = iEptGoodsService.list(tWrapper).stream().map(EptGoods::getGoodsVideo).collect(Collectors.joining("#"));
+            attr.setSrc(string);
+        }
+        //图片数据
+        JSONObject picture = new JSONObject();
+        // 背景图高度
+        int bgHeight = subs.getHeight();
+        // 背景图纵轴偏移量
+        int offsetY = 0;
+        // 背景图
+        String iUrl = StrUtils.isURL(object.getImgSrc()) ? object.getImgSrc() : VanvConfig.getHttpPre() + object.getImgSrc();
+        // 仅有背景图
+        if (attr == null && iUrl != null && !iUrl.isEmpty()) {
+            // MD5计算
+            try {
+                picture.put("PictureUrl", iUrl.replace("https", "http"));
+                picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
+                picture.put("PictureMD5", HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex));
+            } catch (RuntimeException e) {
+                log.error("Not found image: {}", iUrl, e);
+            }
+        } else if (attr != null) {
+            JSONObject video = new JSONObject();
+            video.put("X", attr.getX());
+            video.put("Y", attr.getY());
+            video.put("Width", attr.getWidth());
+            video.put("Height", attr.getHeight());
+
+            // 多个视频地址
+            String[] strings = (attr.getSrc() == null ? "" : attr.getSrc()).split("#");
+
+            JSONArray videoList = new JSONArray();
+            int i = 1;
+            for (String string : strings) {
+                // 无效URL
+                if (!StrUtils.isURL(string)) continue;
+                // 视频名称
+                int index = string.lastIndexOf("/") + 1;
+                String vName = string.substring(index);
+                // 提取名称
+                Matcher matcher = Pattern.compile(".+(?=\\.[a-zA-Z0-9]+$)").matcher(vName);
+                if (!(vName.endsWith(".mp4") || vName.endsWith(".MP4"))) {
+                    if (matcher.find()) {
+                        // 名称&格式
+                        vName = matcher.group() + ".mp4";
+                        // 路径
+                        string = string.substring(0, index) + vName;
+                    }
+                }
+                try {
+                    JSONObject t = new JSONObject();
+                    t.put("VideoNo", i++);
+                    t.put("VideoUrl", string.replace("https", "http"));
+                    t.put("VideoName", vName);
+                    // MD5计算
+                    t.put("VideoMD5", redisCacheService.getObjectCache(string));
+
+                    videoList.add(t);
+                } catch (RuntimeException e) {
+                    log.error("Not found video: {}", string, e);
+                }
+            }
+            video.put("VideoList", videoList);
+            data.put("LabelVideo", video);
+
+            //背景移除屏幕外
+            if (attr.getY() == 0 && attr.getHeight() >= subs.getHeight()) {
+                offsetY = subs.getHeight();
+            } else {
+                // 组件距离顶部
+                int top = attr.getY();
+                // 组件距离底部
+                int bottom = subs.getHeight() - (attr.getY() + attr.getHeight());
+                try {
+                    boolean cropTop = top > bottom;
+                    int y1 = cropTop ? 0 : attr.getY() + attr.getHeight();
+                    int y2 = cropTop ? attr.getY() : subs.getHeight();
+                    // 读取背景图
+                    byte[] bytes = HttpHelper.remoteFile(iUrl, t -> t);
+                    BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+                    // 裁剪
+                    ImageFilter cropFilter = new CropImageFilter(0, y1, image.getWidth(), y2 - y1);
+                    // 使用裁剪下的部门创建一张图片
+                    Image img = Toolkit.getDefaultToolkit().createImage(new FilteredImageSource(image.getSource(), cropFilter));
+                    BufferedImage cache = new BufferedImage(image.getWidth(), y2 - y1, BufferedImage.TYPE_INT_RGB);
+                    // 用图像的画笔画出图像
+                    Graphics g = cache.getGraphics();
+                    g.drawImage(img, 0, 0, null);
+                    g.dispose();
+
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    ImageIO.write(cache, "jpeg", out);
+
+                    offsetY = y1;
+                    bgHeight = y2 - y1;
+                    // 裁剪图
+                    int index = iUrl.lastIndexOf("/") + 1;
+                    // 裁剪后的名称
+                    String iName = "CROP_" + iUrl.substring(index);
+
+                    if (!config.isOss()) {
+                        try (FileOutputStream outputStream = new FileOutputStream(VanvConfig.getTemplateTagPath() + "/" + iName)) {
+                            outputStream.write(out.toByteArray());
+                        }
+                    } else {
+                        // 相对路径
+                        String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+                        // 云存储
+                        OSS oss = SpringUtils.getBean("aliOss");
+                        // 云存储配置
+                        String bucket = properties.getBucket();
+                        String objectName = (relativePath + "/" + iName).replaceFirst("/", "");
+                        PutObjectResult cropImage = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()));
+                        log.debug("==> {}", cropImage);
+                        SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
+                        oss.setObjectAcl(request);
+                    }
+
+                    String pictureUrl = iUrl.substring(0, index) + iName;
+                    String pictureMD5 = DigestUtils.md5Hex(out.toByteArray());
+
+                    picture.put("PictureUrl", pictureUrl.replace("https", "http"));
+                    picture.put("PictureName", iName);
+                    picture.put("PictureMD5", pictureMD5);
+                } catch (IOException ignored) {
+                    log.warn("Not found image: {}", iUrl);
+                }
+            }
+        }
+        picture.put("X", 0);
+        picture.put("Y", offsetY);
+        picture.put("Width", subs.getWidth());
+        picture.put("Height", bgHeight);
+
+        data.put("LabelPicture", picture);
+        data.put("Nlast", object.getNLast());
+
+        log.info("{}", data.toJSONString(JSONWriter.Feature.NotWriteEmptyArray));
+        func.accept(nLast);
+
     }
 
     @Override

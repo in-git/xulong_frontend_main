@@ -103,8 +103,38 @@ public final class HttpHelper {
         return send(uri, "PUT", param, charset, header, func);
     }
 
+    /**
+     * 判断远端文件是否存在
+     *
+     * @param uri 文件URL
+     */
+    public static byte[] existFile(String uri) {
+        HttpRequest.Builder builder = HttpRequest.newBuilder()
+                .header("Range", "bytes=-100")
+                .uri(URI.create(uri))
+                .timeout(Duration.ofMillis(1000L * 15)).GET();
+        HttpResponse<byte[]> response;
+        try {
+            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofMillis(10 * 1000L)).build().send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
+        } catch (IOException | InterruptedException e) {
+            log.debug("Http ConnectException, url=" + uri, e);
+            throw new RuntimeException("Download file![" + uri + "]");
+        }
+        if (response.statusCode() == 206) {
+            return response.body();
+        }
+        return new byte[0];
+    }
+
+    /**
+     * 读取远端文件
+     *
+     * @param uri  文件URL
+     * @param func 回调
+     */
     public static <T> T remoteFile(String uri, Function<byte[], T> func) {
-        HttpRequest.Builder builder = HttpRequest.newBuilder().uri(URI.create(uri))
+        HttpRequest.Builder builder = HttpRequest.newBuilder()
+                .uri(URI.create(uri))
                 .timeout(Duration.ofMillis(1000L * 15)).GET();
 
         HttpResponse<byte[]> response;

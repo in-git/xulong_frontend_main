@@ -220,7 +220,7 @@ public final class EptAttribute implements Serializable {
      */
     @JSONField(name = "src")
     @JsonProperty("src")
-    private String img;
+    private String src;
 
 // fixme 以下兼容旧版属性
 
