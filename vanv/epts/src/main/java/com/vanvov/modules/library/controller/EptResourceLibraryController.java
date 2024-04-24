@@ -78,7 +78,9 @@ public class EptResourceLibraryController {
         // 设置MD5
         vo.setMd5(StrUtils.md5());
         // 设置云存储
-        vo.setOss("0");
+        vo.setOss(vo.getOss() == null ? "0" : vo.getOss());
+        // 封面
+        vo.setCover("1".equals(vo.getType()) ? vo.getCover() : "");
         // 设置审核状态
         vo.setStatus(loginUser.hasAnyRole("admin", "common", "manager") ? "0" : "1");
         if (!iEptResourceLibraryService.addVo(vo, EptResourceLibrary.class)) {
@@ -97,8 +99,10 @@ public class EptResourceLibraryController {
         // 设置MD5
         vo.setMd5(StrUtils.md5());
         // 设置云存储
-        vo.setOss("0");
-        // 打回状态甚至为审核中
+        vo.setOss(vo.getOss() == null ? "0" : vo.getOss());
+        // 封面
+        vo.setCover("1".equals(vo.getType()) ? vo.getCover() : "");
+        // 打回状态设置为审核中
         vo.setStatus("2".equals(vo.getStatus()) ? "1" : vo.getStatus());
         if (!iEptResourceLibraryService.editVo(vo, EptResourceLibrary.class)) {
             throw new CustomI18nException();

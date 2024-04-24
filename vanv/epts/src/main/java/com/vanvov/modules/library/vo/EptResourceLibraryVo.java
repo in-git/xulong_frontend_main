@@ -77,7 +77,6 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
     /**
      * 封面
      */
-    @FieldExecuteAttr(required = "封面不能为空")
     @ExcelProperty("封面")
     private String cover;
 

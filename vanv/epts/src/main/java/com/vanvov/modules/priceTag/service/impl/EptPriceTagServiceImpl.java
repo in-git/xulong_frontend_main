@@ -907,7 +907,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         LambdaUpdateWrapper<EptPriceTag> uWrapper = new LambdaUpdateWrapper<>();
         uWrapper.set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, LocalDateTime.now()).eq(EptPriceTag::getTagCode, id);
         if (baseMapper.update(uWrapper) == 0) {
-            log.warn("Invalid LCD number {}", id);
             return;
         }
 
@@ -917,7 +916,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         EptPriceTag object = baseMapper.selectOne(wrapper);
         // 没有查询出对应的价签
         if (object == null) {
-            log.info("Not found priceTag: {}", id);
             return;
         }
         // 数据版本已同步
