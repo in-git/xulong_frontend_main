@@ -227,7 +227,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         }
 
         Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
-        return iModuleService.multi(subs, map, t -> t == null ? "#" : ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
+        return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_JPEG));
     }
 
     @Override

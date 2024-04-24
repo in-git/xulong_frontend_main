@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.update.LambdaUpdateChainWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
+import com.vanvov.common.enums.ResourcePaths;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.SecurityUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -79,6 +80,7 @@ public class SysProfileController {
         ajax.put("roleGroup", iSysRoleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", iSysMenuService.buildMenuTreeSelect(iSysMenuService.mList(new SysMenuVo())));
         ajax.put("oss", config.isOss());
+        ajax.put("paths", ResourcePaths.paths());
         return ajax;
     }
 

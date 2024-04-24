@@ -69,7 +69,7 @@ public final class HttpHelper {
         HttpRequest.Builder builder = builder(uri, header).method(method, (param == null || param.isEmpty()) ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(param));
         HttpResponse<String> response;
         try {
-            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofMillis(5000L)).build().send(builder.build(), HttpResponse.BodyHandlers.ofString(charset));
+            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofMillis(10000L)).build().send(builder.build(), HttpResponse.BodyHandlers.ofString(charset));
         } catch (IOException | InterruptedException e) {
             log.debug("Http ConnectException, url=" + uri + ",param=" + param, e);
             throw new RuntimeException("Http ConnectException[" + uri + "]");

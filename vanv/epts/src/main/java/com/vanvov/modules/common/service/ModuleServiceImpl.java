@@ -671,10 +671,9 @@ public class ModuleServiceImpl implements IModuleService {
             int width = attribute.getWidth();
             // 高度
             int height = attribute.getHeight();
-            // 获取远程文件
-            ByteArrayInputStream remoteFile = HttpHelper.remoteFile(vURL, ByteArrayInputStream::new);
             // 从远端读取视频
-            try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(remoteFile)) {
+            byte[] bytes = HttpHelper.remoteFile(vURL, t -> t);
+            try (FFmpegFrameGrabber ff = new FFmpegFrameGrabber(new ByteArrayInputStream(bytes))) {
                 ff.start();
                 // 设置最大码率
                 int rate = (ff.getImageHeight() / 2 < height) ? 3000 * 1000 : 1200 * 1000;
@@ -682,7 +681,7 @@ public class ModuleServiceImpl implements IModuleService {
                 if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
                     ff.release();
                     // 计算MD5
-                    String md5Hex = DigestUtils.md5Hex(remoteFile);
+                    String md5Hex = DigestUtils.md5Hex(bytes);
                     log.info("{} 源文件无需转码 {}", vURL, md5Hex);
                     redisCacheService.setObjectCache(attribute.getSrc(), md5Hex, 15, TimeUnit.DAYS);
                     return;
@@ -734,16 +733,15 @@ public class ModuleServiceImpl implements IModuleService {
                         frame = ff.grabFrame();
                         recorder.record(frame);
                     } while (frame != null);
-                    recorder.release();
+                    recorder.stop();
                 }
                 ff.release();
                 String md5Hex = DigestUtils.md5Hex(new FileInputStream(tFile));
-                log.info("转码 {} width:{} height:{} {} {}", output, width, height, ff.getFrameRate(), md5);
-                redisCacheService.setObjectCache(attribute.getSrc(), md5Hex, 15, TimeUnit.DAYS);
+                log.info("转码 {} width:{} height:{} {} {}", output, width, height, ff.getFrameRate(), md5Hex);
+                redisCacheService.setObjectCache(output, md5Hex, 15, TimeUnit.DAYS);
 
                 int index = output.lastIndexOf("/");
                 String filename = output.substring(index);
-
                 // 本地存储,拷贝文件
                 if (!config.isOss()) {
                     File file = new File(VanvConfig.getCommonPath() + filename);

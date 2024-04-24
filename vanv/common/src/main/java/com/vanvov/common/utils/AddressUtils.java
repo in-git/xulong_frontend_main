@@ -16,6 +16,8 @@ import java.util.regex.Pattern;
  * @author vanv
  */
 public final class AddressUtils {
+    public static volatile String IPV4 = null;
+
     /**
      * 获取内网IP
      */
@@ -30,16 +32,19 @@ public final class AddressUtils {
     /**
      * 获取公网IP
      */
-    public static String getHostIPv4() {
-        return HttpHelper.get("https://api.ipify.org", "format=json", StandardCharsets.UTF_8, s -> {
-            Pattern compile = Pattern.compile("[0-9.]{7,15}");
-            Matcher matcher = compile.matcher(s);
-            String ipv4 = matcher.find() ? matcher.group() : System.getProperty("domain", "");
-            if ("".equals(ipv4)) {
-                throw new RuntimeException("utils.ipv4.pub.error");
-            }
-            return ipv4;
-        });
+    public static synchronized String getHostIPv4() {
+        if (IPV4 == null) {
+            IPV4 = HttpHelper.get("https://api.ipify.org", "format=json", StandardCharsets.UTF_8, s -> {
+                Pattern compile = Pattern.compile("[0-9.]{7,15}");
+                Matcher matcher = compile.matcher(s);
+                String ipv4 = matcher.find() ? matcher.group() : System.getProperty("domain", "");
+                if ("".equals(ipv4)) {
+                    throw new RuntimeException("utils.ipv4.pub.error");
+                }
+                return ipv4;
+            });
+        }
+        return IPV4;
     }
 
     /**
