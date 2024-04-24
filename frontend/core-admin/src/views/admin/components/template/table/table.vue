@@ -29,7 +29,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                删除
+                {{ tc["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -40,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
@@ -47,6 +48,7 @@ import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
+const tc = translate("公共模块");
 onMounted(async () => {
   await list();
 });

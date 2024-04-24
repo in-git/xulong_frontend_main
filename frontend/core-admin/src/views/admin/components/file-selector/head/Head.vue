@@ -1,6 +1,6 @@
 <template>
   <div class="flex align-center core-head">
-    <div>文件选择</div>
+    <div>{{ t["素材选择"] }}</div>
     <div class="icon flex flex-s" @click="emit('update:visible', false)">
       <IconClose />
     </div>
@@ -10,7 +10,7 @@
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
       <a-row :gutter="12">
         <a-col :span="6">
-          <a-form-item label="选择尺寸">
+          <a-form-item :label="t['素材尺寸']">
             <a-select
               v-model="libraryQuery.sizeId"
               :options="librarySizeData"
@@ -21,19 +21,19 @@
           </a-form-item>
         </a-col>
         <a-col :span="6">
-          <a-form-item label="素材名称">
+          <a-form-item :label="t['素材名称']">
             <a-input v-model="libraryQuery.name" allow-clear> </a-input>
           </a-form-item>
         </a-col>
         <a-col :span="8">
-          <a-button @click="listLibrary"> 搜索 </a-button>
+          <a-button @click="listLibrary"> {{ tc["查询"] }} </a-button>
           <a-button
             type="primary"
             :disabled="selectedLibrary.length === 0"
             @change="listLibrary"
             @click="emit('change')"
           >
-            确定
+            {{ tc["确定"] }}
           </a-button>
         </a-col>
       </a-row>
@@ -51,10 +51,13 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { selectedLibrary } from "../card/data";
 import { listLibrary } from "../data/curd";
 import { libraryQuery, librarySizeData } from "../data/table";
 
+const t = translate("素材库");
+const tc = translate("公共模块");
 const emit = defineEmits(["update:visible", "change"]);
 
 const change = (current: number) => {

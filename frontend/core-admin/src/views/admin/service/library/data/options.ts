@@ -1,7 +1,6 @@
 import { computed } from "vue";
 import { librarySizeData } from "./table";
 
-// eslint-disable-next-line import/prefer-default-export
 export const typeOptions = [
   {
     label: "图片",
@@ -30,11 +29,11 @@ export const typeOptions = [
 ];
 export const shareOptions = [
   {
-    label: "所有",
+    label: "所有素材",
     value: "3"
   },
   {
-    label: "本门店",
+    label: "仅自己",
     value: "0"
   }
 ];

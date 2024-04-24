@@ -4,7 +4,7 @@
     <a-drawer
       v-model:visible="showForm"
       popup-container=".drawer"
-      title="编辑用户"
+      title="Edit"
       width="500px"
       :footer="false"
       :mask-closable="false"

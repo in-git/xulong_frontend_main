@@ -6,7 +6,7 @@
       <a-form :model="{}" label-align="left">
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="角色名" label-col-flex="80px">
+            <a-form-item label="角色名">
               <a-input
                 v-model="query.roleName"
                 allow-clear

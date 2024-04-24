@@ -8,27 +8,23 @@
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
+        auto-label-width
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="Value 1" label-col-flex="80px">
-              <a-input
-                v-model="query.value"
-                allow-clear
-                placeholder="please enter..."
-                @keydown.enter="list"
-              />
+            <a-form-item label="Value 1">
+              <a-input v-model="query.value" allow-clear @keydown.enter="list" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-form-item label="Value 3" label-col-flex="80px">
-              <a-input v-model="query.value" allow-clear placeholder="please enter..." />
+            <a-form-item label="Value 3">
+              <a-input v-model="query.value" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button @click="list">刷新</a-button>
-              <a-button type="primary" @click="list">查询</a-button>
+              <a-button @click="list"> {{ tc["刷新"] }}</a-button>
+              <a-button type="primary" @click="list"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -37,12 +33,12 @@
       <div>
         <div class="flex gc-12">
           <a-button type="primary" @click="create">
-            新建
+            {{ tc["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">刷新</a-button>
+          <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -50,8 +46,11 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { create, list } from "../../data/curd";
 import { query } from "../../data/table";
+
+const tc = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

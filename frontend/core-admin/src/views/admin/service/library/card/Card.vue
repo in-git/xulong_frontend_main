@@ -22,7 +22,7 @@
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
               <video v-else-if="1" controls :src="item.uri" height="120"></video>
             </div>
-            <div v-else-if="item.status === '1'" class="media audit">审核中...</div>
+            <div v-else-if="item.status === '1'" class="media audit">{{ t["正在审核"] }}</div>
             <div v-else-if="item.status === '2'" class="media reject">
               {{ item.reason }}
             </div>
@@ -35,7 +35,7 @@
                 dot
                 :offset="[6, -2]"
               >
-                <span class="text-999 text-12">{{ reviewStatusList[item.status].title }}</span>
+                <span class="text-999 text-12">{{ t[reviewStatusList[item.status].title] }}</span>
               </a-badge>
             </template>
 
@@ -55,12 +55,14 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
 import { onMounted } from "vue";
 import { reviewStatusList } from "../../review/data/options";
 import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
 import { libraryTable } from "../data/table";
 
+const t = translate("素材库");
 const store = userStore();
 const { deptId } = store.$state.userInfo;
 onMounted(async () => {

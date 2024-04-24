@@ -5,14 +5,14 @@
       :body-style="{ padding: '0 12px' }"
       :header-style="{ padding: '0 12px' }"
     >
-      <template #title> 查询表格 </template>
+      <template #title> {{ t["商品素材"] }} </template>
       <TableHead />
       <a-table
         v-model:selectedKeys="goodsData.selectedKeys"
         table-layout-fixed
         :data="goodsData.data"
         :loading="loading"
-        :columns="formatColumns(columns)"
+        :columns="formatColumns(columns, '商品信息')"
         :bordered="false"
         row-key="goodsId"
         :pagination="{
@@ -62,8 +62,9 @@
 </template>
 
 <script setup lang="ts">
-import { delGoods, updateGoods } from "@/api/service/goods/goods";
+import { updateGoods } from "@/api/service/goods/goods";
 import { Library } from "@/api/service/library/types";
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
@@ -72,12 +73,13 @@ import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from 
 import columns from "./columns";
 import TableHead from "./head/ResourceHead.vue";
 
+const t = translate("商品信息");
 onMounted(async () => {
   await loadGoods();
 });
 
 const selector = ref({
-  type: "",
+  type: "1",
   show: false,
   key: "goodsPhoto" // videoPhoto
 });
@@ -102,12 +104,6 @@ const setImage = async () => {
   selector.value.type = "0";
   selector.value.show = true;
   selector.value.key = "goodsPhoto";
-};
-
-const del = async (id: string) => {
-  const { msg } = await delGoods([id]);
-  await loadGoods();
-  Message.success(msg);
 };
 
 const pageChange = (index: number) => {

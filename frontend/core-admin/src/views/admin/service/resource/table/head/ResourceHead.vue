@@ -6,14 +6,16 @@
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
+        auto-label-width
       >
         <a-row :gutter="12" class="border-bottom">
           <a-col :span="6">
-            <a-form-item field="value1" label="商品名" label-col-flex="80px">
+            <a-form-item field="value1" :label="t['商品名称']">
               <a-input
                 v-model="goodsQuery.goodsName"
+                class="w-100"
                 allow-clear
-                placeholder="请输入商品名"
+                :placeholder="t['请输入商品名称']"
                 @change="loadGoods"
               />
             </a-form-item>
@@ -21,7 +23,7 @@
 
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="loadGoods">查询</a-button>
+              <a-button type="primary" @click="loadGoods"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -31,7 +33,9 @@
         <a-row>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="loadGoods">刷新</a-button>
+              <a-button type="primary" @click="loadGoods">
+                {{ tc["刷新"] }}
+              </a-button>
             </div>
           </a-col>
         </a-row>
@@ -41,7 +45,11 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { goodsQuery, loadGoods } from "../../data/data";
+
+const t = translate("商品信息");
+const tc = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

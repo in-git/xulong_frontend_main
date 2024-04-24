@@ -30,7 +30,7 @@
           v-if="!form.id"
           field="username"
           :rules="{ message: tc['校验失败'], minLength: 2, maxLength: 16 }"
-          label="账号"
+          :label="t['账号']"
         >
           <a-input v-model="form.username" />
         </a-form-item>
@@ -44,7 +44,9 @@
           <a-input-password v-model="form.password" />
         </a-form-item>
 
-        <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
+        <a-button :loading="loading" long type="primary" html-type="submit">
+          {{ tc["确定"] }}
+        </a-button>
       </a-card>
     </a-form>
   </div>

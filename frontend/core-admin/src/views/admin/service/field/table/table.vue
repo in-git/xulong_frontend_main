@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '商品字段')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -29,7 +29,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                删除
+                {{ tc["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>

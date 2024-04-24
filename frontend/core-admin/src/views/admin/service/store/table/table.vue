@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '门店管理')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -21,7 +21,7 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="edit(record.id)"> 编辑 </a-button>
+          <a-button size="mini" @click="edit(record.id)"> {{ tc["编辑"] }} </a-button>
         </div>
       </template>
     </a-table>
@@ -29,12 +29,16 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
+
+const t = translate("门店管理");
+const tc = translate("公共模块");
 
 onMounted(async () => {
   await list();

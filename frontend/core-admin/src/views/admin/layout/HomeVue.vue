@@ -17,7 +17,7 @@
           <a-breadcrumb>
             <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
             <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-              {{ item.meta.title }}
+              {{ tc[item.meta.title] }}
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
@@ -30,6 +30,7 @@
 <script lang="ts" setup>
 import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
+import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { setUserInfo } from "@/store/modules/user/utils";
 import { onMounted } from "vue";
@@ -38,6 +39,7 @@ import { pageForm } from "./head/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
 
+const tc = translate("菜单");
 const initLang = async () => {
   const userInfo = await getUserProfile();
   const { lang } = userInfo.data.user;

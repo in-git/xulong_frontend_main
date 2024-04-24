@@ -24,9 +24,12 @@
           />
         </a-form-item>
 
-        <a-form-item field="logo" label="主题">
+        <a-form-item field="logo" :label="t['主题']">
           <div class="text-right w-100">
-            <a-radio-group v-model="pageForm.theme" :options="themeOptions"></a-radio-group>
+            <a-radio-group
+              v-model="pageForm.theme"
+              :options="translateOptions(themeOptions, '用户管理')"
+            ></a-radio-group>
           </div>
         </a-form-item>
 
@@ -59,6 +62,7 @@
 import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
+import { translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";

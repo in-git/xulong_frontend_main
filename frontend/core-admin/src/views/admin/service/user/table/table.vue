@@ -11,7 +11,7 @@
       :data="tableData.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '用户管理')"
       :pagination="{
         current: userQuery.pageNum,
         total: userQuery.total,
@@ -29,7 +29,7 @@
                   <template #icon>
                     <IconDelete />
                   </template>
-                  删除
+                  {{ tc["删除"] }}
                 </a-menu-item>
               </a-menu>
             </template>
@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
@@ -48,6 +49,8 @@ import { del, editUser, fetchListUser } from "../data/curd";
 import { keys, tableData, userQuery } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
+const t = translate("用户管理");
+const tc = translate("公共模块");
 onMounted(async () => {
   await fetchListUser();
 });

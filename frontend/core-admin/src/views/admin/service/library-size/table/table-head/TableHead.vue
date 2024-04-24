@@ -6,15 +6,16 @@
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
+        auto-label-width
       >
         <a-row :gutter="12" class="border-bottom">
           <a-col :span="6">
-            <a-form-item field="width" label="宽度" label-col-flex="80px">
+            <a-form-item field="width" label="宽度">
               <a-input-number v-model="sizeQuery.width" allow-clear />
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-form-item field="height" label="高度" label-col-flex="80px">
+            <a-form-item field="height" label="高度">
               <a-input-number v-model="sizeQuery.height" allow-clear />
             </a-form-item>
           </a-col>

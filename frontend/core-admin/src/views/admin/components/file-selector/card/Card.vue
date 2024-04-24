@@ -28,15 +28,12 @@
             <template #title>
               <div class="flex align-center">
                 <span class="mr-14"> {{ item.name }} </span>
-                <a-badge :color="reviewStatusList[item.status].color" dot>
-                  <span class="text-12 text-10 text-999"
-                    >{{ reviewStatusList[item.status].title }}
-                  </span>
-                </a-badge>
               </div>
             </template>
             <template #description>
-              大小: <a-tag>{{ item.bytes }}kb</a-tag>
+              <a-badge :color="reviewStatusList[item.status].color" dot>
+                <span>{{ t[reviewStatusList[item.status].title] }} </span>
+              </a-badge>
             </template>
           </a-card-meta>
         </a-card>
@@ -47,6 +44,7 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
+import translate from "@/hook/useTranslate";
 import { reviewStatusList } from "@/views/admin/service/review/data/options";
 import { Message } from "@arco-design/web-vue";
 import { onMounted } from "vue";
@@ -54,6 +52,8 @@ import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
 
+const t = translate("素材库");
+const tc = translate("公共模块");
 const props = defineProps<{
   limit: number;
   type: "0" | "1" | string;

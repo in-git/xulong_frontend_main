@@ -11,7 +11,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="value1" label="Value 1" label-col-flex="80px">
+            <a-form-item field="value1" label="Value 1">
               <a-input v-model="form.value" placeholder="please enter..." />
             </a-form-item>
           </a-col>

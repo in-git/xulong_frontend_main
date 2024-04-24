@@ -1,16 +1,16 @@
 <template>
   <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
-      <a-form-item label="类型" required field="type">
-        <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
+      <a-form-item :label="t['素材类型']" required field="type">
+        <a-select v-model="libraryForm.type" :options="translateOptions(typeOptions, '素材库')">
+        </a-select>
       </a-form-item>
-      <a-form-item label="尺寸" field="sizeId" required>
+      <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
-      <a-form-item label="素材" required field="uri">
+      <a-form-item :label="t['素材上传']" required field="uri">
         <a-upload
           v-model:file-list="fileList"
-          tip="上传素材前先选择尺寸"
           :auto-upload="false"
           draggable
           :disabled="!libraryForm.sizeId"
@@ -20,21 +20,24 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
-      <a-form-item v-if="libraryForm.cover" label="封面">
+      <a-form-item v-if="libraryForm.cover" :label="t['素材封面']">
         <img :src="libraryForm.cover" height="120" />
       </a-form-item>
-      <a-form-item label="文件名" required field="name">
+      <a-form-item :label="t['素材名称']" required field="name">
         <a-input v-model="libraryForm.name"></a-input>
       </a-form-item>
-      <a-form-item label="是否共享" required field="share">
+      <a-form-item :label="t['是否共享']" required field="share">
         <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
       </a-form-item>
 
-      <a-form-item label="存储地点" required field="oss">
-        <a-radio-group v-model="libraryForm.oss" :options="storeOptions"></a-radio-group>
+      <a-form-item :label="t['存储地点']" required field="oss">
+        <a-radio-group
+          v-model="libraryForm.oss"
+          :options="translateOptions(storeOptions, '素材库')"
+        ></a-radio-group>
       </a-form-item>
 
-      <a-button type="primary" html-type="submit" :loading="loading">Save</a-button>
+      <a-button type="primary" html-type="submit" :loading="loading">{{ t["保存"] }}</a-button>
     </a-form>
 
     <canvas id="canvas" style="display: none" width="320" height="240"></canvas>
@@ -45,7 +48,9 @@
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
+import translate from "@/hook/useTranslate";
 import { base64toFile } from "@/utils/file";
+import { translateOptions } from "@/utils/form";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -53,6 +58,8 @@ import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { sizeOptions, storeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
+
+const t = translate("素材库");
 
 const loading = ref(false);
 const fileList = ref<FileItem[]>([]);

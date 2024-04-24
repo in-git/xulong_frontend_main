@@ -1,13 +1,13 @@
 <template>
   <a-modal v-model:visible="showUserModal" :title="t['个人中心']" width="700px" :footer="false">
     <a-tabs>
-      <a-tab-pane key="base" title="基础配置">
+      <a-tab-pane key="base" :title="t['基础配置']">
         <a-card> <BaseSetting /></a-card>
       </a-tab-pane>
-      <a-tab-pane key="password" title="基础配置">
+      <a-tab-pane key="password" :title="t['基础配置']">
         <a-card> <Password /></a-card>
       </a-tab-pane>
-      <a-tab-pane key="page" title="页面配置">
+      <a-tab-pane key="page" :title="t['网页配置']">
         <a-card> <PageSetting /></a-card>
       </a-tab-pane>
     </a-tabs>

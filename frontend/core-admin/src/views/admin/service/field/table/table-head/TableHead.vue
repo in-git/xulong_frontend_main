@@ -1,43 +1,17 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 商品字段 </template>
-
-      <a-form
-        :model="{}"
-        :wrapper-col-props="{ span: 4 }"
-        :label-col-props="{ span: 4 }"
-        label-align="left"
-      >
-        <a-row :gutter="12">
-          <a-col :span="8">
-            <a-form-item label="字段名" label-col-flex="80px">
-              <a-input
-                v-model="query.fieldName"
-                allow-clear
-                placeholder="请输入字段名"
-                @keydown.enter="list"
-              />
-            </a-form-item>
-          </a-col>
-
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary" @click="list">查询</a-button>
-            </div>
-          </a-col>
-        </a-row>
-      </a-form>
+      <template #title> {{ t["商品字段"] }} </template>
 
       <div>
         <div class="flex gc-12">
           <a-button type="primary" @click="create">
-            新建
+            {{ tc["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">刷新</a-button>
+          <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -45,8 +19,12 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { create, list } from "../../data/curd";
-import { query } from "../../data/table";
+
+const t = translate("商品字段");
+
+const tc = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

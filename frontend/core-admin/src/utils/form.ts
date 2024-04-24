@@ -1,3 +1,4 @@
+import translate from "@/hook/useTranslate";
 import { IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 
@@ -52,15 +53,28 @@ export const resp = async (func: any, ...arg: any) => {
   }
 };
 
-export const formatColumns = (columns: TableColumnData[]) => {
+export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
+  const t = translate(moduleName);
   return columns.map((e) => {
     e.ellipsis = true;
     e.tooltip = true;
+    if (moduleName) {
+      e.title = t.value[e.title as string] || e.title;
+    }
+
     e.align = "center";
     if (!e.slotName) {
       e.slotName = e.dataIndex;
       e.tooltip = false;
     }
+    return e;
+  });
+};
+
+export const translateOptions = (options: any[], moduleName: string) => {
+  const t = translate(moduleName);
+  return options.map((e) => {
+    e.label = t.value[e.label] || e.label;
     return e;
   });
 };

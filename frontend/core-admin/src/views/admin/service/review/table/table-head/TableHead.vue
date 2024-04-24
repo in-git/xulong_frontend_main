@@ -8,20 +8,21 @@
           :wrapper-col-props="{ span: 4 }"
           :label-col-props="{ span: 2 }"
           label-align="left"
+          auto-label-width
         >
           <a-row :gutter="12">
             <a-col :span="6">
-              <a-form-item field="name" label="素材名称" label-col-flex="80px">
+              <a-form-item field="name" label="素材名称">
                 <a-input v-model="reviewQuery.name" allow-clear />
               </a-form-item>
             </a-col>
             <a-col :span="6">
-              <a-form-item field="type" label="素材类型" label-col-flex="80px">
+              <a-form-item field="type" label="素材类型">
                 <a-select v-model="reviewQuery.type" allow-clear :options="typeOptions" />
               </a-form-item>
             </a-col>
             <a-col :span="6">
-              <a-form-item field="type" label="审核状态" label-col-flex="80px">
+              <a-form-item field="type" label="审核状态">
                 <a-select
                   v-model="reviewQuery.status"
                   allow-clear
