@@ -3,11 +3,12 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> LCD设备 </template>
 
-      <a-form
+      <!-- <a-form
         :model="{}"
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
+        auto-label-width
       >
         <a-row :gutter="12">
           <a-col :span="6">
@@ -23,17 +24,17 @@
             </div>
           </a-col>
         </a-row>
-      </a-form>
+      </a-form> -->
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="showForm = true">
+          <!-- <a-button type="primary" @click="showForm = true">
             新建
             <template #icon>
               <IconPlus />
             </template>
-          </a-button>
-          <a-button>刷新</a-button>
+          </a-button> -->
+          <a-button @click="list">刷新</a-button>
         </div>
       </div>
     </a-card>
@@ -41,12 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import { showForm } from "../../data/form";
-
-const form = ref({
-  value: ""
-});
+import { list } from "../../data/curd";
 </script>
 
 <style lang="scss" scoped>

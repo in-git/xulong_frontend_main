@@ -73,12 +73,6 @@
         </div>
 
         <div class="flex align-center gc-4">
-          <!-- <GlobalUpload
-            :download-array="downloadArray"
-            :upload-array="uploadArray"
-            url="/goods/goods/xlsx"
-          /> -->
-
           <a-button type="outline" @click="exportManifestFile">
             {{ t["导出商品清单"] }} <IconExport />
           </a-button>

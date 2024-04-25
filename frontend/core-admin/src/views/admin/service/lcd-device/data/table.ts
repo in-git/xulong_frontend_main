@@ -9,7 +9,7 @@ export const table = ref<TableConfig<SystemSize>>({
 });
 
 // 查询参数
-export const sizeQuery = ref<IQueryParams>({
+export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0

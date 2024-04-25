@@ -109,11 +109,12 @@ const checkResource = (file: File) => {
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const base64 = canvas.toDataURL("image/png").replace(`data:image/png;base64,`, "");
-
+        const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
         const videoFile = base64toFile(base64, `${nanoid()}.png`);
-        const { url } = await ossUpload(videoFile, "/upload/common/", true);
-        libraryForm.value.cover = url;
+        if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
+          const { url } = await ossUpload(videoFile, "/upload/common/", true);
+          libraryForm.value.cover = url;
+        }
       });
       // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
@@ -130,6 +131,7 @@ const checkResource = (file: File) => {
 };
 const setUri = async () => {
   const file = fileList.value[0];
+  libraryForm.value.cover = "";
   const result = await checkResource(file.file!);
   if (!result) {
     Message.warning("素材尺寸不符合要求");

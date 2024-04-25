@@ -10,7 +10,7 @@ export const sizeTable = ref<TableConfig<SystemSize>>({
   loading: false
 });
 // 查询阐述
-interface sizeQuery {}
+interface Query {}
 // 查询参数
 export const sizeQuery = ref<IQueryParams>({
   pageNum: 1,
