@@ -210,6 +210,19 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         } else {
             goods.setGoodsPhoto(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
         }
+        // 视频
+        String video = obj.getGoodsVideo();
+        if (video == null || video.isEmpty() || "#".equals(video)) {
+            goods.setGoodsPhoto(null);
+        } else {
+            goods.setGoodsVideo(StrUtils.preUrlReplace(VanvConfig.getProfile(), video));
+            // 封面
+            LambdaQueryWrapper<EptResourceLibrary> tWrapper = new LambdaQueryWrapper<>();
+            tWrapper.select(EptResourceLibrary::getCover).isNotNull(EptResourceLibrary::getCover).eq(EptResourceLibrary::getUri, video);
+            String string = iEptResourceLibraryService.list(tWrapper).stream().map(EptResourceLibrary::getCover).findFirst().orElse(null);
+            goods.setCover(string);
+        }
+
         // 写入门店名称
         LambdaQueryWrapper<EptStore> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptStore::getStoreNo, EptStore::getStoreName).eq(EptStore::getId, goods.getDeptId());

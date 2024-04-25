@@ -297,6 +297,12 @@ public class EptGoodsVo extends PramsVo implements Serializable {
     private String goodsVideo;
 
     /**
+     * 封面
+     */
+    @ExcelIgnore
+    private String cover;
+
+    /**
      * 商品类别
      */
     @Manifest(22)

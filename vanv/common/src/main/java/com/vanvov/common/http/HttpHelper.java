@@ -44,7 +44,7 @@ public final class HttpHelper {
     private static HttpRequest.Builder builder(String uri, Map<String, String> header) {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create(uri))
-                .timeout(Duration.ofMillis(1000L * 15))
+                .timeout(Duration.ofMillis(15 * 1000L))
                 .header("accept", "*/*")
                 .header("user-agent", "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1;SV1)")
                 .header("Accept-Charset", "utf-8")
@@ -69,7 +69,11 @@ public final class HttpHelper {
         HttpRequest.Builder builder = builder(uri, header).method(method, (param == null || param.isEmpty()) ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(param));
         HttpResponse<String> response;
         try {
-            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofMillis(10000L)).build().send(builder.build(), HttpResponse.BodyHandlers.ofString(charset));
+            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                    .followRedirects(HttpClient.Redirect.NEVER)
+                    .connectTimeout(Duration.ofMillis(15 * 1000L))
+                    .build()
+                    .send(builder.build(), HttpResponse.BodyHandlers.ofString(charset));
         } catch (IOException | InterruptedException e) {
             log.debug("Http ConnectException, url=" + uri + ",param=" + param, e);
             throw new RuntimeException("Http ConnectException[" + uri + "]");
@@ -112,10 +116,14 @@ public final class HttpHelper {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .header("Range", "bytes=-100")
                 .uri(URI.create(uri))
-                .timeout(Duration.ofMillis(1000L * 15)).GET();
+                .timeout(Duration.ofMillis(15 * 1000L)).GET();
         HttpResponse<byte[]> response;
         try {
-            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofMillis(10 * 1000L)).build().send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
+            response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                    .followRedirects(HttpClient.Redirect.NEVER)
+                    .connectTimeout(Duration.ofMillis(15 * 1000L))
+                    .build()
+                    .send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
         } catch (IOException | InterruptedException e) {
             log.debug("Http ConnectException, url=" + uri, e);
             throw new RuntimeException("Download file![" + uri + "]");
@@ -135,7 +143,7 @@ public final class HttpHelper {
     public static <T> T remoteFile(String uri, Function<byte[], T> func) {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create(uri))
-                .timeout(Duration.ofMillis(1000L * 15)).GET();
+                .timeout(Duration.ofMillis(15 * 1000L)).GET();
 
         HttpResponse<byte[]> response;
         try {

@@ -17,6 +17,7 @@ import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.http.HttpHelper;
+import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.paint.ImageDrawUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -633,7 +634,7 @@ public class ModuleServiceImpl implements IModuleService {
             // 云存储配置
             String bucket = properties.getBucket();
 
-            String relativePath = FileUtils.relativePath(path, cropPath);
+            String relativePath = "/" + AddressUtils.getHostIPv4() + FileUtils.relativePath(path, cropPath);
             String string = relativePath + "/" + name + "." + format;
 
             String objectName = string.replaceFirst("/", "");
@@ -748,7 +749,7 @@ public class ModuleServiceImpl implements IModuleService {
                     FileUtils.copy(tFile, file, true);
                 } else {
                     // 相对路径
-                    String relativePath = FileUtils.relativePath(VanvConfig.getCommonPath(), VanvConfig.getProfile());
+                    String relativePath = "/" + AddressUtils.getHostIPv4() + FileUtils.relativePath(VanvConfig.getCommonPath(), VanvConfig.getProfile());
                     // 云存储
                     OSS oss = SpringUtils.getBean("aliOss");
                     // 云存储配置

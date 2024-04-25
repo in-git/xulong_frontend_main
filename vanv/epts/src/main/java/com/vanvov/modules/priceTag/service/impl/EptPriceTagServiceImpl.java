@@ -24,6 +24,7 @@ import com.vanvov.common.enums.TargetColor;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.http.HttpHelper;
+import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
@@ -1049,7 +1050,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                         }
                     } else {
                         // 相对路径
-                        String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+                        String relativePath = "/" + AddressUtils.getHostIPv4() + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
                         // 云存储
                         OSS oss = SpringUtils.getBean("aliOss");
                         // 云存储配置
