@@ -31,7 +31,7 @@
 import { getUserProfile, updateUserProfile } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { showUserModal } from "./bus";
 
 const t = translate("用户管理");
@@ -44,13 +44,16 @@ const form = ref({
   userId: ""
 });
 
-/* Get userInfo */
-getUserProfile().then((res) => {
-  const { data } = res;
-  form.value.userName = data.user.userName;
-  form.value.nickName = data.user.nickName;
-  form.value.userId = data.user.userId;
-  form.value.avatar = data.user.avatar;
+onMounted(() => {
+  /* Get userInfo */
+  getUserProfile().then((res) => {
+    const { data } = res;
+    form.value.userName = data.user.userName;
+    form.value.nickName = data.user.nickName;
+    form.value.userId = data.user.userId;
+    form.value.avatar = data.user.avatar;
+  });
+  console.log("加载");
 });
 
 const submit = async () => {

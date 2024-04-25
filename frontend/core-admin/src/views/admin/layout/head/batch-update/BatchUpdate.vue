@@ -57,7 +57,7 @@ type Types = {
 };
 const getAuth = () => {
   const userInfo = getUserInfo();
-  return !!userInfo.admin;
+  return !!userInfo?.admin;
 };
 const t = translate("系统主页");
 const getResult = (result: any) => {

@@ -116,7 +116,6 @@ onMounted(async () => {
 
     const store = userStore();
     const data = await getUserProfile();
-    setUserInfo(data.data.user);
     setLang(data.data.user.lang);
     store.$state.userInfo = data.data;
     gotoHome();

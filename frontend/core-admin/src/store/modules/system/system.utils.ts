@@ -27,10 +27,6 @@ const findById = (arr: Array<INavType>, id: string): any => {
   });
 };
 
-export const toggleTips = (flag: boolean) => {
-  storeToRefs(systemStore()).showTips.value = flag;
-};
-
 export const getTableConfig = () => {
   return storeToRefs(systemStore()).tableConfig;
 };

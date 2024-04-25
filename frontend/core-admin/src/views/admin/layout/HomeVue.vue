@@ -32,7 +32,8 @@ import { getDetails } from "@/api/service/store/store";
 import { getUserProfile } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
-import { setUserInfo } from "@/store/modules/user/utils";
+import { systemStore } from "@/store/modules/system/system";
+import { userStore } from "@/store/modules/user/user";
 import { onMounted } from "vue";
 import HeadRight from "./head/HeadRight.vue";
 import { pageForm } from "./head/user-setting/bus";
@@ -40,11 +41,19 @@ import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
 
 const tc = translate("菜单");
+
+const store = userStore();
+const sysStore = systemStore();
 const initLang = async () => {
-  const userInfo = await getUserProfile();
-  const { lang } = userInfo.data.user;
-  setUserInfo(userInfo.data.user);
-  setLang(lang);
+  if (sysStore.$state.language.local) {
+    setLang(sysStore.$state.language.local);
+  } else {
+    const userInfo = await getUserProfile();
+    const { lang } = userInfo.data.user;
+    store.$state.userInfo = userInfo.data.user;
+    store.$state.paths = userInfo.data.user;
+    setLang(lang);
+  }
 };
 /**
  * 注释:初始化页面设置

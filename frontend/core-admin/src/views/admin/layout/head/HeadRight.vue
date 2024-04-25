@@ -91,11 +91,11 @@ const userInfo = getUserInfo();
 const data = [
   {
     label: t.value["用户昵称"],
-    value: userInfo.nickName
+    value: userInfo?.nickName
   },
   {
     label: t.value["门店编号"],
-    value: userInfo.storeNo
+    value: userInfo?.storeNo
   }
 ];
 
