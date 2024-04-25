@@ -1,9 +1,9 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 表头 </template>
+      <template #title> LCD设备 </template>
 
-      <a-form
+      <!-- <a-form
         :model="{}"
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
@@ -13,19 +13,10 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="value1" label="Value 1">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
+              <a-input v-model="form.value" placeholder="please enter..." />
             </a-form-item>
           </a-col>
-          <a-col :span="6">
-            <a-form-item field="value2" label="Value 2">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value3" label="Value 3">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
+
           <a-col :span="6">
             <div class="flex gc-12">
               <a-button>刷新</a-button>
@@ -33,17 +24,17 @@
             </div>
           </a-col>
         </a-row>
-      </a-form>
+      </a-form> -->
 
       <div>
         <div class="flex gc-12">
-          <a-button type="primary" @click="showForm = true">
+          <!-- <a-button type="primary" @click="showForm = true">
             新建
             <template #icon>
               <IconPlus />
             </template>
-          </a-button>
-          <a-button>刷新</a-button>
+          </a-button> -->
+          <a-button @click="list">刷新</a-button>
         </div>
       </div>
     </a-card>
@@ -51,12 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import { showForm } from "../../data/form";
-
-const form = ref({
-  value: ""
-});
+import { list } from "../../data/curd";
 </script>
 
 <style lang="scss" scoped>
