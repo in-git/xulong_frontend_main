@@ -3,12 +3,7 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> 固件升级 </template>
 
-      <a-form
-        :model="{}"
-        :wrapper-col-props="{ span: 4 }"
-        :label-col-props="{ span: 2 }"
-        label-align="left"
-      >
+      <a-form :model="{}" :wrapper-col-props="{ span: 4 }" label-align="left" auto-label-width>
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="value1" label="Value 1">

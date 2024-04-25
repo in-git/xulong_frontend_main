@@ -8,6 +8,7 @@
         :wrapper-col-props="{ span: 4 }"
         :label-col-props="{ span: 2 }"
         label-align="left"
+        auto-label-width
       >
         <a-row :gutter="12">
           <a-col :span="6">
