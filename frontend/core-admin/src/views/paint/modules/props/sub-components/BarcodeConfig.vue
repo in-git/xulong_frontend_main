@@ -12,10 +12,12 @@
             <a-input v-model.lazy="currentShape.text" type="text" @change="changeText" />
           </a-col>
         </a-row>
+        <!--  -->
         <a-row>
           <a-col :span="12">
             <div class="text-999 text-12">{{ t["背景颜色"] }}</div>
           </a-col>
+
           <a-col :span="12">
             <color-picker
               v-model="currentShape.bgcolor"
@@ -24,6 +26,7 @@
             ></color-picker>
           </a-col>
         </a-row>
+        <!--  -->
         <a-row>
           <a-col :span="12">
             <div class="text-999 text-12">{{ t["线条颜色"] }}</div>
@@ -34,6 +37,21 @@
               style="width: 120px"
               @change="changeTextColor"
             ></color-picker>
+          </a-col>
+        </a-row>
+        <!--  -->
+        <a-row>
+          <a-col :span="12">
+            <div class="text-999 text-12">旋转</div>
+          </a-col>
+          <a-col :span="12">
+            <a-switch
+              v-model="currentShape.rotate"
+              checked-value="90"
+              checked-text="旋转"
+              unchecked-text="正常"
+              unchecked-value="0"
+            ></a-switch>
           </a-col>
         </a-row>
       </div>
@@ -49,6 +67,7 @@ import translate from "@/hook/useTranslate";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
+
 /**
  * 注释: 统一访问
  *
@@ -72,12 +91,6 @@ async function changeText() {
 
 async function changeTextColor(color: any) {
   currentShape.value.textColor = color;
-  const barcode = await preview();
-  currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio = true;
-}
-async function showText(flag: any) {
-  currentShape.value.showText = flag;
   const barcode = await preview();
   currentShape.value.src = barcode.data;
   currentShape.value.lockAspectRatio = true;

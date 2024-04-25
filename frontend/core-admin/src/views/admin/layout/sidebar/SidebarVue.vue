@@ -30,7 +30,7 @@
         </a-menu-item>
       </a-sub-menu>
     </template>
-    <a-menu-item v-if="userInfo.$state.userInfo.platform === 'YI_JIE_TONG'">
+    <a-menu-item v-if="userInfo.$state.userInfo?.platform === 'YI_JIE_TONG'">
       <template #icon>
         <icon-link />
       </template>

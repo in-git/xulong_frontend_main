@@ -133,28 +133,7 @@
           @focus="onTextFocus(item)"
         ></textarea>
       </div>
-      <!-- SVG -->
-      <div
-        v-if="item.type === 'svg'"
-        :key="item.src"
-        data-shape="svg"
-        :style="(svgStyle(item), componentStyle(item))"
-        data-contextmenu
-      >
-        <SvgContainer
-          :type="item.child.type"
-          :child="item.child"
-          :width="item.w"
-          :height="item.h"
-          :stroke="item.stroke"
-          :fill="item.fill"
-          :stroke-width="item.strokeWidth"
-        />
-      </div>
-      <!-- canvas -->
-      <!-- <div v-if="item.type === 'canvas'" data-shape="canvas">
-        <canvas :width="item.w" :height="item.h"></canvas>
-      </div> -->
+
       <!-- 二维码 -->
       <div
         v-if="item.type === 'qrcode'"
@@ -178,7 +157,12 @@
         v-if="item.type === 'barcode'"
         data-shape="barcode"
         data-contextmenu
-        :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
+        :style="
+          (componentStyle(item),
+          {
+            backgroundImage: `url(${item.src})`
+          })
+        "
         class="w-100 h-100 bg-init"
       ></div>
       <!-- 动态条形码 -->
@@ -264,9 +248,7 @@ import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties, nextTick } from "vue";
 import AuxiliaryLine from "./AuxiliaryLine.vue";
-import SvgContainer from "./SvgContainer.vue";
 import { setImage, setVideo } from "./shape-config/image.event";
-import { svgStyle } from "./shape-config/svg.event";
 import {
   getTextStyle,
   onDblClick,
@@ -315,12 +297,12 @@ const mouseup = (item: any) => {
   nextTick(() => {
     setHandleScale();
   });
-  if (currentShape.value.x < 0) {
-    currentShape.value.x = 0;
-  }
-  if (currentShape.value.y < 0) {
-    currentShape.value.y = 0;
-  }
+  // if (currentShape.value.x < 0) {
+  //   currentShape.value.x = 0;
+  // }
+  // if (currentShape.value.y < 0) {
+  //   currentShape.value.y = 0;
+  // }
   updateShape(currentShape.value);
 };
 /**
@@ -381,8 +363,7 @@ const parentMousedown = (e: MouseEvent) => {
 export default {
   components: {
     DynoItem,
-    AuxiliaryLine,
-    SvgContainer
+    AuxiliaryLine
   }
 };
 </script>

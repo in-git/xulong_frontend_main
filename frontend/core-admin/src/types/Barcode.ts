@@ -19,6 +19,8 @@ export class Barcode extends BaseShape {
   /* 边距 */
   margin: number;
 
+  rotate: number;
+
   /* 预览图，上传时需要清除 */
   src: string;
 
@@ -32,6 +34,7 @@ export class Barcode extends BaseShape {
     this.src = "";
     this.w = 80;
     this.h = 20;
+    this.rotate = 0;
     // this.lockAspectRatio = true;
     this.icon = "upc-scan";
     this.handles = ["tr", "tl", "bl", "br"];
