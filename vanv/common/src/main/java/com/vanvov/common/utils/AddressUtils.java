@@ -6,7 +6,6 @@ import com.vanvov.common.http.IpUtils;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,7 +33,7 @@ public final class AddressUtils {
      */
     public static synchronized String getHostIPv4() {
         if (IPV4 == null) {
-            IPV4 = HttpHelper.get("https://api.ipify.org", "format=json", StandardCharsets.UTF_8, s -> {
+            IPV4 = HttpHelper.get("https://whois.pconline.com.cn/ipJson.jsp", "", Charset.forName("GB2312"), s -> {
                 Pattern compile = Pattern.compile("[0-9.]{7,15}");
                 Matcher matcher = compile.matcher(s);
                 String ipv4 = matcher.find() ? matcher.group() : System.getProperty("domain", "");
