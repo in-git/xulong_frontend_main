@@ -160,8 +160,7 @@
         :style="
           (componentStyle(item),
           {
-            backgroundImage: `url(${item.src})`,
-            transform: `rotate(${item.rotate}deg)`
+            backgroundImage: `url(${item.src})`
           })
         "
         class="w-100 h-100 bg-init"

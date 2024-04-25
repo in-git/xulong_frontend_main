@@ -38,6 +38,7 @@ type barcode = {
   w: string | number;
   h: string | number;
   margin: string | number;
+  rotate: "0" | "90" | "180";
 };
 
 /* 预览条形码 */

@@ -1,60 +1,35 @@
 <template>
   <div>
     <x-collapse expand :title="t['私有配置']">
-      <div class="flex flex-col gr-8">
-        <a-row v-if="currentShape.type !== 'd-barcode'">
-          <a-col :span="12">
-            <span class="text-999 text-12">
-              {{ t["文字"] }}
-            </span>
-          </a-col>
-          <a-col :span="12">
-            <a-input v-model.lazy="currentShape.text" type="text" @change="changeText" />
-          </a-col>
-        </a-row>
-        <!--  -->
-        <a-row>
-          <a-col :span="12">
-            <div class="text-999 text-12">{{ t["背景颜色"] }}</div>
-          </a-col>
-
-          <a-col :span="12">
-            <color-picker
-              v-model="currentShape.bgcolor"
-              style="width: 120px"
-              @change="setBackgroundColor"
-            ></color-picker>
-          </a-col>
-        </a-row>
-        <!--  -->
-        <a-row>
-          <a-col :span="12">
-            <div class="text-999 text-12">{{ t["线条颜色"] }}</div>
-          </a-col>
-          <a-col :span="12">
-            <color-picker
-              v-model="currentShape.textColor"
-              style="width: 120px"
-              @change="changeTextColor"
-            ></color-picker>
-          </a-col>
-        </a-row>
-        <!--  -->
-        <a-row>
-          <a-col :span="12">
-            <div class="text-999 text-12">旋转</div>
-          </a-col>
-          <a-col :span="12">
-            <a-switch
-              v-model="currentShape.rotate"
-              checked-value="90"
-              checked-text="旋转"
-              unchecked-text="正常"
-              unchecked-value="0"
-            ></a-switch>
-          </a-col>
-        </a-row>
-      </div>
+      <a-form
+        size="mini"
+        :model="{}"
+        :wrapper-col-props="{ span: 12, offset: 2 }"
+        :label-col-props="{ span: 6 }"
+      >
+        <a-form-item v-if="currentShape.type !== 'd-barcode'" :label="t['文字']">
+          <a-input v-model.lazy="currentShape.text" type="text" @change="onChange" />
+        </a-form-item>
+        <a-form-item :label="t['背景颜色']">
+          <color-picker v-model="currentShape.bgcolor" @change="onChange"></color-picker>
+        </a-form-item>
+        <a-form-item :label="t['线条颜色']">
+          <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
+        </a-form-item>
+        <a-form-item label="旋转">
+          <a-switch
+            v-model="currentShape.rotate"
+            checked-value="90"
+            checked-text="旋转"
+            unchecked-text="正常"
+            unchecked-value="0"
+            @change="onChange"
+          ></a-switch>
+        </a-form-item>
+      </a-form>
+      <a-row>
+        <a-col :offset="8"> <a-button size="mini" @click="onChange">重新生成</a-button></a-col>
+      </a-row>
     </x-collapse>
   </div>
 </template>
@@ -68,37 +43,17 @@ import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
 
-/**
- * 注释: 统一访问
- *
- * */
-const preview = async () => {
-  return previewBarCode({
+const onChange = async () => {
+  const barcode = await previewBarCode({
     bgcolor: currentShape.value.bgcolor,
     showText: currentShape.value.showText,
     text: currentShape.value.text,
     textColor: currentShape.value.textColor,
     w: currentShape.value.w,
     h: currentShape.value.h,
-    margin: currentShape.value.margin
+    margin: currentShape.value.margin,
+    rotate: currentShape.value.rotate
   });
-};
-async function changeText() {
-  const barcode = await preview();
-  currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio = true;
-}
-
-async function changeTextColor(color: any) {
-  currentShape.value.textColor = color;
-  const barcode = await preview();
-  currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio = true;
-}
-
-const setBackgroundColor = async (color: any) => {
-  currentShape.value.bgcolor = color;
-  const barcode = await preview();
   currentShape.value.src = barcode.data;
   currentShape.value.lockAspectRatio = true;
 };
@@ -113,5 +68,8 @@ const setBackgroundColor = async (color: any) => {
     width: 100px;
     padding: 0;
   }
+}
+:deep(.arco-form-item) {
+  display: flex;
 }
 </style>

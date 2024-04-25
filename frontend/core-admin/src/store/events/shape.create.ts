@@ -80,7 +80,8 @@ export const createBarcode = async () => {
     textColor: barcode.textColor,
     w: barcode.w,
     h: barcode.h,
-    margin: barcode.margin
+    margin: barcode.margin,
+    rotate: "0"
   });
   if (qrcode.code === 200) {
     barcode.src = qrcode.data;

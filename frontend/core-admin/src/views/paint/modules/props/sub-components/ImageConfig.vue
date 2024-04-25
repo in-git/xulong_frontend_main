@@ -21,14 +21,6 @@
             </a-radio>
           </a-radio-group>
         </div>
-        <!-- <div class="justify-between flex align-center">
-          <span class="text-999">{{ t["旋转"] }}</span>
-          <a-switch
-            v-model="isRotate"
-            @change="setRotate"
-
-          ></a-switch>
-        </div> -->
         <div class="justify-between flex align-center">
           <div class="text-999 text-12">{{ t["删除图片"] }}</div>
           <a-button @click="deleteImage">
