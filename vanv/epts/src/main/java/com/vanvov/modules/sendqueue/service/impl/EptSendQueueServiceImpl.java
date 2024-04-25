@@ -212,12 +212,6 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     public boolean issued(PriceTagQueues queue) {
         // 延时1秒发布
         if (mqttService.sendEx("$delayed/1/" + queue.sendAddr(), JSON.toJSONBytes(queue, JSONWriter.Feature.NotWriteDefaultValue))) {
-            // 云存储配置
-            String bucket = properties.getBucket();
-            // 存储节点
-            String endpoint = properties.getOssEndpoint();
-            // 前置URL
-            final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
             // 相对路径
             final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
             //logger.info("[GROUP REISSUE ID] 主题：{}  内容:{}", queue.sendAddr(), JSON.toJSONString(queue));
@@ -237,7 +231,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
                 // 下发图片
                 StringBuilder builder = new StringBuilder();
                 for (int i = 1; i <= 2; i++) {
-                    builder.append(httpPre).append(relativePath).append("/").append(_topic.getTagCode()).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
+                    builder.append(queue.getImageStr()).append(relativePath).append("/").append(_topic.getTagCode()).append("_").append(i).append(".bmp").append(i < 2 ? "#" : "");
                 }
                 _topic.setImageStr(builder.toString());
                 // 发送标识

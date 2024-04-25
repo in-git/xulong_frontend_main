@@ -75,7 +75,7 @@ public final class HttpHelper {
                     .build()
                     .send(builder.build(), HttpResponse.BodyHandlers.ofString(charset));
         } catch (IOException | InterruptedException e) {
-            log.debug("Http ConnectException, url=" + uri + ",param=" + param, e);
+            log.info("Http ConnectException, url=" + uri + ",param=" + param, e);
             throw new RuntimeException("Http ConnectException[" + uri + "]");
         }
         if (200 == response.statusCode()) return func.apply(response.body());

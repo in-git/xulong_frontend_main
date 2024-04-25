@@ -9,6 +9,7 @@ import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueError;
 import com.vanvov.common.enums.QueueStatus;
+import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.modules.common.domain.BelongStation;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwWhiteList;
@@ -116,7 +117,7 @@ public class RedisMessageListener implements MessageListener {
         // 存储节点
         String endpoint = properties.getOssEndpoint();
         // 前置URL
-        String preURL = (config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        String preURL = (config.isOss() ? ("http://" + bucket + "." + endpoint + "/" + AddressUtils.getHostIPv4()) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
         // 构建批量下发数据
         PriceTagQueues queue = new PriceTagQueues();
         // 任务ID
