@@ -48,10 +48,9 @@
 </template>
 
 <script setup lang="ts">
-import { getUserProfile, login } from "@/api/service/user";
-import { setLang } from "@/i18n";
-import { userStore } from "@/store/modules/user/user";
-import { clearToken, getToken, setToken, setUserInfo } from "@/store/modules/user/utils";
+import { login } from "@/api/service/user";
+import { setProfile } from "@/api/service/user/utils";
+import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
@@ -113,11 +112,7 @@ onMounted(async () => {
   if (!token) return;
   if (token.length > 0) {
     setToken(token);
-
-    const store = userStore();
-    const data = await getUserProfile();
-    setLang(data.data.user.lang);
-    store.$state.userInfo = data.data;
+    await setProfile();
     gotoHome();
   }
 });
@@ -148,11 +143,8 @@ const onFinish = async () => {
     const result = await login(formState.value.username, formState.value.password);
 
     if (result.code === 200) {
-      clearToken();
       setToken(result.data.token);
-      const userInfo = await getUserProfile();
-      setUserInfo(userInfo.data.user);
-      setLang(userInfo.data.user.lang);
+      await setProfile();
       gotoHome();
     }
     loading.value = false;

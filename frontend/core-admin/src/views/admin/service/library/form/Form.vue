@@ -112,7 +112,11 @@ const checkResource = (file: File) => {
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
         const videoFile = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          const { url } = await ossUpload(videoFile, "/upload/common/", true);
+          const { url } = await ossUpload({
+            file: videoFile,
+            randomName: true,
+            type: libraryForm.value.type
+          });
           libraryForm.value.cover = url;
         }
       });
@@ -154,7 +158,12 @@ const submit = async () => {
   } else {
     libraryForm.value.uri = "";
     if (!file.file) return;
-    const { url } = await ossUpload(file.file, "/upload/common/", true);
+
+    const { url } = await ossUpload({
+      file: file.file,
+      randomName: true,
+      type: libraryForm.value.type
+    });
     libraryForm.value.uri = url;
 
     libraryForm.value.bytes = file.file?.size || 0;

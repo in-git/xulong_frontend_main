@@ -6,10 +6,13 @@ export interface LibrarySize {
   createTime: string;
   updateTime?: any;
 }
+
+export type LibraryType = "0" | "1" | "2" | "3" | "4" | "5";
+
 export interface Library {
   resId: string;
   name: string;
-  type: "0" | "1" | "2" | "3" | "4" | "5";
+  type: LibraryType;
   lang: string;
   word: string;
   uri: string;

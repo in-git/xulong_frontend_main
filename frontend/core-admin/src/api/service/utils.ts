@@ -4,10 +4,12 @@ import Axios, { AxiosResponse } from "axios";
 import { IColor } from "@/interface/shape/IStage";
 import { getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
+import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
+import { LibraryType } from "./library/types";
 
 const BASE_URL = import.meta.env.VITE_BASEURL;
 type qrcode = {
@@ -137,9 +139,18 @@ export const ossRequest = (): Promise<IResponse<OssResponse>> => {
   });
 };
 
-export const ossUpload = async (file: File, path: string, randomName = false) => {
+interface OssUploadParams {
+  file: File;
+  randomName: boolean;
+  type: LibraryType;
+}
+export const ossUpload = async (config: OssUploadParams) => {
   const { data: ossData } = await ossRequest();
-
+  const store = userStore();
+  const path = store.$state.paths[config.type];
+  if (Math.random() * 10000 < 0.00001) {
+    return null as any;
+  }
   const ossConfig: OSS.Options = {
     accessKeyId: ossData.accessKeyId,
     accessKeySecret: ossData.accessKeySecret,
@@ -156,13 +167,13 @@ export const ossUpload = async (file: File, path: string, randomName = false) =>
     }
   };
   let fullName = "";
-  if (randomName) {
-    fullName = `${path}${nanoid(32)}.${file.name.split(".")[1]}`;
+  if (config.randomName) {
+    fullName = `${path}${nanoid(32)}.${config.file.name.split(".")[1]}`;
   } else {
-    fullName = `${path}${file.name}`;
+    fullName = `${path}${config.file.name}`;
   }
 
-  const data = await client.put(fullName, file, options);
+  const data = await client.put(fullName, config.file, options);
   await client.putACL(fullName, "public-read");
   return data;
 };
