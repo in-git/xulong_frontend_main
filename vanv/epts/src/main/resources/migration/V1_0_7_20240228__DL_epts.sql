@@ -48,7 +48,7 @@ CREATE TABLE `ept_resource_library` (
 --
 
 CREATE TABLE `ept_media_device` (
-    `media_id` varchar(16) NOT NULL COMMENT '设备编码',
+    `media_id` varchar(18) NOT NULL COMMENT '设备编码',
     `mac` varchar(50) DEFAULT NULL COMMENT 'MAC地址',
     `status` char(1) DEFAULT '1' COMMENT '状态（0在线 1离线）',
     `location` varchar(100) DEFAULT '' COMMENT '位置',
@@ -77,7 +77,7 @@ CREATE TABLE `ept_media_device` (
 
 CREATE TABLE `ept_media_queue` (
   `queue_id` bigint(20) NOT NULL COMMENT 'ID',
-  `media_id` varchar(16)  NOT NULL COMMENT '编码',
+  `media_id` varchar(18)  NOT NULL COMMENT '编码',
   `resolution_id` bigint(20) NOT NULL COMMENT '分辨率',
   `goods_id` bigint(20) DEFAULT NULL COMMENT '商品id',
   `goods_name` varchar(100)  DEFAULT NULL COMMENT '商品名称',

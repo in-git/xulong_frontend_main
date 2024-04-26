@@ -28,8 +28,8 @@ public interface IEptResourceLibraryService extends ICommonService<EptResourceLi
 
 
     /**
-     * @param deptId   门店ID
-     * @param parentId 父级门店ID
+     * @param form 来源门店
+     * @param to   目标门店
      */
-    int sync(Long deptId, Long parentId);
+    int sync(Long form, Long to);
 }

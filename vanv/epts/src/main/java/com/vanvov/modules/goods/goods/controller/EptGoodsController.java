@@ -424,6 +424,6 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:edit')")
     @GetMapping("autoMatch")
     public Object autoMatch(EptGoods obj) {
-        return iEptGoodsService.matchLibrary(obj.getDeptId());
+        return iEptGoodsService.similarResource(obj.getDeptId());
     }
 }

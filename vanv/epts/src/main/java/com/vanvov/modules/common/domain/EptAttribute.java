@@ -215,12 +215,20 @@ public final class EptAttribute implements Serializable {
     @JSONField(name = "arabic")
     @JsonProperty("arabic")
     private String arabic;
+
     /**
      * 图片
      */
     @JSONField(name = "src")
     @JsonProperty("src")
     private String src;
+
+    /**
+     * 翻转角度
+     */
+    @JSONField(name = "rotate")
+    @JsonProperty("rotate")
+    private Integer rotate;
 
 // fixme 以下兼容旧版属性
 

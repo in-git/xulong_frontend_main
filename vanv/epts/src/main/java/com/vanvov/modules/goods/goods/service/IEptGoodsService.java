@@ -76,7 +76,7 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      *
      * @param deptId 门店ID
      */
-    List<SimilarResult<String>> matchLibrary(Long deptId);
+    List<SimilarResult<String>> similarResource(Long deptId);
 
     /**
      * 记录变价数据

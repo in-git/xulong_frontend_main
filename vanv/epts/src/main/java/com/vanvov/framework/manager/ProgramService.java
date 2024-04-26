@@ -3,6 +3,7 @@ package com.vanvov.framework.manager;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.redis.RedisCache;
+import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.modules.common.service.HomeService;
 import com.vanvov.modules.station.service.IEptStationService;
@@ -57,8 +58,10 @@ public class ProgramService implements CommandLineRunner {
         if (!file.isFile() || !file.exists()) {
             homeService.parseI18n(new ClassPathResource("NEW_LANGUAGE_FILE.xlsx").getInputStream());
         }
+
+        String ipv4 = config.isOss() ? AddressUtils.getHostIPv4() : AddressUtils.getHostIp();
         // 启动参数
-        log.info("SSO:{} OSS:{} HTTP_PRE_URL:{}", config.isSso() ? "Y" : "N", config.isOss() ? "Y" : "N", VanvConfig.getHttpPreURL());
+        log.info("IPV4:{} SSO:{} OSS:{} HTTP_PRE_URL:{}", ipv4, config.isSso() ? "Y" : "N", config.isOss() ? "Y" : "N", VanvConfig.getHttpPreURL());
     }
 
     /**

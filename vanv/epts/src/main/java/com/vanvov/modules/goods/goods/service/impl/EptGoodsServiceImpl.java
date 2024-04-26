@@ -728,8 +728,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public List<SimilarResult<String>> matchLibrary(Long deptId) {
-
+    public List<SimilarResult<String>> similarResource(Long deptId) {
         // 查询所有素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri, EptResourceLibrary::getType)
@@ -749,7 +748,6 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
                 .eq(EptGoods::getDeptId, deptId)
                 .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
-        //.in(EptGoods::getGoodsName, List.of("海南椰子", "苹果01", "西红柿01", "西红柿全屏", "椰子", "生蚝01", "西红柿", "辣椒01", "彩椒01", "圣女果01", "三极管 SS8550"));
 
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
 

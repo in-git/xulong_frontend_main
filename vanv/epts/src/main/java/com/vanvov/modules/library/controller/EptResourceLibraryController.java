@@ -11,8 +11,6 @@ import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
 import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.library.vo.EptResourceLibraryVo;
-import com.vanvov.modules.store.service.IEptStoreService;
-import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +18,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
@@ -38,7 +35,6 @@ import java.util.Arrays;
 @RequestMapping("/library/library")
 public class EptResourceLibraryController {
     private final TokenService tokenService;
-    private final IEptStoreService iEptStoreService;
     private final IEptResourceLibraryService iEptResourceLibraryService;
 
     /**
@@ -148,15 +144,14 @@ public class EptResourceLibraryController {
     }
 
 
+    /**
+     * @param form 来源门店
+     * @param to   目标门店
+     */
     @SuccessHandle
     @PreAuthorize("hasAuthority('library:library:edit')")
     @GetMapping("sync")
-    public Object sync(HttpServletRequest request) {
-        SysUser sysUser = tokenService.getLoginUser(request).getUser();
-
-        Long deptId = sysUser.getDeptId();
-        Long parentId = iEptStoreService.parent(deptId);
-
-        return iEptResourceLibraryService.sync(deptId, parentId);
+    public Object sync(@NotEmpty(message = "sunlux.dept.from.empty") Long form, @NotEmpty(message = "sunlux.dept.to.empty") Long to) {
+        return iEptResourceLibraryService.sync(form, to);
     }
 }
