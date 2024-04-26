@@ -1,8 +1,13 @@
 package com.vanvov.modules.device.service;
 
+import com.alibaba.fastjson2.JSONObject;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
+
+import java.io.IOException;
+import java.util.List;
 
 /**
  * @author vanv
@@ -11,5 +16,85 @@ import com.vanvov.modules.device.vo.EptMediaDeviceVo;
  * @date 2024-03-01
  */
 public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, EptMediaDeviceVo> {
+    /**
+     * 预览
+     *
+     * @param jo 预览参数
+     */
+    String preview(JSONObject jo);
 
+    /**
+     * 绑定与下发
+     *
+     * @param vo 操作的价签
+     */
+    void bound(EptMediaDevice vo);
+
+    /**
+     * 解除绑定
+     *
+     * @param vo 价签
+     */
+    void unbound(EptMediaDevice vo);
+
+    /**
+     * @param to           转入门店
+     * @param serializable 转入标签
+     */
+    int refModify(Long to, String[] serializable);
+
+    /**
+     * @param from 转出门店
+     * @param to   转入门店
+     */
+    int refModify(Long from, Long to);
+
+    /**
+     * @param serializable 转入价签
+     */
+    int recover(String[] serializable);
+
+    /**
+     * @param from 转出门店ID
+     */
+    int recover(Long from);
+
+    /**
+     * 批量绑定价签
+     *
+     * @param bytes 字节流
+     */
+    int multi(byte[] bytes, String file) throws IOException;
+
+    /**
+     * 入库
+     *
+     * @param bytes 字节流
+     */
+    Object warehouse(byte[] bytes, LoginUser user);
+
+    /**
+     * 转移
+     *
+     * @param bytes 字节流
+     */
+    Object shift(byte[] bytes, LoginUser user);
+
+
+    /**
+     * 多商品映射
+     *
+     * @param deptId 当前门店ID
+     * @param list   当前价签列表
+     * @param comma  显示逗号
+     */
+    List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list, boolean comma);
+
+    /**
+     * 多商品映射
+     *
+     * @param deptId 当前门店ID
+     * @param list   当前价签列表
+     */
+    List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list);
 }

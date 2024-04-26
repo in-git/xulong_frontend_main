@@ -15,7 +15,16 @@ import java.util.Map;
  */
 public interface IEptResolutionService extends ICommonService<EptResolution, EptResolutionVo> {
     /**
-     * @param wrapper 尺寸表
+     * 尺寸表
+     *
+     * @param wrapper 查询条件
      */
-    Map<String, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper);
+    Map<String, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper, boolean desc);
+
+    /**
+     * 尺寸表
+     *
+     * @param wrapper 查询条件
+     */
+    Map<Long, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper);
 }

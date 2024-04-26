@@ -5,7 +5,6 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.vo.EptPriceTagVo;
-import com.vanvov.modules.resolution.domain.EptResolution;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.servlet.http.HttpServletRequest;
@@ -52,7 +51,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     String preview(JSONObject jo);
 
     /**
-     * 批量板顶模版下载
+     * 批量板绑定模版下载
      */
     void boundTemplate(HttpServletRequest request, HttpServletResponse resp);
 
@@ -91,11 +90,6 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param from 转出门店ID
      */
     int recover(Long from);
-
-    /**
-     * 尺寸列表
-     */
-    Map<String, EptResolution> mSizeList();
 
     /**
      * 批量绑定价签

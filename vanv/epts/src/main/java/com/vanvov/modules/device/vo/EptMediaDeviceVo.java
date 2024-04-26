@@ -11,6 +11,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomDateConverter;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
+import com.vanvov.modules.common.annotation.I18n;
+import com.vanvov.modules.common.annotation.Manifest;
+import com.vanvov.modules.common.annotation.Relations;
 import com.vanvov.modules.common.vo.PramsVo;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
@@ -131,4 +134,51 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     @FieldExecuteAttr
     @ExcelProperty("固件版本")
     private String fwVersion;
+
+    @ExcelProperty
+    @I18n("poi.head.store")
+    @ColumnWidth(20)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String storeName;
+
+    @ExcelProperty
+    @I18n("poi.head.goods.name")
+    @ColumnWidth(20)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String goodsName;
+
+    @Relations(5)
+    @ExcelProperty
+    @I18n("poi.head.goods.share")
+    @ColumnWidth(10)
+    private String share;
+
+    @Relations(1)
+    @ExcelProperty
+    @I18n("poi.head.goods.barcode")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String barcode;
+
+    @Relations(2)
+    @ExcelProperty
+    @I18n("poi.head.template.name")
+    @ColumnWidth(20)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String templateName;
+
+    @Manifest(1)
+    @ExcelProperty
+    @I18n("poi.head.size")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String resolutionDesc;
+
+    @ExcelProperty
+    @I18n("poi.head.template.width")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionWidth;
+
+    @ExcelProperty
+    @I18n("poi.head.template.height")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int resolutionHeight;
 }

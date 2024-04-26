@@ -416,8 +416,6 @@ public class EptGoodsController {
 
     /**
      * 自动匹配素材
-     *
-     * @param obj
      */
     @GenParamValue
     @SuccessHandle
@@ -426,4 +424,12 @@ public class EptGoodsController {
     public Object autoMatch(EptGoods obj) {
         return iEptGoodsService.similarResource(obj.getDeptId());
     }
+
+    @SuccessHandle
+    @GetMapping("removeUrl/{goodsId}")
+    public Object resetResource(@NotNull(message = "form.input.key.empty") @PathVariable("goodsId") Long goodsId) {
+        iEptGoodsService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), goodsId);
+        return iEptGoodsService.clearResource(goodsId);
+    }
+
 }

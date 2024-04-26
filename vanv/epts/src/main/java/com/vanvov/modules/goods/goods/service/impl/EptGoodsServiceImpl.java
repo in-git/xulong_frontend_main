@@ -729,13 +729,26 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public List<SimilarResult<String>> similarResource(Long deptId) {
+        // 读取上级门店
+        LambdaQueryWrapper<EptStore> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
+        EptStore store = storeMapper.selectOne(queryWrapper);
+        // 共有输错
+        List<Long> parents = new ArrayList<>(List.of(0L));
+        if (store != null) {
+            parents.add(store.getParentId());
+        }
         // 查询所有素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getWord, EptResourceLibrary::getUri, EptResourceLibrary::getType)
+                // 图片或视频
                 .and(wr -> wr.eq(EptResourceLibrary::getType, "0").or().eq(EptResourceLibrary::getType, "1"))
+                // 已通过审核
                 .eq(EptResourceLibrary::getStatus, "0")
+                // 链接地址不为空
                 .isNotNull(EptResourceLibrary::getUri)
-                .eq(EptResourceLibrary::getDeptId, deptId);
+                // 本门店的素材及共享素材
+                .and(wr -> wr.eq(EptResourceLibrary::getDeptId, deptId).or(wr1 -> wr1.eq(EptResourceLibrary::getShare, "1").in(EptResourceLibrary::getDeptId, parents)));
 
         List<EptResourceLibrary> libraries = iEptResourceLibraryService.list(wrapper);
         // 门店素材为空
@@ -747,6 +760,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptGoods::getGoodsId, EptGoods::getGoodsName, EptGoods::getGoodsPhoto, EptGoods::getGoodsVideo)
                 .eq(EptGoods::getDeptId, deptId)
+                .isNotNull(EptGoods::getGoodsName)
                 .and(wr -> wr.isNull(EptGoods::getGoodsPhoto).or().isNull(EptGoods::getGoodsVideo));
 
         List<EptGoods> goodsList = baseMapper.selectList(tWrapper);
@@ -770,7 +784,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
-
+            if (StringUtils.isBlank(name)) continue;
             SimilarResult<String> similarResult = new SimilarResult<>(name);
             // 分词
             Set<String> strings = HanLP.segment(name).stream()
@@ -887,5 +901,16 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }).distinct().collect(Collectors.toList());
         // 批量写入商品操作记录
         iEptGoodsRecordService.saveBatch(records);
+    }
+
+    @Override
+    public int clearResource(Long... id) {
+        if (id == null || id.length == 0) return 0;
+
+        LambdaUpdateWrapper<EptGoods> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.eq(id.length == 1, EptGoods::getGoodsId, id[0]).in(id.length > 1, EptGoods::getGoodsId, Arrays.asList(id))
+                .set(EptGoods::getGoodsPhoto, null)
+                .set(EptGoods::getGoodsVideo, null);
+        return baseMapper.update(wrapper);
     }
 }

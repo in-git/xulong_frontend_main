@@ -86,4 +86,11 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
      * @param goods    商品数据
      */
     void goodsRecord(SysUser sysUser, String platform, EptGoodsVo... goods);
+
+    /**
+     * 清空素材
+     *
+     * @param id 商品ID
+     */
+    int clearResource(Long... id);
 }

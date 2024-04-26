@@ -54,11 +54,22 @@ public class EptResolutionServiceImpl extends ServiceImpl<EptResolutionMapper, E
     }
 
     @Override
-    public Map<String, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper) {
+    public Map<String, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper, boolean desc) {
         wrapper.select(EptResolution::getResolutionId, EptResolution::getCode, EptResolution::getColor).isNotNull(EptResolution::getCode);
         List<EptResolution> resolutions = baseMapper.selectList(wrapper);
         if (resolutions == null || resolutions.isEmpty()) return new HashMap<>();
+        Map<String, EptResolution> mMap = resolutions.stream().filter(t -> !t.getCode().isEmpty()).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+        if (desc) {
+            Map<String, EptResolution> xyMap = resolutions.stream().collect(Collectors.toMap(t -> t.getDescription() + "(" + t.getWidth() + "x" + t.getHeight() + ")", t -> t, (v1, v2) -> v1));
+            mMap.putAll(xyMap);
+        }
+        return mMap;
+    }
 
-        return resolutions.stream().filter(t -> !t.getCode().isEmpty()).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
+    @Override
+    public Map<Long, EptResolution> tables(LambdaQueryWrapper<EptResolution> wrapper) {
+        List<EptResolution> resolutions = baseMapper.selectList(wrapper);
+        if (resolutions == null || resolutions.isEmpty()) return new HashMap<>();
+        return resolutions.stream().filter(t -> !t.getCode().isEmpty()).collect(Collectors.toMap(EptResolution::getResolutionId, t -> t, (v1, v2) -> v1));
     }
 }

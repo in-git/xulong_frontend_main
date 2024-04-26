@@ -180,12 +180,14 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
 
     @Override
     public boolean addVo(EptPriceTagVo vo, Class<EptPriceTag> eptPriceTagClass) {
+        LambdaQueryWrapper<EptResolution> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ne(EptResolution::getCode, "101").isNotNull(EptResolution::getCode);
+
         EptResolution r;
         if (StrUtils.isNewCodeRule(vo.getTagCode())) {
-            Map<String, EptResolution> mMap = iEptResolutionService.list().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1));
-
+            Map<String, EptResolution> tables = iEptResolutionService.tables(wrapper, false);
             String key = vo.getTagCode().substring(3, 6);
-            r = mMap.get(key);
+            r = tables.get(key);
             if (r == null) throw new CustomI18nException("tag.parse.mode.failed", key);
         } else {
             r = iEptResolutionService.getById(vo.getResolutionId());
@@ -388,11 +390,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         return recover(list(wrapper).stream().map(EptPriceTag::getTagId).toArray(Long[]::new));
     }
 
-    @Override
-    public Map<String, EptResolution> mSizeList() {
-        return iEptResolutionService.lambdaQuery().list().stream().collect(Collectors.toMap(t -> t.getDescription() + "(" + t.getWidth() + "x" + t.getHeight() + ")", t -> t));
-    }
-
     /**
      * @param bytes 字节流
      */
@@ -534,9 +531,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         // 已存在价签
         Set<String> priceTags = lambdaQuery().select(EptPriceTag::getTagCode).isNotNull(EptPriceTag::getTagCode).list().stream().map(t -> StrUtils.subAfterStr(t.getTagCode().strip(), 10)).collect(Collectors.toSet());
         // 尺寸
-        Map<String, EptResolution> mResolution = mSizeList();
+        LambdaQueryWrapper<EptResolution> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ne(EptResolution::getCode, "101").isNotNull(EptResolution::getCode);
+        Map<String, EptResolution> tables = iEptResolutionService.tables(wrapper, true);
         // 型号匹配
-        mResolution.putAll(mResolution.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1)));
+        tables.putAll(tables.values().stream().filter(t -> StringUtils.isNotBlank(t.getCode())).collect(Collectors.toMap(t -> String.format("%03d", Integer.parseInt(t.getCode())), t -> t, (v1, v2) -> v1)));
 
         int index = 2, exists = 0, unknown = 0;
 
@@ -563,7 +562,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
                 continue;
             }
             String key = string.substring(3, 6);
-            EptResolution r = mResolution.get(key);
+            EptResolution r = tables.get(key);
             if (r == null) continue;
 
             EptPriceTag priceTag = new EptPriceTag();
@@ -804,8 +803,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             Map<Long, String> collect = iEptStoreService.list(wrapper).stream().collect(Collectors.toMap(EptStore::getId, EptStore::getStoreName));
             markets.putAll(collect);
         }
+
+        LambdaQueryWrapper<EptResolution> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ne(EptResolution::getCode, "101").isNotNull(EptResolution::getCode);
         // 尺寸
-        Map<Long, EptResolution> rMap = iEptResolutionService.list().stream().collect(Collectors.toMap(EptResolution::getResolutionId, t -> t));
+        Map<Long, EptResolution> rMap = iEptResolutionService.tables(wrapper);
         // 基站
         LambdaQueryWrapper<EptStation> sWrapper = new LambdaQueryWrapper<>();
         sWrapper.select(EptStation::getStationName, EptStation::getStationNum, EptStation::getStationId).eq(EptStation::getDeptId, deptId).isNotNull(EptStation::getStationId);
