@@ -54,3 +54,11 @@ export const reject = (data: RejectData) => {
     data
   });
 };
+
+/* 素材管理同步 */
+export function librarySync() {
+  return http.request({
+    url: `/library/library/sync`,
+    method: "get"
+  });
+}

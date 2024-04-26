@@ -26,6 +26,11 @@
               <a-button type="primary" @click="loadGoods"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
+          <a-col :span="12">
+            <div class="text-right">
+              <a-button @click="asyncProduct">同步</a-button>
+            </div>
+          </a-col>
         </a-row>
       </a-form>
 
@@ -45,9 +50,14 @@
 </template>
 
 <script setup lang="ts">
+import { librarySync } from "@/api/service/library/library";
 import translate from "@/hook/useTranslate";
+import { resp } from "@/utils/form";
 import { goodsQuery, loadGoods } from "../../data/data";
 
+const asyncProduct = async () => {
+  resp(librarySync);
+};
 const t = translate("商品信息");
 const tc = translate("公共模块");
 </script>

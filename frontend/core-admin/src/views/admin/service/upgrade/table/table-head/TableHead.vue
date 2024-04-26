@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 固件升级 </template>
+      <template #title> 固件升级记录 </template>
 
       <!-- <a-form :model="{}" :wrapper-col-props="{ span: 4 }" label-align="left" auto-label-width>
         <a-row :gutter="12">
@@ -29,12 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
 import { showForm } from "../../data/form";
-
-const form = ref({
-  value: ""
-});
 </script>
 
 <style lang="scss" scoped>

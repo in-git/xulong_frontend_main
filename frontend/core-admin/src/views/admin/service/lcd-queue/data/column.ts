@@ -1,5 +1,9 @@
 const columns: any[] = [
   {
+    title: "LCD ID",
+    dataIndex: "mediaId"
+  },
+  {
     title: "商品名称",
     dataIndex: "goodsName"
   },
