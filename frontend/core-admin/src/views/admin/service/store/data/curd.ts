@@ -13,7 +13,6 @@ export const list = async () => {
 export const edit = async (id?: string) => {
   const targetId = id || keys.value[0];
   const data = await editStore(targetId);
-  console.log(data.data);
 
   form.value = data.data;
   showForm.value = true;
@@ -23,7 +22,6 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
   await list();
   keys.value = [];
 };

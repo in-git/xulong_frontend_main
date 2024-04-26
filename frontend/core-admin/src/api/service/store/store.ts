@@ -49,13 +49,14 @@ export function updateDetails(data: any) {
     data
   });
 }
+
 export function getDetails() {
   return http.request({
     url: "/store/store/details",
     method: "get"
   });
 }
-export function options() {
+export function fetchStoreOptions() {
   return http.request({
     url: "store/store/options",
     method: "get"

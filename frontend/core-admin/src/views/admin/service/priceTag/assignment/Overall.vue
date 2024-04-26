@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { transportAll } from "@/api/service/priceTag/priceTag";
-import { options } from "@/api/service/store/store";
+import { fetchStoreOptions } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
@@ -66,7 +66,7 @@ const t = translate("价签管理");
 const tc = translate("公共模块");
 const sourceId = ref();
 const getStoreList = async () => {
-  const { data } = await options();
+  const { data } = await fetchStoreOptions();
   storeList.value = data;
 };
 const confirm = async () => {

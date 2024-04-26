@@ -56,9 +56,10 @@ export const reject = (data: RejectData) => {
 };
 
 /* 素材管理同步 */
-export function librarySync() {
+export function librarySync(from: string, to: string) {
   return http.request({
     url: `/library/library/sync`,
-    method: "get"
+    method: "get",
+    params: { from, to }
   });
 }

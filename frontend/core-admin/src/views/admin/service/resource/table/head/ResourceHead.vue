@@ -28,7 +28,7 @@
           </a-col>
           <a-col :span="12">
             <div class="text-right">
-              <a-button @click="asyncProduct">同步</a-button>
+              <a-button @click="asyncProduct">同步门店商品素材</a-button>
             </div>
           </a-col>
         </a-row>
@@ -46,17 +46,21 @@
         </a-row>
       </div>
     </div>
+    <a-modal v-model:visible="visible" :footer="false" title="同步门店商品素材">
+      <AsyncStore @close="visible = false" />
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { librarySync } from "@/api/service/library/library";
 import translate from "@/hook/useTranslate";
-import { resp } from "@/utils/form";
+import { ref } from "vue";
 import { goodsQuery, loadGoods } from "../../data/data";
+import AsyncStore from "./AsyncStore.vue";
 
+const visible = ref(false);
 const asyncProduct = async () => {
-  resp(librarySync);
+  visible.value = true;
 };
 const t = translate("商品信息");
 const tc = translate("公共模块");
