@@ -10,8 +10,8 @@ export default [
   { title: "SKU", dataIndex: "sku" },
   {
     title: "操作",
-    dataIndex: "optional",
-    slotName: "optional",
+    dataIndex: "operation",
+    slotName: "operation",
     fixed: "right"
   }
 ] as Array<TableColumnData>;

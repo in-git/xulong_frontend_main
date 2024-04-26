@@ -27,7 +27,8 @@
             </div>
           </a-col>
           <a-col :span="12">
-            <div class="text-right">
+            <div class="flex justify-right gc-4">
+              <a-button @click="match"> 自动匹配 </a-button>
               <a-button @click="asyncProduct">同步门店商品素材</a-button>
             </div>
           </a-col>
@@ -53,17 +54,27 @@
 </template>
 
 <script setup lang="ts">
+import { goodsAutoMatch } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
+import { resp } from "@/utils/form";
+import { useEventBus } from "@vueuse/core";
 import { ref } from "vue";
 import { goodsQuery, loadGoods } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
 
+const bus = useEventBus("resourceBus");
 const visible = ref(false);
 const asyncProduct = async () => {
   visible.value = true;
 };
+
 const t = translate("商品信息");
 const tc = translate("公共模块");
+
+const match = async () => {
+  await resp(goodsAutoMatch);
+  bus.emit("match");
+};
 </script>
 
 <style lang="scss" scoped>

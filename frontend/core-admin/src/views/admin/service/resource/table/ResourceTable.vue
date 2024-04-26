@@ -54,6 +54,10 @@
             </div>
           </div>
         </template>
+
+        <template #operation="{ record }">
+          <a-button @click="delResource(record)"> 删除素材 </a-button>
+        </template>
       </a-table>
     </a-card>
 
@@ -63,16 +67,19 @@
 
 <script setup lang="ts">
 import { updateGoods } from "@/api/service/goods/goods";
+import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
 import translate from "@/hook/useTranslate";
-import { formatColumns } from "@/utils/form";
+import { formatColumns, resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
+import { useEventBus } from "@vueuse/core";
 import { onMounted, ref } from "vue";
+import columns from "../data/columns";
 import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "../data/data";
-import columns from "./columns";
 import TableHead from "./head/ResourceHead.vue";
 
+const bus = useEventBus("resourceBus");
 const t = translate("商品信息");
 onMounted(async () => {
   await loadGoods();
@@ -95,6 +102,13 @@ const setSrc = async (library: Library[]) => {
   }
 };
 
+const delResource = async (record: Goods) => {
+  record.goodsPhoto = "";
+  record.goodsVideo = "";
+  await resp(updateGoods, record);
+  loadGoods();
+};
+
 const setVideo = async () => {
   selector.value.type = "1";
   selector.value.show = true;
@@ -115,6 +129,11 @@ const pageSizeChange = (size: number) => {
   goodsQuery.value.pageSize = size;
   loadGoods();
 };
+
+bus.on(() => {
+  console.log("===");
+  loadGoods();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -136,4 +155,4 @@ const pageSizeChange = (size: number) => {
   cursor: pointer;
 }
 </style>
-../data/data
+../data/data ../data/columns

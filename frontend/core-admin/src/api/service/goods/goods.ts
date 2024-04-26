@@ -91,3 +91,12 @@ export function setGoodsIsPrivateBatch(isPrivate: 1 | 0, goodsIds: Array<string>
     data: goodsIds
   });
 }
+// goods/goods/autoMatch
+
+/* 将所有商品设为私有或者共享 */
+export function goodsAutoMatch() {
+  return http.request({
+    url: `/goods/goods/autoMatch`,
+    method: "get"
+  });
+}
