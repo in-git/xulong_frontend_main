@@ -53,6 +53,10 @@
                   </template>
                   {{ tc["新建"] }}
                 </a-button>
+
+                <a-button @click="listLibrary">
+                  {{ tc["刷新"] }}
+                </a-button>
                 <a-radio-group
                   v-model="libraryQuery.scope"
                   :type="'button'"

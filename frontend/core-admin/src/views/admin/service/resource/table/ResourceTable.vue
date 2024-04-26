@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import { updateGoods } from "@/api/service/goods/goods";
+import { removeUrl, updateGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
 import translate from "@/hook/useTranslate";
@@ -105,7 +105,7 @@ const setSrc = async (library: Library[]) => {
 const delResource = async (record: Goods) => {
   record.goodsPhoto = "";
   record.goodsVideo = "";
-  await resp(updateGoods, record);
+  await resp(removeUrl, record.goodsId);
   loadGoods();
 };
 
@@ -131,7 +131,6 @@ const pageSizeChange = (size: number) => {
 };
 
 bus.on(() => {
-  console.log("===");
   loadGoods();
 });
 </script>
