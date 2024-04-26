@@ -43,7 +43,7 @@
           <div class="text-12 text-999">{{ t["字体大小"] }}</div>
         </a-col>
         <a-col :span="16">
-          <a-input-number v-model="currentShape.fontSize" size="mini" :max="200"> </a-input-number>
+          <a-input-number v-model="currentShape.fontSize" size="mini"> </a-input-number>
         </a-col>
       </a-row>
       <a-row :align="'center'" :gutter="12" justify="end">

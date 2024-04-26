@@ -26,7 +26,7 @@ export interface Library {
   /* 0：正常，1：审核中，2：被驳回 */
   status: "0" | "1" | "2";
   deptId: string;
-  sizeId: string | number;
+  sizeId: string;
   createBy: string;
   createTime: string;
   updateBy?: any;

@@ -23,9 +23,14 @@ const formObj: Library = {
 export const libraryForm = ref<Library>({
   ...formObj
 });
+
+/* 保留素材尺寸 */
+let tempSizeId = "";
 export const showLibraryForm = ref(false);
 export const resetLibraryForm = () => {
+  tempSizeId = libraryForm.value.sizeId;
   libraryForm.value = {
     ...formObj
   };
+  libraryForm.value.sizeId = tempSizeId;
 };
