@@ -3,31 +3,15 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> 固件升级 </template>
 
-      <a-form :model="{}" :wrapper-col-props="{ span: 4 }" label-align="left" auto-label-width>
+      <!-- <a-form :model="{}" :wrapper-col-props="{ span: 4 }" label-align="left" auto-label-width>
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="value1" label="Value 1">
               <a-input v-model="form.value" allow-clear placeholder="please enter..." />
             </a-form-item>
           </a-col>
-          <a-col :span="6">
-            <a-form-item field="value2" label="Value 2">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value3" label="Value 3">
-              <a-input v-model="form.value" allow-clear placeholder="please enter..." />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button>刷新</a-button>
-              <a-button type="primary">查询</a-button>
-            </div>
-          </a-col>
         </a-row>
-      </a-form>
+      </a-form> -->
 
       <div>
         <div class="flex gc-12">

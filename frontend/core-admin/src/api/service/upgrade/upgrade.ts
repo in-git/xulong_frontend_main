@@ -1,21 +1,24 @@
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 
-interface QueueLight {
+export interface QueueUpgrade {
   queueId: string;
   tagCode: string;
   stationNum: string;
-  lightTimes: number;
   sendTime: string;
-  doneTime?: any;
+  doneTime: null;
   retryTimes: number;
+  fwVersion: string;
+  fwTarget: string;
   status: string;
+  username: null;
+  operator: null;
   deptId: string;
 }
 // eslint-disable-next-line import/prefer-default-export
-export function queueLightList(query?: IQueryParams): Promise<ITableResponse<QueueLight>> {
+export function queueUpgradeList(query?: IQueryParams): Promise<ITableResponse<QueueUpgrade>> {
   return http.request({
-    url: `/queue/light/list`,
+    url: `/queue/upgrade/list`,
     method: "get",
     params: query
   });

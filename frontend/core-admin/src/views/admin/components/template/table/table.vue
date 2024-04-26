@@ -17,6 +17,7 @@
         total: query.total,
         pageSize: query.pageSize
       }"
+      @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
       <template #operation="{ record }">
@@ -55,6 +56,10 @@ onMounted(async () => {
 
 const pageChange = (page: number) => {
   query.value.pageNum = page;
+  list();
+};
+const pageSizeChange = (pageSize: number) => {
+  query.value.pageNum = pageSize;
   list();
 };
 </script>

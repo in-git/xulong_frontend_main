@@ -12,7 +12,9 @@ export const table = ref<TableConfig<SystemSize>>({
 export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
-  total: 0
+  total: 0,
+  orderByColumn: "queue_id",
+  isAsc: "desc"
 });
 
 // 已选中的元素数组

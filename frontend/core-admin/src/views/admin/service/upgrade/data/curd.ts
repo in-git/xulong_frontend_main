@@ -1,10 +1,10 @@
-import { queueLightList } from "@/api/service/upgrade/upgrade";
+import { queueUpgradeList } from "@/api/service/upgrade/upgrade";
 import { showForm, sizeResetForm } from "./form";
 import { keys, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await queueLightList();
+  const data = await queueUpgradeList();
   table.value.data = data.rows;
   console.log(data);
 

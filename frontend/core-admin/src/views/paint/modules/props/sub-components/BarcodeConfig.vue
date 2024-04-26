@@ -1,37 +1,35 @@
 <template>
-  <div>
-    <x-collapse expand :title="t['私有配置']">
-      <a-form
-        size="mini"
-        :model="{}"
-        :wrapper-col-props="{ span: 12, offset: 2 }"
-        :label-col-props="{ span: 6 }"
-      >
-        <a-form-item v-if="currentShape.type !== 'd-barcode'" :label="t['文字']">
-          <a-input v-model.lazy="currentShape.text" type="text" @change="onChange" />
-        </a-form-item>
-        <a-form-item :label="t['背景颜色']">
-          <color-picker v-model="currentShape.bgcolor" @change="onChange"></color-picker>
-        </a-form-item>
-        <a-form-item :label="t['线条颜色']">
-          <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
-        </a-form-item>
-        <a-form-item label="旋转">
-          <a-switch
-            v-model="currentShape.rotate"
-            checked-value="90"
-            checked-text="旋转"
-            unchecked-text="正常"
-            unchecked-value="0"
-            @change="onChange"
-          ></a-switch>
-        </a-form-item>
-      </a-form>
-      <a-row>
-        <a-col :offset="8"> <a-button size="mini" @click="onChange">重新生成</a-button></a-col>
-      </a-row>
-    </x-collapse>
-  </div>
+  <x-collapse expand :title="t['私有配置']">
+    <a-form
+      size="mini"
+      :model="{}"
+      :wrapper-col-props="{ span: 12, offset: 2 }"
+      :label-col-props="{ span: 6 }"
+    >
+      <a-form-item v-if="currentShape.type !== 'd-barcode'" :label="t['文字']">
+        <a-input v-model.lazy="currentShape.text" type="text" @change="onChange" />
+      </a-form-item>
+      <a-form-item :label="t['背景颜色']">
+        <color-picker v-model="currentShape.bgcolor" @change="onChange"></color-picker>
+      </a-form-item>
+      <a-form-item :label="t['线条颜色']">
+        <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
+      </a-form-item>
+      <a-form-item label="旋转">
+        <a-switch
+          v-model="currentShape.rotate"
+          checked-value="90"
+          checked-text="旋转"
+          unchecked-text="正常"
+          unchecked-value="0"
+          @change="onChange"
+        ></a-switch>
+      </a-form-item>
+    </a-form>
+    <a-row>
+      <a-col :offset="8"> <a-button size="mini" @click="onChange">重新生成</a-button></a-col>
+    </a-row>
+  </x-collapse>
 </template>
 
 <script setup lang="ts">

@@ -1,9 +1,5 @@
 const columns: any[] = [
   {
-    title: "队列ID",
-    dataIndex: "queueId"
-  },
-  {
     title: "商品名称",
     dataIndex: "goodsName"
   },
