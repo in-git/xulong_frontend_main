@@ -14,7 +14,7 @@
         {{ data.retailPrice }}
       </a-descriptions-item>
       <a-descriptions-item :label="t['商品图片']">
-        <a-image :src="data.goodsPhoto"> </a-image>
+        <a-image :src="data.goodsPhoto" width="200px"> </a-image>
       </a-descriptions-item>
     </a-descriptions>
   </div>

@@ -14,7 +14,7 @@
         {{ data.retailPrice }}
       </a-descriptions-item>
       <a-descriptions-item :label="t['商品图片']">
-        <a-image :src="data.goodsPhoto"> </a-image>
+        <a-image :src="data.goodsPhoto" width="200px"> </a-image>
       </a-descriptions-item>
     </a-descriptions>
   </div>
@@ -23,20 +23,11 @@
 <script setup lang="ts">
 import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
-import { watch } from "vue";
 
 const t = translate("商品信息");
 const props = defineProps<{
   data?: Goods;
 }>();
-
-watch(
-  props,
-  () => {
-    console.log(props.data);
-  },
-  { deep: true }
-);
 </script>
 
 <style lang="scss" scoped></style>

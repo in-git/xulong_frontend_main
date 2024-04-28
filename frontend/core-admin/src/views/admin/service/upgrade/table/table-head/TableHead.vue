@@ -17,9 +17,6 @@
         <div class="flex gc-12">
           <a-button type="primary" @click="list">
             {{ tc["刷新"] }}
-            <template #icon>
-              <IconPlus />
-            </template>
           </a-button>
         </div>
       </div>

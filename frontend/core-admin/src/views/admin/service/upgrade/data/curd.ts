@@ -4,7 +4,7 @@ import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await queueUpgradeList();
+  const data = await queueUpgradeList(query.value);
   table.value.data = data.rows;
   query.value.total = data.total;
   table.value.loading = false;
