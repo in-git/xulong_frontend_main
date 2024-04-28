@@ -1,5 +1,5 @@
 <template>
-  <a-config-provider :locale="locale">
+  <a-config-provider :locale="locales[lang.local] || enUS">
     <RouterView />
   </a-config-provider>
 </template>
@@ -8,7 +8,6 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed } from "vue";
 import { getLanguage } from "./store/modules/system/system.utils";
 
 const lang = getLanguage().value;
@@ -18,7 +17,4 @@ const locales: any = {
   en: enUS,
   lg_4: th
 };
-const locale = computed(() => {
-  return locales[lang.local] || enUS;
-});
 </script>
