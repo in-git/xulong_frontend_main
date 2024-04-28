@@ -10,11 +10,9 @@
         <a-card :loading="libraryTable.loading">
           <template v-if="deptId === item.deptId" #actions>
             <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
-            <a-popconfirm content="确定删除吗" position="bottom" @ok="delLibrary(item.resId)">
-              <span>
-                <IconDelete />
-              </span>
-            </a-popconfirm>
+            <InDelete @ok="delLibrary(item.resId)">
+              <IconDelete />
+            </InDelete>
           </template>
           <template #cover>
             <!-- 封面图片 -->
@@ -57,6 +55,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
+import InDelete from "@/views/admin/components/InDelete.vue";
 import { onMounted } from "vue";
 import { reviewStatusList } from "../../review/data/options";
 import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";

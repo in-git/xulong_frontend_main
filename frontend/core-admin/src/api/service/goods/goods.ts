@@ -107,3 +107,12 @@ export function removeUrl(id: string) {
     method: "get"
   });
 }
+
+/* 将所有商品设为私有或者共享 */
+export function goodsRecordList(query: IQueryParams) {
+  return http.request({
+    url: `/goods/record/list`,
+    method: "get",
+    params: query
+  });
+}

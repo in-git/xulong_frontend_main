@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '角色管理')"
       :pagination="{
         current: query.pageNum,
         total: query.total,

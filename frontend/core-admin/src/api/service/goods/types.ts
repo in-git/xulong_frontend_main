@@ -50,3 +50,13 @@ export interface GoodsCategory {
   updateBy?: string | null;
   updateTime?: string | null;
 }
+
+export interface GoodsRecord {
+  recordId: string;
+  goodsName: string;
+  platform: string;
+  rawData: string;
+  postData: string;
+  deptId: string;
+  username: string;
+}

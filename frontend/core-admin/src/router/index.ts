@@ -121,6 +121,11 @@ export const routes: Array<RouteRecordRaw> = [
         path: "/upgrade",
         name: "upgrade",
         component: () => import("@/views/admin/service/upgrade/upgrade.vue")
+      },
+      {
+        path: "/price-change-record",
+        name: "price-change-record",
+        component: () => import("@/views/admin/service/price-change-record/index.vue")
       }
     ]
   },

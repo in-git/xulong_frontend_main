@@ -70,11 +70,27 @@ export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
     return e;
   });
 };
-
+/* 翻译Options */
 export const translateOptions = (options: any[], moduleName: string) => {
   const t = translate(moduleName);
   return options.map((e) => {
     e.label = t.value[e.label] || e.label;
     return e;
+  });
+};
+
+type OptionParams = {
+  options: any[];
+  value: string;
+  moduleName: string;
+};
+/* 获取label,且翻译options */
+export const getOptionLabel = (config: OptionParams) => {
+  const opts = translateOptions(config.options, config.moduleName);
+  return opts.find((e) => {
+    if (e.value === config.value) {
+      return e;
+    }
+    return undefined;
   });
 };

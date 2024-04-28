@@ -13,7 +13,9 @@ export const query = ref<IQueryParams>({
   pageSize: 10,
   total: 0,
   tagCode: "",
-  stationNum: ""
+  stationNum: "",
+  isAsc: "desc",
+  orderByColumn: "queue_id"
 });
 
 // 已选中的元素数组

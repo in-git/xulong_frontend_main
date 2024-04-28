@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> {{ tc["用户管理"] }} </template>
+      <template #title> {{ t["用户管理"] }} </template>
 
       <a-form
         :model="userQuery"
