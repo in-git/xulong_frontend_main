@@ -23,13 +23,10 @@
               v-model="query.templateName"
               search-button
               :placeholder="t['请输入模板名称']"
+              allow-clear
               @keydown.enter="search"
               @search="search"
             ></a-input-search>
-
-            <a-button status="warning" @click="resetQuery">
-              {{ tc["重置"] }}
-            </a-button>
           </div>
           <a-divider direction="vertical" class="h-100"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />

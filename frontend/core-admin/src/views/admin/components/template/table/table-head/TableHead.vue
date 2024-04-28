@@ -13,12 +13,7 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item label="Value 1">
-              <a-input v-model="query.value" allow-clear @keydown.enter="list" />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item label="Value 3">
-              <a-input v-model="query.value" allow-clear />
+              <a-input v-model="query.value" allow-clear @clear="list" @keydown.enter="list" />
             </a-form-item>
           </a-col>
           <a-col :span="6">

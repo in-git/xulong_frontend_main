@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '变价记录')"
+      :columns="formatColumns(columns, '变价记录')"
       :pagination="{
         current: query.pageNum,
         total: query.total,

@@ -39,7 +39,7 @@ export const shareOptions = [
 ];
 export const storeOptions = [
   {
-    label: "OSS",
+    label: "云",
     value: "0"
   },
   {

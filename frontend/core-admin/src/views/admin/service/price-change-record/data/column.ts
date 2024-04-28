@@ -1,6 +1,4 @@
-import { TableColumnData } from "@arco-design/web-vue";
-
-const columns: TableColumnData[] = [
+export default [
   { dataIndex: "recordId", title: "记录ID" },
   { dataIndex: "goodsName", title: "商品名称" },
   { dataIndex: "platform", title: "平台" },
@@ -9,5 +7,3 @@ const columns: TableColumnData[] = [
   { dataIndex: "deptId", title: "部门ID" },
   { dataIndex: "username", title: "用户名" }
 ];
-
-export default { columns };

@@ -30,12 +30,12 @@
         <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
       </a-form-item>
 
-      <a-form-item :label="t['存储地点']" required field="oss">
+      <!-- <a-form-item :label="t['存储地点']" required field="oss">
         <a-radio-group
           v-model="libraryForm.oss"
           :options="translateOptions(storeOptions, '素材库')"
         ></a-radio-group>
-      </a-form-item>
+      </a-form-item> -->
 
       <a-button type="primary" html-type="submit" :loading="loading">{{ t["保存"] }}</a-button>
     </a-form>
@@ -56,7 +56,7 @@ import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { sizeOptions, storeOptions, typeOptions } from "../data/options";
+import { sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
 const t = translate("素材库");

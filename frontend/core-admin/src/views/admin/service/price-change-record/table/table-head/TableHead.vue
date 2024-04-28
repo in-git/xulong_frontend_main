@@ -17,6 +17,7 @@
                 v-model="query.goodsName"
                 allow-clear
                 :placeholder="tx['请输入商品名称']"
+                @clear="list"
                 @keydown.enter="list"
               />
             </a-form-item>
@@ -29,12 +30,6 @@
           </a-col>
         </a-row>
       </a-form>
-
-      <div>
-        <div class="flex gc-12">
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
-        </div>
-      </div>
     </a-card>
   </div>
 </template>
