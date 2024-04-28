@@ -1,13 +1,12 @@
 import { queueUpgradeList } from "@/api/service/upgrade/upgrade";
 import { showForm, sizeResetForm } from "./form";
-import { keys, table } from "./table";
+import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
   const data = await queueUpgradeList();
   table.value.data = data.rows;
-  console.log(data);
-
+  query.value.total = data.total;
   table.value.loading = false;
 };
 

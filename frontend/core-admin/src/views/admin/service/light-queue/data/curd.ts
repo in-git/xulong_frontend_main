@@ -7,6 +7,7 @@ export const list = async () => {
   const data = await lightQueueList(query.value);
   table.value.loading = false;
   table.value.data = data.rows;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {
