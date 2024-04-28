@@ -1,8 +1,7 @@
 package com.vanvov.modules.goods.record.controller;
 
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.goods.record.domain.EptGoodsRecord;
 import com.vanvov.modules.goods.record.service.IEptGoodsRecordService;
 import com.vanvov.modules.goods.record.vo.EptGoodsRecordVo;
@@ -15,11 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * @author vanv
@@ -38,31 +33,12 @@ public class EptGoodsRecordController {
     /**
      * 查询变价记录
      */
+    @GenParamValue
     @ApiOperation("查询变价记录")
     @PreAuthorize("hasPermission(#baseReq,'goods:record:list,goods:record:query')")
     @GetMapping("/list")
     public Object list(EptGoodsRecordVo param) {
         return iEptGoodsRecordService.mListPage(param);
-    }
-
-    /**
-     * 导出变价记录
-     */
-    @ApiOperation("导出变价记录")
-    @PreAuthorize("hasAuthority('goods:record:export')")
-    @GetMapping("/export")
-    public Object export(EptGoodsRecordVo param) {
-        List<EptGoodsRecordVo> list = iEptGoodsRecordService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptGoodsRecordVo.class, "变价记录", null);
-            String name = "/" + UUID.randomUUID() + "_变价记录.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
-            out.write(bytes);
-            out.close();
-            return name;
-        } catch (IOException e) {
-            throw new CustomI18nException("data.output.error");
-        }
     }
 
     /**
@@ -77,32 +53,6 @@ public class EptGoodsRecordController {
             throw new CustomI18nException("data.queue.empty", recordId);
         }
         return obj;
-    }
-
-    /**
-     * 新增变价记录
-     */
-    @ApiOperation("新增变价记录")
-    @PreAuthorize("hasAuthority('goods:record:add')")
-    @PostMapping
-    public Object add(@RequestBody EptGoodsRecordVo vo) {
-        if (!iEptGoodsRecordService.addVo(vo, EptGoodsRecord.class)) {
-            throw new CustomI18nException();
-        }
-        return vo;
-    }
-
-    /**
-     * 修改变价记录
-     */
-    @ApiOperation("修改变价记录")
-    @PreAuthorize("hasAuthority('goods:record:edit')")
-    @PutMapping
-    public Object edit(@RequestBody EptGoodsRecordVo vo) {
-        if (!iEptGoodsRecordService.editVo(vo, EptGoodsRecord.class)) {
-            throw new CustomI18nException();
-        }
-        return vo;
     }
 
     /**

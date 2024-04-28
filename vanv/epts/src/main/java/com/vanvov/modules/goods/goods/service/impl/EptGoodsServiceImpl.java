@@ -291,30 +291,32 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             message = ("[NONE]".equals(message) ? "" : message) + MessageUtils.message(locale, "goods.input.price") + ":" + String.join("、", priceList);
         }
 
-        int count = 0;
         int integer = list.size();
-        List<EptGoods> objects = new ArrayList<>();
+        List<EptGoodsVo> objects = new ArrayList<>();
         LambdaUpdateWrapper<EptGoods> wrapper = new LambdaUpdateWrapper<>();
         for (EptGoods t : goodsList) {
-            wrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
+            // 原始数据
+            EptGoodsVo rawData = rawData(t.getGoodsId());
 
-            if (update(wrapper)) {
-                count++;
-                objects.add(t);
+            wrapper.eq(EptGoods::getGoodsId, t.getGoodsId())
+                    .set(EptGoods::getRetailPrice, t.getRetailPrice())
+                    .set(EptGoods::getMemberPrice, t.getMemberPrice())
+                    .set(EptGoods::getSalePrice, t.getSalePrice());
+            if (baseMapper.update(wrapper) > 0) {
+                objects.add(rawData);
             }
             wrapper.clear();
         }
-        // 下发数据
-        if (count > 0) {
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects.stream().map(EptGoods::getGoodsId).toArray(Object[]::new));
+        if (!objects.isEmpty()) {
             // 存储下发记录
-            EptGoodsVo[] tGoodsList = objects.stream().map(t -> CglibBeanCopierUtils.copyProperties(t, EptGoodsVo.class)).collect(Collectors.toList()).toArray(EptGoodsVo[]::new);
-            goodsRecord(sysUser, "SUNLUX", tGoodsList);
-            return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""), locale);
+            recordData(sysUser.getUserName(), sysUser.getNickName(), "SUNLUX", objects.toArray(EptGoodsVo[]::new));
+            // 下发数据
+            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new));
+            return MessageUtils.message(locale, "goods.batch.success", objects.size(), (integer - objects.size()), integer, message.replace("[NONE]", ""), locale);
         }
         // 全部更新失败
         if ("[NONE]".equals(message)) {
-            throw new CustomI18nException("goods.batch.success", count, integer, integer);
+            throw new CustomI18nException("goods.batch.success", 0, integer, integer);
         }
         // 其他错误
         throw new CustomI18nException("goods.batch.error", message);
@@ -429,14 +431,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
                 continue;
             }
-
+            // 原始数据
+            EptGoodsVo rawData = rawData(goods);
             if (!saveOrUpdate(goods)) {
                 failList.add(goods.getGoodsName());
                 continue;
             }
-
             if (id != null) {
-                goodsRecord(sysUser, "SUNLUX", CglibBeanCopierUtils.copyProperties(goods, EptGoodsVo.class));
+                recordData(sysUser.getUserName(), sysUser.getNickName(), "SUNLUX", rawData);
             }
 
             // 增添分类
@@ -595,6 +597,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         List<Long> failed = new ArrayList<>();
         List<Long> price = new ArrayList<>();
 
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+
         List<EptGoodsVo> success = new ArrayList<>();
         // 查询已经存在的数据
         Set<Long> hash = new HashSet<>(lambdaQuery().select(EptGoods::getGoodsId).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getGoodsId).collect(Collectors.toSet());
@@ -607,25 +611,27 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 price.add(t.getGoodsId());
                 continue;
             }
+            // 记录变价
+            LambdaQueryWrapper<EptSaasMap> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptSaasMap::getPlatform).eq(EptSaasMap::getUid, sysUser.getUserName());
+            EptSaasMap one = saasMapMapper.selectOne(wrapper);
+            String platform = one == null ? "UNKNOWN" : one.getPlatform();
+            // 原始数据
+            EptGoodsVo rawData = rawData(t.getGoodsId());
+
             LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
             updateWrapper.eq(EptGoods::getGoodsId, t.getGoodsId()).set(EptGoods::getRetailPrice, t.getRetailPrice()).set(EptGoods::getMemberPrice, t.getMemberPrice()).set(EptGoods::getSalePrice, t.getSalePrice());
-
             if (update(updateWrapper)) {
                 t.setDeptId(vo.getDeptId());
                 success.add(t);
+                recordData(sysUser.getUserName(), sysUser.getNickName(), platform, rawData);
             } else {
                 failed.add(t.getGoodsId());
             }
         }
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects);
-        // 记录变价
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        LambdaQueryWrapper<EptSaasMap> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptSaasMap::getPlatform).eq(EptSaasMap::getUid, sysUser.getUserName());
-        EptSaasMap one = saasMapMapper.selectOne(wrapper);
-        String platform = one == null ? "UNKNOWN" : one.getPlatform();
-        goodsRecord(sysUser, platform, success.toArray(EptGoodsVo[]::new));
+
 
         Locale locale = tokenService.getBrowseLocale();
         // 错误消息
@@ -863,10 +869,31 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public void goodsRecord(SysUser sysUser, String platform, EptGoodsVo... goods) {
-        if (goods == null || goods.length == 0) return;
+    public EptGoodsVo rawData(Long goodsId) {
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptGoods::getGoodsId, goodsId);
+        return rawData(getOne(wrapper));
+    }
+
+    @Override
+    public EptGoodsVo rawData(EptGoods goods) {
+        if (goods == null) return null;
+        return getGoods(goods);
+    }
+
+    /**
+     * 记录变价数据
+     *
+     * @param username 用户名
+     * @param nickName 昵称
+     * @param platform 来源标识
+     * @param rawList  原始数据
+     */
+    @Override
+    public void recordData(String username, String nickName, String platform, EptGoodsVo... rawList) {
+        if (rawList == null || rawList.length == 0) return;
         // 商品ID
-        List<Long> idList = Arrays.stream(goods).map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
+        List<Long> idList = Arrays.stream(rawList).map(EptGoodsVo::getGoodsId).collect(Collectors.toList());
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(idList.size() == 1, EptGoods::getGoodsId, idList.get(0)).in(idList.size() > 1, EptGoods::getGoodsId, idList);
         // 商品数据
@@ -881,21 +908,23 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         filter.getExcludes().add("updateBy");
         filter.getExcludes().add("updateTime");
 
-        Map<Long, String> tGoods = goodsList.stream().collect(Collectors.toMap(EptGoods::getGoodsId, t -> JSON.toJSONString(t, filter)));
+        Map<Long, String> tGoods = goodsList.stream().map(this::getGoods).filter(Objects::nonNull).collect(Collectors.toMap(EptGoodsVo::getGoodsId, t -> JSON.toJSONString(t, filter)));
 
-        // 数据转换
-        List<EptGoodsRecord> records = Arrays.stream(goods).map(t -> {
-            String rawData = tGoods.get(t.getGoodsId());
-            String postData = JSON.toJSONString(t, filter);
+        // 数据转换记录
+        List<EptGoodsRecord> records = Arrays.stream(rawList).map(t -> {
+            // 原始数据
+            String rawData = JSON.toJSONString(t, filter);
+            // 提交数据
+            String postData = tGoods.get(t.getGoodsId());
 
             EptGoodsRecord record = new EptGoodsRecord();
             record.setGoodsName(t.getGoodsName());
             record.setPlatform(platform);
-            record.setRawData(rawData == null ? "" : rawData);
-            record.setPostData(postData);
+            record.setRawData(postData == null ? "" : postData);
+            record.setPostData(rawData);
             record.setDeptId(t.getDeptId());
-            record.setUsername(sysUser.getUserName());
-            record.setCreateBy(sysUser.getNickName());
+            record.setUsername(username);
+            record.setCreateBy(nickName);
             record.setCreateTime(new Date());
             return record;
         }).distinct().collect(Collectors.toList());

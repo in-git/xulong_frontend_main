@@ -1,10 +1,16 @@
 package com.vanvov.modules.device.controller;
 
+import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
@@ -15,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.io.FileOutputStream;
@@ -35,6 +42,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/media/device")
 public class EptMediaDeviceController {
+    private final TokenService tokenService;
     private final IEptMediaDeviceService iEptMediaDeviceService;
 
     /**
@@ -122,4 +130,53 @@ public class EptMediaDeviceController {
         }
         return "SUCCESS";
     }
+
+    /**
+     * 检测价签code是否重复
+     *
+     * @param vo 价签数据
+     */
+    @PostMapping("/exist")
+    public Object exist(@RequestBody EptMediaDeviceVo vo) {
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptMediaDevice::getMediaId).eq(EptMediaDevice::getMediaId, vo.getMediaId()).ne(vo.getMediaId() != null, EptMediaDevice::getMediaId, vo.getMediaId());
+        return !iEptMediaDeviceService.list(wrapper).isEmpty();
+    }
+
+    /**
+     * 根据价签编码获取价签管理详细信息
+     *
+     * @param tagCode 价签编码
+     */
+    @SuccessHandle
+    @ApiOperation("价签详细")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
+    @GetMapping("/getTagInfoByCode")
+    public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "tag.code.empty") String tagCode) {
+        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptMediaDevice::getMediaId).eq(EptMediaDevice::getDeptId, deptId);
+        EptMediaDevice device = iEptMediaDeviceService.getOne(wrapper);
+        if (device == null) {
+            throw new CustomI18nException("data.queue.empty", tagCode);
+        }
+        EptMediaDeviceVo obj = CglibBeanCopierUtils.copyProperties(device, EptMediaDeviceVo.class);
+
+        String photo = obj.getUri();
+        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
+            obj.setUri(null);
+        } else {
+            obj.setUri(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
+        }
+        return obj;
+    }
+
+    @ApiOperation("预览")
+    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
+    @SuccessHandle
+    @PostMapping("preview")
+    public Object preview(@RequestBody JSONObject jo) {
+        return iEptMediaDeviceService.preview(jo);
+    }
+
 }

@@ -79,13 +79,28 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     List<SimilarResult<String>> similarResource(Long deptId);
 
     /**
+     * 原始数据
+     *
+     * @param goodsId 商品ID
+     */
+    EptGoodsVo rawData(Long goodsId);
+
+    /**
+     * 原始数据
+     *
+     * @param goods 商品数据
+     */
+    EptGoodsVo rawData(EptGoods goods);
+
+    /**
      * 记录变价数据
      *
-     * @param sysUser  操作用户
+     * @param username 用户名
+     * @param nickName 昵称
      * @param platform 来源标识
-     * @param goods    商品数据
+     * @param rawList  原始数据
      */
-    void goodsRecord(SysUser sysUser, String platform, EptGoodsVo... goods);
+    void recordData(String username, String nickName, String platform, EptGoodsVo... rawList);
 
     /**
      * 清空素材

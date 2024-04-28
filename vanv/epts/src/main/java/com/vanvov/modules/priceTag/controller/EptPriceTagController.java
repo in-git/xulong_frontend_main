@@ -2,6 +2,7 @@ package com.vanvov.modules.priceTag.controller;
 
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
@@ -252,7 +253,9 @@ public class EptPriceTagController {
      */
     @PostMapping("/exist")
     public Object exist(@RequestBody EptPriceTag tag) {
-        return iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tag.getTagCode()).ne(tag.getTagId() != null, EptPriceTag::getTagId, tag.getTagId()).count() > 0;
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTagCode).eq(EptPriceTag::getTagCode, tag.getTagCode()).ne(tag.getTagId() != null, EptPriceTag::getTagId, tag.getTagId());
+        return !iEptPriceTagService.list(wrapper).isEmpty();
     }
 
     /**

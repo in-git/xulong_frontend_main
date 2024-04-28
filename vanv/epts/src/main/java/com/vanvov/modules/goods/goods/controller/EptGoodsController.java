@@ -231,7 +231,11 @@ public class EptGoodsController {
     @PreAuthorize("hasAuthority('goods:goods:edit')")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsVo vo) {
-        iEptGoodsService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getGoodsId());
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        iEptGoodsService.permission(loginUser, vo.getGoodsId());
+        // 原始数据
+        EptGoodsVo rawData = iEptGoodsService.rawData(vo.getGoodsId());
+
         if (!iEptGoodsService.editVo(vo, EptGoods.class)) {
             throw new CustomI18nException();
         }
@@ -246,11 +250,10 @@ public class EptGoodsController {
             List<EptGoodsExpand> expands = iEptGoodsService.mExpands(stream);
             iEptGoodsExpandService.saveBatch(expands);
         }
+        // 存储变更记录
+        iEptGoodsService.recordData(loginUser.getUsername(), loginUser.getUser().getNickName(), "SUNLUX", rawData);
         // 下发关联的价签
         iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, vo.getGoodsId());
-        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        // 存储变更记录
-        iEptGoodsService.goodsRecord(sysUser, "SUNLUX", vo);
         return vo;
     }
 
