@@ -10,6 +10,8 @@
         <result property="postData" column="post_data"/>
         <result property="deptId" column="dept_id"/>
         <result property="username" column="username"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptGoodsRecord_Column_List">

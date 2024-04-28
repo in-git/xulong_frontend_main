@@ -432,7 +432,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 continue;
             }
             // 原始数据
-            EptGoodsVo rawData = rawData(goods);
+            EptGoodsVo rawData = rawData(goods.getGoodsId());
             if (!saveOrUpdate(goods)) {
                 failList.add(goods.getGoodsName());
                 continue;
@@ -872,13 +872,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     public EptGoodsVo rawData(Long goodsId) {
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptGoods::getGoodsId, goodsId);
-        return rawData(getOne(wrapper));
-    }
-
-    @Override
-    public EptGoodsVo rawData(EptGoods goods) {
-        if (goods == null) return null;
-        return getGoods(goods);
+        return getGoods(getOne(wrapper));
     }
 
     /**

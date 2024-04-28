@@ -14,6 +14,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
+import java.util.Date;
 
 /**
  * @authoer: vanv
@@ -84,5 +85,15 @@ public class EptGoodsRecordVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "账号不能为空")
     @ExcelProperty("账号")
     private String username;
+
+    /**
+     * 创建者
+     */
+    private String createBy;
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
 
 }

@@ -86,13 +86,6 @@ public interface IEptGoodsService extends ICommonService<EptGoods, EptGoodsVo> {
     EptGoodsVo rawData(Long goodsId);
 
     /**
-     * 原始数据
-     *
-     * @param goods 商品数据
-     */
-    EptGoodsVo rawData(EptGoods goods);
-
-    /**
      * 记录变价数据
      *
      * @param username 用户名
