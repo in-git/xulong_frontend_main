@@ -23,7 +23,6 @@
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="edit(record.sizeId)">
             <IconEdit />
-
             <template #content>
               <a-menu>
                 <a-menu-item @click="del(record.sizeId)">
@@ -37,18 +36,31 @@
           </a-dropdown-button>
         </div>
       </template>
+
+      <template #status="{ record }">
+        {{
+          getOptionLabel({
+            options: lightQueueStatus,
+            value: record.status,
+            moduleName: "闪灯记录"
+          })?.label
+        }}
+      </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
+import translate from "@/hook/useTranslate";
+import { formatColumns, getOptionLabel } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
+import { lightQueueStatus } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
+const t = translate("闪灯记录");
 onMounted(async () => {
   await list();
 });
