@@ -1,11 +1,87 @@
 <template>
-  <div class="product">商品</div>
+  <div class="product">
+    <a-card title="商品列表" class="head">
+      <template #extra>
+        <a-input-search
+          v-model="query.goodsName"
+          allow-clear
+          @search="getList"
+          @keydown.enter="getList"
+        />
+      </template>
+      <div class="flex justify-between">
+        <a-pagination
+          :current="query.pageNum"
+          :total="query.total!"
+          size="mini"
+          @change="onPageChange"
+        />
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
+      </div>
+    </a-card>
+
+    <a-table
+      v-model:selected-keys="productId"
+      class="mt-8"
+      :loading="loading"
+      :data="productList"
+      :columns="columns"
+      row-key="goodsId"
+      :row-selection="{
+        type: 'radio'
+      }"
+      @cell-click="selectItem"
+    ></a-table>
+  </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { listGoods } from "@/api/service/goods/goods";
+import { Goods } from "@/api/service/goods/types";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { onMounted, ref } from "vue";
+import columns from "../data/columns";
+import { productId } from "../data/data";
+
+const productList = ref<Goods[]>();
+
+const loading = ref(false);
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  goodsName: ""
+});
+const getList = async () => {
+  try {
+    loading.value = true;
+    const data = await listGoods(query.value);
+    productList.value = data.rows;
+    query.value.total = data.total;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
+};
+
+onMounted(() => {
+  getList();
+});
+const selectItem = (item: any) => {
+  console.log(item);
+
+  productId.value = [item.goodsId];
+};
+const onPageChange = (num: number) => {
+  query.value.pageNum = num;
+  getList();
+};
+</script>
 
 <style lang="scss" scoped>
 .product {
-  width: 300px;
+  width: 400px;
 }
 </style>

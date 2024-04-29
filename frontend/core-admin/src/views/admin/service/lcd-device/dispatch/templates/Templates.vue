@@ -9,37 +9,49 @@
           @keydown.enter="getList"
         />
       </template>
-      <a-pagination :current="query.pageNum" :total="query.total!" @change="onPageChange" />
+      <div class="flex justify-between">
+        <a-pagination
+          :current="query.pageNum"
+          :total="query.total!"
+          size="mini"
+          @change="onPageChange"
+        />
+        <a-button @click="getList">
+          <IconRefresh />
+        </a-button>
+      </div>
     </a-card>
 
-    <a-row :gutter="8">
-      <a-col
-        v-for="item in templateList"
-        :key="item.templateId"
-        :xs="{ span: 12 }"
-        :lg="{ span: 12 }"
-        :sm="{ span: 24 }"
-        @click="selectItem(item)"
-      >
-        <a-card
-          hoverable
-          class="image-card"
-          :body-style="{ padding: '0 8px' }"
-          :class="{ active: currentTemplate?.templateId === item.templateId }"
+    <a-spin :loading="loading">
+      <a-row :gutter="8">
+        <a-col
+          v-for="item in templateList"
+          :key="item.templateId"
+          :xs="{ span: 12 }"
+          :lg="{ span: 12 }"
+          :sm="{ span: 24 }"
+          @click="selectItem(item)"
         >
-          <template #cover>
-            <div class="text-center image">
-              <a-image alt="dessert" height="100px" :src="item.imgSrc" />
-            </div>
-          </template>
-          <a-card-meta :title="item.templateName">
-            <template #description>
-              <div>{{ item.resolutionDesc || "-" }}</div>
+          <a-card
+            hoverable
+            class="image-card"
+            :body-style="{ padding: '0 8px' }"
+            :class="{ active: currentTemplate?.templateId === item.templateId }"
+          >
+            <template #cover>
+              <div class="text-center image">
+                <a-image alt="dessert" height="100px" :src="item.imgSrc" />
+              </div>
             </template>
-          </a-card-meta>
-        </a-card>
-      </a-col>
-    </a-row>
+            <a-card-meta :title="item.templateName">
+              <template #description>
+                <div>{{ item.resolutionDesc || "-" }}</div>
+              </template>
+            </a-card-meta>
+          </a-card>
+        </a-col>
+      </a-row>
+    </a-spin>
   </div>
 </template>
 
@@ -52,6 +64,7 @@ import { currentTemplate } from "../data/data";
 
 const templateList = ref<ITemplate[]>();
 
+const loading = ref(false);
 const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
@@ -59,9 +72,15 @@ const query = ref<IQueryParams>({
   templateName: ""
 });
 const getList = async () => {
-  const data = await listTemplate(query.value);
-  templateList.value = data.rows;
-  query.value.total = data.total;
+  try {
+    loading.value = true;
+    const data = await listTemplate(query.value);
+    templateList.value = data.rows;
+    query.value.total = data.total;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
 };
 
 onMounted(() => {

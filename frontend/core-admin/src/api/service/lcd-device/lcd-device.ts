@@ -36,9 +36,27 @@ export function getMediaById(id: string) {
     method: "get"
   });
 }
+
 export function deleteMedia(ids: string[]) {
   return http.request({
     url: `/media/device/${ids.join(",")}`,
     method: "delete"
+  });
+}
+
+interface GoodsList {
+  label: string;
+  value: string;
+}
+interface PreviewMediaConfig {
+  templateId: string;
+  goodsList: GoodsList[];
+}
+
+export function previewMedia(data: PreviewMediaConfig) {
+  return http.request({
+    url: `/media/device/preview`,
+    method: "post",
+    data
   });
 }
