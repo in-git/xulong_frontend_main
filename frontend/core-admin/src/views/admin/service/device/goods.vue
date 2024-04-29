@@ -22,16 +22,14 @@
           current: query.pageNum,
           total: query.total
         }"
+        :row-selection="{ type: 'radio' }"
         @page-change="pageChange"
         @cell-click="cellClick"
       >
-        <template #optional="{ record }">
+        <template #optional>
           <div class="flex gc-4 justify-center">
             <a-link @click="editGoods()">
               <icon-edit />
-            </a-link>
-            <a-link :status="status(record.goodsId)" @click="selectGoods(record)">
-              <icon-check />
             </a-link>
           </div>
         </template>

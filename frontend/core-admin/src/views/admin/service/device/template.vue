@@ -9,15 +9,13 @@
       </template>
       <template #extra>
         <div class="flex gc-4">
-          <a-button-group>
-            <a-button @click="prePage">
-              <icon-left />
-            </a-button>
-            <a-tag> {{ query.pageNum }}/{{ Math.ceil(query.total / query.pageSize) }} </a-tag>
-            <a-button type="primary" @click="nextPage">
-              <icon-right />
-            </a-button>
-          </a-button-group>
+          <a-pagination
+            simple
+            :current="query.pageNum"
+            :total="query.total"
+            :page-size="query.pageSize"
+            @change="pageChange"
+          ></a-pagination>
         </div>
       </template>
       <a-input-search
@@ -28,28 +26,32 @@
         @search="getList"
       ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
-        <ul v-if="templateList.length" class="grid-list">
-          <li
+        <a-row>
+          <a-col
             v-for="(item, key) in templateList"
             :key="key"
+            :sm="{ span: 24 }"
+            :lg="{ span: 12 }"
+            :md="{ span: 12 }"
             class="cursor-pointer p-4"
-            :class="{ active: form.templateId === item.templateId }"
             @click="selectItem(item)"
           >
-            <a-image
-              :src="item.imgSrc"
-              width="100%"
-              height="100px"
-              :preview="false"
-              :description="item.templateName"
-            >
-            </a-image>
-          </li>
-        </ul>
-        <div v-else class="w-100 flex flex-s empty">
-          <a-empty />
-        </div>
+            <a-card :class="{ active: form.templateId === item.templateId }">
+              <a-image
+                :src="item.imgSrc"
+                width="100%"
+                height="100px"
+                :preview="false"
+                :description="item.templateName"
+              >
+              </a-image>
+            </a-card>
+          </a-col>
+        </a-row>
       </a-spin>
+      <ul v-if="templateList.length === 0" class="grid-list">
+        <a-empty />
+      </ul>
     </a-card>
   </div>
 </template>
@@ -81,33 +83,25 @@ const query = ref<Required<IQueryParams>>({
   scope: ""
 });
 const getList = async () => {
-  loading.value = true;
+  try {
+    loading.value = true;
 
-  query.value.resolutionId = form.value.resolutionId || "";
-  const { total, rows } = await listTemplate(query.value);
-  templateList.value = rows.map((item) => {
-    item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
-    return item;
-  });
-  query.value.total = total;
-  loading.value = false;
-};
-
-const prePage = () => {
-  if (query.value.pageNum >= 2) {
-    query.value.pageNum -= 1;
-    templateList.value = [];
-    getList();
+    query.value.resolutionId = form.value.resolutionId || "";
+    const { total, rows } = await listTemplate(query.value);
+    templateList.value = rows.map((item) => {
+      item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
+      return item;
+    });
+    query.value.total = total;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
   }
 };
 
-const nextPage = () => {
-  const pages = Math.ceil(query.value.total / query.value.pageSize);
-  if (query.value.pageNum < pages) {
-    templateList.value = [];
-    query.value.pageNum += 1;
-    getList();
-  }
+const pageChange = (num: number) => {
+  query.value.pageNum = num;
+  getList();
 };
 
 const selectItem = async (item: ITemplate) => {
@@ -144,42 +138,10 @@ watch(showDispatch, () => {
 </script>
 
 <style lang="scss" scoped>
-.template-list {
-  .card-header {
-    position: sticky;
-    top: 0;
-  }
-  .empty {
-    height: calc(100vh - 230px);
-  }
-  .grid-list {
-    height: calc(100vh - 230px);
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 0.5fr));
-    grid-template-rows: repeat(auto-fit, 100px);
-    column-gap: 10px;
-    row-gap: 20px;
-  }
-  @media screen and (max-width: 1610px) {
-    /* 样式代码 */
-    .grid-list {
-      grid-template-columns: 1fr;
-    }
-  }
-  li.active,
-  li:hover {
-    border: 2px dashed rgb(var(--primary-6));
-    ::v-deep(.arco-image) {
-      filter: opacity(1) !important;
-    }
-  }
-  li {
-    height: fit-content;
-    border: 2px solid transparent;
-    // ::v-deep(.arco-image) {
-    //   filter: grayscale(100%) !important;
-    // }
+.active {
+  border: 1px solid rgb(var(--primary-6));
+  ::v-deep(.arco-image) {
+    filter: opacity(1) !important;
   }
 }
 </style>

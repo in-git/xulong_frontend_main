@@ -1,5 +1,5 @@
 <template>
-  <div v-if="mode" class="table-container">
+  <div class="table-container">
     <a-card :bordered="false">
       <div class="flex justify-between">
         <div class="flex gc-4">
@@ -302,24 +302,9 @@
         </a-form></a-card
       >
     </a-modal>
-    <a-modal
-      v-model:visible="showDispatch"
-      :title="t['操作']"
-      fullscreen
-      :footer="false"
-      body-class="p-0 modal-class"
-      :style="{
-        width: '94%',
-        height: '94%',
-        left: '3%',
-        top: '3%'
-      }"
-    >
+    <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false">
       <Dispatch />
     </a-modal>
-  </div>
-  <div v-else>
-    <Device v-model:mode="mode" />
   </div>
 
   <a-modal
@@ -365,7 +350,6 @@ import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
-import Device from "../device/device.vue";
 import Dispatch from "../device/dispatch.vue";
 import { goodsList, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
@@ -426,8 +410,6 @@ const onError = (item: Tag) => {
   item.imgSrc = importAssets("image/error.png");
 };
 const loading = ref(false);
-
-const mode = ref(true);
 
 const ratioList = ref<Array<SelectOption>>([]);
 

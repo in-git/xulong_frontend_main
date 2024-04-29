@@ -70,8 +70,8 @@ const getResult = (result: any) => {
 };
 const list: Types[] = [
   {
-    title: "批量录入LCD",
-    desc: "录入一批LCD到系统",
+    title: "批量绑定LCD",
+    desc: "同时绑定一批(商品,模板,标签),且更新标签",
     type: 0,
     async download() {
       await fileTemplate("/media/device/xlsx");
@@ -84,7 +84,7 @@ const list: Types[] = [
       resultModel.value = true;
       batchAddTagResult.value = data.data;
     },
-    auth: getAuth()
+    auth: true
   },
   {
     title: "标签批量新增",
