@@ -15,18 +15,22 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record.sizeId)">
-            <IconEdit />
+          <a-dropdown-button trigger="click" size="mini" @click="edit(record.mediaId)">
+            编辑
 
             <template #content>
-              <a-menu>
-                <a-menu-item @click="del(record.sizeId)">
-                  <template #icon>
-                    <IconDelete />
-                  </template>
-                  删除
-                </a-menu-item>
-              </a-menu>
+              <a-doption @click="dispatch(record.mediaId)">
+                <template #icon>
+                  <IconSend />
+                </template>
+                下发
+              </a-doption>
+              <a-doption @click="del(record.mediaId)">
+                <template #icon>
+                  <IconDelete />
+                </template>
+                删除
+              </a-doption>
             </template>
           </a-dropdown-button>
         </div>
@@ -39,9 +43,9 @@
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
-import { del, edit, list } from "../data/curd";
+import { del, dispatch, edit, list } from "../data/curd";
 import { keys, table } from "../data/table";
-import TableHead from "./table-head/TableHead.vue";
+import TableHead from "./TableHead.vue";
 
 onMounted(async () => {
   await list();

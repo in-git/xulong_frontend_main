@@ -1,13 +1,21 @@
-import { showForm, sizeResetForm } from "./form";
-import { keys, table } from "./table";
+import { deleteMedia, fetchMediaQueue, getMediaById } from "@/api/service/lcd-device/lcd-device";
+import { listResolution } from "@/api/service/resolution/resolution";
+import { resp } from "@/utils/form";
+import { dispatchModal, form, showForm, sizeResetForm } from "./form";
+import { keys, librarySizeOptions, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
+  const data = await fetchMediaQueue(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
   table.value.loading = false;
 };
 
 export const edit = async (id?: string) => {
   const targetId = id || keys.value[0];
+  const data = await getMediaById(targetId);
+  form.value = data.data;
   showForm.value = true;
 };
 export const create = async () => {
@@ -15,7 +23,27 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const ids = [id!] || keys.value;
+  await resp(deleteMedia, ids);
   await list();
   keys.value = [];
+};
+
+export const getTagSize = async () => {
+  if (!librarySizeOptions.value) {
+    const data = await listResolution({
+      pageSize: 20,
+      pageNum: 1
+    });
+    librarySizeOptions.value = data.rows.map((e) => {
+      return {
+        label: e.description,
+        value: e.resolutionId
+      };
+    });
+  }
+};
+export const dispatch = (id: string) => {
+  console.log(id);
+  dispatchModal.value = true;
 };

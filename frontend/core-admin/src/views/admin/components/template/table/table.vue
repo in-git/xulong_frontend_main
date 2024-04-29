@@ -47,7 +47,7 @@ import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
-import TableHead from "./table-head/TableHead.vue";
+import TableHead from "./TableHead.vue";
 
 const tc = translate("公共模块");
 onMounted(async () => {

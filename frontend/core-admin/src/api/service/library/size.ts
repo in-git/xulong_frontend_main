@@ -1,9 +1,8 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { LibrarySize } from "./types";
 
-// eslint-disable-next-line import/prefer-default-export
-export function librarySizeList(query: IQueryParams) {
+export function librarySizeList(query: IQueryParams): Promise<ITableResponse<LibrarySize>> {
   return http.request({
     url: `/library/size/list`,
     method: "get",

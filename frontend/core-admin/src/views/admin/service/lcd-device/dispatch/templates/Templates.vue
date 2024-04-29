@@ -1,0 +1,102 @@
+<template>
+  <div class="templates">
+    <a-card title="模板列表" class="head">
+      <template #extra>
+        <a-input-search
+          v-model="query.templateName"
+          allow-clear
+          @search="getList"
+          @keydown.enter="getList"
+        />
+      </template>
+      <a-pagination :current="query.pageNum" :total="query.total!" @change="onPageChange" />
+    </a-card>
+
+    <a-row :gutter="8">
+      <a-col
+        v-for="item in templateList"
+        :key="item.templateId"
+        :xs="{ span: 12 }"
+        :lg="{ span: 12 }"
+        :sm="{ span: 24 }"
+        @click="selectItem(item)"
+      >
+        <a-card
+          hoverable
+          class="image-card"
+          :body-style="{ padding: '0 8px' }"
+          :class="{ active: currentTemplate?.templateId === item.templateId }"
+        >
+          <template #cover>
+            <div class="text-center image">
+              <a-image alt="dessert" height="100px" :src="item.imgSrc" />
+            </div>
+          </template>
+          <a-card-meta :title="item.templateName">
+            <template #description>
+              <div>{{ item.resolutionDesc || "-" }}</div>
+            </template>
+          </a-card-meta>
+        </a-card>
+      </a-col>
+    </a-row>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { listTemplate } from "@/api/service/template/template";
+import { ITemplate } from "@/api/service/template/types";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { onMounted, ref } from "vue";
+import { currentTemplate } from "../data/data";
+
+const templateList = ref<ITemplate[]>();
+
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  templateName: ""
+});
+const getList = async () => {
+  const data = await listTemplate(query.value);
+  templateList.value = data.rows;
+  query.value.total = data.total;
+};
+
+onMounted(() => {
+  getList();
+});
+const selectItem = (item: ITemplate) => {
+  currentTemplate.value = item;
+};
+const onPageChange = (num: number) => {
+  query.value.pageNum = num;
+  getList();
+};
+</script>
+
+<style lang="scss" scoped>
+.templates {
+  width: 400px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 12px;
+}
+.image-card {
+  margin-bottom: 8px;
+  .image {
+    background-color: #f8f5f6;
+  }
+}
+
+.active {
+  border: 1px solid var(--primary);
+}
+</style>

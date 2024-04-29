@@ -1,6 +1,10 @@
 <template>
   <div class="template-container">
     <TableVue></TableVue>
+    <a-modal v-model:visible="dispatchModal" title="设备下发" fullscreen :footer="false">
+      <Dispatch></Dispatch>
+    </a-modal>
+
     <a-drawer
       v-model:visible="showForm"
       popup-container=".drawer"
@@ -15,7 +19,8 @@
 </template>
 
 <script setup lang="ts">
-import { showForm } from "./data/form";
+import { dispatchModal, showForm } from "./data/form";
+import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
 </script>

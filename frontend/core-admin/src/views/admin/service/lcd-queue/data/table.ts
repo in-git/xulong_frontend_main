@@ -1,8 +1,8 @@
-import type { SystemSize } from "@/api/service/size/types";
+import { LibrarySize } from "@/api/service/library/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const table = ref<TableConfig<SystemSize>>({
+export const table = ref<TableConfig<LibrarySize>>({
   rowKey: "",
   data: [],
   loading: false

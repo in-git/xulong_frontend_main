@@ -1,8 +1,8 @@
-import type { SystemSize } from "@/api/service/size/types";
+import { LibrarySize } from "@/api/service/library/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const table = ref<TableConfig<SystemSize>>({
+export const table = ref<TableConfig<LibrarySize>>({
   rowKey: "",
   data: [],
   loading: false
@@ -12,8 +12,11 @@ export const table = ref<TableConfig<SystemSize>>({
 export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
-  total: 0
+  total: 0,
+  mType: ["0", "1", "2", "3"],
+  keyword: ""
 });
 
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
+export const librarySizeOptions = ref();

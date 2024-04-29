@@ -1,8 +1,8 @@
-import type { SystemSize } from "@/api/service/size/types";
+import { LibrarySize } from "@/api/service/library/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const sizeTable = ref<TableConfig<SystemSize>>({
+export const sizeTable = ref<TableConfig<LibrarySize>>({
   // 这里根据实际情况修改
   // 作用：勾选的唯一标识
   rowKey: "",

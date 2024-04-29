@@ -1,29 +1,44 @@
 import http from "@/api/config/http";
 import { IQueryParams } from "@/interface/http/IAxios";
-
-export interface MediaQueue {
-  queueId: string;
-  mediaId: string;
-  resolutionId: string;
-  goodsId: string;
-  goodsName: string;
-  barCode: string;
-  retailPrice: null;
-  memberPrice: null;
-  salePrice: null;
-  sendTime: string;
-  doneTime: null;
-  retryTimes: null;
-  status: string;
-  triggerType: string;
-  deptId: string;
-  nlast: number;
-}
+import { useCloned } from "@vueuse/core";
+import { Media } from "./types";
 
 export function fetchMediaQueue(query: IQueryParams) {
+  const q = useCloned(query).cloned.value;
+  if (q.mType) {
+    q.mType = q.mType.join(",");
+  }
   return http.request({
-    url: `/media/queue/list`,
+    url: `/media/device/list`,
     method: "get",
-    params: query
+    params: q
+  });
+}
+export function createMedia(data: Media) {
+  return http.request({
+    url: `/media/device`,
+    method: "post",
+    data
+  });
+}
+
+export function updateMedia(data: Media) {
+  return http.request({
+    url: `/media/device`,
+    method: "put",
+    data
+  });
+}
+
+export function getMediaById(id: string) {
+  return http.request({
+    url: `/media/device/${id}`,
+    method: "get"
+  });
+}
+export function deleteMedia(ids: string[]) {
+  return http.request({
+    url: `/media/device/${ids.join(",")}`,
+    method: "delete"
   });
 }
