@@ -31,7 +31,7 @@ const cancel = () => {
   emit("close", false);
 };
 const asyncStore = async () => {
-  await resp(librarySync, (from.value, to.value));
+  await resp(librarySync, from.value, to.value);
   emit("close");
 };
 onMounted(() => {

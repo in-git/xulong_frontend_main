@@ -50,3 +50,4 @@ rebel.xml
 
 
 *.zip
+!/frontend/core-admin/.env.development
