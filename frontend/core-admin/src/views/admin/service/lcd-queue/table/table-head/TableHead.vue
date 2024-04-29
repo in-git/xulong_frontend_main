@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> LCD设备 </template>
+      <template #title> 下发记录 </template>
 
       <!-- <a-form
         :model="{}"

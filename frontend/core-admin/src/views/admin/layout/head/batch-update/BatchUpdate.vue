@@ -70,6 +70,23 @@ const getResult = (result: any) => {
 };
 const list: Types[] = [
   {
+    title: "批量录入LCD",
+    desc: "录入一批LCD到系统",
+    type: 0,
+    async download() {
+      await fileTemplate("/media/device/xlsx");
+      Message.success("success");
+    },
+    url: "/priceTag/priceTag/xlsx",
+    async upload() {
+      const file = await useUploadFile(".xls,.xlsx");
+      const { data } = await updateFile(file, "/media/device/xlsx", "0");
+      resultModel.value = true;
+      batchAddTagResult.value = data.data;
+    },
+    auth: getAuth()
+  },
+  {
     title: "标签批量新增",
     desc: "录入一批标签到系统",
     type: 0,

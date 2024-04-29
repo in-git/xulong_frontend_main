@@ -12,38 +12,61 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="value1" label="Value 1">
-              <a-input v-model="query.keyword" placeholder="" />
+            <a-form-item label="输入关键字">
+              <a-input v-model="query.keyword" placeholder="设备ID,位置" @keydown.enter="list" />
             </a-form-item>
           </a-col>
 
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button>刷新</a-button>
-              <a-button type="primary">查询</a-button>
+              <a-button type="primary" @click="list">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
       </a-form>
 
-      <div>
+      <div class="flex justify-between">
         <div class="flex gc-12">
           <a-button type="primary" @click="create">
-            新建
+            {{ tc["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">刷新</a-button>
+          <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
+
+        <a-button @click="translateModal = true"> 分配</a-button>
       </div>
     </a-card>
+
+    <a-modal v-model:visible="translateModal" title="转移入库">
+      <StorageTranslate v-bind="translateProps" />
+    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
+import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
+import { ref } from "vue";
 import { create, list } from "../data/curd";
 import { query } from "../data/table";
+/* 转移，入库 */
+const translateProps = {
+  upload: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  },
+  download: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  }
+};
+
+const tc = translate("公共模块");
+
+const translateModal = ref(false);
 </script>
 
 <style lang="scss" scoped>

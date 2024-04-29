@@ -13,7 +13,7 @@ export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  orderByColumn: "queue_id",
+  orderByColumn: "media_id",
   isAsc: "desc"
 });
 

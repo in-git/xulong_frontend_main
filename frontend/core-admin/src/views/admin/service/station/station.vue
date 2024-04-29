@@ -40,8 +40,8 @@
     >
       <StationForm />
     </a-modal>
-    <a-modal v-model:visible="showAllocatedModal" width="800px" title="分配中心">
-      <Allocate />
+    <a-modal v-model:visible="showAllocatedModal" title="转移入库">
+      <StorageTranslate v-bind="translateProps" />
     </a-modal>
   </div>
 </template>
@@ -52,9 +52,9 @@ import { NewStation } from "@/api/service/station/types";
 import { scopeOptions } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
+import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import Allocate from "./allocate/Allocate.vue";
 import { getStationList, showStation, stationQuery } from "./data";
 import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";
@@ -68,6 +68,17 @@ const showAllocatedModal = ref(false);
 
 const allocate = () => {
   showAllocatedModal.value = true;
+};
+/* 转移，入库 */
+const translateProps = {
+  upload: {
+    migration: "/station/station/shift/xlsx",
+    storage: "/station/station/warehouse/xlsx"
+  },
+  download: {
+    migration: "/station/station/shift/xlsx",
+    storage: "/station/station/warehouse/xlsx"
+  }
 };
 
 const openModal = () => {
