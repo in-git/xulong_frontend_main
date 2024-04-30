@@ -1,13 +1,14 @@
 package com.vanvov.modules.device.controller;
 
+import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
+import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
@@ -18,6 +19,8 @@ import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
+import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +43,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -269,18 +273,22 @@ public class EptMediaDeviceController {
     }
 
     /**
-     * LCD入库/转移
+     * 转移
      */
     @SuccessHandle
-    @PostMapping("{type}/xlsx")
-    public Object xlsx(HttpServletRequest request, @NotNull MultipartFile file, @PathVariable("type") String type) throws IOException {
-        LoginUser loginUser = tokenService.getLoginUser(request);
-        if ("shift".equals(type)) {
-            return iEptMediaDeviceService.shift(file.getBytes(), loginUser);
-        } else if ("warehouse".equals(type)) {
-            return iEptMediaDeviceService.warehouse(file.getBytes(), loginUser);
-        }
-        return new CustomI18nException();
+    @PostMapping("shift/xlsx")
+    public Object shift(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
+        return iEptMediaDeviceService.shift(file.getBytes(), tokenService.getLoginUser(request));
+    }
+
+    /**
+     * 入库
+     */
+    @PreAuthorize("hasRole('admin')")
+    @SuccessHandle
+    @PostMapping("warehouse/xlsx")
+    public Object warehouse(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
+        return iEptMediaDeviceService.warehouse(file.getBytes(), tokenService.getLoginUser(request));
     }
 
     /**
@@ -352,5 +360,45 @@ public class EptMediaDeviceController {
     @PostMapping("recover")
     public Object recover(@RequestBody String[] list) {
         return iEptMediaDeviceService.recover(list);
+    }
+
+    /**
+     * 迁移LCD
+     */
+    @Deprecated
+    @SuccessHandle
+    @PreAuthorize("hasRole('admin')")
+    @GetMapping("move")
+    public Object move() {
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.last("where resolution_id in(select resolution_id from ept_resolution where code = '101')");
+        IEptPriceTagService priceTagService = SpringUtils.getBean(IEptPriceTagService.class);
+        List<EptPriceTag> priceTags = priceTagService.list(wrapper);
+        if (priceTags == null || priceTags.isEmpty()) return 0;
+
+        List<EptMediaDevice> devices = priceTags.stream().map(t -> {
+            EptMediaDevice device = new EptMediaDevice();
+            device.setMediaId(t.getTagCode());
+            device.setMac(t.getMac());
+            device.setStatus(t.getStatus());
+            device.setLocation(t.getLocation());
+            device.setUri(t.getImgSrc());
+            device.setRef(t.getRef() == null ? new JSONArray() : t.getRef());
+            device.setLastOnlineTime(t.getLastOnlineTime());
+            device.setLastUpdateTime(t.getLastUpdateTime());
+            device.setTemplateId(t.getTemplateId());
+            device.setResolutionId(t.getResolutionId());
+            device.setDeptId(t.getDeptId());
+            device.setNLast((long) t.getNLast());
+            device.setCreateBy(t.getCreateBy());
+            device.setCreateTime(t.getCreateTime());
+            return device;
+        }).collect(Collectors.toList());
+
+        if (iEptMediaDeviceService.saveBatch(devices)) {
+            priceTagService.removeBatchByIds(priceTags);
+            return devices.size();
+        }
+        return 0;
     }
 }

@@ -5,7 +5,6 @@ import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
-import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -336,18 +335,22 @@ public class EptPriceTagController {
     }
 
     /**
-     * 价签入库/转移
+     * 转移
      */
     @SuccessHandle
-    @PostMapping("{type}/xlsx")
-    public Object xlsx(HttpServletRequest request, @NotNull MultipartFile file, @PathVariable("type") String type) throws IOException {
-        LoginUser loginUser = tokenService.getLoginUser(request);
-        if ("shift".equals(type)) {
-            return iEptPriceTagService.shift(file.getBytes(), loginUser);
-        } else if ("warehouse".equals(type)) {
-            return iEptPriceTagService.warehouse(file.getBytes(), loginUser);
-        }
-        return new CustomI18nException();
+    @PostMapping("shift/xlsx")
+    public Object shift(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
+        return iEptPriceTagService.shift(file.getBytes(), tokenService.getLoginUser(request));
+    }
+
+    /**
+     * 入库
+     */
+    @PreAuthorize("hasRole('admin')")
+    @SuccessHandle
+    @PostMapping("warehouse/xlsx")
+    public Object warehouse(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
+        return iEptPriceTagService.warehouse(file.getBytes(), tokenService.getLoginUser(request));
     }
 
     /**

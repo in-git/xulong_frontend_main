@@ -1,10 +1,8 @@
 package com.vanvov.modules.device.domain;
 
 import com.alibaba.fastjson2.JSONArray;
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -56,6 +54,7 @@ public class EptMediaDevice implements Serializable {
     /**
      * 多商品绑定
      */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray ref;
 
     /**
