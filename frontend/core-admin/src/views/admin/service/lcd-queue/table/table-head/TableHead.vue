@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 下发记录 </template>
+      <template #title> {{ t["下发记录"] }} </template>
 
       <!-- <a-form
         :model="{}"
@@ -34,7 +34,7 @@
               <IconPlus />
             </template>
           </a-button> -->
-          <a-button @click="list">刷新</a-button>
+          <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -42,7 +42,11 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { list } from "../../data/curd";
+
+const tc = translate("公共模块");
+const t = translate("下发记录");
 </script>
 
 <style lang="scss" scoped>

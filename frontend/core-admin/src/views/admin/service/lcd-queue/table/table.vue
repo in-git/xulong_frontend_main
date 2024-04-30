@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '下发记录')"
       :pagination="{
         total: query.total,
         pageSize: query.pageSize,
@@ -20,33 +20,25 @@
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
-      <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record.sizeId)">
-            <IconEdit />
-
-            <template #content>
-              <a-menu>
-                <a-menu-item @click="del(record.sizeId)">
-                  <template #icon>
-                    <IconDelete />
-                  </template>
-                  删除
-                </a-menu-item>
-              </a-menu>
-            </template>
-          </a-dropdown-button>
-        </div>
+      <template #status="{ record }">
+        {{
+          getOptionLabel({
+            options: lightQueueStatus,
+            value: record.status,
+            moduleName: "下发记录"
+          })
+        }}
       </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
+import { formatColumns, getOptionLabel } from "@/utils/form";
 import { onMounted } from "vue";
+import { lightQueueStatus } from "../../light-queue/data/options";
 import columns from "../data/column";
-import { del, edit, list } from "../data/curd";
+import { list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 

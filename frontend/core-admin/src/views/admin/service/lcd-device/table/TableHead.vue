@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> LCD设备 </template>
+      <template #title> {{ t["LCD设备"] }} </template>
 
       <a-form
         :model="{}"
@@ -12,8 +12,12 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="输入关键字">
-              <a-input v-model="query.keyword" placeholder="设备ID,位置" @keydown.enter="list" />
+            <a-form-item :label="t['输入关键字']">
+              <a-input
+                v-model="query.keyword"
+                :placeholder="t['设备ID,区域']"
+                @keydown.enter="list"
+              />
             </a-form-item>
           </a-col>
 
@@ -27,20 +31,23 @@
 
       <div class="flex justify-between">
         <div class="flex gc-12">
-          <a-button type="primary" @click="create">
-            {{ tc["新建"] }}
-            <template #icon>
-              <IconPlus />
-            </template>
-          </a-button>
+          <div v-auth>
+            <a-button type="primary" @click="create">
+              {{ tc["新建"] }}
+              <template #icon>
+                <IconPlus />
+              </template>
+            </a-button>
+          </div>
+
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
 
-        <a-button @click="translateModal = true"> 分配</a-button>
+        <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
       </div>
     </a-card>
 
-    <a-modal v-model:visible="translateModal" title="转移入库">
+    <a-modal v-model:visible="translateModal" :title="t['转移入库']">
       <StorageTranslate v-bind="translateProps" />
     </a-modal>
   </div>
@@ -65,6 +72,7 @@ const translateProps = {
 };
 
 const tc = translate("公共模块");
+const t = translate("LCD设备");
 
 const translateModal = ref(false);
 </script>

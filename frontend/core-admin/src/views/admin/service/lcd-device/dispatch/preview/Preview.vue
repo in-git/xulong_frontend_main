@@ -36,13 +36,13 @@ const bound = () => {
   });
 };
 const preview = async () => {
-  if (!currentTemplate.value || !productId.value) return;
+  if (!currentTemplate.value) return;
   const data = await previewMedia({
     templateId: currentTemplate.value.templateId!,
     goodsList: [
       {
         label: "a",
-        value: productId.value[0]
+        value: productId.value ? productId.value[0] : ""
       }
     ]
   });

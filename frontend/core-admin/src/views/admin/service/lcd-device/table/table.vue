@@ -22,27 +22,20 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button trigger="click" size="mini" @click="edit(record.mediaId)">
-            编辑
-
+          <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
+            下发
             <template #content>
-              <a-doption @click="dispatch(record)">
+              <a-doption @click="edit(record.mediaId)">
                 <template #icon>
                   <IconSend />
                 </template>
-                下发
+                编辑
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
                   <IconClose />
                 </template>
                 解绑
-              </a-doption>
-              <a-doption @click="del(record.mediaId)">
-                <template #icon>
-                  <IconDelete />
-                </template>
-                删除
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -56,7 +49,7 @@
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
-import { del, dispatch, edit, list, unbound } from "../data/curd";
+import { dispatch, edit, list, unbound } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
 
