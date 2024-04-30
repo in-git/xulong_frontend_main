@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 
 /**
  * @author vanv
@@ -144,11 +143,4 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      * @param list   当前价签列表
      */
     List<EptPriceTagVo> refResultMap(Long deptId, List<EptPriceTagVo> list);
-
-    /**
-     * @param id    价签编号
-     * @param nLast 数据版本标识
-     * @param data  数据
-     */
-    void lcdUpdate(String id, Integer nLast, JSONObject data, Consumer<Integer> func);
 }

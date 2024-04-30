@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * @author vanv
@@ -104,4 +105,11 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param list   当前价签列表
      */
     List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list);
+
+    /**
+     * @param id    价签编号
+     * @param nLast 数据版本标识
+     * @param data  数据
+     */
+    void lcdUpdate(String id, Long nLast, JSONObject data, Consumer<Long> func);
 }

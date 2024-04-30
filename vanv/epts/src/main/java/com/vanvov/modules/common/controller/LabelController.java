@@ -3,7 +3,7 @@ package com.vanvov.modules.common.controller;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.utils.AddressUtils;
-import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +26,7 @@ import javax.servlet.http.HttpServletResponse;
 @RestController
 @RequestMapping("/v2/sunlux/esl")
 public class LabelController {
-    private final IEptPriceTagService iEptPriceTagService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
 
     /**
      * MQTT注册
@@ -65,7 +65,7 @@ public class LabelController {
      */
     @SneakyThrows
     @GetMapping(value = "item/fetch")
-    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam(name = "version", required = false) String version, @RequestParam(name = "protocol", required = false) String proto, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) {
+    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam(name = "version", required = false) String version, @RequestParam(name = "protocol", required = false) String proto, @RequestParam("nlast") Long nlast, Long ts, @RequestParam("sign") String sign) {
         JSONObject object = new JSONObject();
         object.put("State", "Done");
         object.put("Message", "GET SUCCESS");
@@ -79,7 +79,7 @@ public class LabelController {
         data.put("ItemName", "RGB LCD");
         data.put("Nlast", nlast);
 
-        iEptPriceTagService.lcdUpdate(id, nlast, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
+        iEptMediaDeviceService.lcdUpdate(id, nlast, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
 
         object.put("Data", data.toJSONString());
 
