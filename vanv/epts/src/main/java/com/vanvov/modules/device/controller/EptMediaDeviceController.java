@@ -3,6 +3,7 @@ package com.vanvov.modules.device.controller;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
@@ -67,7 +68,10 @@ public class EptMediaDeviceController {
     @PreAuthorize("hasPermission(#baseReq,'media:device:list,media:device:query')")
     @GetMapping("/list")
     public Object list(EptMediaDeviceVo param) {
-        return iEptMediaDeviceService.mListPage(param);
+        IPage<EptMediaDeviceVo> iPage = iEptMediaDeviceService.mListPage(param);
+        List<EptMediaDeviceVo> mediaDeviceVos = iEptMediaDeviceService.refResultMap(param.getDeptId(), iPage.getRecords());
+        iPage.setRecords(mediaDeviceVos);
+        return iPage;
     }
 
 

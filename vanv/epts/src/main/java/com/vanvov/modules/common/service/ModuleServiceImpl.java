@@ -1210,7 +1210,7 @@ public class ModuleServiceImpl implements IModuleService {
                     // 队列ID
                     long queueId = StrUtils.snowId();
                     // LCD下发记录
-                    if (imgSrc == null) {
+                    if (imgSrc != null) {
                         EptMediaQueue media = new EptMediaQueue();
                         // 任务ID
                         media.setQueueId(queueId);
