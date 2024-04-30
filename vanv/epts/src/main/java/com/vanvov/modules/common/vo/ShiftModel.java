@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.NotNull;
+import java.io.Serializable;
 
 /**
  * @author HuangYongLang
@@ -17,9 +18,9 @@ import javax.validation.constraints.NotNull;
 @Getter
 @Setter
 @ToString
-public class ShiftModel {
+public class ShiftModel<T extends Serializable> {
     @NotNull(message = "sunlux.dept.to.empty")
     private Long to;
 
-    private Long[] list;
+    private T[] list;
 }

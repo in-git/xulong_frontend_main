@@ -12,6 +12,7 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.LoginUser;
+import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -20,6 +21,7 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.KvObject;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -37,15 +39,23 @@ import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -69,6 +79,23 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final IModuleService iModuleService;
 
     /**
+     * @param vo 查询参数
+     */
+    private void invokeGoods(EptMediaDeviceVo vo) {
+        String mType = vo.getMType();
+        if (mType != null && (mType.contains("0") || mType.contains("5"))) {
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getGoodsId).eq(mType.contains("5"), EptGoods::getBarCode, vo.getKeyword()).or().apply(mType.contains("0"), "instr(goods_name,{0}) > 0", vo.getKeyword());
+
+            List<EptGoods> goods = iEptGoodsService.list(wrapper);
+            String[] product = goods.stream().map(EptGoods::getGoodsId).filter(Objects::nonNull).distinct().map(String::valueOf).toArray(String[]::new);
+            Map<String, Object> params = vo.getParams();
+            params.put("products", product);
+            vo.setParams(params);
+        }
+    }
+
+    /**
      * LCD设备 分页查询接口
      *
      * @param vo 查询条件
@@ -80,6 +107,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (vo == null) {
             vo = new EptMediaDeviceVo();
         }
+        invokeGoods(vo);
         page.setCurrent(vo.getPageNum());
         page.setSize(vo.getPageSize());
         IPage<EptMediaDeviceVo> iPage = baseMapper.mListPage(page, vo);
@@ -92,7 +120,10 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     @GenParamValue(children = true)
     @Override
     public List<EptMediaDeviceVo> mList(EptMediaDeviceVo vo) {
-        if (vo == null) new EptMediaDeviceVo();
+        if (vo == null) {
+            vo = new EptMediaDeviceVo();
+        }
+        invokeGoods(vo);
         List<EptMediaDeviceVo> list = baseMapper.mListPage(vo);
         return list == null ? new ArrayList<>() : list;
     }
@@ -147,9 +178,40 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_JPEG));
     }
 
+    @Override
+    public void boundTemplate(HttpServletRequest request, HttpServletResponse resp) {
+        try (OutputStream out = resp.getOutputStream()) {
+            SysUser sysUser = tokenService.getLoginUser(request).getUser();
+            final Locale locale = tokenService.getBrowseLocale();
+            String name = MessageUtils.message("lcd.batch.bind.file", locale);
+            // LCD尺寸的模板
+            LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
+            rWrapper.eq(EptResolution::getCode, "101");
+            List<Long> resolutions = iEptResolutionService.tables(rWrapper).values().stream().map(EptResolution::getResolutionId).collect(Collectors.toList());
+
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, sysUser.getDeptId()).in(EptTemplate::getResolutionId, resolutions);
+
+            String[] templates = iEptTemplateService.list(wrapper).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+            // 表头
+            List<List<String>> strings = RefUtils.refColumnsList(EptMediaDeviceVo.class, Relations.class, locale);
+            Map<Integer, String[]> map = new HashMap<>();
+            map.put(2, templates);
+            byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
+
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(String.format("%s_%s.xlsx", name, RandomStringUtils.randomNumeric(5)), StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("poi.sheet.write.err", e);
+        }
+    }
+
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public void bound(EptMediaDevice vo) {
+    public void bound(EptMediaDeviceVo vo) {
         String mediaId = vo.getMediaId();
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptMediaDevice::getMediaId, mediaId);
@@ -176,15 +238,15 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        //TODO
-        //iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, mediaId);
+        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, mediaId);
     }
 
+    @GenParamValue
     @Override
-    public void unbound(EptMediaDevice vo) {
+    public void unbound(EptMediaDeviceVo vo) {
         EptMediaDevice device = baseMapper.selectOne(new LambdaQueryWrapper<EptMediaDevice>().eq(EptMediaDevice::getMediaId, vo.getMediaId()));
         if (device == null) {
-            throw new CustomI18nException("tag.unknown.id", vo.getMediaId());
+            throw new CustomI18nException("lcd.unknown.id", vo.getMediaId());
         }
 
         if (!Objects.equals(vo.getDeptId(), device.getDeptId())) {
@@ -360,7 +422,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             return update(wrapper) ? t.getMediaId() : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 
-        //iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptPriceTag::getTagId, tags);
+        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, tags);
 
         return tags.length;
     }
@@ -378,7 +440,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
         List<Map<String, String>> list = EasyExcelUtils.parseExcel(bytes);
         Locale locale = tokenService.getBrowseLocale();
-        final String code = MessageUtils.message(locale, "poi.head.tag.code");
+        final String code = MessageUtils.message(locale, "poi.head.lcd.code");
         // 待入库价签
         List<String> strings = list.stream().map(t -> t.get(code)).collect(Collectors.toList());
         // 已存在价签
@@ -402,7 +464,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             if (devices.contains(StrUtils.subAfterStr(string, 10))) {
                 exists++;
                 object.put("name", string);
-                object.put("msg", MessageUtils.message(locale, "shift.tagCode.exists"));
+                object.put("msg", MessageUtils.message(locale, "shift.lcd.exists"));
                 objects.add(object);
                 continue;
             }
@@ -410,7 +472,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             if (!StrUtils.isNewCodeRule(string)) {
                 unknown++;
                 object.put("name", string);
-                object.put("msg", MessageUtils.message(locale, "shift.tagCode.invalid"));
+                object.put("msg", MessageUtils.message(locale, "shift.lcd.invalid"));
                 objects.add(object);
                 continue;
             }
@@ -460,7 +522,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
         // 表格数据转换
         Locale locale = tokenService.getBrowseLocale();
-        final String code = MessageUtils.message(locale, "poi.head.tag.code");
+        final String code = MessageUtils.message(locale, "poi.head.lcd.code");
         final String no = MessageUtils.message(locale, "poi.head.store.no");
 
         List<DomainShift> maps = list.stream().map(t -> {
@@ -510,7 +572,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             }
 
             if (StringUtils.isBlank(t.getTagCode())) {
-                object.put("msg", MessageUtils.message(locale, "shift.tagCode.null"));
+                object.put("msg", MessageUtils.message(locale, "shift.lcd.null"));
                 objects.add(object);
                 continue;
             }
@@ -519,7 +581,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             if (!strings.contains(t.getTagCode())) {
                 unknown++;
                 object.put("name", t.getTagCode());
-                object.put("msg", MessageUtils.message(locale, "shift.tagCode.unknown"));
+                object.put("msg", MessageUtils.message(locale, "shift.lcd.unknown"));
                 objects.add(object);
                 continue;
             }
@@ -607,7 +669,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             // 模版
             t.setTemplateName(templates.get(t.getTemplateId()));
             // 多商品绑定
-            List<JSONObject> objects = t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).collect(Collectors.toList());
+            List<JSONObject> objects = t.getRef() == null ? new ArrayList<>() : t.getRef().toJavaList(JSONObject.class).stream().sorted(Comparator.comparing(object -> object.getString("label"))).collect(Collectors.toList());
             // 商品名称
             List<String> names = new ArrayList<>();
             // 条形码
@@ -656,7 +718,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public void permission(LoginUser loginUser, Long id) {
+    public void permission(LoginUser loginUser, Serializable id) {
         List<SFunction<EptMediaDevice, ?>> params = new ArrayList<>();
         params.add(EptMediaDevice::getDeptId);
         params.add(EptMediaDevice::getMediaId);
@@ -664,7 +726,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public void permissions(LoginUser loginUser, Long[] id) {
+    public void permissions(LoginUser loginUser, Serializable[] id) {
         List<SFunction<EptMediaDevice, ?>> params = new ArrayList<>();
         params.add(EptMediaDevice::getDeptId);
         params.add(EptMediaDevice::getMediaId);

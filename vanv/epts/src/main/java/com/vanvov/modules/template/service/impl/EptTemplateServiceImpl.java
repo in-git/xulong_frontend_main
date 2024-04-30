@@ -36,6 +36,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.Serializable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -264,7 +265,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     }
 
     @Override
-    public void permission(LoginUser loginUser, Long id) {
+    public void permission(LoginUser loginUser, Serializable id) {
         List<SFunction<EptTemplate, ?>> params = new ArrayList<>();
         params.add(EptTemplate::getDeptId);
         params.add(EptTemplate::getTemplateName);
@@ -272,7 +273,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     }
 
     @Override
-    public void permissions(LoginUser loginUser, Long[] id) {
+    public void permissions(LoginUser loginUser, Serializable[] id) {
         List<SFunction<EptTemplate, ?>> params = new ArrayList<>();
         params.add(EptTemplate::getDeptId);
         params.add(EptTemplate::getTemplateName);

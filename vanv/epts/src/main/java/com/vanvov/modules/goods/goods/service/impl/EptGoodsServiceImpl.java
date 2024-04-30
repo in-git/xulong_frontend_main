@@ -63,6 +63,7 @@ import org.springframework.stereotype.Service;
 import org.xm.Similarity;
 
 import javax.validation.constraints.NotNull;
+import java.io.Serializable;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -657,7 +658,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public void permission(LoginUser loginUser, Long id) {
+    public void permission(LoginUser loginUser, Serializable id) {
         List<SFunction<EptGoods, ?>> params = new ArrayList<>();
         params.add(EptGoods::getDeptId);
         params.add(EptGoods::getGoodsName);
@@ -665,7 +666,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     }
 
     @Override
-    public void permissions(LoginUser loginUser, Long[] id) {
+    public void permissions(LoginUser loginUser, Serializable[] id) {
         List<SFunction<EptGoods, ?>> params = new ArrayList<>();
         params.add(EptGoods::getDeptId);
         params.add(EptGoods::getGoodsName);

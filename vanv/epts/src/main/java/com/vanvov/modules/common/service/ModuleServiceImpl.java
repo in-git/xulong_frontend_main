@@ -30,6 +30,8 @@ import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
@@ -84,6 +86,8 @@ import java.util.stream.Collectors;
 @Component
 public class ModuleServiceImpl implements IModuleService {
     private final EptTemplateMapper templateMapper;
+
+    private final EptMediaDeviceMapper mediaDeviceMapper;
 
     private final EptPriceTagMapper priceTagMapper;
 
@@ -1098,6 +1102,205 @@ public class ModuleServiceImpl implements IModuleService {
                     continue;
                 }
                 issued(entry, subs, configure, false);
+            }
+        }, 500, TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
+        // 按商品分组
+        executorService.schedule(() -> {
+            final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
+            Map<String, List<EptMediaDevice>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
+
+                JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
+
+                String key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
+                Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
+                tGoods.put(key, map);
+                return key;
+            }));
+
+            // 商品/定时触发下发集合
+            Set<Long> sets = configure.getSets();
+
+            collected.entrySet().parallelStream().forEach(t -> {
+                BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
+                Graphics2D g2d = image.createGraphics();
+
+                int width = image.getWidth();
+                int height = image.getHeight();
+                int offsetX = 0, offsetY = 0;
+                Long defId = null;
+
+                Map<String, Long> tMap = tGoods.get(t.getKey());
+                // 分屏渲染
+                for (EptTemplateSubs tSubs : subs.getSubs()) {
+                    final String alias = tSubs.getAlias();
+                    // 转换
+                    Long id = tMap.get(alias);
+                    if (defId == null && sets != null && sets.contains(id)) {
+                        defId = id;
+                    }
+                    EptGoods refGoods = goodsMapper.selectById(id);
+                    // 根据策略切换模版
+                    EptTemplateSubs refSubs = auto ? refTemplate(refGoods, subs, t1 -> t1.getSubs().stream().filter(t2 -> alias.equals(t2.getAlias())).findFirst().orElse(null)) : CglibBeanCopierUtils.copyProperties(tSubs, EptTemplateSubs.class);
+                    // 渲染分屏
+                    if (refSubs == null) continue;
+                    // 绘制单屏
+                    List<EptAttribute> attributes = refSubs.getAttributes().stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptAttribute.class)).collect(Collectors.toList());
+                    // 有效组件分成动态静态两部分
+                    Map<String, List<EptAttribute>> mAttr = attributes.stream().filter(t1 -> StrUtils.isNotBlank(t1.getType())).filter(EptAttribute::isShow).peek(t1 -> t1.setKeep(t1.isKeep())).collect(Collectors.groupingBy(t1 -> t1.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
+
+                    if (mAttr.isEmpty()) continue;
+
+                    // 背景
+                    Color bg = refColor(refSubs.getBackgroundColor());
+                    BufferedImage cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+
+                    // 静态绘制
+                    List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
+                    // 动态替换绘制
+                    Map<String, Object> obj = refGoodsValue(auto, configure.getType(), configure.getFields(), goodsUtils.refGoods(refGoods));
+
+                    List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
+                    rAttr(dynamic, obj, false);
+                    attributeLists.addAll(dynamic);
+                    try {
+                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), false);
+                        // 纵轴偏移
+                        if ((offsetX + cache.getWidth()) > width) {
+                            offsetX = 0;
+                            offsetY += cache.getHeight();
+                        }
+                        // 纵轴偏移
+                        if (offsetY + cache.getHeight() > height) {
+                            offsetX = cache.getWidth();
+                            offsetY = 0;
+                        }
+                        RGB(templateBytes, cache);
+                        // 合并
+                        g2d.drawImage(cache, offsetX, offsetY, cache.getWidth(), cache.getHeight(), null);
+                        // 横轴偏移
+                        offsetX += cache.getWidth();
+                    } catch (WriterException e) {
+                        log.error("{} {} RENDER", refSubs.getName(), alias, e);
+                    }
+
+                }
+
+                // 绑定的商品
+                EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
+                Map<String, Object> refGoods = goodsUtils.refGoods(ref);
+                // 设置参数
+                for (EptMediaDevice t1 : t.getValue()) {
+                    // 设置预览图
+                    String imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", image);
+                    t1.setUri(imgSrc);
+                    // 移除模版更新
+                    t1.setTemplateId(null);
+
+                    long nLast = t1.getNLast() + 1;
+                    t1.setNLast(nLast < 0x80 ? nLast : 0x01);
+                    // 更新价签
+                    if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {
+                        log.error("TEMPLATE RENDER: [{}] 更新失败", t1.getMediaId());
+                        return;
+                    }
+                    // 队列ID
+                    long queueId = StrUtils.snowId();
+                    // LCD下发记录
+                    if (imgSrc == null) {
+                        EptMediaQueue media = new EptMediaQueue();
+                        // 任务ID
+                        media.setQueueId(queueId);
+                        // LCD编码
+                        media.setMediaId(t1.getMediaId());
+                        // 商品ID
+                        media.setGoodsId((Long) refGoods.get("goodsId"));
+                        // 商品条码
+                        media.setBarCode((String) refGoods.get("barCode"));
+                        // 商品名称
+                        media.setGoodsName((String) refGoods.get("goodsName"));
+                        // 商品零售价
+                        media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
+                        // 下发门店
+                        media.setDeptId(t1.getDeptId());
+                        // 下发尺寸
+                        media.setResolutionId(t1.getResolutionId());
+                        // 下发时间
+                        media.setSendTime(new Date());
+                        // 下发类型
+                        media.setTriggerType(configure.getTrigger());
+                        // 数据版本
+                        media.setNLast((int) nLast);
+                        // 状态
+                        media.setStatus(QueueStatus.UPDATING);
+                        if (!mediaQueueService.save(media)) {
+                            log.error("LCD下发任务存储失败 {} : {}", t1.getMediaId(), refGoods.get("goodsName"));
+                        }
+                    }
+                }
+            });
+        }, 100, TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public void renderRGBBySearch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... val) {
+        if (val == null || val.length == 0) {
+            log.warn("Missing bound product ID or template ID.");
+            return;
+        }
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val)
+                // 非模板市场模版
+                .ne(EptMediaDevice::getTemplateId, 0)
+                // 模版ID不能为NULL
+                .isNotNull(EptMediaDevice::getTemplateId)
+                // JSON交集
+                .or().apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+
+        // 所有相关的价签
+        final List<EptMediaDevice> tags = mediaDeviceMapper.selectList(wrapper);
+        if (tags == null || tags.isEmpty()) {
+            log.warn("No associated tags found.");
+            return;
+        }
+        // 触发下发商品集合
+        if (configure.isProduct()) {
+            Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
+            configure.setSets(collected);
+        }
+        // 延迟500ms执行
+        executorService.schedule(() -> {
+            // 使用绑定、自动切换模版
+            if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
+                // 按模版分组
+                Map<Long, List<EptMediaDevice>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
+                // 新线程执行
+                for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
+                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
+                    if (subs == null) {
+                        log.warn("No templates related to {} were found.", entry.getKey());
+                        continue;
+                    }
+                    issuedRGB(entry, subs, configure, true);
+                }
+                return;
+            }
+            // 使用指定的模版
+            final Map<Long, Long> mTemplate = configure.getTemplate();
+            Map<Long, List<EptMediaDevice>> groups = tags.stream().peek(t -> {
+                Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
+                t.setTemplateId(templateId);
+            }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
+            for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
+                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
+                if (subs == null) {
+                    log.warn("No templates related to {} were found.", entry.getKey());
+                    continue;
+                }
+                issuedRGB(entry, subs, configure, false);
             }
         }, 500, TimeUnit.MILLISECONDS);
     }

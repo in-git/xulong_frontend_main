@@ -1,6 +1,7 @@
 package com.vanvov.modules.upgrade.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.upgrade.domain.EptQueueUpgrade;
 import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.modules.upgrade.vo.EptQueueUpgradeVo;
@@ -32,6 +33,7 @@ public class EptQueueUpgradeController {
     /**
      * 查询升级记录
      */
+    @GenParamValue
     @ApiOperation("查询升级记录")
     @PreAuthorize("hasPermission(#baseReq,'queue:upgrade:list,queue:upgrade:query')")
     @GetMapping("/list")

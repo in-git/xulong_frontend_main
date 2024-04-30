@@ -145,13 +145,13 @@ public class EptResourceLibraryController {
 
 
     /**
-     * @param form 来源门店
+     * @param from 来源门店
      * @param to   目标门店
      */
     @SuccessHandle
     @PreAuthorize("hasAuthority('library:library:edit')")
     @GetMapping("sync")
-    public Object sync(@NotEmpty(message = "sunlux.dept.from.empty") Long form, @NotEmpty(message = "sunlux.dept.to.empty") Long to) {
-        return iEptResourceLibraryService.sync(form, to);
+    public Object sync(@NotEmpty(message = "sunlux.dept.from.empty") Long from, @NotEmpty(message = "sunlux.dept.to.empty") Long to) {
+        return iEptResourceLibraryService.sync(from, to);
     }
 }

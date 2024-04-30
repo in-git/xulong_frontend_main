@@ -40,35 +40,40 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     /**
      * 设备编码
      */
-    @ExcelIgnore
+    @I18n("poi.head.lcd.code")
+    @Manifest
+    @Relations
+    @ExcelProperty
     private String mediaId;
 
     /**
      * MAC地址
      */
+    @I18n("poi.head.mac")
     @FieldExecuteAttr
-    @ExcelProperty("MAC地址")
     private String mac;
 
     /**
      * 状态（0在线 1离线）
      */
     @FieldExecuteAttr
-    @ExcelProperty("状态（0在线 1离线）")
+    @ExcelIgnore
     private String status;
 
     /**
      * 位置
      */
+    @I18n("poi.head.tag.location")
     @FieldExecuteAttr
-    @ExcelProperty("位置")
+    @ExcelProperty
     private String location;
 
     /**
      * URL
      */
+    @I18n("poi.head.preview.uri")
     @FieldExecuteAttr
-    @ExcelProperty("URL")
+    @ExcelProperty
     private String uri;
 
     /**
@@ -103,6 +108,8 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     /**
      * 模板Id
      */
+    @I18n("poi.head.template.id")
+    @Relations(3)
     @FieldExecuteAttr
     @ExcelProperty(value = "模板Id", converter = CustomLongConverter.class)
     private Long templateId;
@@ -141,13 +148,17 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String storeName;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String mType;
+
     @ExcelProperty
     @I18n("poi.head.goods.name")
     @ColumnWidth(20)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String goodsName;
 
-    @Relations(5)
+    @Relations(4)
     @ExcelProperty
     @I18n("poi.head.goods.share")
     @ColumnWidth(10)

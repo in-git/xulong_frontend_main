@@ -239,7 +239,17 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             SysUser sysUser = tokenService.getLoginUser(request).getUser();
             final Locale locale = tokenService.getBrowseLocale();
             String name = MessageUtils.message("tag.batch.bind.file", locale);
-            String[] templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, sysUser.getDeptId())).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
+            // 非LCD尺寸的模板
+            LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
+            rWrapper.ne(EptResolution::getCode, "101");
+            List<Long> resolutions = iEptResolutionService.tables(rWrapper).values().stream().map(EptResolution::getResolutionId).collect(Collectors.toList());
+
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(EptTemplate::getMajor, "0")
+                    .eq(EptTemplate::getDeptId, sysUser.getDeptId())
+                    .in(EptTemplate::getResolutionId, resolutions);
+
+            String[] templates = iEptTemplateService.list(wrapper).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
             String[] stations = iEptStationService.list(new LambdaQueryWrapper<EptStation>().eq(EptStation::getDeptId, sysUser.getDeptId())).stream().map(EptStation::getStationNum).toArray(String[]::new);
             // 表头
             List<List<String>> strings = RefUtils.refColumnsList(EptPriceTagVo.class, Relations.class, locale);
@@ -708,7 +718,6 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         jo.put("unknown", unknown);
         jo.put("unAuths", unAuths);
         jo.put("tips", objects);
-
         return jo;
     }
 
@@ -1089,7 +1098,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     @Override
-    public void permission(LoginUser loginUser, Long id) {
+    public void permission(LoginUser loginUser, Serializable id) {
         List<SFunction<EptPriceTag, ?>> params = new ArrayList<>();
         params.add(EptPriceTag::getDeptId);
         params.add(EptPriceTag::getTagCode);
@@ -1097,7 +1106,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     }
 
     @Override
-    public void permissions(LoginUser loginUser, Long[] id) {
+    public void permissions(LoginUser loginUser, Serializable[] id) {
         List<SFunction<EptPriceTag, ?>> params = new ArrayList<>();
         params.add(EptPriceTag::getDeptId);
         params.add(EptPriceTag::getTagCode);

@@ -3,32 +3,43 @@ package com.vanvov.modules.device.controller;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
-import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.common.annotation.ResourceURL;
-import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
+import java.util.Locale;
 
 /**
  * @author vanv
@@ -55,21 +66,66 @@ public class EptMediaDeviceController {
         return iEptMediaDeviceService.mListPage(param);
     }
 
+
     /**
-     * 导出LCD设备
+     * 导出LCD设备清单
      */
-    @ApiOperation("导出LCD设备")
+    @ApiOperation("LCD清单导出")
     @PreAuthorize("hasAuthority('media:device:export')")
-    @GetMapping("/export")
-    public Object export(EptMediaDeviceVo param) {
+    @GetMapping("/manifest")
+    public void manifest(HttpServletResponse resp, EptMediaDeviceVo param) {
+        Locale locale = tokenService.getBrowseLocale();
+        // 表头
+        List<List<String>> heads = RefUtils.refColumnsList(EptMediaDeviceVo.class, Manifest.class, locale);
+        // 数据项
         List<EptMediaDeviceVo> list = iEptMediaDeviceService.mList(param);
-        try {
-            byte[] bytes = EasyExcelUtils.exportExcel(list, EptMediaDeviceVo.class, "LCD设备", null);
-            String name = "/" + UUID.randomUUID() + "_LCD设备.xlsx";
-            FileOutputStream out = new FileOutputStream(VanvConfig.getDownloadPath() + name);
+        list = iEptMediaDeviceService.refResultMap(param.getDeptId(), list);
+
+        Class<EptMediaDeviceVo> tClass = ReflectExcelUtils.reflectField(EptMediaDeviceVo.class);
+        ReflectExcelUtils.makeFieldValue(tClass, list);
+
+        List<List<String>> values = RefUtils.refAnnotData(EptMediaDeviceVo.class, Manifest.class, field -> field.getAnnotation(Manifest.class).value(), list);
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
+
+            String name = MessageUtils.message("filename.lcd.manifest", locale);
+
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
             out.write(bytes);
-            out.close();
-            return name;
+            out.flush();
+        } catch (IOException e) {
+            throw new CustomI18nException("data.output.error");
+        }
+    }
+
+    @ApiOperation("价签绑定关系")
+    @PreAuthorize("hasAuthority('media:device:export')")
+    @GetMapping("/relations")
+    public void relations(HttpServletResponse resp, EptMediaDeviceVo param) {
+        Locale locale = tokenService.getBrowseLocale();
+        // 表头
+        List<List<String>> heads = RefUtils.refColumnsList(EptMediaDeviceVo.class, Relations.class, locale);
+
+        // 数据项
+        List<EptMediaDeviceVo> list = iEptMediaDeviceService.mList(param);
+        list = iEptMediaDeviceService.refResultMap(param.getDeptId(), list);
+
+        Class<EptMediaDeviceVo> tClass = ReflectExcelUtils.reflectField(EptMediaDeviceVo.class);
+        ReflectExcelUtils.makeFieldValue(tClass, list);
+
+        List<List<String>> values = RefUtils.refAnnotData(EptMediaDeviceVo.class, Relations.class, field -> field.getAnnotation(Relations.class).value(), list);
+        try (OutputStream out = resp.getOutputStream()) {
+            byte[] bytes = EasyExcelUtils.exportExcel(heads, values);
+
+            String name = MessageUtils.message("filename.lcd.relations", locale);
+
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(name + "_" + RandomStringUtils.randomNumeric(5) + ".xlsx", StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
         } catch (IOException e) {
             throw new CustomI18nException("data.output.error");
         }
@@ -132,9 +188,9 @@ public class EptMediaDeviceController {
     }
 
     /**
-     * 检测价签code是否重复
+     * 检测LCD编码是否重复
      *
-     * @param vo 价签数据
+     * @param vo LCD数据
      */
     @PostMapping("/exist")
     public Object exist(@RequestBody EptMediaDeviceVo vo) {
@@ -149,10 +205,10 @@ public class EptMediaDeviceController {
      * @param tagCode 价签编码
      */
     @SuccessHandle
-    @ApiOperation("价签详细")
-    @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
+    @ApiOperation("LCD详细")
+    @PreAuthorize("hasAuthority('media:device:query')")
     @GetMapping("/getTagInfoByCode")
-    public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "tag.code.empty") String tagCode) {
+    public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "lcd.code.empty") String tagCode) {
         Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptMediaDevice::getMediaId).eq(EptMediaDevice::getDeptId, deptId);
@@ -172,11 +228,129 @@ public class EptMediaDeviceController {
     }
 
     @ApiOperation("预览")
-    @PreAuthorize("hasAuthority('priceTag:priceTag:bind')")
     @SuccessHandle
     @PostMapping("preview")
     public Object preview(@RequestBody JSONObject jo) {
         return iEptMediaDeviceService.preview(jo);
     }
 
+    /**
+     * 文件写入
+     **/
+    private void outWrite(HttpServletResponse resp, byte[] bytes, String filename) throws IOException {
+        try (OutputStream out = resp.getOutputStream()) {
+            resp.setContentType("application/octet-stream;charset=utf-8");
+            resp.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(filename, StandardCharsets.UTF_8));
+            resp.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            out.write(bytes);
+            out.flush();
+        }
+    }
+
+    /**
+     * 入库/转移(表格下载)
+     */
+    @GetMapping("{type}/xlsx")
+    public void xlsx(HttpServletResponse resp, @PathVariable("type") String type) {
+        try {
+            Locale locale = tokenService.getBrowseLocale();
+            String filename = String.format("%s.xlsx", RandomStringUtils.randomNumeric(5));
+            String tagCode = MessageUtils.message(locale, "poi.head.lcd.code");
+            List<List<String>> headers = new ArrayList<>(List.of(List.of(tagCode)));
+            if ("shift".equals(type)) {
+                String storeNo = MessageUtils.message(locale, "poi.head.store.no");
+                headers.add(List.of(storeNo));
+            }
+            byte[] bytes = EasyExcelUtils.exportExcel(RandomStringUtils.randomNumeric(5), headers, null);
+            outWrite(resp, bytes, filename);
+        } catch (IOException e) {
+            throw new CustomI18nException("poi.sheet.write.err", e);
+        }
+    }
+
+    /**
+     * LCD入库/转移
+     */
+    @SuccessHandle
+    @PostMapping("{type}/xlsx")
+    public Object xlsx(HttpServletRequest request, @NotNull MultipartFile file, @PathVariable("type") String type) throws IOException {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        if ("shift".equals(type)) {
+            return iEptMediaDeviceService.shift(file.getBytes(), loginUser);
+        } else if ("warehouse".equals(type)) {
+            return iEptMediaDeviceService.warehouse(file.getBytes(), loginUser);
+        }
+        return new CustomI18nException();
+    }
+
+    /**
+     * 批量绑定模版
+     */
+    @ApiOperation("价签批量绑定模板下载")
+    @GetMapping("xlsx")
+    public void downloadTemplate(HttpServletRequest request, HttpServletResponse resp) {
+        iEptMediaDeviceService.boundTemplate(request, resp);
+    }
+
+    /**
+     * @param file 批量绑定文件
+     */
+    @SuccessHandle(false)
+    @PostMapping("xlsx")
+    public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
+        int i = iEptMediaDeviceService.multi(file.getBytes(), file.getOriginalFilename());
+        return MessageUtils.message("lcd.batch.bind.success", i);
+    }
+
+    @SuccessHandle(false)
+    @ApiOperation("价签保存与下发")
+    @PutMapping(value = "bound")
+    public Object bound(@RequestBody EptMediaDeviceVo vo) {
+        iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());
+        iEptMediaDeviceService.bound(vo);
+        return "SUCCESS";
+    }
+
+    @SuccessHandle(false)
+    @PostMapping("unbound")
+    public Object unbound(@RequestBody EptMediaDeviceVo vo) {
+        iEptMediaDeviceService.unbound(vo);
+        return "SUCCESS";
+    }
+
+    /**
+     * @param from 转出门店
+     * @param to   转入门店
+     */
+    @GetMapping("shift")
+    public Object shift(@NotNull(message = "sunlux.dept.from.empty") Long from, @NotNull(message = "sunlux.dept.to.empty") Long to) {
+        return iEptMediaDeviceService.refModify(from, to);
+    }
+
+    /**
+     * 价签转移
+     */
+    @PostMapping("shift")
+    public Object shift(@RequestBody @Valid ShiftModel<String> momo) {
+        String[] forms = momo.getList();
+        if (forms == null || forms.length == 0) return 0;
+        return iEptMediaDeviceService.refModify(momo.getTo(), forms);
+    }
+
+
+    /**
+     * @param from 转出门店
+     */
+    @GetMapping("recover")
+    public Object recover(@NotNull(message = "sunlux.dept.from.empty") Long from) {
+        return iEptMediaDeviceService.recover(from);
+    }
+
+    /**
+     * @param list 转出门店
+     */
+    @PostMapping("recover")
+    public Object recover(@RequestBody String[] list) {
+        return iEptMediaDeviceService.recover(list);
+    }
 }

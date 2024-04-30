@@ -10,6 +10,7 @@ import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateBytes;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
@@ -130,4 +131,19 @@ public interface IModuleService {
      * @param val       ID
      */
     void renderBachBySearch(ModuleConfigure configure, SFunction<EptPriceTag, ?> column, Object... val);
+
+    /**
+     * @param entry     分组LCD
+     * @param subs      模板数据
+     * @param configure 执行参数
+     * @param auto      自动切换模板策略/使用指定模板
+     */
+    void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto);
+
+    /**
+     * @param configure 渲染配置
+     * @param column    查询列
+     * @param val       ID
+     */
+    void renderRGBBySearch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... val);
 }

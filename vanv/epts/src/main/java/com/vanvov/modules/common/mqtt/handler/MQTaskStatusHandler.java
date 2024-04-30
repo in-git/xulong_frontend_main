@@ -239,7 +239,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                             tWrapper.set(EptPriceTag::getFwVersion, t1.getFwTarget()).set(EptPriceTag::getStatus, OnlineStatus.ON_LINE).set(EptPriceTag::getLastOnlineTime, new Date()).eq(EptPriceTag::getTagCode, t1.getTagCode());
                             iEptPriceTagService.update(tWrapper);
                         });
-                        iEptQueueUpgradeService.lambdaUpdate().set(EptQueueUpgrade::getStatus, QueueStatus.UPDATED).eq(EptQueueUpgrade::getQueueId, queueId).update();
+                        iEptQueueUpgradeService.lambdaUpdate().set(EptQueueUpgrade::getStatus, QueueStatus.UPDATED).set(EptQueueUpgrade::getDoneTime, new Date()).eq(EptQueueUpgrade::getQueueId, queueId).update();
                     } else {
                         // 升级超时
                         iEptQueueUpgradeService.lambdaUpdate().set(EptQueueUpgrade::getStatus, QueueStatus.TIMEOUT).eq(EptQueueUpgrade::getQueueId, queueId).update();
@@ -265,7 +265,7 @@ public class MQTaskStatusHandler implements MqttMessageHandler {
                 String queueId = redisCacheService.getObjectCache(str);
                 if (queueId != null) {
                     if (t.getState() == 0 || t.getState() == 0x80) {
-                        iEptQueueLightService.lambdaUpdate().set(EptQueueLight::getStatus, QueueStatus.UPDATED).eq(EptQueueLight::getQueueId, queueId).update();
+                        iEptQueueLightService.lambdaUpdate().set(EptQueueLight::getStatus, QueueStatus.UPDATED).set(EptQueueLight::getDoneTime, new Date()).eq(EptQueueLight::getQueueId, queueId).update();
                     } else {
                         // 闪灯超时
                         iEptQueueLightService.lambdaUpdate().set(EptQueueLight::getStatus, QueueStatus.TIMEOUT).eq(EptQueueLight::getQueueId, queueId).update();

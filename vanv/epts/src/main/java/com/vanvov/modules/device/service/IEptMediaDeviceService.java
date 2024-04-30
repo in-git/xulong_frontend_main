@@ -6,6 +6,8 @@ import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
@@ -24,18 +26,23 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     String preview(JSONObject jo);
 
     /**
+     * 批量板绑定模版下载
+     */
+    void boundTemplate(HttpServletRequest request, HttpServletResponse resp);
+
+    /**
      * 绑定与下发
      *
      * @param vo 操作的价签
      */
-    void bound(EptMediaDevice vo);
+    void bound(EptMediaDeviceVo vo);
 
     /**
      * 解除绑定
      *
      * @param vo 价签
      */
-    void unbound(EptMediaDevice vo);
+    void unbound(EptMediaDeviceVo vo);
 
     /**
      * @param to           转入门店

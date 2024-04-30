@@ -1,6 +1,7 @@
 package com.vanvov.modules.queue.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.queue.domain.EptMediaQueue;
 import com.vanvov.modules.queue.service.IEptMediaQueueService;
 import com.vanvov.modules.queue.vo.EptMediaQueueVo;
@@ -32,6 +33,7 @@ public class EptMediaQueueController {
     /**
      * 查询LCD下发记录
      */
+    @GenParamValue
     @ApiOperation("查询LCD下发记录")
     @PreAuthorize("hasPermission(#baseReq,'media:queue:list,media:queue:query')")
     @GetMapping("/list")

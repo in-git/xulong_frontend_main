@@ -1,6 +1,7 @@
 package com.vanvov.modules.light.controller;
 
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.light.domain.EptQueueLight;
 import com.vanvov.modules.light.service.IEptQueueLightService;
 import com.vanvov.modules.light.vo.EptQueueLightVo;
@@ -32,6 +33,7 @@ public class EptQueueLightController {
     /**
      * 查询闪灯记录
      */
+    @GenParamValue
     @ApiOperation("查询闪灯记录")
     @PreAuthorize("hasPermission(#baseReq,'queue:light:list,queue:light:query')")
     @GetMapping("/list")

@@ -366,7 +366,7 @@ public class EptStationController {
      * 基站转移
      */
     @PostMapping("shift")
-    public Object shift(@RequestBody @Valid ShiftModel momo) {
+    public Object shift(@RequestBody @Valid ShiftModel<Long> momo) {
         Long[] forms = momo.getList();
         if (forms == null || forms.length == 0) return 0;
         return iEptStationService.refModify(momo.getTo(), forms);

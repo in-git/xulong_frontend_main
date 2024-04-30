@@ -150,7 +150,7 @@ public class EptPriceTagController {
 
     @ApiOperation("价签绑定关系")
     @PreAuthorize("hasAuthority('priceTag:priceTag:export')")
-    @GetMapping("relations")
+    @GetMapping("/relations")
     public void relations(HttpServletResponse resp, EptPriceTagVo param) {
         Locale locale = tokenService.getBrowseLocale();
         // 表头
@@ -336,7 +336,7 @@ public class EptPriceTagController {
     }
 
     /**
-     * 价签转移
+     * 价签入库/转移
      */
     @SuccessHandle
     @PostMapping("{type}/xlsx")
@@ -442,7 +442,7 @@ public class EptPriceTagController {
      * 价签转移
      */
     @PostMapping("shift")
-    public Object shift(@RequestBody @Valid ShiftModel momo) {
+    public Object shift(@RequestBody @Valid ShiftModel<Long> momo) {
         Long[] forms = momo.getList();
         if (forms == null || forms.length == 0) return 0;
         return iEptPriceTagService.refModify(momo.getTo(), forms);

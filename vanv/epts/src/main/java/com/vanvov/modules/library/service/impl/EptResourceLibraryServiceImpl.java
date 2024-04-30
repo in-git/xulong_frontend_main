@@ -83,14 +83,14 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     }
 
     @Override
-    public int sync(Long form, Long to) {
+    public int sync(Long from, Long to) {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
 
         LambdaQueryWrapper<EptStore> tWrapper = new LambdaQueryWrapper<>();
-        tWrapper.select(EptStore::getStoreNo).eq(EptStore::getId, form).eq(EptStore::getParentId, deptId);
+        tWrapper.select(EptStore::getStoreNo).eq(EptStore::getId, from).eq(EptStore::getParentId, deptId);
         if (eptStoreMapper.selectOne(tWrapper) == null) {
-            throw new CustomI18nException("sys.no.permission", form);
+            throw new CustomI18nException("sys.no.permission", from);
         }
 
         tWrapper = new LambdaQueryWrapper<>();
@@ -101,7 +101,7 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
 
         // 来源素材
         LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(EptResourceLibrary::getDeptId, form);
+        wrapper.eq(EptResourceLibrary::getDeptId, from);
 
         List<EptResourceLibrary> libraries = baseMapper.selectList(wrapper);
         if (libraries == null || libraries.isEmpty()) {
