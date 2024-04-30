@@ -1,6 +1,6 @@
 import {
   deleteMedia,
-  fetchMediaQueue,
+  fetchMediaList,
   getMediaById,
   unboundMedia
 } from "@/api/service/lcd-device/lcd-device";
@@ -12,7 +12,7 @@ import { keys, librarySizeOptions, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await fetchMediaQueue(query.value);
+  const data = await fetchMediaList(query.value);
   table.value.data = data.rows;
   query.value.total = data.total;
   table.value.loading = false;

@@ -1,10 +1,10 @@
-import { fetchMediaQueue } from "@/api/service/lcd-device/lcd-device";
+import { mediaQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { showForm, sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await fetchMediaQueue(query.value);
+  const data = await mediaQueue(query.value);
   query.value.total = data.total;
   table.value.data = data.rows;
   table.value.loading = false;

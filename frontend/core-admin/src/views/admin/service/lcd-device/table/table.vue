@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, 'LCD设备')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -23,19 +23,19 @@
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
-            下发
+            {{ t["下发"] }}
             <template #content>
               <a-doption @click="edit(record.mediaId)">
                 <template #icon>
                   <IconSend />
                 </template>
-                编辑
+                {{ t["编辑"] }}
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
                   <IconClose />
                 </template>
-                解绑
+                {{ t["解绑"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
@@ -53,6 +54,7 @@ import { dispatch, edit, list, unbound } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
 
+const t = translate("LCD设备");
 onMounted(async () => {
   await list();
 });

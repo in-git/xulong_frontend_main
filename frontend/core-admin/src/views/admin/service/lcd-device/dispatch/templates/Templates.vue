@@ -1,6 +1,6 @@
 <template>
   <div class="templates">
-    <a-card title="模板列表" class="head">
+    <a-card :title="t['模板列表']" class="head">
       <template #extra>
         <a-input-search
           v-model="query.templateName"
@@ -58,11 +58,13 @@
 <script setup lang="ts">
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
+import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch } from "vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentTemplate } from "../data/data";
 
+const t = translate("LCD设备");
 const templateList = ref<ITemplate[]>();
 
 const loading = ref(false);

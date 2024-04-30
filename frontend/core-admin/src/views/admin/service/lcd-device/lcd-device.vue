@@ -4,7 +4,7 @@
     <a-modal
       v-model:visible="dispatchModal"
       :body-style="{ height: '100%', padding: '0' }"
-      title="设备下发"
+      :title="t['设备下发']"
       fullscreen
       :footer="false"
     >
@@ -25,10 +25,13 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
+
+const t = translate("LCD设备");
 </script>
 
 <style lang="scss" scoped></style>

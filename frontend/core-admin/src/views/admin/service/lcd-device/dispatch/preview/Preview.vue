@@ -2,9 +2,9 @@
   <div class="preview flex-1">
     <a-card>
       <div class="flex justify-between align-center">
-        <h3>预览</h3>
-        <a-button type="primary" :disabled="!currentTemplate || !productId" @click="bound">
-          下发
+        <h3>{{ t["预览"] }}</h3>
+        <a-button type="primary" :disabled="!currentTemplate" @click="bound">
+          {{ t["下发"] }}
         </a-button>
       </div>
     </a-card>
@@ -17,20 +17,22 @@
 
 <script setup lang="ts">
 import { boundMedia, previewMedia } from "@/api/service/lcd-device/lcd-device";
+import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch } from "vue";
 import { form } from "../../data/form";
 import { currentTemplate, previewImage, productId } from "../data/data";
 
+const t = translate("LCD设备");
 const bound = () => {
-  if (!currentTemplate.value || !productId.value) return;
+  if (!currentTemplate.value) return;
   resp(boundMedia, {
     templateId: currentTemplate.value.templateId,
     mediaId: form.value.mediaId,
     goodsList: [
       {
         label: "a",
-        value: productId.value[0]
+        value: productId.value ? productId.value[0] : ""
       }
     ]
   });

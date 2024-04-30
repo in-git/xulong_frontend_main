@@ -1,6 +1,6 @@
 <template>
   <div class="product">
-    <a-card title="商品列表" class="head">
+    <a-card :title="t['商品列表']" class="head">
       <template #extra>
         <a-input-search
           v-model="query.goodsName"
@@ -27,7 +27,7 @@
       class="mt-8"
       :loading="loading"
       :data="productList"
-      :columns="columns"
+      :columns="formatColumns(columns, '商品信息')"
       row-key="goodsId"
       :row-selection="{
         type: 'radio'
@@ -40,11 +40,14 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
+import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { formatColumns } from "@/utils/form";
 import { onMounted, ref } from "vue";
 import columns from "../data/columns";
 import { productId } from "../data/data";
 
+const t = translate("LCD设备");
 const productList = ref<Goods[]>();
 
 const loading = ref(false);

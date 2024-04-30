@@ -3,7 +3,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
 import { Media } from "./types";
 
-export function fetchMediaQueue(query: IQueryParams) {
+export function fetchMediaList(query: IQueryParams) {
   const q = useCloned(query).cloned.value;
   if (q.mType) {
     q.mType = q.mType.join(",");
