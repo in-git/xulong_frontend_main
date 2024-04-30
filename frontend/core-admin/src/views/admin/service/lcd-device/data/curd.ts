@@ -1,4 +1,10 @@
-import { deleteMedia, fetchMediaQueue, getMediaById } from "@/api/service/lcd-device/lcd-device";
+import {
+  deleteMedia,
+  fetchMediaQueue,
+  getMediaById,
+  unboundMedia
+} from "@/api/service/lcd-device/lcd-device";
+import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { resp } from "@/utils/form";
 import { dispatchModal, form, showForm, sizeResetForm } from "./form";
@@ -43,7 +49,11 @@ export const getTagSize = async () => {
     });
   }
 };
-export const dispatch = (id: string) => {
-  console.log(id);
+export const dispatch = (record: Media) => {
+  form.value = record;
   dispatchModal.value = true;
+};
+export const unbound = async (id: string) => {
+  await resp(unboundMedia, id);
+  list();
 };

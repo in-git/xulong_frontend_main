@@ -44,13 +44,30 @@ export function deleteMedia(ids: string[]) {
   });
 }
 
+export function unboundMedia(mediaId: string) {
+  return http.request({
+    url: `/media/device/unbound`,
+    method: "post",
+    data: { mediaId }
+  });
+}
+
 interface GoodsList {
   label: string;
   value: string;
 }
+
 interface PreviewMediaConfig {
   templateId: string;
   goodsList: GoodsList[];
+}
+
+export function boundMedia(data: PreviewMediaConfig) {
+  return http.request({
+    url: `/media/device/bound`,
+    method: "put",
+    data
+  });
 }
 
 export function previewMedia(data: PreviewMediaConfig) {

@@ -14,8 +14,9 @@ import Templates from "./templates/Templates.vue";
 
 <style lang="scss" scoped>
 .dispatch {
-  height: calc(100%);
   overflow: hidden;
   position: relative;
+  flex: 1;
+  padding: 8px;
 }
 </style>

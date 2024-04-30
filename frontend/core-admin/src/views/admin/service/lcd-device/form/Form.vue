@@ -35,7 +35,7 @@ import { librarySizeOptions } from "../data/table";
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (form.value.mediaId) {
+  if (form.value.deptId) {
     await resp(updateMedia, form.value);
   } else {
     await resp(createMedia, form.value);

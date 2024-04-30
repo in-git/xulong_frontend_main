@@ -3,9 +3,9 @@
     <a-card>
       <div class="flex justify-between align-center">
         <h3>预览</h3>
-        <a-button type="primary" :disabled="!currentTemplate || !productId" @click="preview"
-          >预览</a-button
-        >
+        <a-button type="primary" :disabled="!currentTemplate || !productId" @click="bound">
+          下发
+        </a-button>
       </div>
     </a-card>
     <a-card class="mt-12 text-center">
@@ -16,21 +16,49 @@
 </template>
 
 <script setup lang="ts">
-import { previewMedia } from "@/api/service/lcd-device/lcd-device";
+import { boundMedia, previewMedia } from "@/api/service/lcd-device/lcd-device";
+import { resp } from "@/utils/form";
+import { watch } from "vue";
+import { form } from "../../data/form";
 import { currentTemplate, previewImage, productId } from "../data/data";
 
-const preview = async () => {
-  const data = await previewMedia({
-    templateId: currentTemplate.value!.templateId!,
+const bound = () => {
+  if (!currentTemplate.value || !productId.value) return;
+  resp(boundMedia, {
+    templateId: currentTemplate.value.templateId,
+    mediaId: form.value.mediaId,
     goodsList: [
       {
         label: "a",
-        value: productId.value![0]
+        value: productId.value[0]
+      }
+    ]
+  });
+};
+const preview = async () => {
+  if (!currentTemplate.value || !productId.value) return;
+  const data = await previewMedia({
+    templateId: currentTemplate.value.templateId!,
+    goodsList: [
+      {
+        label: "a",
+        value: productId.value[0]
       }
     ]
   });
   previewImage.value = data.data;
 };
+
+watch(
+  [currentTemplate, productId],
+  () => {
+    preview();
+  },
+  {
+    immediate: true,
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,7 +1,13 @@
 <template>
   <div class="template-container">
     <TableVue></TableVue>
-    <a-modal v-model:visible="dispatchModal" title="设备下发" fullscreen :footer="false">
+    <a-modal
+      v-model:visible="dispatchModal"
+      :body-style="{ height: '100%', padding: '0' }"
+      title="设备下发"
+      fullscreen
+      :footer="false"
+    >
       <Dispatch></Dispatch>
     </a-modal>
 

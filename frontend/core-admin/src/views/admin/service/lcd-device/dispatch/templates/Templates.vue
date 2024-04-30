@@ -22,7 +22,7 @@
       </div>
     </a-card>
 
-    <a-spin :loading="loading">
+    <a-spin :loading="loading" class="w-100">
       <a-row :gutter="8">
         <a-col
           v-for="item in templateList"
@@ -34,13 +34,13 @@
         >
           <a-card
             hoverable
-            class="image-card"
+            class="image-card w-100"
             :body-style="{ padding: '0 8px' }"
             :class="{ active: currentTemplate?.templateId === item.templateId }"
           >
             <template #cover>
               <div class="text-center image">
-                <a-image alt="dessert" height="100px" :src="item.imgSrc" />
+                <a-image class="w-100" alt="dessert" height="100px" :src="item.imgSrc" />
               </div>
             </template>
             <a-card-meta :title="item.templateName">
@@ -59,7 +59,8 @@
 import { listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { onMounted, ref } from "vue";
+import { ref, watch } from "vue";
+import { dispatchModal, form } from "../../data/form";
 import { currentTemplate } from "../data/data";
 
 const templateList = ref<ITemplate[]>();
@@ -83,7 +84,8 @@ const getList = async () => {
   }
 };
 
-onMounted(() => {
+watch(dispatchModal, () => {
+  query.value.resolutionId = form.value.resolutionId;
   getList();
 });
 const selectItem = (item: ITemplate) => {

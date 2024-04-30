@@ -3,20 +3,22 @@
     <a-tabs>
       <a-tab-pane key="file" title="批量迁移">
         <div class="upload flex flex-s flex-col" @click="uploadFile(upload.migration)">
-          <IconPlus class="text-24" />
-          <div>批量迁移</div>
-          <div class="mt-12">
-            <a-link type="text" class="text-12" @click.stop="downloadMigrationFile">
-              批量迁移模板 <IconDownload />
-            </a-link>
+          <div class="flex flex-s flex-col gr-12">
+            <IconPlus class="text-32" />
+            <div>批量迁移</div>
+            <div>
+              <a-link type="text" class="text-12" @click.stop="downloadMigrationFile">
+                批量迁移模板 <IconDownload />
+              </a-link>
+            </div>
           </div>
         </div>
       </a-tab-pane>
-      <a-tab-pane key="allocate" title="入库">
-        <div v-auth class="upload flex flex-s flex-col" @click="uploadFile(upload.storage)">
-          <IconPlus class="text-24" />
+      <a-tab-pane key="allocate" title="入库" :disabled="!userInfo.$state?.userInfo.admin">
+        <div class="upload flex flex-s flex-col gr-12" @click="uploadFile(upload.storage)">
+          <IconPlus class="text-32" />
           <div>入库</div>
-          <div class="mt-12">
+          <div>
             <a-link type="text" class="text-12" @click.stop="fileTemplate(download.storage)">
               入库模板 <IconDownload />
             </a-link>
@@ -35,11 +37,13 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
+import { userStore } from "@/store/modules/user/user";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
+const userInfo = userStore();
 type Props = {
   upload: {
     /* 上传文件：转移 */
