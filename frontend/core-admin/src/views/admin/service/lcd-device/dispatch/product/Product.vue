@@ -32,6 +32,7 @@
       :row-selection="{
         type: 'radio'
       }"
+      :pagination="false"
       @cell-click="selectItem"
     ></a-table>
   </div>
@@ -55,7 +56,9 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  goodsName: ""
+  goodsName: "",
+  orderByColumn: "goods_id",
+  isAsc: "desc"
 });
 const getList = async () => {
   try {

@@ -3,7 +3,7 @@ import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const table = ref<TableConfig<LibrarySize>>({
-  rowKey: "",
+  rowKey: "mediaId",
   data: [],
   loading: false
 });

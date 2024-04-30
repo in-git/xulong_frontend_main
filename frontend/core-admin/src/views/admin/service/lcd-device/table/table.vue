@@ -3,7 +3,7 @@
     <TableHead />
     <a-table
       v-model:selected-keys="keys"
-      row-key="sizeId"
+      :row-key="table.rowKey"
       :row-selection="{
         selectedRowKeys: keys
       }"
@@ -41,11 +41,14 @@
           </a-dropdown-button>
         </div>
       </template>
+
+      <template #status="{ record }"> {{ isOnline(record.status) }}</template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
+import { isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
