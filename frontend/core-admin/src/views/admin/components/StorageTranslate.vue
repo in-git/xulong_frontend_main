@@ -74,8 +74,7 @@ const result = ref();
 const uploadFile = async (url: string) => {
   const file = await useUploadFile(".xlsx");
   const { data } = await updateFile(file, url);
-  result.value = data.data;
-
+  result.value = data.data.data;
   if (data.code === 200) {
     modal.value = true;
   } else {

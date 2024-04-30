@@ -14,7 +14,8 @@ export const query = ref<IQueryParams>({
   pageSize: 10,
   total: 0,
   mType: ["0", "1", "2", "3"],
-  keyword: ""
+  keyword: "",
+  scope: "3"
 });
 
 // 已选中的元素数组

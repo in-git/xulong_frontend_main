@@ -41,6 +41,7 @@
           </div>
 
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-select v-model="query.scope" :options="scopeOptions" @change="list"> </a-select>
         </div>
 
         <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
@@ -54,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";

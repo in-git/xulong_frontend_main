@@ -1,7 +1,7 @@
 const columns: any[] = [
   {
     dataIndex: "mediaId",
-    title: "媒体ID"
+    title: "设备ID"
   },
   {
     dataIndex: "status",

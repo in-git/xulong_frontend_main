@@ -2,23 +2,25 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item label="设备ID">
+        <a-form-item :label="t['设备ID']" :disabled="disabled">
           <a-input v-model="form.mediaId" :max-length="16" allow-clear></a-input>
         </a-form-item>
-        <a-form-item label="区域">
+        <a-form-item :label="t['区域']">
           <a-input v-model="form.location" allow-clear></a-input>
         </a-form-item>
-        <a-form-item label="MAC地址">
+        <a-form-item :label="t['MAC地址']" :disabled="disabled">
           <a-input v-model="form.mac" allow-clear></a-input>
         </a-form-item>
-        <a-form-item label="尺寸选择">
+        <a-form-item :label="t['尺寸选择']" :disabled="disabled">
           <a-select
             v-model="form.resolutionId"
             allow-clear
             :options="librarySizeOptions"
           ></a-select>
         </a-form-item>
-        <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
+        <a-button :loading="loading" long type="primary" html-type="submit">
+          {{ t["确定"] }}
+        </a-button>
       </a-card>
     </a-form>
   </div>
@@ -26,12 +28,20 @@
 
 <script setup lang="ts">
 import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
+import translate from "@/hook/useTranslate";
+import { userStore } from "@/store/modules/user/user";
 import { resp } from "@/utils/form";
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { getTagSize, list } from "../data/curd";
 import { form, showForm, sizeResetForm } from "../data/form";
 import { librarySizeOptions } from "../data/table";
 
+const t = translate("LCD设备");
+const userInfo = userStore();
+
+const disabled = computed(() => {
+  return !userInfo.$state.userInfo?.admin;
+});
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
