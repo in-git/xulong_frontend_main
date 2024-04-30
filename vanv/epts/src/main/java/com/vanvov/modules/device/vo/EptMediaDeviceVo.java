@@ -124,8 +124,7 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     /**
      * 门店ID
      */
-    @FieldExecuteAttr
-    @ExcelProperty(value = "门店ID", converter = CustomLongConverter.class)
+    @ExcelIgnore
     private Long deptId;
 
     /**

@@ -326,6 +326,8 @@ public class QuartzJobs {
         } else {
             logger.info("还原 {} => {}", jobs.getName(), fields);
         }
-        iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, Arrays.stream(strings).filter(StrUtils::isInteger).toArray(Object[]::new));
+        Object[] objects = Arrays.stream(strings).filter(StrUtils::isInteger).toArray(Object[]::new);
+        iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
+        iModuleService.renderRGBBySearch(configure, null, objects);
     }
 }

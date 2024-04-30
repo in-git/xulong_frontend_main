@@ -23,6 +23,7 @@ import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
@@ -160,7 +161,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             log.info("{} 无需即刻渲染", subs.getName());
             return template;
         }
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getTemplateId, id);
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowIdStr());
+        iModuleService.renderBachBySearch(configure, EptPriceTag::getTemplateId, id);
+        iModuleService.renderRGBBySearch(configure, EptMediaDevice::getTemplateId, id);
         return template;
     }
 

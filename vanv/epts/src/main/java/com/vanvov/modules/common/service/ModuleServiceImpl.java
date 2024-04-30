@@ -1252,7 +1252,7 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val)
+        wrapper.eq(column != null && val.length == 1, column, val[0]).in(column != null && val.length > 1, column, val)
                 // 非模板市场模版
                 .ne(EptMediaDevice::getTemplateId, 0)
                 // 模版ID不能为NULL
@@ -1266,6 +1266,7 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("No associated tags found.");
             return;
         }
+
         // 触发下发商品集合
         if (configure.isProduct()) {
             Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());

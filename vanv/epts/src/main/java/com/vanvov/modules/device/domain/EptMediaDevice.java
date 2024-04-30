@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -17,9 +16,8 @@ import java.util.Date;
  * @date 2024-03-01
  */
 @Data
-@Accessors
 @NoArgsConstructor
-@TableName("ept_media_device")
+@TableName(value = "ept_media_device", autoResultMap = true)
 public class EptMediaDevice implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -312,7 +312,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             // 存储下发记录
             recordData(sysUser.getUserName(), sysUser.getNickName(), "SUNLUX", objects.toArray(EptGoodsVo[]::new));
             // 下发数据
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new));
+            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+            Object[] val = objects.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
+            iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
+            iModuleService.renderRGBBySearch(configure, null, val);
             return MessageUtils.message(locale, "goods.batch.success", objects.size(), (integer - objects.size()), integer, message.replace("[NONE]", ""), locale);
         }
         // 全部更新失败
@@ -490,7 +493,10 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 下发
         if (count > 0) {
-            iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, products.toArray(Object[]::new));
+            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+            Object[] val = products.toArray(Object[]::new);
+            iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
+            iModuleService.renderRGBBySearch(configure, null, val);
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""));
         }
         throw new CustomI18nException("goods.batch.error", message);
@@ -631,8 +637,9 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
         }
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr()), EptPriceTag::getGoodsId, objects);
-
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+        iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
+        iModuleService.renderRGBBySearch(configure, null, objects);
 
         Locale locale = tokenService.getBrowseLocale();
         // 错误消息

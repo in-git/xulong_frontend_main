@@ -61,7 +61,6 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
 import javax.servlet.http.HttpServletRequest;
@@ -244,7 +243,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
     }
 
-    @Transactional(rollbackFor = Exception.class)
     @Override
     public void bound(EptMediaDeviceVo vo) {
         String mediaId = vo.getMediaId();
@@ -273,6 +271,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
+
         iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, mediaId);
     }
 
@@ -669,7 +668,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     public List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list, boolean comma) {
         if (list == null || list.isEmpty()) return list;
         // 门店
-        String[] array = list.stream().map(EptMediaDeviceVo::getMediaId).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        Long[] array = list.stream().map(EptMediaDeviceVo::getDeptId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
         Map<Long, String> markets = new HashMap<>();
         if (array.length > 0) {
             LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
