@@ -32,8 +32,44 @@
         <include refid="EptMediaDevice_Column_List"/>
         from ept_media_device
         <where>
-            <if test="ew.mac != null  and ew.mac != ''">
-                and mac = #{ew.mac}
+            <if test="ew.keyword != null  and ew.keyword != ''">
+                <choose>
+                    <when test="ew.mType != null and ew.mType !=''">
+                        and (
+                        <trim prefixOverrides="or">
+                            <!-- 商品名称 -->
+                            <if test="ew.params.products !=null and ew.params.products.length &gt; 0">
+                                <if test="ew.mType.contains('0'.toString()) or ew.mType.contains('5'.toString())">
+                                    or JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY
+                                    <foreach item="item" index="index" collection="ew.params.products" open="("
+                                             separator=","
+                                             close=")">
+                                        #{item}
+                                    </foreach>)
+                                </if>
+                            </if>
+                            <!-- 模版名称 -->
+                            <if test="ew.mType.contains('1'.toString())">
+                                or template_id in(select template_id
+                                from ept_template
+                                where instr(template_name,#{ew.keyword}) > 0)
+                            </if>
+                            <!-- LCD设备ID -->
+                            <if test="ew.mType.contains('3'.toString())">
+                                or media_id like concat('%',#{ew.keyword})
+                            </if>
+                            <!-- 设备区域 -->
+                            <if test="ew.mType.contains('4'.toString())">
+                                or instr(location,#{ew.keyword}) > 0
+                            </if>
+                            or 0
+                        </trim>
+                        )
+                    </when>
+                    <otherwise>
+                        and tag_code like concat('%',#{ew.keyword})
+                    </otherwise>
+                </choose>
             </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
@@ -41,27 +77,10 @@
             <if test="ew.location != null  and ew.location != ''">
                 and location = #{ew.location}
             </if>
-            <if test="ew.uri != null  and ew.uri != ''">
-                and uri = #{ew.uri}
-            </if>
-            <if test="ew.refreshTimes != null ">
-                and refresh_times = #{ew.refreshTimes}
-            </if>
-            <if test="ew.lastUpdateTime != null ">
-                and last_update_time = #{ew.lastUpdateTime}
-            </if>
-            <if test="ew.lastOnlineTime != null ">
-                and last_online_time = #{ew.lastOnlineTime}
-            </if>
-            <if test="ew.templateId != null ">
-                and template_id = #{ew.templateId}
-            </if>
             <if test="ew.resolutionId != null ">
                 and resolution_id = #{ew.resolutionId}
             </if>
-            <if test="ew.nLast != null ">
-                and n_last = #{ew.nLast}
-            </if>
+
             <if test="ew.fwVersion != null  and ew.fwVersion != ''">
                 and fw_version = #{ew.fwVersion}
             </if>
