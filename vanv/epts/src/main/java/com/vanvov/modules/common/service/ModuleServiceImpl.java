@@ -1012,8 +1012,18 @@ public class ModuleServiceImpl implements IModuleService {
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
+                    // 查询绘制顺序
+                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_BATCH + t1.getTagCode();
+                    Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
+                    boolean overwrite = draw_num == null || draw_num < Long.parseLong(configure.getBatchName());
                     // 设置预览图
-                    String imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
+                    String imgSrc;
+                    if (overwrite) {
+                        imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
+                        redisCacheService.setObjectCache(DRAW_KEY, Long.parseLong(configure.getBatchName()), 12, TimeUnit.HOURS);
+                    } else {
+                        imgSrc = t1.getImgSrc();
+                    }
                     t1.setImgSrc(imgSrc);
                     // 移除模版更新
                     t1.setTemplateId(null);
@@ -1024,7 +1034,12 @@ public class ModuleServiceImpl implements IModuleService {
                         StringBuilder builder = new StringBuilder();
                         String rename = StrUtils.subAfterStr(t1.getTagCode(), 10);
                         for (int i = 0; i < bufferList.size(); i++) {
-                            String str = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i));
+                            String str;
+                            if (overwrite) {
+                                str = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i));
+                            } else {
+                                str = imgSrc.substring(0, imgSrc.lastIndexOf("/")) + "/" + rename + "_" + (i + 1) + ".bmp";
+                            }
                             builder.append(config.isOss() ? "" : httpPre).append(str);
                             if (i < bufferList.size() - 1) {
                                 builder.append("#");
@@ -1194,8 +1209,17 @@ public class ModuleServiceImpl implements IModuleService {
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
                 // 设置参数
                 for (EptMediaDevice t1 : t.getValue()) {
+                    // 查询绘制顺序
+                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_BATCH + t1.getMediaId();
+                    Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
                     // 设置预览图
-                    String imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", image);
+                    String imgSrc;
+                    if (draw_num == null || draw_num < Long.parseLong(configure.getBatchName())) {
+                        imgSrc = t1.getUri();
+                    } else {
+                        imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", image);
+                        redisCacheService.setObjectCache(DRAW_KEY, Long.parseLong(configure.getBatchName()), 12, TimeUnit.HOURS);
+                    }
                     t1.setUri(imgSrc);
                     // 移除模版更新
                     t1.setTemplateId(null);

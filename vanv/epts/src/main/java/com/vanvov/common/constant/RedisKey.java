@@ -145,4 +145,9 @@ public class RedisKey {
      * 已使用基站
      */
     public static final String EACH_STATION_IN_PRICE_TAG = PREFIX + "EACH_STATION_IN_PRICE_TAG:";
+
+    /**
+     * 各价签最后绘制批次号
+     */
+    public static final String EACH_PRICE_TAG_DRAW_BATCH = PREFIX + "EACH_PRICE_TAG_DRAW_BATCH:";
 }
