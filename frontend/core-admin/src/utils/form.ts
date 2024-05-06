@@ -87,10 +87,11 @@ type OptionParams = {
 /* 获取label,且翻译options */
 export const getOptionLabel = (config: OptionParams) => {
   const opts = translateOptions(config.options, config.moduleName);
-  return opts.find((e) => {
+  const result = opts.find((e) => {
     if (e.value === config.value) {
       return e;
     }
     return undefined;
   });
+  return result ? result.label : "";
 };

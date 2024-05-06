@@ -41,7 +41,7 @@
           </div>
 
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
-          <a-select v-model="query.scope" :options="scopeOptions" @change="list"> </a-select>
+          <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
 
         <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
@@ -77,6 +77,11 @@ const tc = translate("公共模块");
 const t = translate("LCD设备");
 
 const translateModal = ref(false);
+
+const changeScope = () => {
+  query.value.pageNum = 1;
+  list();
+};
 </script>
 
 <style lang="scss" scoped>

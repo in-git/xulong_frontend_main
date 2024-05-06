@@ -81,8 +81,7 @@ const list: Types[] = [
     async upload() {
       const file = await useUploadFile(".xls,.xlsx");
       const { data } = await updateFile(file, "/media/device/xlsx", "0");
-      resultModel.value = true;
-      batchAddTagResult.value = data.data;
+      getResult(data);
     },
     auth: true
   },

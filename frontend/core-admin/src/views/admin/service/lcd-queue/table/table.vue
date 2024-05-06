@@ -20,6 +20,15 @@
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
+      <template #triggerType="{ record }">
+        {{
+          getOptionLabel({
+            options: triggerTypeOptions,
+            value: record.triggerType,
+            moduleName: "下发记录"
+          })
+        }}
+      </template>
       <template #status="{ record }">
         {{
           getOptionLabel({
@@ -39,6 +48,7 @@ import { onMounted } from "vue";
 import { lightQueueStatus } from "../../light-queue/data/options";
 import columns from "../data/column";
 import { list } from "../data/curd";
+import { triggerTypeOptions } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 

@@ -43,7 +43,7 @@
             options: lightQueueStatus,
             value: record.status,
             moduleName: "闪灯记录"
-          })?.label
+          })
         }}
       </template>
     </a-table>

@@ -76,8 +76,6 @@ onMounted(() => {
   getList();
 });
 const selectItem = (item: any) => {
-  console.log(item);
-
   productId.value = [item.goodsId];
 };
 const onPageChange = (num: number) => {

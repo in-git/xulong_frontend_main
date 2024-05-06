@@ -25,7 +25,7 @@
             options: triggerOptions,
             value: record.status,
             moduleName: "公共模块"
-          })?.label
+          })
         }}
       </template>
       <template #operation="{ record }">

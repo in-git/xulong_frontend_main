@@ -10,7 +10,7 @@
     </a-card>
     <a-card class="mt-12 text-center">
       <a-empty v-if="!previewImage"> </a-empty>
-      <a-image v-else :src="previewImage"></a-image>
+      <a-image v-else width="400px" :src="previewImage"></a-image>
     </a-card>
   </div>
 </template>

@@ -227,6 +227,3 @@ export const aliasOptions: any = {
   a: "分屏A",
   b: "分屏B"
 };
-export const triggerType = {
-  0: ""
-};
