@@ -18,7 +18,14 @@
             <!-- 封面图片 -->
             <div v-if="item.status === '0'" class="media">
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
-              <video v-else-if="1" :key="item.uri" controls :src="item.uri" height="120"></video>
+              <video
+                v-else-if="1"
+                :key="item.uri"
+                controls
+                :src="item.uri"
+                height="120"
+                controlslist="nodownload"
+              ></video>
             </div>
             <div v-else-if="item.status === '1'" class="media audit">{{ t["正在审核"] }}</div>
             <div v-else-if="item.status === '2'" class="media reject">

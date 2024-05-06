@@ -44,7 +44,8 @@ import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
-import { onMounted, ref } from "vue";
+import { ref, watch } from "vue";
+import { dispatchModal, form } from "../../data/form";
 import columns from "../data/columns";
 import { productId } from "../data/data";
 
@@ -57,6 +58,7 @@ const query = ref<IQueryParams>({
   pageSize: 10,
   total: 0,
   goodsName: "",
+  goodsId: "",
   orderByColumn: "goods_id",
   isAsc: "desc"
 });
@@ -72,9 +74,6 @@ const getList = async () => {
   }
 };
 
-onMounted(() => {
-  getList();
-});
 const selectItem = (item: any) => {
   productId.value = [item.goodsId];
 };
@@ -82,6 +81,17 @@ const onPageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
 };
+
+watch(dispatchModal, () => {
+  if (!dispatchModal) return;
+  const ids: any[] = form.value.goodsList;
+  if (ids) {
+    // eslint-disable-next-line prefer-destructuring
+    productId.value = [ids[0].value];
+  }
+
+  getList();
+});
 </script>
 
 <style lang="scss" scoped>

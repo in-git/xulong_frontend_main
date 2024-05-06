@@ -3,10 +3,6 @@
     <TableHead />
     <a-table
       v-model:selected-keys="keys"
-      row-key="sizeId"
-      :row-selection="{
-        selectedRowKeys: keys
-      }"
       :loading="table.loading"
       :data="table.data"
       :bordered="false"

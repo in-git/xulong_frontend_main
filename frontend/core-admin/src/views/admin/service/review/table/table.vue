@@ -38,7 +38,13 @@
       </template>
       <template #uri="{ record }">
         <img v-if="record.type === '0'" :src="record.uri" height="80" />
-        <video v-else-if="record.type === '1'" controls :src="record.uri" height="80"></video>
+        <video
+          v-else-if="record.type === '1'"
+          controls
+          :src="record.uri"
+          height="80"
+          controlslist="nodownload"
+        ></video>
       </template>
       <template #status="{ record }">
         <a-badge :color="getStatus(record.status).color"></a-badge>

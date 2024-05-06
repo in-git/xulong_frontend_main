@@ -24,7 +24,7 @@ const formObj: Media = {
   resolutionWidth: 0,
   resolutionHeight: 0,
   nlast: "",
-  goodsList: null
+  goodsList: []
 };
 export const form = ref<Media>({
   ...formObj

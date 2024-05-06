@@ -38,5 +38,5 @@ export interface Media {
   resolutionWidth: number;
   resolutionHeight: number;
   nlast: string;
-  goodsList: null;
+  goodsList: any[];
 }

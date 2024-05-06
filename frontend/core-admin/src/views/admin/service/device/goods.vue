@@ -166,15 +166,6 @@ watch(showDispatch, () => {
   goodsList.value = form.value.goodsList!;
   currentScreen.value = "a";
 });
-const status = (goodsId: string): "normal" | "success" | "warning" | "danger" | undefined => {
-  let result;
-  goodsList.value.forEach((e) => {
-    if (e.value === goodsId) {
-      result = "success";
-    }
-  });
-  return result;
-};
 </script>
 
 <style lang="scss" scoped>

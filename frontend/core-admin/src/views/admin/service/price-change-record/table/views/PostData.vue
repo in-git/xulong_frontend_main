@@ -13,8 +13,14 @@
       <a-descriptions-item :label="t['零售价']">
         {{ data.retailPrice }}
       </a-descriptions-item>
+      <a-descriptions-item :label="t['会员价']">
+        {{ data.memberPrice }}
+      </a-descriptions-item>
+      <a-descriptions-item :label="t['促销价']">
+        {{ data.salePrice }}
+      </a-descriptions-item>
       <a-descriptions-item :label="t['商品图片']">
-        <a-image :src="data.goodsPhoto" width="200px"> </a-image>
+        <a-image v-if="data.goodsPhoto" :src="data.goodsPhoto" width="200px"> </a-image>
       </a-descriptions-item>
     </a-descriptions>
   </div>

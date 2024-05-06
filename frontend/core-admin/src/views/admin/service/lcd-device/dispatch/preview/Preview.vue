@@ -27,7 +27,7 @@ const t = translate("LCD设备");
 const bound = () => {
   if (!currentTemplate.value) return;
   resp(boundMedia, {
-    templateId: currentTemplate.value.templateId,
+    templateId: currentTemplate.value,
     mediaId: form.value.mediaId,
     goodsList: [
       {
@@ -40,7 +40,7 @@ const bound = () => {
 const preview = async () => {
   if (!currentTemplate.value) return;
   const data = await previewMedia({
-    templateId: currentTemplate.value.templateId!,
+    templateId: currentTemplate.value,
     goodsList: [
       {
         label: "a",
@@ -54,6 +54,7 @@ const preview = async () => {
 watch(
   [currentTemplate, productId],
   () => {
+    if (!currentTemplate.value) return;
     preview();
   },
   {

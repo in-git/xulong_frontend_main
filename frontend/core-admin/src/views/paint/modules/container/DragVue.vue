@@ -64,6 +64,7 @@
           :height="item.h"
           :src="item.src"
           :controls="true"
+          controlslist="nodownload"
         >
           <source :key="item.src" />
         </video>

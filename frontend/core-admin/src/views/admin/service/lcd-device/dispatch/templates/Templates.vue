@@ -36,7 +36,7 @@
             hoverable
             class="image-card w-100"
             :body-style="{ padding: '0 8px' }"
-            :class="{ active: currentTemplate?.templateId === item.templateId }"
+            :class="{ active: currentTemplate === item.templateId }"
           >
             <template #cover>
               <div class="text-center image">
@@ -87,11 +87,13 @@ const getList = async () => {
 };
 
 watch(dispatchModal, () => {
+  if (!dispatchModal) return;
   query.value.resolutionId = form.value.resolutionId;
+  currentTemplate.value = form.value.templateId!;
   getList();
 });
 const selectItem = (item: ITemplate) => {
-  currentTemplate.value = item;
+  currentTemplate.value = item.templateId;
 };
 const onPageChange = (num: number) => {
   query.value.pageNum = num;

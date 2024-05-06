@@ -38,6 +38,7 @@
               class="flex-1"
               height="120"
               controls
+              controlslist="nodownload"
               :src="record.goodsVideo"
             ></video>
             <div class="create-button" @click="setVideo">
