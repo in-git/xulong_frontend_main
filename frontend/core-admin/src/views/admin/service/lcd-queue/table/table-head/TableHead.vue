@@ -34,7 +34,7 @@
               <IconPlus />
             </template>
           </a-button> -->
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-button @click="list" type="primary">{{ tc["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
