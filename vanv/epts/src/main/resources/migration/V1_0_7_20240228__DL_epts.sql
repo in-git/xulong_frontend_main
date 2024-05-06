@@ -88,7 +88,7 @@ CREATE TABLE `ept_media_queue` (
   `send_time` datetime DEFAULT NULL COMMENT '下发时间',
   `done_time` datetime DEFAULT NULL COMMENT '完成时间',
   `retry_times` tinyint(2) DEFAULT NULL COMMENT '重试次数',
-  `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1更新中 2已完成 4已超时)',
+  `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1待更新 2更新中 3已更新 4已超时)',
   `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)',
   `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',

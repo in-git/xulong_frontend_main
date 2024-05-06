@@ -18,6 +18,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.OnlineStatus;
+import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.http.HttpHelper;
@@ -46,6 +47,8 @@ import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
+import com.vanvov.modules.queue.domain.EptMediaQueue;
+import com.vanvov.modules.queue.mapper.EptMediaQueueMapper;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.store.domain.EptStore;
@@ -99,6 +102,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final AliProperties properties;
 
     private final TokenService tokenService;
+
+    private final EptMediaQueueMapper eptMediaQueueMapper;
 
     private final IEptStoreService iEptStoreService;
 
@@ -773,6 +778,13 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             log.debug("This is the last version: {} => {}", id, nLast);
             return;
         }
+        // 更新下发队列状态
+        LambdaUpdateWrapper<EptMediaQueue> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.set(EptMediaQueue::getDoneTime, new Date())
+                .set(EptMediaQueue::getStatus, QueueStatus.UPDATED)
+                .eq(EptMediaQueue::getMediaId, object.getMediaId()).eq(EptMediaQueue::getNLast, object.getNLast());
+        eptMediaQueueMapper.update(updateWrapper);
+
         // 模版数据
         EptTemplateSubs subs = iModuleService.readCacheTemplate(object.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
         // 处理视频

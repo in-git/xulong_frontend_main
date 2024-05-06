@@ -133,11 +133,11 @@ public class EptMediaQueueVo extends PramsVo implements Serializable {
     private Integer retryTimes;
 
     /**
-     * 刷新状态(1更新中 2已完成 4已超时)
+     * 刷新状态(1待更新 2更新中 3已更新 4已超时)
      */
-    @ApiModelProperty("刷新状态(1更新中 2已完成 4已超时)")
+    @ApiModelProperty("刷新状态(1待更新 2更新中 3已更新 4已超时)")
     @FieldExecuteAttr
-    @ExcelProperty("刷新状态(1更新中 2已完成 4已超时)")
+    @ExcelProperty("刷新状态(1待更新 2更新中 3已更新 4已超时)")
     private String status;
 
     /**
