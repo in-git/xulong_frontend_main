@@ -782,7 +782,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         LambdaUpdateWrapper<EptMediaQueue> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(EptMediaQueue::getDoneTime, new Date())
                 .set(EptMediaQueue::getStatus, QueueStatus.UPDATED)
-                .eq(EptMediaQueue::getMediaId, object.getMediaId()).eq(EptMediaQueue::getNLast, object.getNLast());
+                .eq(EptMediaQueue::getStatus, QueueStatus.UPDATING)
+                .eq(EptMediaQueue::getMediaId, id)
+                .eq(EptMediaQueue::getNLast, object.getNLast());
         eptMediaQueueMapper.update(updateWrapper);
 
         // 模版数据
