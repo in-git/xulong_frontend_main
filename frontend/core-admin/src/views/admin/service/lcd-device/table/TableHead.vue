@@ -16,7 +16,7 @@
               <a-input
                 v-model="query.keyword"
                 :placeholder="t['设备ID,区域,模板名称']"
-                @keydown.enter="list"
+                @keydown.enter="search"
               />
             </a-form-item>
           </a-col>

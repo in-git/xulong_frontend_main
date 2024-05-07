@@ -47,15 +47,14 @@
         {{ data.salePrice }}
       </a-descriptions-item>
  -->
-      <template #change="{ record }">
-        <div v-if="getPostData(record.postData).retailPrice">
-          {{ ts["零售价"] }} <a-tag>{{ getPostData(record.postData).retailPrice }}</a-tag>
+      <template #rawData="{ record }">
+        <div v-for="item in changeOptions" :key="item.value" class="mb-4">
+          {{ ts[item.label] }} <a-tag>{{ getPostData(record.rawData)[item.value] || "-" }}</a-tag>
         </div>
-        <div v-if="getPostData(record.postData).memberPrice" class="my-8">
-          {{ ts["会员价"] }} <a-tag>{{ getPostData(record.postData).memberPrice }}</a-tag>
-        </div>
-        <div v-if="getPostData(record.postData).salePrice" class="my-8">
-          {{ ts["促销价"] }} <a-tag>{{ getPostData(record.postData).salePrice }}</a-tag>
+      </template>
+      <template #postData="{ record }">
+        <div v-for="item in changeOptions" :key="item.value" class="mb-4">
+          {{ ts[item.label] }} <a-tag>{{ getPostData(record.postData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
     </a-table>
@@ -72,6 +71,20 @@ import { resetLcdForm } from "../data/form";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
+const changeOptions = [
+  {
+    label: "零售价",
+    value: "retailPrice"
+  },
+  {
+    label: "会员价",
+    value: "memberPrice"
+  },
+  {
+    label: "促销价",
+    value: "salePrice"
+  }
+];
 /*  */
 const ts = translate("商品信息");
 
