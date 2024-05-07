@@ -45,6 +45,12 @@
         </div>
 
         <div class="flex gc-4">
+          <a-button @click="relations">
+            绑定关系
+            <template #icon>
+              <IconDownload />
+            </template>
+          </a-button>
           <a-button @click="manifest">
             设备清单
             <template #icon>
@@ -63,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { lcdManifest } from "@/api/service/lcd-device/lcd-device";
+import { lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
 import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
@@ -73,6 +79,9 @@ import { query } from "../data/table";
 
 const manifest = () => {
   lcdManifest();
+};
+const relations = () => {
+  lcdRelations();
 };
 /* 转移，入库 */
 const translateProps = {

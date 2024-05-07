@@ -85,6 +85,11 @@ export const downloadManifest = () => {
     method: "post"
   });
 };
+
 export const lcdManifest = () => {
   return fileTemplate("/media/device/manifest?scope=0");
+};
+
+export const lcdRelations = () => {
+  return fileTemplate("/media/device/relations?scope=0");
 };
