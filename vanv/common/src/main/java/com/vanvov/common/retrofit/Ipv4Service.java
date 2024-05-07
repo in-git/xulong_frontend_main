@@ -3,7 +3,7 @@ package com.vanvov.common.retrofit;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.GET;
-import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 /**
  * @author HuangYongLang
@@ -12,9 +12,9 @@ import retrofit2.http.Path;
  * @date 2024/5/6
  */
 public interface Ipv4Service {
-    @GET("ipJson.jsp?type=0")
-    Call<ResponseBody> ipv4();
+    @GET("ipJson.jsp")
+    Call<ResponseBody> ipv4(@Query("type") String type);
 
-    @GET("ipJson.jsp?type=1&ip={ip}")
-    Call<ResponseBody> who(@Path("ip") String ip);
+    @GET("ipJson.jsp")
+    Call<ResponseBody> who(@Query("type") String type, @Query("ip") String ip);
 }

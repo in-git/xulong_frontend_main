@@ -50,7 +50,7 @@ public final class AddressUtils {
                     .build();
 
             Ipv4Service ipv4Service = retrofit.create(Ipv4Service.class);
-            Call<ResponseBody> call = ipv4Service.ipv4();
+            Call<ResponseBody> call = ipv4Service.ipv4("0");
             RetryPolicy<Response<ResponseBody>> retryPolicy = RetryPolicy.<Response<ResponseBody>>builder()
                     .withDelay(Duration.ofMillis(3000))
                     .withJitter(.25)
@@ -86,7 +86,7 @@ public final class AddressUtils {
                     .build();
 
             Ipv4Service ipv4Service = retrofit.create(Ipv4Service.class);
-            Call<ResponseBody> call = ipv4Service.who(ip);
+            Call<ResponseBody> call = ipv4Service.who("1", ip);
             RetryPolicy<Response<ResponseBody>> retryPolicy = RetryPolicy.<Response<ResponseBody>>builder()
                     .withDelay(Duration.ofMillis(3000))
                     .withJitter(.25)
