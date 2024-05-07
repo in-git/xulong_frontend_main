@@ -26,12 +26,18 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
+import { onUnmounted } from "vue";
 import { dispatchModal, showForm } from "./data/form";
+import { query } from "./data/table";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
 
 const t = translate("公共模块");
+onUnmounted(() => {
+  dispatchModal.value = false;
+  query.value.pageNum = 1;
+});
 </script>
 
 <style lang="scss" scoped></style>

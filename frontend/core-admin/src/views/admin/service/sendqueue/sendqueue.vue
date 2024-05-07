@@ -46,10 +46,16 @@
         <template #index="{ rowIndex }">
           {{ rowIndex + 1 }}
         </template>
-        <template #triggerType="{ record }">
-          <a-tag>{{ t[record.triggerType] }} </a-tag>
-        </template>
 
+        <template #triggerType="{ record }">
+          {{
+            getOptionLabel({
+              options: triggerTypeOptions,
+              value: record.triggerType,
+              moduleName: "下发记录"
+            })
+          }}
+        </template>
         <template #actions="{ record }">
           <a-link @click="reissue(record)">{{ t["补发"] }}</a-link>
           <a-tag class="mr-8" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
@@ -67,8 +73,10 @@ import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue
 import { QueueGroup } from "@/api/service/sendqueue/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 import { computed, onMounted, ref } from "vue";
+import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
 import { ITime, reissueTimeList } from "./sendqueue";

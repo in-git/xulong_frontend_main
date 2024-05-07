@@ -1,5 +1,5 @@
 import { goodsRecordList } from "@/api/service/goods/goods";
-import { showForm, sizeResetForm } from "./form";
+import { resetLcdForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
@@ -14,7 +14,7 @@ export const edit = async (id?: string) => {
   showForm.value = true;
 };
 export const create = async () => {
-  sizeResetForm();
+  resetLcdForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {

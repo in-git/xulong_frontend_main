@@ -36,62 +36,53 @@
           </a-dropdown-button>
         </div>
       </template>
-
-      <template #rawData="{ record }">
-        <a-button type="text" @click="setRawData(record)">
-          <IconEye />
-        </a-button>
-      </template>
-
-      <template #postData="{ record }">
-        <a-button type="text" @click="setPostData(record)">
-          <IconEye />
-        </a-button>
+      <!-- 
+     <a-descriptions-item :label="t['零售价']">
+        {{ data.retailPrice }}
+      </a-descriptions-item>
+      <a-descriptions-item :label="t['会员价']">
+        {{ data.memberPrice }}
+      </a-descriptions-item>
+      <a-descriptions-item :label="t['促销价']">
+        {{ data.salePrice }}
+      </a-descriptions-item>
+ -->
+      <template #change="{ record }">
+        <div v-if="getPostData(record.postData).retailPrice">
+          {{ ts["零售价"] }} <a-tag>{{ getPostData(record.postData).retailPrice }}</a-tag>
+        </div>
+        <div v-if="getPostData(record.postData).memberPrice" class="my-8">
+          {{ ts["会员价"] }} <a-tag>{{ getPostData(record.postData).memberPrice }}</a-tag>
+        </div>
+        <div v-if="getPostData(record.postData).salePrice" class="my-8">
+          {{ ts["促销价"] }} <a-tag>{{ getPostData(record.postData).salePrice }}</a-tag>
+        </div>
       </template>
     </a-table>
-
-    <a-modal v-model:visible="rowDataModal" :title="t['原始数据']">
-      <RawData :data="rawData"></RawData>
-    </a-modal>
-
-    <a-modal v-model:visible="postModal" :title="t['提交数据']">
-      <PostDataVue :data="postData"></PostDataVue>
-    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { GoodsRecord } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted, ref } from "vue";
+import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
+import { resetLcdForm } from "../data/form";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
-import PostDataVue from "./views/PostData.vue";
-import RawData from "./views/RawData.vue";
-
-const rawData = ref();
-const rowDataModal = ref(false);
 
 /*  */
+const ts = translate("商品信息");
 
-const postData = ref();
-const postModal = ref();
 const tc = translate("公共模块");
 const t = translate("变价记录");
 
-const setRawData = (record: GoodsRecord) => {
-  rawData.value = JSON.parse(record.rawData);
-  rowDataModal.value = true;
-};
-
-const setPostData = (record: GoodsRecord) => {
-  postData.value = JSON.parse(record.postData);
-  postModal.value = true;
+const getPostData = (json: string) => {
+  return JSON.parse(json);
 };
 onMounted(async () => {
+  resetLcdForm();
   await list();
 });
 

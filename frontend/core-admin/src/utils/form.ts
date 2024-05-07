@@ -88,7 +88,6 @@ type OptionParams = {
 /* 获取label,且翻译options */
 export const getOptionLabel = (config: OptionParams) => {
   const opts = translateOptions(useCloned(config.options).cloned.value, config.moduleName);
-  console.log(opts);
   const result = opts.find((e) => {
     if (e.value === config.value) {
       return e;

@@ -23,7 +23,7 @@
 
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="list">{{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -99,7 +99,10 @@ const tc = translate("公共模块");
 const t = translate("LCD设备");
 
 const translateModal = ref(false);
-
+const search = () => {
+  query.value.pageNum = 1;
+  list();
+};
 const changeScope = () => {
   query.value.pageNum = 1;
   list();

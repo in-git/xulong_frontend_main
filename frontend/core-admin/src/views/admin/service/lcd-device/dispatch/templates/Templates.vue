@@ -72,8 +72,11 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  templateName: ""
+  templateName: "",
+  orderByColumn: "template_id",
+  isAsc: "desc"
 });
+
 const getList = async () => {
   try {
     loading.value = true;
@@ -92,6 +95,7 @@ watch(dispatchModal, () => {
   currentTemplate.value = form.value.templateId!;
   getList();
 });
+
 const selectItem = (item: ITemplate) => {
   currentTemplate.value = item.templateId;
 };

@@ -26,9 +26,6 @@
         ></a-switch>
       </a-form-item>
     </a-form>
-    <a-row>
-      <a-col :offset="8"> <a-button size="mini" @click="onChange">重新生成</a-button></a-col>
-    </a-row>
   </x-collapse>
 </template>
 

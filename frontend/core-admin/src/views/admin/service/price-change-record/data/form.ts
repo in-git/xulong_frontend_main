@@ -6,7 +6,7 @@ export const form = ref<any>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetLcdForm = () => {
   form.value = {
     ...formObj
   };
