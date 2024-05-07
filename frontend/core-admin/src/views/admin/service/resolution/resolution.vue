@@ -192,7 +192,6 @@ import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
@@ -204,7 +203,6 @@ const exportConfig = ref({
   model: "",
   count: 100
 });
-const userInfo = getUserInfo();
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const t = translate("尺寸管理");
 const tc = translate("公共模块");

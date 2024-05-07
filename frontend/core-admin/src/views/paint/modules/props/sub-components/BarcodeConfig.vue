@@ -42,6 +42,15 @@ import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 const t = translate("模板模块");
 
 const onChange = async () => {
+  if (currentShape.value.rotate === "0") {
+    const temp = JSON.stringify(currentShape.value.w);
+    currentShape.value.w = Number(JSON.stringify(currentShape.value.h));
+    currentShape.value.h = Number(temp);
+  } else {
+    const temp = JSON.stringify(currentShape.value.h);
+    currentShape.value.h = Number(JSON.stringify(currentShape.value.w));
+    currentShape.value.w = Number(temp);
+  }
   const barcode = await previewBarCode({
     bgcolor: currentShape.value.bgcolor,
     showText: currentShape.value.showText,
@@ -53,7 +62,6 @@ const onChange = async () => {
     rotate: currentShape.value.rotate
   });
   currentShape.value.src = barcode.data;
-  currentShape.value.lockAspectRatio = true;
 };
 </script>
 

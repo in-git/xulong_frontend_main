@@ -1,6 +1,7 @@
 import http from "@/api/config/http";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
+import { fileTemplate } from "../utils";
 import { Media } from "./types";
 
 export function fetchMediaList(query: IQueryParams) {
@@ -77,3 +78,13 @@ export function previewMedia(data: PreviewMediaConfig) {
     data
   });
 }
+
+export const downloadManifest = () => {
+  return http.request({
+    url: `/media/device/manifest?scope=0`,
+    method: "post"
+  });
+};
+export const lcdManifest = () => {
+  return fileTemplate("/media/device/manifest?scope=0");
+};

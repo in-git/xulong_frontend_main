@@ -44,7 +44,15 @@
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
 
-        <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
+        <div class="flex gc-4">
+          <a-button @click="manifest">
+            设备清单
+            <template #icon>
+              <IconDownload />
+            </template>
+          </a-button>
+          <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
+        </div>
       </div>
     </a-card>
 
@@ -55,12 +63,17 @@
 </template>
 
 <script setup lang="ts">
+import { lcdManifest } from "@/api/service/lcd-device/lcd-device";
 import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
 import { create, list } from "../data/curd";
 import { query } from "../data/table";
+
+const manifest = () => {
+  lcdManifest();
+};
 /* 转移，入库 */
 const translateProps = {
   upload: {
