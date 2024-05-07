@@ -307,7 +307,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     @Override
     public int refModify(Long to, String[] serializable) {
         if (serializable == null || serializable.length == 0) return 0;
-        if (RefUtils.refObject(this, EptMediaDevice::getDeptId, to, EptMediaDevice::getMediaId, serializable, true)) {
+        if (RefUtils.refObject(this, EptMediaDevice::getDeptId, to, EptMediaDevice::getMediaId, serializable, true, null)) {
             // 解除模版绑定
             RefUtils.refObject(this, EptMediaDevice::getTemplateId, null, EptMediaDevice::getMediaId, serializable);
             // 多商品关系解除

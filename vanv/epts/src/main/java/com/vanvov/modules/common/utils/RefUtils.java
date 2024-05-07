@@ -56,12 +56,13 @@ public class RefUtils {
      * @param where        部分转移时条件字段
      * @param serializable 部分转移时条件参数
      * @param ne           存在则不做转移
+     * @param clear        置空字段
      */
-    public static <T> boolean refObject(IService<T> service, SFunction<T, ?> column, Long to, SFunction<T, ?> where, Serializable[] serializable, boolean ne) {
+    public static <T> boolean refObject(IService<T> service, SFunction<T, ?> column, Long to, SFunction<T, ?> where, Serializable[] serializable, boolean ne, SFunction<T, ?> clear) {
         if (serializable == null || serializable.length == 0) return false;
         LambdaUpdateWrapper<T> wrapper = new LambdaUpdateWrapper<>();
         // 转移数据
-        wrapper.set(column, to).ne(ne, column, to).eq(serializable.length == 1, where, serializable[0]).in(serializable.length > 1, where, Arrays.asList(serializable));
+        wrapper.set(column, to).set(clear != null, clear, null).ne(ne, column, to).eq(serializable.length == 1, where, serializable[0]).in(serializable.length > 1, where, Arrays.asList(serializable));
         return service.update(wrapper);
     }
 
@@ -74,7 +75,7 @@ public class RefUtils {
      * @param serializable 部分转移时条件参数
      */
     public static <T> void refObject(IService<T> service, SFunction<T, ?> column, Long to, SFunction<T, ?> where, Serializable[] serializable) {
-        refObject(service, column, to, where, serializable, false);
+        refObject(service, column, to, where, serializable, false, null);
     }
 
     /**

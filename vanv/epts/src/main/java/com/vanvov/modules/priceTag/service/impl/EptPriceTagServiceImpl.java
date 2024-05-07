@@ -326,7 +326,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     @Override
     public int refModify(Long to, Long[] serializable) {
         if (serializable == null || serializable.length == 0) return 0;
-        if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true)) {
+        if (RefUtils.refObject(this, EptPriceTag::getDeptId, to, EptPriceTag::getTagId, serializable, true, null)) {
             // 解除商品绑定
             RefUtils.refObject(this, EptPriceTag::getGoodsId, null, EptPriceTag::getTagId, serializable);
             // 解除模版绑定
