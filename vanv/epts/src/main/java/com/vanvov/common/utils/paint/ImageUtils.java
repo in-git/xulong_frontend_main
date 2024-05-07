@@ -272,7 +272,7 @@ public final class ImageUtils {
             log.error("输入的条码不符合规范 {}", text);
             return null;
         }
-        boolean rotate = attribute.getRotate() != null && attribute.getRotate() != 0;
+        boolean rotate = attribute.getRotate() != 0;
         BufferedImage image = drawBarCode(text, rotate ? attribute.getHeight() : attribute.getWidth(), rotate ? attribute.getWidth() : attribute.getHeight(), attribute.getMargin(), str2color(attribute.getTextColor()), str2color(attribute.getBgColor()));
         return ImgUtil.toBufferedImage(ImgUtil.rotate(image, attribute.getRotate()));
     }

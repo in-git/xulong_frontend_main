@@ -279,7 +279,6 @@ public class EptMediaDeviceController {
     /**
      * 转移
      */
-    @SuccessHandle
     @PostMapping("shift/xlsx")
     public Object shift(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
         return iEptMediaDeviceService.shift(file.getBytes(), tokenService.getLoginUser(request));
@@ -315,7 +314,7 @@ public class EptMediaDeviceController {
     }
 
     @SuccessHandle(false)
-    @ApiOperation("价签保存与下发")
+    @ApiOperation("保存与下发")
     @PutMapping(value = "bound")
     public Object bound(@RequestBody EptMediaDeviceVo vo) {
         iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());

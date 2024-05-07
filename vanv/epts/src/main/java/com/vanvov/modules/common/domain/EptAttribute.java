@@ -228,7 +228,7 @@ public final class EptAttribute implements Serializable {
      */
     @JSONField(name = "rotate")
     @JsonProperty("rotate")
-    private Integer rotate;
+    private int rotate;
 
 // fixme 以下兼容旧版属性
 

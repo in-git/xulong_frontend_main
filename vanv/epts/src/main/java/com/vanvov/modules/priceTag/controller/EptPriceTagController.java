@@ -337,7 +337,6 @@ public class EptPriceTagController {
     /**
      * 转移
      */
-    @SuccessHandle
     @PostMapping("shift/xlsx")
     public Object shift(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
         return iEptPriceTagService.shift(file.getBytes(), tokenService.getLoginUser(request));
