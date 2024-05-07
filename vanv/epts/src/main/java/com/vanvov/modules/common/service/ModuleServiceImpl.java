@@ -1015,7 +1015,7 @@ public class ModuleServiceImpl implements IModuleService {
                     // 查询绘制顺序
                     String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_BATCH + t1.getTagCode();
                     Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
-                    boolean overwrite = draw_num == null || draw_num < Long.parseLong(configure.getBatchName());
+                    boolean overwrite = t1.getImgSrc() == null || draw_num == null || draw_num < Long.parseLong(configure.getBatchName());
                     // 设置预览图
                     String imgSrc;
                     if (overwrite) {
@@ -1214,11 +1214,11 @@ public class ModuleServiceImpl implements IModuleService {
                     Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
                     // 设置预览图
                     String imgSrc;
-                    if (draw_num == null || draw_num < Long.parseLong(configure.getBatchName())) {
-                        imgSrc = t1.getUri();
-                    } else {
+                    if (t1.getUri() == null || draw_num == null || draw_num < Long.parseLong(configure.getBatchName())) {
                         imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", image);
                         redisCacheService.setObjectCache(DRAW_KEY, Long.parseLong(configure.getBatchName()), 12, TimeUnit.HOURS);
+                    } else {
+                        imgSrc = t1.getUri();
                     }
                     t1.setUri(imgSrc);
                     // 移除模版更新
