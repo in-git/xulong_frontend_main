@@ -80,7 +80,7 @@ onMounted(async () => {
 });
 
 const onClickMenuItem = async (item: string) => {
-  routes[1].children?.forEach((e) => {
+  routes.forEach((e) => {
     if (e.name === item) {
       breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
     }

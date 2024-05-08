@@ -21,6 +21,7 @@
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
+
         <router-view></router-view>
       </a-layout-content>
     </a-layout>

@@ -3,6 +3,10 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 export const routes: Array<RouteRecordRaw> = [
   {
+    redirect: "/home",
+    path: "/"
+  },
+  {
     path: "/paint",
     name: "paint",
     component: () => import("../views/paint/layout/ContainerVue.vue")
@@ -126,11 +130,6 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/price-change-record",
     name: "price-change-record",
     component: () => import("@/views/admin/service/price-change-record/index.vue")
-  },
-  {
-    path: "/",
-    name: "login",
-    component: () => import("../views/login/LoginVue.vue")
   }
 ];
 const router = createRouter({
