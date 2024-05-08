@@ -43,7 +43,7 @@
       </template>
 
       <template #status="{ record }">
-        <span :style="{ color: record === '0' ? 'red' : 'green' }">
+        <span :style="{ color: record.status !== '0' ? 'red' : 'green' }">
           {{ isOnline(record.status) }}
         </span>
       </template>

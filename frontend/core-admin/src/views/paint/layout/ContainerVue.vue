@@ -163,5 +163,9 @@ watch(Delete!, (v) => {
   overflow: hidden;
   user-select: none;
   background-color: #ededed;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
 }
 </style>

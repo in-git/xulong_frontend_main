@@ -1,6 +1,5 @@
 <template>
   <div v-if="currentShape.id" class="px-16 overflow">
-    <!-- 多选对齐 -->
     <!-- 动态组件 -->
     <DynamicComponent />
     <Selection v-if="mode" />

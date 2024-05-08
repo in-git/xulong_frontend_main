@@ -132,10 +132,12 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("@/views/admin/service/price-change-record/index.vue")
   }
 ];
+
 const router = createRouter({
   history: createWebHashHistory(),
   routes
 });
+
 router.beforeEach((to) => {
   const token = getToken();
   if (to.path === "/home" && !token) {
