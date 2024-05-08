@@ -149,5 +149,5 @@ public class RedisKey {
     /**
      * 各价签最后绘制批次号
      */
-    public static final String EACH_PRICE_TAG_DRAW_BATCH = PREFIX + "EACH_PRICE_TAG_DRAW_BATCH:";
+    public static final String EACH_PRICE_TAG_DRAW_TIME = PREFIX + "EACH_PRICE_TAG_DRAW_TIME:";
 }

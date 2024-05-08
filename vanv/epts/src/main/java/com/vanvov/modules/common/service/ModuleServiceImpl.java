@@ -1013,14 +1013,14 @@ public class ModuleServiceImpl implements IModuleService {
                 // 设置参数
                 for (EptPriceTag t1 : t.getValue()) {
                     // 查询绘制顺序
-                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_BATCH + t1.getTagCode();
+                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getTagCode();
                     Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
-                    boolean overwrite = t1.getImgSrc() == null || draw_num == null || draw_num < Long.parseLong(configure.getBatchName());
+                    boolean overwrite = t1.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
                     // 设置预览图
                     String imgSrc;
                     if (overwrite) {
                         imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
-                        redisCacheService.setObjectCache(DRAW_KEY, Long.parseLong(configure.getBatchName()), 12, TimeUnit.HOURS);
+                        redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                     } else {
                         imgSrc = t1.getImgSrc();
                     }
@@ -1045,11 +1045,11 @@ public class ModuleServiceImpl implements IModuleService {
                                 builder.append("#");
                             }
                         }
-                        rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), builder.toString());
+                        rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), builder.toString());
                     } else {
                         int nLast = t1.getNLast() + 1;
                         t1.setNLast(nLast < 0x80 ? nLast : 0x01);
-                        rQueue(t1, refGoods, configure.getTrigger(), configure.getBatchName(), null);
+                        rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), null);
                     }
                 }
             });
@@ -1082,7 +1082,6 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("No associated tags found.");
             return;
         }
-        log.error("{} WAIT_RENDER_TOTAL: {}", configure.getBatchName(), tags.size());
         // 触发下发商品集合
         if (configure.isProduct()) {
             Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
@@ -1092,7 +1091,6 @@ public class ModuleServiceImpl implements IModuleService {
         executorService.schedule(() -> {
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
-                int x = 0;
                 // 按模版分组
                 Map<Long, List<EptPriceTag>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
                 // 新线程执行
@@ -1102,10 +1100,8 @@ public class ModuleServiceImpl implements IModuleService {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
                     }
-                    x += entry.getValue().size();
                     issued(entry, subs, configure, true);
                 }
-                log.error("{} SCH_RENDER_TOTAL: {}", configure.getBatchName(), x);
                 return;
             }
             // 使用指定的模版
@@ -1114,17 +1110,14 @@ public class ModuleServiceImpl implements IModuleService {
                 Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
                 t.setTemplateId(templateId);
             }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
-            int x = 0;
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
                 EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {
                     log.warn("No templates related to {} were found.", entry.getKey());
                     continue;
                 }
-                x += entry.getValue().size();
                 issued(entry, subs, configure, false);
             }
-            log.error("{} SCH_RENDER_TOTAL: {}", configure.getBatchName(), x);
         }, 500, TimeUnit.MILLISECONDS);
     }
 
@@ -1217,13 +1210,13 @@ public class ModuleServiceImpl implements IModuleService {
                 // 设置参数
                 for (EptMediaDevice t1 : t.getValue()) {
                     // 查询绘制顺序
-                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_BATCH + t1.getMediaId();
+                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getMediaId();
                     Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
                     // 设置预览图
                     String imgSrc;
-                    if (t1.getUri() == null || draw_num == null || draw_num < Long.parseLong(configure.getBatchName())) {
+                    if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
                         imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", image);
-                        redisCacheService.setObjectCache(DRAW_KEY, Long.parseLong(configure.getBatchName()), 12, TimeUnit.HOURS);
+                        redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                     } else {
                         imgSrc = t1.getUri();
                     }

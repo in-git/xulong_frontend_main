@@ -276,8 +276,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-
-        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, mediaId);
+        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
     }
 
     @GenParamValue
@@ -461,7 +460,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             return update(wrapper) ? t.getMediaId() : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 
-        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptMediaDevice::getMediaId, tags);
+        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, tags);
 
         return tags.length;
     }
@@ -772,15 +771,14 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (object == null) {
             return;
         }
-        String fwTarget = object.getFwTarget() == null ? "1.2" : object.getFwTarget();
-        boolean update = !version.equals(fwTarget);
+        boolean update = !version.equals(object.getFwVersion());
         if (update) {
             //https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img
             JSONObject tVersion = new JSONObject();
-            tVersion.put("version", "1.2");
-            tVersion.put("md5", "d08c5e8fe70915f44a2b24bf4929472c");
+            tVersion.put("version", "1.0.1");
+            tVersion.put("md5", "371cb89b133ea0b2ada0e9e44544e040");
             tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
-            data.put("Upgrade", tVersion);
+            //data.put("Upgrade", tVersion);
         }
         // 数据版本已同步
         if (object.getNLast().equals(nLast) && !update) {
@@ -791,11 +789,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (!object.getNLast().equals(nLast)) {
             // 更新下发队列状态
             LambdaUpdateWrapper<EptMediaQueue> updateWrapper = new LambdaUpdateWrapper<>();
-            updateWrapper.set(EptMediaQueue::getDoneTime, new Date())
-                    .set(EptMediaQueue::getStatus, QueueStatus.UPDATED)
-                    .eq(EptMediaQueue::getStatus, QueueStatus.UPDATING)
-                    .eq(EptMediaQueue::getMediaId, id)
-                    .eq(EptMediaQueue::getNLast, object.getNLast());
+            updateWrapper.set(EptMediaQueue::getDoneTime, new Date()).set(EptMediaQueue::getStatus, QueueStatus.UPDATED).eq(EptMediaQueue::getStatus, QueueStatus.UPDATING).eq(EptMediaQueue::getMediaId, id).eq(EptMediaQueue::getNLast, object.getNLast());
             eptMediaQueueMapper.update(updateWrapper);
 
             // 模版数据
@@ -953,6 +947,11 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             picture.put("Width", subs.getWidth());
             picture.put("Height", bgHeight);
             data.put("LabelPicture", picture);
+        }
+        if (update) {
+            uWrapper = new LambdaUpdateWrapper<>();
+            uWrapper.set(EptMediaDevice::getFwVersion, "1.0.1").eq(EptMediaDevice::getMediaId, id);
+            //baseMapper.update(uWrapper);
         }
         data.put("Nlast", object.getNLast());
 

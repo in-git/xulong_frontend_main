@@ -161,7 +161,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             log.info("{} 无需即刻渲染", subs.getName());
             return template;
         }
-        ModuleConfigure configure = new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowIdStr());
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getTemplateId, id);
         iModuleService.renderRGBBySearch(configure, EptMediaDevice::getTemplateId, id);
         return template;

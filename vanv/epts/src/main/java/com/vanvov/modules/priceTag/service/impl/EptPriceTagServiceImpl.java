@@ -296,7 +296,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptPriceTag::getTagId, tagId);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptPriceTag::getTagId, tagId);
     }
 
     @GenParamValue
@@ -491,7 +491,7 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             return update(wrapper) ? id : null;
         }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 
-        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowIdStr()), EptPriceTag::getTagId, tags);
+        iModuleService.renderBachBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptPriceTag::getTagId, tags);
 
         return tags.length;
     }

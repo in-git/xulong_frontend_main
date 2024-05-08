@@ -253,7 +253,7 @@ public class EptGoodsController {
         // 存储变更记录
         iEptGoodsService.recordData(loginUser.getUsername(), loginUser.getUser().getNickName(), "SUNLUX", rawData);
         // 下发关联的价签
-        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, vo.getGoodsId());
         iModuleService.renderRGBBySearch(configure, null, vo.getGoodsId());
         return vo;

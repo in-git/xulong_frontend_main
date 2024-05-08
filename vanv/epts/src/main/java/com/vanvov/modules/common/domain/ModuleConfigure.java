@@ -26,7 +26,8 @@ public class ModuleConfigure {
     /**
      * 分组标识
      */
-    private String batchName;
+    private Long group;
+
     /**
      * 变价 (0还原 1变价)
      */
@@ -58,9 +59,9 @@ public class ModuleConfigure {
         return fields == null ? new HashMap<>() : fields;
     }
 
-    public ModuleConfigure(TriggerType trigger, String batchName) {
+    public ModuleConfigure(TriggerType trigger, Long groups) {
         this.trigger = trigger;
-        this.batchName = batchName;
+        this.group = groups;
     }
 
     public boolean isProduct() {

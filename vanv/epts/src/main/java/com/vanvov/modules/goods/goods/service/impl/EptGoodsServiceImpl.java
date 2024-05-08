@@ -312,7 +312,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             // 存储下发记录
             recordData(sysUser.getUserName(), sysUser.getNickName(), "SUNLUX", objects.toArray(EptGoodsVo[]::new));
             // 下发数据
-            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
             Object[] val = objects.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
             iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
             iModuleService.renderRGBBySearch(configure, null, val);
@@ -493,7 +493,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         }
         // 下发
         if (count > 0) {
-            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+            ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
             Object[] val = products.toArray(Object[]::new);
             iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
             iModuleService.renderRGBBySearch(configure, null, val);
@@ -637,7 +637,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             }
         }
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
-        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowIdStr());
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
         iModuleService.renderRGBBySearch(configure, null, objects);
 
