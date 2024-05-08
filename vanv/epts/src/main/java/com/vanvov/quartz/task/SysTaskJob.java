@@ -12,6 +12,8 @@ import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
 import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
@@ -43,10 +45,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Component("sysTask")
 public class SysTaskJob {
-    private final IEptStationService stationService;
-    private final IEptPriceTagService tagService;
-    private final IEptSaasMapService mapService;
-    private final IEptSendQueueService queueService;
+    private final IEptStationService iEptStationService;
+    private final IEptPriceTagService iEptPriceTagService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
+    private final IEptSaasMapService iEptSaasMapService;
+    private final IEptSendQueueService iEptSendQueueService;
     private final MqttService mqttService;
     private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
@@ -59,11 +62,11 @@ public class SysTaskJob {
         LocalDateTime online = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
 
         // 早于online且状态为在线设置为离线
-        stationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE).and(wr -> wr.lt(EptStation::getUpdateTime, online).or(rt -> rt.isNull(EptStation::getUpdateTime).lt(EptStation::getCreateTime, online))).update();
-        tagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).lt(EptPriceTag::getLastOnlineTime, online).update();
+        iEptStationService.lambdaUpdate().set(EptStation::getStatus, OnlineStatus.OFF_LINE).eq(EptStation::getStatus, OnlineStatus.ON_LINE).and(wr -> wr.lt(EptStation::getUpdateTime, online).or(rt -> rt.isNull(EptStation::getUpdateTime).lt(EptStation::getCreateTime, online))).update();
+        iEptPriceTagService.lambdaUpdate().set(EptPriceTag::getStatus, OnlineStatus.OFF_LINE).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).lt(EptPriceTag::getLastOnlineTime, online).update();
+        iEptMediaDeviceService.lambdaUpdate().set(EptMediaDevice::getStatus, OnlineStatus.OFF_LINE).eq(EptMediaDevice::getStatus, OnlineStatus.ON_LINE).lt(EptMediaDevice::getLastOnlineTime, online).update();
 
-
-        List<EptSendQueue> queues = queueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getSendTime, EptSendQueue::getRetryTimes)
+        List<EptSendQueue> queues = iEptSendQueueService.lambdaQuery().select(EptSendQueue::getQueueId, EptSendQueue::getTagCode, EptSendQueue::getDeptId, EptSendQueue::getSendTime, EptSendQueue::getRetryTimes)
                 // 待下发、已下发、更新中
                 .in(EptSendQueue::getStatus, QueueStatus.READY, QueueStatus.SENDING, QueueStatus.UPDATING).list();
         // 检测超时
@@ -79,13 +82,13 @@ public class SysTaskJob {
                 } else {
                     LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
                     wrapper.select(EptPriceTag::getTagId).eq(EptPriceTag::getStatus, OnlineStatus.ON_LINE).eq(EptPriceTag::getTagCode, t.getTagCode());
-                    if (tagService.count(wrapper) == 0) {
+                    if (iEptPriceTagService.count(wrapper) == 0) {
                         t.setErr(QueueError.OFFLINE);
                     }
                 }
             }).collect(Collectors.toList());
             if (!queueList.isEmpty()) {
-                queueService.updateBatchById(queueList);
+                iEptSendQueueService.updateBatchById(queueList);
             }
         }
 
@@ -94,7 +97,7 @@ public class SysTaskJob {
         // 离线基站
         LambdaQueryWrapper<EptStation> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptStation::getStationNum, EptStation::getBelongSn).isNotNull(EptStation::getBelongSn).eq(EptStation::getStatus, OnlineStatus.OFF_LINE);
-        stationService.list(wrapper).forEach(t -> {
+        iEptStationService.list(wrapper).forEach(t -> {
             Map<String, Object> object;
             if (redisCacheService.hashKey(RedisKey.JSON_STATION_OFFLINE, t.getStationNum())) {
                 object = redisCacheService.getHash(RedisKey.JSON_STATION_OFFLINE, t.getStationNum());
@@ -171,6 +174,6 @@ public class SysTaskJob {
      * 定时消息重推
      */
     public void notice() {
-        mapService.noticeRetry();
+        iEptSaasMapService.noticeRetry();
     }
 }
