@@ -1,0 +1,215 @@
+<template>
+  <a-layout class="layout">
+    <a-layout-sider :collapsed="true" :theme="page.$state.menuBackground">
+      <div class="logo">
+        <img :src="logoPng" class="w-100 h-100" />
+      </div>
+      <MenuVue :menus="parentMenu"></MenuVue>
+    </a-layout-sider>
+
+    <a-layout style="min-height: 100vh">
+      <a-layout-header hasSider style="background: #fff" class="px-0">
+        <LayoutHeader></LayoutHeader>
+      </a-layout-header>
+
+      <a-layout-content>
+        <div class="flex h-100">
+          <div class="sub-menus px-4">
+            <template v-if="menuList.length > 0">
+              <div class="my-12 text-12 text-999 text-bold text-center">
+                <AppstoreOutlined />
+                Sub menus
+              </div>
+              <a-menu
+                v-model:selectedKeys="selectedKeys"
+                mode="inline"
+                :items="menuList"
+                @select="select"
+                class="w-100"
+              ></a-menu>
+            </template>
+
+            <a-empty v-else class="mt-24" description="Please select the parent router"></a-empty>
+          </div>
+
+          <div class="flex-1 pl-4">
+            <TabsVue></TabsVue>
+            <div style="height: calc(100% - 48px); overflow-y: auto" v-if="reloadKey">
+              <RouterView v-slot="{ Component }">
+                <transition name="slide-fade">
+                  <KeepAlive>
+                    <component :is="Component"></component>
+                  </KeepAlive>
+                </transition>
+              </RouterView>
+            </div>
+          </div>
+        </div>
+      </a-layout-content>
+    </a-layout>
+  </a-layout>
+</template>
+<script setup lang="ts">
+import type { UserRouters } from '@/api/modules/auth/menu/types';
+import logoPng from '@/assets/logo.png';
+import { getIcon } from '@/data/config/system';
+import { clearWin } from '@/data/config/window';
+import router from '@/router';
+import { useAuthStore } from '@/store/auth/auth';
+import { pageStore } from '@/store/page/utils';
+import { AppstoreOutlined } from '@ant-design/icons-vue';
+import type { SelectInfo } from 'ant-design-vue/es/menu/src/interface';
+import { ref } from 'vue';
+import LayoutHeader from './header/LayoutHeader.vue';
+import { convert, getUserRouters, menuList, rawMenu, routerInfo, type Menu } from './layout';
+import MenuVue from './menus/Menu.vue';
+import TabsVue from './tabs/Tabs.vue';
+import { createRouterHistory, reloadKey, routerHistory } from './tabs/tabs';
+
+const authStore = useAuthStore();
+const page = pageStore();
+const route = useRoute();
+const parentMenu = ref<Menu[]>([]);
+const selectedKeys = ref<string[]>([]);
+
+/* Goto the router */
+const select = (data: SelectInfo) => {
+  const name = data.key.toString();
+  const { title } = data.item;
+  if (router.hasRoute(name)) {
+    router.push({
+      name,
+    });
+    createRouterHistory({
+      title: `${title}` || 'Untitled',
+      path: name,
+      name,
+      closeable: true,
+    });
+  }
+};
+
+/* Load all menus */
+const loadMenus = async () => {
+  parentMenu.value = rawMenu.value.map(e => {
+    if (e.hidden) {
+      return false;
+    }
+
+    let menuItem: any = {
+      path: e.path,
+    };
+
+    if (e.meta) {
+      if (e.name) {
+        menuItem = {
+          label: e.meta?.title,
+          key: e.name,
+          icon: e.meta?.icon,
+          type: 'C',
+        };
+      } else {
+        menuItem = {
+          label: e.meta?.title,
+          key: e.id,
+          children: e.children,
+          icon: e.meta?.icon,
+          type: 'M',
+        };
+      }
+    } else if (e.children && e.children.length > 0) {
+      const { name, children, meta } = e.children[0];
+
+      menuItem = {
+        label: meta!.title,
+        key: name,
+        children: children,
+        icon: meta?.icon,
+        type: 'C',
+      };
+    }
+    if (menuItem.icon) {
+      const target = getIcon(menuItem.icon);
+      if (target) {
+        menuItem.icon = h(target);
+      }
+    }
+    return menuItem;
+  });
+};
+
+onMounted(async () => {
+  if (rawMenu.value.length === 0) {
+    await getUserRouters();
+  }
+  await loadMenus();
+
+  /*  */
+  let target: any = undefined;
+  const findSubMenus = (tree: UserRouters[], component: string) => {
+    tree.forEach(e => {
+      if (e.children && e.children.length > 0) {
+        findSubMenus(e.children, component);
+      } else if (e.component === component) {
+        target = tree;
+      }
+    });
+  };
+  const component = route.path.replace('/layout/', '');
+  findSubMenus(authStore.$state.menus, component);
+  if (target) {
+    menuList.value = convert(target);
+  }
+});
+
+watch(
+  router.currentRoute,
+  v => {
+    clearWin();
+    const name = `${v.name?.toString()}`;
+    selectedKeys.value = [name];
+
+    /*  */
+    routerInfo.value = {
+      closeable: true,
+      name: name || 'Welcome',
+      path: v.path,
+      title: `${v.meta.title}` || 'Welcome',
+    };
+    if (routerHistory.value.length === 1) {
+      if (name) {
+        createRouterHistory({
+          title: `${v.meta?.title}` || '',
+          path: v.path,
+          name: `${v.name?.toString()}`,
+          closeable: true,
+        });
+      }
+    }
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
+</script>
+<style scoped lang="scss">
+.logo {
+  height: 64px;
+}
+
+.layout {
+  height: 100vh;
+}
+.sub-menus {
+  width: 160px;
+  border-right: 1px solid #ddd;
+  .empty-menu {
+    color: orange;
+    text-align: center;
+  }
+}
+.ant-layout-sider-dark {
+  color: #c7c7c7;
+}
+</style>

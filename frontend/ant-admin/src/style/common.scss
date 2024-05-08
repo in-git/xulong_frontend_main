@@ -1,0 +1,36 @@
+.system-module {
+	padding-bottom: 12px;
+	padding-top: 8px;
+	height: 100%;
+	overflow-y: auto;
+}
+.system-form {
+	background: #f2f2f2;
+	padding: 8px;
+	height: 100%;
+	overflow-y: auto;
+}
+
+.core-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.form-head {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background-color: white;
+}
+.system-icon {
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border-radius: var(--radius);
+	&:hover {
+		background: #eee;
+	}
+}

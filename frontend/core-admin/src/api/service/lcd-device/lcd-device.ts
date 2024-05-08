@@ -1,0 +1,95 @@
+import http from "@/api/config/http";
+import { IQueryParams } from "@/interface/http/IAxios";
+import { useCloned } from "@vueuse/core";
+import { fileTemplate } from "../utils";
+import { Media } from "./types";
+
+export function fetchMediaList(query: IQueryParams) {
+  const q = useCloned(query).cloned.value;
+  if (q.mType) {
+    q.mType = q.mType.join(",");
+  }
+  return http.request({
+    url: `/media/device/list`,
+    method: "get",
+    params: q
+  });
+}
+export function createMedia(data: Media) {
+  return http.request({
+    url: `/media/device`,
+    method: "post",
+    data
+  });
+}
+
+export function updateMedia(data: Media) {
+  return http.request({
+    url: `/media/device`,
+    method: "put",
+    data
+  });
+}
+
+export function getMediaById(id: string) {
+  return http.request({
+    url: `/media/device/${id}`,
+    method: "get"
+  });
+}
+
+export function deleteMedia(ids: string[]) {
+  return http.request({
+    url: `/media/device/${ids.join(",")}`,
+    method: "delete"
+  });
+}
+
+export function unboundMedia(mediaId: string) {
+  return http.request({
+    url: `/media/device/unbound`,
+    method: "post",
+    data: { mediaId }
+  });
+}
+
+interface GoodsList {
+  label: string;
+  value: string;
+}
+
+interface PreviewMediaConfig {
+  templateId: string;
+  goodsList: GoodsList[];
+}
+
+export function boundMedia(data: PreviewMediaConfig) {
+  return http.request({
+    url: `/media/device/bound`,
+    method: "put",
+    data
+  });
+}
+
+export function previewMedia(data: PreviewMediaConfig) {
+  return http.request({
+    url: `/media/device/preview`,
+    method: "post",
+    data
+  });
+}
+
+export const downloadManifest = () => {
+  return http.request({
+    url: `/media/device/manifest?scope=0`,
+    method: "post"
+  });
+};
+
+export const lcdManifest = () => {
+  return fileTemplate("/media/device/manifest?scope=0");
+};
+
+export const lcdRelations = () => {
+  return fileTemplate("/media/device/relations?scope=0");
+};

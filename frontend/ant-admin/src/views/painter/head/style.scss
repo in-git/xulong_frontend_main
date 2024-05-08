@@ -1,0 +1,23 @@
+.painter-head {
+	background: white;
+	border-bottom: 1px solid #ddd;
+	height: 48px;
+	.name {
+		.icon {
+			opacity: 0;
+		}
+		&:hover {
+			.icon {
+				opacity: 1;
+			}
+		}
+	}
+	input {
+		width: 120px;
+		border: 1px solid #ddd;
+		outline: none;
+		text-align: center;
+		border-radius: var(--radius);
+		line-height: 24px;
+	}
+}

@@ -1,0 +1,38 @@
+.toolbar {
+	height: 48px;
+	background-color: #f8f8f8;
+	position: absolute;
+	width: 100%;
+	border-bottom: 1px solid #ddd;
+	top: 0;
+	z-index: 10;
+	.scale {
+		font-size: 12px;
+		padding: 4px 12px;
+		cursor: pointer;
+		border-radius: var(--radius);
+		&:hover {
+			background: #e4e4e4d2;
+		}
+	}
+}
+::v-deep(.ant-card) {
+	box-shadow: none;
+}
+
+.icon {
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--radius);
+	cursor: pointer;
+	&:hover {
+		background: #e4e4e4;
+	}
+}
+.active {
+	background: var(--primary) !important;
+	color: white;
+}

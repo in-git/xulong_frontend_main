@@ -1,0 +1,116 @@
+<template>
+  <div class="table-head">
+    <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
+      <template #title> {{ t["设备"] }} </template>
+
+      <a-form
+        :model="{}"
+        :wrapper-col-props="{ span: 4 }"
+        :label-col-props="{ span: 2 }"
+        label-align="left"
+        auto-label-width
+      >
+        <a-row :gutter="12">
+          <a-col :span="6">
+            <a-form-item :label="t['输入关键字']">
+              <a-input
+                v-model="query.keyword"
+                :placeholder="t['设备ID,区域,模板名称']"
+                @keydown.enter="search"
+              />
+            </a-form-item>
+          </a-col>
+
+          <a-col :span="6">
+            <div class="flex gc-12">
+              <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
+            </div>
+          </a-col>
+        </a-row>
+      </a-form>
+
+      <div class="flex justify-between">
+        <div class="flex gc-12">
+          <div v-auth>
+            <a-button type="primary" @click="create">
+              {{ tc["新建"] }}
+              <template #icon>
+                <IconPlus />
+              </template>
+            </a-button>
+          </div>
+
+          <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
+        </div>
+
+        <div class="flex gc-4">
+          <a-button @click="relations">
+            {{ t["绑定关系"] }}
+            <template #icon>
+              <IconDownload />
+            </template>
+          </a-button>
+          <a-button @click="manifest">
+            {{ t["设备清单"] }}
+            <template #icon>
+              <IconDownload />
+            </template>
+          </a-button>
+          <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
+        </div>
+      </div>
+    </a-card>
+
+    <a-modal v-model:visible="translateModal" :title="t['转移入库']">
+      <StorageTranslate v-bind="translateProps" />
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
+import { scopeOptions } from "@/data/system/selection";
+import translate from "@/hook/useTranslate";
+import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
+import { ref } from "vue";
+import { create, list } from "../data/curd";
+import { query } from "../data/table";
+
+const manifest = () => {
+  lcdManifest();
+};
+const relations = () => {
+  lcdRelations();
+};
+/* 转移，入库 */
+const translateProps = {
+  upload: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  },
+  download: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  }
+};
+
+const tc = translate("公共模块");
+const t = translate("LCD设备");
+
+const translateModal = ref(false);
+const search = () => {
+  query.value.pageNum = 1;
+  list();
+};
+const changeScope = () => {
+  query.value.pageNum = 1;
+  list();
+};
+</script>
+
+<style lang="scss" scoped>
+:deep(.arco-card-header) {
+  border: none;
+}
+</style>

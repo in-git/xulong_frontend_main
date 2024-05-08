@@ -1,0 +1,60 @@
+hr {
+  background-color: #eee;
+  border: none;
+  height: 1px;
+  width: 100%;
+}
+.border-bottom {
+  border-bottom: 1px solid #eee;
+}
+
+.fullscreen {
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+}
+
+.mask {
+  box-shadow: 0 0 500px 1000px #0f0f0f93;
+}
+
+.shadow {
+  box-shadow: $shadow;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+}
+
+.bg-init {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.module-container {
+  background: white;
+}
+.table-container {
+  background-color: white;
+  padding: 12px;
+  margin-top: 12px;
+  ::v-deep(.arco-card-header) {
+    border: none;
+  }
+}
+.template-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 36px);
+  z-index: 10;
+}
+.system-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+}

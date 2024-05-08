@@ -1,0 +1,38 @@
+.color-picker {
+	background: #f8f8f8;
+	width: fit-content;
+	padding: 12px;
+	border-radius: var(--radius);
+	overflow: hidden;
+	label.color-item {
+		width: 100px;
+		border-radius: var(--radius);
+		overflow: hidden;
+		img {
+			border-radius: var(--radius);
+			padding: 1px;
+		}
+		cursor: pointer;
+		img {
+			border: 2px solid transparent;
+		}
+		&:hover {
+			img {
+				border: 2px solid #b0e2fc !important;
+			}
+		}
+	}
+	.active {
+		img {
+			border: 2px solid var(--primary) !important;
+		}
+		.desc {
+			color: var(--primary);
+		}
+	}
+	input {
+		outline: none;
+		border: none;
+		appearance: none;
+	}
+}

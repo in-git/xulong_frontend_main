@@ -1,0 +1,79 @@
+<template>
+  <div>
+    <TableHead />
+    <a-table
+      v-model:selected-keys="keys"
+      :row-key="table.rowKey"
+      :row-selection="{
+        selectedRowKeys: keys
+      }"
+      :loading="table.loading"
+      :data="table.data"
+      :bordered="false"
+      class="table-container"
+      :columns="formatColumns(columns.columns, 'LCD设备')"
+      :pagination="{
+        current: query.pageNum,
+        total: query.total,
+        pageSize: query.pageSize
+      }"
+      @page-size-change="pageSizeChange"
+      @page-change="pageChange"
+    >
+      <template #operation="{ record }">
+        <div class="flex gc-4 justify-center">
+          <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
+            {{ t["下发"] }}
+            <template #content>
+              <a-doption @click="edit(record.mediaId)">
+                <template #icon>
+                  <IconSend />
+                </template>
+                {{ t["编辑"] }}
+              </a-doption>
+              <a-doption @click="unbound(record.mediaId)">
+                <template #icon>
+                  <IconClose />
+                </template>
+                {{ t["解绑"] }}
+              </a-doption>
+            </template>
+          </a-dropdown-button>
+        </div>
+      </template>
+
+      <template #status="{ record }">
+        <span :style="{ color: record.status !== '0' ? 'red' : 'green' }">
+          {{ isOnline(record.status) }}
+        </span>
+      </template>
+    </a-table>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { isOnline } from "@/data/system/status";
+import translate from "@/hook/useTranslate";
+import { formatColumns } from "@/utils/form";
+import { onMounted } from "vue";
+import columns from "../data/column";
+import { dispatch, edit, list, unbound } from "../data/curd";
+import { keys, query, table } from "../data/table";
+import TableHead from "./TableHead.vue";
+
+const t = translate("LCD设备");
+onMounted(async () => {
+  await list();
+});
+
+const pageChange = (page: number) => {
+  query.value.pageNum = page;
+  list();
+};
+const pageSizeChange = (pageSize: number) => {
+  query.value.pageNum = pageSize;
+  list();
+};
+</script>
+
+<style lang="scss" scoped></style>

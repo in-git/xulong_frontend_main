@@ -1,0 +1,48 @@
+.waterfall-list {
+	border: 1px solid #fff;
+	.card {
+		border-radius: var(--radius);
+		cursor: pointer;
+		background-color: white;
+		border: 1px solid #e4e4e4;
+		overflow: hidden;
+
+		.copied {
+			background: #00000079;
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: calc(100%);
+			opacity: 0;
+			transition: opacity 0.1s;
+			transition-delay: 0.1s;
+		}
+		&:hover {
+			.copied {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+	}
+	.template-title {
+		line-height: 18px;
+		color: #252623;
+		padding: 8px;
+		font-weight: bold;
+	}
+}
+.market-title {
+	font-size: 18px;
+	font-weight: bold;
+}
+.system-module {
+	background-color: white;
+}
+.active {
+	border: 2px solid var(--primary) !important;
+}
+.mark-container {
+	height: calc(100% - 80px);
+	overflow-y: auto;
+}

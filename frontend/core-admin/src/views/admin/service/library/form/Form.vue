@@ -1,0 +1,182 @@
+<template>
+  <div class="form">
+    <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
+      <a-form-item :label="t['素材类型']" required field="type">
+        <a-select v-model="libraryForm.type" :options="translateOptions(typeOptions, '素材库')">
+        </a-select>
+      </a-form-item>
+      <a-form-item :label="t['素材尺寸']" field="sizeId" required>
+        <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
+      </a-form-item>
+      <a-form-item :label="t['素材上传']" required field="uri">
+        <a-upload
+          v-model:file-list="fileList"
+          :auto-upload="false"
+          draggable
+          :disabled="!libraryForm.sizeId"
+          :limit="1"
+          :accept="accept()"
+          @change="setUri"
+        ></a-upload>
+        <input v-model="libraryForm.uri" hidden />
+      </a-form-item>
+      <a-form-item v-if="libraryForm.cover" :label="t['素材封面']">
+        <img :src="libraryForm.cover" height="120" />
+      </a-form-item>
+      <a-form-item :label="t['素材名称']" required field="name">
+        <a-input v-model="libraryForm.name"></a-input>
+      </a-form-item>
+      <a-form-item :label="t['是否共享']" required field="share">
+        <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
+      </a-form-item>
+
+      <!-- <a-form-item :label="t['存储地点']" required field="oss">
+        <a-radio-group
+          v-model="libraryForm.oss"
+          :options="translateOptions(storeOptions, '素材库')"
+        ></a-radio-group>
+      </a-form-item> -->
+
+      <a-button type="primary" html-type="submit" :loading="loading">{{ t["保存"] }}</a-button>
+    </a-form>
+
+    <canvas id="canvas" style="display: none" width="320" height="240"></canvas>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { createLibrary, updateLibrary } from "@/api/service/library/library";
+import { ossUpload } from "@/api/service/utils";
+import { isList } from "@/data/system/selection";
+import translate from "@/hook/useTranslate";
+import { base64toFile } from "@/utils/file";
+import { translateOptions } from "@/utils/form";
+import { FileItem, Message } from "@arco-design/web-vue";
+import { nanoid } from "nanoid";
+import { ref } from "vue";
+import { listLibrary } from "../data/curd";
+import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
+import { sizeOptions, typeOptions } from "../data/options";
+import { librarySizeData } from "../data/table";
+
+const t = translate("素材库");
+
+const loading = ref(false);
+const fileList = ref<FileItem[]>([]);
+
+const accept = () => {
+  const mime: any = {
+    "0": "image/*",
+    "1": "video/mp4",
+    "2": ".ttf, .otf, .woff, .woff2"
+  };
+  return mime[libraryForm.value.type];
+};
+
+const getResolution = () => {
+  return librarySizeData.value.find((e) => {
+    if (e.sizeId === libraryForm.value.sizeId) {
+      return e;
+    }
+    return null;
+  });
+};
+
+/* 检测资源的大小 */
+const checkResource = (file: File) => {
+  const sizeInfo = getResolution()!;
+  return new Promise((res) => {
+    if (libraryForm.value.type === "0") {
+      const image = new Image();
+      image.src = URL.createObjectURL(file);
+
+      // eslint-disable-next-line consistent-return
+      image.onload = () => {
+        if (image.width === sizeInfo.width && image.height === sizeInfo.height) {
+          return res(true);
+        }
+        res(false);
+      };
+    } else if (libraryForm.value.type === "1") {
+      const video = document.createElement("video");
+      video.src = URL.createObjectURL(file);
+      video.hidden = true;
+      video.muted = true;
+      video.autoplay = true;
+      const canvas = document.getElementById("canvas") as HTMLCanvasElement;
+      const context = canvas.getContext("2d")!;
+      video.addEventListener("loadeddata", async () => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
+        const videoFile = base64toFile(base64, `${nanoid()}.png`);
+        if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
+          const { url } = await ossUpload({
+            file: videoFile,
+            randomName: true,
+            type: libraryForm.value.type
+          });
+          libraryForm.value.cover = url;
+        }
+      });
+      // eslint-disable-next-line consistent-return
+      video.onloadedmetadata = () => {
+        const width = video.videoWidth;
+        const height = video.videoHeight;
+        if (width === sizeInfo.width && height === sizeInfo.height) {
+          res(true);
+          return;
+        }
+        res(false);
+      };
+    }
+  });
+};
+const setUri = async () => {
+  const file = fileList.value[0];
+  libraryForm.value.cover = "";
+  const result = await checkResource(file.file!);
+  if (!result) {
+    Message.warning("素材尺寸不符合要求");
+    libraryForm.value.uri = "";
+    fileList.value = [];
+    return;
+  }
+  if (fileList.value.length === 1) {
+    libraryForm.value.name = file.name || "Untitled";
+    libraryForm.value.uri = nanoid(12);
+  }
+};
+
+const submit = async () => {
+  const file = fileList.value[0];
+  loading.value = true;
+  if (libraryForm.value.resId) {
+    const { msg } = await updateLibrary(libraryForm.value);
+    Message.success(msg);
+  } else {
+    libraryForm.value.uri = "";
+    if (!file.file) return;
+
+    const { url } = await ossUpload({
+      file: file.file,
+      randomName: true,
+      type: libraryForm.value.type
+    });
+    libraryForm.value.uri = url;
+
+    libraryForm.value.bytes = file.file?.size || 0;
+
+    const { msg } = await createLibrary(libraryForm.value);
+    Message.success(msg);
+    fileList.value = [];
+  }
+  await listLibrary();
+  resetLibraryForm();
+  showLibraryForm.value = !showLibraryForm.value;
+  loading.value = false;
+};
+</script>
+
+<style lang="scss" scoped></style>

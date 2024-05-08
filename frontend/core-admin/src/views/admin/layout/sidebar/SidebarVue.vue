@@ -1,0 +1,98 @@
+<template>
+  <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
+    <template v-for="item in menuList">
+      <template v-if="!item.meta">
+        <div v-show="!item.hidden" :key="item.id">
+          <a-menu-item :key="`${item.children[0].path}`">
+            <template #icon>
+              <component
+                :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
+              ></component>
+            </template>
+            {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
+          </a-menu-item>
+        </div>
+      </template>
+
+      <a-sub-menu
+        v-else-if="!item.hidden"
+        :key="item.id"
+        :title="t[item.meta.title] || item.meta.title"
+      >
+        <template #icon>
+          <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
+        </template>
+        <a-menu-item v-for="v in item.children" v-show="!v.hidden" :key="`${v.component}`">
+          <template #icon>
+            <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
+          </template>
+          {{ t[v.meta.title] || v.meta.title }}
+        </a-menu-item>
+      </a-sub-menu>
+    </template>
+    <a-menu-item v-if="userInfo.$state.userInfo?.platform === 'YI_JIE_TONG'">
+      <template #icon>
+        <icon-link />
+      </template>
+      <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
+    </a-menu-item>
+  </a-menu>
+</template>
+
+<script setup lang="ts">
+import { getRouters } from "@/api/service/system/menu";
+import translate from "@/hook/useTranslate";
+import { routes } from "@/router";
+import { userStore } from "@/store/modules/user/user";
+import { getToken } from "@/store/modules/user/utils";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon";
+import { onMounted, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
+
+function convertToCamelCase(input: string): string {
+  return input
+    .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
+    .replace(/^[a-z]/, (match) => match.toUpperCase());
+}
+
+const userInfo = userStore();
+const route = useRoute();
+const openKeys = ref([]);
+const t = translate("菜单");
+const router = useRouter();
+
+const menuList = ref<Routers[]>([]);
+
+onMounted(async () => {
+  const token = getToken();
+  if (token) {
+    const data = await getRouters();
+    menuList.value = data.data;
+  } else {
+    router.push({
+      name: "login"
+    });
+  }
+  const path = route.path as any;
+  const currentPath = path.replaceAll("/", "");
+  breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
+});
+
+const onClickMenuItem = async (item: string) => {
+  routes.forEach((e) => {
+    if (e.name === item) {
+      breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
+    }
+  });
+  router.push({
+    path: `/${item}/`
+  });
+};
+</script>
+
+<style scoped lang="scss">
+:deep(.arco-menu) {
+  height: 100%;
+}
+</style>

@@ -1,0 +1,8 @@
+input {
+  border: 1px solid #eee;
+  line-height: 30px;
+}
+.grid {
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 12px;
+}

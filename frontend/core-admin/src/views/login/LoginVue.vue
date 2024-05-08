@@ -1,0 +1,180 @@
+<template>
+  <div class="login-container flex flex-d">
+    <div class="background"></div>
+    <div class="login-form">
+      <div class="form h-100">
+        <div class="text-24 mb-24" style="color: #030303">
+          {{ lang.logo }}
+        </div>
+
+        <a-form
+          :model="formState"
+          autocomplete="off"
+          layout="vertical"
+          size="large"
+          @submit-success="onFinish"
+        >
+          <a-space direction="vertical" fill :size="16">
+            <a-form-item
+              field="username"
+              :label="lang.username"
+              :rules="[{ required: true, message: 'required', maxLength: 16 }]"
+            >
+              <a-input v-model="formState.username" />
+            </a-form-item>
+
+            <a-form-item
+              field="password"
+              :label="lang.password"
+              required
+              :rules="[{ required: true, message: 'required' }]"
+            >
+              <a-input-password v-model="formState.password" />
+            </a-form-item>
+            <a-button
+              long
+              html-type="submit"
+              :loading="loading"
+              size="large"
+              type="primary"
+              class="mt-24"
+              :disabled="!formState.username || !formState.password"
+            >
+              {{ lang.login }}
+            </a-button>
+          </a-space>
+        </a-form>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { login } from "@/api/service/user";
+import { getToken, setToken } from "@/store/modules/user/utils";
+import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
+// eslint-disable-next-line import/no-cycle
+import { setProfile } from "@/api/service/user/utils";
+import { routerPush } from "./routers";
+
+interface FormState {
+  username: string;
+  password: string;
+  remember: boolean;
+}
+
+const mode = import.meta.env.MODE;
+
+const lang = ref({
+  logo: "ESL管理系统",
+  login: "登录",
+  username: "用户名",
+  password: "密码"
+});
+
+const zh = {
+  logo: "ESL管理系统",
+  login: "登录",
+  username: "用户名",
+  password: "密码"
+};
+
+const en = {
+  logo: "ESL Management System",
+  login: "Login",
+  username: "Username",
+  password: "Password"
+};
+
+if (mode === "zh") {
+  lang.value = zh;
+} else {
+  lang.value = en;
+}
+
+const route = useRoute();
+const loading = ref(false);
+const isProduction = import.meta.env.VITE_APP_MODE === "development";
+
+onMounted(async () => {
+  const token = route.query.token as string;
+  if (getToken()) {
+    routerPush();
+    return;
+  }
+  if (!token) return;
+  if (token.length > 0) {
+    setToken(token);
+    await setProfile();
+  }
+});
+
+const formState = ref<FormState>({
+  username: "",
+  password: "",
+  remember: true
+});
+/* 开发环境不显示密码 */
+
+if (!isProduction) {
+  formState.value = {
+    username: "",
+    password: "",
+    remember: true
+  };
+} else {
+  formState.value = {
+    username: "gz001",
+    password: "430490",
+    remember: true
+  };
+}
+
+const onFinish = async () => {
+  loading.value = true;
+  try {
+    const result = await login(formState.value.username, formState.value.password);
+
+    if (result.code === 200) {
+      setToken(result.data.token);
+      await setProfile();
+    }
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: url("../../assets/image/background.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: brightness(90%);
+  z-index: -1;
+}
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  .login-form {
+    background-color: white;
+    backdrop-filter: blur(2px);
+    margin: auto;
+    padding: 40px;
+    border-radius: 12px;
+    height: 500px;
+    box-shadow: 0 4px 20px #00368014;
+  }
+  .form {
+    width: 400px;
+  }
+}
+</style>
