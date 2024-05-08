@@ -33,12 +33,7 @@
           <a-form-item disabled field="stationIp" :label="t['基站IP']">
             <a-auto-complete v-model="stationForm.stationIp" :data="IPData" />
           </a-form-item>
-          <a-form-item
-            field="mac"
-            :rules="{ required: true, message: tc['校验失败'] }"
-            :label="t['MAC地址']"
-            disabled
-          >
+          <a-form-item field="mac" :label="t['MAC地址']" disabled>
             <a-auto-complete v-model="stationForm.mac" :data="MacData" />
           </a-form-item>
           <a-form-item>
@@ -92,6 +87,7 @@ import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { resp } from "@/utils/form";
+import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/data";
@@ -112,11 +108,16 @@ const upgradeConfig = ref({
 });
 
 const handleSubmit = async () => {
+  let msg = "";
   if (stationForm.value.stationId) {
     const res = await updateStation(stationForm.value);
+    msg = res.msg;
   } else {
     const res = await addStation(stationForm.value);
+    msg = res.msg;
   }
+
+  Message.success(msg);
   showStation.value = false;
 };
 
