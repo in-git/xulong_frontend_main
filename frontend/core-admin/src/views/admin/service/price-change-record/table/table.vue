@@ -49,12 +49,12 @@
  -->
       <template #rawData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ getPostData(record.rawData)[item.value] || "-" }}</a-tag>
+          {{ ts[item.label] }} <a-tag>{{ formatData(record.rawData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
       <template #postData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ getPostData(record.postData)[item.value] || "-" }}</a-tag>
+          {{ ts[item.label] }} <a-tag>{{ formatData(record.postData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
     </a-table>
@@ -91,7 +91,7 @@ const ts = translate("商品信息");
 const tc = translate("公共模块");
 const t = translate("变价记录");
 
-const getPostData = (json: string) => {
+const formatData = (json: string) => {
   return JSON.parse(json);
 };
 onMounted(async () => {

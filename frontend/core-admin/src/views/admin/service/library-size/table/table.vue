@@ -5,7 +5,7 @@
       :body-style="{ padding: '0 12px' }"
       :header-style="{ padding: '0 12px' }"
     >
-      <template #title> 尺寸管理 </template>
+      <template #title> {{ t["尺寸管理"] }} </template>
       <TableHead />
       <a-table
         row-key="sizeId"
@@ -15,7 +15,7 @@
         :loading="sizeTable.loading"
         :data="sizeTable.data"
         :bordered="false"
-        :columns="formatColumns(columns.sizeColumns)"
+        :columns="formatColumns(columns.sizeColumns, '尺寸管理')"
       >
         <template #operation="{ record }">
           <div class="flex gc-4 justify-center">
@@ -28,7 +28,7 @@
                     <template #icon>
                       <IconDelete />
                     </template>
-                    删除
+                    {{ tc["删除"] }}
                   </a-menu-item>
                 </a-menu>
               </template>
@@ -41,12 +41,16 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { sizeDelete, sizeEdit, sizeList } from "../data/curd";
 import { sizeKeys, sizeTable } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
+
+const tc = translate("公共模块");
+const t = translate("尺寸管理");
 
 onMounted(async () => {
   await sizeList();

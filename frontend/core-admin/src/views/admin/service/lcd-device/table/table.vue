@@ -42,7 +42,11 @@
         </div>
       </template>
 
-      <template #status="{ record }"> {{ isOnline(record.status) }}</template>
+      <template #status="{ record }">
+        <span :style="{ color: record === '0' ? 'red' : 'green' }">
+          {{ isOnline(record.status) }}
+        </span>
+      </template>
     </a-table>
   </div>
 </template>

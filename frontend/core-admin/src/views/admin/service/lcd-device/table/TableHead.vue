@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> {{ t["LCD设备"] }} </template>
+      <template #title> {{ t["设备"] }} </template>
 
       <a-form
         :model="{}"
@@ -46,13 +46,13 @@
 
         <div class="flex gc-4">
           <a-button @click="relations">
-            绑定关系
+            {{ t["绑定关系"] }}
             <template #icon>
               <IconDownload />
             </template>
           </a-button>
           <a-button @click="manifest">
-            设备清单
+            {{ t["设备清单"] }}
             <template #icon>
               <IconDownload />
             </template>
