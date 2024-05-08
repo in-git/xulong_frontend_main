@@ -107,9 +107,10 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list);
 
     /**
-     * @param id    价签编号
-     * @param nLast 数据版本标识
-     * @param data  数据
+     * @param id      价签编号
+     * @param nLast   数据版本标识
+     * @param version 版本号
+     * @param data    数据
      */
-    void lcdUpdate(String id, Long nLast, JSONObject data, Consumer<Long> func);
+    void lcdUpdate(String id, Long nLast, String version, JSONObject data, Consumer<Long> func);
 }

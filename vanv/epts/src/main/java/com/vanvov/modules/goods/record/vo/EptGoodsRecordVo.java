@@ -39,6 +39,12 @@ public class EptGoodsRecordVo extends PramsVo implements Serializable {
     private Long recordId;
 
     /**
+     * 商品ID
+     */
+    @ExcelIgnore
+    private Long goodsId;
+
+    /**
      * 商品名称
      */
     @ApiModelProperty("商品名称")

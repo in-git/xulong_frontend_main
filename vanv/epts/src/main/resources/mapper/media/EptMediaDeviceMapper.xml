@@ -20,11 +20,13 @@
         <result property="deptId" column="dept_id"/>
         <result property="nLast" column="n_last"/>
         <result property="fwVersion" column="fw_version"/>
+        <result property="fwTarget" column="fw_target"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptMediaDevice_Column_List">
         media_id , mac , status , location , uri , ref , refresh_times , last_update_time , last_online_time ,
-        template_id , resolution_id , dept_id , n_last , fw_version , create_by , create_time , update_by , update_time
+        template_id , resolution_id , dept_id , n_last , fw_version , fw_target , create_by , create_time , update_by ,
+        update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptMediaDeviceResult">

@@ -33,6 +33,11 @@ public class EptGoodsRecord implements Serializable {
     private Long recordId;
 
     /**
+     * 商品ID
+     */
+    private Long goodsId;
+
+    /**
      * 商品名称
      */
     private String goodsName;

@@ -4,6 +4,7 @@
     <!-- 查询列表字段 -->
     <resultMap id="EptGoodsRecordResult" type="com.vanvov.modules.goods.record.vo.EptGoodsRecordVo">
         <id property="recordId" column="record_id"/>
+        <result property="goodsId" column="goods_id"/>
         <result property="goodsName" column="goods_name"/>
         <result property="platform" column="platform"/>
         <result property="rawData" column="raw_data"/>
@@ -15,7 +16,8 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptGoodsRecord_Column_List">
-        record_id , goods_name , platform , raw_data , post_data , dept_id , username , create_by , create_time
+        record_id , goods_id , goods_name , platform , raw_data , post_data , dept_id , username , create_by ,
+        create_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptGoodsRecordResult">
@@ -23,6 +25,9 @@
         <include refid="EptGoodsRecord_Column_List"/>
         from ept_goods_record
         <where>
+            <if test="ew.goodsId != null">
+                and goods_id = #{ew.goodsId}
+            </if>
             <if test="ew.goodsName != null  and ew.goodsName != ''">
                 and goods_name like concat('%', #{ew.goodsName}, '%')
             </if>

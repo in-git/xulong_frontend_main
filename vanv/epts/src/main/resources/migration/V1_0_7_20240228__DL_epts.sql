@@ -62,6 +62,7 @@ CREATE TABLE `ept_media_device` (
     `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
     `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
     `fw_version` varchar(20) DEFAULT NULL COMMENT '固件版本',
+    `fw_target` varchar(20) DEFAULT NULL COMMENT '升级版本',
     `create_by` varchar(64) DEFAULT NULL COMMENT '创建者',
     `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
     `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
@@ -137,6 +138,7 @@ CREATE TABLE `ept_queue_light` (
 --
 CREATE TABLE `ept_goods_record` (
   `record_id` bigint(20) NOT NULL COMMENT 'ID',
+  `goods_id`  bigint(20) NOT NULL  DEFAULT 0 COMMENT '商品ID',
   `goods_name` varchar(100) DEFAULT NULL COMMENT '商品名称',
   `platform`   varchar(20) NOT NULL DEFAULT 'SUNLUX' COMMENT '来源标识',
   `raw_data` text NOT NULL COMMENT '原始数据',

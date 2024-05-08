@@ -79,7 +79,7 @@ public class LabelController {
         data.put("ItemName", "RGB LCD");
         data.put("Nlast", nlast);
 
-        iEptMediaDeviceService.lcdUpdate(id, nlast, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
+        iEptMediaDeviceService.lcdUpdate(id, nlast, version, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
 
         object.put("Data", data.toJSONString());
 

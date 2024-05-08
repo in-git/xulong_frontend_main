@@ -141,6 +141,13 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     @ExcelProperty("固件版本")
     private String fwVersion;
 
+    /**
+     * 升级版本
+     */
+    @FieldExecuteAttr
+    @ExcelProperty("升级版本")
+    private String fwTarget;
+
     @ExcelProperty
     @I18n("poi.head.store")
     @ColumnWidth(20)

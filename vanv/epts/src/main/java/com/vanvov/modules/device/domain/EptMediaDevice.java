@@ -96,6 +96,10 @@ public class EptMediaDevice implements Serializable {
     private String fwVersion;
 
     /**
+     * 升级版本
+     */
+    private String fwTarget;
+    /**
      * 创建者
      */
     @TableField(fill = FieldFill.INSERT)

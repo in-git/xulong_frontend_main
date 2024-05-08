@@ -922,8 +922,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             EptGoodsRecord record = new EptGoodsRecord();
             record.setGoodsName(t.getGoodsName());
             record.setPlatform(platform);
-            record.setRawData(postData == null ? "" : postData);
-            record.setPostData(rawData);
+            record.setRawData(rawData);
+            record.setPostData(postData == null ? "" : postData);
             record.setDeptId(t.getDeptId());
             record.setUsername(username);
             record.setCreateBy(nickName);

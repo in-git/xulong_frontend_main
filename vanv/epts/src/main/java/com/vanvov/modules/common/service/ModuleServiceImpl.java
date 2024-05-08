@@ -1082,6 +1082,7 @@ public class ModuleServiceImpl implements IModuleService {
             log.warn("No associated tags found.");
             return;
         }
+        log.error("{} WAIT_RENDER_TOTAL: {}", configure.getBatchName(), tags.size());
         // 触发下发商品集合
         if (configure.isProduct()) {
             Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
@@ -1091,6 +1092,7 @@ public class ModuleServiceImpl implements IModuleService {
         executorService.schedule(() -> {
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
+                int x = 0;
                 // 按模版分组
                 Map<Long, List<EptPriceTag>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
                 // 新线程执行
@@ -1100,8 +1102,10 @@ public class ModuleServiceImpl implements IModuleService {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
                     }
+                    x += entry.getValue().size();
                     issued(entry, subs, configure, true);
                 }
+                log.error("{} SCH_RENDER_TOTAL: {}", configure.getBatchName(), x);
                 return;
             }
             // 使用指定的模版
@@ -1110,14 +1114,17 @@ public class ModuleServiceImpl implements IModuleService {
                 Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
                 t.setTemplateId(templateId);
             }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+            int x = 0;
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
                 EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {
                     log.warn("No templates related to {} were found.", entry.getKey());
                     continue;
                 }
+                x += entry.getValue().size();
                 issued(entry, subs, configure, false);
             }
+            log.error("{} SCH_RENDER_TOTAL: {}", configure.getBatchName(), x);
         }, 500, TimeUnit.MILLISECONDS);
     }
 
