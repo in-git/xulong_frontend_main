@@ -29,8 +29,8 @@ watch(
 );
 const selectItem = (item: any) => {
   currentValue.value = item.value;
-  emits("change", item.value);
   emits("update:modelValue", item.value);
+  emits("change", item.value);
 };
 </script>
 
