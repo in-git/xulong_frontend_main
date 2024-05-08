@@ -83,10 +83,10 @@ const onClickMenuItem = async (item: string) => {
   routes[1].children?.forEach((e) => {
     if (e.name === item) {
       breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
-      router.push({
-        path: `/${item}/`
-      });
     }
+  });
+  router.push({
+    path: `/${item}/`
   });
 };
 </script>
