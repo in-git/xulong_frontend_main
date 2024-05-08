@@ -772,14 +772,13 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (object == null) {
             return;
         }
-        String fwTarget = object.getFwTarget() == null ? "1.0.0" : object.getFwTarget();
-        boolean update = StrUtils.version2integer(version) < StrUtils.version2integer(fwTarget);
+        String fwTarget = object.getFwTarget() == null ? "1.2" : object.getFwTarget();
+        boolean update = !version.equals(fwTarget);
         if (update) {
             //https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img
-            //73add091b9d69a8f3b312a2bd2dc8873
             JSONObject tVersion = new JSONObject();
-            tVersion.put("version", "1.0.3");
-            tVersion.put("md5", "f407f6ee0d15fe7927def3274b9f8e41");
+            tVersion.put("version", "1.2");
+            tVersion.put("md5", "d08c5e8fe70915f44a2b24bf4929472c");
             tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
             data.put("Upgrade", tVersion);
         }
