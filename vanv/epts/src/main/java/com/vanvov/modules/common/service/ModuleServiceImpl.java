@@ -105,7 +105,7 @@ public class ModuleServiceImpl implements IModuleService {
 
     private final RedisCacheService redisCacheService;
 
-    private final ScheduledExecutorService executorService;
+    private final ScheduledExecutorService scheduledExecutorService;
 
     private final GoodsUtils goodsUtils;
 
@@ -669,7 +669,7 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         // 异步转码
-        executorService.schedule(() -> {
+        scheduledExecutorService.schedule(() -> {
             // 路径
             String vURL = attribute.getSrc();
             // 宽度
@@ -773,7 +773,7 @@ public class ModuleServiceImpl implements IModuleService {
             } catch (IOException e) {
                 log.error("JAVACV:", e);
             }
-        }, 500, TimeUnit.MILLISECONDS);
+        }, 200, TimeUnit.MILLISECONDS);
     }
 
     @Override
@@ -869,7 +869,7 @@ public class ModuleServiceImpl implements IModuleService {
         final String httpPre = VanvConfig.getHttpPre();
 
         // 按商品分组
-        executorService.schedule(() -> {
+        scheduledExecutorService.schedule(() -> {
             final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
             Map<String, List<EptPriceTag>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
 
@@ -1053,7 +1053,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
             });
-        }, 100, TimeUnit.MILLISECONDS);
+        }, 200, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -1088,7 +1088,7 @@ public class ModuleServiceImpl implements IModuleService {
             configure.setSets(collected);
         }
         // 延迟500ms执行
-        executorService.schedule(() -> {
+        scheduledExecutorService.schedule(() -> {
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
                 // 按模版分组
@@ -1124,7 +1124,7 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
         // 按商品分组
-        executorService.schedule(() -> {
+        scheduledExecutorService.schedule(() -> {
             final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
             Map<String, List<EptMediaDevice>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
 
@@ -1266,7 +1266,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
             });
-        }, 100, TimeUnit.MILLISECONDS);
+        }, 200, TimeUnit.MILLISECONDS);
     }
 
     @Override
@@ -1297,7 +1297,7 @@ public class ModuleServiceImpl implements IModuleService {
             configure.setSets(collected);
         }
         // 延迟500ms执行
-        executorService.schedule(() -> {
+        scheduledExecutorService.schedule(() -> {
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
                 // 按模版分组

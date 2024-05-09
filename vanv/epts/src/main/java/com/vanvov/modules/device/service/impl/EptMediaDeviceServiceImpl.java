@@ -771,13 +771,14 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (object == null) {
             return;
         }
-        boolean update = !version.equals(object.getFwVersion());
+        boolean update = version == null || !version.equals(object.getFwVersion());
         if (update) {
             //https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img
             JSONObject tVersion = new JSONObject();
-            tVersion.put("version", "1.0.1");
-            tVersion.put("md5", "371cb89b133ea0b2ada0e9e44544e040");
-            tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
+            tVersion.put("version", "1.0.3");
+            tVersion.put("md5", "e534beac7a90f1876120add8ed2746af");
+            //tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
+            tVersion.put("url", "http://192.168.199.108:9020/epts-api/profile/download/UPDATE.img");
             //data.put("Upgrade", tVersion);
         }
         // 数据版本已同步
@@ -813,8 +814,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             int offsetY = 0;
             // 背景图
             String iUrl = StrUtils.isURL(object.getUri()) ? object.getUri() : VanvConfig.getHttpPre() + object.getUri();
+            System.out.println("iUrl = " + iUrl);
             // 仅有背景图
-            if (attr == null && iUrl != null && !iUrl.isEmpty()) {
+            if (attr == null && iUrl != null && !iUrl.isEmpty() && !iUrl.endsWith("null")) {
                 // MD5计算
                 String md5Hex = redisCacheService.getObjectCache(iUrl);
                 if (md5Hex == null) {
@@ -950,11 +952,10 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
         if (update) {
             uWrapper = new LambdaUpdateWrapper<>();
-            uWrapper.set(EptMediaDevice::getFwVersion, "1.0.1").eq(EptMediaDevice::getMediaId, id);
+            uWrapper.set(EptMediaDevice::getFwVersion, "1.0.3").eq(EptMediaDevice::getMediaId, id);
             //baseMapper.update(uWrapper);
         }
         data.put("Nlast", object.getNLast());
-
         log.info("{}", data.toJSONString(JSONWriter.Feature.NotWriteEmptyArray));
         func.accept(nLast);
 
