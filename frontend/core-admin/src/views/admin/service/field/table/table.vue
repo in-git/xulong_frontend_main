@@ -21,7 +21,12 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" trigger="click" @click="edit(record.fieldId)">
+          <a-dropdown-button
+            size="mini"
+            trigger="click"
+            :disabled="record.disable"
+            @click="edit(record.fieldId)"
+          >
             <IconEdit />
 
             <template #content>
