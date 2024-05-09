@@ -52,11 +52,11 @@
 <script setup lang="ts">
 import { login } from "@/api/service/user";
 import { getToken, setToken } from "@/store/modules/user/utils";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 // eslint-disable-next-line import/no-cycle
 import { setProfile } from "@/api/service/user/utils";
-import { routerPush } from "./routers";
+import { gotoHome } from "./routers";
 
 interface FormState {
   username: string;
@@ -98,18 +98,26 @@ const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
 
 onMounted(async () => {
-  const token = route.query.token as string;
   if (getToken()) {
-    routerPush();
-    return;
-  }
-  if (!token) return;
-  if (token.length > 0) {
-    setToken(token);
-    await setProfile();
+    gotoHome();
   }
 });
-
+watch(
+  route,
+  async () => {
+    const { hash } = window.location; // 获取 URL 中的 hash 值
+    const token = hash.split("=")[1]; // 假设 hash 的格式是 id=1，这里做了简单的拆分来获取 id 的值
+    if (!token) return;
+    if (token.length > 0) {
+      setToken(token);
+      await setProfile();
+    }
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 const formState = ref<FormState>({
   username: "",
   password: "",
@@ -139,6 +147,7 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
+      gotoHome();
     }
     loading.value = false;
   } catch (error) {

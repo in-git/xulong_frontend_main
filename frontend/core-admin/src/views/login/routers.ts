@@ -6,7 +6,7 @@ import { ref } from "vue";
  * 注释: 去首页
  *
  * */
-export const routerPush = (path?: string) => {
+export const gotoHome = (path?: string) => {
   router.push({
     path: path || "/home"
   });
@@ -16,8 +16,6 @@ export const menuList = ref<Routers[]>([]);
 export const getMenus = async () => {
   const res = await getRouters();
   if (res.code === 200) {
-    console.log(res.data);
-
     menuList.value = res.data.filter((item: any) => item.path);
   }
 };
