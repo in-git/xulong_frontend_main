@@ -768,15 +768,15 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         wrapper.select(EptMediaDevice::getTemplateId, EptMediaDevice::getUri, EptMediaDevice::getNLast, EptMediaDevice::getRef, EptMediaDevice::getFwVersion, EptMediaDevice::getFwTarget).eq(EptMediaDevice::getMediaId, id);
         EptMediaDevice object = baseMapper.selectOne(wrapper);
         // 没有查询出对应的价签
-        if (object == null) {
+        if (object == null/* || true*/) {
             return;
         }
         boolean update = version == null || !version.equals(object.getFwVersion());
         if (update) {
             //https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img
             JSONObject tVersion = new JSONObject();
-            tVersion.put("version", "1.0.3");
-            tVersion.put("md5", "e534beac7a90f1876120add8ed2746af");
+            tVersion.put("version", "1.0.4");
+            tVersion.put("md5", "313f178c8491d542973ec3b3924e5f61");
             //tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
             tVersion.put("url", "http://192.168.199.108:9020/epts-api/profile/download/UPDATE.img");
             //data.put("Upgrade", tVersion);
@@ -952,7 +952,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
         if (update) {
             uWrapper = new LambdaUpdateWrapper<>();
-            uWrapper.set(EptMediaDevice::getFwVersion, "1.0.3").eq(EptMediaDevice::getMediaId, id);
+            uWrapper.set(EptMediaDevice::getFwVersion, "1.0.4").eq(EptMediaDevice::getMediaId, id);
             //baseMapper.update(uWrapper);
         }
         data.put("Nlast", object.getNLast());
