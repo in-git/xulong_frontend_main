@@ -30,7 +30,8 @@ export const userObj = {
   roles: [],
   roleIds: [],
   deptId: "",
-  storeNo: ""
+  storeNo: "",
+  platform: ""
 };
 export const userForm = ref<IUser>({
   ...userObj
