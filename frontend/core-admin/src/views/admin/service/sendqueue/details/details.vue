@@ -56,6 +56,15 @@
           {{ getQueueStatus(record.status)?.text }}
         </a-tag>
       </template>
+      <template #triggerType="{ record }">
+        {{
+          getOptionLabel({
+            options: triggerOptions,
+            value: record.triggerType,
+            moduleName: "下发队列"
+          })
+        }}
+      </template>
       <template #optional="{ record }">
         <a-button :disabled="record.status !== '4'" @click="retry(record)"
           >{{ t["重新下发"] }}
@@ -72,11 +81,13 @@
 import { delSendqueue, listSendqueue, reissue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import { errOptions, getQueueStatus } from "@/data/system/status";
+
+import { triggerOptions } from "@/data/system/options";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
-import { getResult } from "@/utils/form";
+import { getOptionLabel, getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { getColumns } from "@/views/admin/utils/form";
 import { computed, onMounted, ref, watch } from "vue";

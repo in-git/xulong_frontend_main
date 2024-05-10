@@ -138,12 +138,7 @@ $max-height: 420px;
   li.active {
     @extend %active;
   }
-  .store-name {
-    max-width: 100px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
+
   .info-item {
     display: flex;
     align-items: center;

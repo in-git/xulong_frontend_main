@@ -1,6 +1,7 @@
 import axios from "axios";
 import { updateLang } from "./api/service/user";
 import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
+import { getToken } from "./store/modules/user/utils";
 
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
@@ -22,6 +23,8 @@ export async function getLangList() {
 }
 
 export async function setLang(lang: string) {
+  const token = getToken();
+  if (!token) return;
   const url = `${host}/profile/language/${lang}.json`;
   const getLang = await axios.get(url);
   const { data } = getLang;

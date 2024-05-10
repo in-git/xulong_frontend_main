@@ -116,22 +116,10 @@ const getFiled = () => {
       });
     });
   });
-};
 
-onMounted(() => {
-  getFiled();
-});
-const formatNumber = (value: string) => {
-  // 将数字转换为保留两位小数的字符串
-  return parseFloat(value).toFixed(2);
-};
-const parseNumber = (value: string) => {
-  // 将字符串解析为数字
-  const parsedValue = parseFloat(value);
-
-  // 如果解析失败，则返回 NaN
-  // eslint-disable-next-line no-restricted-globals
-  return isNaN(parsedValue) ? undefined : parsedValue;
+  onMounted(() => {
+    getFiled();
+  });
 };
 const addALine = () => {
   form.value.fields.push({

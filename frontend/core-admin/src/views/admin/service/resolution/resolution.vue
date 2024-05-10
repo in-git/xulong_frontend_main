@@ -52,7 +52,7 @@
       >
         <template #toRotate="{ record }">
           <div>
-            <IconCheck v-if="record.toRotate == '1'" style="color: green"></IconCheck>
+            <IconCheck v-if="record.toRotate == '0'" style="color: green"></IconCheck>
             <IconClose v-else style="color: red"></IconClose>
           </div>
         </template>

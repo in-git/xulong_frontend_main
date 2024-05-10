@@ -75,6 +75,7 @@ const patchField = (templateList: IShapeProps) => {
           e[key] = object[key];
         }
       }
+      return e;
     }
     return e;
   });

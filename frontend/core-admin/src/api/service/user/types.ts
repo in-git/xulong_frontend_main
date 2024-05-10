@@ -1,4 +1,5 @@
 export interface IUser {
+  platform: string;
   userId?: string;
   userName: string;
   nickName: string;

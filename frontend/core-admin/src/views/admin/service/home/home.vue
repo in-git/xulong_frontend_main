@@ -106,7 +106,8 @@ const init = () => {
     });
 
     echartsList.forEach((item) => {
-      const dom = document.getElementById(item.id)!;
+      const dom = document.getElementById(item.id);
+      if (!dom) return;
       let charts: any = null;
       if (!dom.querySelector("canvas")) {
         charts = echarts.init(dom);

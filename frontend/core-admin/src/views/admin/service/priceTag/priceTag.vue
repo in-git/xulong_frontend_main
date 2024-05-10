@@ -209,7 +209,7 @@
           </div>
         </template>
         <template #tagColor="{ record }">
-          {{ tc[record.tagColor] }}
+          {{ deviceColorList[record.tagColor]?.label }}
         </template>
       </a-table>
     </a-card>
@@ -234,6 +234,7 @@
               message: tc['校验失败']
             }"
             :label="t['价签编码']"
+            :disabled="!getUserInfo()?.admin"
           >
             <a-input
               v-model="form.tagCode"

@@ -18,15 +18,16 @@
             <a-form-item
               field="username"
               :label="lang.username"
-              :rules="[{ required: true, message: '', maxLength: 16 }]"
+              :rules="[{ required: true, message: 'required', maxLength: 16 }]"
             >
               <a-input v-model="formState.username" />
             </a-form-item>
 
             <a-form-item
-              name="password"
+              field="password"
               :label="lang.password"
-              :rules="[{ required: true, message: '' }]"
+              required
+              :rules="[{ required: true, message: 'required' }]"
             >
               <a-input-password v-model="formState.password" />
             </a-form-item>
@@ -37,6 +38,7 @@
               size="large"
               type="primary"
               class="mt-24"
+              :disabled="!formState.username || !formState.password"
             >
               {{ lang.login }}
             </a-button>
@@ -49,10 +51,12 @@
 
 <script setup lang="ts">
 import { login } from "@/api/service/user";
-import { setProfile } from "@/api/service/user/utils";
 import { getToken, setToken } from "@/store/modules/user/utils";
-import { onMounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { onMounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
+// eslint-disable-next-line import/no-cycle
+import { setProfile } from "@/api/service/user/utils";
+import { gotoHome } from "./routers";
 
 interface FormState {
   username: string;
@@ -76,46 +80,44 @@ const zh = {
   password: "密码"
 };
 
-const eng = {
+const en = {
   logo: "ESL Management System",
   login: "Login",
   username: "Username",
   password: "Password"
 };
 
-if (mode === "eng") {
-  lang.value = eng;
-} else {
+if (mode === "zh") {
   lang.value = zh;
+} else {
+  lang.value = en;
 }
 
-const router = useRouter();
 const route = useRoute();
 const loading = ref(false);
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
-/**
- * 注释: 去首页
- *
- * */
-const gotoHome = () => {
-  router.push({
-    path: "/home"
-  });
-};
 
 onMounted(async () => {
-  const token = route.query.token as string;
   if (getToken()) {
-    gotoHome();
-    return;
-  }
-  if (!token) return;
-  if (token.length > 0) {
-    setToken(token);
-    await setProfile();
     gotoHome();
   }
 });
+watch(
+  route,
+  async () => {
+    const { hash } = window.location; // 获取 URL 中的 hash 值
+    const token = hash.split("=")[1]; // 假设 hash 的格式是 id=1，这里做了简单的拆分来获取 id 的值
+    if (!token) return;
+    if (token.length > 0) {
+      setToken(token);
+      await setProfile();
+    }
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 const formState = ref<FormState>({
   username: "",
   password: "",

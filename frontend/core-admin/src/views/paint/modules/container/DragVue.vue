@@ -80,7 +80,6 @@
         data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
       >
         <div
           v-if="!item.edit"
@@ -111,7 +110,6 @@
         data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
-        @keydown="onTextKeyDown(item.id)"
       >
         <div
           v-if="!item.edit"
@@ -250,13 +248,7 @@ import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties, nextTick } from "vue";
 import AuxiliaryLine from "./AuxiliaryLine.vue";
 import { setImage, setVideo } from "./shape-config/image.event";
-import {
-  getTextStyle,
-  onDblClick,
-  onTextBlur,
-  onTextFocus,
-  onTextKeyDown
-} from "./shape-config/text.event";
+import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 
 const t = translate("模板模块");
 /**

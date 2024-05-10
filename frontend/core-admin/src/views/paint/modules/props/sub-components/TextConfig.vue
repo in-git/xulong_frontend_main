@@ -151,10 +151,24 @@ import DynamicConfig from "./components/DynamicConfig.vue";
  * */
 const t = translate("模板模块");
 
+const wrapOptions = [
+  {
+    label: t.value["原始格式"],
+    value: "pre"
+  },
+  {
+    label: t.value["自动换行"],
+    value: "normal"
+  },
+  {
+    label: t.value["不换行"],
+    value: "nowrap"
+  }
+];
 const underline = ref(false);
-console.log(currentShape.value);
 
 const lineThrough = ref(false);
+
 function getArabic(number: number): any {
   // eslint-disable-next-line no-restricted-globals
   if (isNaN(number)) {
@@ -178,20 +192,6 @@ function getArabic(number: number): any {
   return result;
 }
 
-const wrapOptions = [
-  {
-    label: "不换行",
-    value: "nowrap "
-  },
-  {
-    label: "自动换行",
-    value: "normal"
-  },
-  {
-    label: "原始格式",
-    value: "pre"
-  }
-];
 const toArabic = () => {
   if (currentShape.value.arabic) {
     const number = getArabic(currentShape.value.text);
@@ -259,9 +259,11 @@ watch(
   () => {
     underline.value = currentShape.value.decoration === "underline";
     lineThrough.value = currentShape.value.decoration === "line-through";
+    // wrap.value = currentShape.value.wrap !== "nowrap";
   },
   {
-    deep: true
+    deep: true,
+    immediate: true
   }
 );
 </script>

@@ -1,0 +1,137 @@
+<template>
+  <a-layout class="main-layout">
+    <a-layout-sider
+      v-show="collapsed"
+      :collapsible="false"
+      :width="280"
+      style="max-width: 600px; min-width: 150px"
+      theme="dark"
+    >
+      <SidebarVue />
+      <!-- trigger -->
+      <template #trigger="{ collapsed: isCollapsed }">
+        <IconCaretRight v-if="!isCollapsed"></IconCaretRight>
+        <IconCaretLeft v-else></IconCaretLeft>
+      </template>
+    </a-layout-sider>
+    <a-layout>
+      <a-layout-header class="px-16 layout-header">
+        <div class="flex justify-between align-center">
+          <div class="flex flex-s gc-4">
+            <icon-menu-fold
+              v-if="collapsed"
+              class="cursor-pointer"
+              :size="18"
+              @click="collapsed = !collapsed"
+            />
+            <icon-menu-unfold
+              v-else
+              class="cursor-pointer"
+              :size="18"
+              @click="collapsed = !collapsed"
+            />
+            {{ t[currentNavigation.meta.title] || currentNavigation.meta.title }}
+          </div>
+          <!-- 右侧 -->
+          <HeaderRight />
+        </div>
+      </a-layout-header>
+      <KeepAlive>
+        <a-layout>
+          <a-layout-content>
+            <router-view></router-view>
+          </a-layout-content>
+        </a-layout>
+      </KeepAlive>
+    </a-layout>
+  </a-layout>
+  <!-- 用户设置 -->
+  <user-setting />
+  <UpdateExcel></UpdateExcel>
+</template>
+
+<script lang="ts" setup>
+import { getDetails } from "@/api/service/store/store";
+import { getUserProfile } from "@/api/service/user";
+import { currentNavigation } from "@/data/bus/system";
+import translate from "@/hook/useTranslate";
+import { setLang } from "@/i18n";
+// eslint-disable-next-line import/no-cycle
+import { getMenus } from "@/views/login/routers";
+import { IconCaretLeft, IconCaretRight } from "@arco-design/web-vue/es/icon";
+import { onMounted, ref } from "vue";
+import UpdateExcel from "../function/excel/UpdateExcel.vue";
+import SidebarVue from "./SidebarVue.vue";
+import { pageSetting } from "./bus";
+import HeaderRight from "./components/HeaderRight.vue";
+import UserSetting from "./user-setting/UserSetting.vue";
+
+const t = translate("菜单");
+const collapsed = ref(true);
+
+/**
+ * 注释: 初始化语言
+ *
+ * */
+const initLang = async () => {
+  const userInfo = await getUserProfile();
+  const { lang } = userInfo.data.user;
+  // setUserInfo(userInfo.data.user);
+  setLang(lang);
+};
+/**
+ * 注释:初始化页面设置
+ *
+ * */
+const getPageSetting = async () => {
+  const result = await getDetails();
+  if (!result.data) return;
+  const { logo, title } = JSON.parse(result.data);
+
+  pageSetting.value.logo = logo;
+  pageSetting.value.title = title ?? "ESL";
+  document.title = title || "ESL";
+};
+
+onMounted(async () => {
+  await initLang();
+  await getMenus();
+  getPageSetting();
+});
+</script>
+
+<style scoped lang="scss">
+.main-layout {
+  height: 100vh;
+  background: var(--color-fill-2);
+  border: 1px solid var(--color-border);
+  .layout-header {
+    // background-color: #232324 !important;
+    // color: white;
+    color: var(--color-text-1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+}
+.main-layout :deep(.arco-layout-sider) .logo {
+  height: 32px;
+}
+.main-layout :deep(.arco-layout-header) {
+  height: 64px;
+  line-height: 64px;
+  background: var(--color-bg-3);
+}
+.main-layout :deep(.arco-layout-footer) {
+  height: 48px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 48px;
+}
+.main-layout :deep(.arco-layout-content) {
+  font-weight: 400;
+  font-size: 14px;
+  background: var(--color-neutral-2);
+  padding: 8px;
+}
+</style>
