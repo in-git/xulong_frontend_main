@@ -398,7 +398,7 @@ public class EptMediaDeviceController {
             return device;
         }).collect(Collectors.toList());
 
-        if (iEptMediaDeviceService.saveBatch(devices)) {
+        if (iEptMediaDeviceService.saveOrUpdateBatch(devices)) {
             priceTagService.removeBatchByIds(priceTags);
             return devices.size();
         }

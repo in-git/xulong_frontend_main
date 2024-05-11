@@ -878,9 +878,11 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     @Override
     public EptGoodsVo rawData(Long goodsId) {
+        if (goodsId == null) return null;
         LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(EptGoods::getGoodsId, goodsId);
-        return getGoods(getOne(wrapper));
+        EptGoods obj = getOne(wrapper);
+        return obj == null ? null : getGoods(obj);
     }
 
     /**

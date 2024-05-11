@@ -9,6 +9,7 @@ import com.aliyun.oss.model.PutObjectResult;
 import com.aliyun.oss.model.SetObjectAclRequest;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.google.common.collect.Lists;
 import com.google.zxing.WriterException;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
@@ -56,8 +57,10 @@ import org.bytedeco.ffmpeg.global.avcodec;
 import org.bytedeco.javacv.FFmpegFrameGrabber;
 import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -106,6 +109,8 @@ public class ModuleServiceImpl implements IModuleService {
     private final RedisCacheService redisCacheService;
 
     private final ScheduledExecutorService scheduledExecutorService;
+    @Resource(name = "threadPoolTaskExecutor")
+    private ThreadPoolTaskExecutor threadPoolTaskExecutor;
 
     private final GoodsUtils goodsUtils;
 
@@ -632,25 +637,26 @@ public class ModuleServiceImpl implements IModuleService {
                 // 截取相对路径
                 return FileUtils.relativePath(file.getPath(), cropPath);
             }
+            synchronized (this) {
+                // 云存储
+                OSS oss = SpringUtils.getBean("aliOss");
+                // 云存储配置
+                String bucket = properties.getBucket();
 
-            // 云存储
-            OSS oss = SpringUtils.getBean("aliOss");
-            // 云存储配置
-            String bucket = properties.getBucket();
+                String relativePath = "/" + AddressUtils.getHostIPv4() + FileUtils.relativePath(path, cropPath);
+                String string = relativePath + "/" + name + "." + format;
 
-            String relativePath = "/" + AddressUtils.getHostIPv4() + FileUtils.relativePath(path, cropPath);
-            String string = relativePath + "/" + name + "." + format;
+                String objectName = string.replaceFirst("/", "");
+                PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(output.toByteArray()));
+                log.debug("==> {}", object);
 
-            String objectName = string.replaceFirst("/", "");
-            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(output.toByteArray()));
-            log.debug("==> {}", object);
+                SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
+                oss.setObjectAcl(request);
 
-            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
-            oss.setObjectAcl(request);
+                String endpoint = properties.getOssEndpoint();
 
-            String endpoint = properties.getOssEndpoint();
-
-            return "http://" + bucket + "." + endpoint + string;
+                return "http://" + bucket + "." + endpoint + string;
+            }
         } catch (OSSException | ClientException | IOException e) {
             throw new CustomI18nException("io.output.error", e);
         }
@@ -669,7 +675,7 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         // 异步转码
-        scheduledExecutorService.schedule(() -> {
+        scheduledExecutorService.execute(() -> {
             // 路径
             String vURL = attribute.getSrc();
             // 宽度
@@ -773,7 +779,7 @@ public class ModuleServiceImpl implements IModuleService {
             } catch (IOException e) {
                 log.error("JAVACV:", e);
             }
-        }, 200, TimeUnit.MILLISECONDS);
+        });
     }
 
     @Override
@@ -867,31 +873,28 @@ public class ModuleServiceImpl implements IModuleService {
         ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
         // 前置URL
         final String httpPre = VanvConfig.getHttpPre();
-
         // 按商品分组
-        scheduledExecutorService.schedule(() -> {
-            final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
-            Map<String, List<EptPriceTag>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
+        final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
+        Map<String, List<EptPriceTag>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
 
-                JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
+            JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
 
-                String key = "" + t.getGoodsId();
-                if (refs.isEmpty()) {
-                    Map<String, Long> map = new HashMap<>();
-                    map.put("a", t.getGoodsId());
-                    tGoods.put(key, map);
-                } else {
-                    key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
-                    Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
-                    tGoods.put(key, map);
-                }
-                return key;
-            }));
+            String key = "" + t.getGoodsId();
+            if (refs.isEmpty()) {
+                Map<String, Long> map = new HashMap<>();
+                map.put("a", t.getGoodsId());
+                tGoods.put(key, map);
+            } else {
+                key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
+                Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
+                tGoods.put(key, map);
+            }
+            return key;
+        }));
 
-            // 商品/定时触发下发集合
-            Set<Long> sets = configure.getSets();
-
-            collected.entrySet().parallelStream().forEach(t -> {
+        Set<Long> sets = configure.getSets();
+        for (Map.Entry<String, List<EptPriceTag>> t : collected.entrySet()) {
+            threadPoolTaskExecutor.execute(() -> {
                 BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
                 Graphics2D g2d = image.createGraphics();
 
@@ -1010,50 +1013,53 @@ public class ModuleServiceImpl implements IModuleService {
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
-                // 设置参数
-                for (EptPriceTag t1 : t.getValue()) {
-                    // 查询绘制顺序
-                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getTagCode();
-                    Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
-                    boolean overwrite = t1.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
-                    // 设置预览图
-                    String imgSrc;
-                    if (overwrite) {
-                        imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
-                        redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
-                    } else {
-                        imgSrc = t1.getImgSrc();
-                    }
-                    t1.setImgSrc(imgSrc);
-                    // 移除模版更新
-                    t1.setTemplateId(null);
-                    // 移除商品更新
-                    t1.setGoodsId(null);
-
-                    if (mode) {
-                        StringBuilder builder = new StringBuilder();
-                        String rename = StrUtils.subAfterStr(t1.getTagCode(), 10);
-                        for (int i = 0; i < bufferList.size(); i++) {
-                            String str;
+                List<BufferedImage> rBufferList = List.copyOf(bufferList);
+                for (List<EptPriceTag> priceTags : Lists.partition(t.getValue(), 10)) {
+                    threadPoolTaskExecutor.execute(() -> {
+                        for (EptPriceTag t1 : priceTags) {
+                            String imgSrc;
+                            // 查询绘制顺序
+                            String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getTagCode();
+                            Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
+                            boolean overwrite = t1.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
+                            // 设置预览图
                             if (overwrite) {
-                                str = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, bufferList.get(i));
+                                imgSrc = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", image);
+                                redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                             } else {
-                                str = imgSrc.substring(0, imgSrc.lastIndexOf("/")) + "/" + rename + "_" + (i + 1) + ".bmp";
+                                imgSrc = t1.getImgSrc();
                             }
-                            builder.append(config.isOss() ? "" : httpPre).append(str);
-                            if (i < bufferList.size() - 1) {
-                                builder.append("#");
+                            t1.setImgSrc(imgSrc);
+                            // 移除模版更新
+                            t1.setTemplateId(null);
+                            // 移除商品更新
+                            t1.setGoodsId(null);
+                            if (mode) {
+                                StringBuilder builder = new StringBuilder();
+                                String rename = StrUtils.subAfterStr(t1.getTagCode(), 10);
+                                for (int i = 0; i < rBufferList.size(); i++) {
+                                    String str;
+                                    if (overwrite) {
+                                        str = bufferImageToURL(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, rBufferList.get(i));
+                                    } else {
+                                        str = imgSrc.substring(0, imgSrc.lastIndexOf("/")) + "/" + rename + "_" + (i + 1) + ".bmp";
+                                    }
+                                    builder.append(config.isOss() ? "" : httpPre).append(str);
+                                    if (i < rBufferList.size() - 1) {
+                                        builder.append("#");
+                                    }
+                                }
+                                rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), builder.toString());
+                            } else {
+                                int nLast = t1.getNLast() + 1;
+                                t1.setNLast(nLast < 0x80 ? nLast : 0x01);
+                                rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), null);
                             }
                         }
-                        rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), builder.toString());
-                    } else {
-                        int nLast = t1.getNLast() + 1;
-                        t1.setNLast(nLast < 0x80 ? nLast : 0x01);
-                        rQueue(t1, refGoods, configure.getTrigger(), "" + configure.getGroup(), null);
-                    }
+                    });
                 }
             });
-        }, 200, TimeUnit.MILLISECONDS);
+        }
     }
 
     /**
@@ -1124,22 +1130,20 @@ public class ModuleServiceImpl implements IModuleService {
     @Override
     public void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
         // 按商品分组
-        scheduledExecutorService.schedule(() -> {
-            final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
-            Map<String, List<EptMediaDevice>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
+        final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
+        Map<String, List<EptMediaDevice>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
 
-                JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
+            JSONArray refs = t.getRef() == null ? new JSONArray() : t.getRef();
 
-                String key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
-                Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
-                tGoods.put(key, map);
-                return key;
-            }));
+            String key = refs.toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).collect(Collectors.joining("_"));
+            Map<String, Long> map = refs.toJavaList(JSONObject.class).stream().filter(t1 -> StrUtils.isNotBlank(t1.getString("label"))).filter(t1 -> StrUtils.isInteger(t1.getString("value"))).collect(Collectors.toMap(object -> object.getString("label").strip(), object -> object.getLong("value"), (v1, v2) -> v1));
+            tGoods.put(key, map);
+            return key;
+        }));
 
-            // 商品/定时触发下发集合
-            Set<Long> sets = configure.getSets();
-
-            collected.entrySet().parallelStream().forEach(t -> {
+        Set<Long> sets = configure.getSets();
+        for (Map.Entry<String, List<EptMediaDevice>> t : collected.entrySet()) {
+            threadPoolTaskExecutor.execute(() -> {
                 BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
                 Graphics2D g2d = image.createGraphics();
 
@@ -1201,9 +1205,7 @@ public class ModuleServiceImpl implements IModuleService {
                     } catch (WriterException e) {
                         log.error("{} {} RENDER", refSubs.getName(), alias, e);
                     }
-
                 }
-
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
@@ -1266,7 +1268,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
             });
-        }, 200, TimeUnit.MILLISECONDS);
+        }
     }
 
     @Override
