@@ -74,6 +74,7 @@ onMounted(async () => {
 .main-layout {
   height: 100vh;
   overflow-y: hidden;
+  z-index: 100;
   .layout-header {
     position: sticky;
     top: 0;

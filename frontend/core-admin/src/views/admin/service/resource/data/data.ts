@@ -23,7 +23,8 @@ export const goodsQuery = ref<IQueryParams>({
   pageSize: 10,
   keyword: "",
   orderByColumn: "goods_id",
-  isAsc: "desc"
+  isAsc: "desc",
+  barCode: ""
 });
 export const goodsKeys = ref<string[]>([]);
 
