@@ -23,20 +23,6 @@
             </template>
           </a-popover>
 
-          <a-popover
-            trigger="click"
-            position="bottom"
-            :arrow-style="{ display: 'none' }"
-            content-class="p-8"
-          >
-            <a-button>{{ t["表配置"] }}</a-button>
-            <template #content>
-              <GlobalTableConfig
-                :table-config="getTagTableConfig().tableConfig"
-              ></GlobalTableConfig>
-            </template>
-          </a-popover>
-
           <a-popover trigger="click">
             <a-button>{{ t["列配置"] }}</a-button>
             <template #content>
@@ -50,7 +36,12 @@
           </a-popover>
         </div>
 
-        <div>
+        <div class="flex gc-4">
+          <div v-auth>
+            <BatchUpgrade v-bind="createConfig" />
+          </div>
+
+          <BatchUpgrade v-bind="updateConfig" />
           <a-link @click="showAssignment = true">{{ t["分配"] }}</a-link>
         </div>
       </div>
@@ -203,9 +194,6 @@
             </a-link>
             <a-link @click="getHistory(record)"> {{ t["记录"] }} </a-link>
             <a-link @click="editTag(record)"> <IconEdit /> {{ t["编辑"] }} </a-link>
-            <!-- <InDelete status="danger" @ok="delByIds(record.tagId)">
-              <IconDelete />
-            </InDelete> -->
           </div>
         </template>
         <template #tagColor="{ record }">
@@ -346,7 +334,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
-import GlobalTableConfig from "@/views/admin/components/GlobalTableConfig.vue";
+import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
@@ -379,6 +367,21 @@ const queryObject = {
   orderByColumn: "tag_code",
   keyword: "",
   scope: "3"
+};
+
+const createConfig = {
+  uploadType: "0",
+  downloadType: "",
+  downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  uploadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  uploadText: "标签批量新增"
+};
+const updateConfig = {
+  uploadType: "",
+  downloadType: "",
+  downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  uploadLink: `/priceTag/priceTag/xlsx`,
+  uploadText: "标签批量绑定"
 };
 const t = translate("价签管理");
 const tc = translate("公共模块");

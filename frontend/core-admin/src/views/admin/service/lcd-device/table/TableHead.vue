@@ -45,6 +45,8 @@
         </div>
 
         <div class="flex gc-4">
+          <a-button @click="upgradeModal = true"> 升级 </a-button>
+          <BatchUpgrade v-bind="updateConfig" />
           <a-button @click="relations">
             {{ t["绑定关系"] }}
             <template #icon>
@@ -72,11 +74,20 @@
 import { lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
 import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
+import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
 import { create, list } from "../data/curd";
+import { upgradeModal } from "../data/form";
 import { query } from "../data/table";
 
+const updateConfig = {
+  uploadType: "0",
+  downloadType: "",
+  downloadLink: `/media/device/xlsx`,
+  uploadLink: `/media/device/xlsx`,
+  uploadText: "批量绑定LCD"
+};
 const manifest = () => {
   lcdManifest();
 };

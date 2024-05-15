@@ -7,23 +7,6 @@
             {{ tc["新增"] }}
           </a-button>
 
-          <a-popover
-            trigger="click"
-            position="bottom"
-            :arrow-style="{ display: 'none' }"
-            content-class="p-8"
-          >
-            <a-button>
-              <IconSettings />
-              {{ tc["表配置"] }}
-            </a-button>
-            <template #content>
-              <GlobalTableConfig
-                :table-config="getGoodsTableConfig().tableConfig"
-              ></GlobalTableConfig>
-            </template>
-          </a-popover>
-
           <a-button @click="showColumnConfig = true">
             {{ tc["列配置"] }}
           </a-button>
@@ -73,6 +56,8 @@
         </div>
 
         <div class="flex align-center gc-4">
+          <BatchUpgrade v-bind="createConfig" />
+          <BatchUpgrade v-bind="updateConfig" />
           <a-button type="outline" @click="exportManifestFile">
             {{ t["导出商品清单"] }} <IconExport />
           </a-button>
@@ -206,7 +191,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
 import { IResponse } from "@/interface/http/IAxios";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
-import GlobalTableConfig from "@/views/admin/components/GlobalTableConfig.vue";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
@@ -214,6 +198,7 @@ import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./columns";
 
+import BatchUpgrade from "../../components/BatchUpgrade.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { categoryList, showCategory } from "./category/category";
 import Category from "./category/category.vue";
@@ -230,6 +215,20 @@ const { selectedKeys } = useTableConfig([]);
 const tableData = ref([] as Array<Goods>);
 const showColumnConfig = ref(false);
 
+const createConfig = {
+  downloadLink: `/goods/goods/xlsx`,
+  uploadLink: `/media/device/xlsx`,
+  uploadText: "商品批量添加",
+  uploadType: "0",
+  downloadType: "0"
+};
+const updateConfig = {
+  downloadLink: `/goods/goods/xlsx`,
+  uploadLink: `/media/device/xlsx`,
+  uploadText: "商品批量改价",
+  uploadType: "1",
+  downloadType: "1"
+};
 const queryObject = {
   pageNum: 1,
   pageSize: 20,

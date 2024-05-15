@@ -69,14 +69,12 @@ import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
-import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { SelectOption } from "@arco-design/web-vue";
 import { ref } from "vue";
 
 const t = translate("价签管理");
-const userInfo = getUserInfo();
 const lightConfig = ref({
   times: 1,
   color: "1"

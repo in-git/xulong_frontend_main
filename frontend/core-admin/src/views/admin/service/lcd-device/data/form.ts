@@ -36,3 +36,4 @@ export const sizeResetForm = () => {
   };
 };
 export const dispatchModal = ref(false);
+export const upgradeModal = ref(false);

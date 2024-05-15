@@ -93,3 +93,19 @@ export const lcdManifest = () => {
 export const lcdRelations = () => {
   return fileTemplate("/media/device/relations?scope=0");
 };
+
+type Firmware = {
+  resolutionId: string;
+  version: string;
+};
+type VersionType = {
+  tags: string[];
+  firmware: Firmware;
+};
+export const firmwareUpgrade = (data: VersionType) => {
+  return http.request({
+    url: `/media/device/manifest?scope=0`,
+    method: "post",
+    data
+  });
+};

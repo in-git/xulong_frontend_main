@@ -1,10 +1,10 @@
 <template>
   <div class="flex gc-24 align-center">
-    <a-tooltip :content="t['批量更新']">
+    <!-- <a-tooltip :content="t['批量更新']">
       <a-button shape="circle" @click="showBatchUpdate = true">
         <IconFile />
       </a-button>
-    </a-tooltip>
+    </a-tooltip> -->
 
     <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
     <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
@@ -82,7 +82,6 @@ import BatchUpdate from "./batch-update/BatchUpdate.vue";
 import FontVue from "./font/Font.vue";
 import UserSetting from "./user-setting/UserSetting.vue";
 
-import { showBatchUpdate } from "./batch-update/bus";
 import { showUserModal } from "./user-setting/bus";
 
 const t = translate("系统主页");

@@ -21,6 +21,7 @@
     >
       <FormVue></FormVue>
     </a-drawer>
+    <Upgrade />
   </div>
 </template>
 
@@ -30,6 +31,7 @@ import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
+import Upgrade from "./table/Upgrade.vue";
 
 const t = translate("公共模块");
 </script>

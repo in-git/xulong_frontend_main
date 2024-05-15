@@ -21,3 +21,4 @@ export const query = ref<IQueryParams>({
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
 export const librarySizeOptions = ref();
+export const resolutionList = ref();
