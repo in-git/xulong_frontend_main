@@ -20,6 +20,11 @@ import java.util.function.Consumer;
  */
 public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, EptMediaDeviceVo> {
     /**
+     * 根据价编号查询详情
+     */
+    EptMediaDeviceVo getInfoByCode(HttpServletRequest request, String tagCode);
+
+    /**
      * 预览
      *
      * @param jo 预览参数

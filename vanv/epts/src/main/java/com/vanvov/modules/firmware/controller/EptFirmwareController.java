@@ -2,6 +2,8 @@ package com.vanvov.modules.firmware.controller;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.enums.QueueStatus;
@@ -16,6 +18,8 @@ import com.vanvov.modules.common.mqtt.topic.hardware.TagUpgrade;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.firmware.vo.EptFirmwareVo;
@@ -35,6 +39,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -66,6 +71,8 @@ public class EptFirmwareController {
     private final IEptFirmwareService iEptFirmwareService;
 
     private final IEptPriceTagService iEptPriceTagService;
+
+    private final IEptMediaDeviceService iEptMediaDeviceService;
 
     private final IEptStationService iEptStationService;
 
@@ -173,7 +180,7 @@ public class EptFirmwareController {
         // 校验文件名同于提取信息
         // eg:QS154-RW-1.0.1-20230531.bin => 154-RW-1.0.1
         // eg:QS154-250x122-RW-1.0.1-20230531.bin => 154-250x122-RW-1.0.1
-        String regex = "(?<=(ESL|QS|WP|ES))(\\d+(-\\d+[x|X]\\d+)?(-[RWBYKF]+)?-[\\d.]+\\d)";
+        String regex = "(?<=(RGB|ESL|QS|WP|ES))(\\d+(-\\d+[x|X]\\d+)?(-[RWBYKF]+)?-[\\d.]+\\d)";
         Matcher matcher = Pattern.compile(regex).matcher(filename);
         if (!matcher.find()) {
             throw new CustomI18nException("firmware.parse.filename.failed", filename);
@@ -218,6 +225,7 @@ public class EptFirmwareController {
             String download = VanvConfig.getHttpPre() + FileUtils.relativePath(VanvConfig.getUpgradePath(), VanvConfig.getProfile()) + "/" + filename;
             firmware.setFwFile(download);
             firmware.setFwVersion(version);
+            firmware.setFwMd5(DigestUtils.md5Hex(file.getBytes()));
         } catch (IOException e) {
             throw new CustomI18nException("io.output.error", e);
         }
@@ -227,21 +235,86 @@ public class EptFirmwareController {
         return CglibBeanCopierUtils.copyProperties(firmware, EptFirmwareVo.class);
     }
 
-    @ApiOperation("固件升级")
+    /**
+     * LCD设备升级
+     */
     @SuccessHandle(false)
-    @PostMapping("/upgrade")
-    public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade eptUpgrade) {
+    @PostMapping("rgb/upgrade")
+    public Object rgbUpgrade(@NotNull @RequestBody @Validated EptUpgrade<String> eptUpgrade) {
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        List<Long> tags = eptUpgrade.getTags();
-        // 所有待处理的价签,按尺寸分组
-        Map<String, List<EptPriceTag>> mMap = tags.stream().distinct().map(t -> iEptPriceTagService.lambdaQuery().select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getRef, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion, EptPriceTag::getDeptId).eq(EptPriceTag::getTagId, t).ne(EptPriceTag::getStationId, 0).one()).filter(Objects::nonNull).collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
+        Set<String> tags = eptUpgrade.getTags();
+        // 所有待升级LCD按尺寸分组
+        Map<String, List<EptMediaDevice>> mMap = tags.stream().distinct().map(t -> {
+            LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getFwVersion, EptMediaDevice::getResolutionId)
+                    .eq(EptMediaDevice::getMediaId, t);
+            return iEptMediaDeviceService.getOne(wrapper);
+        }).filter(Objects::nonNull).collect(Collectors.groupingBy(t -> "" + t.getResolutionId()));
+
         // 提取尺寸名
         final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
         StringBuilder message = new StringBuilder();
         // 指定的固件
         EptUpgradeFw fw = eptUpgrade.getFirmware();
-        // 对比升级文件
+        // 对比升级版本
+        for (Map.Entry<String, List<EptMediaDevice>> entry : mMap.entrySet()) {
+            EptFirmware firmware;
+            if (fw != null && entry.getKey().equals(fw.getResolutionId())) {
+                // 指定的固件版本
+                firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, entry.getKey()).eq(EptFirmware::getFwVersion, fw.getVersion()).one();
+            } else {
+                //   最新固件版本
+                firmware = iEptFirmwareService.lambdaQuery().select(EptFirmware::getFwFile, EptFirmware::getFwVersion).eq(EptFirmware::getResolutionId, entry.getKey()).last("ORDER BY INET_ATON(CONCAT('1.0',fw_version)) DESC LIMIT 1").one();
+            }
+            EptResolution one = iEptResolutionService.lambdaQuery().select(EptResolution::getWidth, EptResolution::getHeight, EptResolution::getCode, EptResolution::getDescription).eq(EptResolution::getResolutionId, entry.getKey()).one();
+            if (one == null) continue;
+            String desc = one.getDescription() == null ? "[Not Description]" : one.getDescription();
+            // 没有对应的尺寸固件
+            if (firmware == null) {
+                message.append(MessageUtils.message("firmware.file.not.found", desc)).append(";");
+                continue;
+            }
+            List<EptMediaDevice> value = entry.getValue();
+            List<String> strings = value.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toList());
+            LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
+            wrapper.set(EptMediaDevice::getFwTarget, firmware.getFwVersion())
+                    .eq(strings.size() == 1, EptMediaDevice::getMediaId, strings.get(0))
+                    .in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
+            if (iEptMediaDeviceService.update(wrapper)) {
+                count += value.size();
+            }
+        }
+        String msg;
+        int i = message.lastIndexOf(";");
+        if (i != -1) msg = message.substring(0, i);
+        else msg = message.toString();
+
+        return "TOTAL: " + tags.size() + " UPGRADING/DOWNGRADING: " + count + (msg.isEmpty() ? "" : " [" + msg + "]");
+    }
+
+    @ApiOperation("固件升级")
+    @SuccessHandle(false)
+    @PostMapping("/upgrade")
+    public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade<Long> eptUpgrade) {
+        SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        Set<Long> tags = eptUpgrade.getTags();
+        // 所有待处理的价签,按尺寸分组
+        Map<String, List<EptPriceTag>> mMap = tags.stream().map(t -> {
+                    LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+                    wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion, EptPriceTag::getDeptId)
+                            .eq(EptPriceTag::getTagId, t)
+                            .ne(EptPriceTag::getStationId, 0);
+                    return iEptPriceTagService.getOne(wrapper);
+                }).filter(Objects::nonNull)
+                .collect(Collectors.groupingBy(eptPriceTag -> eptPriceTag.getStationId() + "_" + eptPriceTag.getResolutionId()));
+        // 提取尺寸名
+        final Pattern pattern = Pattern.compile("[\\d.]+\\d");
+        int count = 0;
+        StringBuilder message = new StringBuilder();
+        // 指定的固件
+        EptUpgradeFw fw = eptUpgrade.getFirmware();
+        // 对比升级版本
         for (Map.Entry<String, List<EptPriceTag>> entry : mMap.entrySet()) {
             // 对应尺寸的所有版本
             String key = entry.getKey();

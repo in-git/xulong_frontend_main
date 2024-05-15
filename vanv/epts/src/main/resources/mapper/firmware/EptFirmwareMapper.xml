@@ -7,6 +7,7 @@
         <result property="resolutionId" column="resolution_id"/>
         <result property="fwVersion" column="fw_version"/>
         <result property="fwFile" column="fw_file"/>
+        <result property="fwMd5" column="fw_md5"/>
         <result property="createBy" column="create_by"/>
         <result property="createTime" column="create_time"/>
         <result property="updateBy" column="update_by"/>
@@ -14,7 +15,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptFirmware_Column_List">
-        id , resolution_id , fw_version , fw_file , create_by , create_time , update_by , update_time
+        id , resolution_id , fw_version , fw_file , fw_md5 , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptFirmwareResult">

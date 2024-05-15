@@ -4,7 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotNull;
-import java.util.List;
+import java.util.Set;
 
 /**
  * @author HuangYongLang
@@ -14,9 +14,9 @@ import java.util.List;
  */
 @EqualsAndHashCode(callSuper = false)
 @Data
-public class EptUpgrade {
+public class EptUpgrade<T> {
     @NotNull(message = "firmware.upgrade.list.empty")
-    private List<Long> tags;
+    private Set<T> tags;
 
     private EptUpgradeFw firmware;
 

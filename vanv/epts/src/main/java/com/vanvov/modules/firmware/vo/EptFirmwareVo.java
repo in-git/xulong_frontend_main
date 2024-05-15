@@ -59,6 +59,10 @@ public class EptFirmwareVo extends PramsVo implements Serializable {
     @ExcelProperty("文件路径")
     private String fwFile;
 
+    @FieldExecuteAttr(value = 1)
+    @ExcelProperty("文件MD5")
+    private String fwMd5;
+
     /**
      * 创建者
      */

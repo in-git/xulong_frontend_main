@@ -11,6 +11,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
@@ -19,6 +20,7 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
@@ -174,6 +176,36 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         vo.setTagColor(TargetColor.findColor(r.getColor()));
 
         return IEptPriceTagService.super.addVo(vo, eptPriceTagClass);
+    }
+
+    @Override
+    public EptPriceTagVo getInfoByCode(HttpServletRequest request, String tagCode) {
+        // 判断价签号型号
+        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId);
+        EptPriceTag tag = baseMapper.selectOne(wrapper);
+        if (tag == null) {
+            throw new CustomI18nException("data.queue.empty", tagCode);
+        }
+        EptPriceTagVo obj = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
+
+        // 处理旧版商品绑定关系
+        if (obj.getRef() == null || obj.getRef().isEmpty()) {
+            JSONArray refs = new JSONArray();
+            JSONObject ref = new JSONObject();
+            ref.put("label", "a");
+            ref.put("value", obj.getGoodsId());
+            refs.add(ref);
+            obj.setRef(refs);
+        }
+        String photo = obj.getImgSrc();
+        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
+            obj.setImgSrc(null);
+        } else {
+            obj.setImgSrc(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
+        }
+        return obj;
     }
 
     @Override

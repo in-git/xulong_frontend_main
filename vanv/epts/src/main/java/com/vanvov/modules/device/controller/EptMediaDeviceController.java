@@ -4,18 +4,15 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
@@ -217,22 +214,7 @@ public class EptMediaDeviceController {
     @PreAuthorize("hasAuthority('media:device:query')")
     @GetMapping("/getTagInfoByCode")
     public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "lcd.code.empty") String tagCode) {
-        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
-        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptMediaDevice::getMediaId).eq(EptMediaDevice::getDeptId, deptId);
-        EptMediaDevice device = iEptMediaDeviceService.getOne(wrapper);
-        if (device == null) {
-            throw new CustomI18nException("data.queue.empty", tagCode);
-        }
-        EptMediaDeviceVo obj = CglibBeanCopierUtils.copyProperties(device, EptMediaDeviceVo.class);
-
-        String photo = obj.getUri();
-        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
-            obj.setUri(null);
-        } else {
-            obj.setUri(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
-        }
-        return obj;
+        return iEptMediaDeviceService.getInfoByCode(request, tagCode);
     }
 
     @ApiOperation("预览")

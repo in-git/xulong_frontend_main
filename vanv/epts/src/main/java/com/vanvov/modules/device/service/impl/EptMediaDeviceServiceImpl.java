@@ -25,6 +25,7 @@ import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
@@ -45,6 +46,8 @@ import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
+import com.vanvov.modules.firmware.domain.EptFirmware;
+import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.queue.domain.EptMediaQueue;
@@ -112,6 +115,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final IEptResolutionService iEptResolutionService;
 
     private final IEptTemplateService iEptTemplateService;
+
+    private final IEptFirmwareService iEptFirmwareService;
 
     private final RedisCacheService redisCacheService;
 
@@ -186,6 +191,26 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 尺寸
         vo.setResolutionId(r.getResolutionId());
         return IEptMediaDeviceService.super.addVo(vo, eptMediaDeviceClass);
+    }
+
+    @Override
+    public EptMediaDeviceVo getInfoByCode(HttpServletRequest request, String tagCode) {
+        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptMediaDevice::getMediaId, tagCode).eq(EptMediaDevice::getDeptId, deptId);
+        EptMediaDevice device = baseMapper.selectOne(wrapper);
+        if (device == null) {
+            throw new CustomI18nException("data.queue.empty", tagCode);
+        }
+        EptMediaDeviceVo obj = CglibBeanCopierUtils.copyProperties(device, EptMediaDeviceVo.class);
+
+        String photo = obj.getUri();
+        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
+            obj.setUri(null);
+        } else {
+            obj.setUri(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
+        }
+        return obj;
     }
 
     @Override
@@ -760,27 +785,35 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         log.info("id: {} version: {} nLast: {}", id, version, nLast);
         // 设置LCD为在线状态
         LambdaUpdateWrapper<EptMediaDevice> uWrapper = new LambdaUpdateWrapper<>();
-        uWrapper.set(EptMediaDevice::getStatus, OnlineStatus.ON_LINE).set(EptMediaDevice::getLastOnlineTime, LocalDateTime.now()).eq(EptMediaDevice::getMediaId, id);
+        uWrapper.set(EptMediaDevice::getStatus, OnlineStatus.ON_LINE).set(EptMediaDevice::getFwVersion, version).set(EptMediaDevice::getLastOnlineTime, LocalDateTime.now()).eq(EptMediaDevice::getMediaId, id);
         if (baseMapper.update(uWrapper) == 0) {
             return;
         }
         // 当前价签版本与上报版本不一致
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptMediaDevice::getTemplateId, EptMediaDevice::getUri, EptMediaDevice::getNLast, EptMediaDevice::getRef, EptMediaDevice::getFwVersion, EptMediaDevice::getFwTarget).eq(EptMediaDevice::getMediaId, id);
+        wrapper.select(EptMediaDevice::getTemplateId, EptMediaDevice::getUri, EptMediaDevice::getNLast, EptMediaDevice::getRef, EptMediaDevice::getFwVersion, EptMediaDevice::getFwTarget, EptMediaDevice::getResolutionId).eq(EptMediaDevice::getMediaId, id);
         EptMediaDevice object = baseMapper.selectOne(wrapper);
-        // 没有查询出对应的价签
+        // 没有查询出对应的设备
         if (object == null) {
             return;
         }
 
-        boolean update = version == null || !version.equals(object.getFwTarget());
-        String kVersion = "1.0.8";
+        boolean update = StrUtils.isNotBlank(version) && StrUtils.isNotBlank(object.getFwTarget()) && !version.equals(object.getFwTarget());
+        String kVersion = object.getFwTarget();
         if (update) {
-            JSONObject tVersion = new JSONObject();
-            tVersion.put("version", kVersion);
-            tVersion.put("md5", "b5aff7d08f1efa58d7018bc91892fbcc");
-            tVersion.put("url", "https://cn-sunlux-esltop.oss-cn-qingdao.aliyuncs.com/UPDATE.img");
-            //data.put("Upgrade", tVersion);
+            // 读取固件
+            LambdaUpdateWrapper<EptFirmware> tWrapper = new LambdaUpdateWrapper<>();
+            tWrapper.eq(EptFirmware::getResolutionId, object.getResolutionId()).eq(EptFirmware::getFwVersion, kVersion);
+            EptFirmware firmware = iEptFirmwareService.getOne(tWrapper);
+            if (firmware == null) {
+                update = false;
+            } else {
+                JSONObject tVersion = new JSONObject();
+                tVersion.put("version", kVersion);
+                tVersion.put("md5", firmware.getFwMd5());
+                tVersion.put("url", firmware.getFwFile());
+                data.put("Upgrade", tVersion);
+            }
         }
 
         // 数据版本已同步
@@ -954,11 +987,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             picture.put("Width", subs.getWidth());
             picture.put("Height", bgHeight);
             data.put("LabelPicture", picture);
-        }
-        if (update) {
-            uWrapper = new LambdaUpdateWrapper<>();
-            uWrapper.set(EptMediaDevice::getFwVersion, kVersion).eq(EptMediaDevice::getMediaId, id);
-            //baseMapper.update(uWrapper);
         }
         data.put("Nlast", object.getNLast());
         log.info("{}", data.toJSONString(JSONWriter.Feature.WriteNullStringAsEmpty));

@@ -47,6 +47,10 @@ public class EptFirmware implements Serializable {
     private String fwFile;
 
     /**
+     * 文件MD5
+     */
+    private String fwMd5;
+    /**
      * 创建者
      */
     @TableField(fill = FieldFill.INSERT)

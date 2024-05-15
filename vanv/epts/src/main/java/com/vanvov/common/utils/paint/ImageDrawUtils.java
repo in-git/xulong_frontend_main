@@ -25,10 +25,6 @@ public final class ImageDrawUtils {
      * 位图默认格式
      */
     public final static String IMAGE_FORMAT = "bmp";
-    /**
-     * 逆时针90度（单位：角度）
-     */
-    public final static int IMAGE_DEGREE = -90;
 
     /**
      * 纯色比率（红/黄/白/黑）

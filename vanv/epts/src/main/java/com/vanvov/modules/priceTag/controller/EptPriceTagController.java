@@ -4,17 +4,14 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.vanvov.common.config.VanvConfig;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
-import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -267,29 +264,7 @@ public class EptPriceTagController {
     @PreAuthorize("hasAuthority('priceTag:priceTag:query')")
     @GetMapping("/getTagInfoByCode")
     public Object getTagInfoByCode(HttpServletRequest request, @NotNull(message = "tag.code.empty") String tagCode) {
-        Long deptId = tokenService.getLoginUser(request).getUser().getDeptId();
-        EptPriceTag tag = iEptPriceTagService.lambdaQuery().eq(EptPriceTag::getTagCode, tagCode).eq(EptPriceTag::getDeptId, deptId).one();
-        if (tag == null) {
-            throw new CustomI18nException("data.queue.empty", tagCode);
-        }
-        EptPriceTagVo obj = CglibBeanCopierUtils.copyProperties(tag, EptPriceTagVo.class);
-
-        // 处理旧版商品绑定关系
-        if (obj.getRef() == null || obj.getRef().isEmpty()) {
-            JSONArray refs = new JSONArray();
-            JSONObject ref = new JSONObject();
-            ref.put("label", "a");
-            ref.put("value", obj.getGoodsId());
-            refs.add(ref);
-            obj.setRef(refs);
-        }
-        String photo = obj.getImgSrc();
-        if (photo == null || photo.isEmpty() || "#".equals(photo)) {
-            obj.setImgSrc(null);
-        } else {
-            obj.setImgSrc(StrUtils.preUrlReplace(VanvConfig.getHttpPre(), photo));
-        }
-        return obj;
+        return iEptPriceTagService.getInfoByCode(request, tagCode);
     }
 
     @ApiOperation("预览")

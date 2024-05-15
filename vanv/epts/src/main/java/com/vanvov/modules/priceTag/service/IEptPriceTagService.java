@@ -43,6 +43,11 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
     }
 
     /**
+     * 根据价签号查询详情
+     */
+    EptPriceTagVo getInfoByCode(HttpServletRequest request, String tagCode);
+
+    /**
      * 预览
      *
      * @param jo 预览参数

@@ -30,6 +30,7 @@ CREATE TABLE `ept_firmware` (
   `resolution_id` bigint(20) NOT NULL COMMENT '尺寸ID',
   `fw_version` varchar(20) NOT NULL COMMENT '固件版本',
   `fw_file` varchar(255) NOT NULL COMMENT '文件路径',
+  `fw_md5` varchar(128) NOT NULL COMMENT '文件MD5',
   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',

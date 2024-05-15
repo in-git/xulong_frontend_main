@@ -1,6 +1,7 @@
 package com.vanvov.framework.config;
 
 import com.vanvov.framework.config.properties.ThreadPoolProperties;
+import com.vanvov.modules.common.task.TaskThreads;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -22,14 +23,24 @@ public class ThreadPoolConfig {
     @Autowired
     private ThreadPoolProperties threadPoolProperties;
 
+    @Bean(name = "taskThreads")
+    public TaskThreads taskThreads() {
+        TaskThreads threads = new TaskThreads(threadPoolProperties.getCorePoolSize());
+        threads.init();
+        return threads;
+    }
+
+    /**
+     * 线程池
+     */
     @Bean(name = "threadPoolTaskExecutor")
-    public ThreadPoolTaskExecutor taskExecutor1() {
+    public ThreadPoolTaskExecutor threadPoolTaskExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
         executor.setCorePoolSize(threadPoolProperties.getCorePoolSize());
         executor.setMaxPoolSize(threadPoolProperties.getMaxPoolSize());
         executor.setQueueCapacity(threadPoolProperties.getQueueCapacity());
         executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
-        executor.setThreadNamePrefix("executor-thread1-");
+        executor.setThreadNamePrefix("executor-thread-");
 
         RejectedExecutionHandler handler;
         switch (threadPoolProperties.getRejectedExecutionHandler()) {
