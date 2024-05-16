@@ -371,7 +371,7 @@ const queryObject = {
 
 const createConfig = {
   uploadType: "0",
-  downloadType: "",
+  downloadType: "0",
   downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
   uploadLink: `/priceTag/priceTag/warehouse/xlsx`,
   uploadText: "标签批量新增"

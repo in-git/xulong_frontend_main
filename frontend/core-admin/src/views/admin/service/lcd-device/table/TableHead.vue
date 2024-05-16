@@ -45,7 +45,7 @@
         </div>
 
         <div class="flex gc-4">
-          <a-button @click="upgradeModal = true"> 升级 </a-button>
+          <a-button :disabled="keys.length === 0" @click="upgradeModal = true"> 升级 </a-button>
           <BatchUpgrade v-bind="updateConfig" />
           <a-button @click="relations">
             {{ t["绑定关系"] }}
@@ -79,7 +79,7 @@ import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
-import { query } from "../data/table";
+import { keys, query } from "../data/table";
 
 const updateConfig = {
   uploadType: "0",

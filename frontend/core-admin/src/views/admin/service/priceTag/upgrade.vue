@@ -96,7 +96,7 @@ const props = defineProps<{
  *
  * */
 const upgradeHardware = async () => {
-  const file = await useUploadFile(".bin");
+  const file = await useUploadFile("*");
   const res = await updateFile(file, "/firmware/firmware/upload");
   getResult(res.data, null, null);
 };

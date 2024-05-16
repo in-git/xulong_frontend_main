@@ -217,14 +217,14 @@ const showColumnConfig = ref(false);
 
 const createConfig = {
   downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/media/device/xlsx`,
+  uploadLink: `/goods/goods/xlsx`,
   uploadText: "商品批量添加",
   uploadType: "0",
   downloadType: "0"
 };
 const updateConfig = {
   downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/media/device/xlsx`,
+  uploadLink: `/goods/goods/xlsx`,
   uploadText: "商品批量改价",
   uploadType: "1",
   downloadType: "1"
