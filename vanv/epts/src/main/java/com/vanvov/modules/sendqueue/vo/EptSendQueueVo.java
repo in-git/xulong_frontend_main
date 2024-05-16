@@ -126,12 +126,6 @@ public class EptSendQueueVo extends PramsVo implements Serializable {
     private String batchName;
 
     /**
-     * 队列类型（0推送 1下拉 2升级 3闪灯）
-     */
-    @FieldExecuteAttr(value = 1)
-    private String type;
-
-    /**
      * 价签尺寸
      */
     @FieldExecuteAttr(value = 1)

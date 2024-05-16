@@ -263,8 +263,6 @@ public class ModuleServiceImpl implements IModuleService {
         queue.setTimes(1);
         // 下发批次
         queue.setBatchName(batchName);
-        // 队列类型
-        queue.setType("0");
 
         if (!queueService.save(queue)) {
             log.error("价签刷新下发任务存储失败 {} : {}", t.getTagCode(), goods.get("goodsName"));
@@ -642,22 +640,21 @@ public class ModuleServiceImpl implements IModuleService {
         String bucket = properties.getBucket();
         // 文件路径
         String objectName = AddressUtils.getHostIPv4() + relativeFile;
-        executorService.execute(() -> {
-            ObjectMetadata metadata = new ObjectMetadata();
-            // 设置公共访问
-            metadata.setObjectAcl(CannedAccessControlList.PublicRead);
-            // 最多重试3次
-            int times = 3;
-            while (times > 0) {
-                try {
-                    PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
-                    break;
-                } catch (OSSException | ClientException e) {
-                    log.error("OSS ERROR.", e);
-                    times--;
-                }
+
+        ObjectMetadata metadata = new ObjectMetadata();
+        // 设置公共访问
+        metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+        // 最多重试3次
+        int times = 3;
+        while (times > 0) {
+            try {
+                PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
+                break;
+            } catch (OSSException | ClientException e) {
+                log.error("OSS ERROR.", e);
+                times--;
             }
-        });
+        }
         return func.apply("http://" + bucket + "." + properties.getOssEndpoint() + "/" + objectName);
     }
 
@@ -1039,7 +1036,7 @@ public class ModuleServiceImpl implements IModuleService {
                                 String str;
                                 if (overwrite) {
                                     boolean bmpSvr = config.isBmp() && config.isOss();
-                                    str = bufferImageToURL(bmpSvr, bytes.get(i), VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, string -> !bmpSvr ? string : httpPre + string);
+                                    str = bufferImageToURL(bmpSvr, bytes.get(i), VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, string -> bmpSvr ? string : httpPre + string);
                                 } else {
                                     str = imgSrc.substring(0, imgSrc.lastIndexOf("/")) + "/" + rename + "_" + (i + 1) + ".bmp";
                                 }

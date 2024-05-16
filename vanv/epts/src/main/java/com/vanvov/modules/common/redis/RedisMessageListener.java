@@ -118,7 +118,8 @@ public class RedisMessageListener implements MessageListener {
         // 存储节点
         String endpoint = properties.getOssEndpoint();
         // 前置URL
-        String preURL = (!bmpSvr ? ("http://" + bucket + "." + endpoint + "/" + AddressUtils.getHostIPv4()) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        String relative = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        String preURL = (bmpSvr ? ("http://" + bucket + "." + endpoint + "/" + AddressUtils.getHostIPv4()) : VanvConfig.getHttpPre()) + relative;
         // 构建批量下发数据
         PriceTagQueues queue = new PriceTagQueues();
         // 任务ID
