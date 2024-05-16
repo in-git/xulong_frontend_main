@@ -13,9 +13,7 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.Duration;
-import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -37,8 +35,6 @@ public final class AddressUtils {
             return "127.0.0.1";
         }
     }
-
-    final static Map<String, Integer> tMap = new ConcurrentHashMap<>();
 
     /**
      * 获取公网IP

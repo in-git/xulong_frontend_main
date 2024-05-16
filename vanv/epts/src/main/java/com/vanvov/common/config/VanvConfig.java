@@ -50,6 +50,11 @@ public class VanvConfig {
     private boolean oss;
 
     /**
+     * 从云端读取bmp
+     */
+    private boolean bmp;
+
+    /**
      * 无需认证
      */
     private boolean security;
@@ -116,6 +121,14 @@ public class VanvConfig {
     public boolean isOss() {
         String property = System.getProperty("oss");
         return property == null ? oss : "Y".equals(property);
+    }
+
+    /**
+     * bmp本地存储
+     */
+    public boolean isBmp() {
+        String property = System.getProperty("bmp");
+        return property == null ? bmp : "Y".equals(property);
     }
 
     /**

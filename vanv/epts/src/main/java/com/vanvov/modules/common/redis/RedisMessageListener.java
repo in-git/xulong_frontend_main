@@ -112,12 +112,13 @@ public class RedisMessageListener implements MessageListener {
      */
     private boolean queues_issued(List<PriceTagPacket> packets, String num, byte type) {
         if (packets == null || packets.isEmpty()) return false;
+        boolean bmpSvr = config.isBmp() && config.isOss();
         // 云存储配置
         String bucket = properties.getBucket();
         // 存储节点
         String endpoint = properties.getOssEndpoint();
         // 前置URL
-        String preURL = (config.isOss() ? ("http://" + bucket + "." + endpoint + "/" + AddressUtils.getHostIPv4()) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
+        String preURL = (!bmpSvr ? ("http://" + bucket + "." + endpoint + "/" + AddressUtils.getHostIPv4()) : VanvConfig.getHttpPre()) + FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
         // 构建批量下发数据
         PriceTagQueues queue = new PriceTagQueues();
         // 任务ID

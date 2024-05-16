@@ -1,6 +1,7 @@
 package com.vanvov.modules.common.task;
 
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.LinkedList;
 import java.util.concurrent.locks.Condition;
@@ -14,6 +15,7 @@ import java.util.function.Consumer;
  * @description
  * @date 2024/5/14
  */
+@Slf4j
 public final class TaskThreads {
     /**
      * 线程运行状态
@@ -53,15 +55,13 @@ public final class TaskThreads {
         consumers[thr] = linkedList;
 
         // 空闲状态唤醒线程
-        if (!idle[thr]) {
-            try {
-                idle[thr] = true;
-                lock.lock();
-                Condition condition = conditions[thr];
-                condition.signal();
-            } finally {
-                lock.unlock();
-            }
+        try {
+            //idle[thr] = true;
+            lock.lock();
+            Condition condition = conditions[thr];
+            condition.signal();
+        } finally {
+            lock.unlock();
         }
     }
 
@@ -87,13 +87,17 @@ public final class TaskThreads {
                         Condition condition = conditions[index];
                         condition.await();
                         // 线程唤醒
-                        do {
+                        LinkedList<Consumer<?>> linkedList = consumers[index];
+                        while (!linkedList.isEmpty()) {
+                            linkedList.pop().accept(null);
+                        }
+                        /*do {
                             LinkedList<Consumer<?>> linkedList = consumers[index];
                             if (linkedList.isEmpty()) continue;
                             linkedList.pop().accept(null);
-                        } while (!consumers[index].isEmpty());
+                        } while (!consumers[index].isEmpty());*/
                     } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
+                        log.error("TASK ERROR", e);
                     } finally {
                         lock.unlock();
                         idle[index] = false;

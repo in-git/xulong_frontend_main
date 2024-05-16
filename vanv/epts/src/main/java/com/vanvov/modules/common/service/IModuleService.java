@@ -14,6 +14,7 @@ import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -99,13 +100,26 @@ public interface IModuleService {
     <T> T multi(EptTemplateSubs subs, Map<String, Long> map, Function<BufferedImage, T> func);
 
     /**
-     * @param path     路径
-     * @param cropPath 裁剪路径
-     * @param name     文件名
-     * @param format   文件格式
-     * @param image    图片
+     * 图像转字节
+     *
+     * @param image  图像
+     * @param format 文件格式
+     * @param func   回调
      */
-    String bufferImageToURL(String path, String cropPath, Object name, String format, BufferedImage image);
+    <T> T bufferImageToBytes(BufferedImage image, String format, Function<byte[], T> func);
+
+    /**
+     * 存储文件
+     *
+     * @param cloud    是否云存储
+     * @param bytes    文件内容
+     * @param path     文件路径
+     * @param cropPath 物理前置路径
+     * @param name     文件名
+     * @param format   格式
+     * @param func     回调
+     */
+    <T> T bufferImageToURL(boolean cloud, byte[] bytes, String path, String cropPath, Serializable name, String format, Function<String, T> func);
 
     /**
      * 视频转码

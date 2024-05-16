@@ -61,7 +61,7 @@ public class ProgramService implements CommandLineRunner {
 
         String ipv4 = config.isOss() ? AddressUtils.getHostIPv4() : AddressUtils.getHostIp();
         // 启动参数
-        log.info("IPV4:{} SSO:{} OSS:{} HTTP_PRE_URL:{}", ipv4, config.isSso() ? "Y" : "N", config.isOss() ? "Y" : "N", VanvConfig.getHttpPreURL());
+        log.info("IPV4:{} SSO:{} OSS:{} BMP_OSS:{} HTTP_PRE_URL:{}", ipv4, config.isSso() ? "Y" : "N", config.isOss() ? "Y" : "N", config.isBmp() ? "Y" : "N", VanvConfig.getHttpPreURL());
     }
 
     /**

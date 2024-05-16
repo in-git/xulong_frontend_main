@@ -100,12 +100,13 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     private int reissue(LambdaQueryWrapper<EptSendQueue> wrapper) {
         List<EptSendQueue> queues = list(wrapper);
         if (queues == null || queues.isEmpty()) return 0;
+        boolean bmpSvr = config.isBmp() && config.isOss();
         // 云存储配置
         String bucket = properties.getBucket();
         // 存储节点
         String endpoint = properties.getOssEndpoint();
         // 前置URL
-        final String httpPre = config.isOss() ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
+        final String httpPre = !bmpSvr ? ("http://" + bucket + "." + endpoint) : VanvConfig.getHttpPre();
         // 相对路径
         final String relativePath = FileUtils.relativePath(VanvConfig.getTemplateTagPath(), VanvConfig.getProfile());
 

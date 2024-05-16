@@ -1,17 +1,13 @@
 package com.vanvov.framework.config;
 
 import com.vanvov.framework.config.properties.ThreadPoolProperties;
-import com.vanvov.modules.common.task.TaskThreads;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
-import java.util.concurrent.RejectedExecutionHandler;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.*;
 
 /**
  * 线程池配置
@@ -22,13 +18,6 @@ import java.util.concurrent.ThreadPoolExecutor;
 public class ThreadPoolConfig {
     @Autowired
     private ThreadPoolProperties threadPoolProperties;
-
-    @Bean(name = "taskThreads")
-    public TaskThreads taskThreads() {
-        TaskThreads threads = new TaskThreads(threadPoolProperties.getCorePoolSize());
-        threads.init();
-        return threads;
-    }
 
     /**
      * 线程池
@@ -41,6 +30,7 @@ public class ThreadPoolConfig {
         executor.setQueueCapacity(threadPoolProperties.getQueueCapacity());
         executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
         executor.setThreadNamePrefix("executor-thread-");
+        executor.setThreadGroup(new ThreadGroup("executor-thread"));
 
         RejectedExecutionHandler handler;
         switch (threadPoolProperties.getRejectedExecutionHandler()) {
@@ -83,6 +73,9 @@ public class ThreadPoolConfig {
                 handler = new ThreadPoolExecutor.AbortPolicy();
                 break;
         }
-        return new ScheduledThreadPoolExecutor(threadPoolProperties.getCorePoolSize(), new BasicThreadFactory.Builder().namingPattern("schedule-thread-%d").build(), handler);
+        ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(threadPoolProperties.getCorePoolSize(), new BasicThreadFactory.Builder().namingPattern("schedule-thread-%d").build(), handler);
+        executor.setMaximumPoolSize(threadPoolProperties.getMaxPoolSize());
+        executor.setKeepAliveTime(threadPoolProperties.getKeepAliveSeconds(), TimeUnit.SECONDS);
+        return executor;
     }
 }
