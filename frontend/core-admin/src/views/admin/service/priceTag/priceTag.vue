@@ -34,6 +34,10 @@
               />
             </template>
           </a-popover>
+          <div class="flex text-nowrap align-center">
+            <div>店名</div>
+            <a-select v-model="query.store" :options="storeList" style="width: 120px"> </a-select>
+          </div>
         </div>
 
         <div class="flex gc-4">
@@ -325,6 +329,7 @@ import {
 } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
+import { listStore } from "@/api/service/store/store";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
@@ -366,11 +371,12 @@ const queryObject = {
   mType: [0, 1, 2, 3, 4, 5],
   orderByColumn: "tag_code",
   keyword: "",
-  scope: "3"
+  scope: "3",
+  store: ""
 };
 
 const createConfig = {
-  uploadType: "0",
+  uploadType: "",
   downloadType: "0",
   downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
   uploadLink: `/priceTag/priceTag/warehouse/xlsx`,
@@ -379,7 +385,7 @@ const createConfig = {
 const updateConfig = {
   uploadType: "",
   downloadType: "",
-  downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  downloadLink: `/priceTag/priceTag/xlsx`,
   uploadLink: `/priceTag/priceTag/xlsx`,
   uploadText: "标签批量绑定"
 };
@@ -390,7 +396,7 @@ const columnsData = ref<TableColumnData[]>([]);
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
-
+const storeList = ref();
 const condition = ref({
   show: false,
   startTime: 0,
@@ -541,10 +547,22 @@ const getStations = async () => {
     };
   });
 };
+
+const getStoreList = async () => {
+  const data = await listStore({ pageNum: 1, pageSize: 100 });
+  storeList.value = data.rows.map((e) => {
+    return {
+      label: e.storeName,
+      value: e.id
+    };
+  });
+};
+
 onMounted(async () => {
   await getStations();
   await getResolutions();
   await getList();
+  await getStoreList();
   setColumnsData();
 });
 

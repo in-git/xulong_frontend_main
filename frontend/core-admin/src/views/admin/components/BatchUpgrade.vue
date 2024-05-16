@@ -3,13 +3,20 @@
     <a-button @click="download"> 下载模版 </a-button>
     <a-button @click="upload"> {{ uploadText }} </a-button>
   </div>
+  <a-modal v-model:visible="resultModel" title="结果">
+    <UploadResult v-bind="batchAddTagResult" />
+  </a-modal>
 </template>
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
+import { ref } from "vue";
+import UploadResult from "./UploadResult.vue";
 
+const batchAddTagResult = ref();
+const resultModel = ref();
 const props = defineProps<{
   downloadLink: string;
   uploadLink: string;
@@ -21,7 +28,13 @@ const props = defineProps<{
 const upload = async () => {
   const file = await useUploadFile(".xls,.xlsx");
   const { data } = await updateFile(file, props.uploadLink, `${props.uploadType}`);
+
   if (data.code === 200) {
+    if (props.uploadLink === `/priceTag/priceTag/warehouse/xlsx`) {
+      batchAddTagResult.value = data.data;
+      resultModel.value = true;
+      return;
+    }
     const { msg } = data;
     Message.info(`${msg}`);
   } else {
