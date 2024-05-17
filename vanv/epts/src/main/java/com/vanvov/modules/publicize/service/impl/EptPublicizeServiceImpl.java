@@ -13,15 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @description 广告投放业务层处理
  * @author vanv
- * @date 2024-05-17
  * @version 1.0
+ * @description 广告投放业务层处理
+ * @date 2024-05-17
  */
 @Service
 public class EptPublicizeServiceImpl extends ServiceImpl<EptPublicizeMapper, EptPublicize> implements IEptPublicizeService {
     /**
      * 广告投放 分页查询接口
+     *
      * @param vo 查询条件
      */
     @Override

@@ -16,6 +16,8 @@ import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
+import com.vanvov.modules.queue.domain.EptMediaQueue;
+import com.vanvov.modules.queue.service.IEptMediaQueueService;
 import com.vanvov.modules.saas.service.IEptSaasMapService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
@@ -50,6 +52,7 @@ public class SysTaskJob {
     private final IEptMediaDeviceService iEptMediaDeviceService;
     private final IEptSaasMapService iEptSaasMapService;
     private final IEptSendQueueService iEptSendQueueService;
+    private final IEptMediaQueueService iEptMediaQueueService;
     private final MqttService mqttService;
     private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
@@ -89,6 +92,18 @@ public class SysTaskJob {
             }).collect(Collectors.toList());
             if (!queueList.isEmpty()) {
                 iEptSendQueueService.updateBatchById(queueList);
+            }
+        }
+
+        List<EptMediaQueue> mediaQueues = iEptMediaQueueService.lambdaQuery().select(EptMediaQueue::getQueueId, EptMediaQueue::getDeptId, EptMediaQueue::getSendTime, EptMediaQueue::getRetryTimes)
+                // 更新中
+                .eq(EptMediaQueue::getStatus, QueueStatus.UPDATING).list();
+        if (mediaQueues != null && !mediaQueues.isEmpty()) {
+            // 以当前时间为基点往前N分钟,默认15分钟
+            final LocalDateTime tm = LocalDateTime.now().minusMinutes(timeout > 0 ? timeout : 15);
+            List<EptMediaQueue> queueList = mediaQueues.stream().filter(Objects::nonNull).filter(t -> DateTimeUtils.dateToDateTime(t.getSendTime()).isBefore(tm)).peek(t -> t.setStatus(QueueStatus.TIMEOUT)).collect(Collectors.toList());
+            if (!queueList.isEmpty()) {
+                iEptMediaQueueService.updateBatchById(queueList);
             }
         }
 
