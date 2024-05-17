@@ -150,4 +150,9 @@ public class RedisKey {
      * 各价签最后绘制批次号
      */
     public static final String EACH_PRICE_TAG_DRAW_TIME = PREFIX + "EACH_PRICE_TAG_DRAW_TIME:";
+
+    /**
+     * 各个文件MD5
+     */
+    public static final String EACH_FILE_MD5HEX = PREFIX + "EACH_FILE_MD5HEX:";
 }

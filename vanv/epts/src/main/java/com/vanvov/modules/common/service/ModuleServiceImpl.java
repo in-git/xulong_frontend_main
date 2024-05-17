@@ -659,6 +659,33 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
+    public String md5Hex(String string) {
+        if (string == null || string.isEmpty()) return "";
+        String filename = string.substring(string.lastIndexOf("/") + 1);
+        String KEY = RedisKey.EACH_FILE_MD5HEX + filename;
+        String md5Hex = redisCacheService.getObjectCache(KEY);
+        // 已缓存文件MD5
+        if (md5Hex != null) {
+            return md5Hex;
+        }
+        String endpoint = properties.getOssEndpoint();
+        // 本地存储
+        if (!string.contains(endpoint)) {
+            md5Hex = HttpHelper.remoteFile(string, DigestUtils::md5Hex);
+        }
+        // OSS存储
+        else {
+            int i = string.lastIndexOf(endpoint) + endpoint.length() + 1;
+            String substring = string.substring(i);
+            ObjectMetadata metadata = oss.getObjectMetadata(properties.getBucket(), substring);
+            md5Hex = metadata.getETag().toLowerCase();
+        }
+        // 缓存文件MD5
+        redisCacheService.setObjectCache(KEY, md5Hex, 1, TimeUnit.DAYS);
+        return md5Hex;
+    }
+
+    @Override
     public void videoTranscode(EptAttribute attribute) {
         // 无视频链接
         if (attribute.getSrc() == null || attribute.getSrc().isEmpty()) {
@@ -687,10 +714,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // MP4、分辨率、码率
                 if ((vURL.endsWith(".mp4") || vURL.endsWith(".MP4")) && ff.getImageWidth() <= width && ff.getImageHeight() <= height && ff.getVideoBitrate() <= rate) {
                     ff.release();
-                    // 计算MD5
-                    String md5Hex = DigestUtils.md5Hex(bytes);
-                    log.info("{} 源文件无需转码 {}", vURL, md5Hex);
-                    redisCacheService.setObjectCache(attribute.getSrc(), md5Hex, 15, TimeUnit.DAYS);
+                    log.info("{} 源文件无需转码", vURL);
                     return;
                 }
                 // 转码格式
@@ -704,9 +728,7 @@ public class ModuleServiceImpl implements IModuleService {
                         if (tRemoteFile != null && tRemoteFile.available() > 0) {
                             ff.release();
                             // 计算MD5
-                            String md5Hex = DigestUtils.md5Hex(tRemoteFile);
-                            redisCacheService.setObjectCache(output, md5Hex, 15, TimeUnit.DAYS);
-                            log.info("{} 已存在转码文件. {}", output, md5Hex);
+                            log.info("{} 已存在转码文件.", output);
                             return;
                         }
                     } catch (RuntimeException ignored) {
@@ -743,9 +765,8 @@ public class ModuleServiceImpl implements IModuleService {
                     recorder.stop();
                 }
                 ff.release();
-                String md5Hex = DigestUtils.md5Hex(new FileInputStream(tFile));
-                log.info("转码 {} width:{} height:{} {} {}", output, width, height, ff.getFrameRate(), md5Hex);
-                redisCacheService.setObjectCache(output, md5Hex, 15, TimeUnit.DAYS);
+
+                log.info("转码 {} width:{} height:{} {}", output, width, height, ff.getFrameRate());
 
                 int index = output.lastIndexOf("/");
                 String filename = output.substring(index);
@@ -1216,7 +1237,7 @@ public class ModuleServiceImpl implements IModuleService {
                     // 设置预览图
                     String imgSrc;
                     if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
-                        imgSrc = bufferImageToURL(config.isOss(), bytes, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", string -> string);
+                        imgSrc = bufferImageToURL(config.isOss(), bytes, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
                         redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                     } else {
                         imgSrc = t1.getUri();

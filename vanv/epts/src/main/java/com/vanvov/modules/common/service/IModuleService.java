@@ -122,6 +122,13 @@ public interface IModuleService {
     <T> T bufferImageToURL(boolean cloud, byte[] bytes, String path, String cropPath, Serializable name, String format, Function<String, T> func);
 
     /**
+     * md5读取
+     *
+     * @param string 文件路径
+     */
+    String md5Hex(String string);
+
+    /**
      * 视频转码
      */
     void videoTranscode(EptAttribute attribute);

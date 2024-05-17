@@ -36,7 +36,6 @@ import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -82,7 +81,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -117,8 +115,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final IEptTemplateService iEptTemplateService;
 
     private final IEptFirmwareService iEptFirmwareService;
-
-    private final RedisCacheService redisCacheService;
 
     private final IModuleService iModuleService;
 
@@ -852,13 +848,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             String iUrl = StrUtils.isURL(object.getUri()) ? object.getUri() : VanvConfig.getHttpPre() + object.getUri();
             // 仅有背景图
             if (attr == null && iUrl != null && !iUrl.isEmpty() && !iUrl.endsWith("null")) {
-                // MD5计算
-                String md5Hex = redisCacheService.getObjectCache(iUrl);
-                if (md5Hex == null) {
-                    md5Hex = HttpHelper.remoteFile(iUrl, DigestUtils::md5Hex);
-                }
-                redisCacheService.setObjectCache(iUrl, md5Hex, 15, TimeUnit.DAYS);
                 try {
+                    String md5Hex = iModuleService.md5Hex(iUrl);
                     picture.put("PictureUrl", iUrl.replace("https", "http"));
                     picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
                     picture.put("PictureMD5", md5Hex);
@@ -899,11 +890,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         t.put("VideoUrl", string.replace("https", "http"));
                         t.put("VideoName", vName);
                         // MD5计算
-                        String md5Hex = redisCacheService.getObjectCache(string);
-                        if (md5Hex == null) {
-                            md5Hex = HttpHelper.remoteFile(string, DigestUtils::md5Hex);
-                        }
-                        redisCacheService.setObjectCache(string, md5Hex, 15, TimeUnit.DAYS);
+                        String md5Hex = iModuleService.md5Hex(string);
                         t.put("VideoMD5", md5Hex);
 
                         videoList.add(t);
