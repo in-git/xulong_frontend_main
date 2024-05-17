@@ -87,7 +87,7 @@ const en = {
   password: "Password"
 };
 
-if (mode === "zh") {
+if (mode === "development") {
   lang.value = zh;
 } else {
   lang.value = en;

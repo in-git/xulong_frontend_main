@@ -2,7 +2,6 @@
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> {{ t["变价记录"] }} </template>
-
       <a-form
         :model="{}"
         :wrapper-col-props="{ span: 4 }"

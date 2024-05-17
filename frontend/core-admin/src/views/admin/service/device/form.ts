@@ -5,5 +5,5 @@ type KV = {
   value: string;
 };
 export const goodsList = ref<KV[]>([]);
-export const selectedKeys = ref<string[]>();
+export const selectedGoods = ref<string[]>();
 export const showDispatch = ref(false);

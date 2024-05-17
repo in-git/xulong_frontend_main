@@ -104,7 +104,7 @@ type VersionType = {
 };
 export const firmwareUpgrade = (data: VersionType) => {
   return http.request({
-    url: `/media/device/manifest?scope=0`,
+    url: `/firmware/firmware/rgb/upgrade`,
     method: "post",
     data
   });

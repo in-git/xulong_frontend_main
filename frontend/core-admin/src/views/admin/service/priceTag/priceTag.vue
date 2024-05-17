@@ -345,7 +345,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
-import { goodsList, showDispatch } from "../device/form";
+import { selectedGoods, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
 import { columns } from "./columns";
@@ -654,7 +654,8 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
  * */
 const send = (item: Tag) => {
   form.value = item;
-  goodsList.value = item.goodsList;
+
+  selectedGoods.value = item.goodsList.map((e) => e.value);
   showDispatch.value = true;
 };
 

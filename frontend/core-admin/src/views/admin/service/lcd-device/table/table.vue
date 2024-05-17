@@ -5,7 +5,8 @@
       v-model:selected-keys="keys"
       :row-key="table.rowKey"
       :row-selection="{
-        selectedRowKeys: keys
+        selectedRowKeys: keys,
+        showCheckedAll: true
       }"
       :loading="table.loading"
       :data="table.data"

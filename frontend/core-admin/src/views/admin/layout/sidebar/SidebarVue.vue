@@ -46,8 +46,10 @@ import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
+import { useCloned } from "@vueuse/core";
 import { onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { currentRouter, routerList } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
 function convertToCamelCase(input: string): string {
@@ -78,16 +80,41 @@ onMounted(async () => {
   const currentPath = path.replaceAll("/", "");
   breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
 });
+const findInfo = (data: any[], path: string) => {
+  data.forEach((e) => {
+    if (e.path === path) {
+      const isExist = routerList.value.find((v) => {
+        if (v.key === `/${e.path}/`) {
+          return v;
+        }
+        return null;
+      });
+      const item = {
+        key: `/${e.path}/`,
+        title: e.meta?.title
+      };
+      if (!isExist) {
+        routerList.value.push(item);
+      }
 
+      currentRouter.value = useCloned(item).cloned.value;
+      return;
+    }
+    if (e.children && e.children.length > 0) {
+      findInfo(e.children, path);
+    }
+  });
+};
 const onClickMenuItem = async (item: string) => {
+  router.push({
+    path: `/${item}/`
+  });
   routes.forEach((e) => {
     if (e.name === item) {
       breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
     }
   });
-  router.push({
-    path: `/${item}/`
-  });
+  findInfo(menuList.value, item);
 };
 </script>
 
