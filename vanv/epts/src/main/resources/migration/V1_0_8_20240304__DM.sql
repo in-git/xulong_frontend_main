@@ -170,3 +170,26 @@ values('变价记录删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'goo
 
 insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
 values('变价记录导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'goods:record:export',       '#', 'admin', sysdate(), '', null, '');
+
+-- 菜单 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放', '1', '1', 'publicize', 'publicize', 1, 0, 'C', '0', '0', 'publicize:publicize:list', '#', 'admin', sysdate(), '', null, '广告投放菜单');
+
+-- 按钮父菜单ID
+SELECT @parentId := LAST_INSERT_ID();
+
+-- 按钮 SQL
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放查询', @parentId, '1',  '#', '', 1, 0, 'F', '0', '0', 'publicize:publicize:query',        '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放新增', @parentId, '2',  '#', '', 1, 0, 'F', '0', '0', 'publicize:publicize:add',          '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放修改', @parentId, '3',  '#', '', 1, 0, 'F', '0', '0', 'publicize:publicize:edit',         '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0', 'publicize:publicize:remove',       '#', 'admin', sysdate(), '', null, '');
+
+insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
+values('广告投放导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'publicize:publicize:export',       '#', 'admin', sysdate(), '', null, '');

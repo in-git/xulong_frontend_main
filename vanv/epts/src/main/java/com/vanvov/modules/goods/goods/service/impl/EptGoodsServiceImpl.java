@@ -214,7 +214,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         // 视频
         String video = obj.getGoodsVideo();
         if (video == null || video.isEmpty() || "#".equals(video)) {
-            goods.setGoodsPhoto(null);
+            goods.setGoodsVideo(null);
         } else {
             goods.setGoodsVideo(StrUtils.preUrlReplace(VanvConfig.getProfile(), video));
             // 封面

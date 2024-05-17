@@ -1,0 +1,106 @@
+package com.vanvov.modules.publicize.domain;
+
+import com.alibaba.fastjson2.JSONArray;
+import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ * 广告投放对象 ept_publicize
+ *
+ * @author vanv
+ * @date 2024-05-17
+ */
+@Data
+@Accessors
+@NoArgsConstructor
+@TableName("ept_publicize")
+public class EptPublicize implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+
+    /**
+     * ID
+     */
+    @TableId(value = "id")
+    private Long id;
+
+    /**
+     * 广告名称
+     */
+    private String name;
+
+    /**
+     * 广告尺寸
+     */
+    private String publicizeSize;
+
+    /**
+     * 投放素材
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray materials;
+
+    /**
+     * 内容大小
+     */
+    private Long materialsBytes;
+
+    /**
+     * 目标类型(0选择设备 1全部设备 2分组设备)
+     */
+    private String type;
+
+    /**
+     * 投放对象
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray objects;
+
+    /**
+     * 投放时间
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray publishTime;
+
+    /**
+     * 投放状态
+     */
+    private String publishStatus;
+
+    /**
+     * 门店ID
+     */
+    private Long deptId;
+
+    /**
+     * 创建者
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private String createBy;
+
+    /**
+     * 创建时间
+     */
+    @TableField(fill = FieldFill.INSERT)
+    private Date createTime;
+
+    /**
+     * 更新者
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private String updateBy;
+
+    /**
+     * 更新时间
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private Date updateTime;
+
+}

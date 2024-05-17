@@ -1,0 +1,96 @@
+package com.vanvov.modules.publicize.controller;
+
+import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.publicize.domain.EptPublicize;
+import com.vanvov.modules.publicize.service.IEptPublicizeService;
+import com.vanvov.modules.publicize.vo.EptPublicizeVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.util.Arrays;
+
+/**
+ * @author vanv
+ * @version 1.0
+ * @description 广告投放控制器
+ * @date 2024-05-17
+ */
+
+@Api(value = "广告投放控制器", tags = {"广告投放管理"})
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RestController
+@RequestMapping("/publicize/publicize")
+public class EptPublicizeController {
+    private final IEptPublicizeService iEptPublicizeService;
+
+    /**
+     * 查询广告投放
+     */
+    @ApiOperation("查询广告投放")
+    @PreAuthorize("hasPermission(#baseReq,'publicize:publicize:list,publicize:publicize:query')")
+    @GetMapping("/list")
+    public Object list(EptPublicizeVo param) {
+        return iEptPublicizeService.mListPage(param);
+    }
+
+    /**
+     * 获取广告投放详细信息
+     */
+    @ApiOperation("获取广告投放详细信息")
+    @PreAuthorize("hasAuthority('publicize:publicize:query')")
+    @GetMapping("/{id}")
+    public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("id") Long id) {
+        EptPublicize obj = iEptPublicizeService.getById(id);
+        if (obj == null) {
+            throw new CustomI18nException("data.queue.empty", id);
+        }
+        return obj;
+    }
+
+    /**
+     * 新增广告投放
+     */
+    @GenParamValue
+    @ApiOperation("新增广告投放")
+    @PreAuthorize("hasAuthority('publicize:publicize:add')")
+    @PostMapping
+    public Object add(@RequestBody EptPublicizeVo vo) {
+        if (!iEptPublicizeService.addVo(vo, EptPublicize.class)) {
+            throw new CustomI18nException();
+        }
+        return vo;
+    }
+
+    /**
+     * 修改广告投放
+     */
+    @ApiOperation("修改广告投放")
+    @PreAuthorize("hasAuthority('publicize:publicize:edit')")
+    @PutMapping
+    public Object edit(@RequestBody EptPublicizeVo vo) {
+        if (!iEptPublicizeService.editVo(vo, EptPublicize.class)) {
+            throw new CustomI18nException();
+        }
+        return vo;
+    }
+
+    /**
+     * 删除广告投放
+     */
+    @ApiOperation("删除广告投放")
+    @PreAuthorize("hasAuthority('publicize:publicize:remove')")
+    @DeleteMapping("/{ids}")
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+        if (!iEptPublicizeService.removeByIds(Arrays.asList(ids))) {
+            throw new CustomI18nException();
+        }
+        return "SUCCESS";
+    }
+}

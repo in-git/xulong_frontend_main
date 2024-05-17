@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.publicize.mapper.EptPublicizeMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptPublicizeResult" type="com.vanvov.modules.publicize.vo.EptPublicizeVo">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="publicizeSize" column="publicize_size"/>
+        <result property="materials" column="materials" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="materialsBytes" column="materials_bytes"/>
+        <result property="type" column="type"/>
+        <result property="objects" column="objects" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="publishTime" column="publish_time" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="publishStatus" column="publish_status"/>
+        <result property="deptId" column="dept_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptPublicize_Column_List">
+        id , name , publicize_size , materials , materials_bytes , type , objects , publish_time , publish_status ,
+        dept_id , create_by , create_time , update_by , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptPublicizeResult">
+        select
+        <include refid="EptPublicize_Column_List"/>
+        from ept_publicize
+        <where>
+            <if test="ew.name != null  and ew.name != ''">
+                and name like concat('%', #{ew.name}, '%')
+            </if>
+            <if test="ew.publicizeSize != null  and ew.publicizeSize != ''">
+                and publicize_size = #{ew.publicizeSize}
+            </if>
+            <!--<if test="ew.materials != null  and ew.materials != ''">
+                and materials = #{ew.materials}
+            </if>-->
+            <if test="ew.materialsBytes != null ">
+                and materials_bytes = #{ew.materialsBytes}
+            </if>
+            <if test="ew.type != null  and ew.type != ''">
+                and type = #{ew.type}
+            </if>
+            <!-- <if test="ew.objects != null  and ew.objects != ''">
+                 and objects = #{ew.objects}
+             </if>
+             <if test="ew.publishTime != null  and ew.publishTime != ''">
+                 and publish_time = #{ew.publishTime}
+             </if>-->
+            <if test="ew.publishStatus != null  and ew.publishStatus != ''">
+                and publish_status = #{ew.publishStatus}
+            </if>
+            <if test="ew.deptId != null ">
+                and dept_id = #{ew.deptId}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

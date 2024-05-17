@@ -691,12 +691,6 @@ public class ModuleServiceImpl implements IModuleService {
         if (attribute.getSrc() == null || attribute.getSrc().isEmpty()) {
             return;
         }
-        String md5 = redisCacheService.getObjectCache(attribute.getSrc());
-        // 延长缓存时间
-        if (md5 != null) {
-            redisCacheService.setObjectCache(attribute.getSrc(), md5, 15, TimeUnit.DAYS);
-            return;
-        }
         // 异步转码
         threadPoolTaskExecutor.execute(() -> {
             // 路径
