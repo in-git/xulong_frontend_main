@@ -982,6 +982,43 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
+    public List<Map<String, String>> options(Long deptId) {
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptMediaDevice::getLabel).isNotNull(EptMediaDevice::getLabel).eq(EptMediaDevice::getDeptId, deptId);
+        List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
+
+        if (devices.isEmpty()) return new ArrayList<>();
+
+        return devices.stream().map(EptMediaDevice::getLabel)
+                .distinct()
+                .map(string -> {
+                    Map<String, String> option = new HashMap<>();
+                    option.put("label", string);
+                    option.put("value", string);
+                    return option;
+                }).collect(Collectors.toList());
+    }
+
+    @Override
+    public int labels(Long deptId, String label, List<String> mediaIds) {
+        if (mediaIds == null) return 0;
+
+        mediaIds = mediaIds.stream().distinct().collect(Collectors.toList());
+        if (mediaIds.isEmpty()) return 0;
+
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptMediaDevice::getDeptId, deptId).eq(mediaIds.size() == 1, EptMediaDevice::getMediaId, mediaIds.get(0)).in(mediaIds.size() > 1, EptMediaDevice::getMediaId, mediaIds);
+
+        List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
+        if (devices.isEmpty()) return 0;
+
+        List<String> strings = devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toList());
+        LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.set(EptMediaDevice::getLabel, label).in(EptMediaDevice::getMediaId, strings);
+        return baseMapper.update(updateWrapper);
+    }
+
+    @Override
     public void permission(LoginUser loginUser, Serializable id) {
         List<SFunction<EptMediaDevice, ?>> params = new ArrayList<>();
         params.add(EptMediaDevice::getDeptId);

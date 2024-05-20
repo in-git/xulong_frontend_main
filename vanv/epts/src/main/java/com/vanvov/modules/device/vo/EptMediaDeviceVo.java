@@ -85,6 +85,13 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     private JSONArray ref;
 
     /**
+     * 标签
+     */
+    @ExcelIgnore
+    @FieldExecuteAttr
+    private String label;
+
+    /**
      * 刷新次数
      */
     @FieldExecuteAttr

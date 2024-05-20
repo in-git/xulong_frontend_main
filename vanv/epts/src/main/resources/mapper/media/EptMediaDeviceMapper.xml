@@ -12,6 +12,7 @@
                 javaType="com.alibaba.fastjson2.JSONArray"
                 typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"
         />
+        <result property="label" column="label"/>
         <result property="refreshTimes" column="refresh_times"/>
         <result property="lastUpdateTime" column="last_update_time"/>
         <result property="lastOnlineTime" column="last_online_time"/>
@@ -24,7 +25,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptMediaDevice_Column_List">
-        media_id , mac , status , location , uri , ref , refresh_times , last_update_time , last_online_time ,
+        media_id , mac , status , location , uri , ref , `label` , refresh_times , last_update_time , last_online_time ,
         template_id , resolution_id , dept_id , n_last , fw_version , fw_target , create_by , create_time , update_by ,
         update_time
     </sql>

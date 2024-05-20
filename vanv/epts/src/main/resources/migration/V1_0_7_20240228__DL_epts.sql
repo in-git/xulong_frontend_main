@@ -54,6 +54,7 @@ CREATE TABLE `ept_media_device` (
     `location` varchar(100) DEFAULT '' COMMENT '位置',
     `uri` varchar(200) DEFAULT NULL COMMENT 'URL',
     `ref` json DEFAULT NULL COMMENT '多商品绑定',
+    `label` varchar(120) NULL DEFAULT NULL COMMENT '标签',
     `refresh_times` int(11) DEFAULT NULL COMMENT '刷新次数',
     `last_update_time` datetime DEFAULT NULL COMMENT '最近更新时间',
     `last_online_time` datetime DEFAULT NULL COMMENT '最后在线时间',

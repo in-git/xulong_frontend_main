@@ -1,5 +1,6 @@
 package com.vanvov.modules.device.domain;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.fastjson2.JSONArray;
 import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
@@ -54,6 +55,12 @@ public class EptMediaDevice implements Serializable {
      */
     @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray ref;
+
+    /**
+     * 标签
+     */
+    @ExcelIgnore
+    private String label;
 
     /**
      * 刷新次数

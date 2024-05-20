@@ -2,8 +2,10 @@ package com.vanvov.modules.device.controller;
 
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
@@ -348,12 +350,38 @@ public class EptMediaDeviceController {
     }
 
     /**
+     * 获取分组标签
+     */
+    @SuccessHandle
+    @GetMapping("label/options")
+    public Object options(HttpServletRequest request) {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        return iEptMediaDeviceService.options(loginUser.getUser().getDeptId());
+    }
+
+    /**
+     * 设备分组
+     */
+    @SuccessHandle
+    @PostMapping("label")
+    public Object labels(HttpServletRequest request, @RequestBody JSONObject param) {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        // 分组名
+        String label = param.getString("label");
+        // 分组设备
+        List<String> mediaIds = param.getObject("mediaIds", new TypeReference<>() {
+        });
+        return iEptMediaDeviceService.labels(loginUser.getUser().getDeptId(), label, mediaIds);
+    }
+
+    /**
      * 迁移LCD
      */
     @Deprecated
     @SuccessHandle
     @PreAuthorize("hasRole('admin')")
     @GetMapping("move")
+
     public Object move() {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.last("where resolution_id in(select resolution_id from ept_resolution where code = '101')");

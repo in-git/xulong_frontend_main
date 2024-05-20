@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 /**
@@ -118,4 +119,20 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param data    数据
      */
     void lcdUpdate(String id, Long nLast, String version, JSONObject data, Consumer<Long> func);
+
+    /**
+     * 设备分组名集合
+     *
+     * @param deptId 门店ID
+     */
+    List<Map<String, String>> options(Long deptId);
+
+    /**
+     * 设备批量分组
+     *
+     * @param deptId   门店ID]
+     * @param label    组名
+     * @param mediaIds 设备ID
+     */
+    int labels(Long deptId, String label, List<String> mediaIds);
 }
