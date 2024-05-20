@@ -34,4 +34,12 @@ public class AliProperties {
      * bucket
      */
     private String bucket;
+    /**
+     * 连接超时
+     */
+    private Integer connectTimeout;
+    /**
+     * 读取超时
+     */
+    private Integer readTimeout;
 }

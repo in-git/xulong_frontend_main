@@ -33,6 +33,8 @@ ali:
   stsEndpoint: sts.cn-qingdao.aliyuncs.com
   ossEndpoint: oss-cn-qingdao.aliyuncs.com
   bucket: cn-sunlux-esltop
+  connectTimeout: 10
+  readTimeout: 10
 
 # 开发环境配置
 server:

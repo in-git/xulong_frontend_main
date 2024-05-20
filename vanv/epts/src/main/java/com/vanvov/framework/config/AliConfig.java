@@ -1,5 +1,6 @@
 package com.vanvov.framework.config;
 
+import com.aliyun.oss.ClientBuilderConfiguration;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.common.auth.CredentialsProvider;
@@ -43,6 +44,9 @@ public class AliConfig {
         // 使用代码嵌入的RAM用户的访问密钥配置访问凭证。
         CredentialsProvider credentialsProvider = new DefaultCredentialProvider(accessKeyId, accessKeySecret);
         // 创建OSSClient实例
-        return new OSSClientBuilder().build("https://" + endpoint, credentialsProvider);
+        ClientBuilderConfiguration config = new ClientBuilderConfiguration();
+        config.setConnectionTimeout(properties.getConnectTimeout());
+        config.setRequestTimeout(properties.getReadTimeout());
+        return new OSSClientBuilder().build("https://" + endpoint, credentialsProvider, config);
     }
 }
