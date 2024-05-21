@@ -5,11 +5,11 @@ import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.vo.EptPublicizeVo;
 
 /**
- * @description 广告投放Mapper接口
  * @author vanv
- * @date 2024-05-17
  * @version 1.0
+ * @description 广告投放Mapper接口
+ * @date 2024-05-17
  */
-public interface EptPublicizeMapper extends ICommonMapper<EptPublicize,EptPublicizeVo> {
+public interface EptPublicizeMapper extends ICommonMapper<EptPublicize, EptPublicizeVo> {
 
 }

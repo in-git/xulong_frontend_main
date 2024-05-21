@@ -118,7 +118,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param version 版本号
      * @param data    数据
      */
-    void lcdUpdate(String id, Long nLast, String version, JSONObject data, Consumer<Long> func);
+    void lcdUpdate(String id, Integer nLast, String version, JSONObject data, Consumer<Integer> func);
 
     /**
      * 设备分组名集合

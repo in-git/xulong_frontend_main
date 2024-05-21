@@ -33,8 +33,6 @@ ali:
   stsEndpoint: sts.cn-qingdao.aliyuncs.com
   ossEndpoint: oss-cn-qingdao.aliyuncs.com
   bucket: cn-sunlux-esltop
-  connectTimeout: 10
-  readTimeout: 10
 
 # 开发环境配置
 server:
@@ -254,7 +252,7 @@ thread-pool:
   # 核心线程池大小
   corePoolSize: 4
   # 最大可创建的线程数
-  maxPoolSize: 128
+  maxPoolSize: 16
   # 队列最大长度
   queueCapacity: 256
   # 线程池维护线程所允许的空闲时间

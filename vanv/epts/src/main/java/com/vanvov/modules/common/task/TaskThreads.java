@@ -1,7 +1,9 @@
 package com.vanvov.modules.common.task;
 
+import com.vanvov.common.utils.spring.SpringUtils;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.util.LinkedList;
 import java.util.concurrent.locks.Condition;
@@ -41,27 +43,31 @@ public final class TaskThreads {
         this.state = true;
         this.num = coreNum <= 0 ? 1 : coreNum;
         conditions = new Condition[num];
-        idle = new boolean[num];
         //noinspection unchecked
         consumers = new LinkedList[num];
+        // 执行状态
+        idle = new boolean[num];
     }
 
     public void execute(int thr, Consumer<?> consumer) {
-        LinkedList<Consumer<?>> linkedList = consumers[thr];
-        if (linkedList == null) {
-            linkedList = new LinkedList<>();
+        synchronized (this) {
+            LinkedList<Consumer<?>> linkedList = consumers[thr];
+            if (linkedList == null) {
+                linkedList = new LinkedList<>();
+            }
+            linkedList.add(consumer);
+            consumers[thr] = linkedList;
         }
-        linkedList.add(consumer);
-        consumers[thr] = linkedList;
-
-        // 空闲状态唤醒线程
-        try {
-            //idle[thr] = true;
-            lock.lock();
-            Condition condition = conditions[thr];
-            condition.signal();
-        } finally {
-            lock.unlock();
+        if (!idle[thr]) {
+            idle[thr] = true;
+            // 空闲状态唤醒线程
+            try {
+                lock.lock();
+                Condition condition = conditions[thr];
+                condition.signal();
+            } finally {
+                lock.unlock();
+            }
         }
     }
 
@@ -80,7 +86,9 @@ public final class TaskThreads {
             // 同步监视器
             conditions[i] = lock.newCondition();
             int index = i;
-            new Thread(() -> {
+            // 线程池
+            ThreadPoolTaskExecutor ioTaskExecutor = SpringUtils.getBean("ioTaskExecutor");
+            ioTaskExecutor.execute(new Thread(() -> {
                 while (state) {
                     try {
                         lock.lock();
@@ -90,20 +98,15 @@ public final class TaskThreads {
                         LinkedList<Consumer<?>> linkedList = consumers[index];
                         while (!linkedList.isEmpty()) {
                             linkedList.pop().accept(null);
+                            linkedList = consumers[index];
                         }
-                        /*do {
-                            LinkedList<Consumer<?>> linkedList = consumers[index];
-                            if (linkedList.isEmpty()) continue;
-                            linkedList.pop().accept(null);
-                        } while (!consumers[index].isEmpty());*/
-                    } catch (InterruptedException e) {
-                        log.error("TASK ERROR", e);
+                    } catch (InterruptedException ignored) {
                     } finally {
-                        lock.unlock();
                         idle[index] = false;
+                        lock.unlock();
                     }
                 }
-            }, "executor-thread-io-" + (i + 1)).start();
+            }, "executor-thread-io-" + (i + 1)));
         }
     }
 }

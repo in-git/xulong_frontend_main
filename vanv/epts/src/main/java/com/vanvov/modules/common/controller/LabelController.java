@@ -65,7 +65,7 @@ public class LabelController {
      */
     @SneakyThrows
     @GetMapping(value = "item/fetch")
-    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam(name = "version", required = false) String version, @RequestParam(name = "protocol", required = false) String proto, @RequestParam("nlast") Long nlast, Long ts, @RequestParam("sign") String sign) {
+    public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam(name = "version", required = false) String version, @RequestParam(name = "protocol", required = false) String proto, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) {
         JSONObject object = new JSONObject();
         object.put("State", "Done");
         object.put("Message", "GET SUCCESS");

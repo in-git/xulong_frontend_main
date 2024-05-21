@@ -402,7 +402,7 @@ public class EptMediaDeviceController {
             device.setTemplateId(t.getTemplateId());
             device.setResolutionId(t.getResolutionId());
             device.setDeptId(t.getDeptId());
-            device.setNLast((long) t.getNLast());
+            device.setNLast(t.getNLast());
             device.setCreateBy(t.getCreateBy());
             device.setCreateTime(t.getCreateTime());
             return device;

@@ -138,8 +138,8 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
      * 已刷新版本
      */
     @FieldExecuteAttr
-    @ExcelProperty(value = "已刷新版本", converter = CustomLongConverter.class)
-    private Long nLast;
+    @ExcelProperty(value = "已刷新版本")
+    private Integer nLast;
 
     /**
      * 固件版本

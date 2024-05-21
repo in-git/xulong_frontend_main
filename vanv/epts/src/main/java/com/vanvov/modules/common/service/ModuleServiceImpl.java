@@ -1,13 +1,10 @@
 package com.vanvov.modules.common.service;
 
 import com.alibaba.fastjson2.*;
-import com.aliyun.oss.ClientException;
 import com.aliyun.oss.OSS;
-import com.aliyun.oss.OSSException;
 import com.aliyun.oss.model.CannedAccessControlList;
 import com.aliyun.oss.model.ObjectMetadata;
 import com.aliyun.oss.model.PutObjectResult;
-import com.aliyun.oss.model.SetObjectAclRequest;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.google.zxing.WriterException;
@@ -28,6 +25,7 @@ import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.images.rgb.RGBPixels;
 import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.task.TaskThreads;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -75,6 +73,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -114,6 +113,8 @@ public class ModuleServiceImpl implements IModuleService {
     private ThreadPoolTaskExecutor threadPoolTaskExecutor;
     @Resource(name = "aliOss")
     private OSS oss;
+    @Resource(name = "taskThreads")
+    private TaskThreads threads;
 
     private final GoodsUtils goodsUtils;
 
@@ -641,20 +642,19 @@ public class ModuleServiceImpl implements IModuleService {
         // 文件路径
         String objectName = AddressUtils.getHostIPv4() + relativeFile;
 
-        ObjectMetadata metadata = new ObjectMetadata();
-        // 设置公共访问
-        metadata.setObjectAcl(CannedAccessControlList.PublicRead);
-        // 最多重试3次
-        int times = 3;
-        while (times > 0) {
-            try {
-                PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
-                break;
-            } catch (OSSException | ClientException e) {
-                log.error("OSS ERROR.", e);
-                times--;
-            }
-        }
+        Consumer<String> consumer = (string) -> {
+            ObjectMetadata metadata = new ObjectMetadata();
+            // 设置公共访问
+            metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
+            log.debug("==> {}", object);
+        };
+
+        String string = String.valueOf(name).split("_")[0];
+        long id = StrUtils.isInteger(string) ? Long.parseLong(string) : 0L;
+        int thr = (int) (id % threadPoolTaskExecutor.getCorePoolSize());
+        threads.execute(thr, consumer);
+
         return func.apply("http://" + bucket + "." + properties.getOssEndpoint() + "/" + objectName);
     }
 
@@ -780,11 +780,12 @@ public class ModuleServiceImpl implements IModuleService {
 
                     try (FileInputStream in = new FileInputStream(tFile); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                         out.write(in.readAllBytes());
-                        PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()));
+                        ObjectMetadata metadata = new ObjectMetadata();
+                        // 设置公共访问
+                        metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+                        PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()), metadata);
                         log.debug("object ===> {}", object);
                     }
-                    SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
-                    oss.setObjectAcl(request);
                 }
                 log.debug("DELETE TEMP FILE. {}", tFile.delete());
             } catch (IOException e) {
@@ -1240,7 +1241,7 @@ public class ModuleServiceImpl implements IModuleService {
                     // 移除模版更新
                     t1.setTemplateId(null);
 
-                    long nLast = t1.getNLast() + 1;
+                    int nLast = t1.getNLast() + 1;
                     t1.setNLast(nLast < 0x80 ? nLast : 0x01);
                     // 更新价签
                     if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {

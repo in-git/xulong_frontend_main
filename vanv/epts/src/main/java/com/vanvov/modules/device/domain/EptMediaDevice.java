@@ -95,7 +95,7 @@ public class EptMediaDevice implements Serializable {
     /**
      * 已刷新版本
      */
-    private Long nLast;
+    private Integer nLast;
 
     /**
      * 固件版本

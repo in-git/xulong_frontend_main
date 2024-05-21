@@ -7,8 +7,8 @@ import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSONWriter;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.CannedAccessControlList;
+import com.aliyun.oss.model.ObjectMetadata;
 import com.aliyun.oss.model.PutObjectResult;
-import com.aliyun.oss.model.SetObjectAclRequest;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -777,7 +777,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public void lcdUpdate(String id, Long nLast, String version, JSONObject data, Consumer<Long> func) {
+    public void lcdUpdate(String id, Integer nLast, String version, JSONObject data, Consumer<Integer> func) {
         log.info("id: {} version: {} nLast: {}", id, version, nLast);
         // 设置LCD为在线状态
         LambdaUpdateWrapper<EptMediaDevice> uWrapper = new LambdaUpdateWrapper<>();
@@ -921,7 +921,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
                         // 裁剪
                         ImageFilter cropFilter = new CropImageFilter(0, y1, image.getWidth(), y2 - y1);
-                        // 使用裁剪下的部门创建一张图片
+                        // 使用裁剪下的部分创建一张图片
                         Image img = Toolkit.getDefaultToolkit().createImage(new FilteredImageSource(image.getSource(), cropFilter));
                         BufferedImage cache = new BufferedImage(image.getWidth(), y2 - y1, BufferedImage.TYPE_INT_RGB);
                         // 用图像的画笔画出图像
@@ -951,10 +951,11 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                             // 云存储配置
                             String bucket = properties.getBucket();
                             String objectName = (relativePath + "/" + iName).replaceFirst("/", "");
-                            PutObjectResult cropImage = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()));
+                            ObjectMetadata metadata = new ObjectMetadata();
+                            // 设置公共访问
+                            metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+                            PutObjectResult cropImage = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()), metadata);
                             log.debug("==> {}", cropImage);
-                            SetObjectAclRequest request = new SetObjectAclRequest(bucket, objectName, CannedAccessControlList.PublicRead);
-                            oss.setObjectAcl(request);
                         }
 
                         String pictureUrl = iUrl.substring(0, index) + iName;
