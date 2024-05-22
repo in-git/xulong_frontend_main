@@ -1,3 +1,5 @@
+import lrPng from "@/assets/image/lr.png";
+import tbPng from "@/assets/image/tb.png";
 import wholePng from "@/assets/image/whole.png";
 import { currentStage, stageConfig, stageObject } from "@/data/bus/stage";
 import { useCloned } from "@vueuse/core";
@@ -14,21 +16,17 @@ type IRatio = {
   alias: "a" | "b";
 };
 const split = (arr: IRatio[]) => {
-  const obj = useCloned(stageObject).cloned.value;
   arr.forEach((e) => {
+    const obj = useCloned(stageObject).cloned.value;
     obj.w = e.w;
     obj.h = e.h;
     obj.alias = e.alias;
 
     stageConfig.value.subs.push(obj);
   });
+
   // eslint-disable-next-line prefer-destructuring
-  stageConfig.value.subs.forEach((v, i) => {
-    if (i === 0) {
-      currentStage.value = v;
-    }
-  });
-  // currentStage.value = stageConfig.value.subs[0]!;
+  currentStage.value = stageConfig.value.subs[0];
 };
 export const directions: IDirection[] = [
   {
@@ -45,7 +43,7 @@ export const directions: IDirection[] = [
     }
   },
   {
-    image: new URL(`assets/image/lr.png`, import.meta.url).href,
+    image: lrPng,
     direction: "1",
     split(w: number, h: number) {
       split([
@@ -63,7 +61,7 @@ export const directions: IDirection[] = [
     }
   },
   {
-    image: new URL(`assets/image/tb.png`, import.meta.url).href,
+    image: tbPng,
     direction: "2",
     split(w: number, h: number) {
       split([
