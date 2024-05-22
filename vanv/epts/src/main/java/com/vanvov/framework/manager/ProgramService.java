@@ -14,9 +14,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PreDestroy;
+import javax.annotation.Resource;
 import java.io.File;
 
 /**
@@ -35,6 +37,10 @@ public class ProgramService implements CommandLineRunner {
     private final HomeService homeService;
     private final RedisCache redisCache;
     private final IEptStationService iEptStationService;
+    @Resource(name = "threadPoolTaskExecutor")
+    private ThreadPoolTaskExecutor threadPoolTaskExecutor;
+    @Resource(name = "threadExecutor")
+    private ThreadPoolTaskExecutor threadExecutor;
 
     /**
      * 程序启动
@@ -88,6 +94,8 @@ public class ProgramService implements CommandLineRunner {
     private void shutdownAsyncManager() {
         try {
             log.info("====关闭后台任务任务线程池====");
+            threadPoolTaskExecutor.shutdown();
+            threadExecutor.shutdown();
             AsyncManager.me().shutdown();
         } catch (Exception e) {
             log.error(e.getMessage(), e);

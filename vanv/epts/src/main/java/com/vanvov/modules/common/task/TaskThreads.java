@@ -17,6 +17,7 @@ import java.util.function.Consumer;
  * @description
  * @date 2024/5/14
  */
+@Deprecated
 @Slf4j
 public final class TaskThreads {
     /**
@@ -87,8 +88,8 @@ public final class TaskThreads {
             conditions[i] = lock.newCondition();
             int index = i;
             // 线程池
-            ThreadPoolTaskExecutor ioTaskExecutor = SpringUtils.getBean("ioTaskExecutor");
-            ioTaskExecutor.execute(new Thread(() -> {
+            ThreadPoolTaskExecutor executor = SpringUtils.getBean("executorIO");
+            executor.execute(() -> {
                 while (state) {
                     try {
                         lock.lock();
@@ -106,7 +107,7 @@ public final class TaskThreads {
                         lock.unlock();
                     }
                 }
-            }, "executor-thread-io-" + (i + 1)));
+            });
         }
     }
 }

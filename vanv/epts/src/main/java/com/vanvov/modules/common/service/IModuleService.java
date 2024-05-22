@@ -100,26 +100,17 @@ public interface IModuleService {
     <T> T multi(EptTemplateSubs subs, Map<String, Long> map, Function<BufferedImage, T> func);
 
     /**
-     * 图像转字节
-     *
-     * @param image  图像
-     * @param format 文件格式
-     * @param func   回调
-     */
-    <T> T bufferImageToBytes(BufferedImage image, String format, Function<byte[], T> func);
-
-    /**
      * 存储文件
      *
      * @param cloud    是否云存储
-     * @param bytes    文件内容
+     * @param im       文件内容
      * @param path     文件路径
      * @param cropPath 物理前置路径
      * @param name     文件名
      * @param format   格式
      * @param func     回调
      */
-    <T> T bufferImageToURL(boolean cloud, byte[] bytes, String path, String cropPath, Serializable name, String format, Function<String, T> func);
+    <T> T bufferImageToURL(boolean cloud, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func);
 
     /**
      * md5读取

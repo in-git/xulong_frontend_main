@@ -1,7 +1,6 @@
 package com.vanvov.framework.config;
 
 import com.vanvov.framework.config.properties.ThreadPoolProperties;
-import com.vanvov.modules.common.task.TaskThreads;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -20,22 +19,15 @@ public class ThreadPoolConfig {
     @Autowired
     private ThreadPoolProperties threadPoolProperties;
 
-    @Bean(name = "taskThreads")
-    public TaskThreads taskThreads() {
-        TaskThreads threads = new TaskThreads(threadPoolProperties.getCorePoolSize());
-        threads.init();
-        return threads;
-    }
 
-    @Bean(name = "ioTaskExecutor")
-    public ThreadPoolTaskExecutor IOTaskExecutor() {
+    @Bean(name = "threadExecutor")
+    public ThreadPoolTaskExecutor threadExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
         executor.setCorePoolSize(threadPoolProperties.getCorePoolSize());
         executor.setMaxPoolSize(threadPoolProperties.getCorePoolSize());
         executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
         executor.setThreadNamePrefix("executor-thread-io-");
         executor.setThreadGroup(new ThreadGroup("executor-thread-io"));
-
         RejectedExecutionHandler handler;
         switch (threadPoolProperties.getRejectedExecutionHandler()) {
             case "CallerRunsPolicy":

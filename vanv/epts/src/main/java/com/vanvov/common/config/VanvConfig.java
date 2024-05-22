@@ -98,6 +98,8 @@ public class VanvConfig {
 
         FileUtil.mkdir(getLanguagePath());
 
+        FileUtil.mkdir(getTempPath());
+
         FileUtil.mkdir(getTemplateImagePath());
 
         FileUtil.mkdir(getTemplateTagPath());
@@ -210,6 +212,13 @@ public class VanvConfig {
      */
     public static String getLanguagePath() {
         return getProfile() + "/language";
+    }
+
+    /**
+     * 临时目录
+     */
+    public static String getTempPath() {
+        return getProfile() + "/temp";
     }
 
     /**

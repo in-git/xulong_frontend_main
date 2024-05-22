@@ -149,10 +149,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setResolutionId(Long.valueOf(subs.getResolutionId()));
         template.setTemplateData(jo.toJSONString());
 
-        String picture = iModuleService.multi(subs, new HashMap<>(), t -> {
-            byte[] imageToBytes = iModuleService.bufferImageToBytes(t, "png", bytes -> bytes);
-            return iModuleService.bufferImageToURL(config.isOss(), imageToBytes, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", s -> s);
-        });
+        String picture = iModuleService.multi(subs, new HashMap<>(), t -> iModuleService.bufferImageToURL(config.isOss(), t, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", s -> s));
 
         template.setImgSrc(picture);
         if (!saveOrUpdate(template)) {
@@ -225,10 +222,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
                 template.setResolutionId(Long.valueOf(subs.getResolutionId()));
                 template.setTemplateData(object.toJSONString());
 
-                String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> {
-                    byte[] imageToBytes = iModuleService.bufferImageToBytes(t1, "png", bytes -> bytes);
-                    return iModuleService.bufferImageToURL(config.isOss(), imageToBytes, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", s -> s);
-                });
+                String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> iModuleService.bufferImageToURL(config.isOss(), t1, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), template.getTemplateId(), "png", s -> s));
                 template.setImgSrc(picture);
                 if (!save(template)) continue;
 
@@ -253,10 +247,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
             JSONObject object = vMigrate(eptTemplate.getTemplateData());
             if (object == null) continue;
             EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
-            String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> {
-                byte[] imageToBytes = iModuleService.bufferImageToBytes(t1, "png", bytes -> bytes);
-                return iModuleService.bufferImageToURL(config.isOss(), imageToBytes, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), eptTemplate.getTemplateId(), "png", string -> string);
-            });
+            String picture = iModuleService.multi(subs, new HashMap<>(), t1 -> iModuleService.bufferImageToURL(config.isOss(), t1, VanvConfig.getTemplateImagePath(), VanvConfig.getProfile(), eptTemplate.getTemplateId(), "png", string -> string));
 
             LambdaUpdateWrapper<EptTemplate> updateWrapper = new LambdaUpdateWrapper<>();
             updateWrapper.eq(EptTemplate::getTemplateId, eptTemplate.getTemplateId()).set(EptTemplate::getImgSrc, picture);

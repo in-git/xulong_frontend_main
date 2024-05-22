@@ -69,6 +69,7 @@ public final class HttpHelper {
         HttpRequest.Builder builder = builder(uri, header).method(method, (param == null || param.isEmpty()) ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(param));
         HttpResponse<String> response;
         try {
+
             response = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
                     .followRedirects(HttpClient.Redirect.NEVER)
                     .connectTimeout(Duration.ofMillis(15 * 1000L))

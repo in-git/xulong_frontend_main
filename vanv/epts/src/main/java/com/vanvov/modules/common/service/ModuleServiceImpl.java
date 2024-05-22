@@ -25,7 +25,6 @@ import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.images.rgb.RGBPixels;
 import com.vanvov.images.rgb.ShakeRGB;
 import com.vanvov.modules.common.domain.*;
-import com.vanvov.modules.common.task.TaskThreads;
 import com.vanvov.modules.common.utils.FileUtils;
 import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -48,9 +47,9 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.bytedeco.ffmpeg.global.avcodec;
 import org.bytedeco.javacv.FFmpegFrameGrabber;
@@ -73,7 +72,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -111,10 +109,10 @@ public class ModuleServiceImpl implements IModuleService {
     private final ScheduledExecutorService executorService;
     @Resource(name = "threadPoolTaskExecutor")
     private ThreadPoolTaskExecutor threadPoolTaskExecutor;
+    @Resource(name = "threadExecutor")
+    private ThreadPoolTaskExecutor threadExecutor;
     @Resource(name = "aliOss")
     private OSS oss;
-    @Resource(name = "taskThreads")
-    private TaskThreads threads;
 
     private final GoodsUtils goodsUtils;
 
@@ -612,17 +610,8 @@ public class ModuleServiceImpl implements IModuleService {
         return func.apply(image);
     }
 
-    @SneakyThrows
     @Override
-    public <T> T bufferImageToBytes(BufferedImage image, String format, Function<byte[], T> func) {
-        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            ImageIO.write(image, format, output);
-            return func.apply(output.toByteArray());
-        }
-    }
-
-    @Override
-    public <T> T bufferImageToURL(boolean cloud, byte[] bytes, String path, String cropPath, Serializable name, String format, Function<String, T> func) {
+    public <T> T bufferImageToURL(boolean cloud, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func) {
         // 文件相对路径
         String relativeFile = FileUtils.relativePath(path, cropPath) + "/" + name + "." + format;
         // 本地存储
@@ -631,7 +620,7 @@ public class ModuleServiceImpl implements IModuleService {
             File touch = FileUtils.touchFile(path, name, format);
             // 写入数据
             try (FileOutputStream fos = new FileOutputStream(touch)) {
-                fos.write(bytes);
+                ImageIO.write(im, format, fos);
                 return func.apply(relativeFile);
             } catch (IOException e) {
                 throw new RuntimeException("WRITE BYTES TO FILE FAILED!");
@@ -641,20 +630,22 @@ public class ModuleServiceImpl implements IModuleService {
         String bucket = properties.getBucket();
         // 文件路径
         String objectName = AddressUtils.getHostIPv4() + relativeFile;
-
-        Consumer<String> consumer = (string) -> {
-            ObjectMetadata metadata = new ObjectMetadata();
-            // 设置公共访问
-            metadata.setObjectAcl(CannedAccessControlList.PublicRead);
-            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
-            log.debug("==> {}", object);
-        };
-
-        String string = String.valueOf(name).split("_")[0];
-        long id = StrUtils.isInteger(string) ? Long.parseLong(string) : 0L;
-        int thr = (int) (id % threadPoolTaskExecutor.getCorePoolSize());
-        threads.execute(thr, consumer);
-
+        try {
+            String filename = RandomStringUtils.randomAlphabetic(5).toUpperCase() + "_" + name;
+            // 创建临时文件
+            File tempFile = File.createTempFile(filename, "", new File(VanvConfig.getTempPath()));
+            // 将数据写入临时文件中
+            ImageIO.write(im, format, tempFile);
+            threadExecutor.submitListenable(() -> {
+                ObjectMetadata metadata = new ObjectMetadata();
+                // 设置公共访问
+                metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+                PutObjectResult object = oss.putObject(bucket, objectName, tempFile, metadata);
+                boolean delete = tempFile.delete();
+            });
+        } catch (IOException e) {
+            throw new RuntimeException("CREATE TMP FILE FAILED!");
+        }
         return func.apply("http://" + bucket + "." + properties.getOssEndpoint() + "/" + objectName);
     }
 
@@ -692,7 +683,7 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         // 异步转码
-        threadPoolTaskExecutor.execute(() -> {
+        threadExecutor.execute(() -> {
             // 路径
             String vURL = attribute.getSrc();
             // 宽度
@@ -998,10 +989,8 @@ public class ModuleServiceImpl implements IModuleService {
                         log.error("{} {} RENDER", refSubs.getName(), alias, e);
                     }
                 }
-                // 预览图
-                final byte[] imageToBytes = bufferImageToBytes(image, mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", b -> b);
-                // ESL下发图片
-                final List<byte[]> bytes = new ArrayList<>();
+
+                List<BufferedImage> bytes = new ArrayList<>();
                 if (mode) {
                     BufferedImage tbwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     Graphics2D graphics = tbwCache.createGraphics();
@@ -1010,7 +999,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 黑白
-                    bytes.add(bufferImageToBytes(degreeImage(degree, tbwCache), ImageDrawUtils.IMAGE_FORMAT, b -> b));
+                    bytes.add(degreeImage(degree, tbwCache));
 
                     BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     graphics = trwCache.createGraphics();
@@ -1019,7 +1008,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 红白
-                    bytes.add(bufferImageToBytes(degreeImage(degree, trwCache), ImageDrawUtils.IMAGE_FORMAT, b -> b));
+                    bytes.add(degreeImage(degree, trwCache));
                 }
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
@@ -1027,7 +1016,6 @@ public class ModuleServiceImpl implements IModuleService {
 
                 for (EptPriceTag priceTag : t.getValue()) {
                     threadPoolTaskExecutor.execute(() -> {
-                        //Consumer<?> consumer = (s) -> {
                         String imgSrc;
                         // 查询绘制顺序
                         String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + priceTag.getTagCode();
@@ -1035,7 +1023,7 @@ public class ModuleServiceImpl implements IModuleService {
                         boolean overwrite = priceTag.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
                         // 设置预览图
                         if (overwrite) {
-                            imgSrc = bufferImageToURL(config.isOss(), imageToBytes, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), priceTag.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", string -> config.isOss() ? string : httpPre + string);
+                            imgSrc = bufferImageToURL(config.isOss(), image, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), priceTag.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", string -> config.isOss() ? string : httpPre + string);
                             redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                         } else {
                             imgSrc = priceTag.getImgSrc();
@@ -1067,7 +1055,6 @@ public class ModuleServiceImpl implements IModuleService {
                             priceTag.setNLast(nLast < 0x80 ? nLast : 0x01);
                             rQueue(priceTag, refGoods, configure.getTrigger(), "" + configure.getGroup(), null);
                         }
-                        //};
                     });
                 }
             });
@@ -1141,8 +1128,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure
-            configure, boolean auto) {
+    public void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto) {
         // 按商品分组
         final Map<String, Map<String, Long>> tGoods = new ConcurrentHashMap<>();
         Map<String, List<EptMediaDevice>> collected = entry.getValue().stream().collect(Collectors.groupingBy(t -> {
@@ -1223,7 +1209,6 @@ public class ModuleServiceImpl implements IModuleService {
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
-                byte[] bytes = bufferImageToBytes(image, "jpeg", b -> b);
                 // 设置参数
                 for (EptMediaDevice t1 : t.getValue()) {
                     // 查询绘制顺序
@@ -1232,7 +1217,7 @@ public class ModuleServiceImpl implements IModuleService {
                     // 设置预览图
                     String imgSrc;
                     if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
-                        imgSrc = bufferImageToURL(config.isOss(), bytes, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+                        imgSrc = bufferImageToURL(config.isOss(), image, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
                         redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                     } else {
                         imgSrc = t1.getUri();
@@ -1274,7 +1259,7 @@ public class ModuleServiceImpl implements IModuleService {
                         // 下发类型
                         media.setTriggerType(configure.getTrigger());
                         // 数据版本
-                        media.setNLast((int) nLast);
+                        media.setNLast(nLast);
                         // 状态
                         media.setStatus(QueueStatus.UPDATING);
                         if (!mediaQueueService.save(media)) {

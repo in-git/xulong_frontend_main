@@ -787,7 +787,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
         // 当前价签版本与上报版本不一致
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptMediaDevice::getTemplateId, EptMediaDevice::getUri, EptMediaDevice::getNLast, EptMediaDevice::getRef, EptMediaDevice::getFwVersion, EptMediaDevice::getFwTarget, EptMediaDevice::getResolutionId).eq(EptMediaDevice::getMediaId, id);
+        wrapper.select(EptMediaDevice::getTemplateId, EptMediaDevice::getUri, EptMediaDevice::getNLast, EptMediaDevice::getRef, EptMediaDevice::getFwVersion, EptMediaDevice::getFwTarget, EptMediaDevice::getResolutionId).isNotNull(EptMediaDevice::getUri).eq(EptMediaDevice::getMediaId, id);
         EptMediaDevice object = baseMapper.selectOne(wrapper);
         // 没有查询出对应的设备
         if (object == null) {
