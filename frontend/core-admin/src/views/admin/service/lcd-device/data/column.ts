@@ -24,13 +24,13 @@ const columns: any[] = [
     title: "分辨率"
   },
   {
+    title: "固件版本",
+    dataIndex: "fwVersion"
+  },
+  {
     dataIndex: "operation",
     title: "操作"
   }
-  // {
-  //   dataIndex: "goodsList",
-  //   title: "商品列表"
-  // }
 ];
 
 export default { columns };

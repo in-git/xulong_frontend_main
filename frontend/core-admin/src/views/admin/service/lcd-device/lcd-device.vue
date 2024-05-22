@@ -1,5 +1,6 @@
 <template>
   <div class="template-container">
+    <TableHead />
     <TableVue></TableVue>
     <a-modal
       v-model:visible="dispatchModal"
@@ -31,6 +32,7 @@ import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
+import TableHead from "./table/TableHead.vue";
 import Upgrade from "./table/Upgrade.vue";
 
 const t = translate("公共模块");

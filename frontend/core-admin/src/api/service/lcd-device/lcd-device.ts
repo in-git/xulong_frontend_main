@@ -109,3 +109,23 @@ export const firmwareUpgrade = (data: VersionType) => {
     data
   });
 };
+
+interface LabelGroup {
+  label: string;
+  mediaIds: string[];
+}
+
+export const labelGroup = (data: LabelGroup) => {
+  return http.request({
+    url: `media/device/label`,
+    method: "post",
+    data
+  });
+};
+
+export const labelOptions = () => {
+  return http.request({
+    url: `media/device/label/options`,
+    method: "get"
+  });
+};

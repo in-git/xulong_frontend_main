@@ -45,6 +45,7 @@
         </div>
 
         <div class="flex gc-4">
+          <a-button :disabled="keys.length === 0" @click="showGroupModal = true"> 分组 </a-button>
           <a-button :disabled="keys.length === 0" @click="upgradeModal = true"> 升级 </a-button>
           <BatchUpgrade v-bind="updateConfig" />
           <a-button @click="relations">
@@ -78,7 +79,7 @@ import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
 import { create, list } from "../data/curd";
-import { upgradeModal } from "../data/form";
+import { showGroupModal, upgradeModal } from "../data/form";
 import { keys, query } from "../data/table";
 
 const updateConfig = {

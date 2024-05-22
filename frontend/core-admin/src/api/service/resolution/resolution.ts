@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-cycle
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { fileTemplate } from "../utils";

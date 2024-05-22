@@ -95,11 +95,13 @@
 <script setup lang="ts">
 import { queryField } from "@/api/service/field/field";
 import translate from "@/hook/useTranslate";
+
+import WeekPicker from "@/components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 // eslint-disable-next-line import/no-cycle
 import { form, planOptions, typeOptions } from "../index";
-import WeekPicker from "./WeekPicker.vue";
+
 // eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
 

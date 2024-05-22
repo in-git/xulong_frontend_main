@@ -16,6 +16,7 @@ export const generateColumns = (columns: Array<any>) => {
     };
   });
 };
+
 export const resetForm = (form: any) => {
   // eslint-disable-next-line no-restricted-syntax, guard-for-in
   for (const key in form) {

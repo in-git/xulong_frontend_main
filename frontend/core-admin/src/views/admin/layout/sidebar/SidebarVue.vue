@@ -1,5 +1,9 @@
 <template>
-  <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
+  <a-menu
+    v-model:open-keys="openKeys"
+    v-model:selected-keys="selectedMenus"
+    @menu-item-click="onClickMenuItem"
+  >
     <template v-for="item in menuList">
       <template v-if="!item.meta">
         <div v-show="!item.hidden" :key="item.id">
@@ -17,7 +21,7 @@
       <a-sub-menu
         v-else-if="!item.hidden"
         :key="item.id"
-        :title="t[item.meta.title] || item.meta.title"
+        :title="t[item.meta?.title] || item.meta.title"
       >
         <template #icon>
           <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
@@ -47,11 +51,12 @@ import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { currentRouter, routerList } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
+const selectedMenus = ref<string[]>([]);
 function convertToCamelCase(input: string): string {
   return input
     .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
@@ -76,10 +81,8 @@ onMounted(async () => {
       name: "login"
     });
   }
-  const path = route.path as any;
-  const currentPath = path.replaceAll("/", "");
-  breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
 });
+
 const findInfo = (data: any[], path: string) => {
   data.forEach((e) => {
     if (e.path === path) {
@@ -105,6 +108,7 @@ const findInfo = (data: any[], path: string) => {
     }
   });
 };
+
 const onClickMenuItem = async (item: string) => {
   router.push({
     path: `/${item}/`
@@ -116,6 +120,20 @@ const onClickMenuItem = async (item: string) => {
   });
   findInfo(menuList.value, item);
 };
+
+watch(
+  route,
+  () => {
+    const path = route.path as any;
+    const currentPath = path.replaceAll("/", "");
+    selectedMenus.value = [currentPath];
+    breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 </script>
 
 <style scoped lang="scss">

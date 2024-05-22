@@ -1,0 +1,85 @@
+<template>
+  <div>
+    <a-table
+      v-model:selected-keys="form.objects"
+      :data="table.data"
+      :loading="table.loading"
+      :columns="columns"
+      row-key="mediaId"
+      :row-selection="{
+        selectedRowKeys: form.objects,
+        showCheckedAll: true
+      }"
+      :pagination="{
+        pageSize: query.pageSize,
+        current: query.pageNum,
+        total: query.total
+      }"
+      @page-change="pageChange"
+      @change="onChange"
+    ></a-table>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
+import { LibrarySize } from "@/api/service/library/types";
+import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { onMounted, ref } from "vue";
+import { form } from "../data/form";
+
+const table = ref<TableConfig<LibrarySize>>({
+  rowKey: "mediaId",
+  data: [],
+  loading: false
+});
+// 查询参数
+const query = ref<IQueryParams>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  mType: ["0", "1", "2", "3"],
+  keyword: "",
+  scope: "3"
+});
+
+const list = async () => {
+  table.value.loading = true;
+  const data = await fetchMediaList(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
+  table.value.loading = false;
+};
+onMounted(() => {
+  list();
+});
+const columns: any[] = [
+  {
+    dataIndex: "mediaId",
+    title: "设备ID"
+  },
+  {
+    dataIndex: "storeName",
+    title: "门店名称"
+  },
+  {
+    dataIndex: "goodsName",
+    title: "商品名称"
+  },
+  {
+    dataIndex: "resolutionDesc",
+    title: "分辨率"
+  }
+];
+
+const pageChange = (page: number) => {
+  query.value.pageNum = page;
+  list();
+};
+
+const onChange = () => {
+  console.log("===");
+};
+</script>
+
+<style lang="scss" scoped></style>
