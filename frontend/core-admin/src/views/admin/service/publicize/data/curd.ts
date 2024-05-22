@@ -1,4 +1,5 @@
-import { listPublicize } from "@/api/service/publicize";
+import { deletePublicize, listPublicize } from "@/api/service/publicize";
+import { resp } from "@/utils/form";
 import { useCloned } from "@vueuse/core";
 import { form, showForm, sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
@@ -21,7 +22,8 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const ids: string[] = [id!] || keys.value;
+  await resp(deletePublicize, ids);
   await list();
   keys.value = [];
 };

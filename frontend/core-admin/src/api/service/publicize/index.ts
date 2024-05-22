@@ -31,3 +31,10 @@ export const updatePublicize = (data: Publicize) => {
     data
   });
 };
+
+export const deletePublicize = (ids: string[]) => {
+  return http.request({
+    url: `/publicize/publicize/${ids.join(",")}`,
+    method: "delete"
+  });
+};
