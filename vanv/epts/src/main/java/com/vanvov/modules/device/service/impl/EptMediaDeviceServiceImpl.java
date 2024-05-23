@@ -121,7 +121,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     /**
      * @param vo 查询参数
      */
-    private void invokeGoods(EptMediaDeviceVo vo) {
+    private void invokeParams(EptMediaDeviceVo vo) {
         String mType = vo.getMType();
         if (mType != null && (mType.contains("0") || mType.contains("5"))) {
             LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
@@ -133,6 +133,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             params.put("products", product);
             vo.setParams(params);
         }
+        // 设置查询门店ID
+        vo.setDeptId(vo.getFilterId() == null ? vo.getDeptId() : vo.getFilterId());
     }
 
     /**
@@ -147,7 +149,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (vo == null) {
             vo = new EptMediaDeviceVo();
         }
-        invokeGoods(vo);
+        invokeParams(vo);
         page.setCurrent(vo.getPageNum());
         page.setSize(vo.getPageSize());
         IPage<EptMediaDeviceVo> iPage = baseMapper.mListPage(page, vo);
@@ -163,7 +165,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (vo == null) {
             vo = new EptMediaDeviceVo();
         }
-        invokeGoods(vo);
+        invokeParams(vo);
         List<EptMediaDeviceVo> list = baseMapper.mListPage(vo);
         return list == null ? new ArrayList<>() : list;
     }

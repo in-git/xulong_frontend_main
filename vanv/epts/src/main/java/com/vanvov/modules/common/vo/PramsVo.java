@@ -64,6 +64,13 @@ public class PramsVo {
     private String queryType;
 
     /**
+     * 门店ID
+     */
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Long filterId;
+
+    /**
      * 请求参数
      */
     @ExcelIgnore
@@ -79,7 +86,7 @@ public class PramsVo {
     }
 
     public Map<String, Object> getParams() {
-        params.put("scope", scope == null ? "0" : scope);
+        params.put("scope", scope == null ? "0" : (filterId == null ? scope : "0"));
         params.put("queryType", queryType);
         return params;
     }
