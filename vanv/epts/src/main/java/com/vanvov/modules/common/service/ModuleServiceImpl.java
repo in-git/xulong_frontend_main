@@ -636,12 +636,17 @@ public class ModuleServiceImpl implements IModuleService {
             File tempFile = File.createTempFile(filename, "", new File(VanvConfig.getTempPath()));
             // 将数据写入临时文件中
             ImageIO.write(im, format, tempFile);
-            threadExecutor.submitListenable(() -> {
-                ObjectMetadata metadata = new ObjectMetadata();
-                // 设置公共访问
-                metadata.setObjectAcl(CannedAccessControlList.PublicRead);
-                PutObjectResult object = oss.putObject(bucket, objectName, tempFile, metadata);
-                boolean delete = tempFile.delete();
+            String tPath = tempFile.getPath();
+            threadExecutor.execute(() -> {
+                try {
+                    ObjectMetadata metadata = new ObjectMetadata();
+                    // 设置公共访问
+                    metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+                    PutObjectResult object = oss.putObject(bucket, objectName, tempFile, metadata);
+                    log.info("{} {}", objectName, object.getETag());
+                } finally {
+                    FileUtils.del(tPath);
+                }
             });
         } catch (IOException e) {
             throw new RuntimeException("CREATE TMP FILE FAILED!");

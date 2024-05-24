@@ -20,6 +20,8 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
+import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.resolution.domain.EptResolution;
@@ -65,6 +67,7 @@ public class EptTemplateController {
     private final IEptResolutionService iEptResolutionService;
     private final IEptTemplateService iEptTemplateService;
     private final IEptPriceTagService iEptPriceTagService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
     private final ScheduledExecutorService executorService;
     private final TokenService tokenService;
     private final IModuleService iModuleService;
@@ -219,6 +222,7 @@ public class EptTemplateController {
         System.out.println("delete redis cache size: " + iModuleService.deleteCacheTemplate(templateIds));
         // 解绑模版
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getTemplateId, templateIds);
+        RefUtils.refObject(iEptMediaDeviceService, EptMediaDevice::getTemplateId, templateIds);
         return "SUCCESS";
     }
 
@@ -250,7 +254,8 @@ public class EptTemplateController {
     @GetMapping("/getBoundCount")
     public Object getBoundCount(@NotNull(message = "form.input.key.empty") @RequestParam("templateId") Long id) {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<EptPriceTag>().eq(EptPriceTag::getTemplateId, id);
-        return iEptPriceTagService.count(wrapper);
+        LambdaQueryWrapper<EptMediaDevice> queryWrapper = new LambdaQueryWrapper<EptMediaDevice>().eq(EptMediaDevice::getTemplateId, id);
+        return iEptPriceTagService.count(wrapper) + iEptMediaDeviceService.count(queryWrapper);
     }
 
     /**

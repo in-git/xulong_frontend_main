@@ -251,8 +251,6 @@ public class EptFirmwareController {
             return iEptMediaDeviceService.getOne(wrapper);
         }).filter(Objects::nonNull).collect(Collectors.groupingBy(t -> "" + t.getResolutionId()));
 
-        // 提取尺寸名
-        final Pattern pattern = Pattern.compile("[\\d.]+\\d");
         int count = 0;
         StringBuilder message = new StringBuilder();
         // 指定的固件
@@ -402,7 +400,7 @@ public class EptFirmwareController {
                     queueUpgrade.setStationNum(num);
                     queueUpgrade.setSendTime(new Date());
                     queueUpgrade.setRetryTimes(0);
-                    queueUpgrade.setFwVersion(t.getFwVersion());
+                    queueUpgrade.setFwVersion(t.getFwVersion() == null ? "0.0.0" : t.getFwVersion());
                     queueUpgrade.setFwTarget(fwVersion);
                     queueUpgrade.setStatus(QueueStatus.READY);
                     queueUpgrade.setUsername(sysUser.getUserName());

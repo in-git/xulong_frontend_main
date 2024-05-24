@@ -161,7 +161,6 @@ public class EptMediaDeviceController {
     @PreAuthorize("hasAuthority('media:device:add')")
     @PostMapping
     public Object add(@RequestBody EptMediaDeviceVo vo) {
-        vo.setStatus("0");
         if (!iEptMediaDeviceService.addVo(vo, EptMediaDevice.class)) {
             throw new CustomI18nException();
         }
