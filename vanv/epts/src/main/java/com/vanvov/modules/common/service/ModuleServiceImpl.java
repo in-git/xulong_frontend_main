@@ -1289,7 +1289,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 模版ID不能为NULL
                 .isNotNull(EptMediaDevice::getTemplateId)
                 // JSON交集
-                .or().apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+                .apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
         // 所有相关的价签
         final List<EptMediaDevice> tags = mediaDeviceMapper.selectList(wrapper);
