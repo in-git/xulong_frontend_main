@@ -36,7 +36,15 @@
           </a-popover>
           <div class="flex text-nowrap align-center">
             <div>店名</div>
-            <a-select v-model="query.store" :options="storeList" style="width: 120px"> </a-select>
+            <a-select
+              v-model="query.filterId"
+              :options="storeList"
+              allow-clear
+              style="width: 120px"
+              @popup-visible-change="getStoreList"
+              @change="getList"
+            >
+            </a-select>
           </div>
         </div>
 
@@ -372,7 +380,8 @@ const queryObject = {
   orderByColumn: "tag_code",
   keyword: "",
   scope: "3",
-  store: ""
+  store: "",
+  filterId: ""
 };
 
 const createConfig = {
@@ -396,7 +405,7 @@ const columnsData = ref<TableColumnData[]>([]);
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
-const storeList = ref();
+const storeList = ref<any[]>([]);
 const condition = ref({
   show: false,
   startTime: 0,
@@ -549,13 +558,15 @@ const getStations = async () => {
 };
 
 const getStoreList = async () => {
-  const data = await listStore({ pageNum: 1, pageSize: 100 });
-  storeList.value = data.rows.map((e) => {
-    return {
-      label: e.storeName,
-      value: e.id
-    };
-  });
+  if (storeList.value.length === 0) {
+    const data = await listStore({ pageNum: 1, pageSize: 100 });
+    storeList.value = data.rows.map((e) => {
+      return {
+        label: e.storeName,
+        value: e.id
+      };
+    });
+  }
 };
 
 onMounted(async () => {

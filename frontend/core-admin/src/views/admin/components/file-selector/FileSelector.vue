@@ -9,6 +9,7 @@
 import { onUnmounted } from "vue";
 import CardVue from "./card/Card.vue";
 import { selectedLibrary } from "./card/data";
+import { resetQuery } from "./data/table";
 import HeadVue from "./head/Head.vue";
 
 const emit = defineEmits(["update:visible", "change"]);
@@ -31,6 +32,7 @@ const onChange = () => {
 
 onUnmounted(() => {
   emit("update:visible", false);
+  resetQuery();
 });
 </script>
 

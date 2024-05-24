@@ -98,6 +98,11 @@ const checkResource = (file: File) => {
         res(false);
       };
     } else if (libraryForm.value.type === "1") {
+      if (file.size > 5 * 1024 * 1024) {
+        res(false);
+        Message.warning("请选择小于5M的视频");
+        return;
+      }
       const video = document.createElement("video");
       video.src = URL.createObjectURL(file);
       video.hidden = true;
@@ -105,6 +110,7 @@ const checkResource = (file: File) => {
       video.autoplay = true;
       const canvas = document.getElementById("canvas") as HTMLCanvasElement;
       const context = canvas.getContext("2d")!;
+
       video.addEventListener("loadeddata", async () => {
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
