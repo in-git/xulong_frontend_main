@@ -113,6 +113,34 @@ public interface IModuleService {
     <T> T bufferImageToURL(boolean cloud, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func);
 
     /**
+     * 存储文件
+     *
+     * @param cloud    是否云存储
+     * @param async    异步上传
+     * @param im       文件内容
+     * @param path     文件路径
+     * @param cropPath 物理前置路径
+     * @param name     文件名
+     * @param format   格式
+     * @param func     回调
+     */
+    <T> T bufferImageToURL(boolean cloud, boolean async, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func);
+
+    /**
+     * 存储文件
+     *
+     * @param cloud  是否云存储
+     * @param async  异步上传
+     * @param bytes  文件内容
+     * @param path   绝对路径
+     * @param rPath  相对路径
+     * @param name   文件名
+     * @param format 格式
+     * @param func   回调
+     */
+    <T> T bufferImageToURL(boolean cloud, boolean async, byte[] bytes, String path, String rPath, Serializable name, String format, Function<String, T> func);
+
+    /**
      * md5读取
      *
      * @param string 文件路径

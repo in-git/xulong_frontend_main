@@ -72,6 +72,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -612,6 +613,11 @@ public class ModuleServiceImpl implements IModuleService {
 
     @Override
     public <T> T bufferImageToURL(boolean cloud, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func) {
+        return bufferImageToURL(cloud, true, im, path, cropPath, name, format, func);
+    }
+
+    @Override
+    public <T> T bufferImageToURL(boolean cloud, boolean async, BufferedImage im, String path, String cropPath, Serializable name, String format, Function<String, T> func) {
         // 文件相对路径
         String relativeFile = FileUtils.relativePath(path, cropPath) + "/" + name + "." + format;
         // 本地存储
@@ -630,26 +636,75 @@ public class ModuleServiceImpl implements IModuleService {
         String bucket = properties.getBucket();
         // 文件路径
         String objectName = AddressUtils.getHostIPv4() + relativeFile;
+
         try {
             String filename = RandomStringUtils.randomAlphabetic(5).toUpperCase() + "_" + name;
             // 创建临时文件
             File tempFile = File.createTempFile(filename, "", new File(VanvConfig.getTempPath()));
             // 将数据写入临时文件中
             ImageIO.write(im, format, tempFile);
-            String tPath = tempFile.getPath();
-            threadExecutor.execute(() -> {
+
+            Consumer<String> consumer = string -> {
                 try {
                     ObjectMetadata metadata = new ObjectMetadata();
                     // 设置公共访问
                     metadata.setObjectAcl(CannedAccessControlList.PublicRead);
                     PutObjectResult object = oss.putObject(bucket, objectName, tempFile, metadata);
-                    log.info("{} {}", objectName, object.getETag());
+                    log.debug("{} {} {}", string, objectName, object.getETag());
                 } finally {
-                    FileUtils.del(tPath);
+                    if (tempFile.exists() && tempFile.isFile()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        tempFile.delete();
+                    }
                 }
-            });
+            };
+
+            if (!async) {
+                consumer.accept("SYNC");
+            } else {
+                threadExecutor.execute(() -> consumer.accept("ASYNC"));
+            }
+            // 程序退出时删除
+            tempFile.deleteOnExit();
         } catch (IOException e) {
             throw new RuntimeException("CREATE TMP FILE FAILED!");
+        }
+        return func.apply("http://" + bucket + "." + properties.getOssEndpoint() + "/" + objectName);
+    }
+
+    @Override
+    public <T> T bufferImageToURL(boolean cloud, boolean async, byte[] bytes, String path, String rPath, Serializable name, String format, Function<String, T> func) {
+        // 文件相对路径
+        String relativeFile = rPath + "/" + name + "." + format;
+        // 本地存储
+        if (!cloud) {
+            // 写入文件
+            File touch = FileUtils.touchFile(path, name, format);
+            // 写入数据
+            try (FileOutputStream fos = new FileOutputStream(touch)) {
+                fos.write(bytes);
+                return func.apply(relativeFile);
+            } catch (IOException e) {
+                throw new RuntimeException("WRITE BYTES TO FILE FAILED!");
+            }
+        }
+
+        // OSS bucket
+        String bucket = properties.getBucket();
+        // 文件路径
+        String objectName = AddressUtils.getHostIPv4() + relativeFile;
+        Consumer<String> consumer = string -> {
+            ObjectMetadata metadata = new ObjectMetadata();
+            // 设置公共访问
+            metadata.setObjectAcl(CannedAccessControlList.PublicRead);
+            PutObjectResult object = oss.putObject(bucket, objectName, new ByteArrayInputStream(bytes), metadata);
+            log.debug("{} {} {}", string, objectName, object.getETag());
+        };
+
+        if (!async) {
+            consumer.accept("SYNC");
+        } else {
+            threadExecutor.execute(() -> consumer.accept("ASYNC"));
         }
         return func.apply("http://" + bucket + "." + properties.getOssEndpoint() + "/" + objectName);
     }
@@ -995,7 +1050,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
 
-                List<BufferedImage> bytes = new ArrayList<>();
+                List<BufferedImage> images = new ArrayList<>();
                 if (mode) {
                     BufferedImage tbwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     Graphics2D graphics = tbwCache.createGraphics();
@@ -1004,7 +1059,9 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 黑白
-                    bytes.add(degreeImage(degree, tbwCache));
+                    BufferedImage degreeImage = degreeImage(degree, tbwCache);
+
+                    images.add(degreeImage);
 
                     BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     graphics = trwCache.createGraphics();
@@ -1013,14 +1070,26 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 红白
-                    bytes.add(degreeImage(degree, trwCache));
+                    images.add(degreeImage(degree, trwCache));
                 }
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
 
-                for (EptPriceTag priceTag : t.getValue()) {
-                    threadPoolTaskExecutor.execute(() -> {
+                // 格式
+                String format = mode ? "jpeg" : "png";
+                // 绝对路径
+                String path = VanvConfig.getTemplateImagePath();
+                // 相对路径
+                String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
+
+                try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                    // 写入数据
+                    ImageIO.write(image, format, out);
+                    // 读取内容
+                    byte[] bytes = out.toByteArray();
+                    // 存储图片
+                    for (EptPriceTag priceTag : t.getValue()) {
                         String imgSrc;
                         // 查询绘制顺序
                         String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + priceTag.getTagCode();
@@ -1028,7 +1097,7 @@ public class ModuleServiceImpl implements IModuleService {
                         boolean overwrite = priceTag.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
                         // 设置预览图
                         if (overwrite) {
-                            imgSrc = bufferImageToURL(config.isOss(), image, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), priceTag.getTagCode(), mode ? ImageDrawUtils.IMAGE_FORMAT : "jpeg", string -> config.isOss() ? string : httpPre + string);
+                            imgSrc = bufferImageToURL(config.isOss(), true, bytes/*image*/, path, rPath, priceTag.getTagCode(), format, string -> config.isOss() ? string : httpPre + string);
                             redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                         } else {
                             imgSrc = priceTag.getImgSrc();
@@ -1041,16 +1110,16 @@ public class ModuleServiceImpl implements IModuleService {
                         if (mode) {
                             StringBuilder builder = new StringBuilder();
                             String rename = StrUtils.subAfterStr(priceTag.getTagCode(), 10);
-                            for (int i = 0; i < bytes.size(); i++) {
+                            for (int i = 0; i < images.size(); i++) {
                                 String str;
                                 if (overwrite) {
                                     boolean bmpSvr = config.isBmp() && config.isOss();
-                                    str = bufferImageToURL(bmpSvr, bytes.get(i), VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, string -> bmpSvr ? string : httpPre + string);
+                                    str = bufferImageToURL(bmpSvr, !bmpSvr, images.get(i), VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), rename + "_" + (i + 1), ImageDrawUtils.IMAGE_FORMAT, string -> bmpSvr ? string : httpPre + string);
                                 } else {
                                     str = imgSrc.substring(0, imgSrc.lastIndexOf("/")) + "/" + rename + "_" + (i + 1) + ".bmp";
                                 }
                                 builder.append(str);
-                                if (i < bytes.size() - 1) {
+                                if (i < images.size() - 1) {
                                     builder.append("#");
                                 }
                             }
@@ -1060,7 +1129,11 @@ public class ModuleServiceImpl implements IModuleService {
                             priceTag.setNLast(nLast < 0x80 ? nLast : 0x01);
                             rQueue(priceTag, refGoods, configure.getTrigger(), "" + configure.getGroup(), null);
                         }
-                    });
+                    }
+                } catch (IOException e) {
+                    log.error("ESL IMAGE WRITE TO BYTES ERROR!", e);
+                } finally {
+                    g2d.dispose();
                 }
             });
         }
@@ -1211,66 +1284,85 @@ public class ModuleServiceImpl implements IModuleService {
                         log.error("{} {} RENDER", refSubs.getName(), alias, e);
                     }
                 }
+
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
-                // 设置参数
-                for (EptMediaDevice t1 : t.getValue()) {
-                    // 查询绘制顺序
-                    String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getMediaId();
-                    Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
-                    // 设置预览图
-                    String imgSrc;
-                    if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
-                        imgSrc = bufferImageToURL(config.isOss(), image, VanvConfig.getTemplateTagPath(), VanvConfig.getProfile(), t1.getMediaId(), "jpeg", string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
-                        redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
-                    } else {
-                        imgSrc = t1.getUri();
-                    }
-                    t1.setUri(imgSrc);
-                    // 移除模版更新
-                    t1.setTemplateId(null);
 
-                    int nLast = t1.getNLast() + 1;
-                    t1.setNLast(nLast < 0x80 ? nLast : 0x01);
-                    // 更新价签
-                    if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {
-                        log.error("TEMPLATE RENDER: [{}] 更新失败", t1.getMediaId());
-                        return;
-                    }
-                    // 队列ID
-                    long queueId = StrUtils.snowId();
-                    // LCD下发记录
-                    if (imgSrc != null) {
-                        EptMediaQueue media = new EptMediaQueue();
-                        // 任务ID
-                        media.setQueueId(queueId);
-                        // LCD编码
-                        media.setMediaId(t1.getMediaId());
-                        // 商品ID
-                        media.setGoodsId((Long) refGoods.get("goodsId"));
-                        // 商品条码
-                        media.setBarCode((String) refGoods.get("barCode"));
-                        // 商品名称
-                        media.setGoodsName((String) refGoods.get("goodsName"));
-                        // 商品零售价
-                        media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
-                        // 下发门店
-                        media.setDeptId(t1.getDeptId());
-                        // 下发尺寸
-                        media.setResolutionId(t1.getResolutionId());
-                        // 下发时间
-                        media.setSendTime(new Date());
-                        // 下发类型
-                        media.setTriggerType(configure.getTrigger());
-                        // 数据版本
-                        media.setNLast(nLast);
-                        // 状态
-                        media.setStatus(QueueStatus.UPDATING);
-                        if (!mediaQueueService.save(media)) {
-                            log.error("LCD下发任务存储失败 {} : {}", t1.getMediaId(), refGoods.get("goodsName"));
+                // 格式
+                String format = "jpeg";
+                // 绝对路径
+                String path = VanvConfig.getTemplateImagePath();
+                // 相对路径
+                String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
+
+                try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                    // 写入数据
+                    ImageIO.write(image, format, out);
+                    // 读取内容
+                    byte[] bytes = out.toByteArray();
+                    // 设置参数
+                    for (EptMediaDevice t1 : t.getValue()) {
+                        // 查询绘制顺序
+                        String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getMediaId();
+                        Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
+                        // 设置预览图
+                        String imgSrc;
+                        if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
+                            imgSrc = bufferImageToURL(config.isOss(), false, bytes, path, rPath, t1.getMediaId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+                            redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
+                        } else {
+                            imgSrc = t1.getUri();
+                        }
+                        t1.setUri(imgSrc);
+                        // 移除模版更新
+                        t1.setTemplateId(null);
+
+                        int nLast = t1.getNLast() + 1;
+                        t1.setNLast(nLast < 0x80 ? nLast : 0x01);
+                        // 更新价签
+                        if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {
+                            log.error("TEMPLATE RENDER: [{}] 更新失败", t1.getMediaId());
+                            return;
+                        }
+                        // 队列ID
+                        long queueId = StrUtils.snowId();
+                        // LCD下发记录
+                        if (imgSrc != null) {
+                            EptMediaQueue media = new EptMediaQueue();
+                            // 任务ID
+                            media.setQueueId(queueId);
+                            // LCD编码
+                            media.setMediaId(t1.getMediaId());
+                            // 商品ID
+                            media.setGoodsId((Long) refGoods.get("goodsId"));
+                            // 商品条码
+                            media.setBarCode((String) refGoods.get("barCode"));
+                            // 商品名称
+                            media.setGoodsName((String) refGoods.get("goodsName"));
+                            // 商品零售价
+                            media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
+                            // 下发门店
+                            media.setDeptId(t1.getDeptId());
+                            // 下发尺寸
+                            media.setResolutionId(t1.getResolutionId());
+                            // 下发时间
+                            media.setSendTime(new Date());
+                            // 下发类型
+                            media.setTriggerType(configure.getTrigger());
+                            // 数据版本
+                            media.setNLast(nLast);
+                            // 状态
+                            media.setStatus(QueueStatus.UPDATING);
+                            if (!mediaQueueService.save(media)) {
+                                log.error("LCD下发任务存储失败 {} : {}", t1.getMediaId(), refGoods.get("goodsName"));
+                            }
                         }
                     }
+                } catch (IOException e) {
+                    log.error("RGB IMAGE WRITE TO BYTES ERROR!", e);
+                } finally {
+                    g2d.dispose();
                 }
             });
         }
