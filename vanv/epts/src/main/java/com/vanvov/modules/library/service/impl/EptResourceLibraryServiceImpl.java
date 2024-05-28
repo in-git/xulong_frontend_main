@@ -50,6 +50,7 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     private final AliProperties properties;
     private final EptStoreMapper eptStoreMapper;
     private final TokenService tokenService;
+    private LocalDateTime lastTime;
 
     /**
      * 素材库 分页查询接口
@@ -176,24 +177,34 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
 
     @Override
     public void auto_through(int minutes) {
+        if (lastTime == null) {
+            lastTime = LocalDateTime.now();
+        }
         minutes = minutes <= 0 ? 5 : minutes;
+        // N分钟以后
+        LocalDateTime plusMinutes = lastTime.plusMinutes(minutes);
+
         LocalDateTime time = LocalDateTime.now();
-        // N分钟前
-        time = time.minusMinutes(minutes);
+        if (time.isAfter(plusMinutes)) {
+            // N分钟前
+            time = time.minusMinutes(minutes);
 
-        LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName).isNull(EptResourceLibrary::getReason).eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);
+            LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName).isNull(EptResourceLibrary::getReason).eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);
 
-        List<EptResourceLibrary> libraries = baseMapper.selectList(wrapper);
-        if (libraries == null || libraries.isEmpty()) return;
+            List<EptResourceLibrary> libraries = baseMapper.selectList(wrapper);
+            if (libraries == null || libraries.isEmpty()) return;
 
-        List<Long> list = libraries.stream().map(EptResourceLibrary::getResId).collect(Collectors.toList());
+            List<Long> list = libraries.stream().map(EptResourceLibrary::getResId).collect(Collectors.toList());
 
-        LambdaUpdateWrapper<EptResourceLibrary> updateWrapper = new LambdaUpdateWrapper<>();
-        updateWrapper.set(EptResourceLibrary::getStatus, "0").in(EptResourceLibrary::getResId, list);
-        if (baseMapper.update(updateWrapper) > 0) {
-            Set<String> strings = libraries.stream().map(EptResourceLibrary::getName).collect(Collectors.toSet());
-            log.info("auto through: {}", strings);
+            LambdaUpdateWrapper<EptResourceLibrary> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.set(EptResourceLibrary::getStatus, "0").in(EptResourceLibrary::getResId, list);
+            if (baseMapper.update(updateWrapper) > 0) {
+                Set<String> strings = libraries.stream().map(EptResourceLibrary::getName).collect(Collectors.toSet());
+                log.info("auto through: {}", strings);
+            }
+            // 最近一次更新时间
+            lastTime = time;
         }
     }
 }
