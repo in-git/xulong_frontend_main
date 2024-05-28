@@ -138,6 +138,15 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         template.setTemplateId(id == null ? StrUtils.snowId() : id);
         if (id == null) {
             template.setDeptId(vo.getDeptId());
+        } else {
+            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptTemplate::getRef, EptTemplate::getShare, EptTemplate::getMajor).eq(EptTemplate::getTemplateId, id);
+            EptTemplate tmp = baseMapper.selectOne(wrapper);
+            if (tmp != null) {
+                template.setShare(tmp.getShare());
+                template.setMajor(tmp.getMajor());
+                template.setRef(tmp.getRef());
+            }
         }
         // 别名集合
         String string = subs.getSubs().stream().map(EptTemplateSubs::getAlias).sorted().collect(Collectors.joining(","));
