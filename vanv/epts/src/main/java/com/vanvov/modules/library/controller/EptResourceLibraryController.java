@@ -7,7 +7,6 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
-import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
 import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.library.vo.EptResourceLibraryVo;
@@ -70,19 +69,20 @@ public class EptResourceLibraryController {
     @PreAuthorize("hasAuthority('library:library:add')")
     @PostMapping
     public Object add(@RequestBody EptResourceLibraryVo vo) {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        // 设置MD5
-        vo.setMd5(StrUtils.md5());
-        // 设置云存储
-        vo.setOss(vo.getOss() == null ? "0" : vo.getOss());
-        // 封面
-        vo.setCover("1".equals(vo.getType()) ? vo.getCover() : "");
-        // 设置审核状态
-        vo.setStatus(loginUser.hasAnyRole("admin", "common", "manager") ? "0" : "1");
-        if (!iEptResourceLibraryService.addVo(vo, EptResourceLibrary.class)) {
+        EptResourceLibraryVo library = iEptResourceLibraryService.md5Hex(vo, t -> {
+            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+            // 模式
+            t.setMode(t.getMode() == null ? "0" : t.getMode());
+            // 封面
+            t.setCover("1".equals(t.getType()) ? t.getCover() : "");
+            // 设置审核状态
+            t.setStatus(loginUser.hasAnyRole("admin", "common", "manager") ? "0" : "1");
+            return t;
+        });
+        if (!iEptResourceLibraryService.addVo(library, EptResourceLibrary.class)) {
             throw new CustomI18nException();
         }
-        return vo;
+        return library;
     }
 
     /**
@@ -92,18 +92,20 @@ public class EptResourceLibraryController {
     @PreAuthorize("hasAuthority('library:library:edit')")
     @PutMapping
     public Object edit(@RequestBody EptResourceLibraryVo vo) {
-        // 设置MD5
-        vo.setMd5(StrUtils.md5());
-        // 设置云存储
-        vo.setOss(vo.getOss() == null ? "0" : vo.getOss());
-        // 封面
-        vo.setCover("1".equals(vo.getType()) ? vo.getCover() : "");
-        // 打回状态设置为审核中
-        vo.setStatus("2".equals(vo.getStatus()) ? "1" : vo.getStatus());
-        if (!iEptResourceLibraryService.editVo(vo, EptResourceLibrary.class)) {
+        EptResourceLibraryVo library = iEptResourceLibraryService.md5Hex(vo, t -> {
+            // 模式
+            t.setMode(t.getMode() == null ? "0" : t.getMode());
+            // 封面
+            t.setCover("1".equals(t.getType()) ? t.getCover() : "");
+            // 打回状态设置为审核中
+            t.setStatus("2".equals(t.getStatus()) ? "1" : t.getStatus());
+            return t;
+        });
+        System.out.println(library);
+        if (!iEptResourceLibraryService.editVo(library, EptResourceLibrary.class)) {
             throw new CustomI18nException();
         }
-        return vo;
+        return library;
     }
 
     /**

@@ -29,7 +29,7 @@ CREATE TABLE `ept_resource_library` (
   `format` varchar(20) NULL DEFAULT NULL COMMENT '格式',
   `bytes` bigint(20) NOT NULL DEFAULT 0 COMMENT '字节大小',
   `share` char(1) DEFAULT '0' COMMENT '类型（0私有 1拷贝 2共享）',
-  `oss` char(1) NOT NULL DEFAULT '0' COMMENT '云存储(0是 1否)',
+  `mode` char(1) NOT NULL DEFAULT '0' COMMENT '模式(0 LCD 1 ESL)',
   `status` char(1)  DEFAULT '1' COMMENT '状态（0生效 1审核中 2驳回）',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `size_id` bigint(20) NOT NULL COMMENT '素材尺寸',

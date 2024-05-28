@@ -83,9 +83,9 @@ public class EptResourceLibrary implements Serializable {
     private String share;
 
     /**
-     * 云存储(0是 1否)
+     * 模式(0 LCD 1 ESL)
      */
-    private String oss;
+    private String mode;
 
     /**
      * 状态（0生效 1审核中 2驳回）

@@ -14,6 +14,7 @@ import com.vanvov.modules.common.mqtt.topic.gateway.GwApi;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
+import com.vanvov.modules.library.service.IEptResourceLibraryService;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.queue.domain.EptMediaQueue;
@@ -53,6 +54,7 @@ public class SysTaskJob {
     private final IEptSaasMapService iEptSaasMapService;
     private final IEptSendQueueService iEptSendQueueService;
     private final IEptMediaQueueService iEptMediaQueueService;
+    private final IEptResourceLibraryService iEptResourceLibraryService;
     private final MqttService mqttService;
     private final static Logger logger = LoggerFactory.getLogger("mqtt-logs");
 
@@ -183,6 +185,8 @@ public class SysTaskJob {
                 logger.info("RESET 主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
             }
         }
+        // 自动审核素材
+        iEptResourceLibraryService.auto_through(5);
     }
 
     /**

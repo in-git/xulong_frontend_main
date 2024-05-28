@@ -1,5 +1,9 @@
 package com.vanvov.modules.library.service.impl;
 
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSException;
+import com.aliyun.oss.model.ObjectMetadata;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -7,9 +11,12 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
 import com.vanvov.modules.library.mapper.EptResourceLibraryMapper;
 import com.vanvov.modules.library.service.IEptResourceLibraryService;
@@ -17,9 +24,15 @@ import com.vanvov.modules.library.vo.EptResourceLibraryVo;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.mapper.EptStoreMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -28,9 +41,13 @@ import java.util.stream.Collectors;
  * @description 素材库业务层处理
  * @date 2024-03-01
  */
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibraryMapper, EptResourceLibrary> implements IEptResourceLibraryService {
+    @Resource(name = "aliOss")
+    private OSS oss;
+    private final AliProperties properties;
     private final EptStoreMapper eptStoreMapper;
     private final TokenService tokenService;
 
@@ -61,6 +78,31 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
         if (vo == null) new EptResourceLibraryVo();
         List<EptResourceLibraryVo> list = baseMapper.mListPage(vo);
         return list == null ? new ArrayList<>() : list;
+    }
+
+    @Override
+    public <T> T md5Hex(@NotNull EptResourceLibraryVo vo, Function<EptResourceLibraryVo, T> func) {
+        String uri = vo.getUri();
+
+        String md5Hex = "";
+        if (uri == null || uri.isEmpty() || !StrUtils.isURL(uri)) {
+            vo.setMd5(md5Hex);
+            return func.apply(vo);
+        }
+        try {
+            String endpoint = properties.getOssEndpoint();
+            if (!uri.contains(endpoint)) {
+                md5Hex = HttpHelper.remoteFile(uri, DigestUtils::md5Hex);
+            } else {
+                int i = uri.lastIndexOf(endpoint) + endpoint.length() + 1;
+                String substring = uri.substring(i);
+                ObjectMetadata metadata = oss.getObjectMetadata(properties.getBucket(), substring);
+                md5Hex = metadata.getETag();
+            }
+        } catch (OSSException | ClientException ignored) {
+        }
+        vo.setMd5(md5Hex.toLowerCase());
+        return func.apply(vo);
     }
 
     @Override
@@ -130,5 +172,28 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
         if (saveBatch(libraryList)) return libraryList.size();
 
         return 0;
+    }
+
+    @Override
+    public void auto_through(int minutes) {
+        minutes = minutes <= 0 ? 5 : minutes;
+        LocalDateTime time = LocalDateTime.now();
+        // N分钟前
+        time = time.minusMinutes(minutes);
+
+        LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName).isNull(EptResourceLibrary::getReason).eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);
+
+        List<EptResourceLibrary> libraries = baseMapper.selectList(wrapper);
+        if (libraries == null || libraries.isEmpty()) return;
+
+        List<Long> list = libraries.stream().map(EptResourceLibrary::getResId).collect(Collectors.toList());
+
+        LambdaUpdateWrapper<EptResourceLibrary> updateWrapper = new LambdaUpdateWrapper<>();
+        updateWrapper.set(EptResourceLibrary::getStatus, "0").in(EptResourceLibrary::getResId, list);
+        if (baseMapper.update(updateWrapper) > 0) {
+            Set<String> strings = libraries.stream().map(EptResourceLibrary::getName).collect(Collectors.toSet());
+            log.info("auto through: {}", strings);
+        }
     }
 }

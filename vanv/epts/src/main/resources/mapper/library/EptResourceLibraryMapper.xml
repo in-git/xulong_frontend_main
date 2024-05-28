@@ -14,7 +14,7 @@
         <result property="format" column="format"/>
         <result property="bytes" column="bytes"/>
         <result property="share" column="share"/>
-        <result property="oss" column="oss"/>
+        <result property="mode" column="mode"/>
         <result property="status" column="status"/>
         <result property="deptId" column="dept_id"/>
         <result property="sizeId" column="size_id"/>
@@ -31,7 +31,8 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptResourceLibrary_Column_List">
-        res_id , name , `type` , `lang` , word , uri , cover , md5 , `format` , bytes , share , oss , status , dept_id ,
+        res_id , name , `type` , `lang` , word , uri , cover , md5 , `format` , bytes , share , mode , status , dept_id
+        ,
         size_id , reason , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
@@ -55,9 +56,9 @@
             <if test="ew.format != null  and ew.format != ''">
                 and format = #{ew.format}
             </if>
-            <!--<if test="ew.share != null and ew.share !=''">
-                and share = #{ew.share}
-            </if>-->
+            <if test="ew.mode != null and ew.mode !=''">
+                and mode = #{ew.mode}
+            </if>
             <if test="ew.status != null  and ew.status != ''">
                 and status = #{ew.status}
             </if>

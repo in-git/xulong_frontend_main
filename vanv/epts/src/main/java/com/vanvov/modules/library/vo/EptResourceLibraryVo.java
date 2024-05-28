@@ -83,7 +83,7 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
     /**
      * MD5
      */
-    @FieldExecuteAttr/*(required = "MD5不能为空")*/
+    @FieldExecuteAttr
     @ExcelProperty("MD5")
     private String md5;
 
@@ -110,11 +110,11 @@ public class EptResourceLibraryVo extends PramsVo implements Serializable {
     private String share;
 
     /**
-     * 云存储(0是 1否)
+     * 模式(0 LCD 1 ESL)
      */
-    @FieldExecuteAttr/*(required = "云存储不能为空")*/
-    @ExcelProperty("云存储(0是 1否)")
-    private String oss;
+    @FieldExecuteAttr
+    @ExcelProperty("模式(0 LCD 1 ESL)")
+    private String mode;
 
     /**
      * 状态（0生效 1审核中 2驳回）
