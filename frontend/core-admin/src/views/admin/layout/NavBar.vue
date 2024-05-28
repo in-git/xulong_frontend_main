@@ -8,16 +8,18 @@
       @tab-click="changeRouter"
       @delete="handleDelete"
     >
-      <a-tab-pane v-for="item of routerList" :key="item.key" closable :title="item.title">
+      <a-tab-pane v-for="item of routerList" :key="item.key" closable :title="tc[item.title]">
       </a-tab-pane>
     </a-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { useCloned } from "@vueuse/core";
 import { changeRouter, currentRouter, routerList } from "./data";
 
+const tc = translate("菜单");
 const handleDelete = (key: number | string) => {
   if (routerList.value.length === 1) {
     return;

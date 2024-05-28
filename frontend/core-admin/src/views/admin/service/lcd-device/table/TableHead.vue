@@ -44,9 +44,13 @@
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
 
-        <div class="flex gc-4">
-          <a-button :disabled="keys.length === 0" @click="showGroupModal = true"> 分组 </a-button>
-          <a-button :disabled="keys.length === 0" @click="upgradeModal = true"> 升级 </a-button>
+        <div class="flex gc-4 flex-wrap">
+          <a-button :disabled="keys.length === 0" @click="showGroupModal = true">
+            {{ t["分组"] }}
+          </a-button>
+          <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
+            {{ t["升级"] }}
+          </a-button>
           <BatchUpgrade v-bind="updateConfig" />
           <a-button @click="relations">
             {{ t["绑定关系"] }}

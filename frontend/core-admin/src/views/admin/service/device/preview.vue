@@ -30,7 +30,7 @@ import translate from "@/hook/useTranslate";
 import { Message } from "@arco-design/web-vue";
 import { computed, ref } from "vue";
 import { form, stationList } from "../priceTag/form";
-import { goodsList } from "./form";
+import { goodsList, showDispatch } from "./form";
 
 const loading = ref(false);
 const t = translate("绑定下发");
@@ -68,6 +68,7 @@ const save = () => {
       }
       loading.value = false;
     });
+    showDispatch.value = false;
   } catch (error) {
     loading.value = false;
   }

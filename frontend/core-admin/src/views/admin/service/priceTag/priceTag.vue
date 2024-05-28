@@ -35,7 +35,7 @@
             </template>
           </a-popover>
           <div class="flex text-nowrap align-center">
-            <div>店名</div>
+            <div>{{ t["店名"] }}</div>
             <a-select
               v-model="query.filterId"
               :options="storeList"
