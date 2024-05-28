@@ -13,12 +13,12 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item :label="t['门店名称']">
-              <a-input v-model="query.storeName" allow-clear @keydown.enter="list" />
+              <a-input v-model="query.storeName" allow-clear @keydown.enter="search" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <a-form-item :label="t['用户名']">
-              <a-input v-model="query.keyword" allow-clear @keydown.enter="list" />
+              <a-input v-model="query.keyword" allow-clear @keydown.enter="search" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
@@ -51,6 +51,11 @@ import { query } from "../../data/table";
 
 const t = translate("门店管理");
 const tc = translate("公共模块");
+
+const search = () => {
+  query.value.pageNum = 1;
+  list();
+};
 </script>
 
 <style lang="scss" scoped>

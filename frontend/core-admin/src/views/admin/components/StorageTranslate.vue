@@ -14,7 +14,7 @@
           </div>
         </div>
       </a-tab-pane>
-      <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state?.userInfo.admin">
+      <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state?.userInfo?.admin">
         <div class="upload flex flex-s flex-col gr-12" @click="uploadFile(upload.storage)">
           <IconPlus class="text-32" />
           <div>{{ tc["入库"] }}</div>

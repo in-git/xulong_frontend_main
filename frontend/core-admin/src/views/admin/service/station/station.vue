@@ -40,7 +40,7 @@
     >
       <StationForm />
     </a-modal>
-    <a-modal v-model:visible="showAllocatedModal" title="转移入库">
+    <a-modal v-model:visible="showAllocatedModal" :title="t['入库']">
       <StorageTranslate v-bind="translateProps" />
     </a-modal>
   </div>
