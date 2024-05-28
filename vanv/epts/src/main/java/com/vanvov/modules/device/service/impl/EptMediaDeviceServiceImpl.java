@@ -914,7 +914,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     int top = attr.getY();
                     // 组件距离底部
                     int bottom = subs.getHeight() - (attr.getY() + attr.getHeight());
-                    try {
+                    try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                         boolean cropTop = top > bottom;
                         int y1 = cropTop ? 0 : attr.getY() + attr.getHeight();
                         int y2 = cropTop ? attr.getY() : subs.getHeight();
@@ -931,7 +931,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         g.drawImage(img, 0, 0, null);
                         g.dispose();
 
-                        ByteArrayOutputStream out = new ByteArrayOutputStream();
                         ImageIO.write(cache, "jpeg", out);
 
                         offsetY = y1;
@@ -940,10 +939,11 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         int index = iUrl.lastIndexOf("/") + 1;
                         // 裁剪后的名称
                         String iName = "CROP_" + iUrl.substring(index);
-
+                        String pictureMD5;
                         if (!config.isOss()) {
                             try (FileOutputStream outputStream = new FileOutputStream(VanvConfig.getTemplateTagPath() + "/" + iName)) {
                                 outputStream.write(out.toByteArray());
+                                pictureMD5 = DigestUtils.md5Hex(out.toByteArray());
                             }
                         } else {
                             // 相对路径
@@ -957,15 +957,14 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                             // 设置公共访问
                             metadata.setObjectAcl(CannedAccessControlList.PublicRead);
                             PutObjectResult cropImage = oss.putObject(bucket, objectName, new ByteArrayInputStream(out.toByteArray()), metadata);
-                            log.debug("==> {}", cropImage);
+                            pictureMD5 = cropImage.getETag();
                         }
 
                         String pictureUrl = iUrl.substring(0, index) + iName;
-                        String pictureMD5 = DigestUtils.md5Hex(out.toByteArray());
 
                         picture.put("PictureUrl", pictureUrl.replace("https", "http"));
                         picture.put("PictureName", iName);
-                        picture.put("PictureMD5", pictureMD5);
+                        picture.put("PictureMD5", pictureMD5.toLowerCase());
                     } catch (IOException ignored) {
                         log.warn("Not found image: {}", iUrl);
                     }

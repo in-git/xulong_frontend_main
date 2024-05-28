@@ -1079,7 +1079,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 格式
                 String format = mode ? "jpeg" : "png";
                 // 绝对路径
-                String path = VanvConfig.getTemplateImagePath();
+                String path = VanvConfig.getTemplateTagPath();
                 // 相对路径
                 String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
 
@@ -1292,7 +1292,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 格式
                 String format = "jpeg";
                 // 绝对路径
-                String path = VanvConfig.getTemplateImagePath();
+                String path = VanvConfig.getTemplateTagPath();
                 // 相对路径
                 String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
 
