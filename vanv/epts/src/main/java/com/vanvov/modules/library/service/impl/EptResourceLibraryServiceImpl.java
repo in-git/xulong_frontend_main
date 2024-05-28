@@ -50,7 +50,7 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     private final AliProperties properties;
     private final EptStoreMapper eptStoreMapper;
     private final TokenService tokenService;
-    private volatile LocalDateTime lastTime;
+    private volatile int minute;
 
     /**
      * 素材库 分页查询接口
@@ -176,20 +176,13 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     }
 
     @Override
-    public void auto_through(int minutes) {
-        if (lastTime == null) {
-            lastTime = LocalDateTime.now();
-        }
-        minutes = minutes <= 0 ? 5 : minutes;
-        // N分钟以后
-        LocalDateTime plusMinutes = lastTime.plusMinutes(minutes);
-
+    public void auto_through(int num) {
         LocalDateTime time = LocalDateTime.now();
-        if (time.isAfter(plusMinutes)) {
-            // 最近一次更新时间
-            lastTime = time;
+
+        if (time.getMinute() != minute) {
+            minute = time.getMinute();
             // N分钟前
-            time = time.minusMinutes(minutes);
+            time = time.minusMinutes(num <= 0 ? 5 : num);
 
             LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName).isNull(EptResourceLibrary::getReason).eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);

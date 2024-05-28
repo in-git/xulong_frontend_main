@@ -191,3 +191,56 @@ CREATE TABLE `ept_publicize`(
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY (`name`,`dept_id`) USING BTREE
 )engine = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '广告投放';
+
+
+--
+-- Table structure for table `ept_lcd_queue_h`
+--
+
+CREATE TABLE `ept_media_queue_h` (
+  `queue_id` bigint(20) NOT NULL COMMENT 'ID',
+  `media_id` varchar(18)  NOT NULL COMMENT '编码',
+  `resolution_id` bigint(20) NOT NULL COMMENT '分辨率',
+  `goods_id` bigint(20) DEFAULT NULL COMMENT '商品id',
+  `goods_name` varchar(100)  DEFAULT NULL COMMENT '商品名称',
+  `bar_code` varchar(100)  DEFAULT NULL COMMENT '条形码',
+  `retail_price` decimal(8,2) DEFAULT NULL COMMENT '零售价',
+  `member_price` decimal(8,2) DEFAULT NULL COMMENT '会员价',
+  `sale_price` decimal(8,2) DEFAULT NULL COMMENT '促销价',
+  `send_time` datetime DEFAULT NULL COMMENT '下发时间',
+  `done_time` datetime DEFAULT NULL COMMENT '完成时间',
+  `retry_times` tinyint(2) DEFAULT NULL COMMENT '重试次数',
+  `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1待更新 2更新中 3已更新 4已超时)',
+  `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)',
+  `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+   PRIMARY KEY (`queue_id`) USING BTREE
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='LCD下发记录';
+
+--
+-- Table structure for table `ept_send_queue_h`
+--
+
+CREATE TABLE `ept_send_queue_h` (
+  `queue_id` bigint(20) NOT NULL COMMENT 'Id',
+  `tag_code` varchar(20)  NOT NULL COMMENT '价签code',
+  `resolution_id` bigint(20) NOT NULL COMMENT '分辨率（尺寸）',
+  `goods_id` bigint(20) DEFAULT NULL COMMENT '商品id',
+  `goods_name` varchar(100)  DEFAULT NULL COMMENT '商品名称',
+  `bar_code` varchar(100)  DEFAULT NULL COMMENT '条形码',
+  `retail_price` decimal(8,2) DEFAULT NULL COMMENT '零售价',
+  `station_num` varchar(15)  DEFAULT NULL COMMENT '基站编号',
+  `send_time` datetime DEFAULT NULL COMMENT '下发时间',
+  `retry_times` tinyint(2) DEFAULT NULL COMMENT '重发次数',
+  `times` int(11) DEFAULT 0 COMMENT '次数',
+  `batch_name` varchar(20) DEFAULT '' COMMENT '批次号',
+  `done_time` datetime DEFAULT NULL COMMENT '完成时间',
+  `status` char(1)  DEFAULT '1' COMMENT '刷新状态(1待更新 2更新中 3已更新 4已过期)',
+  `trigger_type` char(1) DEFAULT '0' COMMENT '触发类型(0绑定下发 1模版更新 2商品更新 3计划任务 4解绑下发)',
+  `packet_sn` int(6) DEFAULT NULL COMMENT '包流号',
+  `err` char(1) DEFAULT NULL COMMENT '下发异常原因',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  PRIMARY KEY (`queue_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='下发队列';

@@ -63,6 +63,10 @@ public class PramsVo {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String queryType;
 
+    @ExcelIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String history;
+
     /**
      * 门店ID
      */
@@ -88,6 +92,7 @@ public class PramsVo {
     public Map<String, Object> getParams() {
         params.put("scope", scope == null ? "0" : (filterId == null ? scope : "0"));
         params.put("queryType", queryType);
+        params.put("history", "0".equals(history));
         return params;
     }
 }

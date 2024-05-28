@@ -13,6 +13,7 @@ import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
@@ -26,6 +27,8 @@ import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
 import com.vanvov.modules.sendqueue.domain.EptSendQueue;
+import com.vanvov.modules.sendqueue.domain.EptSendQueueH;
+import com.vanvov.modules.sendqueue.mapper.EptSendQueueHMapper;
 import com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper;
 import com.vanvov.modules.sendqueue.service.IEptSendQueueService;
 import com.vanvov.modules.sendqueue.vo.EptSendQueueVo;
@@ -38,6 +41,7 @@ import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -59,6 +63,8 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
     private final AliProperties properties;
 
+    private final EptSendQueueHMapper hMapper;
+
     private final RedisCacheService redisCacheService;
 
     private final MqttService mqttService;
@@ -66,6 +72,7 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     private final TokenService tokenService;
 
     private final IEptStationService iEptStationService;
+    private volatile int date;
 
     /**
      * 下发队列 分页查询接口
@@ -74,7 +81,6 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
      */
     @GenParamValue
     @Override
-
     public IPage<EptSendQueueVo> mListPage(EptSendQueueVo vo) {
         IPage<EptSendQueueVo> page = new Page<>();
         if (vo == null) {
@@ -82,7 +88,13 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         }
         page.setCurrent(vo.getPageNum());
         page.setSize(vo.getPageSize());
-        IPage<EptSendQueueVo> iPage = baseMapper.mListPage(page, vo);
+
+        IPage<EptSendQueueVo> iPage;
+        if ((boolean) vo.getParams().get("history")) {
+            iPage = hMapper.mListPage(page, vo);
+        } else {
+            iPage = baseMapper.mListPage(page, vo);
+        }
         return iPage == null ? page : iPage;
     }
 
@@ -92,8 +104,16 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
     @GenParamValue
     @Override
     public List<EptSendQueueVo> mList(EptSendQueueVo vo) {
-        if (vo == null) new EptSendQueueVo();
-        List<EptSendQueueVo> list = baseMapper.mListPage(vo);
+        if (vo == null) {
+            vo = new EptSendQueueVo();
+        }
+        List<EptSendQueueVo> list;
+        if ((boolean) vo.getParams().get("history")) {
+            list = hMapper.mListPage(vo);
+        } else {
+            list = baseMapper.mListPage(vo);
+        }
+
         return list == null ? new ArrayList<>() : list;
     }
 
@@ -267,7 +287,12 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         page.setCurrent(vo.getPageNum());
         page.setSize(vo.getPageSize());
 
-        IPage<SendQueueGroup> iPage = baseMapper.groupsList(page, vo);
+        IPage<SendQueueGroup> iPage;
+        if ((boolean) vo.getParams().get("history")) {
+            iPage = hMapper.groupsList(page, vo);
+        } else {
+            iPage = baseMapper.groupsList(page, vo);
+        }
 
         // 查询当前门店
         EptStore eptStore = SpringUtils.getBean(IEptStoreService.class).getById(vo.getDeptId());
@@ -280,5 +305,32 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
 
         iPage.setRecords(groups);
         return iPage;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public void moveToHistory(int num) {
+        LocalDateTime time = LocalDateTime.now();
+
+        if (time.getDayOfMonth() != date) {
+            date = time.getDayOfMonth();
+            // N天前
+            time = time.minusDays(num <= 0 ? 7 : num);
+
+            LambdaQueryWrapper<EptSendQueue> wrapper = new LambdaQueryWrapper<>();
+            wrapper.le(EptSendQueue::getCreateTime, time);
+
+            List<EptSendQueue> queues = baseMapper.selectList(wrapper);
+            if (queues == null || queues.isEmpty()) return;
+
+            for (EptSendQueue t : queues) {
+                EptSendQueueH item = CglibBeanCopierUtils.copyProperties(t, EptSendQueueH.class);
+                if (hMapper.insert(item) > 0) {
+                    baseMapper.deleteById(item.getQueueId());
+                } else {
+                    System.out.println(item.getQueueId() + "INSERT ERROR!");
+                }
+            }
+        }
     }
 }

@@ -65,6 +65,8 @@ public class SysTaskJob {
     public void timer(Integer offline, Integer timeout) {
         // 自动审核素材
         iEptResourceLibraryService.auto_through(5);
+        // 迁移历史数据
+        iEptSendQueueService.moveToHistory(7);
 
         // 以当前时间为基点往前N分钟,默认20分钟
         LocalDateTime online = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.sendqueue.mapper.EptSendQueueHMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="VoResultMap" type="com.vanvov.modules.sendqueue.vo.EptSendQueueVo">
+        <id property="queueId" column="queue_id"/>
+        <result property="tagCode" column="tag_code"/>
+        <result property="resolutionId" column="resolution_id"/>
+        <result property="goodsId" column="goods_id"/>
+        <result property="goodsName" column="goods_name"/>
+        <result property="barCode" column="bar_code"/>
+        <result property="retailPrice" column="retail_price"/>
+        <result property="stationNum" column="station_num"/>
+        <result property="sendTime" column="send_time"/>
+        <result property="retryTimes" column="retry_times"/>
+        <result property="times" column="times"/>
+        <result property="batchName" column="batch_name"/>
+        <result property="doneTime" column="done_time"/>
+        <result property="status" column="status"/>
+        <result property="triggerType" column="trigger_type"/>
+        <result property="packetSn" column="packet_sn"/>
+        <result property="err" column="err"/>
+        <result property="deptId" column="dept_id"/>
+        <!--尺寸描述-->
+        <association property="resolution"
+                     javaType="com.vanvov.modules.resolution.vo.EptResolutionVo"
+                     select="com.vanvov.modules.resolution.mapper.EptResolutionMapper.getResolution"
+                     column="resolution_id=resolution_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="selectEptSendQueueVo">
+        queue_id
+        , tag_code , goods_id , goods_name , bar_code , retail_price , station_num , send_time , done_time , packet_sn
+        , status , trigger_type , retry_times , times , batch_name , resolution_id , dept_id , err , create_by ,
+        create_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="VoResultMap">
+        select
+        <include refid="selectEptSendQueueVo"/>
+        from ept_send_queue_h
+        <where>
+            <if test="ew.tagCode != null  and ew.tagCode != ''">
+                and tag_code like concat('%',#{ew.tagCode})
+            </if>
+            <if test="ew.goodsName != null  and ew.goodsName != ''">
+                and instr(goods_name,#{ew.goodsName}) > 0
+            </if>
+            <if test="ew.keyword != null and ew.keyword !=''">
+                and (tag_code like concat('%',#{ew.keyword}) or instr(goods_name,#{ew.keyword}) > 0)
+            </if>
+            <if test="ew.goodsId != null ">
+                and goods_id = #{ew.goodsId}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status in
+                <foreach item="item" index="index" collection="ew.status.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="ew.batchName != null and ew.batchName !=''">
+                and batch_name = #{ew.batchName}
+            </if>
+            <!--<if test="ew.deptId != 0">
+                and dept_id in (select id from ept_store where id = #{ew.deptId} or parent_id = #{ew.deptId})
+            </if>-->
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+
+    <!-- 分批次查询 -->
+    <select id="groupsList" resultType="com.vanvov.modules.sendqueue.vo.SendQueueGroup">
+        select COUNT(queue_id) as total , SUM(IF(status='3',1,0)) as suc,SUM(if(status='4',1,if(status='5',1,0))) as
+        timeout , MIN(create_time) as create_time , MAX(done_time) as done_time , IFNULL(batch_name, NULL) as batch_name
+        , MAX(trigger_type) as
+        trigger_type , dept_id
+        from ept_send_queue_h
+        <where>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and dept_id = #{ew.deptId}
+                </otherwise>
+            </choose>
+        </where>
+        group by batch_name order by create_time desc
+    </select>
+
+    <!-- 查询对应基站未更新条目-->
+    <select id="getTodo" resultType="java.lang.Integer" useCache="true">
+        select COUNT(queue_id)
+        from ept_send_queue
+        where status = '0'
+        and station_num = #{station_num}
+    </select>
+
+</mapper>

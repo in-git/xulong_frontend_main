@@ -43,7 +43,7 @@ public interface IEptResourceLibraryService extends ICommonService<EptResourceLi
     /**
      * 自动审核
      *
-     * @param min 分钟
+     * @param num 分钟
      */
-    void auto_through(int minutes);
+    void auto_through(int num);
 }

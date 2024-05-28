@@ -51,4 +51,9 @@ public interface IEptSendQueueService extends ICommonService<EptSendQueue, EptSe
      * 按批次查询
      */
     IPage<SendQueueGroup> groupsList(EptSendQueueVo vo);
+
+    /**
+     * @param num 将N天前的数据移动到历史表
+     */
+    void moveToHistory(int num);
 }
