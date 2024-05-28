@@ -63,6 +63,9 @@ public class SysTaskJob {
      * @param timeout 超时
      */
     public void timer(Integer offline, Integer timeout) {
+        // 自动审核素材
+        iEptResourceLibraryService.auto_through(5);
+
         // 以当前时间为基点往前N分钟,默认20分钟
         LocalDateTime online = LocalDateTime.now().minusMinutes(offline > 0 ? offline : 20);
 
@@ -185,8 +188,6 @@ public class SysTaskJob {
                 logger.info("RESET 主题：{}  内容:{} --> {}", object.sendAddr(), JSON.toJSONString(object, JSONWriter.Feature.NotWriteDefaultValue), mqttService.send(object.sendAddr(), JSON.toJSONBytes(object, JSONWriter.Feature.NotWriteDefaultValue)));
             }
         }
-        // 自动审核素材
-        iEptResourceLibraryService.auto_through(5);
     }
 
     /**

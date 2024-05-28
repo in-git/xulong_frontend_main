@@ -50,7 +50,7 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
     private final AliProperties properties;
     private final EptStoreMapper eptStoreMapper;
     private final TokenService tokenService;
-    private LocalDateTime lastTime;
+    private volatile LocalDateTime lastTime;
 
     /**
      * 素材库 分页查询接口
@@ -186,6 +186,8 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
 
         LocalDateTime time = LocalDateTime.now();
         if (time.isAfter(plusMinutes)) {
+            // 最近一次更新时间
+            lastTime = time;
             // N分钟前
             time = time.minusMinutes(minutes);
 
@@ -203,8 +205,6 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
                 Set<String> strings = libraries.stream().map(EptResourceLibrary::getName).collect(Collectors.toSet());
                 log.info("auto through: {}", strings);
             }
-            // 最近一次更新时间
-            lastTime = time;
         }
     }
 }
