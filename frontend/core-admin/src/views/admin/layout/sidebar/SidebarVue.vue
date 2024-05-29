@@ -96,6 +96,7 @@ const findInfo = (data: any[], path: string) => {
         key: `/${e.path}/`,
         title: e.meta?.title
       };
+
       if (!isExist) {
         routerList.value.push(item);
       }
@@ -128,6 +129,8 @@ watch(
     const currentPath = path.replaceAll("/", "");
     selectedMenus.value = [currentPath];
     breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
+
+    findInfo(menuList.value, currentPath);
   },
   {
     deep: true,

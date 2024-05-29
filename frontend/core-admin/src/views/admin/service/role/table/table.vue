@@ -22,13 +22,12 @@
       <template #operation="{ record }">
         <a-dropdown-button size="mini" @click="edit(record.roleId)">
           <IconEdit />
-
           <template #content>
             <a-doption @click="del(record.roleId)">
               <template #icon>
                 <IconDelete />
               </template>
-              删除
+              {{ tc["删除"] }}
             </a-doption>
           </template>
         </a-dropdown-button>
@@ -48,6 +47,7 @@ import { keys, query, table, treeData } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 const td = translate("菜单");
+const tc = translate("公共模块");
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
   // eslint-disable-next-line no-restricted-syntax

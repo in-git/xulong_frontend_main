@@ -1,12 +1,5 @@
 <template>
   <div class="flex gc-24 align-center">
-    <!-- <a-tooltip :content="t['批量更新']">
-      <a-button shape="circle" @click="showBatchUpdate = true">
-        <IconFile />
-      </a-button>
-    </a-tooltip> -->
-
-    <!-- <a-button type="text" @click="showFontModal = true">{{ tc["字体"] }}</a-button> -->
     <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
 
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">

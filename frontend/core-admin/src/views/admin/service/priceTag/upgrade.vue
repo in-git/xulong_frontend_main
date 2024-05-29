@@ -26,7 +26,6 @@
             v-model="upgrade.version"
             :options="upgrade.versionList"
             :placeholder="t['固件版本']"
-            @change="() => {}"
           >
           </a-select>
         </div>
