@@ -8,7 +8,7 @@
       <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
-      <a-form-item :label="t['素材上传']" required field="uri">
+      <a-form-item :label="t['素材上传']" field="uri">
         <a-upload
           v-model:file-list="fileList"
           :auto-upload="false"
@@ -29,13 +29,6 @@
       <a-form-item :label="t['是否共享']" required field="share">
         <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
       </a-form-item>
-
-      <!-- <a-form-item :label="t['存储地点']" required field="oss">
-        <a-radio-group
-          v-model="libraryForm.oss"
-          :options="translateOptions(storeOptions, '素材库')"
-        ></a-radio-group>
-      </a-form-item> -->
 
       <a-button type="primary" html-type="submit" :loading="loading">{{ t["保存"] }}</a-button>
     </a-form>
@@ -61,6 +54,7 @@ import { sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
 const t = translate("素材库");
+
 const store = userStore();
 
 const loading = ref(false);
@@ -83,7 +77,33 @@ const getResolution = () => {
     return null;
   });
 };
+const uploadFile = async (file: FileItem): Promise<string | undefined> => {
+  if (!file.file) return;
+  let href = "";
+  if (store.$state.oss) {
+    const { url } = await ossUpload({
+      file: file.file,
+      randomName: true,
+      type: libraryForm.value.type
+    });
+    libraryForm.value.uri = url;
 
+    libraryForm.value.bytes = file.file?.size || 0;
+  } else {
+    const { type } = libraryForm.value;
+    const url = store.$state.paths[type];
+    const { data } = await uploadToServer(`${url}`, file.file);
+    if (data.code === 500) {
+      loading.value = false;
+      Message.warning(data.msg);
+    } else {
+      Message.success(data.msg);
+      href = data.data;
+    }
+  }
+  // eslint-disable-next-line consistent-return
+  return href;
+};
 /* 检测资源的大小 */
 const checkResource = (file: File) => {
   const sizeInfo = getResolution()!;
@@ -100,8 +120,8 @@ const checkResource = (file: File) => {
       };
     } else if (libraryForm.value.type === "1") {
       if (file.size > 5 * 1024 * 1024) {
+        Message.warning(t.value["请选择小于5M的视频"]);
         res(false);
-        Message.warning("请选择小于5M的视频");
         return;
       }
       const video = document.createElement("video");
@@ -119,16 +139,12 @@ const checkResource = (file: File) => {
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
         const videoFile = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          if (!store.$state.oss) {
-            /* 上传到阿里云 */
-            const { url } = await ossUpload({
-              file: videoFile,
-              randomName: true,
-              type: libraryForm.value.type
-            });
-            libraryForm.value.cover = url;
-          } else {
-            console.log("上传到本地");
+          const href = await uploadFile({
+            uid: nanoid(),
+            file: videoFile
+          });
+          if (href) {
+            libraryForm.value.cover = href;
           }
         }
       });
@@ -151,7 +167,7 @@ const setUri = async () => {
 
   const result = await checkResource(file.file!);
   if (!result) {
-    Message.warning("素材尺寸不符合要求");
+    Message.warning(t.value["素材尺寸不符合要求"]);
     libraryForm.value.uri = "";
     fileList.value = [];
     return;
@@ -172,23 +188,14 @@ const submit = async () => {
       Message.success(msg);
     } else {
       libraryForm.value.uri = "";
-      console.log(store.$state.oss);
 
-      if (store.$state.oss) {
-        const { url } = await ossUpload({
-          file: file.file,
-          randomName: true,
-          type: libraryForm.value.type
-        });
+      /*  */
+      const url = await uploadFile(file);
+      if (url) {
         libraryForm.value.uri = url;
-
-        libraryForm.value.bytes = file.file?.size || 0;
-      } else {
-        const { type } = libraryForm.value;
-        const url = store.$state.paths[type];
-        await uploadToServer(`${url}`, file.file);
       }
       const { msg } = await createLibrary(libraryForm.value);
+
       Message.success(msg);
       fileList.value = [];
     }
