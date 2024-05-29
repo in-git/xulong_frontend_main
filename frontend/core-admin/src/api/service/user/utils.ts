@@ -6,8 +6,10 @@ import { getUserProfile } from "../user";
 export const setProfile = async () => {
   const store = userStore();
   const userInfo = await getUserProfile();
-  store.$state.userInfo = userInfo.data.user;
+  store.$state.user = userInfo.data.user;
   store.$state.paths = userInfo.data.paths;
+  store.$state.menus = userInfo.data.menus;
+  store.$state.oss = userInfo.data.oss;
   const { lang } = userInfo.data.user;
   setLang(lang);
 };

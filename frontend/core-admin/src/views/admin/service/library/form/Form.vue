@@ -46,9 +46,10 @@
 
 <script setup lang="ts">
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
-import { ossUpload } from "@/api/service/utils";
+import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
+import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";
 import { translateOptions } from "@/utils/form";
 import { FileItem, Message } from "@arco-design/web-vue";
@@ -60,6 +61,7 @@ import { sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
 const t = translate("素材库");
+const store = userStore();
 
 const loading = ref(false);
 const fileList = ref<FileItem[]>([]);
@@ -90,10 +92,9 @@ const checkResource = (file: File) => {
       const image = new Image();
       image.src = URL.createObjectURL(file);
 
-      // eslint-disable-next-line consistent-return
       image.onload = () => {
         if (image.width === sizeInfo.width && image.height === sizeInfo.height) {
-          return res(true);
+          res(true);
         }
         res(false);
       };
@@ -118,12 +119,17 @@ const checkResource = (file: File) => {
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
         const videoFile = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          const { url } = await ossUpload({
-            file: videoFile,
-            randomName: true,
-            type: libraryForm.value.type
-          });
-          libraryForm.value.cover = url;
+          if (!store.$state.oss) {
+            /* 上传到阿里云 */
+            const { url } = await ossUpload({
+              file: videoFile,
+              randomName: true,
+              type: libraryForm.value.type
+            });
+            libraryForm.value.cover = url;
+          } else {
+            console.log("上传到本地");
+          }
         }
       });
       // eslint-disable-next-line consistent-return
@@ -142,6 +148,7 @@ const checkResource = (file: File) => {
 const setUri = async () => {
   const file = fileList.value[0];
   libraryForm.value.cover = "";
+
   const result = await checkResource(file.file!);
   if (!result) {
     Message.warning("素材尺寸不符合要求");
@@ -158,30 +165,40 @@ const setUri = async () => {
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
-  if (libraryForm.value.resId) {
-    const { msg } = await updateLibrary(libraryForm.value);
-    Message.success(msg);
-  } else {
-    libraryForm.value.uri = "";
+  try {
     if (!file.file) return;
+    if (libraryForm.value.resId) {
+      const { msg } = await updateLibrary(libraryForm.value);
+      Message.success(msg);
+    } else {
+      libraryForm.value.uri = "";
+      console.log(store.$state.oss);
 
-    const { url } = await ossUpload({
-      file: file.file,
-      randomName: true,
-      type: libraryForm.value.type
-    });
-    libraryForm.value.uri = url;
+      if (store.$state.oss) {
+        const { url } = await ossUpload({
+          file: file.file,
+          randomName: true,
+          type: libraryForm.value.type
+        });
+        libraryForm.value.uri = url;
 
-    libraryForm.value.bytes = file.file?.size || 0;
-
-    const { msg } = await createLibrary(libraryForm.value);
-    Message.success(msg);
-    fileList.value = [];
+        libraryForm.value.bytes = file.file?.size || 0;
+      } else {
+        const { type } = libraryForm.value;
+        const url = store.$state.paths[type];
+        await uploadToServer(`${url}`, file.file);
+      }
+      const { msg } = await createLibrary(libraryForm.value);
+      Message.success(msg);
+      fileList.value = [];
+    }
+    await listLibrary();
+    resetLibraryForm();
+    showLibraryForm.value = !showLibraryForm.value;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
   }
-  await listLibrary();
-  resetLibraryForm();
-  showLibraryForm.value = !showLibraryForm.value;
-  loading.value = false;
 };
 </script>
 

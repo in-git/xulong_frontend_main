@@ -8,7 +8,7 @@
     >
       <a-grid-item v-for="(item, key) in libraryTable.data" :key="key">
         <a-card :loading="libraryTable.loading">
-          <template v-if="store.$state?.userInfo === item.deptId" #actions>
+          <template v-if="store.$state.user.deptId === item.deptId" #actions>
             <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
             <InDelete @ok="delLibrary(item.resId)">
               <IconDelete />

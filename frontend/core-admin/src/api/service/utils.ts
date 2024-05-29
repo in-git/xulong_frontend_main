@@ -87,6 +87,21 @@ export function updateFile(
   });
 }
 
+/**
+ * @description: 上传到服务器
+ * @param {string} url
+ * @param {File} file
+ */
+export const uploadToServer = (url: string, file: File) => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  return Axios.post(`http://${url}`, formData, {
+    headers: {
+      Authorization: getToken()
+    }
+  });
+};
 // 批量绑定模板接口
 export async function fileTemplate(url: string, params?: any) {
   const res: any = await Axios.get(BASE_URL + url, {
