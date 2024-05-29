@@ -26,6 +26,7 @@ import com.vanvov.modules.store.mapper.EptStoreMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.stereotype.Service;
 
@@ -185,10 +186,13 @@ public class EptResourceLibraryServiceImpl extends ServiceImpl<EptResourceLibrar
             time = time.minusMinutes(num <= 0 ? 5 : num);
 
             LambdaQueryWrapper<EptResourceLibrary> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName).isNull(EptResourceLibrary::getReason).eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);
+            wrapper.select(EptResourceLibrary::getResId, EptResourceLibrary::getName, EptResourceLibrary::getReason)/*.isNull(EptResourceLibrary::getReason)*/.eq(EptResourceLibrary::getStatus, "1").lt(EptResourceLibrary::getCreateTime, time);
 
             List<EptResourceLibrary> libraries = baseMapper.selectList(wrapper);
             if (libraries == null || libraries.isEmpty()) return;
+
+            libraries = libraries.stream().filter(t -> StringUtils.isBlank(t.getReason())).collect(Collectors.toList());
+            if (libraries.isEmpty()) return;
 
             List<Long> list = libraries.stream().map(EptResourceLibrary::getResId).collect(Collectors.toList());
 
