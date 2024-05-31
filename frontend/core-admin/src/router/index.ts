@@ -135,6 +135,16 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/price-change-record",
     name: "price-change-record",
     component: () => import("@/views/admin/service/price-change-record/index.vue")
+  },
+  {
+    path: "/theme",
+    name: "theme",
+    component: () => import("@/views/admin/service/theme/index.vue")
+  },
+  {
+    path: "/theme-component",
+    name: "theme-component",
+    component: () => import("@/views/admin/service/theme-component/index.vue")
   }
 ];
 

@@ -8,7 +8,12 @@
       @tab-click="changeRouter"
       @delete="handleDelete"
     >
-      <a-tab-pane v-for="item of routerList" :key="item.key" closable :title="tc[item.title]">
+      <a-tab-pane
+        v-for="item of routerList"
+        :key="item.key"
+        closable
+        :title="tc[item.title] || item.title"
+      >
       </a-tab-pane>
     </a-tabs>
   </div>

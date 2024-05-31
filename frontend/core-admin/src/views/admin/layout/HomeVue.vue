@@ -17,7 +17,7 @@
           <a-breadcrumb>
             <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
             <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-              {{ tc[item.meta?.title] }}
+              {{ tc[item.meta?.title] || item.meta?.title }}
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
