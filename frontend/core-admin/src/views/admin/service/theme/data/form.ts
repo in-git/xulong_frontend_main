@@ -11,3 +11,4 @@ export const sizeResetForm = () => {
     ...formObj
   };
 };
+export const showBoard = ref(false);

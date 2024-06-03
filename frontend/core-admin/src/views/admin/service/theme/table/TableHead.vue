@@ -12,7 +12,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="Value 1">
+            <a-form-item label="主题名称">
               <a-input v-model="query.value" allow-clear @clear="search" @keydown.enter="search" />
             </a-form-item>
           </a-col>

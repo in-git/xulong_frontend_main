@@ -1,8 +1,12 @@
+import { listTheme } from "@/api/service/theme/theme";
 import { showForm, sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
+  const data = await listTheme(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
   table.value.loading = false;
 };
 

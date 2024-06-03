@@ -1,7 +1,6 @@
 import translate from "@/hook/useTranslate";
 import { IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Message, TableColumnData } from "@arco-design/web-vue";
-import { useCloned } from "@vueuse/core";
 
 export const generateColumns = (columns: Array<any>) => {
   return columns.map((item) => {
@@ -88,13 +87,13 @@ type OptionParams = {
 };
 /* 获取label,且翻译options */
 export const getOptionLabel = (config: OptionParams) => {
-  const opts = translateOptions(useCloned(config.options).cloned.value, config.moduleName);
-  const result = opts.find((e) => {
+  const t = translate(config.moduleName);
+  const result = config.options.find((e) => {
     if (e.value === config.value) {
       return e;
     }
     return undefined;
   });
 
-  return result ? result.label : "";
+  return result ? t.value[result.label] : "";
 };
