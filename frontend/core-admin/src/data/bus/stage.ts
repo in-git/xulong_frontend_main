@@ -33,7 +33,8 @@ export const stageObject: IStage = {
   version: "甲",
   split: "0",
   subs: [],
-  components: []
+  components: [],
+  lcd: false
 };
 
 export const stageConfig = ref<IStage>({

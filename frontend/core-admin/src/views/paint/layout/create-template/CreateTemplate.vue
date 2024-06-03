@@ -1,64 +1,74 @@
 <template>
   <div v-show="show" class="wrap flex flex-s">
     <div class="inner flex flex-col justify-between">
-      <div class="input">
-        <input
-          ref="input"
-          v-model="stageConfig.name"
-          type="text"
-          :placeholder="t['请输入模板名称']"
-        />
-      </div>
+      <a-card :body-style="{ padding: '12px' }">
+        <div class="flex justify-between align-center">
+          <div class="flex justify-between align-center gc-12">
+            <div class="text-nowrap">模板名称</div>
+            <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
+          </div>
+          <div>
+            <a-button type="primary" @click="confirm">{{ t["确定"] }}</a-button>
+          </div>
+        </div>
+      </a-card>
+
       <div class="flex-1 flex gc-8">
         <div class="sidebar">
-          <div class="mb-12">{{ t["价签颜色"] }}</div>
-          <ul class="flex gr-8 flex-col device-color">
-            <li
-              v-for="(item, key) in deviceColorList"
-              :key="key"
-              :class="{ active: item.value === stageConfig.deviceColor }"
-              @click="selectColor(item.value)"
-            >
-              {{ item.label }}
-            </li>
-          </ul>
+          <a-card :title="t['价签颜色']" :bordered="false">
+            <a-list :bordered="false">
+              <a-list-item
+                v-for="(item, key) in deviceColorList"
+                :key="key"
+                :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
+                @click="selectColor(item.value)"
+              >
+                {{ item.label }}
+              </a-list-item>
+            </a-list>
+          </a-card>
+
           <a-divider></a-divider>
-          <div class="mb-12">{{ t["分屏"] }}</div>
-          <ul class="flex w-100 flex-wrap direction">
-            <li
-              v-for="item in directions"
-              :key="item.direction"
-              class="p-8 w-45"
-              :class="{ active: item.direction === stageConfig.split }"
-              @click="selectDirection(item)"
-            >
-              <img :src="item.image" width="64" />
-            </li>
-          </ul>
+          <a-card :bordered="false" :title="t['分屏']">
+            <div class="flex p-12 g-8">
+              <a-card
+                v-for="item in directions"
+                :key="item.direction"
+                :class="{ 'selected-screen': item.direction === stageConfig.split }"
+                @click="selectDirection(item)"
+              >
+                <img :src="item.image" height="46" />
+              </a-card>
+            </div>
+          </a-card>
+          <a-divider></a-divider>
+          <a-card :body-style="{ padding: '12px' }">
+            <div class="flex justify-between align-center">
+              <div>LCD模板</div>
+              <a-switch v-model="currentStage.lcd"></a-switch>
+            </div>
+          </a-card>
         </div>
         <div class="device-size flex-1">
-          <div class="mb-12">{{ t["价签尺寸"] }} 【{{ resolutionList.length }}】</div>
-          <ul class="flex">
-            <li
-              v-for="(item, key) in resolutionList"
-              :key="key"
-              :class="{
-                active: stageConfig.resolutionId === item.resolutionId
-              }"
-              class="flex flex-s flex-col relative"
-              @click="selectResolution(item.resolutionId)"
-            >
-              <div class="shape" :style="shapeStyle(item)"></div>
-              <div class="absolute b-0 l-0 px-12">
-                {{ item.description }}
-              </div>
-            </li>
-          </ul>
+          <a-card :title="t['价签尺寸']" :bordered="false" :body-style="{ padding: '12px' }">
+            <ul class="flex">
+              <li
+                v-for="(item, key) in resolutionList"
+                :key="key"
+                :class="{
+                  active: stageConfig.resolutionId === item.resolutionId
+                }"
+                class="flex flex-s flex-col relative"
+                @click="selectResolution(item.resolutionId)"
+              >
+                <div class="shape" :style="shapeStyle(item)"></div>
+                <div class="absolute b-0 l-0 px-12">
+                  {{ item.description }}
+                </div>
+              </li>
+            </ul>
+          </a-card>
         </div>
-      </div>
-
-      <div class="text-center">
-        <div class="confirm" @click="confirm">{{ t["确定"] }}</div>
       </div>
     </div>
   </div>
@@ -77,7 +87,7 @@ import {
 import { deviceColorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
-import { CSSProperties, onMounted, ref, watch } from "vue";
+import { CSSProperties, watch } from "vue";
 import { IDirection, directions, splitScreen } from "./create-template";
 
 const t = translate("模板模块");
@@ -89,7 +99,6 @@ watch(stageConfig.value, () => {
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;
 };
-const input = ref();
 const props = defineProps<{
   show: boolean;
 }>();
@@ -107,12 +116,6 @@ const shapeStyle = (item: IResolution): CSSProperties => {
     width: `${40}px`
   };
 };
-onMounted(() => {
-  const inputEl = input.value as HTMLInputElement;
-  inputEl.onfocus = () => {
-    inputEl.select();
-  };
-});
 const selectColor = (color: any) => {
   stageConfig.value.deviceColor = color;
 };
@@ -140,4 +143,7 @@ const confirm = () => {
 
 <style lang="scss" scoped>
 @import "./style.scss";
+:deep(.arco-card-body) {
+  padding: 0;
+}
 </style>

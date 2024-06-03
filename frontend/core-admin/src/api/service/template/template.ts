@@ -50,6 +50,7 @@ export function saveTpl(
   data: {
     stage: IStage;
     templateList: Array<IShapeProps>;
+    lcd: boolean;
   },
   immediately = false
 ) {

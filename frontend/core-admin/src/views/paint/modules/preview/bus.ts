@@ -8,7 +8,8 @@ export const previewImageSrc = ref();
 export const send = async () => {
   const params = {
     stage: stageConfig.value,
-    templateList: []
+    templateList: [],
+    lcd: false
   };
   const result = await saveTpl(params, true);
   if (result.code === 200) {
@@ -20,7 +21,8 @@ export const send = async () => {
 export const saveTemplate = async () => {
   const params = {
     stage: stageConfig.value,
-    templateList: []
+    templateList: [],
+    lcd: false
   };
   let flag = false;
   if (stageConfig.value.templateId) {

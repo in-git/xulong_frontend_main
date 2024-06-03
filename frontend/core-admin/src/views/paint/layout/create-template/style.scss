@@ -9,40 +9,14 @@
 	.inner {
 		width: 800px;
 		height: 600px;
-		gap: 20px;
+		gap: 8px;
 		padding: 20px;
 		background-color: #f5f2f3;
 	}
-	.input {
-		text-align: center;
-		input {
-			background-color: white;
-			border-radius: 24px;
-			width: 400px;
-			height: 42px;
-			text-align: center;
-			border: 2px solid transparent;
-			&:hover {
-				border: 2px solid #000;
-			}
-		}
-	}
 
-	%device {
+	.device-size {
 		background-color: white;
 		border-radius: 8px;
-		padding: 20px;
-	}
-	ul.device-color {
-		width: 200px;
-		@extend %device;
-		li {
-			background-color: #f5f2f3;
-			line-height: 32px;
-		}
-	}
-	.device-size {
-		@extend %device;
 		ul {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(96px, 0.25fr));
@@ -53,34 +27,21 @@
 			overflow: hidden;
 			height: 96px;
 			border: 1px solid #eee;
+			text-align: center;
+			color: #666;
+			cursor: pointer;
+			border-radius: 4px;
 		}
-	}
-	div.confirm {
-		background-color: var(--primary);
-		display: inline-block;
-		width: 200px;
-		text-align: center;
-		color: white;
-		border-radius: 16px;
-		line-height: 32px;
-		cursor: pointer;
 	}
 	li.active {
 		background: #f5f2f3;
 		color: black;
 		border: 1px solid var(--primary);
-
-		text-shadow: 0 0 2px white;
 		.shape {
 			background-color: white;
 		}
 	}
 	li {
-		text-align: center;
-		color: #666;
-		cursor: pointer;
-		outline: 1px solid transparent;
-		border-radius: 4px;
 		&:hover {
 			$color: var(--primary);
 			outline: 1px solid $color;
@@ -98,4 +59,11 @@
 		background-color: #eee;
 		padding: 8px;
 	}
+}
+.list-item-active {
+	color: #f5f2f3;
+	background-color: var(--primary);
+}
+.selected-screen {
+	border: 1px solid var(--primary);
 }

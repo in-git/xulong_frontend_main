@@ -86,4 +86,6 @@ export interface IStage {
   components: IShapeProps[];
   /* 别名 */
   alias?: "a" | "b";
+  /* 是否为LCD */
+  lcd: boolean;
 }
