@@ -88,9 +88,7 @@
         <a-form-item field="grade" :label="t['等级']">
           <a-input v-model="form.grade" allow-clear show-word-limit />
         </a-form-item>
-        <a-form-item field="sku" label="SKU">
-          <a-input v-model="form.sku" allow-clear show-word-limit />
-        </a-form-item>
+
         <a-form-item field="mode" :label="t['模式']">
           <a-input v-model="form.mode" allow-clear show-word-limit />
         </a-form-item>

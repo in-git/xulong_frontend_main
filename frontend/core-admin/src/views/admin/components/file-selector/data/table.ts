@@ -10,7 +10,8 @@ export const libraryTable = ref<TableConfig<Library>>({
   loading: false,
   rowKey: ""
 });
-export const libraryQuery = ref<IQueryParams>({
+
+const query: IQueryParams = {
   pageNum: 1,
   pageSize: 20,
   total: 0,
@@ -20,5 +21,13 @@ export const libraryQuery = ref<IQueryParams>({
   type: "",
   orderByColumn: "res_id",
   isAsc: "desc"
+};
+export const libraryQuery = ref<IQueryParams>({
+  ...query
 });
 export const librarySizeData = ref<SelectOption[]>([]);
+export const resetQuery = () => {
+  libraryQuery.value = {
+    ...query
+  };
+};

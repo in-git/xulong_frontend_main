@@ -15,12 +15,11 @@
       </div>
       <a-divider />
       <a-table
-        v-model:selectedKeys="selectedKeys"
+        v-model:selected-keys="selectedGoods"
         :data="goodsData"
         :columns="watchColumn"
         row-key="goodsId"
         size="mini"
-        v-bind="tableConfig"
         :scroll="{
           x: 320
         }"
@@ -44,6 +43,7 @@
       <template #extra>
         <a-input-search
           v-model="query.keyword"
+          allow-clear
           :placeholder="`${t['商品名称']},${t['条形码']}`"
           @keydown.enter="search"
           @search="search"
@@ -57,14 +57,13 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { preview } from "@/api/service/priceTag/priceTag";
-import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { TableColumnData } from "@arco-design/web-vue";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { form } from "../priceTag/form";
-import { goodsList, selectedKeys, showDispatch } from "./form";
+import { goodsList, selectedGoods, showDispatch } from "./form";
 
 const router = useRouter();
 
@@ -100,14 +99,11 @@ const columns: Array<TableColumnData> = [
   }
 ];
 
-const { tableConfig } = useTableConfig(columns);
-
 const watchColumn = useTranslateTable("商品信息", columns);
 const goodsData = ref<Array<Goods>>([]);
 
 const selectGoods = async (item: Goods) => {
-  selectedKeys.value = [];
-
+  selectedGoods.value = [];
   if (goodsList.value.length === 0 || !goodsList.value) {
     goodsList.value = [
       {
@@ -123,7 +119,7 @@ const selectGoods = async (item: Goods) => {
     return e;
   });
   form.value.goodsList = goodsList.value;
-  selectedKeys.value.push(item.goodsId);
+  selectedGoods.value.push(item.goodsId);
   const { data } = await preview({
     goodsList: goodsList.value,
     templateId: form.value.templateId,

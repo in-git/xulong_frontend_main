@@ -20,13 +20,13 @@ import { boundMedia, previewMedia } from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch } from "vue";
-import { form } from "../../data/form";
+import { dispatchModal, form } from "../../data/form";
 import { currentTemplate, previewImage, productId } from "../data/data";
 
 const t = translate("LCD设备");
-const bound = () => {
+const bound = async () => {
   if (!currentTemplate.value) return;
-  resp(boundMedia, {
+  await resp(boundMedia, {
     templateId: currentTemplate.value,
     mediaId: form.value.mediaId,
     goodsList: [
@@ -36,6 +36,7 @@ const bound = () => {
       }
     ]
   });
+  dispatchModal.value = false;
 };
 const preview = async () => {
   if (!currentTemplate.value) return;

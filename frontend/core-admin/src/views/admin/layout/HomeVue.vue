@@ -13,15 +13,15 @@
         <SidebarVue />
       </a-layout-sider>
       <a-layout-content class="drawer relative">
-        <div class="pb-12">
+        <div>
           <a-breadcrumb>
             <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
             <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-              {{ tc[item.meta.title] }}
+              {{ tc[item.meta?.title] || item.meta?.title }}
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
-
+        <NavBar class="py-12" />
         <router-view></router-view>
       </a-layout-content>
     </a-layout>
@@ -35,6 +35,7 @@ import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { systemStore } from "@/store/modules/system/system";
 import { onMounted } from "vue";
+import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
 import { pageForm } from "./head/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
@@ -74,6 +75,7 @@ onMounted(async () => {
 .main-layout {
   height: 100vh;
   overflow-y: hidden;
+  z-index: 100;
   .layout-header {
     position: sticky;
     top: 0;

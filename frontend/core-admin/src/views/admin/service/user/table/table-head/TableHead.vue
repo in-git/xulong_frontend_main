@@ -13,12 +13,12 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item field="userName" :label="t['账号']">
-              <a-input v-model="userQuery.userName" allow-clear @keydown.enter="fetchListUser" />
+              <a-input v-model="userQuery.userName" allow-clear @keydown.enter="search" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="fetchListUser"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -32,7 +32,7 @@
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="fetchListUser">{{ tc["刷新"] }}</a-button>
+          <a-button @click="search">{{ tc["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -46,6 +46,11 @@ import { userQuery } from "../../data/table";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");
+
+const search = () => {
+  userQuery.value.pageNum = 1;
+  fetchListUser();
+};
 </script>
 
 <style lang="scss" scoped>

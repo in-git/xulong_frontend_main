@@ -15,15 +15,6 @@
       }"
       @page-change="pageChange"
     >
-      <template #status="{ record }">
-        {{
-          getOptionLabel({
-            options: triggerOptions,
-            value: record.status,
-            moduleName: "公共模块"
-          })
-        }}
-      </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="edit(record.sizeId)">
@@ -47,8 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { triggerOptions } from "@/data/system/options";
-import { formatColumns, getOptionLabel } from "@/utils/form";
+import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

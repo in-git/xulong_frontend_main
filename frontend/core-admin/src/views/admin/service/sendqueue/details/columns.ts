@@ -23,10 +23,6 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "doneTime"
   },
   {
-    title: "下发类型",
-    dataIndex: "triggerType"
-  },
-  {
     title: "状态",
     dataIndex: "status",
     slotName: "status",

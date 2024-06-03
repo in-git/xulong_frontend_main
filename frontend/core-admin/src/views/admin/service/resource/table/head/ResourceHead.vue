@@ -15,9 +15,13 @@
                 v-model="goodsQuery.goodsName"
                 class="w-100"
                 allow-clear
-                :placeholder="t['请输入商品名称']"
                 @change="loadGoods"
               />
+            </a-form-item>
+          </a-col>
+          <a-col :span="6">
+            <a-form-item field="value1" :label="t['条形码']">
+              <a-input v-model="goodsQuery.barCode" class="w-100" allow-clear @change="loadGoods" />
             </a-form-item>
           </a-col>
 
@@ -26,10 +30,10 @@
               <a-button type="primary" @click="loadGoods"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
-          <a-col :span="12">
+          <a-col :span="6">
             <div class="flex justify-right gc-4">
-              <a-button @click="match"> 自动匹配 </a-button>
-              <a-button @click="asyncProduct">同步门店商品素材</a-button>
+              <a-button @click="match"> {{ t["自动匹配"] }} </a-button>
+              <a-button @click="asyncProduct">{{ t["同步门店商品素材"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -47,7 +51,7 @@
         </a-row>
       </div>
     </div>
-    <a-modal v-model:visible="visible" :footer="false" title="同步门店商品素材">
+    <a-modal v-model:visible="visible" :footer="false" :title="t['同步门店商品素材']">
       <AsyncStore @close="visible = false" />
     </a-modal>
   </div>

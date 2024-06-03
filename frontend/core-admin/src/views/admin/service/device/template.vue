@@ -40,7 +40,7 @@
               <a-image
                 :src="item.imgSrc"
                 width="100%"
-                height="100px"
+                height="80px"
                 :preview="false"
                 :description="item.templateName"
               >
@@ -70,7 +70,7 @@ const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
 const loading = ref(true);
 const query = ref<Required<IQueryParams>>({
-  pageSize: 20,
+  pageSize: 10,
   templateId: "",
   pageNum: 1,
   total: 0,
@@ -143,5 +143,8 @@ watch(showDispatch, () => {
   ::v-deep(.arco-image) {
     filter: opacity(1) !important;
   }
+}
+:deep(.arco-card-body) {
+  height: 100%;
 }
 </style>

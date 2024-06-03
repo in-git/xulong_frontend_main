@@ -3,14 +3,7 @@
     <a-space fill direction="vertical" class="mt-8">
       <!-- 编辑区域 -->
       <div>
-        <textarea
-          v-model="currentShape.text"
-          v-noPaste
-          v-focus
-          placeholder="在这里输入文字"
-          class="textarea"
-        >
-        </textarea>
+        <textarea v-model="currentShape.text" v-noPaste v-focus class="textarea"> </textarea>
         <div v-if="currentShape.type === 'd-text'" class="text-12">
           <a-typography-text type="warning">
             <IconInfoCircle /> {{ t["谨慎修改"] }}
@@ -79,7 +72,7 @@
       <!--  -->
       <a-row>
         <a-col :span="8">
-          <div class="text-12 text-999">格式</div>
+          <div class="text-12 text-999">{{ t["换行"] }}</div>
         </a-col>
         <a-col :span="16">
           <a-radio-group v-model="currentShape.wrap" :options="wrapOptions"></a-radio-group

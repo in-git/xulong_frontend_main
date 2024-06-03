@@ -1,5 +1,5 @@
 import { showForm, sizeResetForm } from "./form";
-import { keys, table } from "./table";
+import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -18,4 +18,9 @@ export const del = async (id?: string) => {
   const targetId = [id] || keys.value;
   await list();
   keys.value = [];
+};
+
+export const search = () => {
+  query.value.pageNum = 1;
+  list();
 };

@@ -21,7 +21,7 @@
           </div>
         </div>
         <div>
-          <a-button @click="allocate">分配</a-button>
+          <a-button @click="allocate">{{ t["分配"] }}</a-button>
           <span v-auth>
             <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
           </span>
@@ -40,7 +40,7 @@
     >
       <StationForm />
     </a-modal>
-    <a-modal v-model:visible="showAllocatedModal" title="转移入库">
+    <a-modal v-model:visible="showAllocatedModal" :title="t['入库']">
       <StorageTranslate v-bind="translateProps" />
     </a-modal>
   </div>

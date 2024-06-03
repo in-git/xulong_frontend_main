@@ -44,7 +44,14 @@
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
 
-        <div class="flex gc-4">
+        <div class="flex gc-4 flex-wrap">
+          <a-button :disabled="keys.length === 0" @click="showGroupModal = true">
+            {{ t["分组"] }}
+          </a-button>
+          <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
+            {{ t["升级"] }}
+          </a-button>
+          <BatchUpgrade v-bind="updateConfig" />
           <a-button @click="relations">
             {{ t["绑定关系"] }}
             <template #icon>
@@ -72,11 +79,20 @@
 import { lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
 import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
+import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
 import { create, list } from "../data/curd";
-import { query } from "../data/table";
+import { showGroupModal, upgradeModal } from "../data/form";
+import { keys, query } from "../data/table";
 
+const updateConfig = {
+  uploadType: "0",
+  downloadType: "",
+  downloadLink: `/media/device/xlsx`,
+  uploadLink: `/media/device/xlsx`,
+  uploadText: "批量绑定LCD"
+};
 const manifest = () => {
   lcdManifest();
 };

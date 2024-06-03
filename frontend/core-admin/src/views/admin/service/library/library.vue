@@ -6,7 +6,7 @@
       v-model:visible="showLibraryForm"
       title="Create"
       width="400px"
-      popup-container=".drawer"
+      popup-container=".main-layout"
       :footer="false"
     >
       <FormVue></FormVue>

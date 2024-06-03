@@ -8,7 +8,7 @@
         :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >
-        {{ item.alias }}{{ stageConfig.subs.length }}
+        {{ item.alias }}
         <div class="dropdown">
           <a-dropdown>
             <div>

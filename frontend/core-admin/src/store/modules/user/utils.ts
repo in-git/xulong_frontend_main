@@ -3,21 +3,12 @@ import { storeToRefs } from "pinia";
 import { userStore } from "./user";
 
 /**
- * 注释: 存储用户信息
- *
- * */
-export const setUserInfo = (userInfo: any) => {
-  const store = storeToRefs(userStore());
-  store.userInfo.value = userInfo;
-};
-
-/**
  * 注释: 获取用户信息
  *
  * */
 export const getUserInfo = (): IUser => {
   const store = storeToRefs(userStore());
-  return store.userInfo.value;
+  return store.user.value;
 };
 /**
  * 注释: 清空token
@@ -34,7 +25,6 @@ export const clearToken = () => {
 export const deleteUserInfo = () => {
   const store = userStore();
   store.$state.token = "";
-  store.$state.userInfo = null;
 };
 
 /**

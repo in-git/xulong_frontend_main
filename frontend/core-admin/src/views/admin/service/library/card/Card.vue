@@ -8,7 +8,7 @@
     >
       <a-grid-item v-for="(item, key) in libraryTable.data" :key="key">
         <a-card :loading="libraryTable.loading">
-          <template v-if="deptId === item.deptId" #actions>
+          <template v-if="store.$state.user.deptId === item.deptId" #actions>
             <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
             <InDelete @ok="delLibrary(item.resId)">
               <IconDelete />
@@ -70,7 +70,6 @@ import { libraryTable } from "../data/table";
 
 const t = translate("素材库");
 const store = userStore();
-const { deptId } = store.$state.userInfo;
 onMounted(async () => {
   await listLibrary();
   await listLibrarySize();

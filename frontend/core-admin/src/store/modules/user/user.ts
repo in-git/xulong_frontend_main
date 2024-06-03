@@ -1,17 +1,42 @@
+import { IUser } from "@/api/service/user/types";
 import { defineStore } from "pinia";
 
-interface User {
-  userInfo: any;
-  token: string;
-  paths: Array<{ [key: string]: any }>;
+interface Menu {
+  id: string;
+  label: string;
+  children: Menu[];
 }
+interface Paths {
+  [key: string]: string;
+}
+interface UserStore {
+  paths: Paths[];
+  menus: Menu[];
+  user: IUser;
+  roleGroup: string;
+  oss: boolean;
+  token: string;
+}
+
 export const userStore = defineStore("user", {
-  state: (): User => {
+  state: (): UserStore => {
     return {
-      userInfo: undefined,
+      user: {
+        platform: "",
+        userName: "",
+        nickName: "",
+        telephone: "",
+        roles: [],
+        roleIds: [],
+        deptId: "",
+        storeNo: ""
+      },
       /* 用户的token */
       token: "",
-      paths: []
+      paths: [],
+      oss: false,
+      menus: [],
+      roleGroup: ""
     };
   },
   persist: true

@@ -93,3 +93,39 @@ export const lcdManifest = () => {
 export const lcdRelations = () => {
   return fileTemplate("/media/device/relations?scope=0");
 };
+
+type Firmware = {
+  resolutionId: string;
+  version: string;
+};
+type VersionType = {
+  tags: string[];
+  firmware: Firmware;
+};
+export const firmwareUpgrade = (data: VersionType) => {
+  return http.request({
+    url: `/firmware/firmware/rgb/upgrade`,
+    method: "post",
+    data
+  });
+};
+
+interface LabelGroup {
+  label: string;
+  mediaIds: string[];
+}
+
+export const labelGroup = (data: LabelGroup) => {
+  return http.request({
+    url: `media/device/label`,
+    method: "post",
+    data
+  });
+};
+
+export const labelOptions = () => {
+  return http.request({
+    url: `media/device/label/options`,
+    method: "get"
+  });
+};

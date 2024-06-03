@@ -22,3 +22,8 @@ export const del = async (id?: string) => {
   await list();
   keys.value = [];
 };
+
+export const search = () => {
+  query.value.pageNum = 1;
+  list();
+};

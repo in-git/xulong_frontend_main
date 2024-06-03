@@ -1,5 +1,9 @@
 <template>
-  <a-menu v-model:open-keys="openKeys" @menu-item-click="onClickMenuItem">
+  <a-menu
+    v-model:open-keys="openKeys"
+    v-model:selected-keys="selectedMenus"
+    @menu-item-click="onClickMenuItem"
+  >
     <template v-for="item in menuList">
       <template v-if="!item.meta">
         <div v-show="!item.hidden" :key="item.id">
@@ -17,7 +21,7 @@
       <a-sub-menu
         v-else-if="!item.hidden"
         :key="item.id"
-        :title="t[item.meta.title] || item.meta.title"
+        :title="t[item.meta?.title] || item.meta.title"
       >
         <template #icon>
           <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
@@ -30,7 +34,7 @@
         </a-menu-item>
       </a-sub-menu>
     </template>
-    <a-menu-item v-if="userInfo.$state.userInfo?.platform === 'YI_JIE_TONG'">
+    <a-menu-item v-if="userInfo.$state.user.platform === 'YI_JIE_TONG'">
       <template #icon>
         <icon-link />
       </template>
@@ -46,10 +50,13 @@ import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import { onMounted, ref } from "vue";
+import { useCloned } from "@vueuse/core";
+import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { currentRouter, routerList } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
+const selectedMenus = ref<string[]>([]);
 function convertToCamelCase(input: string): string {
   return input
     .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
@@ -74,21 +81,62 @@ onMounted(async () => {
       name: "login"
     });
   }
-  const path = route.path as any;
-  const currentPath = path.replaceAll("/", "");
-  breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
 });
 
+const findInfo = (data: any[], path: string) => {
+  data.forEach((e) => {
+    if (e.path === path) {
+      const isExist = routerList.value.find((v) => {
+        if (v.key === `/${e.path}/`) {
+          return v;
+        }
+        return null;
+      });
+      const item = {
+        key: `/${e.path}/`,
+        title: e.meta?.title
+      };
+
+      if (!isExist) {
+        routerList.value.push(item);
+      }
+
+      currentRouter.value = useCloned(item).cloned.value;
+      return;
+    }
+    if (e.children && e.children.length > 0) {
+      findInfo(e.children, path);
+    }
+  });
+};
+
 const onClickMenuItem = async (item: string) => {
+  router.push({
+    path: `/${item}/`
+  });
   routes.forEach((e) => {
     if (e.name === item) {
       breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
     }
   });
-  router.push({
-    path: `/${item}/`
-  });
+  findInfo(menuList.value, item);
 };
+
+watch(
+  route,
+  () => {
+    const path = route.path as any;
+    const currentPath = path.replaceAll("/", "");
+    selectedMenus.value = [currentPath];
+    breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
+
+    findInfo(menuList.value, currentPath);
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
 </script>
 
 <style scoped lang="scss">

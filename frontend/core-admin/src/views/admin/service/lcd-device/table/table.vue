@@ -1,11 +1,11 @@
 <template>
   <div>
-    <TableHead />
     <a-table
       v-model:selected-keys="keys"
       :row-key="table.rowKey"
       :row-selection="{
-        selectedRowKeys: keys
+        selectedRowKeys: keys,
+        showCheckedAll: true
       }"
       :loading="table.loading"
       :data="table.data"
@@ -48,6 +48,7 @@
         </span>
       </template>
     </a-table>
+    <Group />
   </div>
 </template>
 
@@ -59,7 +60,7 @@ import { onMounted } from "vue";
 import columns from "../data/column";
 import { dispatch, edit, list, unbound } from "../data/curd";
 import { keys, query, table } from "../data/table";
-import TableHead from "./TableHead.vue";
+import Group from "./Group.vue";
 
 const t = translate("LCD设备");
 onMounted(async () => {

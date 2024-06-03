@@ -40,7 +40,7 @@ const t = translate("LCD设备");
 const userInfo = userStore();
 
 const disabled = computed(() => {
-  return !userInfo.$state.userInfo?.admin;
+  return !userInfo.$state.user.admin;
 });
 const loading = ref(false);
 const submit = async () => {

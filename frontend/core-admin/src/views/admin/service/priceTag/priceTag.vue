@@ -23,20 +23,6 @@
             </template>
           </a-popover>
 
-          <a-popover
-            trigger="click"
-            position="bottom"
-            :arrow-style="{ display: 'none' }"
-            content-class="p-8"
-          >
-            <a-button>{{ t["表配置"] }}</a-button>
-            <template #content>
-              <GlobalTableConfig
-                :table-config="getTagTableConfig().tableConfig"
-              ></GlobalTableConfig>
-            </template>
-          </a-popover>
-
           <a-popover trigger="click">
             <a-button>{{ t["列配置"] }}</a-button>
             <template #content>
@@ -48,9 +34,26 @@
               />
             </template>
           </a-popover>
+          <div class="flex text-nowrap align-center">
+            <div>{{ t["店名"] }}</div>
+            <a-select
+              v-model="query.filterId"
+              :options="storeList"
+              allow-clear
+              style="width: 120px"
+              @popup-visible-change="getStoreList"
+              @change="getList"
+            >
+            </a-select>
+          </div>
         </div>
 
-        <div>
+        <div class="flex gc-4">
+          <div v-auth>
+            <BatchUpgrade v-bind="createConfig" />
+          </div>
+
+          <BatchUpgrade v-bind="updateConfig" />
           <a-link @click="showAssignment = true">{{ t["分配"] }}</a-link>
         </div>
       </div>
@@ -203,9 +206,6 @@
             </a-link>
             <a-link @click="getHistory(record)"> {{ t["记录"] }} </a-link>
             <a-link @click="editTag(record)"> <IconEdit /> {{ t["编辑"] }} </a-link>
-            <!-- <InDelete status="danger" @ok="delByIds(record.tagId)">
-              <IconDelete />
-            </InDelete> -->
           </div>
         </template>
         <template #tagColor="{ record }">
@@ -337,6 +337,7 @@ import {
 } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
+import { listStore } from "@/api/service/store/store";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
@@ -346,13 +347,13 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
-import GlobalTableConfig from "@/views/admin/components/GlobalTableConfig.vue";
+import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
-import { goodsList, showDispatch } from "../device/form";
+import { selectedGoods, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
 import { columns } from "./columns";
@@ -378,7 +379,24 @@ const queryObject = {
   mType: [0, 1, 2, 3, 4, 5],
   orderByColumn: "tag_code",
   keyword: "",
-  scope: "3"
+  scope: "3",
+  store: "",
+  filterId: ""
+};
+
+const createConfig = {
+  uploadType: "",
+  downloadType: "0",
+  downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  uploadLink: `/priceTag/priceTag/warehouse/xlsx`,
+  uploadText: "标签批量新增"
+};
+const updateConfig = {
+  uploadType: "",
+  downloadType: "",
+  downloadLink: `/priceTag/priceTag/xlsx`,
+  uploadLink: `/priceTag/priceTag/xlsx`,
+  uploadText: "标签批量绑定"
 };
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -387,7 +405,7 @@ const columnsData = ref<TableColumnData[]>([]);
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
-
+const storeList = ref<any[]>([]);
 const condition = ref({
   show: false,
   startTime: 0,
@@ -538,10 +556,24 @@ const getStations = async () => {
     };
   });
 };
+
+const getStoreList = async () => {
+  if (storeList.value.length === 0) {
+    const data = await listStore({ pageNum: 1, pageSize: 100 });
+    storeList.value = data.rows.map((e) => {
+      return {
+        label: e.storeName,
+        value: e.id
+      };
+    });
+  }
+};
+
 onMounted(async () => {
   await getStations();
   await getResolutions();
   await getList();
+  await getStoreList();
   setColumnsData();
 });
 
@@ -633,7 +665,8 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
  * */
 const send = (item: Tag) => {
   form.value = item;
-  goodsList.value = item.goodsList;
+
+  selectedGoods.value = item.goodsList.map((e) => e.value);
   showDispatch.value = true;
 };
 

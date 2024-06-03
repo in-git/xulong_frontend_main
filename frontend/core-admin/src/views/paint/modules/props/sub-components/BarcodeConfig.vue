@@ -15,12 +15,12 @@
       <a-form-item :label="t['线条颜色']">
         <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
       </a-form-item>
-      <a-form-item label="旋转">
+      <a-form-item :label="t['旋转']">
         <a-switch
           v-model="currentShape.rotate"
           checked-value="90"
-          checked-text="旋转"
-          unchecked-text="正常"
+          :checked-text="t['旋转']"
+          :unchecked-text="t['正常']"
           unchecked-value="0"
           @change="rotate"
         ></a-switch>

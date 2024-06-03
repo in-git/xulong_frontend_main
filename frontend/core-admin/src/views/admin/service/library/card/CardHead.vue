@@ -24,7 +24,7 @@
                 <a-select
                   v-model="libraryQuery.type"
                   allow-clear
-                  :options="typeOptions"
+                  :options="translateOptions(typeOptions, '素材库')"
                   @change="listLibrary"
                 />
               </a-form-item>

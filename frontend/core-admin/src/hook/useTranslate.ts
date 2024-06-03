@@ -1,9 +1,9 @@
-import { setLang } from '@/i18n';
-import { getLanguage } from '@/store/modules/system/system.utils';
-import { TableColumnData } from '@arco-design/web-vue';
-import { ref, computed, watch } from 'vue';
+import { setLang } from "@/i18n";
+import { getLanguage } from "@/store/modules/system/system.utils";
+import { TableColumnData } from "@arco-design/web-vue";
+import { computed, ref, Ref, watch } from "vue";
 
-export default function translate(module: string): any {
+export default function translate(module: string): Ref<any> {
   return computed(() => {
     const lang = getLanguage();
     if (!lang.value.message) {
@@ -11,7 +11,7 @@ export default function translate(module: string): any {
       if (message) {
         setLang(local);
       } else {
-        setLang('zh');
+        setLang("zh");
       }
     }
     return lang.value.message[module];
@@ -28,12 +28,12 @@ export function useTranslateTable(module: string, columns: Array<any>) {
         return {
           ellipsis: true,
           tooltip: true,
-          align: 'center',
+          align: "center",
           // width:100,
           ...item,
           dataIndex: item.dataIndex,
           slotName: item.dataIndex,
-          title,
+          title
         };
       });
     },

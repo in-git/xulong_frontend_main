@@ -6,9 +6,10 @@ import {
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { resp } from "@/utils/form";
 import { dispatchModal, form, showForm, sizeResetForm } from "./form";
-import { keys, librarySizeOptions, query, table } from "./table";
+import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -53,7 +54,18 @@ export const dispatch = (record: Media) => {
   form.value = record;
   dispatchModal.value = true;
 };
+
 export const unbound = async (id: string) => {
   await resp(unboundMedia, id);
   list();
+};
+
+export const getResolution = async () => {
+  const res = await listResolution();
+  resolutionList.value = res.rows.map((item: IResolution) => {
+    return {
+      value: item.resolutionId,
+      label: item.description
+    };
+  });
 };

@@ -122,6 +122,11 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("@/views/admin/service/library-size/library-size.vue")
   },
   {
+    path: "/publicize",
+    name: "publicize",
+    component: () => import("@/views/admin/service/publicize/publicize.vue")
+  },
+  {
     path: "/upgrade",
     name: "upgrade",
     component: () => import("@/views/admin/service/upgrade/upgrade.vue")
@@ -130,6 +135,16 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/price-change-record",
     name: "price-change-record",
     component: () => import("@/views/admin/service/price-change-record/index.vue")
+  },
+  {
+    path: "/theme",
+    name: "theme",
+    component: () => import("@/views/admin/service/theme/index.vue")
+  },
+  {
+    path: "/theme-component",
+    name: "theme-component",
+    component: () => import("@/views/admin/service/theme-component/index.vue")
   }
 ];
 

@@ -53,7 +53,6 @@ onMounted(() => {
     form.value.userId = data.user.userId;
     form.value.avatar = data.user.avatar;
   });
-  console.log("加载");
 });
 
 const submit = async () => {

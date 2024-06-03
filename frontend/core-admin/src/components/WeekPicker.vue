@@ -1,5 +1,5 @@
 <template>
-  <div class="weekpick gc-4 w-100">
+  <div class="week-picker gc-4 w-100">
     <div
       v-for="item in weeks"
       :key="item.value"
@@ -7,7 +7,7 @@
       :class="{ active: selectedKeys.has(item.value) }"
       @click="selectItem(item.value)"
     >
-      {{ item.lable }}
+      {{ item.label }}
     </div>
   </div>
 </template>
@@ -46,43 +46,43 @@ const selectItem = (week: number) => {
 };
 const weeks = ref([
   {
-    lable: t.value["一"],
+    label: t.value["一"],
     value: 2
   },
   {
-    lable: t.value["二"],
+    label: t.value["二"],
     value: 3
   },
   {
-    lable: t.value["三"],
+    label: t.value["三"],
     value: 4
   },
   {
-    lable: t.value["四"],
+    label: t.value["四"],
     value: 5
   },
   {
-    lable: t.value["五"],
+    label: t.value["五"],
     value: 6
   },
   {
-    lable: t.value["六"],
+    label: t.value["六"],
     value: 7
   },
   {
-    lable: t.value["日"],
+    label: t.value["日"],
     value: 1
   }
 ]);
 </script>
 
 <style lang="scss" scoped>
-.weekpick {
+.week-picker {
   display: flex;
   width: 100%;
   .week {
-    width: 50px;
-    height: 50px;
+    width: 36px;
+    height: 36px;
     border: 1px solid #aaa;
     border-radius: 4px;
     cursor: pointer;
