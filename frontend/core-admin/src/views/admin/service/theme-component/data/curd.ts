@@ -1,8 +1,12 @@
+import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { showForm, sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
+  const data = await listThemeComponents(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
   table.value.loading = false;
 };
 

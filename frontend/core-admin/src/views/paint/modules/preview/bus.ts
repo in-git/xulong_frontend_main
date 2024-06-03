@@ -1,5 +1,5 @@
 import { saveTpl } from "@/api/service/template/template";
-import { stageConfig } from "@/data/bus/stage";
+import { currentStage, stageConfig } from "@/data/bus/stage";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
@@ -9,7 +9,7 @@ export const send = async () => {
   const params = {
     stage: stageConfig.value,
     templateList: [],
-    lcd: false
+    lcd: currentStage.value.lcd
   };
   const result = await saveTpl(params, true);
   if (result.code === 200) {
@@ -22,7 +22,7 @@ export const saveTemplate = async () => {
   const params = {
     stage: stageConfig.value,
     templateList: [],
-    lcd: false
+    lcd: currentStage.value.lcd
   };
   let flag = false;
   if (stageConfig.value.templateId) {

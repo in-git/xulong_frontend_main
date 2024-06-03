@@ -45,7 +45,7 @@
           <a-card :body-style="{ padding: '12px' }">
             <div class="flex justify-between align-center">
               <div>LCD模板</div>
-              <a-switch v-model="currentStage.lcd"></a-switch>
+              <a-checkbox v-model="currentStage.lcd"></a-checkbox>
             </div>
           </a-card>
         </div>
@@ -133,9 +133,10 @@ const confirm = () => {
   if (res) {
     const { width, height, scale } = res;
     // setStageSize(width, height, Number(scale));
-
     setStageSize(width, height, Number(scale));
-    splitScreen(width, height);
+    if (!currentStage.value.lcd) {
+      splitScreen(width, height);
+    }
     setPerfectScale();
   }
 };

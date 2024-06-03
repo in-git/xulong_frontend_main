@@ -1,16 +1,18 @@
 <template>
   <div class="template-container">
     <TableVue></TableVue>
-    <a-drawer
-      v-model:visible="showForm"
-      popup-container=".draw"
-      title="Edit"
-      width="500px"
-      :footer="false"
-      :mask-closable="false"
-    >
-      <FormVue></FormVue>
-    </a-drawer>
+    <div v-if="showForm">
+      <a-drawer
+        v-model:visible="showForm"
+        popup-container=".draw"
+        title="Edit"
+        width="500px"
+        :footer="false"
+        :mask-closable="false"
+      >
+        <FormVue></FormVue>
+      </a-drawer>
+    </div>
   </div>
 </template>
 

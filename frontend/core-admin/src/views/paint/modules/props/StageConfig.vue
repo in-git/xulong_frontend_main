@@ -5,6 +5,16 @@
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <ColorPicker v-model="currentStage.backgroundColor"></ColorPicker>
       </a-space>
+      <a-card v-if="currentStage.lcd" :bordered="false" :body-style="{ padding: '0' }">
+        <div class="flex gc-4 mt-12">
+          <a-input-number v-model="currentStage.w">
+            <template #prefix> W</template>
+          </a-input-number>
+          <a-input-number v-model="currentStage.h">
+            <template #prefix> H </template>
+          </a-input-number>
+        </div>
+      </a-card>
 
       <a-space class="mt-8" size="medium">
         <a-button @click="setPerfectScale">
