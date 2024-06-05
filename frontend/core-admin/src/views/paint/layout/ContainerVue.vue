@@ -132,10 +132,10 @@ const loadTemplate = async () => {
       }
     }
     currentStage.value.id = queryObj.id;
-
+    stageConfig.value.lcd = !!queryObj.lcd;
+    currentStage.value.lcd = !!queryObj.lcd;
     stageConfig.value.name = templateName;
     setChildCenter();
-    stageConfig.value.lcd = true;
   } else {
     // /* 加载本地模板 */
     currentStage.value.components = [];

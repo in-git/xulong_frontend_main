@@ -2,11 +2,11 @@
   <div class="canvas flex-1">
     <div class="toolbar flex justify-between align-center">
       <div class="flex" style="height: 28px">
-        <a-link class="text-nowrap" @click="visible = true"> 选择背景 </a-link>
-        <a-divider direction="vertical"></a-divider>
-        <a-input v-model="themForm.themeName">
+        <a-input v-model="themForm.themeName" allow-clear>
           <template #prepend> 标题 </template>
         </a-input>
+        <a-divider direction="vertical"></a-divider>
+        <a-link class="text-nowrap" @click="visible = true"> 选择背景 </a-link>
       </div>
       <div>
         <a-button size="mini" type="primary" @click="save">保存</a-button>
