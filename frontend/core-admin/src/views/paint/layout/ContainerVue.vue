@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
 import { getTemplate } from "@/api/service/template/template";
+import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
 import {
   currentStage,
@@ -81,14 +82,27 @@ const patchField = (templateList: IShapeProps) => {
   });
 };
 const loadTemplate = async () => {
-  const id = router.query.id as string;
+  const queryObj: any = router.query;
   /* 如果存在模板就加载模板，否则加载本地模板 */
-  if (id) {
-    const templateInfo = await getTemplate(id);
 
-    const { templateData, templateName } = templateInfo.data;
+  if (queryObj.id) {
+    const templateInfo: any = {
+      templateData: undefined,
+      templateName: ""
+    };
+    if (queryObj.lcd) {
+      const { data } = await getThemeComponent(queryObj.id);
+      templateInfo.templateData = data.components;
+      templateInfo.templateName = data.componentName;
+    } else {
+      const { data } = await getTemplate(queryObj.id);
+      templateInfo.templateData = data.templateData;
+      templateInfo.templateName = data.templateName;
+    }
+    const { templateData, templateName } = templateInfo;
 
     const { stage, templateList } = JSON.parse(templateData);
+
     if (!stage.version) {
       directions[0]?.split(stage.w, stage.h);
 
@@ -117,13 +131,14 @@ const loadTemplate = async () => {
         tempConfig[key] = stage[key];
       }
     }
-    stageConfig.value.id = id;
+    currentStage.value.id = queryObj.id;
+
     stageConfig.value.name = templateName;
     setChildCenter();
+    stageConfig.value.lcd = true;
   } else {
     // /* 加载本地模板 */
     currentStage.value.components = [];
-    // stageConfig.value.id = "";
     resetStage();
     if (resolutionList.value.length === 0) return;
     const { width, height, scale, resolutionId } = resolutionList.value[0]!;
@@ -143,10 +158,12 @@ onMounted(async () => {
   await loadResolution();
   loadTemplate();
 });
+
 onUnmounted(() => {
   window.oncontextmenu = null;
   currentStage.value.components = [];
 });
+
 watch(Delete!, (v) => {
   if (v) {
     currentStage.value.components = currentStage.value.components.filter((e) => {

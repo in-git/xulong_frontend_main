@@ -36,6 +36,9 @@
           </a-dropdown-button>
         </div>
       </template>
+      <template #imgSrc="{ record }">
+        <img :src="record.imgSrc" height="60" />
+      </template>
     </a-table>
   </div>
 </template>

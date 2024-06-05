@@ -1,13 +1,24 @@
+import { LcdTheme } from "@/api/service/theme/types";
 import { ref } from "vue";
 
 export const showForm = ref(false);
-const formObj: any = {};
-export const form = ref<any>({
+
+const formObj: LcdTheme = {
+  themeId: "",
+  themeName: "",
+  themeBord: "",
+  deptId: null,
+  width: undefined,
+  height: undefined,
+  background: ""
+};
+
+export const themForm = ref<LcdTheme>({
   ...formObj
 });
 
 export const sizeResetForm = () => {
-  form.value = {
+  themForm.value = {
     ...formObj
   };
 };

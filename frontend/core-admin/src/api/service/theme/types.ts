@@ -3,7 +3,7 @@ export interface LcdTheme {
   themeName: string;
   themeBord: string;
   deptId: null;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
   background: string;
 }

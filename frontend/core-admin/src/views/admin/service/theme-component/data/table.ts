@@ -2,7 +2,7 @@ import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const table = ref<TableConfig<any>>({
-  rowKey: "",
+  rowKey: "templateId",
   data: [],
   loading: false
 });

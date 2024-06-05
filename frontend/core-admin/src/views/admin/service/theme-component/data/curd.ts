@@ -1,5 +1,6 @@
-import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
-import { showForm, sizeResetForm } from "./form";
+import { deleteThemeComponents, listThemeComponents } from "@/api/service/theme-coms/theme.coms";
+import router from "@/router";
+import { sizeResetForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
@@ -12,14 +13,23 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id || keys.value[0];
-  showForm.value = true;
+  router.push({
+    path: "/paint",
+    query: {
+      id: targetId,
+      lcd: "1"
+    }
+  });
 };
 export const create = async () => {
   sizeResetForm();
-  showForm.value = true;
+  router.push({
+    path: "/paint"
+  });
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const ids = [`${id}`] || keys.value;
+  await deleteThemeComponents(ids);
   await list();
   keys.value = [];
 };

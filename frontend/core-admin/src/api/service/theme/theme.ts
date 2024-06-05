@@ -4,7 +4,6 @@ import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { LcdTheme } from "./types";
 
-// eslint-disable-next-line import/prefer-default-export
 export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme>> {
   return http.request({
     url: "/theme/template/list",
@@ -12,3 +11,10 @@ export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme
     params: query
   });
 }
+
+export const getTheme = (id: string) => {
+  return http.request({
+    url: `/theme/template/${id}`,
+    method: "get"
+  });
+};

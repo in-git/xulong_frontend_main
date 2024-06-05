@@ -11,6 +11,7 @@ export const send = async () => {
     templateList: [],
     lcd: currentStage.value.lcd
   };
+
   const result = await saveTpl(params, true);
   if (result.code === 200) {
     stageConfig.value.id = result.data.templateId;
@@ -19,15 +20,24 @@ export const send = async () => {
 };
 
 export const saveTemplate = async () => {
+  console.log(stageConfig.value.lcd);
+
+  if (stageConfig.value.lcd) {
+    stageConfig.value.id = currentStage.value.id;
+  }
+  console.log(stageConfig.value.id, currentStage.value);
+
   const params = {
     stage: stageConfig.value,
     templateList: [],
     lcd: currentStage.value.lcd
   };
   let flag = false;
-  if (stageConfig.value.templateId) {
+
+  if (stageConfig.value.id) {
     flag = true;
   }
+
   const result = await saveTpl(params, flag);
   if (result.code === 200) {
     Message.success("success");

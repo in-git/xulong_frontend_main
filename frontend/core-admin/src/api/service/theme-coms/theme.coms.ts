@@ -14,3 +14,16 @@ export function listThemeComponents(
     params: query
   });
 }
+export const getThemeComponent = (id: string) => {
+  return http.request({
+    url: `/theme/component/${id}`,
+    method: "get"
+  });
+};
+
+export const deleteThemeComponents = (ids: string[]) => {
+  return http.request({
+    url: `/theme/component/${ids.join(",")}`,
+    method: "delete"
+  });
+};

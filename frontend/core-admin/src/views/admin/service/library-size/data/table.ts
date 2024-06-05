@@ -9,8 +9,7 @@ export const sizeTable = ref<TableConfig<LibrarySize>>({
   data: [],
   loading: false
 });
-// 查询阐述
-interface Query {}
+
 // 查询参数
 export const sizeQuery = ref<IQueryParams>({
   pageNum: 1,

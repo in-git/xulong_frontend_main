@@ -1,13 +1,19 @@
 <template>
   <div class="canvas flex-1">
-    <div class="toolbar flex justify-between">
-      <div>画布</div>
+    <div class="toolbar flex justify-between align-center">
+      <div class="flex" style="height: 28px">
+        <a-link class="text-nowrap" @click="visible = true"> 选择背景 </a-link>
+        <a-divider direction="vertical"></a-divider>
+        <a-input v-model="themForm.themeName">
+          <template #prepend> 标题 </template>
+        </a-input>
+      </div>
       <div>
-        <a-button type="primary">保存</a-button>
+        <a-button size="mini" type="primary" @click="save">保存</a-button>
       </div>
     </div>
     <div class="container">
-      <div class="parent" :style="{ width: `${parent.w}px`, height: `${parent.h}px` }">
+      <div class="parent" :style="style">
         <draggable-resizable-vue
           v-for="item in componentList"
           :key="item.id"
@@ -15,28 +21,45 @@
           v-model:y="item.y"
           v-model:h="item.h"
           v-model:w="item.w"
+          :class="[{ active: item.id === currentComponent?.id }]"
           parent=".parent"
+          :resizable="false"
           @click="selectItem(item)"
-        ></draggable-resizable-vue>
+        >
+          <img :src="item.imageSrc" class="w-100" />
+        </draggable-resizable-vue>
       </div>
     </div>
+    <FileSelector v-model:visible="visible" @change="selectPic"></FileSelector>
   </div>
 </template>
 
 <script setup lang="ts">
+import { Library } from "@/api/service/library/types";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { ref } from "vue";
+import { computed, CSSProperties, ref } from "vue";
+import { themForm } from "../../data/form";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
 
-const parent = ref({
-  w: 600,
-  h: 800
-});
+const visible = ref(false);
 
 const selectItem = (item: DragBox) => {
   currentComponent.value = item;
 };
+
+const selectPic = (item: Library[]) => {
+  themForm.value.background = item[0].uri;
+};
+const save = () => {};
+const style = computed((): CSSProperties => {
+  return {
+    width: `${themForm.value.width}px`,
+    height: `${themForm.value.height}px`,
+    background: `url(${themForm.value.background})`
+  };
+});
 </script>
 
 <style lang="scss" scoped>
@@ -64,5 +87,13 @@ $hh: 42px;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-size: cover;
+  background-position: center;
+}
+.drv-draggable {
+  overflow: hidden;
+}
+.active {
+  border: 1px solid var(--primary) !important;
 }
 </style>

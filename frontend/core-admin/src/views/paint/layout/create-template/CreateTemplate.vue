@@ -80,7 +80,6 @@ import {
   currentStage,
   propMode,
   setGhostHandle,
-  setPerfectScale,
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
@@ -93,12 +92,15 @@ import { IDirection, directions, splitScreen } from "./create-template";
 const t = translate("模板模块");
 
 const emit = defineEmits(["update:show"]);
+
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
+
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;
 };
+
 const props = defineProps<{
   show: boolean;
 }>();
@@ -106,9 +108,9 @@ const props = defineProps<{
 const selectResolution = (id: string) => {
   currentStage.value.components = [];
   propMode.value = true;
-
   stageConfig.value.resolutionId = id;
 };
+
 const shapeStyle = (item: IResolution): CSSProperties => {
   const wRatio = item.width / item.height;
   return {
@@ -116,6 +118,7 @@ const shapeStyle = (item: IResolution): CSSProperties => {
     width: `${40}px`
   };
 };
+
 const selectColor = (color: any) => {
   stageConfig.value.deviceColor = color;
 };
@@ -132,12 +135,8 @@ const confirm = () => {
   stageConfig.value.subs = [];
   if (res) {
     const { width, height, scale } = res;
-    // setStageSize(width, height, Number(scale));
     setStageSize(width, height, Number(scale));
-    if (!currentStage.value.lcd) {
-      splitScreen(width, height);
-    }
-    setPerfectScale();
+    splitScreen(width, height);
   }
 };
 </script>
