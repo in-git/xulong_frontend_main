@@ -1,6 +1,6 @@
-import lrPng from "@/assets/image/lr.png";
-import tbPng from "@/assets/image/tb.png";
-import wholePng from "@/assets/image/whole.png";
+import lrPng from "@/assets/image/lr.webp";
+import wholePng from "@/assets/image/no-spilt.webp";
+import tbPng from "@/assets/image/tb.webp";
 import { currentStage, stageConfig, stageObject } from "@/data/bus/stage";
 import { useCloned } from "@vueuse/core";
 
