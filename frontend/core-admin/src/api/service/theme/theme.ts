@@ -2,6 +2,7 @@
 
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
 export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme>> {
@@ -16,5 +17,37 @@ export const getTheme = (id: string) => {
   return http.request({
     url: `/theme/template/${id}`,
     method: "get"
+  });
+};
+
+interface ThemeData {
+  themeName: string;
+  width: number;
+  height: number;
+  background: string;
+  themeBoard: string;
+  video?: any;
+  image: DragBox[];
+}
+
+export const createTheme = (data: Partial<ThemeData>) => {
+  return http.request({
+    url: `/theme/template`,
+    method: "post",
+    data
+  });
+};
+export const updateTheme = (data: Partial<ThemeData>) => {
+  return http.request({
+    url: `/theme/template`,
+    method: "put",
+    data
+  });
+};
+
+export const deleteTheme = (ids: string[]) => {
+  return http.request({
+    url: `/theme/template/${ids.join(",")}`,
+    method: "delete"
   });
 };

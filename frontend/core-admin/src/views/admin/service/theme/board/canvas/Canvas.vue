@@ -36,7 +36,9 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
+import { createTheme, updateTheme } from "@/api/service/theme/theme";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import { Message } from "@arco-design/web-vue";
 import DraggableResizableVue from "draggable-resizable-vue3";
 import { computed, CSSProperties, ref } from "vue";
 import { themForm } from "../../data/form";
@@ -52,7 +54,22 @@ const selectItem = (item: DragBox) => {
 const selectPic = (item: Library[]) => {
   themForm.value.background = item[0].uri;
 };
-const save = () => {};
+const save = async () => {
+  let data;
+  if (!themForm.value.themeId) {
+    data = await createTheme({
+      ...themForm.value,
+      image: componentList.value
+    });
+    Message.success(data.msg);
+  } else {
+    data = await updateTheme({
+      ...themForm.value,
+      image: componentList.value
+    });
+  }
+  Message.success(data.msg);
+};
 const style = computed((): CSSProperties => {
   return {
     width: `${themForm.value.width}px`,

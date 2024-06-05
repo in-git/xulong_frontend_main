@@ -1,7 +1,7 @@
 export interface LcdTheme {
   themeId: string;
   themeName: string;
-  themeBord: string;
+  themeBoard: string;
   deptId: null;
   width?: number;
   height?: number;

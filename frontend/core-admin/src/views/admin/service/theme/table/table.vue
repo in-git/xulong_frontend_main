@@ -20,6 +20,9 @@
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
+      <template #background="{ record }">
+        <a-image :src="record.background" height="32px"></a-image>
+      </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">

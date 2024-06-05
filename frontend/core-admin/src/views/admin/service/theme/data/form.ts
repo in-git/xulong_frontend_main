@@ -6,7 +6,7 @@ export const showForm = ref(false);
 const formObj: LcdTheme = {
   themeId: "",
   themeName: "",
-  themeBord: "",
+  themeBoard: "",
   deptId: null,
   width: undefined,
   height: undefined,

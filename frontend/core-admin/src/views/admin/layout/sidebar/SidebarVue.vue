@@ -49,6 +49,7 @@ import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
+import { openLink } from "@/utils/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
 import { onMounted, ref, watch } from "vue";
@@ -111,6 +112,10 @@ const findInfo = (data: any[], path: string) => {
 };
 
 const onClickMenuItem = async (item: string) => {
+  if (item.includes("http")) {
+    openLink(item);
+    return;
+  }
   router.push({
     path: `/${item}/`
   });

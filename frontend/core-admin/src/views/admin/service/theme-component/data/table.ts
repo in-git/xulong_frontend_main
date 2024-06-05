@@ -12,7 +12,9 @@ export const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  isAsc: "desc"
+  isAsc: "desc",
+  templateName: "",
+  orderByColumn: "create_time"
 });
 
 // 已选中的元素数组

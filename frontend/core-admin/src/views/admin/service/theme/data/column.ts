@@ -20,6 +20,10 @@ const columns: TableColumnData[] = [
   {
     title: "背景",
     dataIndex: "background"
+  },
+  {
+    title: "操作",
+    dataIndex: "operation"
   }
 ];
 
