@@ -4,7 +4,7 @@
       <!--  -->
       <div class="grid">
         <a-form-item field="barCode" required :label="t['条形码']">
-          <a-input v-model="form.barCode" allow-clear :max-length="120" />
+          <a-input v-model="form.barCode" allow-clear />
           <!-- <input type="number" v-model="form.barCode" class="w-100" /> -->
         </a-form-item>
 
@@ -22,7 +22,6 @@
             v-model="form.retailPrice"
             allow-clear
             mode="button"
-            :max-length="8"
             :precision="2"
             :step="0.1"
             :min="0"
@@ -33,7 +32,6 @@
           <a-input-number
             v-model="form.memberPrice"
             allow-clear
-            :max-length="8"
             :precision="2"
             mode="button"
             :min="0"
@@ -45,7 +43,6 @@
           <a-input-number
             v-model="form.salePrice"
             allow-clear
-            :max-length="8"
             :precision="2"
             mode="button"
             :step="0.1"
