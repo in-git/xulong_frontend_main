@@ -18,16 +18,6 @@
       @click="selectItem(item)"
     >
       <in-list :left-icon="item.icon" :title="item.title" :right-icon="rightIcon(item)"></in-list>
-      <!-- <in-contextmenu
-        v-if="item.expand && item.children?.length"
-        v-model:show="item.expand"
-        :data="item.children"
-        class="children"
-        :expand="selfExpand"
-        :has-border="true"
-        :shadow="false"
-        :class="[filterBoolean(expand || selfExpand, 'is-expand', 'no-expand')]"
-      /> -->
     </ul>
   </div>
 </template>

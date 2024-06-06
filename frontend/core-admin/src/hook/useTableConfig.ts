@@ -1,5 +1,5 @@
-import { getTableConfig } from '@/store/modules/system/system.utils';
-import { ref, computed } from 'vue';
+import { getTableConfig } from "@/store/modules/system/system.utils";
+import { computed, ref } from "vue";
 
 export default (columns: Array<any>) => {
   const comTableConfig = computed(() => {
@@ -12,10 +12,10 @@ export default (columns: Array<any>) => {
         fixed: true,
         ellipsis: true,
         tooltip: true,
-        align: 'center',
+        align: "center",
         columnResizable: true,
         slotName: item.dataIndex,
-        ...item,
+        ...item
       };
     });
   };
@@ -24,13 +24,13 @@ export default (columns: Array<any>) => {
 
   const rowSelection = ref({
     showCheckedAll: true,
-    type: 'checkbox',
-    onlyCurrent: false,
+    type: "checkbox",
+    onlyCurrent: false
   } as any);
   const tableConfig = ref({
     pageSize: 10,
     total: 0,
-    current: 1,
+    current: 1
   });
   return {
     comTableConfig,
@@ -38,6 +38,6 @@ export default (columns: Array<any>) => {
     rowSelection,
     selectedKeys,
     loading,
-    initColums,
+    initColums
   };
 };

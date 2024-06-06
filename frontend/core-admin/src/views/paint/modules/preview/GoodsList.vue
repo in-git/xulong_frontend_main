@@ -2,23 +2,21 @@
   <div class="goods-list flex flex-col">
     <div class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16">
       <div class="flex align-center">
-        <IconList></IconList>
         <span>{{ t["商品列表"] }} [{{ goods.total }}]</span>
       </div>
     </div>
-    <ul class="mt-8 list-container px-6 flex-1 flex flex-col gr-2">
-      <li
-        v-for="item in goods.list"
-        :key="item"
-        class="px-16 py-2"
-        :class="{ active: active == item }"
-        @click="selectItem(item)"
-      >
-        <div>
+    <a-card :bordered="false" :body-style="{ padding: '0' }">
+      <a-list>
+        <a-list-item
+          v-for="item in goods.list"
+          :key="item"
+          :class="{ active: active == item }"
+          @click="selectItem(item)"
+        >
           {{ item.goodsName }}
-        </div>
-      </li>
-    </ul>
+        </a-list-item>
+      </a-list>
+    </a-card>
   </div>
 </template>
 
@@ -69,18 +67,7 @@ const selectItem = async (item: any) => {
   height: 100%;
   background-color: white;
   overflow-y: auto;
-  .header {
-    background-color: white;
-  }
-  li {
-    line-height: $item-height;
-    border-radius: 4px;
-    cursor: pointer;
-    &:hover {
-      background-color: #eee;
-    }
-  }
-  li.active {
+  .active {
     background-color: $primary;
     color: white;
   }

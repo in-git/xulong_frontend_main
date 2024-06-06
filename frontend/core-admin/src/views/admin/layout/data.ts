@@ -5,7 +5,6 @@ interface Tabs {
   key: string;
   title: string;
 }
-// eslint-disable-next-line import/prefer-default-export
 export const routerList = ref<Tabs[]>([]);
 export const currentRouter = ref<Tabs>();
 export const changeRouter = (key: any) => {

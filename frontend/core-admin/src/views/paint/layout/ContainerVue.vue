@@ -23,7 +23,7 @@
       <PreviewVue v-if="showPreview" />
 
       <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
-      <PluginVue></PluginVue>
+      <ContextmenuPlugin v-model:show="contextmenu.show" :data="contextmenu.data" />
     </div>
   </div>
 </template>
@@ -32,6 +32,8 @@
 import { getTemplate } from "@/api/service/template/template";
 import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
+import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
+import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 import {
   currentStage,
   resetStage,

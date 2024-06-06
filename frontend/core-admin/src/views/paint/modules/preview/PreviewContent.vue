@@ -40,9 +40,6 @@
           <a-button @click="previewImage">
             <IconRefresh />
           </a-button>
-          <!-- <div class="dispatch cursor-pointer px-16" @click="saveTemplate">
-            <span>{{ t["保存"] }}</span>
-          </div> -->
         </div>
       </div>
       <div class="flex-1">
