@@ -39,7 +39,6 @@
           v-for="item in fields"
           :key="item.key"
           :field="item.key"
-          required
           :label="t[item.label]"
           allow-clear
         >

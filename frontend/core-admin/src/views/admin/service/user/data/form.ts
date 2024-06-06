@@ -12,11 +12,6 @@ export const userData = ref<UserData>({
   user: undefined
 });
 export const showForm = ref(false);
-const formObj: UserData = {
-  roleIds: [],
-  roles: [],
-  user: undefined
-};
 
 export const userObj = {
   userName: "",
