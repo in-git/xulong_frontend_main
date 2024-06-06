@@ -1,28 +1,18 @@
 <template>
-  <a-menu
-    v-model:open-keys="openKeys"
-    v-model:selected-keys="selectedMenus"
-    @menu-item-click="onClickMenuItem"
-  >
+  <a-menu v-model:open-keys="openKeys" v-model:selected-keys="selectedMenus" @menu-item-click="onClickMenuItem">
     <template v-for="item in menuList">
       <template v-if="!item.meta">
         <div v-show="!item.hidden" :key="item.id">
           <a-menu-item :key="`${item.children[0].path}`">
             <template #icon>
-              <component
-                :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
-              ></component>
+              <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"></component>
             </template>
             {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
           </a-menu-item>
         </div>
       </template>
 
-      <a-sub-menu
-        v-else-if="!item.hidden"
-        :key="item.id"
-        :title="t[item.meta?.title] || item.meta.title"
-      >
+      <a-sub-menu v-else-if="!item.hidden" :key="item.id" :title="t[item.meta?.title] || item.meta.title">
         <template #icon>
           <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
         </template>
@@ -49,6 +39,7 @@ import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
+import { openLink } from "@/utils/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
 import { onMounted, ref, watch } from "vue";
@@ -111,6 +102,10 @@ const findInfo = (data: any[], path: string) => {
 };
 
 const onClickMenuItem = async (item: string) => {
+  if (item.startsWith("http")) {
+    openLink(item);
+    return;
+  }
   router.push({
     path: `/${item}/`
   });
