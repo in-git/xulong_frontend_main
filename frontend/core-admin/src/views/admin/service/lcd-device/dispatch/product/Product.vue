@@ -1,40 +1,30 @@
 <template>
   <div class="product">
+    <a-card title="选择区域" class="mb-8">
+      <div class="flex justify-between align-center">
+        <div class="text-nowrap">选择区域</div>
+        <div>
+          <a-select> </a-select>
+        </div>
+      </div>
+    </a-card>
     <a-card :title="t['商品列表']" class="head">
       <template #extra>
-        <a-input-search
-          v-model="query.goodsName"
-          allow-clear
-          @search="getList"
-          @keydown.enter="getList"
-        />
+        <a-input-search v-model="query.goodsName" allow-clear @search="getList" @keydown.enter="getList" />
       </template>
       <div class="flex justify-between">
-        <a-pagination
-          :current="query.pageNum"
-          :total="query.total!"
-          size="mini"
-          @change="onPageChange"
-        />
+        <a-pagination :current="query.pageNum" :total="query.total!" size="mini" @change="onPageChange" />
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
       </div>
     </a-card>
 
-    <a-table
-      v-model:selected-keys="productId"
-      class="mt-8"
-      :loading="loading"
-      :data="productList"
-      :columns="formatColumns(columns, '商品信息')"
-      row-key="goodsId"
-      :row-selection="{
-        type: 'radio'
-      }"
-      :pagination="false"
-      @cell-click="selectItem"
-    ></a-table>
+    <a-table v-model:selected-keys="productId" class="mt-8" :loading="loading" :data="productList"
+      :columns="formatColumns(columns, '商品信息')" row-key="goodsId" :row-selection="{
+      type: 'radio'
+    }" :pagination="false" @cell-click="selectItem">
+    </a-table>
   </div>
 </template>
 

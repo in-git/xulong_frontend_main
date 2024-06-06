@@ -17,7 +17,7 @@ export const themForm = ref<LcdTheme>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   themForm.value = {
     ...formObj
   };

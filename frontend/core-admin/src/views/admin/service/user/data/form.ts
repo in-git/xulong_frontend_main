@@ -18,7 +18,7 @@ const formObj: UserData = {
   user: undefined
 };
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   userData.value = {
     ...formObj
   };

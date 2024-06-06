@@ -30,7 +30,7 @@ export const form = ref<Media>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   form.value = {
     ...formObj
   };

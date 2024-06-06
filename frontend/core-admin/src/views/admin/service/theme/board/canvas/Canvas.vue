@@ -14,18 +14,9 @@
     </div>
     <div class="container">
       <div class="parent" :style="style">
-        <draggable-resizable-vue
-          v-for="item in componentList"
-          :key="item.id"
-          v-model:x="item.x"
-          v-model:y="item.y"
-          v-model:h="item.h"
-          v-model:w="item.w"
-          :class="[{ active: item.id === currentComponent?.id }]"
-          parent=".parent"
-          :resizable="false"
-          @click="selectItem(item)"
-        >
+        <draggable-resizable-vue v-for="item in componentList" :key="item.id" v-model:x="item.x" v-model:y="item.y"
+          v-model:h="item.h" v-model:w="item.w" :class="[{ active: item.id === currentComponent?.id }]" parent=".parent"
+          :resizable="false" @click="selectItem(item)">
           <img :src="item.imageSrc" class="w-100" />
         </draggable-resizable-vue>
       </div>
@@ -37,11 +28,11 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { createTheme, updateTheme } from "@/api/service/theme/theme";
+import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { Message } from "@arco-design/web-vue";
 import DraggableResizableVue from "draggable-resizable-vue3";
 import { computed, CSSProperties, ref } from "vue";
-import { themForm } from "../../data/form";
+import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
 
@@ -55,20 +46,17 @@ const selectPic = (item: Library[]) => {
   themForm.value.background = item[0].uri;
 };
 const save = async () => {
-  let data;
+  const data = {
+    ...themForm.value,
+    image: componentList.value
+  };
   if (!themForm.value.themeId) {
-    data = await createTheme({
-      ...themForm.value,
-      image: componentList.value
-    });
-    Message.success(data.msg);
+    await resp(createTheme, data);
   } else {
-    data = await updateTheme({
-      ...themForm.value,
-      image: componentList.value
-    });
+    await resp(updateTheme, data);
   }
-  Message.success(data.msg);
+  showBoard.value = false;
+  resetForm();
 };
 const style = computed((): CSSProperties => {
   return {
@@ -81,10 +69,12 @@ const style = computed((): CSSProperties => {
 
 <style lang="scss" scoped>
 $hh: 42px;
+
 .canvas {
   height: 100%;
   width: 100%;
 }
+
 .toolbar {
   height: $hh;
   line-height: $hh;
@@ -92,11 +82,13 @@ $hh: 42px;
   border: 1px solid #ddd;
   border-bottom: none;
 }
+
 .parent {
   border: 1px dashed #ddd;
   height: calc(100% - $hh);
   width: 100%;
 }
+
 .container {
   width: 100%;
   height: calc(100% - $hh);
@@ -107,9 +99,11 @@ $hh: 42px;
   background-size: cover;
   background-position: center;
 }
+
 .drv-draggable {
   overflow: hidden;
 }
+
 .active {
   border: 1px solid var(--primary) !important;
 }

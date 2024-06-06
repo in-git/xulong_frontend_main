@@ -13,7 +13,7 @@ export const sizeForm = ref<LibrarySize>({
   ...form
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   sizeForm.value = {
     ...form
   };

@@ -8,7 +8,7 @@ import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { resp } from "@/utils/form";
-import { dispatchModal, form, showForm, sizeResetForm } from "./form";
+import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
 
 export const list = async () => {
@@ -26,7 +26,7 @@ export const edit = async (id?: string) => {
   showForm.value = true;
 };
 export const create = async () => {
-  sizeResetForm();
+  resetForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {

@@ -25,7 +25,7 @@ export const form = ref<Role>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   form.value = {
     ...formObj
   };

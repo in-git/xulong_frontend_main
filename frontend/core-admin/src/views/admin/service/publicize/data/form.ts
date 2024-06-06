@@ -13,7 +13,7 @@ export const form = ref<Publicize>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   form.value = {
     ...formObj
   };

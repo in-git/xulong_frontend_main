@@ -1,6 +1,6 @@
 import { deleteThemeComponents, listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import router from "@/router";
-import { sizeResetForm } from "./form";
+import { resetForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
@@ -22,7 +22,7 @@ export const edit = async (id?: string) => {
   });
 };
 export const create = async () => {
-  sizeResetForm();
+  resetForm();
   router.push({
     path: "/paint"
   });

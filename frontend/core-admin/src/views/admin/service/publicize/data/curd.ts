@@ -1,7 +1,7 @@
 import { deletePublicize, listPublicize } from "@/api/service/publicize";
 import { resp } from "@/utils/form";
 import { useCloned } from "@vueuse/core";
-import { form, showForm, sizeResetForm } from "./form";
+import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
@@ -18,7 +18,7 @@ export const edit = async (record?: Publicize) => {
   showForm.value = true;
 };
 export const create = async () => {
-  sizeResetForm();
+  resetForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {

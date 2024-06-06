@@ -1,4 +1,4 @@
-import { showForm, sizeResetForm } from "./form";
+import { resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
 export const list = async () => {
@@ -11,7 +11,7 @@ export const edit = async (id?: string) => {
   showForm.value = true;
 };
 export const create = async () => {
-  sizeResetForm();
+  resetForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {

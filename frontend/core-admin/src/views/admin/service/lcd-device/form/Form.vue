@@ -12,11 +12,7 @@
           <a-input v-model="form.mac" allow-clear></a-input>
         </a-form-item>
         <a-form-item :label="t['尺寸选择']" :disabled="disabled">
-          <a-select
-            v-model="form.resolutionId"
-            allow-clear
-            :options="librarySizeOptions"
-          ></a-select>
+          <a-select v-model="form.resolutionId" allow-clear :options="librarySizeOptions"></a-select>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit">
           {{ t["确定"] }}
@@ -33,7 +29,7 @@ import { userStore } from "@/store/modules/user/user";
 import { resp } from "@/utils/form";
 import { computed, onMounted, ref } from "vue";
 import { getTagSize, list } from "../data/curd";
-import { form, showForm, sizeResetForm } from "../data/form";
+import { form, resetForm, showForm } from "../data/form";
 import { librarySizeOptions } from "../data/table";
 
 const t = translate("LCD设备");
@@ -52,7 +48,7 @@ const submit = async () => {
   }
   loading.value = false;
   list();
-  sizeResetForm();
+  resetForm();
   showForm.value = false;
 };
 

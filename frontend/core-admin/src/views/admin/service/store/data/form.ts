@@ -19,7 +19,7 @@ export const form = ref<IStore>({
   ...formObj
 });
 
-export const sizeResetForm = () => {
+export const resetForm = () => {
   form.value = {
     ...formObj
   };
