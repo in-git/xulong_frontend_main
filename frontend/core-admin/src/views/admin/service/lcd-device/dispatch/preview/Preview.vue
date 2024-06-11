@@ -8,10 +8,18 @@
         </a-button>
       </div>
     </a-card>
-    <a-card class="mt-12 text-center">
-      <a-empty v-if="!previewImage"> </a-empty>
-      <a-image v-else width="400px" :src="previewImage"></a-image>
-    </a-card>
+    <div class="mt-12 text-center h-100">
+      <CanvasContainer
+        v-if="canvasConfig.id"
+        v-model="currentComponent"
+        :data="componentList"
+        :width="canvasConfig.width!"
+        :height="canvasConfig.height!"
+        :background="canvasConfig.background"
+        @update:model-value="selectItem"
+      ></CanvasContainer>
+      <a-empty v-else> </a-empty>
+    </div>
   </div>
 </template>
 
@@ -20,8 +28,17 @@ import { boundMedia, previewMedia } from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch } from "vue";
+import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
+import { DragBox } from "../../../theme/board/data/types";
 import { dispatchModal, form } from "../../data/form";
-import { currentTemplate, previewImage, productId } from "../data/data";
+import {
+  canvasConfig,
+  componentList,
+  currentComponent,
+  currentTemplate,
+  previewImage,
+  productId
+} from "../data/data";
 
 const t = translate("LCD设备");
 const bound = async () => {
@@ -38,6 +55,11 @@ const bound = async () => {
   });
   dispatchModal.value = false;
 };
+
+const selectItem = (item: DragBox) => {
+  currentComponent.value = item;
+};
+
 const preview = async () => {
   if (!currentTemplate.value) return;
   const data = await previewMedia({

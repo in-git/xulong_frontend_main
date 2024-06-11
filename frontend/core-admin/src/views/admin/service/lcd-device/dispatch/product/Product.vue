@@ -1,30 +1,45 @@
 <template>
   <div class="product">
-    <a-card title="选择区域" class="mb-8">
-      <div class="flex justify-between align-center">
-        <div class="text-nowrap">选择区域</div>
-        <div>
-          <a-select> </a-select>
+    <a-card class="mb-8">
+      <div class="flex justify-between">
+        <div>选择区域</div>
+        <div class="flex justify-between align-center">
+          <div class="text-nowrap">
+            {{ currentComponent?.name || "NULL" }}
+          </div>
         </div>
       </div>
     </a-card>
     <a-card :title="t['商品列表']" class="head">
       <template #extra>
-        <a-input-search v-model="query.goodsName" allow-clear @search="getList" @keydown.enter="getList" />
+        <a-input-search
+          v-model="query.goodsName"
+          allow-clear
+          @search="getList"
+          @keydown.enter="getList"
+        />
       </template>
-      <div class="flex justify-between">
-        <a-pagination :current="query.pageNum" :total="query.total!" size="mini" @change="onPageChange" />
-        <a-button @click="getList">
-          <IconRefresh />
-        </a-button>
+      <div v-if="!!currentComponent">
+        <a-table
+          v-model:selected-keys="currentComponent.productIds"
+          class="mt-8"
+          :loading="loading"
+          :data="productList"
+          :columns="formatColumns(columns, '商品信息')"
+          row-key="goodsId"
+          :row-selection="{
+            type: 'radio'
+          }"
+          :pagination="{
+            total: query.total,
+            current: query.pageNum,
+            pageSize: query.pageSize
+          }"
+        >
+        </a-table>
       </div>
+      <a-empty v-else> 请选择商品 </a-empty>
     </a-card>
-
-    <a-table v-model:selected-keys="productId" class="mt-8" :loading="loading" :data="productList"
-      :columns="formatColumns(columns, '商品信息')" row-key="goodsId" :row-selection="{
-      type: 'radio'
-    }" :pagination="false" @cell-click="selectItem">
-    </a-table>
   </div>
 </template>
 
@@ -37,7 +52,7 @@ import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
 import { dispatchModal, form } from "../../data/form";
 import columns from "../data/columns";
-import { productId } from "../data/data";
+import { currentComponent, productId } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
@@ -52,6 +67,7 @@ const query = ref<IQueryParams>({
   orderByColumn: "goods_id",
   isAsc: "desc"
 });
+
 const getList = async () => {
   try {
     loading.value = true;
@@ -64,14 +80,6 @@ const getList = async () => {
   }
 };
 
-const selectItem = (item: any) => {
-  productId.value = [item.goodsId];
-};
-const onPageChange = (num: number) => {
-  query.value.pageNum = num;
-  getList();
-};
-
 watch(dispatchModal, () => {
   if (!dispatchModal) return;
   const ids: any[] = form.value.goodsList;
@@ -79,7 +87,6 @@ watch(dispatchModal, () => {
     // eslint-disable-next-line prefer-destructuring
     productId.value = [ids[0].value];
   }
-
   getList();
 });
 </script>

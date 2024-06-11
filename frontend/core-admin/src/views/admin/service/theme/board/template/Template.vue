@@ -1,24 +1,25 @@
 <template>
   <div class="template">
-    <a-card class="container">
-      <a-tabs>
-        <a-tab-pane key="template" title="选择模板">
-          <a-grid :cols="2" :col-gap="4" :row-gap="4" class="grid-demo-grid">
-            <a-grid-item
-              v-for="item in templateList"
-              :key="item.templateId"
-              @click="selectItem(item)"
-            >
-              <a-card :class="{ active: item.templateId === currentComponent?.id }">
-                <template #cover>
-                  <img height="80" :src="item.imgSrc" style="object-fit: contain" />
-                </template>
-                <a-card-meta :title="item.templateName"> </a-card-meta>
-              </a-card>
-            </a-grid-item>
-          </a-grid>
-        </a-tab-pane>
-      </a-tabs>
+    <a-card class="container" title="选择模板">
+      <template #extra>
+        <a-button @click="getTemplateList"> <icon-refresh /></a-button>
+      </template>
+      <a-spin class="w-100" :loading="loading">
+        <a-grid :cols="2" :col-gap="4" :row-gap="4" class="grid-demo-grid">
+          <a-grid-item
+            v-for="item in templateList"
+            :key="item.templateId"
+            @click="selectItem(item)"
+          >
+            <a-card :class="{ active: item.templateId === currentComponent?.id }">
+              <template #cover>
+                <img height="80" :src="item.imgSrc" style="object-fit: contain" />
+              </template>
+              <a-card-meta :title="item.templateName"> </a-card-meta>
+            </a-card>
+          </a-grid-item>
+        </a-grid>
+      </a-spin>
     </a-card>
   </div>
 </template>
@@ -30,34 +31,40 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
 import { componentList, currentComponent } from "../data/data";
+import { DragBox } from "../data/types";
 
 const templateList = ref<ThemeComponents[]>([]);
 
+const loading = ref(false);
 const templateQuery = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0
 });
 const getTemplateList = async () => {
+  loading.value = true;
   const data = await listThemeComponents(templateQuery.value);
   templateList.value = data.rows;
   templateQuery.value.total = data.total;
+  loading.value = false;
 };
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
 
-  const newItem = {
+  const newItem: DragBox = {
     x: 0,
     y: 0,
     w: data.stage.w,
     h: data.stage.h,
     templateId: item.templateId,
     imageSrc: item.imgSrc,
-    id: nanoid()
+    id: nanoid(),
+    draggable: false,
+    resizable: false,
+    productIds: [],
+    name: item.templateName
   };
   componentList.value.push(newItem);
-  console.log(newItem);
-
   currentComponent.value = newItem;
 };
 onMounted(() => {

@@ -5,10 +5,8 @@
         <a-form-item label="主题名称" field="themeName" required>
           <a-input v-model="themForm.themeName"></a-input>
         </a-form-item>
-        <a-form-item label="选择分类">
-          <a-select></a-select>
-        </a-form-item>
-        <a-form-item label="选择分辨率">
+
+        <a-form-item v-if="!themForm.themeId" label="选择分辨率">
           <a-select>
             <a-option
               v-for="(item, key) in sizeTable.data"

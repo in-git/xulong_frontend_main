@@ -10,7 +10,8 @@ const formObj: LcdTheme = {
   deptId: null,
   width: undefined,
   height: undefined,
-  background: ""
+  background: "",
+  image: []
 };
 
 export const themForm = ref<LcdTheme>({

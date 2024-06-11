@@ -1,5 +1,5 @@
 import { deleteTheme, getTheme, listTheme } from "@/api/service/theme/theme";
-import { componentList } from "../board/data/data";
+import { componentList, currentComponent } from "../board/data/data";
 import { resetForm, showForm, themForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -19,12 +19,14 @@ export const edit = async (id?: string) => {
   showForm.value = true;
 };
 export const create = async () => {
+  componentList.value = [];
+  currentComponent.value = undefined;
   resetForm();
   showForm.value = true;
 };
 export const del = async (id?: string) => {
   const ids: string[] = [`${id}`] || keys.value;
-  deleteTheme(ids);
+  await deleteTheme(ids);
   await list();
   keys.value = [];
 };

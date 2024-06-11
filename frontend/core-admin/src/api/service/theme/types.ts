@@ -1,3 +1,5 @@
+import { DragBox } from "@/views/admin/service/theme/board/data/types";
+
 export interface LcdTheme {
   themeId: string;
   themeName: string;
@@ -6,4 +8,5 @@ export interface LcdTheme {
   width?: number;
   height?: number;
   background: string;
+  image: DragBox[];
 }

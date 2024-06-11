@@ -9,4 +9,8 @@ export interface DragBox {
   imageSrc: string;
   /* 用于增删改查 */
   id: string;
+  draggable: boolean;
+  resizable: boolean;
+  productIds: string[];
+  name: string;
 }

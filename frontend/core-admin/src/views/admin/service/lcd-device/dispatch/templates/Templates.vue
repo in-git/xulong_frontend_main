@@ -2,10 +2,20 @@
   <div class="templates">
     <a-card :title="t['模板列表']" class="head">
       <template #extra>
-        <a-input-search v-model="query.templateName" allow-clear @search="getList" @keydown.enter="getList" />
+        <a-input-search
+          v-model="query.templateName"
+          allow-clear
+          @search="getList"
+          @keydown.enter="getList"
+        />
       </template>
       <div class="flex justify-between">
-        <a-pagination :current="query.pageNum" :total="query.total!" size="mini" @change="onPageChange" />
+        <a-pagination
+          :current="query.pageNum"
+          :total="query.total!"
+          size="mini"
+          @change="onPageChange"
+        />
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
@@ -14,10 +24,20 @@
 
     <a-spin :loading="loading" class="w-100">
       <a-row :gutter="8">
-        <a-col v-for="item in templateList" :key="item.themeId" :xs="{ span: 12 }" :lg="{ span: 12 }" :sm="{ span: 24 }"
-          @click="selectItem(item)">
-          <a-card hoverable class="image-card w-100" :body-style="{ padding: '0 8px' }"
-            :class="{ active: currentTemplate === item.themeId }">
+        <a-col
+          v-for="item in templateList"
+          :key="item.themeId"
+          :xs="{ span: 12 }"
+          :lg="{ span: 12 }"
+          :sm="{ span: 24 }"
+          @click="selectItem(item)"
+        >
+          <a-card
+            hoverable
+            class="image-card w-100"
+            :body-style="{ padding: '0 8px' }"
+            :class="{ active: currentTemplate === item.themeId }"
+          >
             <template #cover>
               <div class="text-center image">
                 <a-image class="w-100" alt="dessert" height="100px" :src="item.background" />
@@ -42,7 +62,7 @@ import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch } from "vue";
 import { dispatchModal, form } from "../../data/form";
-import { currentTemplate } from "../data/data";
+import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
 
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
@@ -75,7 +95,12 @@ watch(dispatchModal, () => {
 });
 
 const selectItem = (item: LcdTheme) => {
-  currentTemplate.value = item.themeId;
+  canvasConfig.value.id = item.themeId;
+  canvasConfig.value.width = item.width!;
+  canvasConfig.value.height = item.height!;
+  canvasConfig.value.background = item.background;
+  componentList.value = item.image;
+  currentComponent.value = undefined;
 };
 const onPageChange = (num: number) => {
   query.value.pageNum = num;
