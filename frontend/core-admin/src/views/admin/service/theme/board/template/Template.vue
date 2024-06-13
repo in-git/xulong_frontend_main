@@ -5,7 +5,7 @@
         <a-button @click="getTemplateList"> <icon-refresh /></a-button>
       </template>
       <a-spin class="w-100" :loading="loading">
-        <a-grid :cols="2" :col-gap="4" :row-gap="4" class="grid-demo-grid">
+        <a-grid :cols="2" :col-gap="4" :row-gap="4">
           <a-grid-item
             v-for="item in templateList"
             :key="item.templateId"
@@ -62,7 +62,9 @@ const selectItem = (item: ThemeComponents) => {
     draggable: false,
     resizable: false,
     productIds: [],
-    name: item.templateName
+    name: item.templateName,
+    z: componentList.value.length,
+    version: 1.0
   };
   componentList.value.push(newItem);
   currentComponent.value = newItem;

@@ -12,7 +12,7 @@
         <a-button size="mini" type="primary" @click="save">保存</a-button>
       </div>
     </div>
-    <div v-if="!!themForm.width && !!themForm.height" class="h-100">
+    <div v-if="!!themForm.width && !!themForm.height" style="height: calc(100% - 42px)">
       <CanvasContainer
         v-model="currentComponent"
         :data="componentList"

@@ -172,7 +172,7 @@ export const formatDate = (time?: Date) => {
  *
  * */
 type position = { x: number; width: number; y: number; height: number };
-export const collide = function (rect1: position, rect2: position) {
+export const collide = (rect1: position, rect2: position) => {
   let maxX;
   let maxY;
   let minX;

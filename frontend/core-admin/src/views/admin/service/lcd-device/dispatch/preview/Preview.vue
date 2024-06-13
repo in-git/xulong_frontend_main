@@ -1,14 +1,14 @@
 <template>
-  <div class="preview flex-1">
-    <a-card>
+  <div class="preview flex-1 flex flex-col">
+    <div class="pb-12">
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
         <a-button type="primary" :disabled="!currentTemplate" @click="bound">
           {{ t["下发"] }}
         </a-button>
       </div>
-    </a-card>
-    <div class="mt-12 text-center h-100">
+    </div>
+    <div class="preview-container flex-1">
       <CanvasContainer
         v-if="canvasConfig.id"
         v-model="currentComponent"
@@ -87,4 +87,14 @@ watch(
 );
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.preview {
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+.review-container {
+  height: 100%;
+  margin-top: 12px;
+  border-bottom: 1px solid #ddd;
+}
+</style>

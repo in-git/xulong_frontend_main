@@ -9,7 +9,7 @@
           @keydown.enter="getList"
         />
       </template>
-      <div class="flex justify-between">
+      <div class="flex justify-between mb-12">
         <a-pagination
           :current="query.pageNum"
           :total="query.total!"
@@ -20,38 +20,37 @@
           <IconRefresh />
         </a-button>
       </div>
-    </a-card>
-
-    <a-spin :loading="loading" class="w-100">
-      <a-row :gutter="8">
-        <a-col
-          v-for="item in templateList"
-          :key="item.themeId"
-          :xs="{ span: 12 }"
-          :lg="{ span: 12 }"
-          :sm="{ span: 24 }"
-          @click="selectItem(item)"
-        >
-          <a-card
-            hoverable
-            class="image-card w-100"
-            :body-style="{ padding: '0 8px' }"
-            :class="{ active: currentTemplate === item.themeId }"
+      <a-spin :loading="loading" class="w-100">
+        <a-row :gutter="8">
+          <a-col
+            v-for="item in templateList"
+            :key="item.themeId"
+            :xs="{ span: 12 }"
+            :lg="{ span: 12 }"
+            :sm="{ span: 24 }"
+            @click="selectItem(item)"
           >
-            <template #cover>
-              <div class="text-center image">
-                <a-image class="w-100" alt="dessert" height="100px" :src="item.background" />
-              </div>
-            </template>
-            <a-card-meta :title="item.themeName">
-              <template #description>
-                <div>{{ item.width }}|| - {{ item.height }}</div>
+            <a-card
+              hoverable
+              class="image-card w-100"
+              :body-style="{ padding: '0 8px' }"
+              :class="{ active: currentTemplate === item.themeId }"
+            >
+              <template #cover>
+                <div class="text-center image">
+                  <a-image class="w-100" alt="dessert" height="100px" :src="item.background" />
+                </div>
               </template>
-            </a-card-meta>
-          </a-card>
-        </a-col>
-      </a-row>
-    </a-spin>
+              <a-card-meta :title="item.themeName">
+                <template #description>
+                  <div>{{ item.width }}|| - {{ item.height }}</div>
+                </template>
+              </a-card-meta>
+            </a-card>
+          </a-col>
+        </a-row>
+      </a-spin>
+    </a-card>
   </div>
 </template>
 
