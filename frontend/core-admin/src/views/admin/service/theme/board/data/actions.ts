@@ -49,6 +49,9 @@ export const deleteComponent = () => {
   });
   currentComponent.value = undefined;
 };
-export const getMaxIndex = () => {
+export const getMaxIndex = (): number => {
+  if (componentList.value.length === 0) {
+    return 0;
+  }
   return Math.max(...componentList.value.map((e) => e.z));
 };

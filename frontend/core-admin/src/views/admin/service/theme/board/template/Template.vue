@@ -64,7 +64,7 @@ const selectItem = (item: ThemeComponents) => {
     resizable: false,
     productIds: [],
     name: item.templateName,
-    z: getMaxIndex() + 1,
+    z: getMaxIndex()||0 + 1,
     version: 1.0
   };
   console.log(newItem.z);
