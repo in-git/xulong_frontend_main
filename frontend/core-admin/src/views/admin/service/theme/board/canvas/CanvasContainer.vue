@@ -8,7 +8,7 @@
         v-model:y="item.y"
         v-model:h="item.h"
         v-model:w="item.w"
-        :class="[{ active: item.id === current?.id }]"
+        :class="[{ active: item.id === modelValue?.id }]"
         parent=".parent"
         :z="item.z"
         :resizable="false"
@@ -44,11 +44,10 @@ const props = defineProps<{
   background: string;
   edit?: boolean;
 }>();
-const current = ref<DragBox>();
+
 const emit = defineEmits(["update:modelValue"]);
 
 const selectItem = (item: DragBox) => {
-  current.value = item;
   emit("update:modelValue", item);
 };
 
@@ -56,6 +55,7 @@ useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
   scale.value = Math.min(Math.max(scale.value + delta, 0.5), 2);
 });
+
 const style = computed((): CSSProperties => {
   return {
     width: `${props.width}px`,

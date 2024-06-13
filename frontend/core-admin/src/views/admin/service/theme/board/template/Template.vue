@@ -30,6 +30,7 @@ import { ThemeComponents } from "@/api/service/theme-coms/types";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
+import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
 
@@ -63,9 +64,11 @@ const selectItem = (item: ThemeComponents) => {
     resizable: false,
     productIds: [],
     name: item.templateName,
-    z: componentList.value.length,
+    z: getMaxIndex() + 1,
     version: 1.0
   };
+  console.log(newItem.z);
+
   componentList.value.push(newItem);
   currentComponent.value = newItem;
 };
