@@ -1,4 +1,4 @@
-import { EMAJOR, ITemplate } from "@/api/service/template/types";
+import { E_MAJOR, ITemplate } from "@/api/service/template/types";
 import { ref } from "vue";
 
 /* 字段列表 */
@@ -40,7 +40,7 @@ const formObject: ITemplate = {
   resolutionDesc: "",
   resolutionWidth: 0,
   resolutionHeight: 0,
-  major: EMAJOR.MAIN,
+  major: E_MAJOR.MAIN,
   /* 关联的模板列表 */
   templateList: getFiledList()
 };

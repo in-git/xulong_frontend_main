@@ -68,7 +68,7 @@ const style = computed((): CSSProperties => {
 
 <style lang="scss" scoped>
 .parent {
-  border: 1px dashed #ddd;
+  border: 1px border #ddd;
   height: 100%;
   width: 100%;
   position: relative;
@@ -87,6 +87,9 @@ const style = computed((): CSSProperties => {
   .active {
     border: 1px solid var(--primary) !important;
   }
+}
+.drv {
+  border: 1px solid #000;
 }
 .line-h {
   position: absolute;

@@ -47,8 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { delStation, getStationNews } from "@/api/service/station/station";
-import { NewStation } from "@/api/service/station/types";
+import { delStation } from "@/api/service/station/station";
 import { scopeOptions } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
@@ -63,7 +62,6 @@ import { stationColumns } from "./table/data";
 
 const t = translate("基站管理");
 const tc = translate("公共模块");
-const newStationList = ref<Array<NewStation>>();
 const showAllocatedModal = ref(false);
 
 const allocate = () => {
@@ -97,9 +95,7 @@ const delByIds = async (id: string) => {
   await delStation(ids);
   selectedKeys.value = [];
 };
-getStationNews().then((res) => {
-  newStationList.value = res.data;
-});
+
 onMounted(() => {
   getStationList();
 });

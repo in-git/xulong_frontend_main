@@ -93,7 +93,7 @@
         </template>
 
         <template #major="{ record }">
-          <a-tag v-if="`${record.major}` === EMAJOR.MAIN">{{ t["主"] }}</a-tag>
+          <a-tag v-if="`${record.major}` === E_MAJOR.MAIN">{{ t["主"] }}</a-tag>
           <a-tag v-else>{{ t["副"] }}</a-tag>
         </template>
 
@@ -163,7 +163,11 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item v-if="form.major === EMAJOR.MAIN" field="templateColor" :label="t['关联模板']">
+        <a-form-item
+          v-if="form.major === E_MAJOR.MAIN"
+          field="templateColor"
+          :label="t['关联模板']"
+        >
           <div class="flex gr-8 flex-col">
             <div
               v-for="(item, key) in form.templateList"
@@ -229,7 +233,7 @@ import {
   refOptions,
   updateTemplate
 } from "@/api/service/template/template";
-import { EMAJOR, ITemplate } from "@/api/service/template/types";
+import { E_MAJOR, ITemplate } from "@/api/service/template/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";

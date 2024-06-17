@@ -31,6 +31,7 @@
         :row-selection="{ type: 'radio' }"
         @page-change="pageChange"
         @cell-click="cellClick"
+        @select="onSelect"
       >
         <template #optional>
           <div class="flex gc-4 justify-center">
@@ -127,7 +128,9 @@ const selectGoods = async (item: Goods) => {
   });
   form.value.imgSrc = data;
 };
-
+const onSelect = (__: any, _: any, item: any) => {
+  selectGoods(item);
+};
 const cellClick = (object: any) => {
   selectGoods(object);
 };

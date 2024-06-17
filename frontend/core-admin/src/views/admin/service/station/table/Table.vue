@@ -45,20 +45,18 @@
 </template>
 
 <script setup lang="ts">
-import { delStation, getStationNews } from "@/api/service/station/station";
-import { NewStation, Station } from "@/api/service/station/types";
+import { delStation } from "@/api/service/station/station";
+import { Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import InDelete from "@/views/admin/components/InDelete.vue";
-import { onMounted, ref } from "vue";
 import { getStationList, showStation, stationData, stationLoading, stationQuery } from "../data";
 import { stationForm } from "../form/data";
 import { stationColumns } from "./data";
 
 const watchColumn = useTranslateTable("基站管理", stationColumns);
 const tc = translate("公共模块");
-const newStationList = ref<Array<NewStation>>();
 
 /**
  * 注释:编辑模块
@@ -84,15 +82,9 @@ async function delByIds(id: string) {
   } else {
     ids = selectedKeys.value;
   }
-  const result = await delStation(ids);
+  await delStation(ids);
   selectedKeys.value = [];
 }
-getStationNews().then((res) => {
-  newStationList.value = res.data;
-});
-onMounted(() => {
-  getStationList();
-});
 </script>
 
 <style lang="scss" scoped></style>

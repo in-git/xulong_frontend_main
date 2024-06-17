@@ -100,6 +100,7 @@ const selectItem = (item: LcdTheme) => {
   canvasConfig.value.background = item.background;
   componentList.value = item.image;
   currentComponent.value = undefined;
+  currentTemplate.value = item.themeId;
 };
 const onPageChange = (num: number) => {
   query.value.pageNum = num;

@@ -88,6 +88,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { resp } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
+
 import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/data";
@@ -135,10 +136,7 @@ const updateOptions = [
     value: 2
   }
 ];
-onMounted(async () => {
-  const data = await getStationNews();
-  newStationData.value = data.data;
-});
+
 const selectNewStation = (item: NewStation) => {
   stationForm.value.stationIp = item.stationIp;
   stationForm.value.stationNum = item.stationNum;
@@ -158,6 +156,11 @@ const upgrade = async () => {
   upgradeConfig.value.id = stationForm.value.stationId;
   resp(upgradeStation, upgradeConfig.value);
 };
+
+onMounted(async () => {
+  const data = await getStationNews();
+  newStationData.value = data.data;
+});
 </script>
 
 <style lang="scss" scoped></style>

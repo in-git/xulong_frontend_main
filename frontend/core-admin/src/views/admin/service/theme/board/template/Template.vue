@@ -51,7 +51,6 @@ const getTemplateList = async () => {
 };
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
-
   const newItem: DragBox = {
     x: 0,
     y: 0,
@@ -64,11 +63,9 @@ const selectItem = (item: ThemeComponents) => {
     resizable: false,
     productIds: [],
     name: item.templateName,
-    z: getMaxIndex()||0 + 1,
+    z: getMaxIndex() || 0 + 1,
     version: 1.0
   };
-  console.log(newItem.z);
-
   componentList.value.push(newItem);
   currentComponent.value = newItem;
 };
