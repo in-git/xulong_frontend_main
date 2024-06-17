@@ -16,11 +16,6 @@
         <result property="sendTimes" column="send_times"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
-        <!-- 未下发个数 -->
-        <association property="retainSend"
-                     javaType="java.lang.Integer"
-                     select="com.vanvov.modules.sendqueue.mapper.EptSendQueueMapper.getTodo"
-                     column="station_num=station_num"/>
         <!-- 所属门店 -->
         <association property="storeName"
                      javaType="java.lang.String"

@@ -134,6 +134,12 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         if (RefUtils.refObject(this, EptStation::getDeptId, to, EptStation::getStationId, serializable, true, EptStation::getBelongSn)) {
             // 解除价签绑定
             RefUtils.refObject(SpringUtils.getBean(IEptPriceTagService.class), EptPriceTag::getStationId, serializable);
+            // 清除组编号
+            LambdaUpdateWrapper<EptStation> wrapper = new LambdaUpdateWrapper<>();
+            wrapper.set(EptStation::getBelongSn, null)
+                    .eq(serializable.length == 1, EptStation::getStationId, serializable[0])
+                    .in(serializable.length > 1, EptStation::getStationId, Arrays.asList(serializable));
+            baseMapper.update(wrapper);
             return serializable.length;
         }
         return 0;
@@ -270,7 +276,7 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         // 基站ID
         List<EptStation> stationList = lambdaQuery().select(EptStation::getStationId, EptStation::getStationNum, EptStation::getDeptId).in(EptStation::getStationNum, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet())).list();
         Map<String, Long> tMap = stationList.stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
-        // 标签归属
+        // 基站归属
         Map<String, String> tDept = stationList.stream().collect(Collectors.toMap(EptStation::getStationNum, t -> {
             // 入库状态
             if (t.getDeptId() == null) return "Y";
@@ -346,10 +352,12 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
         // 执行迁移操作
         for (Map.Entry<Long, List<Long>> entry : shift.entrySet()) {
             sum += refModify(entry.getKey(), entry.getValue().toArray(Long[]::new));
-            // 重置基站组网缓存
+            // 重建组网
+            belongNetwork(entry.getKey());
+            // 重建组网缓存
             belongNetworkCache(entry.getKey());
         }
-        // 重置基站组网缓存
+        // 重建源门店组网缓存
         for (Long id : source) {
             belongNetworkCache(id);
         }
@@ -458,19 +466,18 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             }
             return;
         }
-        // 部分分配序号
-        int max = stationList.size();
-        byte num = 1;
+
+        byte index = 1;
         for (EptStation t : stationList) {
             if (t.getBelongSn() == null) {
-                while (bytes.contains(num) || num > max) {
-                    bytes.add(num++);
-                }
+                while (bytes.contains(index)) index++;
+                bytes.add(index);
+
                 LambdaUpdateWrapper<EptStation> updateWrapper = new LambdaUpdateWrapper<>();
-                updateWrapper.set(EptStation::getBelongSn, num).eq(EptStation::getStationNum, t.getStationNum());
+                updateWrapper.set(EptStation::getBelongSn, index).eq(EptStation::getStationNum, t.getStationNum());
                 // 分配序号
                 if (baseMapper.update(updateWrapper) > 0) {
-                    mqttResp(t.getStationNum(), num);
+                    mqttResp(t.getStationNum(), index);
                 }
             }
         }

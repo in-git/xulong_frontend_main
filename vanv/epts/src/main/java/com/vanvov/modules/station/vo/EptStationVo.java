@@ -141,10 +141,6 @@ public class EptStationVo extends PramsVo implements Serializable {
     @ColumnWidth(25)
     private Date updateTime;
 
-    @ExcelIgnore
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Integer retainSend;
-
     @ExcelProperty
     @I18n(value = "poi.head.store")
     @ColumnWidth(20)

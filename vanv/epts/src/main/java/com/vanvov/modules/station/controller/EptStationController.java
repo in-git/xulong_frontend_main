@@ -267,7 +267,7 @@ public class EptStationController {
     }
 
     /**
-     * 基站入/转移
+     * 基站入库/转移
      */
     @SuccessHandle
     @PostMapping("{type}/xlsx")

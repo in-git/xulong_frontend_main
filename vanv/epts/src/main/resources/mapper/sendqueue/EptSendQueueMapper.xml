@@ -99,12 +99,4 @@
         group by batch_name order by create_time desc
     </select>
 
-    <!-- 查询对应基站未更新条目-->
-    <select id="getTodo" resultType="java.lang.Integer" useCache="true">
-        select COUNT(queue_id)
-        from ept_send_queue
-        where status = '0'
-        and station_num = #{station_num}
-    </select>
-
 </mapper>
