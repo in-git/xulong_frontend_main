@@ -5,6 +5,8 @@ export const currentTemplate = ref<string>();
 export const previewImage = ref<string>("");
 
 export const selectedProductIds = ref<string[]>([]);
+/* 用户触发预览 */
+export const previewToggle = ref(0);
 export const componentObj: DragBox = {
   x: 0,
   y: 0,

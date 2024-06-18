@@ -37,13 +37,22 @@ import {
   componentList,
   currentComponent,
   currentTemplate,
+  previewToggle,
   selectedProductIds
 } from "../data/data";
 
 const t = translate("LCD设备");
-const bound = async () => {};
+const bound = async () => {
+  const data = {
+    themeId: currentTemplate.value,
+    mediaId: form.value.mediaId,
+    components: componentList.value
+  };
+  downloadText(JSON.stringify(data, null, 2), "预览+商品.json");
+};
 
 const selectItem = (item: DragBox) => {
+  selectedProductIds.value = item.productIds;
   currentComponent.value = item;
 };
 
@@ -51,11 +60,12 @@ const preview = async () => {
   const data = {
     themeId: currentTemplate.value,
     mediaId: form.value.mediaId,
-    productIds: selectedProductIds.value
+    components: componentList.value
   };
   downloadText(JSON.stringify(data, null, 2), "预览+商品.json");
 };
-watch(selectedProductIds, () => {
+
+watch(previewToggle, () => {
   preview();
 });
 </script>

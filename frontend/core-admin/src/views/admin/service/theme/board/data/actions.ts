@@ -51,7 +51,17 @@ export const deleteComponent = () => {
 };
 export const getMaxIndex = (): number => {
   if (componentList.value.length === 0) {
-    return 0;
+    return 1;
   }
-  return Math.max(...componentList.value.map((e) => e.z));
+
+  let maxZ = componentList.value[0].z;
+
+  // eslint-disable-next-line no-restricted-syntax
+  for (const box of componentList.value) {
+    if (box.z > maxZ) {
+      maxZ = box.z;
+    }
+  }
+
+  return maxZ + 1;
 };

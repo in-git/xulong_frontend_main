@@ -55,7 +55,7 @@ import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
-import { currentComponent, selectedProductIds } from "../data/data";
+import { currentComponent, previewToggle, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
@@ -72,9 +72,9 @@ const query = ref<IQueryParams>({
 });
 
 const cellClick = (item: Goods) => {
-  if (!currentComponent.value) return;
   currentComponent.value.productIds = [item.goodsId];
   selectedProductIds.value = [item.goodsId];
+  previewToggle.value += 1;
 };
 const onSelect = (__: any, _: any, item: Goods) => {
   cellClick(item);

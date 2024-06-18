@@ -131,7 +131,6 @@ const confirm = () => {
     }
     return null;
   });
-  // resetStage();
   stageConfig.value.subs = [];
   if (res) {
     const { width, height, scale } = res;
