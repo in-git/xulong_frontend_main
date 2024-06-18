@@ -19,9 +19,10 @@
           @keydown.enter="getList"
         />
       </template>
-      <div v-if="!!currentComponent">
+      <div v-if="!!currentComponent.id">
+        {{ selectedProductIds }}
         <a-table
-          v-model:selected-keys="currentComponent.productIds"
+          v-model:selectedKeys="selectedProductIds"
           class="mt-8"
           :loading="loading"
           :data="productList"
@@ -35,6 +36,8 @@
             current: query.pageNum,
             pageSize: query.pageSize
           }"
+          @select="onSelect"
+          @cell-click="cellClick"
         >
         </a-table>
       </div>
@@ -50,9 +53,9 @@ import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
-import { dispatchModal, form } from "../../data/form";
+import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
-import { currentComponent, productId } from "../data/data";
+import { currentComponent, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
@@ -68,6 +71,14 @@ const query = ref<IQueryParams>({
   isAsc: "desc"
 });
 
+const cellClick = (item: Goods) => {
+  if (!currentComponent.value) return;
+  currentComponent.value.productIds = [item.goodsId];
+  selectedProductIds.value = [item.goodsId];
+};
+const onSelect = (__: any, _: any, item: Goods) => {
+  cellClick(item);
+};
 const getList = async () => {
   try {
     loading.value = true;
@@ -82,11 +93,6 @@ const getList = async () => {
 
 watch(dispatchModal, () => {
   if (!dispatchModal) return;
-  const ids: any[] = form.value.goodsList;
-  if (ids) {
-    // eslint-disable-next-line prefer-destructuring
-    productId.value = [ids[0].value];
-  }
   getList();
 });
 </script>

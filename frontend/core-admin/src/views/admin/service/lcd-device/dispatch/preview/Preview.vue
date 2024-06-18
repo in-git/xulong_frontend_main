@@ -18,73 +18,46 @@
         :background="canvasConfig.background"
         @update:model-value="selectItem"
       ></CanvasContainer>
-      <a-empty v-else> </a-empty>
+      <a-card v-else>
+        <a-empty> </a-empty>
+      </a-card>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { boundMedia, previewMedia } from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
-import { resp } from "@/utils/form";
+import { downloadText } from "@/utils/utils";
 import { watch } from "vue";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
-import { dispatchModal, form } from "../../data/form";
+import { form } from "../../data/form";
 import {
   canvasConfig,
   componentList,
   currentComponent,
   currentTemplate,
-  previewImage,
-  productId
+  selectedProductIds
 } from "../data/data";
 
 const t = translate("LCD设备");
-const bound = async () => {
-  if (!currentTemplate.value) return;
-  await resp(boundMedia, {
-    templateId: currentTemplate.value,
-    mediaId: form.value.mediaId,
-    goodsList: [
-      {
-        label: "a",
-        value: productId.value ? productId.value[0] : ""
-      }
-    ]
-  });
-  dispatchModal.value = false;
-};
+const bound = async () => {};
 
 const selectItem = (item: DragBox) => {
   currentComponent.value = item;
 };
 
 const preview = async () => {
-  if (!currentTemplate.value) return;
-  const data = await previewMedia({
-    templateId: currentTemplate.value,
-    goodsList: [
-      {
-        label: "a",
-        value: productId.value ? productId.value[0] : ""
-      }
-    ]
-  });
-  previewImage.value = data.data;
+  const data = {
+    themeId: currentTemplate.value,
+    mediaId: form.value.mediaId,
+    productIds: selectedProductIds.value
+  };
+  downloadText(JSON.stringify(data, null, 2), "预览+商品.json");
 };
-
-watch(
-  [currentTemplate, productId],
-  () => {
-    if (!currentTemplate.value) return;
-    preview();
-  },
-  {
-    immediate: true,
-    deep: true
-  }
-);
+watch(selectedProductIds, () => {
+  preview();
+});
 </script>
 
 <style lang="scss" scoped>

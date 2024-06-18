@@ -61,7 +61,14 @@ import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch } from "vue";
 import { dispatchModal, form } from "../../data/form";
-import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
+import {
+  canvasConfig,
+  componentList,
+  componentObj,
+  currentComponent,
+  currentTemplate,
+  selectedProductIds
+} from "../data/data";
 
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
@@ -98,10 +105,12 @@ const selectItem = (item: LcdTheme) => {
   canvasConfig.value.width = item.width!;
   canvasConfig.value.height = item.height!;
   canvasConfig.value.background = item.background;
+  selectedProductIds.value = [];
   componentList.value = item.image;
-  currentComponent.value = undefined;
+  currentComponent.value = componentObj;
   currentTemplate.value = item.themeId;
 };
+
 const onPageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
