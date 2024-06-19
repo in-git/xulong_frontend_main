@@ -21,7 +21,6 @@
         </template>
       </a-split>
       <PreviewVue v-if="showPreview" />
-
       <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
       <ContextmenuPlugin v-model:show="contextmenu.show" :data="contextmenu.data" />
     </div>
@@ -32,8 +31,6 @@
 import { getTemplate } from "@/api/service/template/template";
 import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
-import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
-import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 import {
   currentStage,
   resetStage,
@@ -44,13 +41,14 @@ import {
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
+import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
+import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 import { DynamicText } from "@/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import HeaderVue from "./HeaderVue.vue";
-import PluginVue from "./PluginVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import PropsVue from "./PropsVue.vue";
 import SidebarVue from "./SidebarVue.vue";
@@ -105,26 +103,28 @@ const loadTemplate = async () => {
 
     const { stage, templateList } = JSON.parse(templateData);
 
+    const newTemplate = [
+      {
+        alias: "a",
+        ...stage,
+        components: templateList
+      }
+    ];
     if (!stage.version) {
       directions[0]?.split(stage.w, stage.h);
-
       currentStage.value = stage;
-      currentStage.value.subs = [
-        {
-          alias: "a",
-          ...stage,
-          components: templateList
-        }
-      ];
+      currentStage.value.subs = newTemplate;
       patchField(templateList);
-    } else {
-      stage.subs.forEach((m: IStage) => {
-        if (m.alias === "a") {
-          currentStage.value = m;
-        }
-      });
     }
 
+    if (stage.subs.length === 0) {
+      stage.subs = [...newTemplate];
+    }
+    stage.subs.forEach((m: IStage) => {
+      if (m.alias === "a") {
+        currentStage.value = m;
+      }
+    });
     const tempConfig: any = stageConfig.value;
     // eslint-disable-next-line no-restricted-syntax
     for (const key in tempConfig) {
@@ -135,8 +135,11 @@ const loadTemplate = async () => {
     }
     currentStage.value.id = queryObj.id;
     stageConfig.value.lcd = !!queryObj.lcd;
+
     currentStage.value.lcd = !!queryObj.lcd;
     stageConfig.value.name = templateName;
+    stageConfig.value.id = queryObj.id;
+
     setChildCenter();
   } else {
     // /* 加载本地模板 */

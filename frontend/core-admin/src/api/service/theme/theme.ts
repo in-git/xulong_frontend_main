@@ -51,3 +51,13 @@ export const deleteTheme = (ids: string[]) => {
     method: "delete"
   });
 };
+export const previewTheme = (goodsId: string, componentId: string) => {
+  return http.request({
+    url: `/theme/component/preview`,
+    method: "get",
+    params: {
+      componentId,
+      goodsId
+    }
+  });
+};

@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { downloadText } from "@/utils/utils";
 import { watch } from "vue";
@@ -57,12 +58,11 @@ const selectItem = (item: DragBox) => {
 };
 
 const preview = async () => {
-  const data = {
-    themeId: currentTemplate.value,
-    mediaId: form.value.mediaId,
-    components: componentList.value
-  };
-  downloadText(JSON.stringify(data, null, 2), "预览+商品.json");
+  const { data } = await previewTheme(
+    selectedProductIds.value[0],
+    currentComponent.value.templateId
+  );
+  currentComponent.value.imageSrc = data;
 };
 
 watch(previewToggle, () => {

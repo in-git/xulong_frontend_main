@@ -49,9 +49,9 @@ export function getTemplate(id: string) {
 export function saveTpl(
   data: {
     stage: IStage;
-    templateList: Array<IShapeProps>;
     lcd: boolean;
   },
+  /* 是否立即下发 */
   immediately = false
 ) {
   return http.request({

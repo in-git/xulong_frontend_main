@@ -226,8 +226,7 @@ function getList() {
   loading.value = true;
   listResolution({
     pageNum: query.value.pageNum,
-    pageSize: query.value.pageSize,
-    total: 0
+    pageSize: query.value.pageSize
   })
     .then((res) => {
       tableData.value = res.rows;

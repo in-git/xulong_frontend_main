@@ -9,12 +9,12 @@
         <a-form-item v-if="!themForm.themeId" label="选择分辨率">
           <a-select>
             <a-option
-              v-for="(item, key) in sizeTable.data"
+              v-for="(item, key) in resolutionList"
               :key="key"
-              :value="item.sizeId"
+              :value="item.resolutionId"
               @click="selectResolution(item)"
             >
-              {{ item.sizeDesc }}
+              {{ item.description }}
             </a-option>
           </a-select>
         </a-form-item>
@@ -22,7 +22,7 @@
           <a-input-number v-model="themForm.width"></a-input-number>
         </a-form-item>
         <a-form-item required label="高度" field="height" disabled>
-          <a-input-number v-model="themForm.width"></a-input-number>
+          <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
@@ -31,25 +31,31 @@
 </template>
 
 <script setup lang="ts">
-import { LibrarySize } from "@/api/service/library/types";
+import { listResolution } from "@/api/service/resolution/resolution";
+import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref } from "vue";
-import { sizeList } from "../../library-size/data/curd";
-import { sizeTable } from "../../library-size/data/table";
 import { showBoard, showForm, themForm } from "../data/form";
 
 const loading = ref(false);
+
+const resolutionList = ref<IResolution[]>([]);
 const submit = async () => {
   showForm.value = false;
   showBoard.value = true;
 };
-const selectResolution = (item: LibrarySize) => {
+const selectResolution = (item: IResolution) => {
   themForm.value.width = item.width;
   themForm.value.height = item.height;
 };
+
 onMounted(async () => {
-  if (sizeTable.value.data.length === 0) {
-    await sizeList();
-  }
+  const data = await listResolution({
+    pageNum: 1,
+    pageSize: 30,
+    mode: 1
+  });
+
+  resolutionList.value = data.rows;
 });
 </script>
 

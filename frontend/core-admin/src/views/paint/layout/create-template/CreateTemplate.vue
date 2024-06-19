@@ -76,26 +76,16 @@
 
 <script setup lang="ts">
 import { IResolution } from "@/api/service/resolution/types";
-import {
-  currentStage,
-  propMode,
-  setGhostHandle,
-  setStageSize,
-  stageConfig
-} from "@/data/bus/stage";
+import { currentStage, propMode, setStageSize, stageConfig } from "@/data/bus/stage";
 import { deviceColorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
-import { CSSProperties, watch } from "vue";
+import { CSSProperties } from "vue";
 import { IDirection, directions, splitScreen } from "./create-template";
 
 const t = translate("模板模块");
 
 const emit = defineEmits(["update:show"]);
-
-watch(stageConfig.value, () => {
-  setGhostHandle(stageConfig.value.ghostHandle);
-});
 
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;

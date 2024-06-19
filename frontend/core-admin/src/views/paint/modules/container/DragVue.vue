@@ -225,7 +225,7 @@
     <!-- position -->
 
     <!-- auxiliaryLine -->
-    <AuxiliaryLine v-show="stageConfig.showSubline && currentShape.id && !dragBoxConfig.show" />
+    <AuxiliaryLine v-show="currentStage.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
