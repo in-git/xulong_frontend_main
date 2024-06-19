@@ -53,36 +53,40 @@ const selectItem = (item: DragBox) => {
 
 useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
-  scale.value = Math.min(Math.max(scale.value + delta, 0.5), 2);
+  scale.value = Math.min(Math.max(scale.value + delta, 0.2), 2);
 });
 
 const style = computed((): CSSProperties => {
+  const background = props.background ? `url(${props.background})` : "white";
   return {
     width: `${props.width}px`,
     height: `${props.height}px`,
-    background: `url(${props.background})`,
-    transform: `scale(${scale.value})`
+    background,
+    transform: `scale(${scale.value})`,
+    border: "1px solid #ddd"
   };
 });
 </script>
 
 <style lang="scss" scoped>
 .parent {
-  border: 1px border #ddd;
   height: 100%;
   width: 100%;
   position: relative;
+  background-color: white;
 }
 
 .canvas-container {
   width: 100%;
   height: 100% !important;
   border: 1px solid #ddd;
+  background-color: #f8f8f8;
   display: flex;
   justify-content: center;
   align-items: center;
   background-size: cover;
   background-position: center;
+
   overflow: hidden;
   .active {
     border: 1px solid var(--primary) !important;

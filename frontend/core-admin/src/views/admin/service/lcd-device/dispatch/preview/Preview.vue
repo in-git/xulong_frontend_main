@@ -75,8 +75,8 @@ watch(previewToggle, () => {
   border: 1px solid #ddd;
   padding: 12px;
 }
-.review-container {
-  height: 100%;
+.preview-container {
+  height: calc(100% - 52px);
   margin-top: 12px;
   border-bottom: 1px solid #ddd;
 }
