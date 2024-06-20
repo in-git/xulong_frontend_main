@@ -76,7 +76,13 @@
 
 <script setup lang="ts">
 import { IResolution } from "@/api/service/resolution/types";
-import { currentStage, propMode, setStageSize, stageConfig } from "@/data/bus/stage";
+import {
+  currentStage,
+  propMode,
+  setPerfectScale,
+  setStageSize,
+  stageConfig
+} from "@/data/bus/stage";
 import { deviceColorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
@@ -122,10 +128,12 @@ const confirm = () => {
     return null;
   });
   stageConfig.value.subs = [];
+
   if (res) {
     const { width, height, scale } = res;
-    setStageSize(width, height, Number(scale));
     splitScreen(width, height);
+    setStageSize(width, height, Number(scale));
+    setPerfectScale();
   }
 };
 </script>

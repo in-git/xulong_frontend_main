@@ -233,19 +233,13 @@
 import { DynoItem } from "@/components/drag-vue/index";
 
 import { addIdInSet, currentShape, dragBoxConfig, selectSet } from "@/data/bus/shapes";
-import {
-  currentStage,
-  propMode,
-  setComponentMode,
-  setHandleScale,
-  stageConfig
-} from "@/data/bus/stage";
+import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import translate from "@/hook/useTranslate";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";
-import { CSSProperties, nextTick } from "vue";
+import { CSSProperties } from "vue";
 import AuxiliaryLine from "./AuxiliaryLine.vue";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
@@ -286,16 +280,6 @@ const resizeStop = (x: number, y: number, w: number, h: number) => {
  *
  * */
 const mouseup = (item: any) => {
-  // currentShape.value.resizable = true;
-  nextTick(() => {
-    setHandleScale();
-  });
-  // if (currentShape.value.x < 0) {
-  //   currentShape.value.x = 0;
-  // }
-  // if (currentShape.value.y < 0) {
-  //   currentShape.value.y = 0;
-  // }
   updateShape(currentShape.value);
 };
 /**

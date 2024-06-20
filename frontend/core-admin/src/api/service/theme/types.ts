@@ -9,4 +9,5 @@ export interface LcdTheme {
   height?: number;
   background: string;
   image: DragBox[];
+  scale: number;
 }

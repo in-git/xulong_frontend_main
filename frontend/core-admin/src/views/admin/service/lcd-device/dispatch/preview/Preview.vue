@@ -12,6 +12,7 @@
       <CanvasContainer
         v-if="canvasConfig.id"
         v-model="currentComponent"
+        v-model:scale="canvasConfig.scale"
         :data="componentList"
         :width="canvasConfig.width!"
         :height="canvasConfig.height!"

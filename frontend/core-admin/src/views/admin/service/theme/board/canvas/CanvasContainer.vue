@@ -32,20 +32,25 @@
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { computed, CSSProperties, ref } from "vue";
+import { computed, CSSProperties } from "vue";
 import { DragBox } from "../data/types";
 
-const scale = ref(1);
-const props = defineProps<{
-  data: DragBox[];
-  modelValue?: DragBox;
-  width: number;
-  height: number;
-  background: string;
-  edit?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    data: DragBox[];
+    modelValue?: DragBox;
+    width: number;
+    height: number;
+    background: string;
+    edit?: boolean;
+    scale: number;
+  }>(),
+  {
+    scale: 1
+  }
+);
 
-const emit = defineEmits(["update:modelValue"]);
+const emit = defineEmits(["update:modelValue", "update:scale"]);
 
 const selectItem = (item: DragBox) => {
   emit("update:modelValue", item);
@@ -53,7 +58,8 @@ const selectItem = (item: DragBox) => {
 
 useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
-  scale.value = Math.min(Math.max(scale.value + delta, 0.2), 2);
+
+  emit("update:scale", Math.min(Math.max(props.scale + delta, 0.2), 2));
 });
 
 const style = computed((): CSSProperties => {
@@ -62,7 +68,7 @@ const style = computed((): CSSProperties => {
     width: `${props.width}px`,
     height: `${props.height}px`,
     background,
-    transform: `scale(${scale.value})`,
+    transform: `scale(${props.scale})`,
     border: "1px solid #ddd"
   };
 });

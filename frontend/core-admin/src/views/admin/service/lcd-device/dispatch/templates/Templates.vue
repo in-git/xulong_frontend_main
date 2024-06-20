@@ -104,6 +104,7 @@ const selectItem = (item: LcdTheme) => {
   canvasConfig.value.id = item.themeId;
   canvasConfig.value.width = item.width!;
   canvasConfig.value.height = item.height!;
+  canvasConfig.value.scale = item.scale!;
   canvasConfig.value.background = item.background;
   selectedProductIds.value = [];
   componentList.value = item.image;

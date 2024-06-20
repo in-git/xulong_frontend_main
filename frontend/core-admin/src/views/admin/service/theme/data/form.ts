@@ -11,6 +11,7 @@ const formObj: LcdTheme = {
   width: undefined,
   height: undefined,
   background: "",
+  scale: 1,
   image: []
 };
 

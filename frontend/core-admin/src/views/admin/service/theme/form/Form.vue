@@ -18,6 +18,9 @@
             </a-option>
           </a-select>
         </a-form-item>
+        <a-form-item required label="缩放" field="scale" disabled>
+          <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
+        </a-form-item>
         <a-form-item required label="宽度" field="width" disabled>
           <a-input-number v-model="themForm.width"></a-input-number>
         </a-form-item>
@@ -46,6 +49,8 @@ const submit = async () => {
 const selectResolution = (item: IResolution) => {
   themForm.value.width = item.width;
   themForm.value.height = item.height;
+  themForm.value.scale = item.scale;
+  console.log(themForm.value);
 };
 
 onMounted(async () => {

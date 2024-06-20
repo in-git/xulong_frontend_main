@@ -147,6 +147,7 @@ const loadTemplate = async () => {
     resetStage();
     if (resolutionList.value.length === 0) return;
     const { width, height, scale, resolutionId } = resolutionList.value[0]!;
+
     setStageSize(width, height, Number(scale));
     setStageInfo(resolutionId);
     showTemplateConfig.value = true;

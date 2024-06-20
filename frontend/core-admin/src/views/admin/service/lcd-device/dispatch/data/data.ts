@@ -20,7 +20,8 @@ export const componentObj: DragBox = {
   productIds: [],
   name: "",
   z: 0,
-  version: 0
+  version: 0,
+  scale: 1
 };
 
 //
@@ -31,7 +32,8 @@ export const canvasConfig = ref({
   width: 0,
   height: 0,
   background: "",
-  id: ""
+  id: "",
+  scale: 1
 });
 
 export const componentList = ref<DragBox[]>([]);

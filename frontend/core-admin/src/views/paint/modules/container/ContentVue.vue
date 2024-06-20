@@ -47,7 +47,6 @@ import {
   currentStage,
   offsetDom,
   setChildCenter,
-  setHandleScale,
   setStageMode,
   toggleHandle,
   updateStage
@@ -132,7 +131,6 @@ const wheel = (e: WheelEvent) => {
 onMounted(() => {
   /* 设置父容器的基本信息 */
   setChildCenter();
-  setHandleScale();
   window.addEventListener("keydown", keydown);
   window.addEventListener("keyup", keyup);
 });
@@ -267,19 +265,19 @@ const mousedown = (event: MouseEvent) => {
     });
     const { scale } = currentStage.value;
     /* 获取所有的属性 */
-    const minXSet = attrList.reduce((arr, item, key) => {
+    const minXSet = attrList.reduce((arr, item) => {
       arr.push(item.x * scale);
       return arr;
     }, [] as any);
-    const maxXSet = attrList.reduce((arr, item, key) => {
+    const maxXSet = attrList.reduce((arr, item) => {
       arr.push((item.x + item.w) * scale);
       return arr;
     }, [] as any);
-    const minYSet = attrList.reduce((arr, item, key) => {
+    const minYSet = attrList.reduce((arr, item) => {
       arr.push(item.y * scale);
       return arr;
     }, [] as any);
-    const maxYSet = attrList.reduce((arr, item, key) => {
+    const maxYSet = attrList.reduce((arr, item) => {
       arr.push((item.y + item.h) * scale);
       return arr;
     }, [] as any);
@@ -407,21 +405,6 @@ const containerStyle = computed(() => {
     height: `${dragBoxConfig.value.height / currentStage.value.scale}px`
   };
 });
-
-/**
- * 注释: watch区域
- *
- * */
-watch(
-  currentStage,
-  () => {
-    setHandleScale();
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
 </script>
 
 <style lang="scss" scoped>

@@ -28,8 +28,10 @@
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
 import { IQueryParams } from "@/interface/http/IAxios";
+import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
+import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
@@ -49,8 +51,18 @@ const getTemplateList = async () => {
   templateQuery.value.total = data.total;
   loading.value = false;
 };
+/**
+ * @description:
+ *  1.往画布里面添加组件
+ *  2.
+ * @param {*} item
+ */
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
+  if (data.stage.w > themForm.value.width! || data.stage.h > themForm.value.height!) {
+    Message.warning("该组件过大");
+    return;
+  }
   const newItem: DragBox = {
     x: 0,
     y: 0,
@@ -64,7 +76,8 @@ const selectItem = (item: ThemeComponents) => {
     productIds: [],
     name: item.templateName,
     z: getMaxIndex() || 0 + 1,
-    version: 1.0
+    version: 1.0,
+    scale: 1
   };
   componentList.value.push(newItem);
   currentComponent.value = newItem;

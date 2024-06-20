@@ -15,6 +15,7 @@
     <div v-if="!!themForm.width && !!themForm.height" style="height: calc(100% - 42px)">
       <CanvasContainer
         v-model="currentComponent"
+        v-model:scale="themForm.scale"
         :data="componentList"
         :width="themForm.width"
         :height="themForm.height"

@@ -21,4 +21,5 @@ export interface DragBox {
   z: number;
   /* 版本号 */
   version: number;
+  scale: number;
 }
