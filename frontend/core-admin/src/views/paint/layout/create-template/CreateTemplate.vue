@@ -76,6 +76,7 @@
 
 <script setup lang="ts">
 import { IResolution } from "@/api/service/resolution/types";
+
 import {
   currentStage,
   propMode,
@@ -83,6 +84,7 @@ import {
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
+
 import { deviceColorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
