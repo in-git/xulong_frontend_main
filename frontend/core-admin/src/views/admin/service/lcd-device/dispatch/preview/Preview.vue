@@ -48,12 +48,7 @@ const bound = async () => {
   const data = {
     themeId: currentTemplate.value,
     mediaId: form.value.mediaId,
-    components: componentList.value.map((e) => {
-      return {
-        productId: e.productIds,
-        templateId: e.templateId
-      };
-    })
+    components: componentList.value
   };
   boundMedia(data);
 };
