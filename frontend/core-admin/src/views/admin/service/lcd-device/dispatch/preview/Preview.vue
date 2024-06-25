@@ -27,9 +27,9 @@
 </template>
 
 <script setup lang="ts">
+import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
-import { downloadText } from "@/utils/utils";
 import { watch } from "vue";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
@@ -55,7 +55,7 @@ const bound = async () => {
       };
     })
   };
-  downloadText(JSON.stringify(data, null, 2), "预览+商品.json");
+  boundMedia(data);
 };
 
 const selectItem = (item: DragBox) => {

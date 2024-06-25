@@ -63,7 +63,7 @@ interface PreviewMediaConfig {
   goodsList: GoodsList[];
 }
 
-export function boundMedia(data: PreviewMediaConfig) {
+export function boundMedia(data: any) {
   return http.request({
     url: `/media/device/bound`,
     method: "put",
