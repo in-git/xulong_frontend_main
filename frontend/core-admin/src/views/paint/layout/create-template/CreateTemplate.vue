@@ -45,7 +45,7 @@
           <a-card :body-style="{ padding: '12px' }">
             <div class="flex justify-between align-center">
               <div>LCD模板</div>
-              <a-checkbox v-model="currentStage.lcd"></a-checkbox>
+              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
           </a-card>
         </div>

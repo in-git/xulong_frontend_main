@@ -32,7 +32,7 @@
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { computed, CSSProperties } from "vue";
+import { computed, CSSProperties, onUnmounted } from "vue";
 import { DragBox } from "../data/types";
 
 const props = withDefaults(
@@ -56,12 +56,13 @@ const selectItem = (item: DragBox) => {
   emit("update:modelValue", item);
 };
 
-useEventListener("wheel", (e) => {
+const wheelEvent = useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
-
   emit("update:scale", Math.min(Math.max(props.scale + delta, 0.2), 2));
 });
-
+const move = useEventListener("mousedown", () => {
+  console.log("down");
+});
 const style = computed((): CSSProperties => {
   const background = props.background ? `url(${props.background})` : "white";
   return {
@@ -71,6 +72,12 @@ const style = computed((): CSSProperties => {
     transform: `scale(${props.scale})`,
     border: "1px solid #ddd"
   };
+});
+
+onUnmounted(() => {
+  wheelEvent();
+  move();
+  console.log("onUnmounted");
 });
 </script>
 

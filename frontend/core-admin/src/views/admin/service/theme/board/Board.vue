@@ -5,6 +5,7 @@
       :body-style="{ height: '100%' }"
       :footer="false"
       fullscreen
+      unmount-on-close
       title="画板"
     >
       <div class="flex gc-12 h-100">

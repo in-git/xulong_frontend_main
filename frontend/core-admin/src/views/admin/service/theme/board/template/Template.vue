@@ -15,7 +15,13 @@
               <template #cover>
                 <img height="80" :src="item.imgSrc" style="object-fit: contain" />
               </template>
-              <a-card-meta :title="item.templateName"> </a-card-meta>
+              <a-card-meta :title="item.templateName">
+                <template #description>
+                  {{ JSON.parse(item.templateData).stage.w }}
+                  x
+                  {{ JSON.parse(item.templateData).stage.h }}
+                </template>
+              </a-card-meta>
             </a-card>
           </a-grid-item>
         </a-grid>
