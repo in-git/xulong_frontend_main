@@ -582,7 +582,7 @@ public class ModuleServiceImpl implements IModuleService {
                 attributeLists.addAll(dynamic);
 
                 try {
-                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), mode);
+                    List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeLists, 1280, tSubs.getDeviceColor(), mode);
                     if (mode) {
                         mixRGB(templateBytes, cache, shakeColor, (integer, rgbPixels) -> log.debug("{} => {}", integer, rgbPixels));
                     } else {
@@ -1002,7 +1002,7 @@ public class ModuleServiceImpl implements IModuleService {
                     rAttr(dynamic, obj, false);
                     attributeLists.addAll(dynamic);
                     try {
-                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), mode);
+                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeLists, 1280, tSubs.getDeviceColor(), mode);
                         // 纵轴偏移
                         if ((offsetX + cache.getWidth()) > width) {
                             offsetX = 0;
@@ -1264,7 +1264,7 @@ public class ModuleServiceImpl implements IModuleService {
                     rAttr(dynamic, obj, false);
                     attributeLists.addAll(dynamic);
                     try {
-                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributes, 1280, tSubs.getDeviceColor(), false);
+                        List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeLists, 1280, tSubs.getDeviceColor(), false);
                         // 纵轴偏移
                         if ((offsetX + cache.getWidth()) > width) {
                             offsetX = 0;
@@ -1289,80 +1289,84 @@ public class ModuleServiceImpl implements IModuleService {
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
                 Map<String, Object> refGoods = goodsUtils.refGoods(ref);
 
-                // 格式
-                String format = "jpeg";
                 // 绝对路径
                 String path = VanvConfig.getTemplateTagPath();
                 // 相对路径
                 String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
 
-                try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                    // 写入数据
-                    ImageIO.write(image, format, out);
-                    // 读取内容
-                    byte[] bytes = out.toByteArray();
-                    // 设置参数
-                    for (EptMediaDevice t1 : t.getValue()) {
-                        // 查询绘制顺序
-                        String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getMediaId();
-                        Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
-                        // 设置预览图
-                        String imgSrc;
-                        if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
-                            imgSrc = bufferImageToURL(config.isOss(), false, bytes, path, rPath, t1.getMediaId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
-                            redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
-                        } else {
-                            imgSrc = t1.getUri();
-                        }
-                        t1.setUri(imgSrc);
-                        // 移除模版更新
-                        t1.setTemplateId(null);
+                // 有版本的输出PNG
+                Map<String, List<EptMediaDevice>> fMap = t.getValue().stream().collect(Collectors.groupingBy(t12 -> (t12.getFwVersion() == null || t12.getFwVersion().isEmpty()) ? "jpeg" : "png"));
+                for (Map.Entry<String, List<EptMediaDevice>> fEntry : fMap.entrySet()) {
+                    // 格式
+                    String format = fEntry.getKey();
+                    try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                        // 写入数据
+                        ImageIO.write(image, format, out);
+                        // 读取内容
+                        byte[] bytes = out.toByteArray();
+                        // 设置参数
+                        for (EptMediaDevice t1 : fEntry.getValue()) {
+                            // 查询绘制顺序
+                            String DRAW_KEY = RedisKey.EACH_PRICE_TAG_DRAW_TIME + t1.getMediaId();
+                            Long draw_num = redisCacheService.getObjectCache(DRAW_KEY);
+                            // 设置预览图
+                            String imgSrc;
+                            if (t1.getUri() == null || draw_num == null || draw_num < configure.getGroup()) {
+                                imgSrc = bufferImageToURL(config.isOss(), false, bytes, path, rPath, t1.getMediaId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+                                redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
+                            } else {
+                                imgSrc = t1.getUri();
+                            }
+                            t1.setUri(imgSrc);
+                            // 移除模版更新
+                            t1.setTemplateId(null);
 
-                        int nLast = t1.getNLast() + 1;
-                        t1.setNLast(nLast < 0x80 ? nLast : 0x01);
-                        // 更新价签
-                        if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {
-                            log.error("TEMPLATE RENDER: [{}] 更新失败", t1.getMediaId());
-                            return;
-                        }
-                        // 队列ID
-                        long queueId = StrUtils.snowId();
-                        // LCD下发记录
-                        if (imgSrc != null) {
-                            EptMediaQueue media = new EptMediaQueue();
-                            // 任务ID
-                            media.setQueueId(queueId);
-                            // LCD编码
-                            media.setMediaId(t1.getMediaId());
-                            // 商品ID
-                            media.setGoodsId((Long) refGoods.get("goodsId"));
-                            // 商品条码
-                            media.setBarCode((String) refGoods.get("barCode"));
-                            // 商品名称
-                            media.setGoodsName((String) refGoods.get("goodsName"));
-                            // 商品零售价
-                            media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
-                            // 下发门店
-                            media.setDeptId(t1.getDeptId());
-                            // 下发尺寸
-                            media.setResolutionId(t1.getResolutionId());
-                            // 下发时间
-                            media.setSendTime(new Date());
-                            // 下发类型
-                            media.setTriggerType(configure.getTrigger());
-                            // 数据版本
-                            media.setNLast(nLast);
-                            // 状态
-                            media.setStatus(QueueStatus.UPDATING);
-                            if (!mediaQueueService.save(media)) {
-                                log.error("LCD下发任务存储失败 {} : {}", t1.getMediaId(), refGoods.get("goodsName"));
+                            int nLast = t1.getNLast() + 1;
+                            t1.setNLast(nLast < 0x80 ? nLast : 0x01);
+                            // 更新价签
+                            if (/*true || */mediaDeviceMapper.updateById(t1) == 0) {
+                                log.error("TEMPLATE RENDER: [{}] 更新失败", t1.getMediaId());
+                                return;
+                            }
+                            // 队列ID
+                            long queueId = StrUtils.snowId();
+                            // LCD下发记录
+                            if (imgSrc != null) {
+                                EptMediaQueue media = new EptMediaQueue();
+                                // 任务ID
+                                media.setQueueId(queueId);
+                                // LCD编码
+                                media.setMediaId(t1.getMediaId());
+                                // 商品ID
+                                media.setGoodsId((Long) refGoods.get("goodsId"));
+                                // 商品条码
+                                media.setBarCode((String) refGoods.get("barCode"));
+                                // 商品名称
+                                media.setGoodsName((String) refGoods.get("goodsName"));
+                                // 商品零售价
+                                media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
+                                // 下发门店
+                                media.setDeptId(t1.getDeptId());
+                                // 下发尺寸
+                                media.setResolutionId(t1.getResolutionId());
+                                // 下发时间
+                                media.setSendTime(new Date());
+                                // 下发类型
+                                media.setTriggerType(configure.getTrigger());
+                                // 数据版本
+                                media.setNLast(nLast);
+                                // 状态
+                                media.setStatus(QueueStatus.UPDATING);
+                                if (!mediaQueueService.save(media)) {
+                                    log.error("LCD下发任务存储失败 {} : {}", t1.getMediaId(), refGoods.get("goodsName"));
+                                }
                             }
                         }
+                    } catch (IOException e) {
+                        log.error("RGB IMAGE WRITE TO BYTES ERROR!", e);
+                    } finally {
+                        g2d.dispose();
                     }
-                } catch (IOException e) {
-                    log.error("RGB IMAGE WRITE TO BYTES ERROR!", e);
-                } finally {
-                    g2d.dispose();
                 }
             });
         }

@@ -931,7 +931,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         g.drawImage(img, 0, 0, null);
                         g.dispose();
 
-                        ImageIO.write(cache, "jpeg", out);
+                        ImageIO.write(cache, FileUtils.suffixName(iUrl), out);
 
                         offsetY = y1;
                         bgHeight = y2 - y1;
