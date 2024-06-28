@@ -3,7 +3,10 @@
     <x-collapse expand :title="t['画布配置']" class="px-16">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
-        <ColorPicker v-model="stageConfig.backgroundColor"></ColorPicker>
+        <ColorPicker
+          v-model="stageConfig.backgroundColor"
+          @change="(color) => (currentStage.backgroundColor = color)"
+        ></ColorPicker>
       </a-space>
       <a-card v-if="stageConfig.lcd" :bordered="false" :body-style="{ padding: '0' }">
         <div class="flex gc-4 mt-12">
