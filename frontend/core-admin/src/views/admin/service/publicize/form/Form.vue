@@ -1,65 +1,70 @@
 <template>
   <div>
     <a-form :model="form" @submit-success="submit">
-      <a-card :bordered="false">
-        <a-form-item label="广告名称" field="name" required>
-          <a-input v-model="form.name"></a-input>
-        </a-form-item>
-        <a-form-item label="广告区域">
-          <div class="flex">
-            <div class="text-nowrap">横屏</div>
-            <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
-            </a-radio-group>
-          </div>
-          <div class="flex">
-            <div class="text-nowrap">竖屏</div>
-            <a-radio-group v-model="form.publicizeSize" :options="portraitScreen"> </a-radio-group>
-          </div>
-        </a-form-item>
-        <a-form-item label="广告素材">
-          <a-card class="w-100">
-            <MaterialSelector
-              v-for="(item, key) in form.materials"
-              :key="key"
-              :value="item"
-              @upload="upload(key)"
-            />
-            <a-button @click="addMaterial">新增</a-button>
-          </a-card>
-        </a-form-item>
-        <a-form-item label="广告对象">
-          <div>
-            <a-radio-group
-              v-model="form.type"
-              type="button"
-              :options="objectsOptions"
-            ></a-radio-group>
-            <div>
-              <a-card>
-                <template v-if="form.type === '0'">
-                  <DeviceSelector class="mt-8" />
-                </template>
-                <template v-else-if="form.type === '1'">
-                  <Group />
-                </template>
-                <template v-else> 全部设备 </template>
-              </a-card>
-            </div>
-          </div>
-        </a-form-item>
-        <a-form-item label="时间选择">
-          <a-card class="w-100">
-            <TimeSelector
-              v-for="(item, key) in form.publishTime"
-              :key="key"
-              :value="item"
-            ></TimeSelector>
-            <a-button @click="addTime">新增</a-button>
-          </a-card>
-        </a-form-item>
+      <a-card title="基础信息">
+        <template #extra>
+          <a-button :loading="table.loading" type="primary" html-type="submit"> 确定 </a-button>
+        </template>
         <a-row>
-          <a-col :offset="5" :span="18">
-            <a-button :loading="table.loading" type="primary" html-type="submit"> 确定 </a-button>
+          <a-col :span="12">
+            <a-form-item label="广告名称" field="name" required>
+              <a-input v-model="form.name"></a-input>
+            </a-form-item>
+            <a-form-item label="广告区域">
+              <div class="flex">
+                <div class="text-nowrap">横屏</div>
+                <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
+                </a-radio-group>
+              </div>
+              <div class="flex">
+                <div class="text-nowrap">竖屏</div>
+                <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
+                </a-radio-group>
+              </div>
+            </a-form-item>
+            <a-form-item label="广告素材">
+              <a-card class="w-100">
+                <MaterialSelector
+                  v-for="(item, key) in form.materials"
+                  :key="key"
+                  :value="item"
+                  @upload="upload(key)"
+                />
+                <a-button @click="addMaterial">新增</a-button>
+              </a-card>
+            </a-form-item>
+          </a-col>
+          <a-col :span="12">
+            <a-form-item label="广告对象">
+              <div>
+                <a-radio-group
+                  v-model="form.type"
+                  type="button"
+                  :options="objectsOptions"
+                ></a-radio-group>
+                <div>
+                  <a-card>
+                    <template v-if="form.type === '0'">
+                      <DeviceSelector class="mt-8" />
+                    </template>
+                    <template v-else-if="form.type === '1'">
+                      <Group />
+                    </template>
+                    <template v-else> 全部设备 </template>
+                  </a-card>
+                </div>
+              </div>
+            </a-form-item>
+            <a-form-item label="时间选择">
+              <a-card class="w-100">
+                <TimeSelector
+                  v-for="(item, key) in form.publishTime"
+                  :key="key"
+                  :value="item"
+                ></TimeSelector>
+                <a-button @click="addTime">新增</a-button>
+              </a-card>
+            </a-form-item>
           </a-col>
         </a-row>
       </a-card>

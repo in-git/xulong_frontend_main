@@ -1,5 +1,5 @@
 import { collide } from "@/utils/utils";
-import { componentList, currentComponent } from "./data";
+import { componentList, componentObj, currentComponent } from "./data";
 import { DragBox } from "./types";
 
 const getPosition = (item: DragBox) => {
@@ -47,7 +47,9 @@ export const deleteComponent = () => {
   componentList.value = componentList.value.filter((e) => {
     return e.id !== currentComponent.value?.id;
   });
-  currentComponent.value = undefined;
+  currentComponent.value = {
+    ...componentObj
+  };
 };
 export const getMaxIndex = (): number => {
   if (componentList.value.length === 0) {

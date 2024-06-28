@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { showBoard, showForm, themForm } from "../data/form";
 
 const loading = ref(false);
@@ -50,7 +50,6 @@ const selectResolution = (item: IResolution) => {
   themForm.value.width = item.width;
   themForm.value.height = item.height;
   themForm.value.scale = item.scale;
-  console.log(themForm.value);
 };
 
 onMounted(async () => {
@@ -60,7 +59,16 @@ onMounted(async () => {
     mode: 1
   });
 
+  if (themForm.value.themeId) {
+    submit();
+  }
   resolutionList.value = data.rows;
+});
+
+watch(showForm, (v) => {
+  if (v) {
+    submit();
+  }
 });
 </script>
 

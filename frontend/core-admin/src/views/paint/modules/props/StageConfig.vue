@@ -28,15 +28,6 @@
         </a-button>
       </a-space>
     </x-collapse>
-
-    <!-- <a-modal
-      v-model:visible="modal.visible"
-      @ok="clear"
-      :title="t['警告']"
-      :ok-text="t['确定']"
-    >
-      {{ t["将会清空画布"] }}
-    </a-modal> -->
   </div>
 </template>
 

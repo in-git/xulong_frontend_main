@@ -3,11 +3,12 @@
     <TableVue></TableVue>
     <a-modal
       v-model:visible="showForm"
-      width="800px"
       popup-container=".draw"
       title="Edit"
       :footer="false"
       :mask-closable="false"
+      title-align="start"
+      fullscreen
     >
       <FormVue></FormVue>
     </a-modal>

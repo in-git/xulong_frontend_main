@@ -1,6 +1,6 @@
 <template>
   <div class="flex">
-    <a-range-picker v-model="startTime" @change="setTime" />
+    <a-range-picker v-model="startTime" show-time @change="setTime" />
     <WeekPicker v-model="data.work" />
   </div>
 </template>
@@ -29,6 +29,7 @@ const setTime = () => {
   const [start, end] = startTime.value;
   data.value.start = start;
   data.value.end = end;
+
   emit("update:value", data.value);
 };
 onMounted(() => {
