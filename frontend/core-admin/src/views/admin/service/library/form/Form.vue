@@ -53,6 +53,7 @@ import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
+const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
 
 const store = userStore();
@@ -119,7 +120,7 @@ const checkResource = (file: File) => {
         res(false);
       };
     } else if (libraryForm.value.type === "1") {
-      if (file.size > 5 * 1024 * 1024) {
+      if (file.size > VIDEO_LIMIT) {
         Message.warning(t.value["请选择小于5M的视频"]);
         res(false);
         return;
