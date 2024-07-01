@@ -81,19 +81,24 @@ const getResolution = () => {
 const uploadFile = async (file: FileItem): Promise<string | undefined> => {
   if (!file.file) return;
   let href = "";
+
   if (store.$state.oss) {
     const { url } = await ossUpload({
       file: file.file,
       randomName: true,
       type: libraryForm.value.type
     });
+
     libraryForm.value.uri = url;
 
     libraryForm.value.bytes = file.file?.size || 0;
+    href = url;
   } else {
     const { type } = libraryForm.value;
     const url = store.$state.paths[type];
+
     const { data } = await uploadToServer(`${url}`, file.file);
+
     if (data.code === 500) {
       loading.value = false;
       Message.warning(data.msg);
@@ -138,14 +143,27 @@ const checkResource = (file: File) => {
         canvas.height = video.videoHeight;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
-        const videoFile = base64toFile(base64, `${nanoid()}.png`);
+
+        const cover = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          const href = await uploadFile({
-            uid: nanoid(),
-            file: videoFile
-          });
-          if (href) {
-            libraryForm.value.cover = href;
+          if (store.$state.oss) {
+            const data = await uploadFile({
+              uid: nanoid(),
+              file: cover
+            });
+            if (data) {
+              libraryForm.value.cover = data;
+            }
+          } else {
+            const url = Object.values(store.$state.paths).find((path: any) => {
+              if (path.includes("image")) {
+                return path;
+              }
+              return null;
+            });
+
+            const { data } = await uploadToServer(`${url}`, cover);
+            libraryForm.value.cover = data.data;
           }
         }
       });

@@ -1,5 +1,5 @@
 <template>
-  <div class="canvas-container">
+  <div class="canvas-container" @mousedown="startDrag">
     <div class="parent" :style="style">
       <draggable-resizable-vue
         v-for="item in data"
@@ -32,9 +32,13 @@
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { computed, CSSProperties, onUnmounted } from "vue";
+import { computed, CSSProperties, onUnmounted, ref } from "vue";
 import { DragBox } from "../data/types";
 
+const stage = ref({
+  x: 0,
+  y: 0
+});
 const props = withDefaults(
   defineProps<{
     data: DragBox[];
@@ -49,7 +53,27 @@ const props = withDefaults(
     scale: 1
   }
 );
+const startDrag = (de: MouseEvent) => {
+  let startX = de.x;
+  let startY = de.y;
+  const target = de.target as HTMLElement;
+  if (!target.classList.contains("canvas-container")) return;
+  const mousemove = (me: MouseEvent) => {
+    const offsetX = me.x - startX;
+    const offsetY = me.y - startY;
 
+    stage.value.x += offsetX;
+    stage.value.y += offsetY;
+    startX = me.x;
+    startY = me.y;
+  };
+  const mouseup = () => {
+    document.removeEventListener("mousemove", mousemove);
+    document.removeEventListener("mouseup", mouseup);
+  };
+  document.addEventListener("mousemove", mousemove);
+  document.addEventListener("mouseup", mouseup);
+};
 const emit = defineEmits(["update:modelValue", "update:scale"]);
 
 const selectItem = (item: DragBox) => {
@@ -60,9 +84,7 @@ const wheelEvent = useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
   emit("update:scale", Math.min(Math.max(props.scale + delta, 0.2), 2));
 });
-const move = useEventListener("mousedown", () => {
-  console.log("down");
-});
+
 const style = computed((): CSSProperties => {
   const background = props.background ? `url(${props.background})` : "white";
   return {
@@ -70,14 +92,14 @@ const style = computed((): CSSProperties => {
     height: `${props.height}px`,
     background,
     transform: `scale(${props.scale})`,
-    border: "1px solid #ddd"
+    border: "1px solid #ddd",
+    left: `${stage.value.x}px`,
+    top: `${stage.value.y}px`
   };
 });
 
 onUnmounted(() => {
   wheelEvent();
-  move();
-  console.log("onUnmounted");
 });
 </script>
 

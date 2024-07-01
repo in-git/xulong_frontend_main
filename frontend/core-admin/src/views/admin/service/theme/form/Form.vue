@@ -58,15 +58,11 @@ onMounted(async () => {
     pageSize: 30,
     mode: 1
   });
-
-  if (themForm.value.themeId) {
-    submit();
-  }
   resolutionList.value = data.rows;
 });
 
 watch(showForm, (v) => {
-  if (v) {
+  if (v && themForm.value.themeId) {
     submit();
   }
 });

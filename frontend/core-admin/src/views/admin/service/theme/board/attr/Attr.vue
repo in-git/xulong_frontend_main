@@ -57,6 +57,7 @@ const edit = () => {
 
 <style lang="scss" scoped>
 .attr {
+  height: 100%;
   width: 300px;
 }
 </style>

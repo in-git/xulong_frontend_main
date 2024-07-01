@@ -1,15 +1,5 @@
 <template>
   <div class="product">
-    <a-card class="mb-8">
-      <div class="flex justify-between">
-        <div>选择区域</div>
-        <div class="flex justify-between align-center">
-          <div class="text-nowrap">
-            {{ currentComponent?.name || "NULL" }}
-          </div>
-        </div>
-      </div>
-    </a-card>
     <a-card :title="t['商品列表']" class="head">
       <template #extra>
         <a-input-search
@@ -20,7 +10,6 @@
         />
       </template>
       <div v-if="!!currentComponent.id">
-        {{ selectedProductIds }}
         <a-table
           v-model:selectedKeys="selectedProductIds"
           class="mt-8"

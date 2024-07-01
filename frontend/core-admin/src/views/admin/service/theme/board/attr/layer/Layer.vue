@@ -16,6 +16,8 @@
           </div>
         </li>
       </ul>
+
+      <a-empty v-if="componentList.length === 0" />
     </a-card>
   </div>
 </template>
