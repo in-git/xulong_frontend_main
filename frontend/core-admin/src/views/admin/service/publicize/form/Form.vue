@@ -4,14 +4,11 @@
       <a-card class="mb-8">
         <div class="flex justify-between">
           <div>基础信息</div>
-          <a-button
-            :loading="table.loading"
-            type="primary"
-            html-type="submit"
-            :disabled="step !== 3"
-          >
-            确定
-          </a-button>
+          <div>
+            <a-button @click="showForm = false">
+              <IconClose />
+            </a-button>
+          </div>
         </div>
       </a-card>
       <a-card class="mb-8">
@@ -102,6 +99,9 @@
           <template #extra> <a-button @click="addTime">新增</a-button></template>
           <a-empty v-if="form.publishTime.length === 0" />
         </a-card>
+        <div class="text-right mt-12">
+          <a-button :loading="table.loading" type="primary" html-type="submit"> 保存 </a-button>
+        </div>
       </a-col>
     </a-form>
     <FileSelector v-model:visible="visible" @change="selectFile"></FileSelector>
