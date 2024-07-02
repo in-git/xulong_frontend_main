@@ -1,14 +1,7 @@
 <template>
-  <div class="flex align-center core-head">
-    <div>{{ t["素材选择"] }}</div>
-    <div class="icon flex flex-s" @click="emit('update:visible', false)">
-      <IconClose />
-    </div>
-  </div>
-
   <div class="px-12">
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
-      <a-row :gutter="12">
+      <a-row :gutter="12" class="py-12">
         <a-col :span="6">
           <a-form-item :label="t['素材尺寸']">
             <a-select
@@ -22,11 +15,11 @@
         </a-col>
         <a-col :span="6">
           <a-form-item :label="t['素材名称']">
-            <a-input v-model="libraryQuery.name" allow-clear> </a-input>
+            <a-input-search v-model="libraryQuery.name" allow-clear @search="listLibrary">
+            </a-input-search>
           </a-form-item>
         </a-col>
-        <a-col :span="8">
-          <a-button @click="listLibrary"> {{ tc["查询"] }} </a-button>
+        <a-col :span="12" class="flex justify-right">
           <a-button
             type="primary"
             :disabled="selectedLibrary.length === 0"
@@ -34,6 +27,9 @@
             @click="emit('change')"
           >
             {{ tc["确定"] }}
+          </a-button>
+          <a-button status="danger" @click="emit('update:visible', false)">
+            <IconClose />
           </a-button>
         </a-col>
       </a-row>
@@ -76,5 +72,8 @@ const change = (current: number) => {
     cursor: pointer;
     height: 28px;
   }
+}
+:deep(.arco-form-item) {
+  margin: 0;
 }
 </style>

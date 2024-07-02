@@ -8,7 +8,8 @@
       :footer="false"
       :mask-closable="false"
       title-align="start"
-      fullscreen
+      width="1000px"
+      hide-title
     >
       <FormVue></FormVue>
     </a-modal>

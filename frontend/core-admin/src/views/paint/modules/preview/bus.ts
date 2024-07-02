@@ -9,7 +9,7 @@ export const send = async () => {
   const params = {
     stage: stageConfig.value,
     templateList: [],
-    lcd: currentStage.value.lcd
+    lcd: stageConfig.value.lcd
   };
 
   const result = await saveTpl(params, true);
@@ -20,17 +20,13 @@ export const send = async () => {
 };
 
 export const saveTemplate = async () => {
-  console.log(stageConfig.value.lcd);
-
   if (stageConfig.value.lcd) {
     stageConfig.value.id = currentStage.value.id;
   }
-  console.log(stageConfig.value.id, currentStage.value);
-
   const params = {
     stage: stageConfig.value,
     templateList: [],
-    lcd: currentStage.value.lcd
+    lcd: stageConfig.value.lcd
   };
   let flag = false;
 

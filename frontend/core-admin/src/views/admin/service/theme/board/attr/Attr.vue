@@ -12,10 +12,10 @@
             </a-input-number>
           </div>
           <div class="flex g-4 mt-4">
-            <a-input-number v-model="currentComponent.w">
+            <a-input-number v-model="currentComponent.w" disabled>
               <template #prepend>W</template>
             </a-input-number>
-            <a-input-number v-model="currentComponent.h">
+            <a-input-number v-model="currentComponent.h" disabled>
               <template #prepend> H</template>
             </a-input-number>
           </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="flex">
-    <a-row>
-      <a-col :span="8">
+    <a-row :gutter="12">
+      <a-col :span="7">
         <a-form-item>
           <template #label>
             <div class="text-nowrap mr-8">图片</div>
@@ -9,14 +9,18 @@
           <input v-model="data.url" />
           <a-button v-if="!data.url" @click="upload">上传</a-button>
           <template v-else>
-            <a-image :src="data.url" width="60px"></a-image>
-            <a-button type="outline" shape="circle" @click="data.url = ''">
-              <IconClose />
-            </a-button>
+            <div>
+              <a-image :src="data.url" width="60px"></a-image>
+              <div>
+                <a-button type="text" @click="data.url = ''">
+                  <IconClose />
+                </a-button>
+              </div>
+            </div>
           </template>
         </a-form-item>
       </a-col>
-      <a-col :span="8">
+      <a-col :span="7">
         <a-form-item>
           <template #label>
             <div class="text-nowrap mr-8">名称</div>
@@ -24,13 +28,18 @@
           <a-input v-model="data.name" />
         </a-form-item>
       </a-col>
-      <a-col :span="8">
+      <a-col :span="7">
         <a-form-item>
           <template #label>
             <div class="text-nowrap">时间</div>
           </template>
           <a-input-number v-model="data.second" />
         </a-form-item>
+      </a-col>
+      <a-col :span="3">
+        <a-button @click="del">
+          <IconDelete />
+        </a-button>
       </a-col>
     </a-row>
   </div>
@@ -39,7 +48,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 
-const emit = defineEmits(["upload"]);
+const emit = defineEmits(["upload", "del"]);
 type Data = {
   second: number;
   name: string;
@@ -52,6 +61,9 @@ const data = ref<Data>({
 });
 const upload = () => {
   emit("upload");
+};
+const del = () => {
+  emit("del");
 };
 const props = defineProps<{
   value: Data;

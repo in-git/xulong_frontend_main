@@ -1,7 +1,8 @@
 <template>
-  <div class="flex">
+  <div class="flex gc-12 align-center">
     <a-range-picker v-model="startTime" show-time @change="setTime" />
     <WeekPicker v-model="data.work" />
+    <a-button @click="del"> 删除 </a-button>
   </div>
 </template>
 
@@ -16,7 +17,7 @@ interface PublishTime {
   work: string[];
 }
 
-const emit = defineEmits(["update:value"]);
+const emit = defineEmits(["update:value", "del"]);
 const startTime = ref();
 const props = defineProps<{ value: PublishTime }>();
 const data = ref<PublishTime>({
@@ -25,6 +26,10 @@ const data = ref<PublishTime>({
   end: "",
   work: []
 });
+const del = () => {
+  emit("del");
+};
+
 const setTime = () => {
   const [start, end] = startTime.value;
   data.value.start = start;

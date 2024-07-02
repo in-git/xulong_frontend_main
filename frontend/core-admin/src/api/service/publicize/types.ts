@@ -3,12 +3,14 @@ interface PublishTime {
   start: string;
   end: string;
   work: string[];
+  id: string;
 }
 
 interface Material {
   name: string;
   second: number;
   url: string;
+  id: string;
 }
 
 interface Publicize {

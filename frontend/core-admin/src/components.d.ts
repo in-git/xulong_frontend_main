@@ -43,7 +43,13 @@ declare module 'vue' {
     ATabs: typeof import('ant-design-vue/es')['Tabs']
     ATag: typeof import('ant-design-vue/es')['Tag']
     AUpload: typeof import('ant-design-vue/es')['Upload']
+    Collapse: typeof import('./components/collapse/index.vue')['default']
+    Drag: typeof import('./components/drag/index.vue')['default']
+    DynoItem: typeof import('./components/drag-vue/components/DynoItem.vue')['default']
+    Header: typeof import('./components/drag/header.vue')['default']
+    Modal: typeof import('./components/modal/Modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    WeekPicker: typeof import('./components/WeekPicker.vue')['default']
   }
 }
