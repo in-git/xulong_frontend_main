@@ -146,14 +146,19 @@ const checkResource = (file: File) => {
 
         const cover = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          const data = await uploadFile({
+          const coverData = await uploadFile({
             uid: nanoid(),
             file: cover
           });
-          console.log("上传视频封面回调=", cover);
-
-          if (data) {
-            libraryForm.value.cover = data;
+          const videoData = await uploadFile({
+            uid: nanoid(),
+            file
+          });
+          if (coverData) {
+            libraryForm.value.cover = coverData;
+          }
+          if (videoData) {
+            libraryForm.value.uri = videoData;
           }
         }
       });
