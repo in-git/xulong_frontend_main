@@ -3,7 +3,7 @@ import { ref } from "vue";
 export const showForm = ref(false);
 const formObj: Publicize = {
   name: "",
-  publicizeSize: "1280*800",
+  publicizeSize: "800*450",
   materials: [],
   type: "0",
   objects: [],

@@ -37,7 +37,7 @@
         </div>
       </template>
       <template #imgSrc="{ record }">
-        <img :src="record.imgSrc" height="60" />
+        <img :src="`${record.imgSrc}?=${nanoid()}`" height="60" />
       </template>
     </a-table>
   </div>
@@ -46,6 +46,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
+import { nanoid } from "nanoid";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

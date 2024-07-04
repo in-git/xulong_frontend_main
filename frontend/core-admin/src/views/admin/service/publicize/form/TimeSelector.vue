@@ -1,7 +1,12 @@
 <template>
-  <div class="flex gc-12 align-center">
-    <a-range-picker v-model="startTime" show-time @change="setTime" />
-    <WeekPicker v-model="data.work" />
+  <div class="flex gc-12 align-center justify-between">
+    <div>
+      <a-range-picker v-model="startTime" show-time @change="setTime" />
+    </div>
+    <div>
+      <WeekPicker v-model="data.work" />
+    </div>
+
     <a-button @click="del"> 删除 </a-button>
   </div>
 </template>

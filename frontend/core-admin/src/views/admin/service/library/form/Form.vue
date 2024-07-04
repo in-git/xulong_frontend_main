@@ -94,6 +94,7 @@ const uploadFile = async (file: FileItem): Promise<string | undefined> => {
     libraryForm.value.bytes = file.file?.size || 0;
     href = url;
   } else {
+    /* 上传到本地 */
     const { type } = libraryForm.value;
     const url = store.$state.paths[type];
 

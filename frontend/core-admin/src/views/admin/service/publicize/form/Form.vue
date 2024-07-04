@@ -26,13 +26,13 @@
         <a-form-item label="广告区域">
           <a-card>
             <div class="flex">
-              <div class="text-nowrap">横屏</div>
-              <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
+              <div class="text-nowrap">竖屏</div>
+              <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
               </a-radio-group>
             </div>
             <div class="flex">
-              <div class="text-nowrap">竖屏</div>
-              <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
+              <div class="text-nowrap">横屏</div>
+              <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
               </a-radio-group>
             </div>
           </a-card>
