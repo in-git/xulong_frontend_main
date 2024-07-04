@@ -1,7 +1,7 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
@@ -13,7 +13,7 @@ export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme
   });
 }
 
-export const getTheme = (id: string) => {
+export const getTheme = (id: string): Promise<IResponse<LcdTheme>> => {
   return http.request({
     url: `/theme/template/${id}`,
     method: "get"

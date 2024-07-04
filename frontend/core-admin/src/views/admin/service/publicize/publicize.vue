@@ -8,6 +8,7 @@
       title-align="start"
       width="1000px"
       hide-title
+      :body-style="{ overflowY: 'hidden' }"
     >
       <FormVue></FormVue>
     </a-modal>

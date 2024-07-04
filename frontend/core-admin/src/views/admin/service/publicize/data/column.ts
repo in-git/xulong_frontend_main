@@ -21,10 +21,7 @@ const columns: TableColumnData[] = [
     title: "发布状态",
     dataIndex: "publishStatus"
   },
-  {
-    title: "部门ID",
-    dataIndex: "deptId"
-  },
+
   {
     title: "操作",
     dataIndex: "operation"

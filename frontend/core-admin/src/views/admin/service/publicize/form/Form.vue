@@ -19,90 +19,78 @@
         </a-steps>
       </a-card>
 
-      <a-row v-if="step === 1">
-        <a-col>
+      <a-card v-if="step === 1">
+        <a-form-item label="广告名称" field="name" required>
+          <a-input v-model="form.name" style="width: 200px"></a-input>
+        </a-form-item>
+        <a-form-item label="广告区域">
           <a-card>
-            <a-form-item label="广告名称" field="name" required>
-              <a-input v-model="form.name" style="width: 200px"></a-input>
-            </a-form-item>
-            <a-form-item label="广告区域">
-              <a-card>
-                <div class="flex">
-                  <div class="text-nowrap">横屏</div>
-                  <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
-                  </a-radio-group>
-                </div>
-                <div class="flex">
-                  <div class="text-nowrap">竖屏</div>
-                  <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
-                  </a-radio-group>
-                </div>
-              </a-card>
-            </a-form-item>
-            <a-form-item label="广告素材">
-              <a-card
-                class="w-100"
-                title="动态新增"
-                :body-style="{ height: '400px', 'overflow-y': 'auto' }"
-              >
-                <MaterialSelector
-                  v-for="(item, key) in form.materials"
-                  :key="key"
-                  :value="item"
-                  @upload="upload(key)"
-                  @del="delMaterial(item.id)"
-                />
-                <template #extra>
-                  <a-button @click="addMaterial">新增</a-button>
-                </template>
-                <a-empty v-if="form.materials.length === 0" />
-              </a-card>
-            </a-form-item>
-          </a-card>
-        </a-col>
-      </a-row>
-
-      <a-row v-else-if="step === 2">
-        <a-col :span="24">
-          <a-card title="素材">
-            <div>
-              <a-radio-group
-                v-model="form.type"
-                type="button"
-                class="mb-4"
-                :options="objectsOptions"
-              ></a-radio-group>
-              <div>
-                <a-card :body-style="{ height: '400px', 'overflow-y': 'auto' }">
-                  <template v-if="form.type === '0'">
-                    <DeviceSelector />
-                  </template>
-                  <template v-else-if="form.type === '1'">
-                    <Group />
-                  </template>
-                  <template v-else> 全部设备 </template>
-                </a-card>
-              </div>
+            <div class="flex">
+              <div class="text-nowrap">横屏</div>
+              <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
+              </a-radio-group>
+            </div>
+            <div class="flex">
+              <div class="text-nowrap">竖屏</div>
+              <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
+              </a-radio-group>
             </div>
           </a-card>
-        </a-col>
-      </a-row>
+        </a-form-item>
+        <a-form-item label="广告素材">
+          <a-card title="动态新增" class="w-100" :body-style="bodyStyle">
+            <MaterialSelector
+              v-for="(item, key) in form.materials"
+              :key="key"
+              :value="item"
+              @upload="upload(key)"
+              @del="delMaterial(item.id)"
+            />
+            <template #extra>
+              <a-button @click="addMaterial">新增</a-button>
+            </template>
+            <a-empty v-if="form.materials.length === 0" />
+          </a-card>
+        </a-form-item>
+      </a-card>
 
-      <a-col v-else-if="step === 3" :span="24">
-        <a-card title="时间" :body-style="{ height: '400px', 'overflow-y': 'auto' }">
-          <TimeSelector
-            v-for="(item, key) in form.publishTime"
-            :key="key"
-            :value="item"
-            @del="delTime(item.id)"
-          ></TimeSelector>
-          <template #extra> <a-button @click="addTime">新增</a-button></template>
-          <a-empty v-if="form.publishTime.length === 0" />
-        </a-card>
-        <div class="text-right mt-12">
-          <a-button :loading="table.loading" type="primary" html-type="submit"> 保存 </a-button>
+      <a-card v-else-if="step === 2" title="素材">
+        <div>
+          <a-radio-group
+            v-model="form.type"
+            type="button"
+            class="mb-4"
+            :options="objectsOptions"
+          ></a-radio-group>
+          <div>
+            <a-card :body-style="bodyStyle">
+              <template v-if="form.type === '0'">
+                <DeviceSelector />
+              </template>
+              <template v-else-if="form.type === '1'">
+                <Group />
+              </template>
+              <template v-else>
+                <div class="text-center pt-32 text-999">已选择全部设备</div>
+              </template>
+            </a-card>
+          </div>
         </div>
-      </a-col>
+      </a-card>
+
+      <a-card v-else-if="step === 3" title="时间" :body-style="bodyStyle">
+        <TimeSelector
+          v-for="(item, key) in form.publishTime"
+          :key="key"
+          :value="item"
+          @del="delTime(item.id)"
+        ></TimeSelector>
+        <template #extra> <a-button @click="addTime">新增</a-button></template>
+        <a-empty v-if="form.publishTime.length === 0" />
+      </a-card>
+      <div v-if="step === 3" class="text-right mt-12">
+        <a-button :loading="table.loading" type="primary" html-type="submit"> 保存 </a-button>
+      </div>
     </a-form>
     <FileSelector v-model:visible="visible" @change="selectFile"></FileSelector>
   </div>
@@ -127,6 +115,7 @@ import TimeSelector from "./TimeSelector.vue";
 const step = ref(1);
 const visible = ref();
 const index = ref();
+const bodyStyle = { height: "400px", "overflow-y": "auto" };
 const upload = (key: number) => {
   visible.value = true;
   index.value = key;

@@ -30,6 +30,7 @@
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
+import { resp } from "@/utils/form";
 import { watch } from "vue";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
@@ -50,7 +51,7 @@ const bound = async () => {
     mediaId: form.value.mediaId,
     components: componentList.value
   };
-  boundMedia(data);
+  resp(boundMedia, data);
 };
 
 const selectItem = (item: DragBox) => {

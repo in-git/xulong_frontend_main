@@ -1,18 +1,42 @@
 <template>
   <div class="group">
-    <a-select placeholder="请选择分组" :options="options"></a-select>
+    <a-list>
+      <template #header> 分组列表 </template>
+      <a-list-item
+        v-for="(item, key) in options"
+        :key="key"
+        :class="{ active: form.objects.includes(item.label!) }"
+        class="cursor-pointer"
+        @click="selectItem(item)"
+      >
+        {{ item.label }}
+      </a-list-item>
+    </a-list>
+
+    <a-empty v-if="options?.length === 0" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { labelOptions } from "@/api/service/lcd-device/lcd-device";
+import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
+import { form } from "../data/form";
 
-const options = ref();
+const options = ref<SelectOptionData[]>();
+
 onMounted(async () => {
   const data = await labelOptions();
   options.value = data.data;
 });
+
+const selectItem = (item: SelectOptionData) => {
+  form.value.objects.push(item.label!);
+};
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.active {
+  color: var(--primary);
+}
+</style>

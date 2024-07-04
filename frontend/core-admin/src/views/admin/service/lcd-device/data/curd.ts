@@ -7,7 +7,9 @@ import {
 import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
+import { getTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
+import { currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
 
@@ -50,8 +52,16 @@ export const getTagSize = async () => {
     });
   }
 };
-export const dispatch = (record: Media) => {
+export const dispatch = async (record: Media) => {
   form.value = record;
+  showForm.value = false;
+  const templateId = `${form.value.templateId}`;
+  if (templateId) {
+    const themeData = await getTheme(templateId);
+    currentTemplate.value = templateId;
+    console.log(themeData);
+  }
+
   dispatchModal.value = true;
 };
 

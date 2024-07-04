@@ -1,7 +1,7 @@
 <template>
-  <div class="flex">
+  <div>
     <a-row :gutter="12">
-      <a-col :span="7">
+      <a-col :span="6">
         <a-form-item>
           <template #label>
             <div class="text-nowrap mr-8">图片</div>
@@ -9,12 +9,10 @@
           <input v-model="data.url" />
           <a-button v-if="!data.url" @click="upload">上传</a-button>
           <template v-else>
-            <div>
-              <a-image :src="data.url" width="60px"></a-image>
-              <div>
-                <a-button type="text" @click="data.url = ''">
-                  <IconClose />
-                </a-button>
+            <div class="image relative">
+              <img :src="data.url" width="60px" />
+              <div class="absolute close">
+                <IconClose @click="data.url = ''" />
               </div>
             </div>
           </template>
@@ -49,6 +47,7 @@
 import { onMounted, ref } from "vue";
 
 const emit = defineEmits(["upload", "del"]);
+
 type Data = {
   second: number;
   name: string;
@@ -79,5 +78,10 @@ input {
   border: 1px solid #000;
   opacity: 0;
   position: absolute;
+}
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 </style>

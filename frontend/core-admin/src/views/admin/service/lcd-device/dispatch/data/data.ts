@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { DragBox } from "../../../theme/board/data/types";
 
-export const currentTemplate = ref<string>();
+export const currentTemplate = ref<string>("");
 export const previewImage = ref<string>("");
 
 export const selectedProductIds = ref<string[]>([]);

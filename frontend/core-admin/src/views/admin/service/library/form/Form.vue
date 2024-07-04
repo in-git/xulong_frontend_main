@@ -20,7 +20,7 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
-      <a-form-item v-if="libraryForm.cover" :label="t['素材封面']">
+      <a-form-item v-if="libraryForm.type === '1'" :label="t['素材封面']">
         <img :src="libraryForm.cover" height="120" />
       </a-form-item>
       <a-form-item :label="t['素材名称']" required field="name">
@@ -146,24 +146,14 @@ const checkResource = (file: File) => {
 
         const cover = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          if (store.$state.oss) {
-            const data = await uploadFile({
-              uid: nanoid(),
-              file: cover
-            });
-            if (data) {
-              libraryForm.value.cover = data;
-            }
-          } else {
-            const url = Object.values(store.$state.paths).find((path: any) => {
-              if (path.includes("image")) {
-                return path;
-              }
-              return null;
-            });
+          const data = await uploadFile({
+            uid: nanoid(),
+            file: cover
+          });
+          console.log("上传视频封面回调=", cover);
 
-            const { data } = await uploadToServer(`${url}`, cover);
-            libraryForm.value.cover = data.data;
+          if (data) {
+            libraryForm.value.cover = data;
           }
         }
       });

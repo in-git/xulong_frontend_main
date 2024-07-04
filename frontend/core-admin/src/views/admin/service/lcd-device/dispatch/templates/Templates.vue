@@ -43,7 +43,10 @@
               </template>
               <a-card-meta :title="item.themeName">
                 <template #description>
-                  <div>{{ item.width }}|| - {{ item.height }}</div>
+                  {{ currentTemplate }}
+                  <div>
+                    {{ item.themeId }}
+                  </div>
                 </template>
               </a-card-meta>
             </a-card>
