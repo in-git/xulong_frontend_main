@@ -82,11 +82,13 @@ const selectItem = (item: DragBox) => {
 
 const wheelEvent = useEventListener("wheel", (e) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
-  emit("update:scale", Math.min(Math.max(props.scale + delta, 0.2), 2));
+  const scaleDelta = Number(Math.min(Math.max(props.scale + delta, 0.2), 2).toFixed(1));
+  emit("update:scale", scaleDelta);
 });
 
 const style = computed((): CSSProperties => {
   const background = props.background ? `url(${props.background})` : "white";
+
   return {
     width: `${props.width}px`,
     height: `${props.height}px`,

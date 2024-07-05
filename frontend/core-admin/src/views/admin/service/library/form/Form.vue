@@ -196,15 +196,14 @@ const setUri = async () => {
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
+
   try {
-    if (!file.file) return;
     if (libraryForm.value.resId) {
       const { msg } = await updateLibrary(libraryForm.value);
       Message.success(msg);
     } else {
+      if (!file.file) return;
       libraryForm.value.uri = "";
-
-      /*  */
       const url = await uploadFile(file);
       if (url) {
         libraryForm.value.uri = url;
@@ -219,6 +218,8 @@ const submit = async () => {
     showLibraryForm.value = !showLibraryForm.value;
     loading.value = false;
   } catch (error) {
+    console.log(error);
+
     loading.value = false;
   }
 };
