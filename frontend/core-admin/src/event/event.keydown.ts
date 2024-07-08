@@ -1,5 +1,4 @@
 import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
-import { mediaPlugin } from "@/plugins/media";
 import { copyShape, pasteShape } from "@/store/events/shape.actions";
 import {
   createBarcode,
@@ -20,10 +19,6 @@ import {
 import { allowPaste, currentStage, stageConfig } from "../data/bus/stage";
 
 const altMap: any = {
-  /* 渲染矩形 */
-  1() {
-    mediaPlugin.value = true;
-  },
   2() {
     createBarcode();
   },

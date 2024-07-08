@@ -6,15 +6,17 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import directives from "./directives/index";
 import plugins from "./plugins";
-import router, { loadServiceComponents } from "./router/index";
+import router, { globComponents, loadServiceComponents } from "./router/index";
 
 import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";
 import "in-less";
 
+loadServiceComponents();
+
 const pinia = createPinia();
 const app = createApp(App);
-loadServiceComponents();
+
 pinia.use(piniaPluginPersistedstate);
 app.use(router);
 app.use(plugins);

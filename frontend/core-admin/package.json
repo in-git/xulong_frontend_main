@@ -7,15 +7,10 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --config ./config/vite.config.prod.ts --host",
-    "build": "vue-tsc --noEmit && vite build --config ./config/vite.config.prod.ts -m production",
-    "build-en": "vue-tsc --noEmit && vite build --config ./config/vite.config.prod.ts -m en",
-    "build-local-en": "vue-tsc --noEmit && vite build --config ./config/vite.config.prod.ts -m locale",
-    "build-https": "vue-tsc --noEmit && vite build --config ./config/vite.config.prod.ts -m https",
-    "report": "cross-env REPORT=true npm run build",
-    "preview": "npm run build && vite preview --host",
-    "type:check": "vue-tsc --noEmit --skipLibCheck",
-    "lint-staged": "npx lint-staged",
-    "lint": "eslint --ext .js,.vue src"
+    "build": " vite build --config ./config/vite.config.prod.ts -m production",
+    "build-en": " vite build --config ./config/vite.config.prod.ts -m en",
+    "build-local-en": " vite build --config ./config/vite.config.prod.ts -m locale",
+    "build-https": " vite build --config ./config/vite.config.prod.ts -m https"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx}": [

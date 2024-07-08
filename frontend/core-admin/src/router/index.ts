@@ -34,22 +34,28 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes
 });
+export const globComponents = ref();
+const components = import.meta.glob("../views/admin/service/*/*.vue");
+/**
+ * @description:
+ * 加载本地组件
+ * 使路径与 数据库中component 的组件路径完全一致
+ */
 export const loadServiceComponents = () => {
-  Object.keys(modules).forEach((path: any) => {
-    const name = extractFileName(path);
+  const obj: any = {};
+  Object.keys(components).forEach((path: string) => {
+    const component: any = components[path];
+    const componentPath = path.replace("../views/admin/service/", "").replace(".vue", "");
+    obj[componentPath.split("/")[0]] = component;
+  });
+  globComponents.value = obj;
+  Object.keys(globComponents.value).forEach((e) => {
     router.addRoute({
-      path: `/${name}`,
-      name,
-      component: () => import(/* @vite-ignore */ `${path}`)
+      name: e,
+      component: globComponents.value[e],
+      path: `/${e}`
     });
   });
 };
-router.beforeEach((to) => {
-  const token = getToken();
-  if (to.path === "/home" && !token) {
-    return { name: "login" };
-  }
-  return undefined;
-});
 
 export default router;
