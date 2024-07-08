@@ -14,12 +14,14 @@ import { getToken } from "./store/modules/user/utils";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import LoginVue from "./views/login/LoginVue.vue";
 
-const comLang = computed(() => {
-  return import.meta.env.VITE_APP_MODE || "en";
-});
 const locales: any = {
   zh: zhCN,
   en: enUS,
   lg_4: th
 };
+const mode = import.meta.env.VITE_LANG;
+
+const comLang = computed(() => {
+  return locales[mode || "en"];
+});
 </script>

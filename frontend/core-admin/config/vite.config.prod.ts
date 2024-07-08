@@ -8,12 +8,7 @@ import baseConfig from "./vite.config.base";
 export default mergeConfig(
   {
     mode: "production",
-    plugins: [
-      configCompressPlugin("gzip"),
-      configVisualizerPlugin(),
-      configArcoResolverPlugin(),
-      configImageminPlugin()
-    ],
+
     build: {
       rollupOptions: {
         output: {

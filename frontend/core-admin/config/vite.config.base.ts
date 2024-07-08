@@ -4,13 +4,7 @@ import { defineConfig } from "vite";
 import viteImagemin from "./plugin/imagemin";
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    viteImagemin()
-    // vueJsx(),
-    // svgLoader({ svgoConfig: {} }),
-    // configArcoStyleImportPlugin(),
-  ],
+  plugins: [vue(), viteImagemin()],
   resolve: {
     alias: [
       {
@@ -23,11 +17,11 @@ export default defineConfig({
       },
       {
         find: "vue-i18n",
-        replacement: "vue-i18n/dist/vue-i18n.cjs.js" // Resolve the i18n warning issue
+        replacement: "vue-i18n/dist/vue-i18n.cjs.js"
       },
       {
         find: "vue",
-        replacement: "vue/dist/vue.esm-bundler.js" // compile template
+        replacement: "vue/dist/vue.esm-bundler.js"
       }
     ],
     extensions: [".ts", ".js"]
@@ -41,8 +35,5 @@ export default defineConfig({
         additionalData: '@use "@/assets/style/variable.scss" as *;'
       }
     }
-  },
-  build: {
-    target: "es2015"
   }
 });
