@@ -3,12 +3,10 @@ import { resolve } from "path";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import { defineConfig } from "vite";
-import viteImagemin from "./plugin/imagemin";
 
 export default defineConfig({
   plugins: [
     vue(),
-    viteImagemin(),
     AutoImport({
       dts: "src/auto-imports.d.ts",
       imports: ["vue"],
