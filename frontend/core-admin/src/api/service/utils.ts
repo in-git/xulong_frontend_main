@@ -191,7 +191,6 @@ export const ossUpload = async (config: OssUploadParams) => {
 
   const data = await client.put(fullName, config.file, options);
   await client.putACL(fullName, "public-read");
-  console.log(data);
 
   return data;
 };
