@@ -63,8 +63,8 @@ interface FormState {
   password: string;
   remember: boolean;
 }
-
-const mode = import.meta.env.MODE;
+const isProduction = import.meta.env.VITE_APP_MODE === "development";
+const langMode = import.meta.env.VITE_LANG;
 
 const lang = ref({
   logo: "ESL管理系统",
@@ -87,7 +87,7 @@ const en = {
   password: "Password"
 };
 
-if (mode === "development") {
+if (langMode === "zh") {
   lang.value = zh;
 } else {
   lang.value = en;
@@ -95,7 +95,6 @@ if (mode === "development") {
 
 const route = useRoute();
 const loading = ref(false);
-const isProduction = import.meta.env.VITE_APP_MODE === "development";
 
 onMounted(async () => {
   if (getToken()) {
