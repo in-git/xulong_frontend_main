@@ -20,7 +20,7 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
-      <a-form-item v-if="libraryForm.cover" :label="t['素材封面']">
+      <a-form-item v-if="libraryForm.type === '1' && libraryForm.cover" :label="t['素材封面']">
         <img :src="libraryForm.cover" height="120" />
       </a-form-item>
       <a-form-item :label="t['素材名称']" required field="name">
@@ -53,6 +53,7 @@ import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
+const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
 
 const store = userStore();
@@ -80,19 +81,25 @@ const getResolution = () => {
 const uploadFile = async (file: FileItem): Promise<string | undefined> => {
   if (!file.file) return;
   let href = "";
+
   if (store.$state.oss) {
     const { url } = await ossUpload({
       file: file.file,
       randomName: true,
       type: libraryForm.value.type
     });
+
     libraryForm.value.uri = url;
 
     libraryForm.value.bytes = file.file?.size || 0;
+    href = url;
   } else {
+    /* 上传到本地 */
     const { type } = libraryForm.value;
     const url = store.$state.paths[type];
+
     const { data } = await uploadToServer(`${url}`, file.file);
+
     if (data.code === 500) {
       loading.value = false;
       Message.warning(data.msg);
@@ -119,7 +126,7 @@ const checkResource = (file: File) => {
         res(false);
       };
     } else if (libraryForm.value.type === "1") {
-      if (file.size > 5 * 1024 * 1024) {
+      if (file.size > VIDEO_LIMIT) {
         Message.warning(t.value["请选择小于5M的视频"]);
         res(false);
         return;
@@ -137,14 +144,22 @@ const checkResource = (file: File) => {
         canvas.height = video.videoHeight;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
-        const videoFile = base64toFile(base64, `${nanoid()}.png`);
+
+        const cover = base64toFile(base64, `${nanoid()}.png`);
         if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
-          const href = await uploadFile({
+          const coverData = await uploadFile({
             uid: nanoid(),
-            file: videoFile
+            file: cover
           });
-          if (href) {
-            libraryForm.value.cover = href;
+          const videoData = await uploadFile({
+            uid: nanoid(),
+            file
+          });
+          if (coverData) {
+            libraryForm.value.cover = coverData;
+          }
+          if (videoData) {
+            libraryForm.value.uri = videoData;
           }
         }
       });
@@ -181,15 +196,14 @@ const setUri = async () => {
 const submit = async () => {
   const file = fileList.value[0];
   loading.value = true;
+
   try {
-    if (!file.file) return;
     if (libraryForm.value.resId) {
       const { msg } = await updateLibrary(libraryForm.value);
       Message.success(msg);
     } else {
+      if (!file.file) return;
       libraryForm.value.uri = "";
-
-      /*  */
       const url = await uploadFile(file);
       if (url) {
         libraryForm.value.uri = url;
