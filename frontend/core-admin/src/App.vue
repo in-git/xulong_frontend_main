@@ -14,10 +14,8 @@ import { getToken } from "./store/modules/user/utils";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import LoginVue from "./views/login/LoginVue.vue";
 
-const isProduction = import.meta.env.VITE_APP_MODE === "development";
-
 const comLang = computed(() => {
-  return isProduction ? "zh" : "en";
+  return import.meta.env.VITE_APP_MODE || "en";
 });
 const locales: any = {
   zh: zhCN,
