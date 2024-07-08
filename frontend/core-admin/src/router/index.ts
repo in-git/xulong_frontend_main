@@ -35,12 +35,12 @@ const router = createRouter({
   routes
 });
 export const loadServiceComponents = () => {
-  Object.keys(modules).forEach((path: string) => {
+  Object.keys(modules).forEach((path: any) => {
     const name = extractFileName(path);
     router.addRoute({
       path: `/${name}`,
       name,
-      component: () => import(path)
+      component: () => import(/* @vite-ignore */ `${path}`)
     });
   });
 };

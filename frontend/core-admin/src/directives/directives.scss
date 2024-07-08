@@ -20,63 +20,21 @@
     -webkit-transform: scale(2);
     -ms-transform: scale(2);
     transform: scale(2);
-    -webkit-transition: opacity 1.2s ease-out, -webkit-transform 0.6s ease-out;
-    transition: opacity 1.2s ease-out, -webkit-transform 0.6s ease-out;
-    transition: opacity 1.2s ease-out, transform 0.6s ease-out;
-    transition: opacity 1.2s ease-out, transform 0.6s ease-out, -webkit-transform 0.6s ease-out;
+    -webkit-transition:
+        opacity 1.2s ease-out,
+        -webkit-transform 0.6s ease-out;
+    transition:
+        opacity 1.2s ease-out,
+        -webkit-transform 0.6s ease-out;
+    transition:
+        opacity 1.2s ease-out,
+        transform 0.6s ease-out;
+    transition:
+        opacity 1.2s ease-out,
+        transform 0.6s ease-out,
+        -webkit-transform 0.6s ease-out;
 }
 
-.v-tooltip-parent {
-    position: relative;
-    &:hover {
-        .v-tips {
-            display: block;
-        }
-    }
-    /* tips/css */
-
-    /* --width：来自canvas的计算属性 */
-    .v-tips {
-        position: absolute;
-        background-color: #121211;
-        color: #eee !important;
-        text-align: center;
-        z-index: 45;
-        padding: 4px 12px;
-        line-height: 24px;
-        border-radius: 4px;
-        white-space: normal;
-        display: none;
-        white-space: nowrap;
-        font-size: 12px;
-        &:hover {
-            .tooltip-top {
-                display: block;
-            }
-        }
-    }
-    .tooltip-top {
-        bottom: calc(100% + 5px);
-        left: 50%;
-        transform: translateX(-50%);
-    }
-    .tooltip-left {
-        top: 0;
-        right: calc(100% + 4px);
-        height: fit-content;
-    }
-    .tooltip-right {
-        top: 0;
-        left: 100%;
-        height: fit-content;
-    }
-    .tooltip-bottom {
-        top: calc(100% + 5px);
-        left: calc(50%);
-        transform: translateX(-50%);
-        height: fit-content;
-    }
-}
 .v-loading {
     position: absolute;
     top: 50%;
