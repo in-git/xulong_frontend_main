@@ -4,12 +4,12 @@
       <a-form-item field="roleKey" :label="t['角色名称']">
         <a-input v-model="form.roleName"></a-input>
       </a-form-item>
-      <a-form-item field="roleKey" :label="t['权限字符']">
+      <!-- <a-form-item field="roleKey" :label="t['权限字符']">
         <a-input v-model="form.roleKey"></a-input>
       </a-form-item>
       <a-form-item field="roleSort" :label="t['排序']" required>
         <a-input-number v-model="form.roleSort"></a-input-number>
-      </a-form-item>
+      </a-form-item> -->
       <a-form-item field="remark" :label="t['备注']">
         <a-textarea v-model="form.remark" auto-size></a-textarea>
       </a-form-item>
@@ -45,6 +45,7 @@ import { addRole, updateRole } from "@/api/service/user/roles";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { ref } from "vue";
+import { nanoid } from "nanoid";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import { treeData } from "../data/table";
@@ -58,6 +59,7 @@ const checkStrictly = ref(false);
 const submit = async () => {
   loading.value = true;
   if (!form.value.roleId) {
+    form.value.roleKey = nanoid();
     await resp(addRole, form.value);
   } else {
     await resp(updateRole, form.value);

@@ -6,10 +6,6 @@ const columns: TableColumnData[] = [
     dataIndex: "roleName"
   },
   {
-    title: "权限字符",
-    dataIndex: "roleKey"
-  },
-  {
     title: "操作",
     dataIndex: "operation",
     slotName: "operation"
