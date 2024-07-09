@@ -47,6 +47,13 @@
           {{ isOnline(record.status) }}
         </span>
       </template>
+      <template #goodsName="{ record }">
+        <div class="flex g-2">
+          <a-tag v-for="(item, k) in record.goodsName.split(',')" v-show="item" :key="k">
+            {{ item }}
+          </a-tag>
+        </div>
+      </template>
     </a-table>
     <Group />
   </div>

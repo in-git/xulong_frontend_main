@@ -7,7 +7,7 @@ import {
 import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { getTheme } from "@/api/service/theme/theme";
+import { getTheme, previewTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
@@ -62,10 +62,14 @@ export const dispatch = async (record: Media) => {
       const { data } = await getTheme(templateId);
       if (data) {
         componentList.value = data.image;
-        mediaData.ref.forEach((e: any, i: number) => {
+        mediaData.ref.forEach(async (e: any, i: number) => {
           const component = componentList.value[i];
           if (component) {
             component.productIds = [e.value];
+            if (e.value && component.templateId) {
+              const { data: imageData } = await previewTheme(e.value, component.templateId);
+              component.imageSrc = imageData;
+            }
           }
         });
 

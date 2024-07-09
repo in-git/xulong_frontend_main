@@ -28,8 +28,6 @@ import { edit } from "./data/curd";
 const route = useRoute();
 const { id } = route.query;
 if (id) {
-  console.log(id);
-
   edit(`${id}`);
 }
 onUnmounted(() => {
