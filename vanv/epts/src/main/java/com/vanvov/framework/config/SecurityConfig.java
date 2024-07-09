@@ -97,7 +97,7 @@ public class SecurityConfig {
                 // 过滤请求
                 .authorizeRequests()
                 // 对于登录login 验证码captchaImage 允许匿名访问
-                .antMatchers("/login", "/captchaImage", "/v2/sys/api/register", "/v2/sys/api/token", "/v2/sunlux/esl/**", "/demo", "/t_redis").anonymous()
+                .antMatchers("/login", "/captchaImage", "/v2/sys/api/register", "/v2/sys/api/token", "/v2/sys/api/tToken", "/v2/sunlux/esl/**", "/demo", "/t_redis").anonymous()
                 .antMatchers(HttpMethod.GET, "/*.html", "/**/*.html", "/**/*.css", "/**/*.js").permitAll()
                 .antMatchers(urls).permitAll().antMatchers("/profile/**").anonymous()
                 .antMatchers("/common/download**").anonymous()
