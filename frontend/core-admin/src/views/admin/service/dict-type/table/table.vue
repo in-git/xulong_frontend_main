@@ -58,8 +58,16 @@ const pageChange = (page: number) => {
   query.value.pageNum = page;
   list();
 };
+
+/**
+ * 处理分页大小变化的函数
+ * 当用户更改每页显示的条目数量时，此函数会更新 query 对象中的 pageNum 属性，然后调用 list 函数以刷新数据列表
+ * @param pageSize - 用户选择的新分页大小
+ */
 const pageSizeChange = (pageSize: number) => {
+  // 更新 query 对象中的 pageNum 属性为新的分页大小
   query.value.pageNum = pageSize;
+  // 调用 list 函数，可能是为了获取或刷新数据列表
   list();
 };
 </script>

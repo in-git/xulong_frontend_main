@@ -64,8 +64,6 @@ export class Interceptors {
       },
       (error) => {
         if (error.message === "Network Error") {
-          // clearToken()
-          // window.location.href = "/";
           return;
         }
 
@@ -85,8 +83,6 @@ export class Interceptors {
         }
 
         Message.warning(`error:${error}`);
-        // clearToken()
-        // window.location.reload()
         const err = { errCode: -110, errMsg: error.message || "Error" };
         // eslint-disable-next-line consistent-return
         return Promise.resolve(err);

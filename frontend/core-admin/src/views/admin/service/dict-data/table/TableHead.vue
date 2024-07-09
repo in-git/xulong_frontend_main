@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> List </template>
+      <template #title> 字典数据 </template>
 
       <a-form
         :model="{}"

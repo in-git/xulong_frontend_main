@@ -10,7 +10,7 @@ export class HttpServer {
     this.axios = new Interceptors().getInterceptors();
   }
 
-  request(config: AxiosRequestConfig): Promise<any> {
+  request<T>(config: AxiosRequestConfig): Promise<any> {
     return new Promise((resolve, reject) => {
       this.axios(config)
         .then((res: AxiosResponse) => {

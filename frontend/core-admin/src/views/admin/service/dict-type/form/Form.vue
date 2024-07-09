@@ -2,14 +2,11 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item label="Label1">
-          <a-input></a-input>
+        <a-form-item label="字典名称" name="dictName" required>
+          <a-input v-model="form.dictName"></a-input>
         </a-form-item>
-        <a-form-item label="Label2">
-          <a-input-number></a-input-number>
-        </a-form-item>
-        <a-form-item label="Label3">
-          <a-textarea></a-textarea>
+        <a-form-item label="字典值" name="dictType" required>
+          <a-input v-model="form.dictType"></a-input>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
@@ -20,16 +17,17 @@
 <script setup lang="ts">
 import { resp } from "@/utils/form";
 import { ref } from "vue";
+import { addDictType, updateDictType } from "@/api/service/dict/data/dict.data";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (form.value.id) {
-    await resp(undefined, form.value);
+  if (!form.value.id) {
+    await resp(addDictType, form.value);
   } else {
-    await resp(undefined, form.value);
+    await resp(updateDictType, form.value);
   }
   loading.value = false;
   list();

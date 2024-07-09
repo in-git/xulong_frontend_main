@@ -47,15 +47,26 @@ import {
   previewToggle,
   selectedProductIds
 } from "../data/data";
+/* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
+
+/*
+ * bound 函数，用于将媒体与当前选中的模板进行绑定
+ */
 const bound = async () => {
+  // 构建请求数据
   const data = {
+    // 当前选中的模板 ID
     themeId: currentTemplate.value,
+    // 表单中的媒体 ID
     mediaId: form.value.mediaId,
+    // 组件列表
     components: componentList.value
   };
+  // 等待 boundMedia 接口响应
   await resp(boundMedia, data);
+  // 绑定完成后，关闭模态框
   dispatchModal.value = false;
 };
 
