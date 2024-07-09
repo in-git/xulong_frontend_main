@@ -80,7 +80,7 @@ public class EptThemeTemplateVo extends PramsVo implements Serializable {
     /**
      * 视频
      */
-    private String imageSrc;
+    private String imgSrc;
 
     /**
      * 图片

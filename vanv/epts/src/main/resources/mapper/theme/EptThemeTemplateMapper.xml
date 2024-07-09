@@ -10,7 +10,7 @@
         <result property="height" column="height"/>
         <result property="background" column="background"/>
         <result property="texture" column="texture"/>
-        <result property="imageSrc" column="image_src"/>
+        <result property="imgSrc" column="img_src"/>
         <result property="image" column="image" jdbcType="JAVA_OBJECT"
                 javaType="com.alibaba.fastjson2.JSONArray"
                 typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
