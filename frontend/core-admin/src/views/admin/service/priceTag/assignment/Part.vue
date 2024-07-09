@@ -46,7 +46,7 @@ import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { computed, onMounted, ref } from "vue";
 import { selectKeys } from "../../goods/category/category";
-import { selectedKeys, tableData } from "../form";
+import { selectedKeys, tableData } from "../data/form";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
@@ -153,3 +153,4 @@ $max-height: 420px;
   }
 }
 </style>
+../data/form

@@ -29,7 +29,7 @@ import { saveAndSend } from "@/api/service/priceTag/priceTag";
 import translate from "@/hook/useTranslate";
 import { Message } from "@arco-design/web-vue";
 import { computed, ref } from "vue";
-import { form, stationList } from "../priceTag/form";
+import { form, stationList } from "../priceTag/data/form";
 import { goodsList, showDispatch } from "./form";
 
 const loading = ref(false);
@@ -99,3 +99,4 @@ const save = () => {
   }
 }
 </style>
+../priceTag/data/form

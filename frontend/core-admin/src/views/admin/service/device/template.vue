@@ -63,7 +63,7 @@ import { E_MAJOR, ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
-import { form } from "../priceTag/form";
+import { form } from "../priceTag/data/form";
 import { goodsList, showDispatch } from "./form";
 
 const t = translate("绑定下发");
@@ -148,3 +148,4 @@ watch(showDispatch, () => {
   height: 100%;
 }
 </style>
+../priceTag/data/form

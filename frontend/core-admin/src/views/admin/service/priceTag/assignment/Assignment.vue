@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { showAssignment } from "../form";
+import { showAssignment } from "../data/form";
 import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";
 import Part from "./Part.vue";
@@ -40,3 +40,4 @@ const t = translate("价签管理");
 <style lang="scss" scoped>
 @import "./style.scss";
 </style>
+../data/form

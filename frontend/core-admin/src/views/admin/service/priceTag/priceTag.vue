@@ -356,7 +356,7 @@ import Dispatch from "../device/dispatch.vue";
 import { selectedGoods, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
-import { columns } from "./columns";
+import { columns } from "./data/columns";
 import {
   form,
   resetForm,
@@ -366,9 +366,9 @@ import {
   stationList,
   tableData,
   transferColumns
-} from "./form";
-import { conditionOptions } from "./options";
-import Upgrade from "./upgrade.vue";
+} from "./data/form";
+import { conditionOptions } from "./data/options";
+import Upgrade from "./upgrade/upgrade.vue";
 
 const queryObject = {
   pageNum: 1,
@@ -676,5 +676,6 @@ const copy = (text: string) => {
 </script>
 
 <style scope lang="scss">
-@import "./priceTag";
+@import "./index";
 </style>
+./data/columns ./data/form ./data/options
