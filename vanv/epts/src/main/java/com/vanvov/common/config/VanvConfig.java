@@ -2,6 +2,7 @@ package com.vanvov.common.config;
 
 import cn.hutool.core.io.FileUtil;
 import com.vanvov.common.constant.Constants;
+import com.vanvov.common.enums.ResourcePaths;
 import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import lombok.Data;
@@ -107,6 +108,10 @@ public class VanvConfig {
         FileUtil.mkdir(getCommonPath());
 
         FileUtil.mkdir(getFonts());
+
+        for (ResourcePaths value : ResourcePaths.values()) {
+            FileUtil.mkdir(getCommonPath() + "/" + value.getPath());
+        }
     }
 
     /**

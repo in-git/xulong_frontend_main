@@ -17,6 +17,10 @@
         <result property="lastUpdateTime" column="last_update_time"/>
         <result property="lastOnlineTime" column="last_online_time"/>
         <result property="templateId" column="template_id"/>
+        <result property="resp" column="resp" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"
+        />
         <result property="resolutionId" column="resolution_id"/>
         <result property="deptId" column="dept_id"/>
         <result property="nLast" column="n_last"/>
@@ -25,9 +29,9 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptMediaDevice_Column_List">
-        media_id , mac , status , location , uri , ref , `label` , refresh_times , last_update_time , last_online_time ,
-        template_id , resolution_id , dept_id , n_last , fw_version , fw_target , create_by , create_time , update_by ,
-        update_time
+        media_id , mac , status , location , uri , `ref` , `label` , refresh_times , last_update_time , last_online_time
+        , template_id , resp , resolution_id , dept_id , n_last , fw_version , fw_target , create_by , create_time ,
+        update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptMediaDeviceResult">

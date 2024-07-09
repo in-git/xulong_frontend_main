@@ -799,14 +799,23 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         for (EptGoods goods : goodsList) {
             String name = goods.getGoodsName();
             if (StringUtils.isBlank(name)) continue;
+
             SimilarResult<String> similarResult = new SimilarResult<>(name);
+            String goodsPhoto = goods.getGoodsPhoto();
+
+            // 全量匹配图片
+            if ((goodsPhoto == null || goodsPhoto.isEmpty()) && iKeys.contains(name)) {
+                String string = image.get(name);
+                goods.setGoodsPhoto(string);
+                similarResult.appendImage(string);
+            }
             // 分词
             Set<String> strings = HanLP.segment(name).stream()
                     .filter(t -> t.nature.startsWith('n'))
                     .map(t -> t.word)
                     .collect(Collectors.toSet());
 
-            String goodsPhoto = goods.getGoodsPhoto();
+
             if (goodsPhoto == null || goodsPhoto.isEmpty()) {
                 String string = iKeys.stream()
                         // 包含文本
@@ -834,7 +843,14 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
             }
 
+            // 全量匹配视频
             String goodsVideo = goods.getGoodsVideo();
+            if ((goodsVideo == null || goodsVideo.isEmpty()) && vKeys.contains(name)) {
+                String string = video.get(name);
+                goods.setGoodsVideo(string);
+                similarResult.appendVideo(string);
+            }
+
             if (goodsVideo == null || goodsVideo.isEmpty()) {
                 String string = vKeys.stream()
                         .filter(t -> strings.stream().anyMatch(t::contains))
@@ -861,6 +877,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
                 }
 
             }
+
             if (similarResult.isNotEmpty()) {
                 LambdaUpdateWrapper<EptGoods> updateWrapper = new LambdaUpdateWrapper<>();
                 updateWrapper.set(StringUtils.isNotBlank(goods.getGoodsPhoto()), EptGoods::getGoodsPhoto, goods.getGoodsPhoto())

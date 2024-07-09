@@ -59,6 +59,7 @@ CREATE TABLE `ept_media_device` (
     `last_update_time` datetime DEFAULT NULL COMMENT '最近更新时间',
     `last_online_time` datetime DEFAULT NULL COMMENT '最后在线时间',
     `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
+    `resp` json DEFAULT NULL COMMENT '响应报文',
     `resolution_id` bigint(20) NOT NULL COMMENT '尺寸',
     `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
     `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',
@@ -194,7 +195,7 @@ CREATE TABLE `ept_publicize`(
 
 
 --
--- Table structure for table `ept_lcd_queue_h`
+-- Table structure for table `ept_media_queue_h`
 --
 
 CREATE TABLE `ept_media_queue_h` (
@@ -244,3 +245,46 @@ CREATE TABLE `ept_send_queue_h` (
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
   PRIMARY KEY (`queue_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='下发队列';
+
+
+--
+-- Table structure for table `ept_theme_component`
+--
+
+CREATE TABLE `ept_theme_component` (
+  `component_id` bigint(20) NOT NULL COMMENT '主键',
+  `component_name` varchar(100) COMMENT '组件名称',
+  `components` longtext  DEFAULT NULL COMMENT '组件内容',
+  `width` smallint(5) NOT NULL DEFAULT 0 COMMENT '宽度',
+  `height` smallint(5) NOT NULL DEFAULT 0 COMMENT '高度',
+  `scale` float(5,2) DEFAULT 1.00 COMMENT '缩放比例',
+  `img_src` varchar(150)  DEFAULT NULL COMMENT '组件(URL)',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`component_id`) USING BTREE,
+  UNIQUE KEY (`dept_id`,`component_name`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='主题组件';
+
+--
+-- Table structure for table `ept_theme_template`
+--
+
+CREATE TABLE `ept_theme_template` (
+  `theme_id` bigint(20) NOT NULL COMMENT '主键',
+  `theme_name` varchar(100) NOT NULL COMMENT '模板名称',
+  `scale` float(5,2) DEFAULT 1.00 COMMENT '缩放比例',
+  `width` int(11) NOT NULL COMMENT '宽度',
+  `height` int(11) NOT NULL COMMENT '高度',
+  `background` varchar(200) NOT NULL DEFAULT '' COMMENT '背景链接',
+  `texture` varchar(200) NOT NULL DEFAULT '' COMMENT '纹理链接',
+  `image` json NOT NULL COMMENT '图片',
+  `img_src` varchar(150)  DEFAULT NULL COMMENT '主题(URL)',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_time` datetime DEFAULT current_timestamp() COMMENT '更新时间',
+   PRIMARY KEY (`theme_id`) USING BTREE,
+   UNIQUE KEY (`theme_name`,`dept_id`) USING BTREE
+)ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '主题模板';

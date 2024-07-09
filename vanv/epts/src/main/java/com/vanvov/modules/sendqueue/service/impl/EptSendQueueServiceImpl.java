@@ -12,6 +12,7 @@ import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
+import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
@@ -44,6 +45,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -293,7 +295,9 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         } else {
             iPage = baseMapper.groupsList(page, vo);
         }
-
+        // 时区
+        String timeZone = ServletUtils.getRequest().getHeader("Timezone");
+        ZoneId zoneId = Optional.ofNullable(timeZone).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
         // 查询当前门店
         EptStore eptStore = SpringUtils.getBean(IEptStoreService.class).getById(vo.getDeptId());
         final String object = Optional.ofNullable(eptStore).map(EptStore::getStoreName).orElse("");
@@ -301,6 +305,10 @@ public class EptSendQueueServiceImpl extends ServiceImpl<EptSendQueueMapper, Ept
         List<SendQueueGroup> groups = iPage.getRecords().stream().peek(t -> {
             t.setStoreName(object);
             t.setTriggerDesc(TriggerType.findTrigger(t.getTriggerType()));
+            if (t.getCreateTime() == null) return;
+            LocalDateTime dateTime = DateTimeUtils.dateToDateTime(t.getCreateTime());
+            LocalDateTime time = DateTimeUtils.browseTime(dateTime, zoneId);
+            t.setCreateTime(DateTimeUtils.dateTimeToDate(time));
         }).collect(Collectors.toList());
 
         iPage.setRecords(groups);

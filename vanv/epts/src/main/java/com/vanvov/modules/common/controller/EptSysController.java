@@ -103,10 +103,32 @@ public class EptSysController {
     @SuccessHandle
     @PostMapping("upload")
     public Object uploadFile(@NotNull MultipartFile file) {
-        // 文件名称
+        // 格式
         String format = FileUtils.suffixName(file);
         String path = Optional.ofNullable(format).filter(StringUtils::isNotBlank).filter(t -> "ttf".equalsIgnoreCase(t) || "ttc".equalsIgnoreCase(t)).map(t -> VanvConfig.getFonts()).orElse(VanvConfig.getCommonPath());
 
+        UUID name = UUID.randomUUID();
+        File temp = FileUtils.touchFile(path, name, format);
+        try {
+            FileUtils.writeFile(temp.getParent(), name, format, file.getBytes());
+            String relativePath = FileUtils.relativePath(temp.getPath(), VanvConfig.getProfile());
+            return VanvConfig.getHttpPre() + relativePath;
+        } catch (IOException e) {
+            throw new CustomI18nException("io.output.error", e);
+        }
+    }
+
+    /**
+     * 指定路径文件上传
+     *
+     * @param file 文件
+     */
+    @SuccessHandle
+    @PostMapping("upload/common/{dir}")
+    public Object commonFile(@NotNull MultipartFile file, @PathVariable("dir") String dir) {
+        // 格式
+        String format = FileUtils.suffixName(file);
+        String path = VanvConfig.getProfile() + "/upload/common/" + dir;
         UUID name = UUID.randomUUID();
         File temp = FileUtils.touchFile(path, name, format);
         try {

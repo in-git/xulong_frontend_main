@@ -3,6 +3,7 @@ package com.vanvov.modules.common.controller;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.utils.AddressUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -40,7 +41,7 @@ public class LabelController {
         object.put("Number", "");
 
         JSONObject data = new JSONObject();
-        String ip = "false".equals(System.getProperty("ipv4", "false")) ? AddressUtils.getHostIp() : AddressUtils.getHostIPv4();
+        String ip = "Y".equals(System.getProperty("domain", "N")) ? AddressUtils.getHostIp() : AddressUtils.getHostIPv4();
         data.put("mqtthost", ip);
         data.put("mqttport", "1883");
         data.put("username", "sunlux_lcd");
@@ -66,23 +67,43 @@ public class LabelController {
     @SneakyThrows
     @GetMapping(value = "item/fetch")
     public void fetch(HttpServletResponse resp, @RequestParam("appid") String id, @RequestParam("clientid") String client, @RequestParam(name = "version", required = false) String version, @RequestParam(name = "protocol", required = false) String proto, @RequestParam("nlast") Integer nlast, Long ts, @RequestParam("sign") String sign) {
+        boolean nProto = false;
+        if (version != null && !version.isEmpty()) {
+            Long nVersion = StrUtils.version2integer("1.3.0");
+            Long tVersion = StrUtils.version2integer(version);
+            nProto = tVersion >= nVersion;
+        }
+
         JSONObject object = new JSONObject();
         object.put("State", "Done");
-        object.put("Message", "GET SUCCESS");
+        object.put("Message", "SUCCESS");
         object.put("Number", "");
-        object.put("Level", 0);
-        object.put("ErrorColumn", null);
 
         JSONObject data = new JSONObject();
-        data.put("Id", client);
-        data.put("ItemCode", id);
-        data.put("ItemName", "RGB LCD");
-        data.put("Nlast", nlast);
 
-        iEptMediaDeviceService.lcdUpdate(id, nlast, version, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
+        if (nProto) {
 
-        object.put("Data", data.toJSONString());
+            data.put("clientId", client);
+            data.put("appId", id);
+            data.put("name", id);
+            data.put("nLast", nlast);
 
+            iEptMediaDeviceService.newLcdUpdate(id, nlast, version, data);
+
+            object.put("Data", data);
+        } else {
+            object.put("Level", 0);
+            object.put("ErrorColumn", null);
+
+            data.put("Id", client);
+            data.put("ItemCode", id);
+            data.put("ItemName", "RGB LCD");
+            data.put("Nlast", nlast);
+
+            iEptMediaDeviceService.lcdUpdate(id, nlast, version, data, (string) -> log.info("{},{},{},{},{},{}", ts, sign, id, client, nlast, object));
+
+            object.put("Data", data.toJSONString());
+        }
         byte[] bytes = JSON.toJSONBytes(object);
         resp.reset();
         resp.addHeader("Content-Length", "" + bytes.length);

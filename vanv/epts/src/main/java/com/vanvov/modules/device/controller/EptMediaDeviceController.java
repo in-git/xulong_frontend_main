@@ -18,6 +18,7 @@ import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.vo.ShiftModel;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
+import com.vanvov.modules.device.vo.EptBoundThemeVo;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 import com.vanvov.modules.priceTag.service.IEptPriceTagService;
@@ -299,9 +300,16 @@ public class EptMediaDeviceController {
     @SuccessHandle(false)
     @ApiOperation("保存与下发")
     @PutMapping(value = "bound")
-    public Object bound(@RequestBody EptMediaDeviceVo vo) {
-        iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());
-        iEptMediaDeviceService.bound(vo);
+    public Object bound(@RequestBody JSONObject jo) {
+        if (!jo.containsKey("components")) {
+            EptMediaDeviceVo vo = jo.toJavaObject(EptMediaDeviceVo.class);
+            iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());
+            iEptMediaDeviceService.bound(vo);
+        } else {
+            EptBoundThemeVo vo = jo.toJavaObject(EptBoundThemeVo.class);
+            iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());
+            iEptMediaDeviceService.bound(vo);
+        }
         return "SUCCESS";
     }
 
@@ -380,7 +388,6 @@ public class EptMediaDeviceController {
     @SuccessHandle
     @PreAuthorize("hasRole('admin')")
     @GetMapping("move")
-
     public Object move() {
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
         wrapper.last("where resolution_id in(select resolution_id from ept_resolution where code = '101')");

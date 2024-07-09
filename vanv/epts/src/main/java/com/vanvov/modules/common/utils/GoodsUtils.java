@@ -87,10 +87,8 @@ public class GoodsUtils {
     }
 
     public Map<String, Object> refGoods(EptGoods goods) {
-        if (goods == null) {
-            log.warn("Product is null!");
-            return new HashMap<>();
-        }
+        if (goods == null) return new HashMap<>();
+
         // 商品的扩展属性
         LambdaQueryWrapper<EptGoodsExpand> wrapper = new LambdaQueryWrapper<EptGoodsExpand>().select(EptGoodsExpand::getFieldId, EptGoodsExpand::getValue).eq(EptGoodsExpand::getGoodsId, goods.getGoodsId());
         return refGoods(goods, eptGoodsExpandService.list(wrapper));

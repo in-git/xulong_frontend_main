@@ -131,6 +131,12 @@ public class EptTemplateVo extends PramsVo implements Serializable {
     private Long deptId;
 
     /**
+     * 模式 (false: ESL true: LCD)
+     */
+    private boolean lcd;
+
+
+    /**
      * 创建时间
      */
     @TimeZone

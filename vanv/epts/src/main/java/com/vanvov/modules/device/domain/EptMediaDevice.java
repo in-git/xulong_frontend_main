@@ -53,7 +53,7 @@ public class EptMediaDevice implements Serializable {
     /**
      * 多商品绑定
      */
-    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "`ref`", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray ref;
 
     /**
@@ -81,6 +81,12 @@ public class EptMediaDevice implements Serializable {
      * 模板Id
      */
     private Long templateId;
+
+    /**
+     * 响应报文
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray resp;
 
     /**
      * 尺寸

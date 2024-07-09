@@ -101,7 +101,6 @@ public class EptResourceLibraryController {
             t.setStatus("2".equals(t.getStatus()) ? "1" : t.getStatus());
             return t;
         });
-        System.out.println(library);
         if (!iEptResourceLibraryService.editVo(library, EptResourceLibrary.class)) {
             throw new CustomI18nException();
         }

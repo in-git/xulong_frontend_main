@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.theme.mapper.EptThemeComponentMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptThemeComponentResult" type="com.vanvov.modules.theme.vo.EptThemeComponentVo">
+        <id property="componentId" column="component_id"/>
+        <result property="componentName" column="component_name"/>
+        <result property="components" column="components"/>
+        <result property="width" column="width"/>
+        <result property="height" column="height"/>
+        <result property="scale" column="scale"/>
+        <result property="imgSrc" column="img_src"/>
+        <result property="deptId" column="dept_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptThemeComponent_Column_List">
+        component_id , component_name , components , width , height , scale , img_src , dept_id , create_by ,
+        create_time , update_by , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptThemeComponentResult">
+        select
+        <include refid="EptThemeComponent_Column_List"/>
+        from ept_theme_component
+        <where>
+            <if test="ew.componentName != null  and ew.componentName != ''">
+                and component_name like concat('%', #{ew.componentName}, '%')
+            </if>
+            <if test="ew.components != null  and ew.components != ''">
+                and components = #{ew.components}
+            </if>
+            <if test="ew.scale != null ">
+                and scale = #{ew.scale}
+            </if>
+            <if test="ew.imgSrc != null  and ew.imgSrc != ''">
+                and img_src = #{ew.imgSrc}
+            </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = 0
+                </when>
+                <otherwise>
+                    and (dept_id = #{ew.deptId} or dept_id = 0)
+                </otherwise>
+            </choose>
+            <if test="ew.width != null">
+                and width = #{ew.width}
+            </if>
+
+            <if test="ew.height != null">
+                and height = #{ew.height}
+            </if>
+
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.modules.theme.mapper.EptThemeTemplateMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="EptThemeTemplateResult" type="com.vanvov.modules.theme.vo.EptThemeTemplateVo">
+        <id property="themeId" column="theme_id"/>
+        <result property="themeName" column="theme_name"/>
+        <result property="scale" column="scale"/>
+        <result property="width" column="width"/>
+        <result property="height" column="height"/>
+        <result property="background" column="background"/>
+        <result property="texture" column="texture"/>
+        <result property="imageSrc" column="image_src"/>
+        <result property="image" column="image" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="deptId" column="dept_id"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="EptThemeTemplate_Column_List">
+        theme_id , theme_name, scale , width , height , background , texture , img_src , image , dept_id ,
+        create_time , update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="EptThemeTemplateResult">
+        select
+        <include refid="EptThemeTemplate_Column_List"/>
+        from ept_theme_template
+        <where>
+            <if test="ew.themeName != null  and ew.themeName != ''">
+                and theme_name like concat('%', #{ew.themeName}, '%')
+            </if>
+            <if test="ew.width != null ">
+                and theme_width = #{ew.width}
+            </if>
+            <if test="ew.height != null ">
+                and theme_height = #{ew.height}
+            </if>
+            <if test="ew.background != null  and ew.background != ''">
+                and theme_background = #{ew.background}
+            </if>
+            <if test="ew.texture != null  and ew.texture != ''">
+                and texture = #{ew.texture}
+            </if>
+            <if test="ew.image != null  and ew.image != ''">
+                and image = #{ew.image}
+            </if>
+            <choose>
+                <when test="ew.deptId == null">
+                    and dept_id = NULL
+                </when>
+                <otherwise>
+                    <choose>
+                        <when test="ew.params.scope != null and ew.params.scope.contains('-'.toString())">
+                            dept_id = #{ew.deptId}
+                        </when>
+                        <otherwise>
+                            <choose>
+                                <!-- 本门店 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('0'.toString())">
+                                    dept_id = #{ew.deptId}
+                                </when>
+                                <!-- 直属子门店 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('1'.toString())">
+                                    dept_id in (select id from ept_store where parent_id = #{ew.deptId})
+                                </when>
+                                <!-- 本门店及直属 -->
+                                <when test="ew.params.scope != null and ew.params.scope.contains('2'.toString())">
+                                    (dept_id = #{ew.deptId} or dept_id in (select id from ept_store where parent_id =
+                                    #{ew.deptId}))
+                                </when>
+                                <!-- 所有 -->
+                                <otherwise>
+                                    (dept_id = #{ew.deptId}
+                                    <if test="ew.params.children != null and ew.params.children.length &gt; 0 ">
+                                        or dept_id in
+                                        <foreach item="item" index="index" collection="ew.params.children" open="("
+                                                 separator=","
+                                                 close=")">
+                                            #{item}
+                                        </foreach>
+                                    </if>
+                                    )
+                                </otherwise>
+                            </choose>
+                        </otherwise>
+                    </choose>
+                </otherwise>
+            </choose>
+
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

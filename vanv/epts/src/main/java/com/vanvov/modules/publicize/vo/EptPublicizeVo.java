@@ -17,7 +17,7 @@ import java.io.Serializable;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate: 2024-05-30
  * @description: 广告投放视图对象
  */
 @EqualsAndHashCode(callSuper = false)

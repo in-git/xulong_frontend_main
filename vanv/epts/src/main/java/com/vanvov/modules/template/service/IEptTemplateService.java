@@ -48,4 +48,11 @@ public interface IEptTemplateService extends ICommonService<EptTemplate, EptTemp
      * 拷贝模版
      */
     int copyTemplate(EptTemplateCopyVo vo);
+
+    /**
+     * 判断模板是否被引用
+     *
+     * @param id ID
+     */
+    void relations(Long[] id);
 }

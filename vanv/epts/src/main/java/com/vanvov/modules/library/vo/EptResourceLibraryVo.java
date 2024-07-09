@@ -20,7 +20,7 @@ import java.util.Date;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate: 2024-05-30
  * @description: 素材库视图对象
  */
 @EqualsAndHashCode(callSuper = false)

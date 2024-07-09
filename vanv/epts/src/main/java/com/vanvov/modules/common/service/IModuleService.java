@@ -6,10 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.images.rgb.RGBPixels;
 import com.vanvov.images.rgb.ShakeRGB;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateBytes;
-import com.vanvov.modules.common.domain.EptTemplateSubs;
-import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
 
@@ -18,6 +15,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -26,28 +24,6 @@ import java.util.function.Function;
  * @description: 模块业务处理
  */
 public interface IModuleService {
-    /**
-     * 读取模版数据
-     *
-     * @param id   模版ID
-     * @param func 回调
-     */
-    <T> T readCacheTemplate(Long id, Function<JSONObject, T> func);
-
-    /**
-     * 将模板缓存到Redis
-     *
-     * @param id 模版ID
-     */
-    void writeCacheTemplate(Long id, String data);
-
-    /**
-     * 删除模版
-     *
-     * @param serializables 模版ID
-     */
-    int deleteCacheTemplate(Long[] serializables);
-
     /**
      * @param t           价签信息
      * @param goods       绑定的商品
@@ -89,6 +65,15 @@ public interface IModuleService {
      * @param fill 填充其他屏
      */
     Map<String, Long> refScreenGoods(JSONObject jo, boolean fill);
+
+    /**
+     * @param subs    组件
+     * @param goodsId 商品
+     * @param replace 替换内容
+     * @param func    回调
+     * @param meta    视频信息
+     */
+    <T> T component(EptTemplateSubs subs, Long goodsId, boolean replace, Function<BufferedImage, T> func, Consumer<String> meta);
 
     /**
      * 预览
@@ -141,11 +126,11 @@ public interface IModuleService {
     <T> T bufferImageToURL(boolean cloud, boolean async, byte[] bytes, String path, String rPath, Serializable name, String format, Function<String, T> func);
 
     /**
-     * md5读取
+     * 读取文件信息
      *
-     * @param string 文件路径
+     * @param uri 文件路径
      */
-    String md5Hex(String string);
+    ObjectMeta objectMeta(String uri);
 
     /**
      * 视频转码

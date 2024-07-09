@@ -29,6 +29,7 @@ import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.mqtt.topic.hardware.FlashLight;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
@@ -49,6 +50,7 @@ import com.vanvov.modules.station.service.IEptStationService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.system.domain.SysUser;
@@ -94,6 +96,8 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
     private final IEptQueueLightService iEptQueueLightService;
 
     private final IModuleService iModuleService;
+
+    private final EptTemplateMapper templateMapper;
 
     private final RedisCacheService redisCacheService;
 
@@ -231,7 +235,9 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             }
         }
 
-        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
+        RedisCacheManage<EptTemplate> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
+        EptTemplateSubs subs = cacheManage.readCache(id, templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
+
         if (subs == null) {
             throw new CustomI18nException("request.param.invalid");
         }

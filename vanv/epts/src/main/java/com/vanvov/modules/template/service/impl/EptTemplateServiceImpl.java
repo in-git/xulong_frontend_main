@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
@@ -22,9 +23,12 @@ import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.service.RedisCacheManage;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.priceTag.mapper.EptPriceTagMapper;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
@@ -52,6 +56,8 @@ import java.util.stream.Collectors;
 @Service
 public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTemplate> implements IEptTemplateService {
     private final VanvConfig config;
+    private final EptPriceTagMapper priceTagMapper;
+    private final RedisCacheService redisCacheService;
     private final IModuleService iModuleService;
 
     /**
@@ -164,8 +170,9 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         if (!saveOrUpdate(template)) {
             throw new CustomI18nException("template.data.save.failed");
         }
+        RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
         // 缓存模板数据
-        iModuleService.writeCacheTemplate(id, template.getTemplateData());
+        manage.writeHashCache(id, template.getTemplateData());
         // 是否触发渲染
         if (!Boolean.TRUE.equals(immediately)) {
             log.info("{} 无需即刻渲染", subs.getName());
@@ -196,7 +203,6 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
             JSONPath.set(object, "$.stage.subs", List.of(subs));
         }
-
         return object;
     }
 
@@ -204,6 +210,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     public int invokeCopyTemplate(List<EptTemplate> templates, Long deptId, String rename) {
         int count = 0;
         if (!templates.isEmpty()) {
+            RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
             for (EptTemplate eptTemplate : templates) {
                 JSONObject object = vMigrate(eptTemplate.getTemplateData());
                 if (object == null) continue;
@@ -237,7 +244,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
 
                 count++;
                 // 缓存模板数据
-                iModuleService.writeCacheTemplate(template.getTemplateId(), template.getTemplateData());
+                manage.writeHashCache(template.getTemplateId(), template.getTemplateData());
             }
             return count;
         }
@@ -275,6 +282,32 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         List<EptTemplate> templates = lambdaQuery().select(EptTemplate::getTemplateData).and(wr -> wr.eq(EptTemplate::getShare, "1").or().eq(EptTemplate::getDeptId, 0L).or().isNull(EptTemplate::getDeptId)).eq(copyList.size() == 1, EptTemplate::getTemplateId, copyList.iterator().next()).in(copyList.size() > 1, EptTemplate::getTemplateId, copyList).list();
 
         return invokeCopyTemplate(templates, vo.getDeptId(), vo.getRename());
+    }
+
+    @Override
+    public void relations(Long[] id) {
+        LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId)
+                .eq(id.length == 1, EptTemplate::getTemplateId, id[0])
+                .in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id));
+        List<EptTemplate> templates = baseMapper.selectList(queryWrapper);
+        if (templates == null || templates.isEmpty()) return;
+        // 模板
+        Map<Long, String> mTemplates = templates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
+
+        LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getTemplateId)
+                .eq(id.length == 1, EptPriceTag::getTemplateId, id[0])
+                .in(id.length > 1, EptPriceTag::getTemplateId, Arrays.asList(id));
+        List<EptPriceTag> priceTags = priceTagMapper.selectList(wrapper);
+        if (priceTags == null || priceTags.isEmpty()) return;
+        // 设备
+        Map<Long, List<EptPriceTag>> mPriceTags = priceTags.stream().collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<Long, List<EptPriceTag>> entry : mPriceTags.entrySet()) {
+            builder.append(mTemplates.get(entry.getKey())).append("[").append(entry.getValue().stream().map(EptPriceTag::getTagCode).collect(Collectors.joining(","))).append("] ");
+        }
+        throw new CustomI18nException("data.relations.msg", builder);
     }
 
     @Override

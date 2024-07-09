@@ -21,7 +21,7 @@ import java.util.Date;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate: 2024-05-30
  * @description: LCD下发记录视图对象
  */
 @EqualsAndHashCode(callSuper = false)

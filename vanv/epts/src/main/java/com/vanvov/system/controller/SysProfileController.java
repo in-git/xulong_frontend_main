@@ -32,7 +32,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -81,7 +80,7 @@ public class SysProfileController {
         ajax.put("roleGroup", iSysRoleService.selectRolesByUserId(sysUser.getUserId(), stream -> stream.map(SysRole::getRoleName).distinct().collect(Collectors.joining(","))));
         ajax.put("menus", iSysMenuService.buildMenuTreeSelect(iSysMenuService.mList(new SysMenuVo())));
         ajax.put("oss", config.isOss());
-        ajax.put("paths", config.isOss() ? ResourcePaths.paths() : Collections.EMPTY_MAP);
+        ajax.put("paths", ResourcePaths.paths(config.isOss()));
         return ajax;
     }
 

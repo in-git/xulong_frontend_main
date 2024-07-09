@@ -36,7 +36,6 @@ import com.vanvov.modules.upgrade.service.IEptQueueUpgradeService;
 import com.vanvov.mqtt.client.MqttService;
 import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -89,7 +88,6 @@ public class EptFirmwareController {
     /**
      * 查询固件版本
      */
-    @ApiOperation("查询固件版本")
     @PreAuthorize("hasAuthority('firmware:firmware:list')")
     @GetMapping("/list")
     public Object list(EptFirmwareVo param) {
@@ -99,7 +97,6 @@ public class EptFirmwareController {
     /**
      * 获取固件版本详细信息
      */
-    @ApiOperation("获取固件版本详细信息")
     @PreAuthorize("hasAuthority('firmware:firmware:query')")
     @GetMapping("/{firmwareId}")
     public Object getInfo(@NotNull(message = "form.input.key.empty") @PathVariable("firmwareId") Long firmwareId) {
@@ -113,7 +110,6 @@ public class EptFirmwareController {
     /**
      * 新增固件版本
      */
-    @ApiOperation("新增固件版本")
     @PreAuthorize("hasAuthority('firmware:firmware:add')")
     @PostMapping
     public Object add(@RequestBody EptFirmwareVo vo) {
@@ -126,7 +122,6 @@ public class EptFirmwareController {
     /**
      * 修改固件版本
      */
-    @ApiOperation("修改固件版本")
     @PreAuthorize("hasAuthority('firmware:firmware:edit')")
     @PutMapping
     public Object edit(@RequestBody EptFirmwareVo vo) {
@@ -139,7 +134,6 @@ public class EptFirmwareController {
     /**
      * 删除固件版本
      */
-    @ApiOperation("删除固件版本")
     @PreAuthorize("hasAuthority('firmware:firmware:remove')")
     @DeleteMapping("/{firmwareIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] firmwareIds) {
@@ -149,7 +143,6 @@ public class EptFirmwareController {
         return "SUCCESS";
     }
 
-    @ApiOperation("固件版本列表")
     @SuccessHandle
     @GetMapping("/listFw")
     public Object fwList(@RequestParam("resolutionId") Serializable id) {
@@ -171,7 +164,6 @@ public class EptFirmwareController {
      * @param file 固件
      */
     @PreAuthorize("hasRole('admin')")
-    @ApiOperation("固件上传")
     @SuccessHandle
     @PostMapping("/upload")
     public Object upload(@NotNull MultipartFile file) {
@@ -291,17 +283,20 @@ public class EptFirmwareController {
         return "TOTAL: " + tags.size() + " UPGRADING/DOWNGRADING: " + count + (msg.isEmpty() ? "" : " [" + msg + "]");
     }
 
-    @ApiOperation("固件升级")
     @SuccessHandle(false)
     @PostMapping("/upgrade")
-    public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade<Long> eptUpgrade) {
+    public Object fwUpgrade(@NotNull @RequestBody @Validated EptUpgrade<Serializable> eptUpgrade) {
         SysUser sysUser = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
-        Set<Long> tags = eptUpgrade.getTags();
+        Set<String> tags = eptUpgrade.getTags().stream().map(String::valueOf).collect(Collectors.toSet());
         // 所有待处理的价签,按尺寸分组
         Map<String, List<EptPriceTag>> mMap = tags.stream().map(t -> {
                     LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
                     wrapper.select(EptPriceTag::getTagId, EptPriceTag::getTagCode, EptPriceTag::getResolutionId, EptPriceTag::getStationId, EptPriceTag::getFwVersion, EptPriceTag::getDeptId)
-                            .eq(EptPriceTag::getTagId, t)
+                            // 使用ID查询
+                            .eq(t.length() == 19, EptPriceTag::getTagId, t)
+                            // 使用CODE查询
+                            .eq(t.length() != 19, EptPriceTag::getTagCode, t)
+                            // 已绑定基站
                             .ne(EptPriceTag::getStationId, 0);
                     return iEptPriceTagService.getOne(wrapper);
                 }).filter(Objects::nonNull)

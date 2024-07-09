@@ -70,6 +70,11 @@ public class EptTemplateSubs {
     private String deviceColor;
 
     /**
+     * 模式 (false: ESL true: LCD)
+     */
+    private boolean lcd;
+
+    /**
      * 组件元素
      */
     @JSONField(name = "components")

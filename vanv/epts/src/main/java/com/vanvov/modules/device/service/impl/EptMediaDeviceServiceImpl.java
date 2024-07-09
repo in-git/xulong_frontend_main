@@ -1,10 +1,7 @@
 package com.vanvov.modules.device.service.impl;
 
 import cn.hutool.core.img.ImgUtil;
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONArray;
-import com.alibaba.fastjson2.JSONObject;
-import com.alibaba.fastjson2.JSONWriter;
+import com.alibaba.fastjson2.*;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.CannedAccessControlList;
 import com.aliyun.oss.model.ObjectMetadata;
@@ -16,47 +13,53 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.config.VanvConfig;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.OnlineStatus;
 import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.AddressUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.common.utils.paint.ImageUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.framework.config.properties.AliProperties;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
-import com.vanvov.modules.common.domain.EptAttribute;
-import com.vanvov.modules.common.domain.EptTemplateSubs;
-import com.vanvov.modules.common.domain.KvObject;
-import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.domain.*;
 import com.vanvov.modules.common.service.IModuleService;
-import com.vanvov.modules.common.utils.EasyExcelUtils;
-import com.vanvov.modules.common.utils.FileUtils;
-import com.vanvov.modules.common.utils.RefUtils;
-import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.common.service.RedisCacheManage;
+import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.*;
 import com.vanvov.modules.common.vo.DomainShift;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
+import com.vanvov.modules.device.vo.EptBoundThemeVo;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
+import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
 import com.vanvov.modules.queue.domain.EptMediaQueue;
 import com.vanvov.modules.queue.mapper.EptMediaQueueMapper;
+import com.vanvov.modules.queue.service.IEptMediaQueueService;
 import com.vanvov.modules.resolution.domain.EptResolution;
 import com.vanvov.modules.resolution.service.IEptResolutionService;
 import com.vanvov.modules.store.domain.EptStore;
 import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
+import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.theme.domain.EptThemeTemplate;
+import com.vanvov.modules.theme.mapper.EptThemeComponentMapper;
+import com.vanvov.modules.theme.service.IEptThemeTemplateService;
 import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -76,11 +79,14 @@ import java.awt.image.CropImageFilter;
 import java.awt.image.FilteredImageSource;
 import java.awt.image.ImageFilter;
 import java.io.*;
+import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -112,11 +118,29 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
     private final IEptResolutionService iEptResolutionService;
 
+    private final IEptThemeTemplateService iEptThemeTemplateService;
+
     private final IEptTemplateService iEptTemplateService;
 
     private final IEptFirmwareService iEptFirmwareService;
 
+    private final EptTemplateMapper eptTemplateMapper;
+
+    private final RedisCacheService redisCacheService;
+
+    private final ScheduledExecutorService executorService;
+
     private final IModuleService iModuleService;
+
+    private final IEptThemeTemplateService themeTemplateService;
+
+    private final IEptMediaQueueService mediaQueueService;
+
+    private final EptThemeComponentMapper componentMapper;
+
+    private final EptGoodsMapper goodsMapper;
+
+    private final GoodsUtils goodsUtils;
 
     /**
      * @param vo 查询参数
@@ -231,13 +255,14 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 id = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
             }
         }
-        EptTemplateSubs subs = iModuleService.readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
+        RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
+
+        EptTemplateSubs subs = manage.readCache(id, eptTemplateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
         if (subs == null) {
             throw new CustomI18nException("request.param.invalid");
         }
-
         Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
-        return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_JPEG));
+        return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
     }
 
     @Override
@@ -300,6 +325,281 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             throw new CustomI18nException("tag.goods.bind.failed");
         }
         iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
+    }
+
+    @Override
+    public void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices) {
+        if (devices == null || devices.length == 0) return;
+
+        int width = theme.getWidth();
+        int height = theme.getHeight();
+
+        RedisCacheManage<com.vanvov.modules.theme.domain.EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
+        // 组件
+        List<EptThemeAssembly> components = theme.getImage().toJavaList(EptThemeAssembly.class).stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
+        // 背景
+        BufferedImage background = StrUtils.isURL(theme.getBackground()) ? ImageUtils.readImageSrc(theme.getBackground(), 1280) : null;
+        // 边框
+        BufferedImage texture = StrUtils.isURL(theme.getTexture()) ? ImageUtils.readImageSrc(theme.getTexture(), 1280) : null;
+        // 各设备多线程执行
+        for (EptMediaDevice device : devices) {
+            // 绑定的商品
+            List<JSONObject> objects = device.getRef().toJavaList(JSONObject.class);
+
+            Map<String, Long> tMap = objects.stream().collect(Collectors.toMap(t -> t.getString("label"), t -> t.getLongValue("value", -1L)));
+            executorService.schedule(() -> {
+                try {
+                    // 组件层
+                    BufferedImage bucket = ImageUtils.createAlphaBufferImage(theme.getWidth(), theme.getHeight());
+                    Graphics g2d = bucket.getGraphics();
+
+                    int offsetXV = 0, offsetYV = 0, widthV = 0, heightV = 0;
+
+                    List<JSONObject> videos = new ArrayList<>();
+
+                    boolean player = false;
+                    List<String> videoUri = new ArrayList<>();
+                    char ch = 'a';
+                    for (EptThemeAssembly component : components) {
+                        EptTemplateSubs cache = manage.readCache(component.getTemplateId(), componentMapper, com.vanvov.modules.theme.domain.EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
+                        Long goodsId = tMap.get("" + ch);
+                        ch += 1;
+
+                        BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
+
+                        g2d.drawImage(buffer, component.getX(), component.getY(), null);
+
+                        // 视频组件
+                        EptAttribute attribute = cache.getSubs().get(0).getAttributes().get(0);
+                        if (attribute.getType().contains("video")) {
+                            // 视频组件x轴
+                            offsetXV = component.getX() + attribute.getX();
+                            // 视频组件y轴
+                            offsetYV = component.getY() + attribute.getY();
+                            // 视频组件宽度
+                            widthV = component.getWidth();
+                            // 视频组件高度
+                            heightV = component.getHeight();
+                            if ("d-video".equals(attribute.getType())) {
+                                player = true;
+                            }
+                            // 静态视频
+                            if ("video".equals(attribute.getType())) {
+                                ObjectMeta meta = iModuleService.objectMeta(attribute.getSrc());
+                                if (meta == null) continue;
+                                JSONObject video = new JSONObject();
+                                // 视频md5
+                                video.put("md5", meta.getMd5());
+                                // 视频URL
+                                video.put("url", meta.getUrl());
+                                // 文件大小
+                                video.put("length", meta.getLength());
+                                // 文件格式
+                                video.put("format", meta.getFormat());
+
+                                videos.add(video);
+                            }
+                        }
+                    }
+
+                    if (player) {
+                        for (String string : videoUri) {
+                            ObjectMeta meta = iModuleService.objectMeta(string);
+                            if (meta == null) continue;
+                            JSONObject video = new JSONObject();
+                            // 视频md5
+                            video.put("md5", meta.getMd5());
+                            // 视频URL
+                            video.put("url", meta.getUrl());
+                            // 文件大小
+                            video.put("length", meta.getLength());
+                            // 文件格式
+                            video.put("format", meta.getFormat());
+
+                            videos.add(video);
+                        }
+                    }
+
+                    g2d.dispose();
+
+                    // 预览图
+                    BufferedImage prev = ImageUtils.createAlphaBufferImage(theme.getWidth(), theme.getHeight());
+                    Graphics graphics = prev.createGraphics();
+                    // 背景
+                    if (background != null) {
+                        graphics.drawImage(background, 0, 0, null);
+                    }
+                    // 边框
+                    if (texture != null) {
+                        graphics.drawImage(texture, 0, 0, null);
+                    }
+                    // 组件
+                    graphics.drawImage(bucket, 0, 0, null);
+                    graphics.dispose();
+
+                    // 绑定的商品
+                    Map<String, Object> refGoods = goodsUtils.refGoods(goodsMapper.selectById(tMap.get("a")));
+
+                    String format = "png";
+                    // 绝对路径
+                    String path = VanvConfig.getTemplateTagPath();
+                    // 相对路径
+                    String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
+
+                    try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                        // 视频区域设置为透明
+                        if (!videos.isEmpty()) {
+                            Color color = new Color(0, 0, 0, 0);
+                            for (int x = 0; x < widthV; x++) {
+                                for (int y = 0; y < heightV; y++) {
+                                    int offsetX = x + offsetXV;
+                                    int offsetY = y + offsetYV;
+                                    bucket.setRGB(offsetX, offsetY, color.getRGB());
+                                }
+                            }
+                        }
+                        // 组件层
+                        ImageIO.write(bucket, format, output);
+                        String uri = iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, device.getMediaId() + "_cc", format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+                        // 预览图
+                        output.reset();
+                        ImageIO.write(prev, format, output);
+                        String prevUrl = iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, device.getMediaId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+
+                        // 响应内容
+                        JSONArray resp = new JSONArray();
+                        // 背景层、纹理层、编辑层
+                        String[] strings = new String[]{theme.getBackground(), theme.getTexture(), uri};
+
+                        // 图片
+                        for (int i = 0; i < strings.length; i++) {
+                            ObjectMeta meta = iModuleService.objectMeta(strings[i]);
+                            if (meta == null) continue;
+
+                            JSONObject layer = new JSONObject();
+                            layer.put("order", i + 1);
+                            layer.put("offsetX", 0);
+                            layer.put("offsetY", 0);
+                            layer.put("width", width);
+                            layer.put("height", height);
+                            layer.put("format", meta.getFormat());
+                            layer.put("md5", meta.getMd5());
+                            layer.put("length", meta.getLength());
+                            layer.put("url", meta.getUrl());
+                            resp.add(layer);
+                        }
+                        // 视频
+                        if (!videos.isEmpty()) {
+                            JSONObject layer = new JSONObject();
+                            layer.put("order", resp.size() + 1);
+                            layer.put("offsetX", offsetXV);
+                            layer.put("offsetY", offsetYV);
+                            layer.put("width", widthV);
+                            layer.put("height", heightV);
+                            layer.put("format", "VIDEO");
+                            layer.put("videos", videos);
+                            resp.add(layer);
+                        }
+                        // 下发状态&下发数据&各数据md5值
+                        LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
+                        int nLast = device.getNLast() + 1;
+                        wrapper.set(EptMediaDevice::getTemplateId, theme.getThemeId())
+                                .set(EptMediaDevice::getUri, prevUrl)
+                                .set(EptMediaDevice::getResp, resp.toString())
+                                .set(EptMediaDevice::getStatus, OnlineStatus.ON_LINE)
+                                .set(EptMediaDevice::getNLast, nLast < 0x80 ? nLast : 0x01)
+                                .eq(EptMediaDevice::getMediaId, device.getMediaId());
+                        if (baseMapper.update(wrapper) == 0) {
+                            log.error("TEMPLATE RENDER: [{}] 更新失败", device.getMediaId());
+                            return;
+                        }
+                        // 队列ID
+                        long queueId = StrUtils.snowId();
+                        EptMediaQueue media = new EptMediaQueue();
+                        // 任务ID
+                        media.setQueueId(queueId);
+                        // LCD编码
+                        media.setMediaId(device.getMediaId());
+                        // 商品ID
+                        media.setGoodsId((Long) refGoods.get("goodsId"));
+                        // 商品条码
+                        media.setBarCode((String) refGoods.get("barCode"));
+                        // 商品名称
+                        media.setGoodsName((String) refGoods.get("goodsName"));
+                        // 商品零售价
+                        media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
+                        // 下发门店
+                        media.setDeptId(device.getDeptId());
+                        // 下发尺寸
+                        media.setResolutionId(device.getResolutionId());
+                        // 下发时间
+                        media.setSendTime(new Date());
+                        // 下发类型
+                        media.setTriggerType(configure.getTrigger());
+                        // 数据版本
+                        media.setNLast(nLast);
+                        // 状态
+                        media.setStatus(QueueStatus.UPDATING);
+                        if (!mediaQueueService.save(media)) {
+                            log.error("LCD下发任务存储失败 {} : {}", device.getMediaId(), refGoods.get("goodsName"));
+                        }
+                    } catch (IOException e) {
+                        log.error("RGB IMAGE WRITE TO BYTES ERROR!", e);
+                    }
+                } catch (RuntimeException e) {
+                    log.error("Device image draw error!", e);
+                }
+            }, 500, TimeUnit.MILLISECONDS);
+        }
+    }
+
+    @Override
+    public void bound(EptBoundThemeVo vo) {
+        // 查询主题
+        EptThemeTemplate theme = themeTemplateService.getById(vo.getThemeId());
+        if (theme == null) {
+            throw new CustomTipsException("Not found theme [" + vo.getThemeId() + "]");
+        }
+        // 查询设备
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptMediaDevice::getMediaId, vo.getMediaId());
+        EptMediaDevice device = baseMapper.selectOne(wrapper);
+        if (device == null) {
+            throw new CustomTipsException("Not found device [" + vo.getMediaId() + "]");
+        }
+
+        List<EptThemeAssembly> components = vo.getComponents().stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
+
+        JSONArray list = new JSONArray();
+        char ch = 'a';
+        String path = "{\"label\":\"\",\"value\":\"\"}";
+        for (EptThemeAssembly t : components) {
+            Long[] productIds = t.getProductIds();
+            JSONObject object = JSON.parseObject(path);
+            JSONPath.set(object, "$.label", ch);
+            JSONPath.set(object, "$.value", productIds == null || productIds.length == 0 ? "" : "" + productIds[0]);
+            list.add(object);
+            ch += 1;
+        }
+        device.setRef(list);
+
+        if (!list.isEmpty()) {
+            LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.set(EptMediaDevice::getRef, list.toString()).eq(EptMediaDevice::getMediaId, device.getMediaId());
+            baseMapper.update(updateWrapper);
+        }
+        render(theme, new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), device);
+    }
+
+    @Override
+    public void branch(ModuleConfigure configure, List<EptMediaDevice> devices) {
+        // 按绑定主题分组
+        Map<Long, List<EptMediaDevice>> groups = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
+        for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
+            EptThemeTemplate theme = themeTemplateService.getById(entry.getKey());
+            if (theme == null) continue;
+            render(theme, configure, entry.getValue().toArray(EptMediaDevice[]::new));
+        }
     }
 
     @GenParamValue
@@ -439,7 +739,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         Set<String> mDevices = devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toSet());
         Map<String, Long> mTagsTemplate = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, (v1, v2) -> v1));
 
-        Object[] tags = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
+        List<String> objects = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
             LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
             Long templateId = t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null);
             // 指定有模版ID但未找到模版,通过模版名称查找
@@ -481,11 +781,18 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 wrapper.set(EptMediaDevice::getRef, null);
             }
             return update(wrapper) ? t.getMediaId() : null;
-        }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
+        }).filter(Objects::nonNull).distinct().collect(Collectors.toList());
 
-        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, tags);
+        if (!objects.isEmpty()) {
+            LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(objects.size() == 1, EptMediaDevice::getMediaId, objects.get(0)).in(objects.size() > 1, EptMediaDevice::getMediaId, objects);
 
-        return tags.length;
+            List<EptMediaDevice> deviceList = baseMapper.selectList(wrapper);
+
+            branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), deviceList);
+        }
+
+        return objects.size();
     }
 
     /**
@@ -712,6 +1019,12 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         LambdaQueryWrapper<EptTemplate> templateWrapper = new LambdaQueryWrapper<>();
         templateWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).eq(EptTemplate::getMajor, "0").isNotNull(EptTemplate::getTemplateId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
         Map<Long, String> templates = iEptTemplateService.list(templateWrapper).stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
+
+        // 主题
+        LambdaQueryWrapper<EptThemeTemplate> themeWrapper = new LambdaQueryWrapper<>();
+        themeWrapper.select(EptThemeTemplate::getThemeName, EptThemeTemplate::getThemeId).eq(EptThemeTemplate::getDeptId, 0L);
+        templates.putAll(iEptThemeTemplateService.list(themeWrapper).stream().collect(Collectors.toMap(EptThemeTemplate::getThemeId, EptThemeTemplate::getThemeName)));
+
         // 商品
         LambdaQueryWrapper<EptGoods> goodsWrapper = new LambdaQueryWrapper<>();
         goodsWrapper.select(EptGoods::getGoodsName, EptGoods::getSku, EptGoods::getBarCode, EptGoods::getGoodsId, EptGoods::getShare, EptGoods::getDeptId).eq(EptGoods::getDeptId, deptId).isNotNull(EptGoods::getGoodsId).or().apply("dept_id = (select parent_id from ept_store where id = {0}) and share = '1'", deptId);
@@ -778,6 +1091,71 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         return refResultMap(deptId, list, false);
     }
 
+    /**
+     * 固件升级逻辑
+     *
+     * @param currentVersion 当前版本号
+     * @param device         设备数据
+     */
+    private boolean firmware(String currentVersion, EptMediaDevice device, Function<EptFirmware, Boolean> func) {
+        if (device == null) return false;
+        // 未上传版本号
+        if (currentVersion == null || currentVersion.isEmpty()) return false;
+        // 未指定升级版本号
+        String targetVersion = device.getFwVersion();
+        if (targetVersion == null || targetVersion.isEmpty()) return false;
+        // 版本比较
+        if (StrUtils.version2integer(targetVersion) <= StrUtils.version2integer(currentVersion)) return false;
+        // 读取固件
+        LambdaUpdateWrapper<EptFirmware> tWrapper = new LambdaUpdateWrapper<>();
+        tWrapper.eq(EptFirmware::getResolutionId, device.getResolutionId()).eq(EptFirmware::getFwVersion, targetVersion);
+        EptFirmware firmware = iEptFirmwareService.getOne(tWrapper);
+        if (firmware == null) {
+            log.error("Not found upgrade firmware by [{}] on {}", device.getResolutionId(), device.getMediaId());
+            return false;
+        }
+        return func.apply(firmware);
+    }
+
+    @Override
+    public void newLcdUpdate(String id, Integer nLast, String version, JSONObject data) {
+        log.info("id: {} version: {} nLast: {}", id, version, nLast);
+        // 当前价签版本与上报版本不一致
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(EptMediaDevice::getMediaId, id);
+        EptMediaDevice device = baseMapper.selectOne(wrapper);
+
+        if (device == null) {
+            return;
+        }
+        // 设置LCD为在线状态
+        LambdaUpdateWrapper<EptMediaDevice> uWrapper = new LambdaUpdateWrapper<>();
+        uWrapper.set(EptMediaDevice::getStatus, OnlineStatus.ON_LINE).set(EptMediaDevice::getFwVersion, version).set(EptMediaDevice::getLastOnlineTime, LocalDateTime.now()).eq(EptMediaDevice::getMediaId, id);
+        if (baseMapper.update(uWrapper) == 0) {
+            return;
+        }
+
+        // 固件升级
+        firmware(version, device, t -> {
+            JSONObject tVersion = new JSONObject();
+            tVersion.put("version", t.getFwVersion());
+            tVersion.put("md5", t.getFwMd5());
+            tVersion.put("url", t.getFwFile());
+            data.put("Upgrade", tVersion);
+            return true;
+        });
+
+        // 数据版本已同步
+        if (!device.getNLast().equals(nLast)) {
+            data.put("Layers", device.getResp());
+            data.put("nLast", device.getNLast());
+            // 更新下发队列状态
+            LambdaUpdateWrapper<EptMediaQueue> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.set(EptMediaQueue::getDoneTime, new Date()).set(EptMediaQueue::getStatus, QueueStatus.UPDATED).eq(EptMediaQueue::getStatus, QueueStatus.UPDATING).eq(EptMediaQueue::getMediaId, id).eq(EptMediaQueue::getNLast, device.getNLast());
+            eptMediaQueueMapper.update(updateWrapper);
+        }
+    }
+
     @Override
     public void lcdUpdate(String id, Integer nLast, String version, JSONObject data, Consumer<Integer> func) {
         log.info("id: {} version: {} nLast: {}", id, version, nLast);
@@ -796,23 +1174,15 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             return;
         }
 
-        boolean update = StrUtils.isNotBlank(version) && StrUtils.isNotBlank(object.getFwTarget()) && !version.equals(object.getFwTarget());
-        String kVersion = object.getFwTarget();
-        if (update) {
-            // 读取固件
-            LambdaUpdateWrapper<EptFirmware> tWrapper = new LambdaUpdateWrapper<>();
-            tWrapper.eq(EptFirmware::getResolutionId, object.getResolutionId()).eq(EptFirmware::getFwVersion, kVersion);
-            EptFirmware firmware = iEptFirmwareService.getOne(tWrapper);
-            if (firmware == null) {
-                update = false;
-            } else {
-                JSONObject tVersion = new JSONObject();
-                tVersion.put("version", kVersion);
-                tVersion.put("md5", firmware.getFwMd5());
-                tVersion.put("url", firmware.getFwFile());
-                data.put("Upgrade", tVersion);
-            }
-        }
+        // 固件升级
+        boolean update = firmware(version, object, t -> {
+            JSONObject tVersion = new JSONObject();
+            tVersion.put("version", t.getFwVersion());
+            tVersion.put("md5", t.getFwMd5());
+            tVersion.put("url", t.getFwFile());
+            data.put("Upgrade", tVersion);
+            return true;
+        });
 
         // 数据版本已同步
         boolean equals = object.getNLast().equals(nLast);
@@ -827,8 +1197,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             updateWrapper.set(EptMediaQueue::getDoneTime, new Date()).set(EptMediaQueue::getStatus, QueueStatus.UPDATED).eq(EptMediaQueue::getStatus, QueueStatus.UPDATING).eq(EptMediaQueue::getMediaId, id).eq(EptMediaQueue::getNLast, object.getNLast());
             eptMediaQueueMapper.update(updateWrapper);
 
+            RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
             // 模版数据
-            EptTemplateSubs subs = iModuleService.readCacheTemplate(object.getTemplateId(), t -> t.getObject("stage", EptTemplateSubs.class));
+            EptTemplateSubs subs = manage.readCache(object.getTemplateId(), eptTemplateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
             // 处理视频
             List<EptAttribute> attributes = (subs.getAttributes() == null || subs.getAttributes().isEmpty()) ? (subs.getSubs().get(0).getAttributes()) : subs.getAttributes();
             EptAttribute attr = attributes.stream().filter(t -> "video".equals(t.getType()) || "d-video".equals(t.getType())).findFirst().orElse(null);
@@ -851,7 +1222,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             // 仅有背景图
             if (attr == null && iUrl != null && !iUrl.isEmpty() && !iUrl.endsWith("null")) {
                 try {
-                    String md5Hex = iModuleService.md5Hex(iUrl);
+                    ObjectMeta meta = iModuleService.objectMeta(iUrl);
+                    String md5Hex = meta == null ? "" : meta.getMd5();
+
                     picture.put("PictureUrl", iUrl.replace("https", "http"));
                     picture.put("PictureName", iUrl.substring(iUrl.lastIndexOf("/") + 1));
                     picture.put("PictureMD5", md5Hex);
@@ -891,9 +1264,10 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         t.put("VideoNo", i++);
                         t.put("VideoUrl", string.replace("https", "http"));
                         t.put("VideoName", vName);
+
                         // MD5计算
-                        String md5Hex = iModuleService.md5Hex(string);
-                        t.put("VideoMD5", md5Hex);
+                        ObjectMeta meta = iModuleService.objectMeta(string);
+                        t.put("VideoMD5", meta == null ? "" : meta.getMd5());
 
                         videoList.add(t);
                     } catch (RuntimeException e) {
@@ -991,14 +1365,12 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         if (devices.isEmpty()) return new ArrayList<>();
 
-        return devices.stream().map(EptMediaDevice::getLabel)
-                .distinct()
-                .map(string -> {
-                    Map<String, String> option = new HashMap<>();
-                    option.put("label", string);
-                    option.put("value", string);
-                    return option;
-                }).collect(Collectors.toList());
+        return devices.stream().map(EptMediaDevice::getLabel).distinct().map(string -> {
+            Map<String, String> option = new HashMap<>();
+            option.put("label", string);
+            option.put("value", string);
+            return option;
+        }).collect(Collectors.toList());
     }
 
     @Override

@@ -92,7 +92,7 @@ CREATE TABLE `ept_station` (
 CREATE TABLE `ept_goods` (
   `goods_id` bigint(20) NOT NULL COMMENT '商品Id',
   `sku` varchar(120) DEFAULT NULL COMMENT '商品SKU',
-  `goods_name` varchar(100) DEFAULT NULL COMMENT '商品名称',
+  `goods_name` varchar(200) DEFAULT NULL COMMENT '商品名称',
   `bar_code` varchar(32)  DEFAULT NULL COMMENT '条形码',
   `sales_unit` varchar(10)  DEFAULT NULL COMMENT '计价单位',
   `retail_price` decimal(12,2) DEFAULT NULL COMMENT '零售价',

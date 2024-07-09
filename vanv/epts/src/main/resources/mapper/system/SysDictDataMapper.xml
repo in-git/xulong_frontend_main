@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vanvov.system.mapper.SysDictDataMapper">
+    <!-- 查询列表字段 -->
+    <resultMap id="SysDictDataResult" type="com.vanvov.system.vo.SysDictDataVo">
+        <id property="dictId" column="dict_id"/>
+        <result property="dictValue" column="dict_value"/>
+        <result property="dictName" column="dict_name"/>
+        <result property="dictType" column="dict_type"/>
+        <result property="dictSort" column="dict_sort"/>
+        <result property="status" column="status"/>
+    </resultMap>
+    <!-- 列表字段 -->
+    <sql id="SysDictData_Column_List">
+        dict_id , dict_value , dict_name , dict_type , dict_sort , status , create_by , create_time , update_by ,
+        update_time
+    </sql>
+    <!-- 列表查询-->
+    <select id="mListPage" resultMap="SysDictDataResult">
+        select
+        <include refid="SysDictData_Column_List"/>
+        from sys_dict_data
+        <where>
+            <if test="ew.dictValue != null  and ew.dictValue != ''">
+                and dict_value = #{ew.dictValue}
+            </if>
+            <if test="ew.dictName != null  and ew.dictName != ''">
+                and dict_name like concat('%', #{ew.dictName}, '%')
+            </if>
+            <if test="ew.dictType != null  and ew.dictType != ''">
+                and dict_type = #{ew.dictType}
+            </if>
+            <if test="ew.dictSort != null ">
+                and dict_sort = #{ew.dictSort}
+            </if>
+            <if test="ew.status != null  and ew.status != ''">
+                and status = #{ew.status}
+            </if>
+        </where>
+        <if test="ew.orderByColumn!=null">
+            order by ${ew.orderByColumn}
+            <if test="ew.isAsc =='desc'">desc</if>
+        </if>
+    </select>
+</mapper>

@@ -1,6 +1,8 @@
 package com.vanvov.modules.common.service;
 
-import com.alibaba.fastjson2.*;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.TypeReference;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.CannedAccessControlList;
 import com.aliyun.oss.model.ObjectMetadata;
@@ -30,6 +32,7 @@ import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
@@ -120,69 +123,6 @@ public class ModuleServiceImpl implements IModuleService {
     private final VanvConfig config;
 
     private final AliProperties properties;
-
-    /**
-     * @param id 模版ID
-     */
-    @Override
-    public <T> T readCacheTemplate(Long id, Function<JSONObject, T> func) {
-        String string = redisCacheService.getHash(RedisKey.JSON_REF_TEMPLATE_DATA, "" + id);
-        // 缓存中不存在模版数据
-        if (string == null || string.isEmpty()) {
-            // 从数据库中读取
-            EptTemplate value = templateMapper.selectById(id);
-            if (value == null) {
-                throw new CustomI18nException("template.data.not.found", id);
-            }
-            string = value.getTemplateData();
-            if (!JSON.isValid(string)) {
-                throw new CustomI18nException("template.data.not.found", id);
-            }
-            // 缓存到redis中
-            writeCacheTemplate(id, string);
-        }
-        // JSON格式错误
-        if (!JSON.isValid(string)) return null;
-
-        JSONObject object = JSONObject.parseObject(string);
-        JSONPath.set(object, "$.stage.id", id);
-
-        // JSON版本切换
-        if (!JSONPath.contains(string, "$.stage.subs") || object.getJSONObject("stage").getJSONArray("subs").isEmpty()) {
-
-            JSONPath.set(object, "$.stage.version", "甲");
-            JSONPath.set(object, "$.stage.split", "0");
-            List<EptAttribute> attributes = object.getObject("templateList", new TypeReference<>() {
-            });
-            // 画布
-            JSONObject t = object.getJSONObject("stage");
-            if (!t.containsKey("resolutionId")) {
-                t.put("resolutionId", t.getString("templateResolution"));
-            }
-            EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
-            subs.setAttributes(attributes == null ? new ArrayList<>() : attributes);
-            subs.setAlias("a");
-
-            JSONPath.set(object, "$.stage.subs", List.of(subs));
-        }
-        return func.apply(object);
-    }
-
-    /**
-     * @param id 模版ID
-     */
-    @Override
-    public void writeCacheTemplate(Long id, String data) {
-        redisCacheService.addHash(RedisKey.JSON_REF_TEMPLATE_DATA, String.valueOf(id), data);
-    }
-
-    /**
-     * @param serializables 模版ID
-     */
-    @Override
-    public int deleteCacheTemplate(Long[] serializables) {
-        return redisCacheService.deleteHash(RedisKey.JSON_REF_TEMPLATE_DATA, Arrays.stream(serializables).map(String::valueOf).toArray(Object[]::new));
-    }
 
     /**
      * @param t     价签信息
@@ -483,10 +423,11 @@ public class ModuleServiceImpl implements IModuleService {
 
         if (one != null && one.getRef() != null) {
             List<JSONObject> list = one.getRef().toJavaList(JSONObject.class);
+            RedisCacheManage<EptTemplate> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
             for (JSONObject object : list) {
                 Long id = object.getLong("template");
                 if (id == null) continue;
-                EptTemplateSubs cache = readCacheTemplate(id, t -> t.getObject("stage", EptTemplateSubs.class));
+                EptTemplateSubs cache = cacheManage.readCache(id, templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
                 if (cache == null) continue;
                 rMap.put(object.getString("param"), cache);
             }
@@ -526,6 +467,47 @@ public class ModuleServiceImpl implements IModuleService {
         return ImageUtils.str2color(color);
     }
 
+    @Override
+    public final <T> T component(EptTemplateSubs subs, Long goodsId, boolean replace, Function<BufferedImage, T> func, Consumer<String> meta) {
+        // 绘制底图
+        BufferedImage image;
+        if ("transparent".equals(subs.getBackgroundColor())) {
+            image = ImageUtils.createAlphaBufferImage(subs.getWidth(), subs.getHeight());
+        } else {
+            image = ImageUtils.createBufferImage(subs.getWidth(), subs.getHeight(), BufferedImage.TYPE_INT_RGB, refColor(subs.getBackgroundColor()));
+        }
+        // 单面绘制
+        // 有效组件分成动态静态两部分
+        Map<String, List<EptAttribute>> mAttr = subs.getSubs().get(0).getAttributes()
+                .stream().filter(t -> StrUtils.isNotBlank(t.getType()))
+                .filter(EptAttribute::isShow)
+                .peek(t -> t.setKeep(t.isKeep()))
+                .collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
+        if (!mAttr.isEmpty()) {
+            // 绑定的商品
+            EptGoods refGoods = goodsMapper.selectById(goodsId);
+            Map<String, Object> obj = goodsUtils.refGoods(refGoods);
+            // 有视频链接
+            if (meta != null && refGoods != null) {
+                meta.accept(refGoods.getGoodsVideo());
+            }
+            // 静态绘制
+            List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
+            List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
+            // LCD屏替换内容
+            boolean skip = !replace;
+            rAttr(dynamic, skip ? new HashMap<>() : obj, skip);
+            attributeLists.addAll(dynamic);
+            try {
+                List<EptTemplateBytes> templateBytes = ImageDrawUtils.drawElements(attributeLists, 1280, subs.getDeviceColor(), false);
+                RGB(templateBytes, image);
+            } catch (WriterException e) {
+                log.error("{} RENDER", refGoods == null ? "" : refGoods.getGoodsName(), e);
+            }
+        }
+        return func.apply(image);
+    }
+
     /**
      * @param subs 模版数据
      * @param map  商品
@@ -536,17 +518,24 @@ public class ModuleServiceImpl implements IModuleService {
         if (subs == null) {
             throw new CustomI18nException("template.config.empty");
         }
-
-        BufferedImage image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
+        BufferedImage image;
+        // LCD透明背景
+        boolean transparent = subs.isLcd() && "transparent".equals(subs.getBackgroundColor());
+        // 预览组件
+        if (transparent) {
+            EptTemplateSubs tSubs = subs.getSubs().get(0);
+            image = ImageUtils.createAlphaBufferImage(tSubs.getWidth(), tSubs.getHeight());
+        } else {
+            image = ImageUtils.defaultBufferImage(subs.getWidth(), subs.getHeight(), refColor(subs.getBackgroundColor()));
+        }
         List<EptTemplateSubs> subsLists = subs.getSubs();
-
         log.info("MULTI => name: {} id: {} size: {} deviceColor:{} subsSize:{}", subs.getName(), subs.getId(), subs.getBackgroundColor(), subs.getDeviceColor(), subsLists.size());
 
         if (!subsLists.isEmpty()) {
-            // 模式 (全彩/单色)
+            // 模式 (LCD/ESL)
             LambdaQueryWrapper<EptResolution> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptResolution::getMode).eq(EptResolution::getResolutionId, subs.getResolutionId());
-            boolean mode = resolutionService.getOneOpt(wrapper).map(t -> "0".equals(t.getMode())).orElse(false);
+            boolean mode = !subs.isLcd() && resolutionService.getOneOpt(wrapper).map(t -> "0".equals(t.getMode())).orElse(false);
             // 颜色
             ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
 
@@ -572,13 +561,19 @@ public class ModuleServiceImpl implements IModuleService {
                 if (mAttr.isEmpty()) continue;
                 // 背景
                 Color bg = refColor(refSubs.getBackgroundColor());
-                BufferedImage cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+                BufferedImage cache;
+                if (transparent) {
+                    cache = ImageUtils.createAlphaBufferImage(refSubs.getWidth(), refSubs.getHeight());
+                } else {
+                    cache = ImageUtils.defaultBufferImage(refSubs.getWidth(), refSubs.getHeight(), bg);
+                }
                 // 静态绘制
                 List<EptAttribute> attributeLists = Optional.ofNullable(mAttr.get("SHARE")).orElse(new ArrayList<>());
                 // 动态替换绘制
                 Map<String, Object> obj = goodsUtils.refGoods(refGoods);
                 List<EptAttribute> dynamic = Optional.ofNullable(mAttr.get("DYNAMIC")).orElse(new ArrayList<>());
-                rAttr(dynamic, obj, true);
+                // LCD屏替换内容
+                rAttr(dynamic, obj, subs.isLcd());
                 attributeLists.addAll(dynamic);
 
                 try {
@@ -710,30 +705,33 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public String md5Hex(String string) {
-        if (string == null || string.isEmpty()) return "";
-        String filename = string.substring(string.lastIndexOf("/") + 1);
-        String KEY = RedisKey.EACH_FILE_MD5HEX + filename;
-        String md5Hex = redisCacheService.getObjectCache(KEY);
-        // 已缓存文件MD5
-        if (md5Hex != null) {
-            return md5Hex;
-        }
+    public ObjectMeta objectMeta(String uri) {
+        if (uri == null || uri.isEmpty()) return null;
+
+        ObjectMeta meta;
         String endpoint = properties.getOssEndpoint();
         // 本地存储
-        if (!string.contains(endpoint)) {
-            md5Hex = HttpHelper.remoteFile(string, DigestUtils::md5Hex);
+        if (!uri.contains(endpoint)) {
+            meta = HttpHelper.remoteFile(uri, bytes -> {
+                ObjectMeta t = new ObjectMeta();
+                t.setLength(bytes.length);
+                t.setMd5(DigestUtils.md5Hex(bytes));
+                return t;
+            });
         }
         // OSS存储
         else {
-            int i = string.lastIndexOf(endpoint) + endpoint.length() + 1;
-            String substring = string.substring(i);
+            int i = uri.lastIndexOf(endpoint) + endpoint.length() + 1;
+            String substring = uri.substring(i);
             ObjectMetadata metadata = oss.getObjectMetadata(properties.getBucket(), substring);
-            md5Hex = metadata.getETag().toLowerCase();
+
+            meta = new ObjectMeta();
+            meta.setLength(metadata.getContentLength());
+            meta.setMd5(metadata.getETag().toLowerCase());
         }
-        // 缓存文件MD5
-        redisCacheService.setObjectCache(KEY, md5Hex, 1, TimeUnit.DAYS);
-        return md5Hex;
+        meta.setUrl(uri);
+        meta.setFormat(FileUtils.suffixName(uri).toUpperCase());
+        return meta;
     }
 
     @Override
@@ -776,7 +774,8 @@ public class ModuleServiceImpl implements IModuleService {
                             log.info("{} 已存在转码文件.", output);
                             return;
                         }
-                    } catch (RuntimeException ignored) {
+                    } catch (RuntimeException e) {
+                        log.error("Not found file in: {}", vURL, e);
                     }
                 }
 
@@ -840,7 +839,7 @@ public class ModuleServiceImpl implements IModuleService {
                 }
                 log.debug("DELETE TEMP FILE. {}", tFile.delete());
             } catch (IOException e) {
-                log.error("JAVACV:", e);
+                log.error("Video convert by ffmpeg error:", e);
             }
         });
     }
@@ -1173,13 +1172,14 @@ public class ModuleServiceImpl implements IModuleService {
         }
 
         executorService.schedule(() -> {
+            RedisCacheManage<EptTemplate> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
             // 使用绑定、自动切换模版
             if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
                 // 按模版分组
                 Map<Long, List<EptPriceTag>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
                 // 新线程执行
                 for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
-                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
+                    EptTemplateSubs subs = cacheManage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
                     if (subs == null) {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
@@ -1195,7 +1195,7 @@ public class ModuleServiceImpl implements IModuleService {
                 t.setTemplateId(templateId);
             }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptPriceTag::getTemplateId));
             for (Map.Entry<Long, List<EptPriceTag>> entry : groups.entrySet()) {
-                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
+                EptTemplateSubs subs = cacheManage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
                 if (subs == null) {
                     log.warn("No templates related to {} were found.", entry.getKey());
                     continue;
@@ -1394,42 +1394,64 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
 
+        // 根据版本号决定渲染逻辑
+        Map<Boolean, List<EptMediaDevice>> tMap = tags.stream().collect(Collectors.groupingBy(t -> {
+            String version = t.getFwVersion();
+            if (version != null && !version.isEmpty()) {
+                Long nVersion = StrUtils.version2integer("1.3.0");
+                Long tVersion = StrUtils.version2integer(version);
+                return tVersion >= nVersion;
+            }
+            return false;
+        }));
+
         // 触发下发商品集合
         if (configure.isProduct()) {
             Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
             configure.setSets(collected);
         }
 
-        executorService.schedule(() -> {
-            // 使用绑定、自动切换模版
-            if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
-                // 按模版分组
-                Map<Long, List<EptMediaDevice>> groups = tags.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
-                // 新线程执行
+        // 新版本渲染
+        List<EptMediaDevice> deviceList = tMap.get(true);
+        if (deviceList != null && !deviceList.isEmpty()) {
+            SpringUtils.getBean(IEptMediaDeviceService.class).branch(configure, deviceList);
+        }
+
+        // 旧版本渲染
+        List<EptMediaDevice> devices = tMap.get(false);
+        if (devices != null && !devices.isEmpty()) {
+            executorService.schedule(() -> {
+                RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
+                // 使用绑定、自动切换模版
+                if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
+                    // 按模版分组
+                    Map<Long, List<EptMediaDevice>> groups = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
+                    // 新线程执行
+                    for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
+                        EptTemplateSubs subs = manage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
+                        if (subs == null) {
+                            log.warn("No templates related to {} were found.", entry.getKey());
+                            continue;
+                        }
+                        issuedRGB(entry, subs, configure, true);
+                    }
+                    return;
+                }
+                // 使用指定的模版
+                final Map<Long, Long> mTemplate = configure.getTemplate();
+                Map<Long, List<EptMediaDevice>> groups = devices.stream().peek(t -> {
+                    Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
+                    t.setTemplateId(templateId);
+                }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
                 for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-                    EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
+                    EptTemplateSubs subs = manage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
                     if (subs == null) {
                         log.warn("No templates related to {} were found.", entry.getKey());
                         continue;
                     }
-                    issuedRGB(entry, subs, configure, true);
+                    issuedRGB(entry, subs, configure, false);
                 }
-                return;
-            }
-            // 使用指定的模版
-            final Map<Long, Long> mTemplate = configure.getTemplate();
-            Map<Long, List<EptMediaDevice>> groups = tags.stream().peek(t -> {
-                Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
-                t.setTemplateId(templateId);
-            }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
-            for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-                EptTemplateSubs subs = readCacheTemplate(entry.getKey(), t -> t.getObject("stage", EptTemplateSubs.class));
-                if (subs == null) {
-                    log.warn("No templates related to {} were found.", entry.getKey());
-                    continue;
-                }
-                issuedRGB(entry, subs, configure, false);
-            }
-        }, 500, TimeUnit.MILLISECONDS);
+            }, 500, TimeUnit.MILLISECONDS);
+        }
     }
 }

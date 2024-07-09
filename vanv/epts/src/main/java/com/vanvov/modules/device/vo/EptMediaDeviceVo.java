@@ -24,7 +24,7 @@ import java.util.Date;
 
 /**
  * @authoer: vanv
- * @createDate: ${DATE}
+ * @createDate: 2024-05-30
  * @description: LCD设备视图对象
  */
 @EqualsAndHashCode(callSuper = false)
@@ -120,6 +120,12 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     @FieldExecuteAttr
     @ExcelProperty(value = "模板Id", converter = CustomLongConverter.class)
     private Long templateId;
+
+    /**
+     * 响应报文
+     */
+    @ExcelIgnore
+    private JSONArray resp;
 
     /**
      * 尺寸

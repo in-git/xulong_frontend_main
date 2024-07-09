@@ -4,6 +4,7 @@ import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.zxing.WriterException;
+import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.SecurityUtils;
@@ -17,6 +18,8 @@ import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.service.IModuleService;
+import com.vanvov.modules.common.service.RedisCacheManage;
+import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
@@ -30,6 +33,8 @@ import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.service.IEptTemplateService;
 import com.vanvov.modules.template.vo.EptTemplateCopyVo;
 import com.vanvov.modules.template.vo.EptTemplateVo;
+import com.vanvov.modules.theme.service.IEptThemeComponentService;
+import com.vanvov.modules.theme.vo.EptThemeComponentVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -66,8 +71,10 @@ import java.util.stream.Collectors;
 public class EptTemplateController {
     private final IEptResolutionService iEptResolutionService;
     private final IEptTemplateService iEptTemplateService;
+    private final IEptThemeComponentService iEptThemeComponentService;
     private final IEptPriceTagService iEptPriceTagService;
     private final IEptMediaDeviceService iEptMediaDeviceService;
+    private final RedisCacheService redisCacheService;
     private final ScheduledExecutorService executorService;
     private final TokenService tokenService;
     private final IModuleService iModuleService;
@@ -173,7 +180,10 @@ public class EptTemplateController {
         obj.setTemplateData(data.replace("templateResolution", "resolutionId"));
 
         // 异步缓存
-        executorService.schedule(() -> iModuleService.writeCacheTemplate(id, obj.getTemplateData()), 500, TimeUnit.MILLISECONDS);
+        executorService.schedule(() -> {
+            RedisCacheManage<EptTemplate> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
+            cacheManage.writeHashCache(id, obj.getTemplateData());
+        }, 500, TimeUnit.MILLISECONDS);
         return obj;
     }
 
@@ -216,10 +226,12 @@ public class EptTemplateController {
     @DeleteMapping("/{templateIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] templateIds) {
         iEptTemplateService.permissions(tokenService.getLoginUser(ServletUtils.getRequest()), templateIds);
+        iEptTemplateService.relations(templateIds);
         if (!iEptTemplateService.removeByIds(Arrays.asList(templateIds))) {
             throw new CustomI18nException();
         }
-        System.out.println("delete redis cache size: " + iModuleService.deleteCacheTemplate(templateIds));
+        RedisCacheManage<EptTemplate> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
+        System.out.println("delete redis cache size: " + cacheManage.deleteHashCache(templateIds));
         // 解绑模版
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getTemplateId, templateIds);
         RefUtils.refObject(iEptMediaDeviceService, EptMediaDevice::getTemplateId, templateIds);
@@ -299,7 +311,11 @@ public class EptTemplateController {
     @ApiOperation("保存模板")
     @PreAuthorize("hasAuthority('template:template:add')")
     @PostMapping("/saveTpl")
-    public Object saveTemplate(@RequestParam(required = false, defaultValue = "false") Boolean immediately, @NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
+    public Object saveTemplate(@RequestParam(required = false, defaultValue = "false") Boolean immediately,
+                               @NotEmpty(message = "template not be empty!") @RequestBody JSONObject jo) {
+        if (jo.getJSONObject("stage").getBooleanValue("lcd", false)) {
+            return iEptThemeComponentService.saveTemplate(new EptThemeComponentVo(), jo, immediately);
+        }
         return iEptTemplateService.saveTemplate(new EptTemplateVo(), jo, immediately);
     }
 

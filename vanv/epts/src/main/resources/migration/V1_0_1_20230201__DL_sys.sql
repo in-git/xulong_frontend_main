@@ -17,6 +17,42 @@ CREATE TABLE `sys_config` (
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='参数配置表';
 
 --
+-- Table structure for table `sys_dict_type`
+--
+
+CREATE TABLE `sys_dict_type` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
+  `dict_name` varchar(200) DEFAULT '' COMMENT '字典名称',
+  `dict_type` varchar(100) DEFAULT '' COMMENT '字典类型',
+  `status` char(1) DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY (`dict_type`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COMMENT='字典类型表';
+
+--
+-- Table structure for table `sys_dict_data`
+--
+
+CREATE TABLE `sys_dict_data` (
+  `dict_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
+  `dict_value` varchar(100) DEFAULT '' COMMENT '字典键值',
+  `dict_name` varchar(100) DEFAULT '' COMMENT '字典标签',
+  `dict_type` varchar(100) DEFAULT '' COMMENT '字典类型',
+  `dict_sort` int(11) DEFAULT 0 COMMENT '字典排序',
+  `status` char(1) DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',
+  `update_by` varchar(64)  DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT '更新时间',
+  PRIMARY KEY (`dict_id`) USING BTREE,
+  CONSTRAINT `sys_dict_data_dict_type_id_FK` FOREIGN KEY (`dict_type`) REFERENCES `sys_dict_type` (`dict_type`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COMMENT='字典数据表';
+
+--
 -- Table structure for table `sys_job`
 --
 

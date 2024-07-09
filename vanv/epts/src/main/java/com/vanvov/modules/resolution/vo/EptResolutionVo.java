@@ -80,9 +80,9 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     private Integer dpi;
 
     /**
-     * 颜色模式 (0：单色 1：全彩)
+     * 模式 (0：ESL 1：LCD)
      */
-    @ExcelProperty("颜色模式")
+    @ExcelProperty("模式")
     private String mode;
 
     /**
@@ -98,8 +98,4 @@ public class EptResolutionVo extends PramsVo implements Serializable {
     @ExcelProperty("是否需要翻转（0：无须；1：需要）")
     @ColumnWidth(20)
     private Integer toRotate;
-
-    public String getMode() {
-        return mode == null ? "0" : mode;
-    }
 }

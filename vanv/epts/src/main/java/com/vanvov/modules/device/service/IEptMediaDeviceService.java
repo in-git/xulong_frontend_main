@@ -2,9 +2,12 @@ package com.vanvov.modules.device.service;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.core.domain.LoginUser;
+import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.device.vo.EptBoundThemeVo;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
+import com.vanvov.modules.theme.domain.EptThemeTemplate;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -40,14 +43,34 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     /**
      * 绑定与下发
      *
-     * @param vo 操作的价签
+     * @param vo 操作的设备
      */
     void bound(EptMediaDeviceVo vo);
 
     /**
+     * @param theme   主题
+     * @param devices 设备
+     */
+    void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices);
+
+    /**
+     * 绑定
+     *
+     * @param vo 操作的设备
+     */
+    void bound(EptBoundThemeVo vo);
+
+    /**
+     * 批量
+     *
+     * @param devices 设备列表
+     */
+    void branch(ModuleConfigure configure, List<EptMediaDevice> devices);
+
+    /**
      * 解除绑定
      *
-     * @param vo 价签
+     * @param vo 设备
      */
     void unbound(EptMediaDeviceVo vo);
 
@@ -64,7 +87,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     int refModify(Long from, Long to);
 
     /**
-     * @param serializable 转入价签
+     * @param serializable 转入设备
      */
     int recover(String[] serializable);
 
@@ -74,7 +97,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     int recover(Long from);
 
     /**
-     * 批量绑定价签
+     * 批量绑定设备
      *
      * @param bytes 字节流
      */
@@ -99,7 +122,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * 多商品映射
      *
      * @param deptId 当前门店ID
-     * @param list   当前价签列表
+     * @param list   当前设备列表
      * @param comma  显示逗号
      */
     List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list, boolean comma);
@@ -108,12 +131,20 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * 多商品映射
      *
      * @param deptId 当前门店ID
-     * @param list   当前价签列表
+     * @param list   当前设备列表
      */
     List<EptMediaDeviceVo> refResultMap(Long deptId, List<EptMediaDeviceVo> list);
 
     /**
-     * @param id      价签编号
+     * * @param id      设备编号
+     * * @param nLast   数据版本标识
+     * * @param version 版本号
+     * * @param data    数据
+     */
+    void newLcdUpdate(String id, Integer nLast, String version, JSONObject data);
+
+    /**
+     * @param id      设备编号
      * @param nLast   数据版本标识
      * @param version 版本号
      * @param data    数据

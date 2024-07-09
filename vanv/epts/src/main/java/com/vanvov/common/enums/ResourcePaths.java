@@ -20,7 +20,7 @@ import java.util.Map;
 @Getter
 @ToString
 public enum ResourcePaths implements IEnum<String> {
-    IMAGE("0", "image"), VIDEO("1", "video"), FONT("2", "font"), DOCUMENT("3", "document"), TAR("4", "tar"), OTHER("4", "other");
+    IMAGE("0", "image"), VIDEO("1", "video"), FONT("2", "font"), DOCUMENT("3", "document"), TAR("4", "tar"), OTHER("5", "other");
     private final String value;
     private final String path;
 
@@ -32,8 +32,8 @@ public enum ResourcePaths implements IEnum<String> {
     /**
      * 各类型文件存储路径
      */
-    public static Map<String, String> paths() {
-        String prefix = AddressUtils.getHostIPv4() + FileUtils.relativePath(VanvConfig.getCommonPath(), VanvConfig.getProfile()) + "/";
+    public static Map<String, String> paths(boolean oss) {
+        String prefix = (oss ? AddressUtils.getHostIPv4() : "") + FileUtils.relativePath(VanvConfig.getCommonPath(), VanvConfig.getProfile()) + "/";
         Map<String, String> tPaths = new HashMap<>();
         for (ResourcePaths path : ResourcePaths.values()) {
             tPaths.put(path.value, prefix + path.path);
