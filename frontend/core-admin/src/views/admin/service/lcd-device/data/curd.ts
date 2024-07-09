@@ -9,7 +9,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { getTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
-import { currentTemplate } from "../dispatch/data/data";
+import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
 
@@ -56,13 +56,27 @@ export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
   const templateId = `${form.value.templateId}`;
-  if (templateId) {
-    const themeData = await getTheme(templateId);
-    currentTemplate.value = templateId;
-    console.log(themeData);
-  }
+  try {
+    if (templateId) {
+      const { data: mediaData } = await getMediaById(record.mediaId);
+      const { data } = await getTheme(templateId);
+      if (data) {
+        componentList.value = data.image;
+        mediaData.ref.forEach((e: any, i: number) => {
+          const component = componentList.value[i];
+          if (component) {
+            component.productIds = [e.value];
+          }
+        });
 
-  dispatchModal.value = true;
+        currentTemplate.value = templateId;
+        canvasConfig.value = data;
+      }
+    }
+    dispatchModal.value = true;
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 export const unbound = async (id: string) => {

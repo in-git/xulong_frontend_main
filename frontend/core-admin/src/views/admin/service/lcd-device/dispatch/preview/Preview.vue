@@ -3,14 +3,17 @@
     <div class="pb-12">
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
-        <a-button type="primary" :disabled="!currentTemplate" @click="bound">
-          {{ t["下发"] }}
-        </a-button>
+        <div class="flex g-4">
+          <a-button @click="edit"> 编辑模板 </a-button>
+          <a-button type="primary" :disabled="!currentTemplate" @click="bound">
+            {{ t["下发"] }}
+          </a-button>
+        </div>
       </div>
     </div>
     <div class="preview-container flex-1">
       <CanvasContainer
-        v-if="canvasConfig.id"
+        v-if="componentList.length >= 0 && canvasConfig.themeId"
         v-model="currentComponent"
         v-model:scale="canvasConfig.scale"
         :data="componentList"
@@ -32,9 +35,10 @@ import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch } from "vue";
+import router from "@/router";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
-import { form } from "../../data/form";
+import { dispatchModal, form } from "../../data/form";
 import {
   canvasConfig,
   componentList,
@@ -51,7 +55,8 @@ const bound = async () => {
     mediaId: form.value.mediaId,
     components: componentList.value
   };
-  resp(boundMedia, data);
+  await resp(boundMedia, data);
+  dispatchModal.value = false;
 };
 
 const selectItem = (item: DragBox) => {
@@ -66,7 +71,15 @@ const preview = async () => {
   );
   currentComponent.value.imageSrc = data;
 };
-
+const edit = () => {
+  router.push({
+    name: "theme",
+    query: {
+      id: `${currentTemplate.value}`
+    }
+  });
+  dispatchModal.value = false;
+};
 watch(previewToggle, () => {
   preview();
 });

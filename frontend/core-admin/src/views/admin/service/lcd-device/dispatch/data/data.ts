@@ -1,4 +1,5 @@
 import { ref } from "vue";
+import { LcdTheme } from "@/api/service/theme/types";
 import { DragBox } from "../../../theme/board/data/types";
 
 export const currentTemplate = ref<string>("");
@@ -28,12 +29,16 @@ export const componentObj: DragBox = {
 export const currentComponent = ref<DragBox>({
   ...componentObj
 });
-export const canvasConfig = ref({
+export const canvasConfig = ref<LcdTheme>({
   width: 0,
   height: 0,
   background: "",
-  id: "",
-  scale: 1
+  scale: 1,
+  themeId: "",
+  themeName: "",
+  themeBoard: "",
+  deptId: null,
+  image: []
 });
 
 export const componentList = ref<DragBox[]>([]);

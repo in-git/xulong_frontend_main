@@ -300,8 +300,8 @@
               </a-button>
             </div>
           </a-form-item>
-        </a-form></a-card
-      >
+        </a-form>
+      </a-card>
     </a-modal>
     <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false">
       <Dispatch />

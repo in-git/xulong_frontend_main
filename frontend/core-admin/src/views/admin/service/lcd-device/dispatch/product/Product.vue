@@ -25,6 +25,8 @@
             current: query.pageNum,
             pageSize: query.pageSize
           }"
+          @page-change="pageChange"
+          @page-size-change="pageSizeChange"
           @select="onSelect"
           @cell-click="cellClick"
         >
@@ -60,12 +62,12 @@ const query = ref<IQueryParams>({
   isAsc: "desc"
 });
 
-const cellClick = (item: Goods) => {
+const cellClick = (item: any) => {
   currentComponent.value.productIds = [item.goodsId];
   selectedProductIds.value = [item.goodsId];
   previewToggle.value += 1;
 };
-const onSelect = (__: any, _: any, item: Goods) => {
+const onSelect = (__: any, _: any, item: any) => {
   cellClick(item);
 };
 const getList = async () => {
@@ -79,7 +81,14 @@ const getList = async () => {
     loading.value = false;
   }
 };
-
+const pageChange = (num: number) => {
+  query.value.pageNum = num;
+  getList();
+};
+const pageSizeChange = (num: number) => {
+  query.value.pageSize = num;
+  getList();
+};
 watch(dispatchModal, () => {
   if (!dispatchModal) return;
   getList();

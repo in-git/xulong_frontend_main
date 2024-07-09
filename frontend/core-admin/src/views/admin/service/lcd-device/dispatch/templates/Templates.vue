@@ -3,7 +3,7 @@
     <a-card :title="t['模板列表']" class="head">
       <template #extra>
         <a-input-search
-          v-model="query.templateName"
+          v-model="query.themeName"
           allow-clear
           @search="getList"
           @keydown.enter="getList"
@@ -41,14 +41,7 @@
                   <a-image class="w-100" alt="dessert" height="100px" :src="item.background" />
                 </div>
               </template>
-              <a-card-meta :title="item.themeName">
-                <template #description>
-                  {{ currentTemplate }}
-                  <div>
-                    {{ item.themeId }}
-                  </div>
-                </template>
-              </a-card-meta>
+              <a-card-meta :title="item.themeName"> </a-card-meta>
             </a-card>
           </a-col>
         </a-row>
@@ -81,7 +74,8 @@ const query = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  isAsc: "desc"
+  isAsc: "desc",
+  themeName: ""
 });
 
 const getList = async () => {
@@ -104,7 +98,7 @@ watch(dispatchModal, () => {
 });
 
 const selectItem = (item: LcdTheme) => {
-  canvasConfig.value.id = item.themeId;
+  canvasConfig.value.themeId = item.themeId;
   canvasConfig.value.width = item.width!;
   canvasConfig.value.height = item.height!;
   canvasConfig.value.scale = item.scale!;
