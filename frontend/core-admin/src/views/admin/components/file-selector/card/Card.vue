@@ -53,14 +53,13 @@ import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
 
 const t = translate("素材库");
-const tc = translate("公共模块");
 const props = defineProps<{
   limit: number;
   type: "0" | "1" | string;
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {
-    Message.warning("审核中");
+    Message.warning(t.value["正在审核"]);
     return;
   }
   if (props.limit <= selectedLibrary.value.length) {
