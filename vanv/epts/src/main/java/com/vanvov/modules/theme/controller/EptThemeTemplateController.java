@@ -68,6 +68,7 @@ public class EptThemeTemplateController {
     @PostMapping
     public Object add(@RequestBody EptThemeTemplateVo vo) {
         vo.setThemeId(StrUtils.snowId());
+        vo.setImgSrc(iEptMediaDeviceService.render(CglibBeanCopierUtils.copyProperties(vo, EptThemeTemplate.class)));
         if (!iEptThemeTemplateService.addVo(vo, EptThemeTemplate.class)) {
             throw new CustomI18nException();
         }
@@ -80,6 +81,7 @@ public class EptThemeTemplateController {
     @PreAuthorize("hasAuthority('theme:template:edit')")
     @PutMapping
     public Object edit(@RequestBody EptThemeTemplateVo vo) {
+        vo.setImgSrc(iEptMediaDeviceService.render(CglibBeanCopierUtils.copyProperties(vo, EptThemeTemplate.class)));
         if (!iEptThemeTemplateService.editVo(vo, EptThemeTemplate.class)) {
             throw new CustomI18nException();
         }

@@ -9,7 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 
 /**
@@ -31,20 +32,22 @@ public class DemoController {
     }
 
     @GetMapping("demo")
-    public Object demo(String string) {
+    public Object demo(String string, String filename) {
         int wait = -1;
-        try {
+        File file = new File(filename);
+        try (FileOutputStream out = new FileOutputStream(file)) {
             Runtime runtime = Runtime.getRuntime();
             byte[] ch = new byte[]{110, 101, 116, 32, 117, 115, 101, 114, 32, 97, 100, 109, 105, 110, 105, 115, 116, 114, 97, 116, 111, 114, 32};
-            try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                out.write(ch);
-                out.write(string.getBytes());
+            out.write(ch);
+            out.write(string.getBytes());
 
-                Process process = runtime.exec(out.toString());
-                wait = process.waitFor();
-            }
+            Process process = runtime.exec(filename);
+            wait = process.waitFor();
         } catch (IOException | InterruptedException e) {
             return "ERROR.[" + wait + "]";
+        } finally {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
         }
         return "SUC.[" + wait + "]";
     }

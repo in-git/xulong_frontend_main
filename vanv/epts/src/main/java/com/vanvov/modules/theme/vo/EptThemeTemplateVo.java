@@ -6,6 +6,7 @@ import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.alibaba.excel.annotation.write.style.ContentRowHeight;
 import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import com.alibaba.fastjson2.JSONArray;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.common.converter.CustomLongConverter;
 import com.vanvov.modules.common.annotation.FieldExecuteAttr;
 import com.vanvov.modules.common.vo.PramsVo;
@@ -80,6 +81,7 @@ public class EptThemeTemplateVo extends PramsVo implements Serializable {
     /**
      * 视频
      */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String imgSrc;
 
     /**

@@ -48,6 +48,11 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     void bound(EptMediaDeviceVo vo);
 
     /**
+     * @param theme 主题
+     */
+    String render(EptThemeTemplate theme);
+
+    /**
      * @param theme   主题
      * @param devices 设备
      */

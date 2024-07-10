@@ -11,6 +11,7 @@ import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.mapper.EptThemeComponentMapper;
 import com.vanvov.modules.theme.service.IEptThemeComponentService;
@@ -117,11 +118,11 @@ public class EptThemeComponentController {
     @ApiOperation("组件预览")
     @PreAuthorize("hasPermission(#baseReq,'theme:component:add,theme:template:add')")
     @GetMapping("preview")
-    public Object preview(@RequestParam("componentId") Long componentId, @RequestParam("goodsId") Long goodsId) {
+    public Object preview(@RequestParam("componentId") Long componentId, @RequestParam(required = false, name = "goodsId") String goodsId) {
         RedisCacheManage<EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
         JSONObject object = manage.readCache(componentId, componentMapper, EptThemeComponent::getComponents, t -> t);
         EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
 
-        return iModuleService.component(subs, goodsId, true, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG), null);
+        return iModuleService.component(subs, StrUtils.isInteger(goodsId) ? Long.parseLong(goodsId) : null, true, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG), null);
     }
 }

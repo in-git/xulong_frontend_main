@@ -57,6 +57,7 @@ import com.vanvov.modules.store.service.IEptStoreService;
 import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.template.mapper.EptTemplateMapper;
 import com.vanvov.modules.template.service.IEptTemplateService;
+import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.domain.EptThemeTemplate;
 import com.vanvov.modules.theme.mapper.EptThemeComponentMapper;
 import com.vanvov.modules.theme.service.IEptThemeTemplateService;
@@ -327,6 +328,46 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
     }
 
+    @SneakyThrows
+    @Override
+    public String render(EptThemeTemplate theme) {
+        RedisCacheManage<EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
+        // 组件
+        List<EptThemeAssembly> components = theme.getImage().toJavaList(EptThemeAssembly.class).stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
+        // 背景
+        BufferedImage background = StrUtils.isURL(theme.getBackground()) ? ImageUtils.readImageSrc(theme.getBackground(), 1280) : null;
+        // 边框
+        BufferedImage texture = StrUtils.isURL(theme.getTexture()) ? ImageUtils.readImageSrc(theme.getTexture(), 1280) : null;
+        // 各设备多线程执行
+        BufferedImage prev = ImageUtils.createAlphaBufferImage(theme.getWidth(), theme.getHeight());
+        Graphics g2d = prev.getGraphics();
+        // 背景
+        if (background != null) {
+            g2d.drawImage(background, 0, 0, null);
+        }
+        // 边框
+        if (texture != null) {
+            g2d.drawImage(texture, 0, 0, null);
+        }
+        // 绘制各个组件
+        for (EptThemeAssembly component : components) {
+            EptTemplateSubs cache = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
+            BufferedImage buffer = iModuleService.component(cache, null, false, t -> t, null);
+            g2d.drawImage(buffer, component.getX(), component.getY(), null);
+        }
+        g2d.dispose();
+
+        // 绝对路径
+        String path = VanvConfig.getTemplateTagPath();
+        // 相对路径
+        String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
+        String format = "png";
+        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            ImageIO.write(prev, format, output);
+            return iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, theme.getThemeId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
+        }
+    }
+
     @Override
     public void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices) {
         if (devices == null || devices.length == 0) return;
@@ -334,7 +375,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         int width = theme.getWidth();
         int height = theme.getHeight();
 
-        RedisCacheManage<com.vanvov.modules.theme.domain.EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
+        RedisCacheManage<EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
         // 组件
         List<EptThemeAssembly> components = theme.getImage().toJavaList(EptThemeAssembly.class).stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
         // 背景
@@ -361,14 +402,13 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     List<String> videoUri = new ArrayList<>();
                     char ch = 'a';
                     for (EptThemeAssembly component : components) {
-                        EptTemplateSubs cache = manage.readCache(component.getTemplateId(), componentMapper, com.vanvov.modules.theme.domain.EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
+                        EptTemplateSubs cache = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
                         Long goodsId = tMap.get("" + ch);
                         ch += 1;
 
                         BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
 
                         g2d.drawImage(buffer, component.getX(), component.getY(), null);
-
                         // 视频组件
                         EptAttribute attribute = cache.getSubs().get(0).getAttributes().get(0);
                         if (attribute.getType().contains("video")) {
@@ -1022,7 +1062,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         // 主题
         LambdaQueryWrapper<EptThemeTemplate> themeWrapper = new LambdaQueryWrapper<>();
-        themeWrapper.select(EptThemeTemplate::getThemeName, EptThemeTemplate::getThemeId).eq(EptThemeTemplate::getDeptId, 0L);
+        themeWrapper.select(EptThemeTemplate::getThemeName, EptThemeTemplate::getThemeId).eq(deptId == 0, EptThemeTemplate::getDeptId, 0L).in(deptId != 0, EptThemeTemplate::getDeptId, 0L, deptId);
         templates.putAll(iEptThemeTemplateService.list(themeWrapper).stream().collect(Collectors.toMap(EptThemeTemplate::getThemeId, EptThemeTemplate::getThemeName)));
 
         // 商品

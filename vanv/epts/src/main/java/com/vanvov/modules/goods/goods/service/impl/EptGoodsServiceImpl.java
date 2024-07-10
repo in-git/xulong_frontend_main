@@ -515,8 +515,11 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         res.put("suc", "[]");
         if (list == null || list.isEmpty()) return res;
         // 查询已经存在的数据
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).isNotNull(EptGoods::getBarCode);
+        List<EptGoods> goodsList = baseMapper.selectList(wrapper);
+        Set<String> hash = goodsList == null ? new HashSet<>() : goodsList.stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
 
-        Set<String> hash = new HashSet<>(lambdaQuery().select(EptGoods::getBarCode).eq(EptGoods::getDeptId, vo.getDeptId()).list()).stream().map(EptGoods::getBarCode).collect(Collectors.toSet());
         List<String> strings = new ArrayList<>();
         List<EptGoodsVo> voList = new ArrayList<>();
 
