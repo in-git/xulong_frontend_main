@@ -22,7 +22,7 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
+          <a-dropdown-button size="mini" @click="edit(record)">
             <IconEdit />
 
             <template #content>
@@ -44,14 +44,24 @@
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
+import { useRoute } from "vue-router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
+import { currentDictType, form } from "../data/form";
 
 const tc = translate("公共模块");
+const route = useRoute();
+const { dictType } = route.query;
+
 onMounted(async () => {
-  await list();
+  if (dictType) {
+    query.value.dictType = dictType;
+
+    currentDictType.value = `${dictType}`;
+    await list();
+  }
 });
 
 const pageChange = (page: number) => {

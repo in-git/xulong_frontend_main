@@ -4,10 +4,10 @@
       <a-tab-pane key="base" :title="t['基础配置']">
         <a-card> <BaseSetting /></a-card>
       </a-tab-pane>
-      <a-tab-pane key="password" :title="t['基础配置']">
+      <a-tab-pane key="password" title="修改密码">
         <a-card> <Password /></a-card>
       </a-tab-pane>
-      <a-tab-pane key="page" :title="t['网页配置']">
+      <a-tab-pane key="page" title="个性化">
         <a-card> <PageSetting /></a-card>
       </a-tab-pane>
     </a-tabs>

@@ -20,6 +20,11 @@
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
+      <template #dictName="{ record }">
+        <a-link @click="editDictType(record.dictType)">
+          {{ record.dictName }}
+        </a-link>
+      </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
@@ -45,7 +50,7 @@ import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
-import { del, edit, list } from "../data/curd";
+import { del, edit, list, editDictType } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
 

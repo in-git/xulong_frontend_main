@@ -95,14 +95,6 @@
         </a-form-item>
 
         <a-form-item
-          field="status"
-          :rules="{ required: true, message: tc['校验失败'] }"
-          :label="t['使用状态']"
-        >
-          <a-radio-group v-model="form.status" :options="isList"> </a-radio-group>
-        </a-form-item>
-
-        <a-form-item
           field="fieldType"
           :rules="{ required: true, message: tc['校验失败'] }"
           :label="t['类型']"

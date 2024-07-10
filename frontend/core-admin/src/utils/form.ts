@@ -62,6 +62,7 @@ export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
     if (moduleName) {
       e.title = t.value[e.title as string] || e.title;
     }
+    e.slotName = `${e.dataIndex}`;
 
     e.align = "center";
     if (!e.slotName) {

@@ -1,8 +1,15 @@
 import { ref } from "vue";
 
 export const showForm = ref(false);
-const formObj: any = {};
-export const form = ref<any>({
+const formObj: DictData = {
+  dictId: "",
+  dictValue: "",
+  dictName: "",
+  dictType: "",
+  dictSort: 0,
+  status: ""
+};
+export const form = ref<DictData>({
   ...formObj
 });
 
@@ -11,3 +18,4 @@ export const resetForm = () => {
     ...formObj
   };
 };
+export const currentDictType = ref("");

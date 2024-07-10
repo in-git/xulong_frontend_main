@@ -2,7 +2,7 @@
   <div class="template">
     <a-card class="container" title="选择模板">
       <template #extra>
-        <a-button @click="getTemplateList"> <icon-refresh /></a-button>
+        <a-button size="mini" @click="getTemplateList"> <icon-refresh /></a-button>
       </template>
       <a-spin class="w-100" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
@@ -26,6 +26,14 @@
           </a-grid-item>
         </a-grid>
       </a-spin>
+      <a-pagination
+        class="mt-8"
+        :page-size="templateQuery.pageSize"
+        :current="templateQuery.pageNum"
+        :total="templateQuery.total!"
+        @change="pageChange"
+        @page-size-change="pageSizeChange"
+      ></a-pagination>
     </a-card>
   </div>
 </template>
@@ -60,7 +68,6 @@ const getTemplateList = async () => {
 /**
  * @description:
  *  1.往画布里面添加组件
- *  2.
  * @param {*} item
  */
 const selectItem = (item: ThemeComponents) => {
@@ -88,6 +95,16 @@ const selectItem = (item: ThemeComponents) => {
   componentList.value.push(newItem);
   currentComponent.value = newItem;
 };
+
+const pageChange = (num: number) => {
+  templateQuery.value.pageNum = num;
+  getTemplateList();
+};
+const pageSizeChange = (size: number) => {
+  templateQuery.value.pageSize = size;
+  getTemplateList();
+};
+
 onMounted(() => {
   getTemplateList();
 });

@@ -1,40 +1,40 @@
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 
-export const listDictType = (query: IQueryParams) => {
-  return http.request<ITableResponse<DictType>>({
-    url: `/system/dict/type/list`,
+export const listDictData = (query: IQueryParams) => {
+  return http.request<ITableResponse<DictData>>({
+    url: `/system/dict/data/list`,
     method: "get",
     params: query
   });
 };
 // 生成其他的接口
-export const getDictType = (id: string) => {
+export const getDictData = (id: string) => {
   return http.request({
-    url: `/system/dict/type/${id}`,
+    url: `/system/dict/data/${id}`,
     method: "get"
   });
 };
 
-export const addDictType = (data: any) => {
+export const addDictData = (data: any) => {
   return http.request({
-    url: `/system/dict/type`,
+    url: `/system/dict/data`,
     method: "post",
     data
   });
 };
 
-export const updateDictType = (data: any) => {
+export const updateDictData = (data: any) => {
   return http.request({
-    url: `/system/dict/type`,
+    url: `/system/dict/data`,
     method: "put",
     data
   });
 };
 
-export const delDictType = (id: string) => {
+export const delDictData = (id: string) => {
   return http.request({
-    url: `/system/dict/type/${id}`,
+    url: `/system/dict/data/${id}`,
     method: "delete"
   });
 };

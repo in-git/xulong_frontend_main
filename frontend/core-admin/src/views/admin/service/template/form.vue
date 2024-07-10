@@ -26,7 +26,7 @@
         </a-radio-group>
       </a-form-item>
 
-      <a-form-item field="templateColor" :label="tc['是否共享']">
+      <a-form-item field="templateColor" label="是否复制">
         <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
       </a-form-item>
 
@@ -38,7 +38,7 @@
         </a-select>
       </a-form-item>
 
-      <a-form-item v-if="form.major === E_MAJOR.MAIN" field="templateColor" :label="t['关联模板']">
+      <a-form-item v-if="form.major === E_MAJOR.MAIN" field="templateColor" label="关联副模板">
         <div class="flex gr-8 flex-col">
           <div
             v-for="(item, key) in form.templateList"

@@ -2,10 +2,9 @@ import { ref } from "vue";
 
 export const showForm = ref(false);
 const formObj: DictType = {
-  id: "",
+  dictId: "",
   dictName: "",
-  dictType: "",
-  status: ""
+  dictType: ""
 };
 export const form = ref<DictType>({
   ...formObj

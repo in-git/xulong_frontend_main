@@ -19,7 +19,7 @@ const columns: TableColumnData[] = [
   },
   {
     title: "背景",
-    dataIndex: "background"
+    dataIndex: "imgSrc"
   },
   {
     title: "操作",

@@ -2,10 +2,6 @@ import { TableColumnData } from "@arco-design/web-vue";
 
 export const columns: TableColumnData[] = [
   {
-    title: "ID",
-    dataIndex: "id"
-  },
-  {
     title: "字典名称",
     dataIndex: "dictName"
   },
