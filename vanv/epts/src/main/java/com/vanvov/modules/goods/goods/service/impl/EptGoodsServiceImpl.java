@@ -65,6 +65,7 @@ import org.xm.Similarity;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.util.*;
+import java.util.function.BiFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -326,12 +327,17 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         throw new CustomI18nException("goods.batch.error", message);
     }
 
+    private final Pattern pattern = Pattern.compile("^\\d{1,10}(\\.\\d{1,2})?$");
+
+    private boolean digits(String string) {
+        return string != null && !string.isEmpty() && !pattern.matcher(string).matches();
+    }
+
     /**
      * 防止价格越界
      */
     private boolean digits(@NotNull EptGoodsVo t) {
-        // 价格限制
-        Pattern pattern = Pattern.compile("^\\d{1,6}(\\.\\d{1,2})?$");
+
         if (t.getRetailPrice() != null && !pattern.matcher(t.getRetailPrice().toString()).matches()) {
             return true;
         }
@@ -505,6 +511,123 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     @Override
     public List<EptGoodsExpand> mExpands(Stream<EptGoodsExpand> stream) {
         return stream.filter(t -> Objects.nonNull(t.getGoodsId())).filter(t -> Objects.nonNull(t.getFieldId())).filter(t -> StringUtils.isNotBlank(t.getValue())).distinct().collect(Collectors.toList());
+    }
+
+    @Override
+    public <T> T batchGoods(Long deptId, List<JSONObject> objects, BiFunction<List<Map<String, String>>, List<EptGoodsVo>, T> func) {
+        if (objects == null || objects.isEmpty()) return func.apply(new ArrayList<>(), new ArrayList<>());
+        // 查询商品
+        LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku).eq(EptGoods::getDeptId, deptId);
+        List<EptGoods> goodsList = baseMapper.selectList(wrapper);
+        goodsList = goodsList == null ? new ArrayList<>() : goodsList;
+
+        Map<String, Long> mGoods = goodsList.stream().filter(t -> StringUtils.isNotBlank(t.getBarCode())).collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId));
+        Set<String> keySet = mGoods.keySet();
+
+        Set<String> strings = goodsList.stream().map(EptGoods::getSku).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
+
+        // 查询字段
+        LambdaQueryWrapper<EptGoodsField> tWrapper = new LambdaQueryWrapper<>();
+        tWrapper.select(EptGoodsField::getFieldId, EptGoodsField::getFieldCode).isNotNull(EptGoodsField::getFieldCode).and(wr -> wr.eq(EptGoodsField::getDeptId, 0).or().eq(EptGoodsField::getDeptId, deptId));
+        List<EptGoodsField> goodsFields = iEptGoodsFieldService.list(tWrapper);
+
+        Map<String, Long> mFields = goodsFields.stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId, (v1, v2) -> v1));
+
+        Locale locale = tokenService.getBrowseLocale();
+        // 名称为空
+        String nMessage = MessageUtils.message(locale, "goods.input.name.empty");
+        // 条码为空
+        String bMessage = MessageUtils.message(locale, "goods.input.barcode.empty");
+        // 价格有误
+        String pMessage = MessageUtils.message(locale, "goods.input.price");
+        // SKU
+        String sMessage = MessageUtils.message(locale, "goods.input.sku.exist");
+        // 添加/更新
+        String sqlMessage = MessageUtils.message(locale, "goods.saas.write.failed");
+        // 错误消息
+        List<Map<String, String>> error = new ArrayList<>();
+        // 成功列表
+        List<EptGoodsVo> suc = new ArrayList<>();
+        int i = 0;
+        for (JSONObject object : objects) {
+            // 行号
+            i += 1;
+            String index = "ROW_" + i;
+            // 名称
+            String name = object.getString("goodsName");
+            if (name == null || name.isEmpty()) {
+                error.add(Map.of(index, nMessage));
+                continue;
+            }
+            // 条码
+            String barcode = object.getString("barCode");
+            if (barcode == null || barcode.isEmpty()) {
+                error.add(Map.of(name, bMessage));
+                continue;
+            }
+            // 价格校验
+            if (digits(object.getString("retailPrice")) || digits(object.getString("memberPrice")) || digits(object.getString("salePrice"))) {
+                error.add(Map.of(name, pMessage));
+                continue;
+            }
+            // SKU
+            if (strings.contains(object.getString("sku"))) {
+                error.add(Map.of(name, sMessage));
+                continue;
+            }
+            Map<String, String> mExtends = JSON.parseObject(object.getString("extendParams"), new TypeReference<>() {
+            });
+
+            // 添加字段
+            List<EptGoodsField> fieldList = mExtends.keySet().stream().filter(t -> !mFields.containsKey(t)).map(t -> {
+                EptGoodsField field = new EptGoodsField();
+                field.setFieldCode(t);
+                field.setFieldName(t);
+                field.setDeptId(deptId);
+                return field;
+            }).collect(Collectors.toList());
+            if (!fieldList.isEmpty()) {
+                if (iEptGoodsFieldService.saveBatch(fieldList)) {
+                    Map<String, Long> nFields = fieldList.stream().collect(Collectors.toMap(EptGoodsField::getFieldCode, EptGoodsField::getFieldId));
+                    mFields.putAll(nFields);
+                }
+            }
+            // 商品
+            EptGoods t = object.toJavaObject(EptGoods.class);
+            t.setDeptId(deptId);
+            // 已存在商品
+            if (keySet.contains(barcode)) {
+                t.setGoodsId(mGoods.get(barcode));
+            }
+            if (!saveOrUpdate(t)) {
+                error.add(Map.of(name, sqlMessage));
+                continue;
+            }
+
+            List<EptGoodsExpand> expands = mExtends.entrySet().stream().map(t1 -> {
+                EptGoodsExpand expand = new EptGoodsExpand();
+                expand.setGoodsId(t.getGoodsId());
+                expand.setFieldId(mFields.get(t1.getKey()));
+                expand.setValue(t1.getValue());
+                return expand;
+            }).collect(Collectors.toList());
+            // 清除原有的扩展字段值
+            iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().eq(EptGoodsExpand::getGoodsId, t.getGoodsId()));
+            // 重写扩展项
+            iEptGoodsExpandService.saveBatch(expands);
+
+            EptGoodsVo copied = CglibBeanCopierUtils.copyProperties(t, EptGoodsVo.class);
+            copied.setExpands(expands.stream().map(t1 -> CglibBeanCopierUtils.copyProperties(t1, EptGoodsExpandVo.class)).collect(Collectors.toList()));
+            suc.add(copied);
+        }
+
+        // 触发下发操作
+        Object[] objectList = suc.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
+        ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
+        iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objectList);
+        iModuleService.renderRGBBySearch(configure, null, objectList);
+        return func.apply(error, suc);
     }
 
     @GenParamValue
@@ -771,7 +894,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         // 门店素材为空
         if (libraries.isEmpty()) {
             log.warn("门店 {} 没有素材.", deptId);
-            return Collections.emptyList();
+            return new ArrayList<>();
         }
         // 门店商品
         LambdaQueryWrapper<EptGoods> tWrapper = new LambdaQueryWrapper<>();
@@ -784,7 +907,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
         if (goodsList == null || goodsList.isEmpty()) {
             log.warn("门店 {} 没有素材.", deptId);
-            return Collections.emptyList();
+            return new ArrayList<>();
         }
         // 图片
         Map<String, String> image = libraries.stream().filter(t -> "0".equals(t.getType())).collect(Collectors.toMap(EptResourceLibrary::getName, EptResourceLibrary::getUri, (v1, v2) -> v1));

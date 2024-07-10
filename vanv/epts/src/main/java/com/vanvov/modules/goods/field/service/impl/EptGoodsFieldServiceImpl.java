@@ -1,9 +1,13 @@
 package com.vanvov.modules.goods.field.service.impl;
 
+import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.mapper.EptGoodsFieldMapper;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
@@ -14,6 +18,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 
 /**
@@ -77,5 +84,64 @@ public class EptGoodsFieldServiceImpl extends ServiceImpl<EptGoodsFieldMapper, E
         } while (make);
 
         return code;
+    }
+
+    @Override
+    public <T> T goodsFieldList(Long deptId, List<JSONObject> jsonObjects, BiFunction<StringBuilder, List<KvObject<String, String>>, T> func) {
+        if (jsonObjects == null || jsonObjects.isEmpty()) return func.apply(new StringBuilder(), new ArrayList<>());
+        // 转换
+        List<KvObject<String, String>> objects = jsonObjects.stream().map(t -> new KvObject<>(t.getString("id"), t.getString("name"))).collect(Collectors.toList());
+
+        // 错误消息
+        StringBuilder uBuilder = new StringBuilder();
+        StringBuilder iBuilder = new StringBuilder();
+        List<KvObject<String, String>> success = new ArrayList<>();
+
+        LambdaQueryWrapper<EptGoodsField> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptGoodsField::getFieldCode).eq(EptGoodsField::getDeptId, deptId);
+        List<EptGoodsField> fields = baseMapper.selectList(wrapper);
+        fields = fields == null ? new ArrayList<>() : fields;
+        // 当前已存在的字段
+        Set<String> strings = fields.stream().map(EptGoodsField::getFieldCode).collect(Collectors.toSet());
+        // 修改/新增
+        Map<String, List<KvObject<String, String>>> groups = objects.stream().collect(Collectors.groupingBy(t -> strings.contains(t.getId()) ? "UPDATE" : "CREATE"));
+        List<KvObject<String, String>> UPDATE = groups.getOrDefault("UPDATE", new ArrayList<>());
+
+        if (!UPDATE.isEmpty()) {
+            for (KvObject<String, String> object : UPDATE) {
+                LambdaUpdateWrapper<EptGoodsField> updateWrapper = new LambdaUpdateWrapper<>();
+                updateWrapper.set(EptGoodsField::getFieldName, object.getName()).eq(EptGoodsField::getFieldCode, object.getId()).eq(EptGoodsField::getDeptId, deptId);
+                if (baseMapper.update(updateWrapper) == 0) {
+                    uBuilder.append(object.getName()).append(",");
+                } else {
+                    success.add(object);
+                }
+            }
+        }
+
+        List<KvObject<String, String>> CREATE = groups.getOrDefault("CREATE", new ArrayList<>());
+        if (!CREATE.isEmpty()) {
+            for (KvObject<String, String> object : CREATE) {
+                EptGoodsField field = new EptGoodsField();
+                field.setFieldCode(object.getId());
+                field.setFieldName(object.getName());
+                field.setDeptId(deptId);
+
+                if (baseMapper.insert(field) == 0) {
+                    iBuilder.append(object.getName()).append(",");
+                } else {
+                    success.add(object);
+                }
+            }
+        }
+
+        StringBuilder builder = new StringBuilder();
+        if (uBuilder.length() > 0) {
+            builder.append("UPDATE ERROR:[").append(uBuilder.substring(0, uBuilder.length() - 1)).append("]");
+        }
+        if (iBuilder.length() > 0) {
+            builder.append("INSERT ERROR:[").append(iBuilder.substring(0, iBuilder.length() - 1)).append("]");
+        }
+        return func.apply(builder, success);
     }
 }

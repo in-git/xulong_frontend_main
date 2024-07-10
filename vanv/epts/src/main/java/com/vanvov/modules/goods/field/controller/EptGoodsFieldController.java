@@ -1,8 +1,10 @@
 package com.vanvov.modules.goods.field.controller;
 
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -12,6 +14,7 @@ import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
 import com.vanvov.modules.goods.field.service.IEptGoodsFieldService;
 import com.vanvov.modules.goods.field.vo.EptGoodsFieldVo;
+import com.vanvov.system.domain.SysUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -21,11 +24,14 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -40,6 +46,8 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/goods/field")
 public class EptGoodsFieldController {
+    private final TokenService tokenService;
+
     private final IEptGoodsFieldService iEptGoodsFieldService;
 
     private final IEptGoodsExpandService iEptGoodsExpandService;
@@ -161,5 +169,31 @@ public class EptGoodsFieldController {
     @GetMapping("/verifyFieldCode")
     public Object exist(@Validated EptGoodsFieldVo vo) {
         return iEptGoodsFieldService.lambdaQuery().ne(vo.getFieldId() != null, EptGoodsField::getFieldId, vo.getFieldId()).eq(EptGoodsField::getDeptId, vo.getDeptId()).eq(EptGoodsField::getFieldCode, vo.getFieldCode()).count() > 0;
+    }
+
+    /**
+     * 批量操作字段
+     *
+     * @param jsonObjects 字段数据
+     */
+    @PostMapping("batchPost")
+    public Object batchPost(HttpServletRequest request, @RequestBody List<JSONObject> jsonObjects) {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        JSONObject resp = new JSONObject();
+        resp.put("msg", "SUCCESS");
+        resp.put("code", 200);
+
+        resp.put("data", iEptGoodsFieldService.goodsFieldList(sysUser.getDeptId(), jsonObjects, (string, list) -> {
+            JSONObject object = new JSONObject();
+            object.put("ERROR", string);
+            object.put("SUC", list.stream().map(t -> {
+                Map<String, String> map = new HashMap<>();
+                map.put("id", t.getId());
+                map.put("name", t.getName());
+                return map;
+            }).collect(Collectors.toList()));
+            return object;
+        }));
+        return resp;
     }
 }

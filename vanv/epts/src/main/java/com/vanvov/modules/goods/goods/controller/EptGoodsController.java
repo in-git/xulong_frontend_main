@@ -1,5 +1,6 @@
 package com.vanvov.modules.goods.goods.controller;
 
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.enums.TriggerType;
@@ -393,6 +394,18 @@ public class EptGoodsController {
     @PostMapping("batch")
     public Object saasBatch(@RequestBody List<EptGoodsVo> list) {
         return iEptGoodsService.saasGoodsList(new EptGoodsVo(), list);
+    }
+
+    @SuccessHandle
+    @PostMapping("batch/edit")
+    public Object batchEdit(HttpServletRequest request, @RequestBody List<JSONObject> objects) {
+        SysUser sysUser = tokenService.getLoginUser(request).getUser();
+        return iEptGoodsService.batchGoods(sysUser.getDeptId(), objects, (msg, list) -> {
+            Map<String, Object> resp = new HashMap<>();
+            resp.put("msg", msg);
+            resp.put("suc", list);
+            return resp;
+        });
     }
 
     @ApiOperation("商品数据批量改价")
