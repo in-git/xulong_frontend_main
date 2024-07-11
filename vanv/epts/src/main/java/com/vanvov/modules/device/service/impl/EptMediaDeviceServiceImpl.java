@@ -22,6 +22,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.AddressUtils;
+import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -83,6 +84,7 @@ import java.io.*;
 import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
@@ -132,8 +134,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final ScheduledExecutorService executorService;
 
     private final IModuleService iModuleService;
-
-    private final IEptThemeTemplateService themeTemplateService;
 
     private final IEptMediaQueueService mediaQueueService;
 
@@ -328,6 +328,61 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
     }
 
+    /**
+     * @param ref  绑定商品
+     * @param jo   默认模版
+     * @param func 回调
+     */
+    private <T> T refTemplate(EptGoods ref, EptTemplateSubs jo, Function<EptTemplateSubs, T> func) {
+        // 使用默认模版
+        if (ref == null) return func.apply(jo);
+
+        // 切换模版列表
+        Map<String, EptTemplateSubs> rMap = new HashMap<>();
+
+        LambdaQueryWrapper<EptThemeComponent> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptThemeComponent::getRef).eq(EptThemeComponent::getComponentId, jo.getId());
+        EptThemeComponent one = componentMapper.selectOne(wrapper);
+
+        if (one != null && one.getRef() != null) {
+            List<JSONObject> list = one.getRef().toJavaList(JSONObject.class);
+            RedisCacheManage<EptThemeComponent> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
+            for (JSONObject object : list) {
+                Long id = object.getLong("template");
+                if (id == null) continue;
+                EptTemplateSubs cache = cacheManage.readCache(id, componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
+                if (cache == null) continue;
+                rMap.put(object.getString("param"), cache);
+            }
+        }
+
+        final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
+        // 库存模版
+        if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
+            return func.apply(rMap.get(STOCK));
+        }
+        BigDecimal zero = new BigDecimal("0.00");
+        // 促销模版
+        if (rMap.containsKey(SALE) && ref.getSalePrice() != null && !ref.getSalePrice().equals(zero)) {
+            try {
+                Date begin = DateTimeUtils.parseDate(ref.getPromotionBegin());
+                Date end = DateTimeUtils.parseDate(ref.getPromotionEnd());
+                Date now = new Date();
+                if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
+                    return func.apply(rMap.get(SALE));
+                }
+            } catch (ParseException ignored) {
+                log.warn("Date parseException: {}", ref);
+            }
+        }
+        // 会员模版
+        if (rMap.containsKey(MEMBER) && ref.getMemberPrice() != null && !ref.getMemberPrice().equals(zero)) {
+            return func.apply(rMap.get(MEMBER));
+        }
+        // 默认模版
+        return func.apply(jo);
+    }
+
     @SneakyThrows
     @Override
     public String render(EptThemeTemplate theme) {
@@ -402,9 +457,12 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     List<String> videoUri = new ArrayList<>();
                     char ch = 'a';
                     for (EptThemeAssembly component : components) {
-                        EptTemplateSubs cache = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
                         Long goodsId = tMap.get("" + ch);
                         ch += 1;
+                        // 根据策略切换模版
+                        EptTemplateSubs subs = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
+                        // 根据策略切换模版
+                        EptTemplateSubs cache = refTemplate(goodsMapper.selectById(goodsId), subs, t1 -> t1.getSubs().stream().filter(t2 -> "a".equals(t2.getAlias())).findFirst().orElse(null));
 
                         BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
 
@@ -596,7 +654,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     @Override
     public void bound(EptBoundThemeVo vo) {
         // 查询主题
-        EptThemeTemplate theme = themeTemplateService.getById(vo.getThemeId());
+        EptThemeTemplate theme = iEptThemeTemplateService.getById(vo.getThemeId());
         if (theme == null) {
             throw new CustomTipsException("Not found theme [" + vo.getThemeId() + "]");
         }
@@ -636,8 +694,11 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 按绑定主题分组
         Map<Long, List<EptMediaDevice>> groups = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
         for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-            EptThemeTemplate theme = themeTemplateService.getById(entry.getKey());
-            if (theme == null) continue;
+            EptThemeTemplate theme = iEptThemeTemplateService.getById(entry.getKey());
+            if (theme == null) {
+                // FIXME
+                continue;
+            }
             render(theme, configure, entry.getValue().toArray(EptMediaDevice[]::new));
         }
     }
@@ -715,127 +776,139 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public int refDevices(byte[] bytes) throws IOException {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+    public int refDevices(byte[] bytes) {
+        final LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        final Locale locale = tokenService.getBrowseLocale(loginUser);
+        // 当前用户门店ID
         Long deptId = loginUser.getUser().getDeptId();
-        final Locale locale = tokenService.getBrowseLocale();
 
         List<EptMediaDeviceVo> list = RefUtils.refExcel2Object(EptMediaDeviceVo.class, Relations.class, bytes, locale);
         // 主题/模板ID
-        Long[] themeIds = list.stream().map(EptMediaDeviceVo::getTemplateId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
+        Set<Long> themeIds = list.stream().map(EptMediaDeviceVo::getTemplateId).filter(Objects::nonNull).collect(Collectors.toSet());
         // 主题/模板名称
-        String[] themeNames = list.stream().map(EptMediaDeviceVo::getTemplateName).filter(StringUtils::isNotBlank).distinct().toArray(String[]::new);
-        return 0;
-    }
+        Set<String> themeNames = list.stream().map(EptMediaDeviceVo::getTemplateName).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
+        // 商品
+        List<String> goods = list.stream().map(EptMediaDeviceVo::getBarcode).filter(Objects::nonNull).flatMap(strings -> {
+            if (strings.contains(",")) return Arrays.stream(strings.split(","));
+            return Stream.of(strings);
+        }).filter(StringUtils::isNotBlank).distinct().collect(Collectors.toList());
 
-    /**
-     * @param bytes 字节流
-     */
-    @Deprecated
-    @Override
-    public int multi(byte[] bytes, String file) throws IOException {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        Long deptId = loginUser.getUser().getDeptId();
-        final Locale locale = tokenService.getBrowseLocale();
-        List<EptMediaDeviceVo> list = RefUtils.refExcel2Object(EptMediaDeviceVo.class, Relations.class, bytes, locale);
-        // 查询模板
-        final Map<String, Long> mTemplate = new HashMap<>();
-        // 模版屏数
-        final Map<Long, String> mAlias = new HashMap<>();
-        // 模版ID
-        Long[] templateIds = list.stream().map(EptMediaDeviceVo::getTemplateId).distinct().toArray(Long[]::new);
-        // 模版名称
-        String[] templates = list.stream().map(EptMediaDeviceVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
-        if (templateIds.length > 0 || templates.length > 0) {
-            List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0")
-                    // 查询本门店下的模板
-                    // 查询LCD模板
-                    .eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds)).or(templates.length > 0, wr1 -> wr1.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))).list();
-            Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
-            // 所有与名字关联的模版
-            mTemplate.putAll(collected);
-            // 所有模版屏数
-            mAlias.putAll(eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> StrUtils.isBlank(t.getAlias()) ? "a" : t.getAlias(), (v1, v2) -> v1)));
-        }
-
-        // 当前门店可用模版ID
-        LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
-        tWrapper.select(EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).last("or dept_id = (select parent_id from ept_store where id = " + deptId + ")");
-        Set<Long> collected = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
-
-        // 查询商品
-        Map<String, Long> mGoods;
+        // 主题
+        Map<String, Long> mTheme = new HashMap<>();
+        // 模板
+        Map<String, Long> mTemplate = new HashMap<>();
+        // 门店商品
+        Map<String, Long> mGoods = new HashMap<>();
         // 共享商品
-        Map<String, Long> msGoods;
-        String[] goods = list.stream().map(EptMediaDeviceVo::getBarcode).filter(Objects::nonNull).collect(Collectors.groupingBy(t -> t.contains(",") ? "GROUP" : "ONE")).entrySet().stream().flatMap(t -> {
-            if ("ONE".equals(t.getKey())) return t.getValue().stream().filter(StrUtils::isNotBlank);
-            return t.getValue().stream().flatMap((Function<String, Stream<String>>) string -> Arrays.stream(string.split(","))).filter(StrUtils::isNotBlank);
-        }).distinct().toArray(String[]::new);
+        Map<String, Long> sGoods = new HashMap<>();
 
-        if (goods.length > 0) {
-            mGoods = iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku)
-                    // 本门店商品
-                    .eq(EptGoods::getDeptId, deptId).eq(goods.length == 1, EptGoods::getBarCode, goods[0]).in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods)).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
+        // 查询主题/模板
+        if (!themeIds.isEmpty() || !themeNames.isEmpty()) {
+            // 主题
+            LambdaQueryWrapper<EptThemeTemplate> hWrapper = new LambdaQueryWrapper<>();
+            hWrapper.select(EptThemeTemplate::getThemeId, EptThemeTemplate::getThemeName)
+                    .eq(EptThemeTemplate::getDeptId, deptId)
+                    .and(wr -> wr.in(!themeIds.isEmpty(), EptThemeTemplate::getThemeId).or().in(!themeNames.isEmpty(), EptThemeTemplate::getThemeName, themeNames));
 
-            LambdaQueryWrapper<EptStore> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptStore::getParentId).eq(EptStore::getId, deptId);
-            msGoods = iEptGoodsService.lambdaQuery().select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku)
-                    // 上级层门店商品
-                    .eq(EptGoods::getDeptId, iEptStoreService.getOneOpt(wrapper).map(EptStore::getParentId).orElse(0L))
-                    // 共享类型
-                    .eq(EptGoods::getShare, "1").eq(goods.length == 1, EptGoods::getBarCode, goods[0]).in(goods.length > 1, EptGoods::getBarCode, Arrays.asList(goods)).list().stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1));
-        } else {
-            mGoods = new HashMap<>();
-            msGoods = new HashMap<>();
+            iEptThemeTemplateService.list(hWrapper).stream().filter(t -> StringUtils.isNotBlank(t.getThemeName())).forEach(t -> mTheme.put(t.getThemeName().strip(), t.getThemeId()));
+
+            // LCD尺寸的模板
+            LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
+            rWrapper.select(EptResolution::getResolutionId).eq(EptResolution::getCode, "101");
+            List<Long> resolutions = iEptResolutionService.tables(rWrapper).values().stream().map(EptResolution::getResolutionId).collect(Collectors.toList());
+
+            LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
+            tWrapper.select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias)
+                    .eq(EptTemplate::getMajor, "0")
+                    .in(!resolutions.isEmpty(), EptTemplate::getResolutionId, resolutions)
+                    // 查询本门店模板
+                    .eq(EptTemplate::getDeptId, deptId)
+                    .and(wr -> wr.in(!themeIds.isEmpty(), EptTemplate::getTemplateId, themeIds).or().in(!themeNames.isEmpty(), EptTemplate::getTemplateName, themeNames));
+
+            iEptTemplateService.list(tWrapper).stream().filter(t -> StringUtils.isNotBlank(t.getTemplateName())).forEach(t -> mTemplate.put(t.getTemplateName().strip(), t.getTemplateId()));
         }
-        // 门店所有价签
-        List<EptMediaDevice> devices = lambdaQuery().select(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId).eq(EptMediaDevice::getDeptId, deptId).list();
 
+        // 上层门店ID
+        Long parentId = iEptStoreService.parent(deptId);
+
+        if (!goods.isEmpty()) {
+            LambdaQueryWrapper<EptGoods> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku)
+                    // 本门店商品
+                    .eq(EptGoods::getDeptId, deptId)
+                    .in(EptGoods::getBarCode, goods)
+                    .isNotNull(EptGoods::getBarCode);
+
+            mGoods.putAll(iEptGoodsService.list(wrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsName, EptGoods::getGoodsId, (v1, v2) -> v1)));
+
+            LambdaQueryWrapper<EptGoods> sWrapper = new LambdaQueryWrapper<>();
+            sWrapper.select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku)
+                    // 共享商品
+                    .eq(EptGoods::getShare, "1")
+                    .eq(EptGoods::getDeptId, parentId == null ? -1L : parentId)
+                    .in(EptGoods::getBarCode, goods)
+                    .isNotNull(EptGoods::getBarCode);
+
+            sGoods.putAll(iEptGoodsService.list(sWrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsName, EptGoods::getGoodsId, (v1, v2) -> v1)));
+        }
+
+        // 门店可用主题ID
+        LambdaQueryWrapper<EptThemeTemplate> sWrapper = new LambdaQueryWrapper<>();
+        sWrapper.select(EptThemeTemplate::getThemeId)
+                .eq(EptThemeTemplate::getThemeId, deptId);
+
+        Set<Long> iTheme = iEptThemeTemplateService.list(sWrapper).stream().map(EptThemeTemplate::getThemeId).collect(Collectors.toSet());
+
+        // 门店可用模板ID
+        LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
+        tWrapper.select(EptTemplate::getTemplateId)
+                .eq(EptTemplate::getDeptId, deptId)
+                .or().eq(EptTemplate::getDeptId, parentId);
+
+        Set<Long> iTemplate = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
+
+
+        // 门店所有设备
+        LambdaQueryWrapper<EptMediaDevice> dWrapper = new LambdaQueryWrapper<>();
+        dWrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId)
+                .eq(EptMediaDevice::getDeptId, deptId);
+
+        List<EptMediaDevice> devices = baseMapper.selectList(dWrapper);
+        if (devices == null || devices.isEmpty()) return 0;
+        // 设备ID
         Set<String> mDevices = devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toSet());
-        Map<String, Long> mTagsTemplate = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, (v1, v2) -> v1));
+        // 已绑定的模板
+        Map<String, Long> mDeviceTemplate = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, (v1, v2) -> v1));
 
         List<String> objects = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
+            Long id = t.getTemplateId();
+            String name = t.getTemplateName();
+
+            // 查找主题
+            Long template = t.getTemplateId() == null ? (mTheme.getOrDefault(name, null)) : (iTheme.contains(id) ? id : null);
+            // 查询模板
+            if (template == null) {
+                template = t.getTemplateId() == null ? (mTemplate.getOrDefault(name, mDeviceTemplate.get(t.getMediaId()))) : (iTemplate.contains(id) ? id : mDeviceTemplate.get(t.getMediaId()));
+            }
+            // 商品绑定
+            List<JSONObject> ref = new ArrayList<>();
+            String[] barcode = t.getBarcode() == null ? new String[0] : t.getBarcode().split(",");
+            char ch = 'a';
+            String path = "{\"label\":\"\",\"value\":\"\"}";
+            for (String value : barcode) {
+                JSONObject object = JSON.parseObject(path);
+                JSONPath.set(object, "$.label", ch);
+                JSONPath.set(object, "$.value", "Y".equalsIgnoreCase(t.getShare()) ? sGoods.get(value) : mGoods.get(value));
+                ref.add(object);
+                ch += 1;
+            }
+
             LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
-            Long templateId = t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null);
-            // 指定有模版ID但未找到模版,通过模版名称查找
-            if (templateId == null && t.getTemplateId() != null && t.getTemplateName() != null) {
-                templateId = mTemplate.get(t.getTemplateName().strip());
-            }
-            // 设置模板
-            wrapper.set(templateId != null, EptMediaDevice::getTemplateId, templateId).eq(EptMediaDevice::getMediaId, t.getMediaId());
-            // 多商品绑定
-            if (templateId != null || mTagsTemplate.containsKey(t.getMediaId())) {
-                // 通过ID查询模版屏数
-                Long mTemplateId = mTagsTemplate.get(t.getMediaId());
-                String string = mAlias.get(templateId != null ? templateId : mTemplateId);
-                if (string == null || string.isEmpty()) {
-                    LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
-                    queryWrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, mTemplateId);
-                    string = iEptTemplateService.getOneOpt(queryWrapper).map(t1 -> StrUtils.isBlank(t1.getAlias()) ? "a" : t1.getAlias()).orElse(null);
-                }
-                if (string != null && !string.isEmpty()) {
-                    String[] strings = string.split(",");
-                    String[] barcode = t.getBarcode() == null ? new String[0] : t.getBarcode().split(",");
+            wrapper.set(template != null, EptMediaDevice::getTemplateId, template)
+                    .set(EptMediaDevice::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty))
+                    .eq(EptMediaDevice::getMediaId, t.getMediaId());
 
-                    List<JSONObject> ref = new ArrayList<>();
-                    for (int i = 0; i < strings.length; i++) {
-                        String value = "";
-                        if (barcode.length > 0 && i < barcode.length) {
-                            value = barcode[i];
-                        }
-                        JSONObject object = new JSONObject();
-                        object.put("label", strings[i]);
-
-                        Long goodsId = ("Y".equalsIgnoreCase(t.getShare()) ? msGoods.get(value) : mGoods.get(value));
-                        object.put("value", goodsId == null ? null : "" + goodsId);
-                        ref.add(object);
-                    }
-                    wrapper.set(EptMediaDevice::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty));
-                }
-            } else {
-                wrapper.set(EptMediaDevice::getRef, null);
-            }
-            return update(wrapper) ? t.getMediaId() : null;
+            return baseMapper.update(wrapper) > 0 ? t.getMediaId() : null;
         }).filter(Objects::nonNull).distinct().collect(Collectors.toList());
 
         if (!objects.isEmpty()) {
@@ -846,7 +919,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
             branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), deviceList);
         }
-
         return objects.size();
     }
 
@@ -1335,9 +1407,10 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 //背景移除屏幕外
                 if (attr.getY() == 0 && attr.getHeight() >= subs.getHeight()) {
                     offsetY = subs.getHeight();
-                    picture.put("PictureUrl", "");
-                    picture.put("PictureName", "");
-                    picture.put("PictureMD5", "");
+                    ObjectMeta meta = iModuleService.objectMeta(iUrl);
+                    picture.put("PictureUrl", meta.getUrl());
+                    picture.put("PictureName", FileUtils.suffixName(iUrl));
+                    picture.put("PictureMD5", meta.getMd5());
                 } else {
                     // 组件距离顶部
                     int top = attr.getY();

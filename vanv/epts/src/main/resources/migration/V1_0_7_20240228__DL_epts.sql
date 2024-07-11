@@ -259,6 +259,8 @@ CREATE TABLE `ept_theme_component` (
   `height` smallint(5) NOT NULL DEFAULT 0 COMMENT '高度',
   `scale` float(5,2) DEFAULT 1.00 COMMENT '缩放比例',
   `img_src` varchar(150)  DEFAULT NULL COMMENT '组件(URL)',
+  `major` char(1) DEFAULT '0' COMMENT '标识（0主体 1关联）',
+  `ref` json DEFAULT NULL COMMENT '关联组件',
   `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
   `create_by` varchar(64)  DEFAULT NULL COMMENT '创建者',
   `create_time` datetime DEFAULT current_timestamp() COMMENT '创建时间',

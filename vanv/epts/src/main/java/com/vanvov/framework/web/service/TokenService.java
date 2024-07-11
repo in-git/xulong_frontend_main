@@ -196,8 +196,7 @@ public class TokenService {
     /**
      * 读取当前用户语言
      */
-    public Locale getBrowseLocale() {
-        LoginUser loginUser = getLoginUser(ServletUtils.getRequest());
+    public Locale getBrowseLocale(LoginUser loginUser) {
         if (loginUser == null) return LocaleContextHolder.getLocale();
 
         String lang = Optional.ofNullable(loginUser.getUser().getLang()).orElse("en");
@@ -206,6 +205,14 @@ public class TokenService {
         if ("zh".equals(lang)) return Locale.CHINA;
 
         return LocaleContextHolder.getLocale();
+    }
+
+    public Locale getBrowseLocale(HttpServletRequest request) {
+        return getBrowseLocale(getLoginUser(request));
+    }
+
+    public Locale getBrowseLocale() {
+        return getBrowseLocale(ServletUtils.getRequest());
     }
 
     /**

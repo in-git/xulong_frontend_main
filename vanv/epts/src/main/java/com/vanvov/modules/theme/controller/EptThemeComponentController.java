@@ -2,8 +2,10 @@ package com.vanvov.modules.theme.controller;
 
 import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vanvov.common.constant.RedisKey;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.annotation.ResourceURL;
 import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
@@ -25,7 +27,11 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author vanv
@@ -125,5 +131,26 @@ public class EptThemeComponentController {
         EptTemplateSubs subs = object.getObject("stage", EptTemplateSubs.class);
 
         return iModuleService.component(subs, StrUtils.isInteger(goodsId) ? Long.parseLong(goodsId) : null, true, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG), null);
+    }
+
+    @SuccessHandle
+    @ApiOperation("同尺寸次级模版")
+    @PreAuthorize("hasAuthority('template:template:add')")
+    @GetMapping("refOptions")
+    public Object refTemplateList(Long componentId) {
+        LambdaQueryWrapper<EptThemeComponent> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptThemeComponent::getWidth, EptThemeComponent::getHeight).eq(EptThemeComponent::getComponentId, componentId);
+        EptThemeComponent component = iEptThemeComponentService.getOne(wrapper);
+        if (component == null) {
+            return new ArrayList<>();
+        }
+        component.setMajor("1");
+
+        return iEptThemeComponentService.mList(CglibBeanCopierUtils.copyProperties(component, EptThemeComponentVo.class)).stream().map(t -> {
+            Map<String, Object> tMap = new HashMap<>();
+            tMap.put("label", t.getComponentName());
+            tMap.put("value", t.getComponentId());
+            return tMap;
+        }).collect(Collectors.toList());
     }
 }

@@ -293,7 +293,7 @@ public class EptMediaDeviceController {
     @SuccessHandle(false)
     @PostMapping("xlsx")
     public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
-        int i = iEptMediaDeviceService.multi(file.getBytes(), file.getOriginalFilename());
+        int i = iEptMediaDeviceService.refDevices(file.getBytes());
         return MessageUtils.message("lcd.batch.bind.success", i);
     }
 

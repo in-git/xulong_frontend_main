@@ -1,9 +1,8 @@
 package com.vanvov.modules.theme.domain;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.alibaba.fastjson2.JSONArray;
+import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -61,6 +60,17 @@ public class EptThemeComponent implements Serializable {
      * 组件(URL)
      */
     private String imgSrc;
+
+    /**
+     * 标识（0主体 1关联）
+     */
+    private String major;
+
+    /**
+     * 关联模版
+     */
+    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    private JSONArray ref;
 
     /**
      * 门店ID

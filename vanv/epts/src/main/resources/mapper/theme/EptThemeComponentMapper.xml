@@ -10,12 +10,17 @@
         <result property="height" column="height"/>
         <result property="scale" column="scale"/>
         <result property="imgSrc" column="img_src"/>
+        <result property="major" column="major"/>
+        <result property="ref" column="ref" jdbcType="JAVA_OBJECT"
+                javaType="com.alibaba.fastjson2.JSONArray"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"
+        />
         <result property="deptId" column="dept_id"/>
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptThemeComponent_Column_List">
-        component_id , component_name , components , width , height , scale , img_src , dept_id , create_by ,
-        create_time , update_by , update_time
+        component_id , component_name , components , width , height , scale , img_src , major , ref , dept_id ,
+        create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->
     <select id="mListPage" resultMap="EptThemeComponentResult">
@@ -34,6 +39,9 @@
             </if>
             <if test="ew.imgSrc != null  and ew.imgSrc != ''">
                 and img_src = #{ew.imgSrc}
+            </if>
+            <if test="ew.major != null  and ew.major != ''">
+                and major = #{ew.major}
             </if>
             <choose>
                 <when test="ew.deptId == null">

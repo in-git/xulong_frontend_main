@@ -1162,7 +1162,7 @@ public class ModuleServiceImpl implements IModuleService {
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
         if (tags == null || tags.isEmpty()) {
-            log.warn("No associated tags found.");
+            log.warn("No ref tags found.");
             return;
         }
         // 触发下发商品集合
@@ -1388,14 +1388,14 @@ public class ModuleServiceImpl implements IModuleService {
                 .apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
         // 所有相关的价签
-        final List<EptMediaDevice> tags = mediaDeviceMapper.selectList(wrapper);
-        if (tags == null || tags.isEmpty()) {
-            log.warn("No associated tags found.");
+        final List<EptMediaDevice> mDevices = mediaDeviceMapper.selectList(wrapper);
+        if (mDevices == null || mDevices.isEmpty()) {
+            log.warn("No ref devices found.");
             return;
         }
 
         // 根据版本号决定渲染逻辑
-        Map<Boolean, List<EptMediaDevice>> tMap = tags.stream().collect(Collectors.groupingBy(t -> {
+        Map<Boolean, List<EptMediaDevice>> tMap = mDevices.stream().collect(Collectors.groupingBy(t -> {
             String version = t.getFwVersion();
             if (version != null && !version.isEmpty()) {
                 Long nVersion = StrUtils.version2integer("1.3.0");

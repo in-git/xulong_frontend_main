@@ -11,7 +11,6 @@ import com.vanvov.modules.theme.domain.EptThemeTemplate;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -106,14 +105,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      *
      * @param bytes 绑定关系表
      */
-    int refDevices(byte[] bytes) throws IOException;
-
-    /**
-     * 批量绑定设备
-     *
-     * @param bytes 字节流
-     */
-    int multi(byte[] bytes, String file) throws IOException;
+    int refDevices(byte[] bytes);
 
     /**
      * 入库
