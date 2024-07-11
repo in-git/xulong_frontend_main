@@ -18,9 +18,9 @@
         <a-input :model-value="t[form.templateColor]" :disabled="true" />
       </a-form-item>
 
-      <a-form-item field="mojor" :label="t['模式']">
+      <a-form-item field="major" :label="t['模式']">
         <a-radio-group v-model="form.major">
-          <a-radio v-for="(item, key) in mojorList" :key="key" :value="item.value">
+          <a-radio v-for="(item, key) in majorList" :key="key" :value="item.value">
             {{ t[item.label] }}
           </a-radio>
         </a-radio-group>
@@ -78,7 +78,7 @@ import translate from "@/hook/useTranslate";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { ref } from "vue";
 import { resolutionList } from "./data";
-import { form, mojorList, paramOptions, resetForm } from "./form";
+import { form, majorList, paramOptions, resetForm } from "./form";
 
 const t = translate("模板模块");
 const tc = translate("公共模块");

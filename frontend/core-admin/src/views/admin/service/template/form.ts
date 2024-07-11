@@ -70,7 +70,7 @@ export const paramOptions = [
     value: "stock"
   }
 ];
-export const mojorList = [
+export const majorList = [
   {
     label: "主模板",
     value: "0"

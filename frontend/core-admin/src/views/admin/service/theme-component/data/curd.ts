@@ -1,7 +1,13 @@
-import { deleteThemeComponents, listThemeComponents } from "@/api/service/theme-coms/theme.coms";
+import {
+  deleteThemeComponents,
+  getThemeComponent,
+  listThemeComponents
+} from "@/api/service/theme-coms/theme.coms";
 import router from "@/router";
-import { resetForm } from "./form";
+
+import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
+import { getFiledList } from "../../template/form";
 
 export const list = async () => {
   table.value.loading = true;
@@ -13,13 +19,12 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id || keys.value[0];
-  router.push({
-    path: "/paint",
-    query: {
-      id: targetId,
-      lcd: "1"
-    }
-  });
+  const { data } = await getThemeComponent(targetId);
+  form.value = data;
+  if (!form.value.templateList || form.value.templateList.length === 0) {
+    form.value.templateList = getFiledList();
+  }
+  showForm.value = true;
 };
 export const create = async () => {
   resetForm();

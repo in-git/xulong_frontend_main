@@ -2,15 +2,10 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item label="Label1">
-          <a-input></a-input>
+        <a-form-item label="模版名称">
+          <a-input v-model="form.componentName"></a-input>
         </a-form-item>
-        <a-form-item label="Label2">
-          <a-input-number></a-input-number>
-        </a-form-item>
-        <a-form-item label="Label3">
-          <a-textarea></a-textarea>
-        </a-form-item>
+        <Relevance></Relevance>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
       </a-card>
     </a-form>
@@ -20,16 +15,16 @@
 <script setup lang="ts">
 import { resp } from "@/utils/form";
 import { ref } from "vue";
+import { updateThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
+import Relevance from "./Relevance.vue";
 
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (form.value.id) {
-    await resp(undefined, form.value);
-  } else {
-    await resp(undefined, form.value);
+  if (form.value.componentId) {
+    await resp(updateThemeComponent, form.value);
   }
   loading.value = false;
   list();

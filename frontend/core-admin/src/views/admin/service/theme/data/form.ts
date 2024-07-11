@@ -1,3 +1,4 @@
+import { E_MAJOR } from "@/api/service/template/types";
 import { LcdTheme } from "@/api/service/theme/types";
 import { ref } from "vue";
 

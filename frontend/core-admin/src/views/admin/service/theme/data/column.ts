@@ -18,7 +18,7 @@ const columns: TableColumnData[] = [
     dataIndex: "height"
   },
   {
-    title: "背景",
+    title: "预览图",
     dataIndex: "imgSrc"
   },
   {

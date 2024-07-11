@@ -143,9 +143,9 @@
           <a-select v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
         </a-form-item>
 
-        <a-form-item field="mojor" :label="t['模式']">
+        <a-form-item field="major" :label="t['模式']">
           <a-radio-group v-model="form.major">
-            <a-radio v-for="(item, key) in mojorList" :key="key" :value="item.value">
+            <a-radio v-for="(item, key) in majorList" :key="key" :value="item.value">
               {{ t[item.label] }}
             </a-radio>
           </a-radio-group>
@@ -245,7 +245,7 @@ import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
-import { form, getFiledList, mojorList, paramOptions, resetForm } from "./form";
+import { form, getFiledList, majorList, paramOptions, resetForm } from "./form";
 
 const newTemplate = ref({
   show: false,
@@ -424,16 +424,6 @@ const submit = async () => {
 };
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
-  getList();
-};
-/**
- * 注释:重置筛选
- *
- * */
-const resetQuery = () => {
-  query.value = {
-    ...queryObject
-  };
   getList();
 };
 

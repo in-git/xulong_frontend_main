@@ -27,3 +27,11 @@ export const deleteThemeComponents = (ids: string[]) => {
     method: "delete"
   });
 };
+
+export const updateThemeComponent = (data: ThemeComponents) => {
+  return http.request({
+    url: `/theme/component/`,
+    method: "put",
+    data
+  });
+};

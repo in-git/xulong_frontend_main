@@ -27,7 +27,6 @@
         <div class="flex gc-4 justify-center">
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
-
             <template #content>
               <a-doption @click="del(record[table.rowKey])">
                 <template #icon>
