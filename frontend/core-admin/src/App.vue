@@ -1,5 +1,5 @@
 <template>
-  <a-config-provider :locale="comLang || enUS">
+  <a-config-provider :locale="locales[mode] || enUS">
     <HomeVue v-if="getToken()"></HomeVue>
     <LoginVue v-else></LoginVue>
   </a-config-provider>
@@ -9,7 +9,6 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed } from "vue";
 import { getToken } from "./store/modules/user/utils";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import LoginVue from "./views/login/LoginVue.vue";
@@ -20,8 +19,4 @@ const locales: any = {
   lg_4: th
 };
 const mode = import.meta.env.VITE_LANG;
-
-const comLang = computed(() => {
-  return locales[mode || "en"];
-});
 </script>
