@@ -20,8 +20,8 @@
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
-      <template #background="{ record }">
-        <a-image :src="record.background" height="32px"></a-image>
+      <template #imgSrc="{ record }">
+        <a-image :src="record.imgSrc"></a-image>
       </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
