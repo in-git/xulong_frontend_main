@@ -29,7 +29,6 @@ import java.io.Serializable;
 @Data
 @ApiModel("主题组件视图对象")
 public class EptThemeComponentVo extends PramsVo implements Serializable {
-
     private static final long serialVersionUID = 1L;
 
     /**
@@ -37,7 +36,6 @@ public class EptThemeComponentVo extends PramsVo implements Serializable {
      */
     @JSONField(name = "templateId")
     @JsonProperty("templateId")
-
     @ExcelIgnore
     private Long componentId;
 
@@ -46,7 +44,6 @@ public class EptThemeComponentVo extends PramsVo implements Serializable {
      */
     @JSONField(name = "templateName")
     @JsonProperty("templateName")
-
     @FieldExecuteAttr
     @ExcelProperty("组件名称")
     private String componentName;
@@ -56,7 +53,6 @@ public class EptThemeComponentVo extends PramsVo implements Serializable {
      */
     @JSONField(name = "templateData")
     @JsonProperty("templateData")
-
     @FieldExecuteAttr
     @ExcelProperty("组件内容")
     private String components;

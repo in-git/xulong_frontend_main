@@ -104,6 +104,13 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     /**
      * 批量绑定设备
      *
+     * @param bytes 绑定关系表
+     */
+    int refDevices(byte[] bytes) throws IOException;
+
+    /**
+     * 批量绑定设备
+     *
      * @param bytes 字节流
      */
     int multi(byte[] bytes, String file) throws IOException;

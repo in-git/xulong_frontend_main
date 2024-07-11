@@ -52,7 +52,8 @@ public class EptThemeComponentController {
     @ApiOperation("查询主题组件")
     @PreAuthorize("hasPermission(#baseReq,'theme:component:list,theme:component:query,theme:template:list,theme:template:query')")
     @GetMapping("/list")
-    public Object list(EptThemeComponentVo param) {
+    public Object list(EptThemeComponentVo param, @RequestParam(required = false, name = "templateName") String templateName) {
+        param.setComponentName(templateName);
         return iEptThemeComponentService.mListPage(param);
     }
 

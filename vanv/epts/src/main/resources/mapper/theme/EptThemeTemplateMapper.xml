@@ -50,6 +50,7 @@
                     and dept_id = NULL
                 </when>
                 <otherwise>
+                    and
                     <choose>
                         <when test="ew.params.scope != null and ew.params.scope.contains('-'.toString())">
                             dept_id = #{ew.deptId}

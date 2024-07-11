@@ -714,9 +714,24 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         return recover(list(wrapper).stream().map(EptMediaDevice::getMediaId).toArray(String[]::new));
     }
 
+    @Override
+    public int refDevices(byte[] bytes) throws IOException {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
+        final Locale locale = tokenService.getBrowseLocale();
+
+        List<EptMediaDeviceVo> list = RefUtils.refExcel2Object(EptMediaDeviceVo.class, Relations.class, bytes, locale);
+        // 主题/模板ID
+        Long[] themeIds = list.stream().map(EptMediaDeviceVo::getTemplateId).filter(Objects::nonNull).distinct().toArray(Long[]::new);
+        // 主题/模板名称
+        String[] themeNames = list.stream().map(EptMediaDeviceVo::getTemplateName).filter(StringUtils::isNotBlank).distinct().toArray(String[]::new);
+        return 0;
+    }
+
     /**
      * @param bytes 字节流
      */
+    @Deprecated
     @Override
     public int multi(byte[] bytes, String file) throws IOException {
         LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
