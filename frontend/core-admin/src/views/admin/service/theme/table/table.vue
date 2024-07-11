@@ -21,7 +21,7 @@
       @page-change="pageChange"
     >
       <template #imgSrc="{ record }">
-        <a-image :src="record.imgSrc"></a-image>
+        <a-image :src="record.imgSrc" height="120px"></a-image>
       </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
