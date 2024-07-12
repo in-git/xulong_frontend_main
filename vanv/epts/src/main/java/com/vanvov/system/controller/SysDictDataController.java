@@ -116,8 +116,8 @@ public class SysDictDataController {
         }
         return list.stream().map(t -> {
             Map<String, String> map = new HashMap<>();
-            map.put("label", t.getDictValue());
-            map.put("value", t.getDictName());
+            map.put("label", t.getDictName());
+            map.put("value", t.getDictValue());
             return map;
         }).collect(Collectors.toList());
     }

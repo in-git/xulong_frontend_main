@@ -40,10 +40,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -233,7 +230,7 @@ public class EptMediaDeviceController {
     }
 
     /**
-     * 入库/转移(表格下载)
+     * 入库/转移/组名(表格下载)
      */
     @GetMapping("{type}/xlsx")
     public void xlsx(HttpServletResponse resp, @PathVariable("type") String type) {
@@ -242,9 +239,14 @@ public class EptMediaDeviceController {
             String filename = String.format("%s.xlsx", RandomStringUtils.randomNumeric(5));
             String tagCode = MessageUtils.message(locale, "poi.head.lcd.code");
             List<List<String>> headers = new ArrayList<>(List.of(List.of(tagCode)));
-            if ("shift".equals(type)) {
-                String storeNo = MessageUtils.message(locale, "poi.head.store.no");
-                headers.add(List.of(storeNo));
+            if ("warehouse".equals(type) || "shift".equals(type)) {
+                if ("shift".equals(type)) {
+                    String storeNo = MessageUtils.message(locale, "poi.head.store.no");
+                    headers.add(List.of(storeNo));
+                }
+            } else {
+                String string = MessageUtils.message(locale, "poi.head.lcd.group");
+                headers.add(List.of(string));
             }
             byte[] bytes = EasyExcelUtils.exportExcel(RandomStringUtils.randomNumeric(5), headers, null);
             outWrite(resp, bytes, filename);
@@ -372,6 +374,38 @@ public class EptMediaDeviceController {
         List<String> mediaIds = param.getObject("mediaIds", new TypeReference<>() {
         });
         return iEptMediaDeviceService.labels(loginUser.getUser().getDeptId(), label, mediaIds);
+    }
+
+    @SuccessHandle
+    @PostMapping("groups")
+    public Object groups(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
+        List<Map<String, String>> list = EasyExcelUtils.parseExcel(file.getBytes());
+        if (list.isEmpty()) {
+            throw new CustomI18nException("poi.read.invalid");
+        }
+
+        LoginUser loginUser = tokenService.getLoginUser(request);
+
+        Locale locale = tokenService.getBrowseLocale(loginUser);
+
+        final String code = MessageUtils.message(locale, "poi.head.lcd.code");
+        final String group = MessageUtils.message(locale, "poi.head.lcd.group");
+
+        Map<String, List<Map<String, String>>> tMap = list.stream().map(t -> {
+            Map<String, String> map = new HashMap<>();
+            map.put("id", t.get(code));
+            map.put("group", t.get(group));
+            return map;
+        }).collect(Collectors.groupingBy(t -> t.get("group")));
+
+        if (tMap.isEmpty()) return 0;
+
+        Long deptId = loginUser.getUser().getDeptId();
+        int sum = 0;
+        for (Map.Entry<String, List<Map<String, String>>> entry : tMap.entrySet()) {
+            sum += iEptMediaDeviceService.labels(deptId, entry.getKey(), entry.getValue().stream().map(t -> t.get("id")).collect(Collectors.toList()));
+        }
+        return sum;
     }
 
     /**

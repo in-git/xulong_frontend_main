@@ -1149,13 +1149,12 @@ public class ModuleServiceImpl implements IModuleService {
             return;
         }
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val)
-                // 非模板市场模版
-                .ne(EptPriceTag::getTemplateId, 0)
+        // 非模板市场模版
+        wrapper.ne(EptPriceTag::getTemplateId, 0)
                 // 模版ID不能为NULL
                 .isNotNull(EptPriceTag::getTemplateId)
                 // JSON交集
-                .apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+                .and(wr -> wr.eq(val.length == 1, column, val[0]).in(val.length > 1, column, val).or().apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))"));
 
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
