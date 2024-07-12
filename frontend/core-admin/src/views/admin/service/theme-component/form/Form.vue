@@ -23,7 +23,6 @@ import Relevance from "./Relevance.vue";
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  console.log(form.value);
   if (form.value.templateId) {
     await resp(updateThemeComponent, form.value);
   }

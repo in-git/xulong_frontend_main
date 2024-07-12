@@ -22,6 +22,7 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
+          <a-button size="mini" @click="draw(record[table.rowKey])">绘制</a-button>
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
 
@@ -48,6 +49,7 @@ import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { nanoid } from "nanoid";
 import { onMounted } from "vue";
+import router from "@/router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
@@ -61,6 +63,16 @@ onMounted(async () => {
 const pageChange = (page: number) => {
   query.value.pageNum = page;
   list();
+};
+
+const draw = (id: string) => {
+  router.push({
+    path: "/paint",
+    query: {
+      lcd: "1",
+      id
+    }
+  });
 };
 const pageSizeChange = (pageSize: number) => {
   query.value.pageNum = pageSize;

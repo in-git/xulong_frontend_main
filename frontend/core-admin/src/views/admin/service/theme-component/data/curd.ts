@@ -29,7 +29,10 @@ export const edit = async (id?: string) => {
 export const create = async () => {
   resetForm();
   router.push({
-    path: "/paint"
+    path: "/paint",
+    query: {
+      lcd: "1"
+    }
   });
 };
 export const del = async (id?: string) => {
