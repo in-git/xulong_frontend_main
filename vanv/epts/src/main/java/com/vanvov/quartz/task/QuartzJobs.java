@@ -10,6 +10,7 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
@@ -47,6 +48,7 @@ public class QuartzJobs {
     private final EptJobsMapper jobsMapper;
     private final Scheduler scheduler;
     private final IModuleService iModuleService;
+    private final IMediaService iMediaService;
 
     /**
      * @param strings 日期字符串
@@ -328,6 +330,6 @@ public class QuartzJobs {
         }
         Object[] objects = Arrays.stream(strings).filter(StrUtils::isInteger).toArray(Object[]::new);
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
-        iModuleService.renderRGBBySearch(configure, null, objects);
+        iMediaService.branch(configure, null, objects);
     }
 }

@@ -22,6 +22,7 @@ import com.vanvov.modules.common.domain.EptAttribute;
 import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
@@ -59,6 +60,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     private final EptPriceTagMapper priceTagMapper;
     private final RedisCacheService redisCacheService;
     private final IModuleService iModuleService;
+    private final IMediaService iMediaService;
 
     /**
      * 模版 分页查询接口
@@ -180,7 +182,7 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
         }
         ModuleConfigure configure = new ModuleConfigure(TriggerType.TEMPLATE_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getTemplateId, id);
-        iModuleService.renderRGBBySearch(configure, EptMediaDevice::getTemplateId, id);
+        iMediaService.branch(configure, EptMediaDevice::getTemplateId, id);
         return template;
     }
 
@@ -287,18 +289,14 @@ public class EptTemplateServiceImpl extends ServiceImpl<EptTemplateMapper, EptTe
     @Override
     public void relations(Long[] id) {
         LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId)
-                .eq(id.length == 1, EptTemplate::getTemplateId, id[0])
-                .in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id));
+        queryWrapper.select(EptTemplate::getTemplateName, EptTemplate::getTemplateId).eq(id.length == 1, EptTemplate::getTemplateId, id[0]).in(id.length > 1, EptTemplate::getTemplateId, Arrays.asList(id));
         List<EptTemplate> templates = baseMapper.selectList(queryWrapper);
         if (templates == null || templates.isEmpty()) return;
         // 模板
         Map<Long, String> mTemplates = templates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, EptTemplate::getTemplateName));
 
         LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getTemplateId)
-                .eq(id.length == 1, EptPriceTag::getTemplateId, id[0])
-                .in(id.length > 1, EptPriceTag::getTemplateId, Arrays.asList(id));
+        wrapper.select(EptPriceTag::getTagCode, EptPriceTag::getTemplateId).eq(id.length == 1, EptPriceTag::getTemplateId, id[0]).in(id.length > 1, EptPriceTag::getTemplateId, Arrays.asList(id));
         List<EptPriceTag> priceTags = priceTagMapper.selectList(wrapper);
         if (priceTags == null || priceTags.isEmpty()) return;
         // 设备

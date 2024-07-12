@@ -1,6 +1,5 @@
 package com.vanvov.modules.device.service.impl;
 
-import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.*;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.model.CannedAccessControlList;
@@ -33,6 +32,7 @@ import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.Relations;
 import com.vanvov.modules.common.domain.*;
+import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
@@ -134,6 +134,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final ScheduledExecutorService executorService;
 
     private final IModuleService iModuleService;
+
+    private final IMediaService iMediaService;
 
     private final IEptMediaQueueService mediaQueueService;
 
@@ -237,36 +239,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public String preview(JSONObject jo) {
-        Long id = jo.getLong("templateId");
-        if (id == null) {
-            String mediaId = jo.getString("mediaId");
-            LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-            wrapper.select(EptMediaDevice::getResolutionId, EptMediaDevice::getTemplateId, EptMediaDevice::getDeptId).eq(EptMediaDevice::getMediaId, mediaId);
-            EptMediaDevice device = baseMapper.selectOne(wrapper);
-
-            if (device == null || (device.getTemplateId() == null && device.getResolutionId() == null)) {
-                throw new CustomI18nException("request.param.invalid");
-            }
-            // 已绑定的模版
-            if (device.getTemplateId() != null) {
-                id = device.getTemplateId();
-            } else {
-                List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, device.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, device.getDeptId()));
-                id = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
-            }
-        }
-        RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
-
-        EptTemplateSubs subs = manage.readCache(id, eptTemplateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
-        if (subs == null) {
-            throw new CustomI18nException("request.param.invalid");
-        }
-        Map<String, Long> map = iModuleService.refScreenGoods(jo, false);
-        return iModuleService.multi(subs, map, t -> ImgUtil.toBase64DataUri(t, ImgUtil.IMAGE_TYPE_PNG));
-    }
-
-    @Override
     public void boundTemplate(HttpServletRequest request, HttpServletResponse resp) {
         try (OutputStream out = resp.getOutputStream()) {
             SysUser sysUser = tokenService.getLoginUser(request).getUser();
@@ -315,7 +287,11 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         // 未绑定模版
         if (device.getTemplateId() == null && vo.getTemplateId() == null) {
-            List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>().select(EptTemplate::getTemplateId, EptTemplate::getCreateTime).eq(EptTemplate::getResolutionId, device.getResolutionId()).eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, device.getDeptId()));
+            List<EptTemplate> templates = iEptTemplateService.list(new LambdaQueryWrapper<EptTemplate>()
+                    .select(EptTemplate::getTemplateId, EptTemplate::getCreateTime)
+                    .eq(EptTemplate::getResolutionId, device.getResolutionId())
+                    .eq(EptTemplate::getMajor, "0")
+                    .eq(EptTemplate::getDeptId, device.getDeptId()));
             Long templateId = templates.stream().max(Comparator.comparing(EptTemplate::getCreateTime)).map(EptTemplate::getTemplateId).orElse(null);
             uWrapper.set(EptMediaDevice::getTemplateId, templateId);
         } else {
@@ -325,7 +301,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if (!update(uWrapper)) {
             throw new CustomI18nException("tag.goods.bind.failed");
         }
-        iModuleService.renderRGBBySearch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
+        iMediaService.branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
     }
 
     /**
@@ -462,8 +438,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         // 根据策略切换模版
                         EptTemplateSubs subs = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
                         // 根据策略切换模版
-                        EptTemplateSubs cache = refTemplate(goodsMapper.selectById(goodsId), subs, t1 -> t1.getSubs().stream().filter(t2 -> "a".equals(t2.getAlias())).findFirst().orElse(null));
-
+                        EptTemplateSubs cache = refTemplate(goodsMapper.selectById(goodsId), subs, t -> t);
                         BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
 
                         g2d.drawImage(buffer, component.getX(), component.getY(), null);
@@ -689,20 +664,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         render(theme, new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), device);
     }
 
-    @Override
-    public void branch(ModuleConfigure configure, List<EptMediaDevice> devices) {
-        // 按绑定主题分组
-        Map<Long, List<EptMediaDevice>> groups = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
-        for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-            EptThemeTemplate theme = iEptThemeTemplateService.getById(entry.getKey());
-            if (theme == null) {
-                // FIXME
-                continue;
-            }
-            render(theme, configure, entry.getValue().toArray(EptMediaDevice[]::new));
-        }
-    }
-
     @GenParamValue
     @Override
     public void unbound(EptMediaDeviceVo vo) {
@@ -812,9 +773,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
             iEptThemeTemplateService.list(hWrapper).stream().filter(t -> StringUtils.isNotBlank(t.getThemeName())).forEach(t -> mTheme.put(t.getThemeName().strip(), t.getThemeId()));
 
-            // LCD尺寸的模板
+            // LCD尺寸
             LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
-            rWrapper.select(EptResolution::getResolutionId).eq(EptResolution::getCode, "101");
+            rWrapper.select(EptResolution::getResolutionId, EptResolution::getCode).eq(EptResolution::getCode, "101");
             List<Long> resolutions = iEptResolutionService.tables(rWrapper).values().stream().map(EptResolution::getResolutionId).collect(Collectors.toList());
 
             LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
@@ -839,7 +800,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     .in(EptGoods::getBarCode, goods)
                     .isNotNull(EptGoods::getBarCode);
 
-            mGoods.putAll(iEptGoodsService.list(wrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsName, EptGoods::getGoodsId, (v1, v2) -> v1)));
+            mGoods.putAll(iEptGoodsService.list(wrapper).stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1)));
 
             LambdaQueryWrapper<EptGoods> sWrapper = new LambdaQueryWrapper<>();
             sWrapper.select(EptGoods::getGoodsId, EptGoods::getBarCode, EptGoods::getSku)
@@ -849,7 +810,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     .in(EptGoods::getBarCode, goods)
                     .isNotNull(EptGoods::getBarCode);
 
-            sGoods.putAll(iEptGoodsService.list(sWrapper).stream().collect(Collectors.toMap(EptGoods::getGoodsName, EptGoods::getGoodsId, (v1, v2) -> v1)));
+            sGoods.putAll(iEptGoodsService.list(sWrapper).stream().collect(Collectors.toMap(EptGoods::getBarCode, EptGoods::getGoodsId, (v1, v2) -> v1)));
         }
 
         // 门店可用主题ID
@@ -880,7 +841,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 已绑定的模板
         Map<String, Long> mDeviceTemplate = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, (v1, v2) -> v1));
 
-        List<String> objects = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
+        Object[] objects = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
             Long id = t.getTemplateId();
             String name = t.getTemplateName();
 
@@ -897,8 +858,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             String path = "{\"label\":\"\",\"value\":\"\"}";
             for (String value : barcode) {
                 JSONObject object = JSON.parseObject(path);
+
                 JSONPath.set(object, "$.label", ch);
-                JSONPath.set(object, "$.value", "Y".equalsIgnoreCase(t.getShare()) ? sGoods.get(value) : mGoods.get(value));
+                JSONPath.set(object, "$.value", "" + ("Y".equalsIgnoreCase(t.getShare()) ? sGoods.get(value) : mGoods.get(value)));
                 ref.add(object);
                 ch += 1;
             }
@@ -909,17 +871,12 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                     .eq(EptMediaDevice::getMediaId, t.getMediaId());
 
             return baseMapper.update(wrapper) > 0 ? t.getMediaId() : null;
-        }).filter(Objects::nonNull).distinct().collect(Collectors.toList());
+        }).filter(Objects::nonNull).distinct().toArray(Object[]::new);
 
-        if (!objects.isEmpty()) {
-            LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(objects.size() == 1, EptMediaDevice::getMediaId, objects.get(0)).in(objects.size() > 1, EptMediaDevice::getMediaId, objects);
-
-            List<EptMediaDevice> deviceList = baseMapper.selectList(wrapper);
-
-            branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), deviceList);
+        if (objects.length > 0) {
+            iMediaService.branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, objects);
         }
-        return objects.size();
+        return objects.length;
     }
 
     /**

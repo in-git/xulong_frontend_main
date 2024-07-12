@@ -28,6 +28,7 @@ import com.vanvov.modules.common.domain.KvObject;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.domain.Similar;
 import com.vanvov.modules.common.domain.SimilarResult;
+import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.StrUtils;
@@ -97,6 +98,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
 
     private final IModuleService iModuleService;
 
+    private final IMediaService iMediaService;
+
     private final TokenService tokenService;
 
     private IPage<EptGoodsVo> convertPage(EptGoodsVo vo, IPage<EptGoodsVo> iPage) {
@@ -109,7 +112,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             LambdaQueryWrapper<EptPriceTag> wrapper = new LambdaQueryWrapper<>();
             wrapper.select(EptPriceTag::getGoodsId, EptPriceTag::getRef, EptPriceTag::getTagCode, EptPriceTag::getResolutionId).eq(longs.size() == 1, EptPriceTag::getGoodsId, longs.get(0)).in(longs.size() > 1, EptPriceTag::getGoodsId, longs)
                     // JSON交集
-                    .or().apply("JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + longs.stream().map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+                    .apply("JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + longs.stream().map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
             List<EptPriceTag> priceTags = SpringUtils.getBean(EptPriceTagMapper.class).selectList(wrapper);
             if (priceTags != null && !priceTags.isEmpty()) {
@@ -241,7 +244,8 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
     private Map<String, Long> refGoodsMap(List<EptGoods> goodsList, boolean isBarcode) {
         if (goodsList == null || goodsList.isEmpty()) return new HashMap<>();
 
-        return goodsList.stream().filter(t -> StringUtils.isNotBlank(isBarcode ? t.getBarCode() : t.getSku())).collect(Collectors.toMap(t -> (isBarcode ? t.getBarCode() : t.getSku()).strip(), EptGoods::getGoodsId, (v1, v2) -> v1));
+        return goodsList.stream().filter(t -> StringUtils.isNotBlank(isBarcode ? t.getBarCode() : t.getSku()))
+                .collect(Collectors.toMap(t -> (isBarcode ? t.getBarCode() : t.getSku()).strip(), EptGoods::getGoodsId, (v1, v2) -> v1));
     }
 
     /**
@@ -316,7 +320,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
             Object[] val = objects.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
             iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
-            iModuleService.renderRGBBySearch(configure, null, val);
+            iMediaService.branch(configure, null, val);
             return MessageUtils.message(locale, "goods.batch.success", objects.size(), (integer - objects.size()), integer, message.replace("[NONE]", ""), locale);
         }
         // 全部更新失败
@@ -502,7 +506,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
             ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
             Object[] val = products.toArray(Object[]::new);
             iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, val);
-            iModuleService.renderRGBBySearch(configure, null, val);
+            iMediaService.branch(configure, null, val);
             return MessageUtils.message(locale, "goods.batch.success", count, (integer - count), integer, message.replace("[NONE]", ""));
         }
         throw new CustomI18nException("goods.batch.error", message);
@@ -626,7 +630,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Object[] objectList = suc.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objectList);
-        iModuleService.renderRGBBySearch(configure, null, objectList);
+        iMediaService.branch(configure, null, objectList);
         return func.apply(error, suc);
     }
 
@@ -765,7 +769,7 @@ public class EptGoodsServiceImpl extends ServiceImpl<EptGoodsMapper, EptGoods> i
         Object[] objects = success.stream().map(EptGoodsVo::getGoodsId).toArray(Object[]::new);
         ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
-        iModuleService.renderRGBBySearch(configure, null, objects);
+        iMediaService.branch(configure, null, objects);
 
         Locale locale = tokenService.getBrowseLocale();
         // 错误消息

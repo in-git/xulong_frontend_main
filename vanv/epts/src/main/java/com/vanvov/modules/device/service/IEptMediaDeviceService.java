@@ -28,13 +28,6 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
     EptMediaDeviceVo getInfoByCode(HttpServletRequest request, String tagCode);
 
     /**
-     * 预览
-     *
-     * @param jo 预览参数
-     */
-    String preview(JSONObject jo);
-
-    /**
      * 批量板绑定模版下载
      */
     void boundTemplate(HttpServletRequest request, HttpServletResponse resp);
@@ -63,13 +56,6 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param vo 操作的设备
      */
     void bound(EptBoundThemeVo vo);
-
-    /**
-     * 批量
-     *
-     * @param devices 设备列表
-     */
-    void branch(ModuleConfigure configure, List<EptMediaDevice> devices);
 
     /**
      * 解除绑定

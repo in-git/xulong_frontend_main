@@ -1,5 +1,8 @@
 package com.vanvov.modules.common.service;
 
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.domain.EptThemeTemplate;
 
@@ -10,6 +13,11 @@ import com.vanvov.modules.theme.domain.EptThemeTemplate;
  * @date 2024/7/4
  */
 public interface IMediaService {
+    /**
+     * 批量
+     */
+    void branch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... objects);
+
     /**
      * 主题下发
      *

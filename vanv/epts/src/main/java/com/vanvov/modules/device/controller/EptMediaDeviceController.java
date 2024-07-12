@@ -219,13 +219,6 @@ public class EptMediaDeviceController {
         return iEptMediaDeviceService.getInfoByCode(request, tagCode);
     }
 
-    @ApiOperation("预览")
-    @SuccessHandle
-    @PostMapping("preview")
-    public Object preview(@RequestBody JSONObject jo) {
-        return iEptMediaDeviceService.preview(jo);
-    }
-
     /**
      * 文件写入
      **/

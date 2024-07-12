@@ -164,11 +164,4 @@ public interface IModuleService {
      * @param auto      自动切换模板策略/使用指定模板
      */
     void issuedRGB(Map.Entry<Long, List<EptMediaDevice>> entry, EptTemplateSubs subs, ModuleConfigure configure, boolean auto);
-
-    /**
-     * @param configure 渲染配置
-     * @param column    查询列
-     * @param val       ID
-     */
-    void renderRGBBySearch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... val);
 }

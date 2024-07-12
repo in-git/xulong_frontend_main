@@ -32,7 +32,6 @@ import com.vanvov.modules.common.utils.GoodsUtils;
 import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
-import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.library.domain.EptResourceLibrary;
@@ -476,7 +475,6 @@ public class ModuleServiceImpl implements IModuleService {
         } else {
             image = ImageUtils.createBufferImage(subs.getWidth(), subs.getHeight(), BufferedImage.TYPE_INT_RGB, refColor(subs.getBackgroundColor()));
         }
-        // 单面绘制
         // 有效组件分成动态静态两部分
         Map<String, List<EptAttribute>> mAttr = subs.getSubs().get(0).getAttributes()
                 .stream().filter(t -> StrUtils.isNotBlank(t.getType()))
@@ -1157,7 +1155,7 @@ public class ModuleServiceImpl implements IModuleService {
                 // 模版ID不能为NULL
                 .isNotNull(EptPriceTag::getTemplateId)
                 // JSON交集
-                .or().apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
+                .apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
 
         // 所有相关的价签
         final List<EptPriceTag> tags = priceTagMapper.selectList(wrapper);
@@ -1369,89 +1367,6 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                 }
             });
-        }
-    }
-
-    @Override
-    public void renderRGBBySearch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... val) {
-        if (val == null || val.length == 0) {
-            log.warn("Missing bound product ID or template ID.");
-            return;
-        }
-        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(column != null && val.length == 1, column, val[0]).in(column != null && val.length > 1, column, val)
-                // 非模板市场模版
-                .ne(EptMediaDevice::getTemplateId, 0)
-                // 模版ID不能为NULL
-                .isNotNull(EptMediaDevice::getTemplateId)
-                // JSON交集
-                .apply(configure.isProduct(), "JSON_OVERLAPS(JSON_EXTRACT(`ref`,'$[*].value'),JSON_ARRAY(" + Arrays.stream(val).map(t -> "'" + t + "'").collect(Collectors.joining(",")) + "))");
-
-        // 所有相关的价签
-        final List<EptMediaDevice> mDevices = mediaDeviceMapper.selectList(wrapper);
-        if (mDevices == null || mDevices.isEmpty()) {
-            log.warn("No ref devices found.");
-            return;
-        }
-
-        // 根据版本号决定渲染逻辑
-        Map<Boolean, List<EptMediaDevice>> tMap = mDevices.stream().collect(Collectors.groupingBy(t -> {
-            String version = t.getFwVersion();
-            if (version != null && !version.isEmpty()) {
-                Long nVersion = StrUtils.version2integer("1.3.0");
-                Long tVersion = StrUtils.version2integer(version);
-                return tVersion >= nVersion;
-            }
-            return false;
-        }));
-
-        // 触发下发商品集合
-        if (configure.isProduct()) {
-            Set<Long> collected = Arrays.stream(val).map(t -> (t instanceof Long) ? (Long) t : Long.valueOf(t.toString())).collect(Collectors.toSet());
-            configure.setSets(collected);
-        }
-
-        // 新版本渲染
-        List<EptMediaDevice> deviceList = tMap.get(true);
-        if (deviceList != null && !deviceList.isEmpty()) {
-            SpringUtils.getBean(IEptMediaDeviceService.class).branch(configure, deviceList);
-        }
-
-        // 旧版本渲染
-        List<EptMediaDevice> devices = tMap.get(false);
-        if (devices != null && !devices.isEmpty()) {
-            executorService.schedule(() -> {
-                RedisCacheManage<EptTemplate> manage = new RedisCacheManage<>(RedisKey.JSON_REF_TEMPLATE_DATA, redisCacheService);
-                // 使用绑定、自动切换模版
-                if (configure.getTemplate() == null || configure.getTemplate().isEmpty()) {
-                    // 按模版分组
-                    Map<Long, List<EptMediaDevice>> groups = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
-                    // 新线程执行
-                    for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-                        EptTemplateSubs subs = manage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
-                        if (subs == null) {
-                            log.warn("No templates related to {} were found.", entry.getKey());
-                            continue;
-                        }
-                        issuedRGB(entry, subs, configure, true);
-                    }
-                    return;
-                }
-                // 使用指定的模版
-                final Map<Long, Long> mTemplate = configure.getTemplate();
-                Map<Long, List<EptMediaDevice>> groups = devices.stream().peek(t -> {
-                    Long templateId = mTemplate.containsKey(t.getResolutionId()) ? mTemplate.get(t.getResolutionId()) : t.getTemplateId();
-                    t.setTemplateId(templateId);
-                }).filter(t -> t.getTemplateId() != null).collect(Collectors.groupingBy(EptMediaDevice::getTemplateId));
-                for (Map.Entry<Long, List<EptMediaDevice>> entry : groups.entrySet()) {
-                    EptTemplateSubs subs = manage.readCache(entry.getKey(), templateMapper, EptTemplate::getTemplateData, t -> t.getObject("stage", EptTemplateSubs.class));
-                    if (subs == null) {
-                        log.warn("No templates related to {} were found.", entry.getKey());
-                        continue;
-                    }
-                    issuedRGB(entry, subs, configure, false);
-                }
-            }, 500, TimeUnit.MILLISECONDS);
         }
     }
 }

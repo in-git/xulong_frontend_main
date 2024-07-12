@@ -11,11 +11,13 @@ import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.*;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -66,8 +68,10 @@ public class EptGoodsController {
     private final IEptGoodsFieldService iEptGoodsFieldService;
     private final IEptGoodsExpandService iEptGoodsExpandService;
     private final IEptPriceTagService iEptPriceTagService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
     private final TokenService tokenService;
     private final IModuleService iModuleService;
+    private final IMediaService iMediaService;
 
     /**
      * 查询所有商品
@@ -256,7 +260,7 @@ public class EptGoodsController {
         // 下发关联的价签
         ModuleConfigure configure = new ModuleConfigure(TriggerType.GOODS_UPDATE, StrUtils.snowId());
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, vo.getGoodsId());
-        iModuleService.renderRGBBySearch(configure, null, vo.getGoodsId());
+        iMediaService.branch(configure, null, vo.getGoodsId());
         return vo;
     }
 

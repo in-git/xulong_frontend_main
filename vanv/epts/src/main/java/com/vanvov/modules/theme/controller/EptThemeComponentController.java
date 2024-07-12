@@ -74,7 +74,7 @@ public class EptThemeComponentController {
         if (obj == null) {
             throw new CustomI18nException("data.queue.empty", componentId);
         }
-        return obj;
+        return CglibBeanCopierUtils.copyProperties(obj, EptThemeComponentVo.class);
     }
 
     /**
