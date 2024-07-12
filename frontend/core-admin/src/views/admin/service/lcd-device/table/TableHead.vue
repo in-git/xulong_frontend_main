@@ -13,7 +13,7 @@
         <a-row :gutter="12">
           <a-col :span="6">
             <a-form-item :label="t['输入关键字']">
-              <a-input
+              <a-input-search
                 v-model="query.keyword"
                 :placeholder="t['设备ID,区域,模板名称']"
                 @keydown.enter="search"
@@ -21,9 +21,28 @@
             </a-form-item>
           </a-col>
 
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
+          <a-col :span="18">
+            <div class="flex gc-4 flex-wrap justify-right">
+              <a-button :disabled="keys.length === 0" @click="showGroupModal = true">
+                {{ t["分组"] }}
+              </a-button>
+              <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
+                {{ t["升级"] }}
+              </a-button>
+              <BatchUpgrade v-bind="updateConfig" />
+              <a-button @click="relations">
+                {{ t["绑定关系"] }}
+                <template #icon>
+                  <IconDownload />
+                </template>
+              </a-button>
+              <a-button @click="manifest">
+                {{ t["设备清单"] }}
+                <template #icon>
+                  <IconDownload />
+                </template>
+              </a-button>
+              <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -39,32 +58,8 @@
               </template>
             </a-button>
           </div>
-
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
-        </div>
-
-        <div class="flex gc-4 flex-wrap">
-          <a-button :disabled="keys.length === 0" @click="showGroupModal = true">
-            {{ t["分组"] }}
-          </a-button>
-          <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
-            {{ t["升级"] }}
-          </a-button>
-          <BatchUpgrade v-bind="updateConfig" />
-          <a-button @click="relations">
-            {{ t["绑定关系"] }}
-            <template #icon>
-              <IconDownload />
-            </template>
-          </a-button>
-          <a-button @click="manifest">
-            {{ t["设备清单"] }}
-            <template #icon>
-              <IconDownload />
-            </template>
-          </a-button>
-          <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
         </div>
       </div>
     </a-card>

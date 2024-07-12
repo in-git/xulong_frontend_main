@@ -7,7 +7,8 @@ const formObj: Publicize = {
   materials: [],
   type: "0",
   objects: [],
-  publishTime: []
+  publishTime: [],
+  timeZone: ""
 };
 export const form = ref<Publicize>({
   ...formObj

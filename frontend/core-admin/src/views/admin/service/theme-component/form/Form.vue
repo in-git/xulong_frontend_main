@@ -3,7 +3,7 @@
     <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
         <a-form-item label="模版名称">
-          <a-input v-model="form.componentName"></a-input>
+          <a-input v-model="form.templateName"></a-input>
         </a-form-item>
         <Relevance></Relevance>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>

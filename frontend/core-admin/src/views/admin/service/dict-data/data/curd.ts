@@ -1,5 +1,4 @@
 import { listDictData } from "@/api/service/dict/data/dict.data";
-import { getDictType } from "@/api/service/dict/type/dict.type";
 import { currentDictType, form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 

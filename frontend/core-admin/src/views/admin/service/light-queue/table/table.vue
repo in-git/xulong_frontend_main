@@ -51,17 +51,22 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns, getOptionLabel } from "@/utils/form";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
+import { getDictList } from "@/api/service/dict/utils";
+import { DICT_ENUM } from "@/enum/dict.enum";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
-import { lightQueueStatus } from "../data/options";
+// import { lightQueueStatus } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const t = translate("闪灯记录");
+const lightQueueStatus = ref();
+const getQueueStatus = async () => {
+  lightQueueStatus.value = await getDictList(DICT_ENUM.LIGHT_QUEUE_STATUS);
+};
 onMounted(async () => {
+  getQueueStatus();
   await list();
 });
 

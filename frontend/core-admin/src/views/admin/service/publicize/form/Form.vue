@@ -32,7 +32,7 @@
             </div>
             <div class="flex">
               <div class="text-nowrap">横屏</div>
-              <a-radio-group v-model="form.publicizeSize" :options="landscapeOptions">
+              <a-radio-group v-model="form.publicizeSize" disabled :options="landscapeOptions">
               </a-radio-group>
             </div>
           </a-card>

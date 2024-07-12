@@ -92,8 +92,8 @@ const loadTemplate = async () => {
     };
     if (queryObj.lcd) {
       const { data } = await getThemeComponent(queryObj.id);
-      templateInfo.templateData = data.components;
-      templateInfo.templateName = data.componentName;
+      templateInfo.templateData = data.templateData;
+      templateInfo.templateName = data.templateName;
     } else {
       const { data } = await getTemplate(queryObj.id);
       templateInfo.templateData = data.templateData;

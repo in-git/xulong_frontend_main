@@ -8,16 +8,12 @@ const formObj: ThemeComponents = {
   imgSrc: "",
   deptId: "",
   major: E_MAJOR.MAIN,
-  componentId: "",
-  componentName: "",
-  components: "",
   width: 0,
   height: 0,
-  createBy: "",
-  createTime: "",
-  updateBy: null,
-  updateTime: null,
-  templateList: []
+  templateList: [],
+  templateId: "",
+  templateName: "",
+  templateData: ""
 };
 export const form = ref<ThemeComponents>({
   ...formObj

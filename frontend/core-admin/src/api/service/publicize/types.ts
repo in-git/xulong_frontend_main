@@ -21,4 +21,5 @@ interface Publicize {
   objects: string[];
   id?: string;
   publishTime: PublishTime[];
+  timeZone: string;
 }

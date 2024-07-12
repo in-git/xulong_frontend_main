@@ -13,15 +13,16 @@
         <SidebarVue />
       </a-layout-sider>
       <a-layout-content class="drawer relative">
-        <div>
+        <div class="nav-top">
           <a-breadcrumb>
             <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
             <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
               {{ tc[item.meta?.title] || item.meta?.title }}
             </a-breadcrumb-item>
           </a-breadcrumb>
+          <NavBar class="py-12" />
         </div>
-        <NavBar class="py-12" />
+
         <router-view></router-view>
       </a-layout-content>
     </a-layout>
@@ -92,7 +93,8 @@ onMounted(async () => {
 .main-layout :deep(.arco-layout-content) {
   font-size: 14px;
   background: var(--color-neutral-2);
-  padding: 16px;
+  padding: 8px;
+  padding-top: 0;
   height: calc(100vh - 64px);
   overflow-y: auto;
 }
@@ -104,6 +106,13 @@ onMounted(async () => {
   background-color: var(--color-neutral-10);
 }
 .light {
+  background-color: white;
+}
+.nav-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 8px;
   background-color: white;
 }
 </style>

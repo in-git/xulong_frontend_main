@@ -8,6 +8,7 @@ export const listDictData = (query: IQueryParams) => {
     params: query
   });
 };
+
 // 生成其他的接口
 export const getDictData = (id: string) => {
   return http.request({
@@ -36,5 +37,13 @@ export const delDictData = (id: string) => {
   return http.request({
     url: `/system/dict/data/${id}`,
     method: "delete"
+  });
+};
+export const getDict = (type: string) => {
+  return http.request({
+    url: `system/dict/data/kv`,
+    params: {
+      type
+    }
   });
 };
