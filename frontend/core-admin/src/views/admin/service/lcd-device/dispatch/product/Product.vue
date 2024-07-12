@@ -90,7 +90,7 @@ const pageSizeChange = (num: number) => {
   getList();
 };
 watch(dispatchModal, () => {
-  if (!dispatchModal) return;
+  if (!dispatchModal.value) return;
   getList();
 });
 </script>

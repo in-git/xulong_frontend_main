@@ -55,7 +55,6 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
 import { showBoard, showForm, themForm } from "../data/form";
-import Relevance from "./Relevance.vue";
 
 const loading = ref(false);
 

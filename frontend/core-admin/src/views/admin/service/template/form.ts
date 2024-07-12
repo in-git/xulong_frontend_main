@@ -6,15 +6,18 @@ export const getFiledList = () => {
   return [
     {
       param: "salePrice",
-      template: ""
+      template: "",
+      title: "销售价"
     },
     {
       param: "memberPrice",
-      template: ""
+      template: "",
+      title: "会员价"
     },
     {
       param: "stock",
-      template: ""
+      template: "",
+      title: "库存"
     }
   ];
 };

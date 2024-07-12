@@ -28,7 +28,7 @@ export interface Media {
   templateId: null;
   resolutionId: string;
   deptId: string;
-  fwVersion: null;
+  fwVersion: string;
   storeName: null;
   goodsName: null;
   share: null;

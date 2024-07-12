@@ -68,7 +68,6 @@ import {
 
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
-
 const loading = ref(false);
 const query = ref<IQueryParams>({
   pageNum: 1,
@@ -91,7 +90,7 @@ const getList = async () => {
 };
 
 watch(dispatchModal, () => {
-  if (!dispatchModal) return;
+  if (!dispatchModal.value) return;
   query.value.resolutionId = form.value.resolutionId;
   currentTemplate.value = form.value.templateId!;
   getList();

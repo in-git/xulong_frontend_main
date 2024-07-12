@@ -14,7 +14,7 @@ const formObj: Media = {
   lastUpdateTime: null,
   lastOnlineTime: null,
   templateId: null,
-  fwVersion: null,
+  fwVersion: "",
   storeName: null,
   goodsName: null,
   share: null,

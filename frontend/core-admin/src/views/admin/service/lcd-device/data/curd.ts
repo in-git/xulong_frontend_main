@@ -56,26 +56,35 @@ export const getTagSize = async () => {
 export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
-  const templateId = `${form.value.templateId}`;
+  if (record.fwVersion) {
+    const version = Number(record.fwVersion.split(".").join(""));
+    if (version < 130) {
+      console.log("低版本");
+    }
+  }
+
+  const { templateId } = form.value;
   try {
     if (templateId) {
       const { data: mediaData } = await getMediaById(record.mediaId);
-      const { data } = await getTheme(templateId);
-      if (data) {
-        componentList.value = data.image;
-        mediaData.ref.forEach(async (e: any, i: number) => {
-          const component = componentList.value[i];
-          if (component) {
-            component.productIds = [e.value];
-            if (e.value && component.templateId) {
-              const { data: imageData } = await previewTheme(e.value, component.templateId);
-              component.imageSrc = imageData;
+      if (templateId) {
+        const { data } = await getTheme(templateId);
+        if (data) {
+          componentList.value = data.image;
+          mediaData.ref.forEach(async (e: any, i: number) => {
+            const component = componentList.value[i];
+            if (component) {
+              component.productIds = [e.value];
+              if (e.value && component.templateId) {
+                const { data: imageData } = await previewTheme(e.value, component.templateId);
+                component.imageSrc = imageData;
+              }
             }
-          }
-        });
+          });
 
-        currentTemplate.value = templateId;
-        canvasConfig.value = data;
+          currentTemplate.value = templateId;
+          canvasConfig.value = data;
+        }
       }
     }
     dispatchModal.value = true;

@@ -85,7 +85,6 @@ const query = ref<Required<IQueryParams>>({
 const getList = async () => {
   try {
     loading.value = true;
-
     query.value.resolutionId = form.value.resolutionId || "";
     const { total, rows } = await listTemplate(query.value);
     templateList.value = rows.map((item) => {
