@@ -89,6 +89,11 @@ public class EptMediaDevice implements Serializable {
     private JSONArray resp;
 
     /**
+     * 广告
+     */
+    private String publish;
+
+    /**
      * 尺寸
      */
     private Long resolutionId;

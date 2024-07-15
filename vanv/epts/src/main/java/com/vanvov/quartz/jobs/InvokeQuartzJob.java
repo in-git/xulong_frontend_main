@@ -5,6 +5,7 @@ import com.vanvov.common.constant.Constants;
 import com.vanvov.common.constant.ScheduleConstants;
 import com.vanvov.common.utils.spring.SpringUtils;
 import com.vanvov.modules.jobs.domain.EptJobs;
+import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.quartz.domain.SysJob;
 import com.vanvov.quartz.domain.SysJobLog;
 import com.vanvov.quartz.service.ISysJobLogService;
@@ -46,6 +47,11 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
         if (o instanceof EptJobs) {
             String[] strings = context.getJobDetail().getKey().getName().split("_");
             ((QuartzJobs) SpringUtils.getBean("quartzJobs")).execute(((EptJobs) o).getId(), strings[strings.length - 1]);
+        }
+        // 广告推送
+        if (o instanceof EptPublicize) {
+            String[] strings = context.getJobDetail().getKey().getName().split("_");
+            ((QuartzJobs) SpringUtils.getBean("quartzJobs")).publicize(((EptPublicize) o), strings[strings.length - 1]);
         }
     }
 

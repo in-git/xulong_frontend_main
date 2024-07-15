@@ -5,9 +5,11 @@ import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.service.IEptPublicizeService;
 import com.vanvov.modules.publicize.vo.EptPublicizeVo;
+import com.vanvov.quartz.task.QuartzJobs;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +30,7 @@ import java.util.Arrays;
 @RestController
 @RequestMapping("/publicize/publicize")
 public class EptPublicizeController {
+    private final QuartzJobs quartzJobs;
     private final IEptPublicizeService iEptPublicizeService;
 
     /**
@@ -57,6 +60,7 @@ public class EptPublicizeController {
     /**
      * 新增广告投放
      */
+    @SneakyThrows
     @GenParamValue
     @ApiOperation("新增广告投放")
     @PreAuthorize("hasAuthority('publicize:publicize:add')")
@@ -65,12 +69,14 @@ public class EptPublicizeController {
         if (!iEptPublicizeService.addVo(vo, EptPublicize.class)) {
             throw new CustomI18nException();
         }
+        quartzJobs.join(vo);
         return vo;
     }
 
     /**
      * 修改广告投放
      */
+    @SneakyThrows
     @ApiOperation("修改广告投放")
     @PreAuthorize("hasAuthority('publicize:publicize:edit')")
     @PutMapping
@@ -78,6 +84,7 @@ public class EptPublicizeController {
         if (!iEptPublicizeService.editVo(vo, EptPublicize.class)) {
             throw new CustomI18nException();
         }
+        quartzJobs.join(vo);
         return vo;
     }
 

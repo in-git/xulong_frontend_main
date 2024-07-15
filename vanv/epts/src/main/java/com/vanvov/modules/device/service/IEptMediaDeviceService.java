@@ -3,16 +3,19 @@ package com.vanvov.modules.device.service;
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.domain.ObjectMeta;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.vo.EptBoundThemeVo;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import com.vanvov.modules.theme.domain.EptThemeTemplate;
+import org.jetbrains.annotations.NotNull;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -39,10 +42,22 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      */
     void bound(EptMediaDeviceVo vo);
 
+
     /**
+     * 预览
+     *
      * @param theme 主题
      */
     String render(EptThemeTemplate theme);
+
+    /**
+     * 广告投放
+     *
+     * @param metaList 投放内容
+     * @param type     目标类型
+     * @param objects  查询索引
+     */
+    void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects);
 
     /**
      * @param theme   主题

@@ -1,6 +1,7 @@
 package com.vanvov.quartz.task;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -10,13 +11,18 @@ import com.vanvov.common.enums.TriggerType;
 import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.reflect.CglibBeanCopierUtils;
 import com.vanvov.modules.common.domain.ModuleConfigure;
+import com.vanvov.modules.common.domain.ObjectMeta;
 import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.jobs.domain.EptJobs;
 import com.vanvov.modules.jobs.mapper.EptJobsMapper;
 import com.vanvov.modules.jobs.vo.EptJobsVo;
 import com.vanvov.modules.priceTag.domain.EptPriceTag;
+import com.vanvov.modules.publicize.domain.EptPublicize;
+import com.vanvov.modules.publicize.mapper.EptPublicizeMapper;
+import com.vanvov.modules.publicize.vo.EptPublicizeVo;
 import com.vanvov.quartz.jobs.InvokeQuartzJob;
 import com.vanvov.quartz.util.CronUtils;
 import lombok.RequiredArgsConstructor;
@@ -46,9 +52,11 @@ import java.util.stream.Collectors;
 public class QuartzJobs {
     private static final Logger logger = LoggerFactory.getLogger("quartz-jobs");
     private final EptJobsMapper jobsMapper;
+    private final EptPublicizeMapper publicizeMapper;
     private final Scheduler scheduler;
     private final IModuleService iModuleService;
     private final IMediaService iMediaService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
 
     /**
      * @param strings 日期字符串
@@ -61,7 +69,150 @@ public class QuartzJobs {
     }
 
     /**
-     * 创建计划任务
+     * 创建广告任务
+     */
+    private void trigger(EptPublicize publicize, String i) throws SchedulerException {
+        if (publicize == null || publicize.getObjects() == null || publicize.getObjects().isEmpty()) return;
+
+        Pattern pattern = Pattern.compile("\\d+\\*\\d+");
+        if (!pattern.matcher(publicize.getPublicizeSize()).matches()) {
+            logger.info("publicize invalid. {}", publicize.getPublicizeSize());
+            return;
+        }
+
+        // 时区
+        ZoneId zoneId = Optional.ofNullable(publicize.getTimeZone()).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
+
+        String group = "TIMER_" + publicize.getDeptId();
+
+        // 时间
+        List<JSONObject> jsonObjects = publicize.getPublishTime().toJavaList(JSONObject.class);
+
+        for (int index = 0; index < jsonObjects.size(); index++) {
+            String name = publicize.getName() + "_" + index + "_" + i;
+
+            JSONObject object = jsonObjects.get(index);
+            // 计划类型(0单次 1每天 2自定义日期 3星期)
+            //String type = object.getString("type");
+
+            String type = "0";
+            String start = object.getString("start");
+            String end = object.getString("end");
+
+            //发布&还原
+            LocalTime time;
+            if ("0".equals(i)) {
+                //time = LocalTime.parse(Optional.of(start).orElse("08:00:00"));
+                time = LocalTime.now(zoneId).plusSeconds(30);
+            } else {
+                time = LocalTime.now(zoneId).plusMinutes(5);
+            }
+            // 日期、周
+            String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
+            })).orElse(new String[0]);
+
+            // 任务触发器
+            TriggerBuilder<Trigger> builder = TriggerBuilder.newTrigger().withIdentity(name, group);
+
+            JobDataMap jobDataMap = new JobDataMap();
+            jobDataMap.put(ScheduleConstants.TASK_PROPERTIES, publicize);
+            JobDetail details = JobBuilder.newJob(InvokeQuartzJob.class).withIdentity(name, group).storeDurably().setJobData(jobDataMap).build();
+
+            // 简单触发器
+            if ("0".equals(type)) {
+                LocalDate[] dates = string2date(strings);
+                LocalDate date;
+                if (dates.length == 0) {
+                    date = LocalDate.now();
+                } else {
+                    date = "0".equals(i) ? dates[0] : dates[dates.length - 1];
+                }
+                // 时区转换
+                LocalDateTime dateTime = DateTimeUtils.serverTime(LocalDateTime.of(date, time), zoneId);
+                // 设置的时间比当前时间早
+                if (dateTime.isBefore(LocalDateTime.now())) {
+                    logger.warn("{} {} 触发时间已过期 {}", name, zoneId, dateTime);
+                    continue;
+                }
+                // 清除原有任务
+                scheduler.deleteJob(JobKey.jobKey(name, group));
+                logger.info("单次:{} {} {} 状态:{}", name, zoneId, dateTime, "0".equals(publicize.getPublishStatus()) ? "投放中" : "未投放");
+                // 触发器
+                SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
+                scheduler.scheduleJob(details, trigger);
+                // 暂停任务
+                if (publicize.getPublishStatus().equals("1")) {
+                    //    scheduler.pauseJob(JobKey.jobKey(name, group));
+                }
+                continue;
+            }
+            // 清除原有任务
+            scheduler.deleteJob(JobKey.jobKey(name, group));
+            // 还原任务
+            if ("1".equals(i)) {
+                // 任务不存在或已过期，终止任务
+                if (!scheduler.checkExists(JobKey.jobKey(name + "_0", group))) {
+                    logger.info("广告投放任务不存在，中止任务. {} {}", name, group);
+                    return;
+                }
+            }
+
+            // 区间循环触发器
+            if ("2".equals(type)) {
+                LocalDate[] dates = string2date(strings);
+                LocalDateTime t1, t2;
+                if (dates.length == 0) {
+                    t2 = t1 = DateTimeUtils.serverTime(LocalDateTime.of(LocalDate.now(), time), zoneId);
+                } else {
+                    t1 = DateTimeUtils.serverTime(LocalDateTime.of(dates[0], time), zoneId);
+                    t2 = DateTimeUtils.serverTime(LocalDateTime.of(dates[dates.length - 1], time), zoneId);
+                }
+                // 结束节点延迟10秒
+                t2 = t2.plusSeconds(10);
+
+                // 触发器
+                SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(t1)).endAt(DateTimeUtils.dateTimeToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
+                scheduler.scheduleJob(details, trigger);
+                // 暂停任务
+                if (publicize.getPublishStatus().equals("1")) {
+                    scheduler.pauseJob(JobKey.jobKey(name, group));
+                }
+                return;
+            }
+            // 时区转换
+            time = DateTimeUtils.serverTime(LocalDateTime.of(LocalDate.now(), time), zoneId).toLocalTime();
+
+            // corn表达式秒分时
+            String corn = time.getSecond() + " " + time.getMinute() + " " + time.getHour() + " ";
+            // 指定星期循环
+            if ("3".equals(type)) {
+                Pattern tPattern = Pattern.compile("^[1-7]$");
+                String week = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
+                corn = corn + ((!week.isEmpty()) ? " ? * " + week : "* * ?");
+            } else {
+                corn = corn + "* * ?";
+            }
+            logger.info("星期/每天:{} {} {} 表达式:{} 状态:{}", name, zoneId, strings, corn, "0".equals(publicize.getPublishStatus()) ? "正常" : "暂停");
+            if (CronUtils.isValid(corn)) {
+                Date date = CronUtils.getNextExecution(corn);
+                if (date == null) {
+                    logger.warn("已过期的表达式 {} {}", zoneId, corn);
+                    return;
+                }
+                CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
+                scheduler.scheduleJob(details, trigger);
+                // 暂停任务
+                if (publicize.getPublishStatus().equals("1")) {
+                    scheduler.pauseJob(JobKey.jobKey(name, group));
+                }
+            } else {
+                logger.warn("无效的表达式 {}", corn);
+            }
+        }
+    }
+
+    /**
+     * 定时改价任务
      */
     private void trigger(EptJobs jobs, String i) throws SchedulerException {
         // 校验JSON格式
@@ -226,6 +377,38 @@ public class QuartzJobs {
         }
     }
 
+    public void join(EptPublicizeVo vo) throws SchedulerException {
+        EptPublicize publicize = CglibBeanCopierUtils.copyProperties(vo, EptPublicize.class);
+        if (StringUtils.isBlank(publicize.getPublishStatus())) {
+            publicize.setPublishStatus("0");
+        }
+        trigger(publicize, "0");
+
+        trigger(publicize, "1");
+    }
+
+    public void change(EptPublicize publicize) throws SchedulerException {
+        String status = publicize.getPublishStatus();
+        String group = "TIMER_" + publicize.getDeptId();
+        JSONArray publishTime = publicize.getPublishTime();
+        if (publishTime == null || publishTime.isEmpty()) return;
+
+        String prefix = publicize.getName() + "_";
+        for (int i = 0; i < publishTime.size(); i++) {
+            for (int j = 0; j < 2; j++) {
+                JobKey jobKey = JobKey.jobKey(prefix + i + "_" + j, group);
+                if (scheduler.checkExists(jobKey)) {
+                    if ("0".equals(status)) {
+                        scheduler.resumeJob(jobKey);
+                    } else {
+                        scheduler.pauseJob(jobKey);
+                    }
+                }
+
+            }
+        }
+    }
+
     /**
      * 删除定时任务
      */
@@ -248,13 +431,24 @@ public class QuartzJobs {
      */
     public void startup() throws SchedulerException {
         List<EptJobs> list = jobsMapper.selectList(new LambdaQueryWrapper<>());
-        if (list == null) return;
-        // 初始化任务
-        for (EptJobs jobs : list) {
-            // 开始
-            trigger(jobs, "0");
-            // 结束
-            trigger(jobs, "1");
+        if (list != null) {
+            // 初始化任务
+            for (EptJobs jobs : list) {
+                // 开始
+                trigger(jobs, "0");
+                // 结束
+                trigger(jobs, "1");
+            }
+        }
+        List<EptPublicize> publicizes = publicizeMapper.selectList(new LambdaQueryWrapper<>());
+        if (publicizes != null) {
+            // 初始化任务
+            for (EptPublicize publicize : publicizes) {
+                // 开始
+                trigger(publicize, "0");
+                // 结束
+                trigger(publicize, "1");
+            }
         }
     }
 
@@ -331,5 +525,32 @@ public class QuartzJobs {
         Object[] objects = Arrays.stream(strings).filter(StrUtils::isInteger).toArray(Object[]::new);
         iModuleService.renderBachBySearch(configure, EptPriceTag::getGoodsId, objects);
         iMediaService.branch(configure, null, objects);
+    }
+
+    /**
+     * @param type 投放/终止
+     */
+    public void publicize(EptPublicize publicize, String type) {
+        if (publicize == null) {
+            logger.info("广告任务不存在 {}", type);
+            return;
+        }
+
+        String name = publicize.getName();
+
+        String size = publicize.getPublicizeSize();
+        String[] strings = size.split("\\*");
+        int width = Integer.parseInt(strings[0]);
+        int height = Integer.parseInt(strings[1]);
+
+        // 设备列表
+        Set<String> objects = new HashSet<>(publicize.getObjects().toJavaList(String.class));
+
+        if ("0".equals(type)) {
+            List<ObjectMeta> objectMetas = publicize.getMaterials().toJavaList(JSONObject.class).stream().map(t -> iModuleService.objectMeta(t.getString("url"))).filter(Objects::nonNull).collect(Collectors.toList());
+            iEptMediaDeviceService.publicize(name, width, height, objectMetas, publicize.getType(), objects);
+        } else {
+            iEptMediaDeviceService.publicize(name, width, height, new ArrayList<>(), publicize.getType(), objects);
+        }
     }
 }

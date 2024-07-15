@@ -17,7 +17,6 @@ import com.vanvov.modules.common.utils.EasyExcelUtils;
 import com.vanvov.modules.common.utils.RefUtils;
 import com.vanvov.modules.common.utils.ReflectExcelUtils;
 import com.vanvov.modules.common.utils.StrUtils;
-import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.goods.expand.domain.EptGoodsExpand;
 import com.vanvov.modules.goods.expand.service.IEptGoodsExpandService;
 import com.vanvov.modules.goods.field.domain.EptGoodsField;
@@ -68,7 +67,6 @@ public class EptGoodsController {
     private final IEptGoodsFieldService iEptGoodsFieldService;
     private final IEptGoodsExpandService iEptGoodsExpandService;
     private final IEptPriceTagService iEptPriceTagService;
-    private final IEptMediaDeviceService iEptMediaDeviceService;
     private final TokenService tokenService;
     private final IModuleService iModuleService;
     private final IMediaService iMediaService;

@@ -69,6 +69,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -397,6 +398,88 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             ImageIO.write(prev, format, output);
             return iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, theme.getThemeId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
         }
+    }
+
+    @Override
+    public void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects) {
+        if (!"3".equals(type) && objects.isEmpty()) {
+            log.warn("{} Not found device. {} => {}", name, type, objects);
+            return;
+        }
+
+        List<String> strings = new ArrayList<>(objects);
+
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.isNotNull(EptMediaDevice::getFwVersion).isNotNull(EptMediaDevice::getResp).last(" AND INET_ATON(fw_version) >= INET_ATON('1.3.0')");
+
+        if ("0".equals(type)) {
+            wrapper.eq(strings.size() == 1, EptMediaDevice::getMediaId, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
+        } else if ("2".equals(type)) {
+            // 分组设备
+            wrapper.eq(strings.size() == 1, EptMediaDevice::getLabel, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
+        }
+
+        List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
+        if (devices == null || devices.isEmpty()) {
+            log.warn("Not ref device. {} => {}", type, objects);
+            return;
+        }
+
+        Map<String, List<ObjectMeta>> mMeta = metaList.stream().filter(t -> StrUtils.isURL(t.getUrl())).collect(Collectors.groupingBy(t -> "MP4".equalsIgnoreCase(t.getFormat()) || "AVI".equalsIgnoreCase(t.getFormat()) ? "VIDEO" : "IMAGE"));
+
+        JSONArray resp = new JSONArray();
+        // 广告图片
+        for (ObjectMeta meta : mMeta.getOrDefault("IMAGE", new ArrayList<>())) {
+            if (meta == null) continue;
+            JSONObject layer = new JSONObject();
+            layer.put("offsetX", 0);
+            layer.put("offsetY", 0);
+            layer.put("width", width);
+            layer.put("height", height);
+            layer.put("format", meta.getFormat());
+            layer.put("md5", meta.getMd5());
+            layer.put("length", meta.getLength());
+            layer.put("url", meta.getUrl());
+            resp.add(layer);
+        }
+
+        // 广告视频
+        List<JSONObject> videos = new ArrayList<>();
+        for (ObjectMeta meta : mMeta.getOrDefault("VIDEO", new ArrayList<>())) {
+            if (meta == null) continue;
+            JSONObject t = new JSONObject();
+            // 视频md5
+            t.put("md5", meta.getMd5());
+            // 视频URL
+            t.put("url", meta.getUrl());
+            // 文件大小
+            t.put("length", meta.getLength());
+            // 文件格式
+            t.put("format", meta.getFormat());
+
+            videos.add(t);
+        }
+        if (!videos.isEmpty()) {
+            JSONObject layer = new JSONObject();
+            layer.put("offsetX", 0);
+            layer.put("offsetY", 0);
+            layer.put("width", width);
+            layer.put("height", height);
+            layer.put("format", "VIDEO");
+            layer.put("videos", videos);
+
+            resp.add(layer);
+        }
+
+        String string = resp.toJSONString();
+        List<EptMediaDevice> deviceList = devices.stream().peek(t -> {
+            int nLast = t.getNLast() + 1;
+            t.setNLast(nLast < 0x80 ? nLast : 0x01);
+            t.setPublish(string);
+        }).collect(Collectors.toList());
+
+        // 更新到广告
+        updateBatchById(deviceList);
     }
 
     @Override
@@ -1231,7 +1314,27 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         // 数据版本已同步
         if (!device.getNLast().equals(nLast)) {
-            data.put("Layers", device.getResp());
+            String publish = device.getPublish();
+            if (publish == null || publish.isEmpty()) {
+                data.put("Layers", device.getResp());
+            } else {
+                List<JSONObject> resp = device.getResp().toJavaList(JSONObject.class);
+                List<JSONObject> objects = JSON.parseObject(publish, new TypeReference<>() {
+                });
+                // 广告中有视频,剔除视频层
+                if (objects.stream().anyMatch(t -> "VIDEO".equalsIgnoreCase(t.getString("format")))) {
+                    resp = resp.stream().filter(t -> !"VIDEO".equalsIgnoreCase(t.getString("format"))).collect(Collectors.toList());
+                }
+                int size = resp.get(resp.size() - 1).getInteger("order");
+                List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {
+                });
+                for (JSONObject object : metaList) {
+                    size += 1;
+                    object.put("order", size);
+                    resp.add(object);
+                }
+                data.put("Layers", resp);
+            }
             data.put("nLast", device.getNLast());
             // 更新下发队列状态
             LambdaUpdateWrapper<EptMediaQueue> updateWrapper = new LambdaUpdateWrapper<>();
