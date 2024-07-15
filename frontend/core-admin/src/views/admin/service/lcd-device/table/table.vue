@@ -70,6 +70,7 @@ import { keys, query, table } from "../data/table";
 import Group from "./Group.vue";
 
 const t = translate("LCD设备");
+
 onMounted(async () => {
   await list();
 });

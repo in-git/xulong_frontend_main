@@ -39,11 +39,11 @@ export const delDictData = (id: string) => {
     method: "delete"
   });
 };
-export const getDict = (type: string) => {
+export const getDict = (dictType: string) => {
   return http.request({
     url: `system/dict/data/kv`,
     params: {
-      type
+      dictType
     }
   });
 };

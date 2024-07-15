@@ -35,18 +35,20 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { ref, onMounted } from "vue";
 import { E_MAJOR } from "@/api/service/template/types";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { getFiledList, majorList } from "../../template/form";
 import { form } from "../data/form";
 
-const tc = translate("公共模块");
 const refTemplateOptions = ref();
 
 const getThemeList = async () => {
-  const { rows } = await listThemeComponents();
+  const { rows } = await listThemeComponents({
+    pageNum: 1,
+    pageSize: 10000,
+    major: "1"
+  });
   refTemplateOptions.value = rows.map((e) => {
     return {
       value: e.templateId,

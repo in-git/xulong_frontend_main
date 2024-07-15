@@ -22,7 +22,6 @@
           </a-breadcrumb>
           <NavBar class="py-12" />
         </div>
-
         <router-view></router-view>
       </a-layout-content>
     </a-layout>

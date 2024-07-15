@@ -389,7 +389,8 @@ const createConfig = {
   downloadType: "0",
   downloadLink: `/priceTag/priceTag/warehouse/xlsx`,
   uploadLink: `/priceTag/priceTag/warehouse/xlsx`,
-  uploadText: "标签批量新增"
+  uploadText: "标签批量新增",
+  showResult: true
 };
 const updateConfig = {
   uploadType: "",

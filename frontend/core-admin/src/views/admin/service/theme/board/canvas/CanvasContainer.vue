@@ -111,6 +111,7 @@ onUnmounted(() => {
   width: 100%;
   position: relative;
   background-color: white;
+  background-repeat: no-repeat !important;
 }
 
 .canvas-container {

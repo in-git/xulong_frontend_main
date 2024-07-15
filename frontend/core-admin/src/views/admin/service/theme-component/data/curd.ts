@@ -23,6 +23,8 @@ export const edit = async (id?: string) => {
   form.value = data;
   if (!form.value.templateList || form.value.templateList.length === 0) {
     form.value.templateList = getFiledList();
+  } else {
+    form.value.templateList = data.templateList;
   }
   showForm.value = true;
 };

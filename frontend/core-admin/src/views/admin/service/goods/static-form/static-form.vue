@@ -42,7 +42,7 @@
           :label="t[item.label]"
           allow-clear
         >
-          <a-input v-model="form[item.key]" allow-clear />
+          <a-input v-model="(form as any)[item.key]" allow-clear />
         </a-form-item>
         <a-form-item field="share" :label="t['是否共享']">
           <a-select v-model="form.share" :options="isList" allow-clear />

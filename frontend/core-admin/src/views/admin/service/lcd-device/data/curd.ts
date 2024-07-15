@@ -9,9 +9,15 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { getTheme, previewTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
-import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
+import {
+  canvasConfig,
+  componentList,
+  currentTemplate,
+  selectedProductIds
+} from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
+import { showDispatch } from "../../device/form";
 
 export const list = async () => {
   table.value.loading = true;
@@ -56,11 +62,15 @@ export const getTagSize = async () => {
 export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
-  if (record.fwVersion) {
-    const version = Number(record.fwVersion.split(".").join(""));
-    if (version < 130) {
-      console.log("低版本");
-    }
+
+  if (!record.fwVersion) {
+    showDispatch.value = true;
+    return;
+  }
+  const version = Number(record.fwVersion.split(".").join(""));
+  if (version < 130) {
+    showDispatch.value = true;
+    return;
   }
 
   const { templateId } = form.value;
@@ -73,6 +83,7 @@ export const dispatch = async (record: Media) => {
           componentList.value = data.image;
           mediaData.ref.forEach(async (e: any, i: number) => {
             const component = componentList.value[i];
+
             if (component) {
               component.productIds = [e.value];
               if (e.value && component.templateId) {

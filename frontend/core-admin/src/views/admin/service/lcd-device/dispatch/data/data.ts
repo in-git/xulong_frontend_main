@@ -26,9 +26,7 @@ export const componentObj: DragBox = {
 };
 
 //
-export const currentComponent = ref<DragBox>({
-  ...componentObj
-});
+export const currentComponent = ref<DragBox>();
 export const canvasConfig = ref<LcdTheme>({
   width: 0,
   height: 0,
@@ -38,7 +36,8 @@ export const canvasConfig = ref<LcdTheme>({
   themeName: "",
   themeBoard: "",
   deptId: null,
-  image: []
+  image: [],
+  imgSrc: ""
 });
 
 export const componentList = ref<DragBox[]>([]);

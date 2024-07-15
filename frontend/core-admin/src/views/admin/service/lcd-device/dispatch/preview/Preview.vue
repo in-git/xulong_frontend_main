@@ -76,6 +76,7 @@ const selectItem = (item: DragBox) => {
 };
 
 const preview = async () => {
+  if (!currentComponent.value) return;
   const { data } = await previewTheme(
     selectedProductIds.value[0],
     currentComponent.value.templateId

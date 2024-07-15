@@ -1,14 +1,6 @@
 // eslint-disable-next-line import/prefer-default-export
 export const fields = [
   {
-    key: "promotionBegin",
-    label: "促销开始"
-  },
-  {
-    key: "promotionBegin",
-    label: "促销开始"
-  },
-  {
     key: "specif",
     label: "规格"
   },
@@ -52,10 +44,7 @@ export const fields = [
     key: "shelfLife",
     label: "保质期"
   },
-  {
-    key: "shelfLife",
-    label: "保质期"
-  },
+
   {
     key: "origin",
     label: "产地"
@@ -68,9 +57,13 @@ export const fields = [
   {
     key: "qrcodeUrl",
     label: "二维码"
-  },
-  {
-    key: "promotionEnd",
-    label: "促销结束"
   }
+  // {
+  //   key: "promotionEnd",
+  //   label: "促销结束"
+  // }
+  // {
+  //   key: "promotionBegin",
+  //   label: "促销开始"
+  // },
 ];

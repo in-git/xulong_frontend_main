@@ -9,7 +9,7 @@
           @keydown.enter="getList"
         />
       </template>
-      <div v-if="!!currentComponent.id">
+      <div v-if="!!currentComponent && currentComponent.id">
         <a-table
           v-model:selectedKeys="selectedProductIds"
           class="mt-8"
@@ -63,6 +63,7 @@ const query = ref<IQueryParams>({
 });
 
 const cellClick = (item: any) => {
+  if (!currentComponent.value) return;
   currentComponent.value.productIds = [item.goodsId];
   selectedProductIds.value = [item.goodsId];
   previewToggle.value += 1;

@@ -38,7 +38,7 @@
             >
               <template #cover>
                 <div class="text-center image">
-                  <a-image class="w-100" alt="dessert" height="100px" :src="item.background" />
+                  <a-image class="w-100" alt="dessert" height="100px" :src="item.imgSrc" />
                 </div>
               </template>
               <a-card-meta :title="item.themeName"> </a-card-meta>
@@ -51,20 +51,13 @@
 </template>
 
 <script setup lang="ts">
-import { listTheme } from "@/api/service/theme/theme";
+import { listTheme, previewTheme } from "@/api/service/theme/theme";
 import { LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch } from "vue";
 import { dispatchModal, form } from "../../data/form";
-import {
-  canvasConfig,
-  componentList,
-  componentObj,
-  currentComponent,
-  currentTemplate,
-  selectedProductIds
-} from "../data/data";
+import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
 
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
@@ -96,15 +89,35 @@ watch(dispatchModal, () => {
   getList();
 });
 
-const selectItem = (item: LcdTheme) => {
+const selectItem = async (item: LcdTheme) => {
   canvasConfig.value.themeId = item.themeId;
   canvasConfig.value.width = item.width!;
   canvasConfig.value.height = item.height!;
   canvasConfig.value.scale = item.scale!;
   canvasConfig.value.background = item.background;
-  selectedProductIds.value = [];
-  componentList.value = item.image;
-  currentComponent.value = componentObj;
+  currentComponent.value = undefined;
+
+  const ids = componentList.value
+    .map((e) => {
+      const id = e.productIds[0];
+      if (id) {
+        return id;
+      }
+      return null;
+    })
+    .filter((e) => e !== "null" || !e);
+
+  const promiseArr = item.image.map(async (e: any, i) => {
+    const goodsId = ids[i];
+    if (goodsId) {
+      e.productIds = [goodsId];
+      const data = await previewTheme(goodsId, e.templateId);
+      e.imageSrc = `${data.data}`;
+    }
+    return e;
+  });
+  const data = await Promise.all(promiseArr);
+  componentList.value = data;
   currentTemplate.value = item.themeId;
 };
 
