@@ -36,10 +36,10 @@ export const fields = [
     key: "department",
     label: "部门"
   },
-  {
-    key: "category",
-    label: "分类"
-  },
+  // {
+  //   key: "category",
+  //   label: "分类"
+  // },
   {
     key: "shelfLife",
     label: "保质期"
@@ -53,7 +53,6 @@ export const fields = [
     key: "warehouse",
     label: "仓库"
   },
-
   {
     key: "qrcodeUrl",
     label: "二维码"

@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false">
+    <a-card :bordered="false" :body-style="{ padding: '0' }">
       <div class="flex justify-between">
         <div class="flex gc-4 align-center">
           <a-button type="primary" @click="create">
@@ -10,25 +10,6 @@
           <a-button @click="showColumnConfig = true">
             {{ tc["列配置"] }}
           </a-button>
-
-          <div class="relative">
-            <a-select
-              v-model="query.category"
-              allow-clear
-              style="width: 120px"
-              :options="categoryList"
-              @change="search"
-            >
-            </a-select>
-          </div>
-
-          <a-select
-            v-model="query.scope"
-            style="width: 160px"
-            :options="scopeOptions"
-            @change="getList"
-          >
-          </a-select>
         </div>
 
         <div class="flex align-center gc-4">
@@ -37,6 +18,40 @@
           <a-button type="outline" @click="manifestFile">
             {{ t["导出商品清单"] }} <IconExport />
           </a-button>
+        </div>
+      </div>
+    </a-card>
+    <a-row class="my-12" :gutter="12" justify="space-between">
+      <a-col :span="12">
+        <div class="flex align-center gc-12">
+          <a-input-search
+            v-model="query.keyword"
+            :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
+            search-button
+            allow-clear
+            @search="search"
+          ></a-input-search>
+
+          <div class="flex text-nowrap align-center gc-12">
+            分类
+            <a-select
+              v-model="query.category"
+              style="width: 120px"
+              allow-clear
+              :options="categoryList"
+              @change="search"
+            >
+            </a-select>
+          </div>
+          <div style="width: 320px">
+            <a-select v-model="query.scope" allow-clear :options="scopeOptions" @change="getList">
+            </a-select>
+          </div>
+        </div>
+      </a-col>
+
+      <a-col :span="12">
+        <div class="flex justify-right">
           <a-dropdown>
             <a-button>{{ t["共享"] }} <IconDown /></a-button>
             <template #content>
@@ -47,15 +62,9 @@
           </a-dropdown>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
         </div>
-      </div>
-    </a-card>
-    <GlobalSearch
-      v-model:keyword="query.keyword"
-      class="py-24"
-      :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
-      @search="search"
-      @reset="resetQuery"
-    />
+      </a-col>
+    </a-row>
+
     <a-card :bordered="false">
       <a-table
         v-bind="comTableConfig"
@@ -164,7 +173,6 @@ import columns from "./data/columns";
 import { shareOptions } from "./data/options";
 import BatchUpgrade from "../../components/BatchUpgrade.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
-import { showCategory } from "./category/category";
 import ExtendsForm from "./extends-form/extends-form.vue";
 import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
@@ -236,10 +244,7 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-const selectByCategory = (category: string) => {
-  query.value.category = category;
-  search();
-};
+
 const resetQuery = () => {
   query.value = {
     ...queryObject

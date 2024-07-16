@@ -1,8 +1,8 @@
 <template>
   <div>
-    <a-form ref="staticForm" size="medium" :model="form" layout="vertical">
+    <a-form ref="staticForm" size="medium" :model="form" :wrapper-col-props="{ span: 12 }">
       <!--  -->
-      <div class="grid">
+      <div>
         <a-form-item field="barCode" required :label="t['条形码']">
           <a-input v-model="form.barCode" allow-clear :max-length="120" />
         </a-form-item>
@@ -14,16 +14,6 @@
         >
           <a-input v-model="form.goodsName" :max-length="100" allow-clear />
         </a-form-item>
-
-        <!--  -->
-        <a-form-item field="retailPrice" :label="t['零售价']">
-          <a-input-number v-model="form.retailPrice" allow-clear mode="button" :precision="2" />
-        </a-form-item>
-        <!--  -->
-        <a-form-item field="memberPrice" :label="t['会员价']">
-          <a-input-number v-model="form.memberPrice" allow-clear :precision="2" mode="button" />
-        </a-form-item>
-        <!--  -->
         <a-form-item field="salePrice" :label="t['促销价']">
           <a-input-number
             v-model="form.salePrice"
@@ -34,19 +24,37 @@
             :min="0"
           />
         </a-form-item>
+        <!--  -->
+        <a-form-item field="retailPrice" :label="t['零售价']">
+          <a-input-number v-model="form.retailPrice" allow-clear mode="button" :precision="2" />
+        </a-form-item>
+        <!--  -->
+        <a-form-item field="memberPrice" :label="t['会员价']">
+          <a-input-number v-model="form.memberPrice" allow-clear :precision="2" mode="button" />
+        </a-form-item>
+        <a-form-item field="category" :label="t['分类']">
+          <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
+        </a-form-item>
+        <!--  -->
 
-        <a-form-item
-          v-for="item in fields"
-          :key="item.key"
-          :field="item.key"
-          :label="t[item.label]"
-          allow-clear
-        >
-          <a-input v-model="(form as any)[item.key]" allow-clear />
-        </a-form-item>
         <a-form-item field="share" :label="t['是否共享']">
-          <a-select v-model="form.share" :options="isList" allow-clear />
+          <a-radio-group v-model="form.share" :options="isList" allow-clear />
         </a-form-item>
+        <a-divider />
+
+        <div class="grid">
+          <a-form-item
+            v-for="item in fields"
+            :key="item.key"
+            :label-col-props="{ span: 8 }"
+            :wrapper-col-props="{ span: 16 }"
+            :field="item.key"
+            :label="t[item.label]"
+            allow-clear
+          >
+            <a-input v-model="(form as any)[item.key]" allow-clear />
+          </a-form-item>
+        </div>
       </div>
     </a-form>
   </div>
@@ -62,8 +70,8 @@ import { isList } from "@/data/system/selection";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { fields } from "./data";
-import { categoryList } from "../category/category";
 import { form, showGoods } from "../data/form";
+import { categoryList } from "../data/table";
 
 const staticForm = ref();
 
