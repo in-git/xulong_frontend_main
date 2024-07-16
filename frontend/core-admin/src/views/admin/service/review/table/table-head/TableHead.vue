@@ -42,9 +42,9 @@
             <a-button @click="getLibraryList">刷新</a-button>
           </div>
           <div class="text-right">
-            <a-button type="outline" :disabled="reviewKeys.length === 0" @click="allow()"
-              >批量通过</a-button
-            >
+            <a-button type="outline" :disabled="reviewKeys.length === 0" @click="allow()">
+              批量通过
+            </a-button>
           </div>
         </div>
       </div>
