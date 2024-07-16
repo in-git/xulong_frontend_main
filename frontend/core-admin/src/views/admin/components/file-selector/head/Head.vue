@@ -19,7 +19,7 @@
               v-model="libraryQuery.type"
               allow-clear
               :disabled="disableSelected"
-              :options="translateOptions(typeOptions, '素材库')"
+              :options="options"
               @change="listLibrary"
             />
           </a-form-item>
@@ -59,15 +59,12 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { translateOptions } from "@/utils/form";
-import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { ref, onMounted } from "vue";
+import { getOptions } from "@/data/system/options.actions";
 import { libraryQuery, librarySizeData } from "../data/table";
 import { listLibrary } from "../data/curd";
 import { selectedLibrary } from "../card/data";
-
-const typeOptions = ref([]);
 
 const t = translate("素材库");
 const tc = translate("公共模块");
@@ -75,16 +72,14 @@ const emit = defineEmits(["update:visible", "change"]);
 defineProps<{
   disableSelected?: boolean;
 }>();
-const getOptions = async () => {
-  typeOptions.value = await getDictList(DICT_ENUM.MATERIAL_TYPE);
-};
+
 const change = (current: number) => {
   libraryQuery.value.pageNum = current;
   listLibrary();
 };
-
-onMounted(() => {
-  getOptions();
+const options = ref([]);
+onMounted(async () => {
+  options.value = await getOptions(DICT_ENUM.MATERIAL_TYPE, "素材库");
 });
 </script>
 

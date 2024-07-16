@@ -18,7 +18,7 @@
             </a-col>
             <a-col :span="6">
               <a-form-item field="type" label="素材类型">
-                <a-select v-model="reviewQuery.type" allow-clear :options="typeOptions" />
+                <a-select v-model="reviewQuery.type" allow-clear :options="options" />
               </a-form-item>
             </a-col>
             <a-col :span="6">
@@ -42,7 +42,9 @@
             <a-button @click="getLibraryList">刷新</a-button>
           </div>
           <div class="text-right">
-            <a-button type="outline" @click="allow()">批量通过</a-button>
+            <a-button type="outline" :disabled="reviewKeys.length === 0" @click="allow()"
+              >批量通过</a-button
+            >
           </div>
         </div>
       </div>
@@ -51,10 +53,18 @@
 </template>
 
 <script setup lang="ts">
-import { typeOptions } from "../../../library/data/options";
+import { getOptions } from "@/data/system/options.actions";
+import { DICT_ENUM } from "@/enum/dict.enum";
+import { onMounted, ref } from "vue";
 import { allow, getLibraryList } from "../../data/curd";
-import { reviewQuery } from "../../data/data";
+import { reviewKeys, reviewQuery } from "../../data/data";
 import { reviewOptions } from "../../data/options";
+
+const options = ref();
+
+onMounted(async () => {
+  options.value = await getOptions(DICT_ENUM.MATERIAL_TYPE, "素材库");
+});
 </script>
 
 <style lang="scss" scoped>

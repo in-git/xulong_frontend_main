@@ -39,3 +39,4 @@ export const isShare = [
     value: "0"
   }
 ];
+export const typeOptions = ref();

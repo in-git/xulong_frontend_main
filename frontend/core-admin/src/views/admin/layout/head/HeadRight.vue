@@ -1,5 +1,6 @@
 <template>
   <div class="flex gc-24 align-center">
+    <Developer />
     <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
 
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
@@ -76,6 +77,7 @@ import FontVue from "./font/Font.vue";
 import UserSetting from "./user-setting/UserSetting.vue";
 
 import { showUserModal } from "./user-setting/bus";
+import Developer from "./developer/Developer.vue";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();

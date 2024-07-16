@@ -52,21 +52,15 @@
 
 <script setup lang="ts">
 import { formatColumns, getOptionLabel } from "@/utils/form";
-import { onMounted, ref } from "vue";
-import { getDictList } from "@/api/service/dict/utils";
-import { DICT_ENUM } from "@/enum/dict.enum";
+import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
-// import { lightQueueStatus } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
+import { lightQueueStatus } from "../data/options";
 
-const lightQueueStatus = ref();
-const getQueueStatus = async () => {
-  lightQueueStatus.value = await getDictList(DICT_ENUM.LIGHT_QUEUE_STATUS);
-};
 onMounted(async () => {
-  getQueueStatus();
   await list();
 });
 

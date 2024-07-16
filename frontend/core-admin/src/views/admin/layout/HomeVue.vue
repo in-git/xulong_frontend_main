@@ -8,6 +8,7 @@
         <HeadRight />
       </div>
     </a-layout-header>
+
     <a-layout>
       <a-layout-sider :width="240" :theme="pageForm.theme">
         <SidebarVue />

@@ -33,6 +33,7 @@ const table = ref<TableConfig<LibrarySize>>({
   data: [],
   loading: false
 });
+
 // 查询参数
 const query = ref<IQueryParams>({
   pageNum: 1,
@@ -50,9 +51,11 @@ const list = async () => {
   query.value.total = data.total;
   table.value.loading = false;
 };
+
 onMounted(() => {
   list();
 });
+
 const columns: any[] = [
   {
     dataIndex: "mediaId",

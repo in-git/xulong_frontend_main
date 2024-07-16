@@ -24,7 +24,7 @@
                 <a-select
                   v-model="libraryQuery.type"
                   allow-clear
-                  :options="translateOptions(typeOptions, '素材库')"
+                  :options="typeOptions"
                   @change="listLibrary"
                 />
               </a-form-item>
@@ -86,24 +86,12 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { translateOptions } from "@/utils/form";
-import { DICT_ENUM } from "@/enum/dict.enum";
-import { ref, onMounted } from "vue";
-import { getDictList } from "@/api/service/dict/utils";
 import { createLibrary, listLibrary } from "../data/curd";
-import { shareOptions, sizeOptions } from "../data/options";
+import { shareOptions, sizeOptions, typeOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 
 const t = translate("素材库");
 const tc = translate("公共模块");
-const typeOptions = ref([]);
-
-const getOptions = async () => {
-  typeOptions.value = await getDictList(DICT_ENUM.MATERIAL_TYPE);
-};
-
-onMounted(() => {
-  getOptions();
-});
 
 const onChange = (page: number) => {
   libraryQuery.value.pageNum = page;

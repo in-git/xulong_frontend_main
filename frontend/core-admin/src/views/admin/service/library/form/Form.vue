@@ -2,8 +2,7 @@
   <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
       <a-form-item :label="t['素材类型']" required field="type">
-        <a-select v-model="libraryForm.type" :options="translateOptions(typeOptions, '素材库')">
-        </a-select>
+        <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
       </a-form-item>
       <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
@@ -44,7 +43,6 @@ import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";
-import { translateOptions } from "@/utils/form";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
@@ -55,7 +53,6 @@ import { librarySizeData } from "../data/table";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
-
 const store = userStore();
 
 const loading = ref(false);

@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const triggerOptions = [
   {
     label: "准备就绪",
@@ -25,3 +24,4 @@ export const triggerOptions = [
     value: "4"
   }
 ];
+export const globalOptions = ref<Record<string, any>>({});
