@@ -1,6 +1,7 @@
 package com.vanvov.modules.theme.service.impl;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -18,6 +19,7 @@ import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
 import com.vanvov.modules.common.utils.StrUtils;
+import com.vanvov.modules.template.domain.EptTemplate;
 import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.mapper.EptThemeComponentMapper;
 import com.vanvov.modules.theme.service.IEptThemeComponentService;
@@ -103,6 +105,14 @@ public class EptThemeComponentServiceImpl extends ServiceImpl<EptThemeComponentM
         component.setComponentId(id == null ? StrUtils.snowId() : id);
         if (id == null) {
             component.setDeptId(vo.getDeptId());
+        } else {
+            LambdaQueryWrapper<EptThemeComponent> wrapper = new LambdaQueryWrapper<>();
+            wrapper.select(EptThemeComponent::getRef, EptThemeComponent::getMajor).eq(EptThemeComponent::getComponentId, id);
+            EptThemeComponent tmp = baseMapper.selectOne(wrapper);
+            if (tmp != null) {
+                component.setMajor(tmp.getMajor());
+                component.setRef(tmp.getRef());
+            }
         }
         component.setScale(subs.getScale());
         component.setComponentName(subs.getName());
@@ -126,7 +136,7 @@ public class EptThemeComponentServiceImpl extends ServiceImpl<EptThemeComponentM
             return component;
         }
 
-        iMediaService.issued(component);
+        //iMediaService.issued(component);
 
         return component;
     }

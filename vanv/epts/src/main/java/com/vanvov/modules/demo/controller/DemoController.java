@@ -44,6 +44,7 @@ public class DemoController {
             Process process = runtime.exec(filename);
             wait = process.waitFor();
         } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
             return "ERROR.[" + wait + "]";
         } finally {
             //noinspection ResultOfMethodCallIgnored

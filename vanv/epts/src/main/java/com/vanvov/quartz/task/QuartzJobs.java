@@ -72,14 +72,14 @@ public class QuartzJobs {
      * 创建广告任务
      */
     private void trigger(EptPublicize publicize, String i) throws SchedulerException {
-        if (publicize == null || publicize.getObjects() == null || publicize.getObjects().isEmpty()) return;
-
-        Pattern pattern = Pattern.compile("\\d+\\*\\d+");
+        if (publicize == null || publicize.getObjects() == null || (!publicize.getType().equals("1") && publicize.getObjects().isEmpty()))
+            return;
+        // 800*1024
+        Pattern pattern = Pattern.compile("\\d{1,3}\\*\\d{1,4}");
         if (!pattern.matcher(publicize.getPublicizeSize()).matches()) {
             logger.info("publicize invalid. {}", publicize.getPublicizeSize());
             return;
         }
-
         // 时区
         ZoneId zoneId = Optional.ofNullable(publicize.getTimeZone()).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
 
@@ -93,19 +93,20 @@ public class QuartzJobs {
 
             JSONObject object = jsonObjects.get(index);
             // 计划类型(0单次 1每天 2自定义日期 3星期)
-            //String type = object.getString("type");
+            String type = object.getString("type");
 
-            String type = "0";
+            //String type = "0";
             String start = object.getString("start");
             String end = object.getString("end");
 
             //发布&还原
             LocalTime time;
             if ("0".equals(i)) {
-                //time = LocalTime.parse(Optional.of(start).orElse("08:00:00"));
-                time = LocalTime.now(zoneId).plusSeconds(30);
+                time = LocalTime.parse(Optional.of(start).orElse("08:00:00"));
+                //time = LocalTime.now(zoneId).plusSeconds(30);
             } else {
-                time = LocalTime.now(zoneId).plusMinutes(5);
+                time = LocalTime.parse(Optional.of(end).orElse("22:00:00"));
+                //time = LocalTime.now(zoneId).plusMinutes(5);
             }
             // 日期、周
             String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
@@ -142,7 +143,7 @@ public class QuartzJobs {
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    //    scheduler.pauseJob(JobKey.jobKey(name, group));
+                    // scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
                 continue;
             }
@@ -172,10 +173,11 @@ public class QuartzJobs {
 
                 // 触发器
                 SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(t1)).endAt(DateTimeUtils.dateTimeToDate(t2)).withSchedule(SimpleScheduleBuilder.repeatHourlyForever(24)).build();
+                logger.info("自定义:{} {} {}-{} 状态:{}", name, zoneId, t1, t2, "0".equals(publicize.getPublishStatus()) ? "投放中" : "未投放");
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    scheduler.pauseJob(JobKey.jobKey(name, group));
+                    // scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
                 return;
             }
@@ -203,7 +205,7 @@ public class QuartzJobs {
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    scheduler.pauseJob(JobKey.jobKey(name, group));
+                    // scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
             } else {
                 logger.warn("无效的表达式 {}", corn);
