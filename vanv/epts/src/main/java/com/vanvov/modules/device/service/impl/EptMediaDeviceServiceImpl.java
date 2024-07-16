@@ -21,7 +21,6 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.exception.CustomTipsException;
 import com.vanvov.common.http.HttpHelper;
 import com.vanvov.common.utils.AddressUtils;
-import com.vanvov.common.utils.DateTimeUtils;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.common.utils.paint.ImageUtils;
@@ -85,7 +84,6 @@ import java.io.*;
 import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
@@ -305,61 +303,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         iMediaService.branch(new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), EptMediaDevice::getMediaId, mediaId);
     }
 
-    /**
-     * @param ref  绑定商品
-     * @param jo   默认模版
-     * @param func 回调
-     */
-    private <T> T refTemplate(EptGoods ref, EptTemplateSubs jo, Function<EptTemplateSubs, T> func) {
-        // 使用默认模版
-        if (ref == null) return func.apply(jo);
-
-        // 切换模版列表
-        Map<String, EptTemplateSubs> rMap = new HashMap<>();
-
-        LambdaQueryWrapper<EptThemeComponent> wrapper = new LambdaQueryWrapper<>();
-        wrapper.select(EptThemeComponent::getRef).eq(EptThemeComponent::getComponentId, jo.getId());
-        EptThemeComponent one = componentMapper.selectOne(wrapper);
-
-        if (one != null && one.getRef() != null) {
-            List<JSONObject> list = one.getRef().toJavaList(JSONObject.class);
-            RedisCacheManage<EptThemeComponent> cacheManage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
-            for (JSONObject object : list) {
-                Long id = object.getLong("template");
-                if (id == null) continue;
-                EptTemplateSubs cache = cacheManage.readCache(id, componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
-                if (cache == null) continue;
-                rMap.put(object.getString("param"), cache);
-            }
-        }
-
-        final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
-        // 库存模版
-        if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
-            return func.apply(rMap.get(STOCK));
-        }
-        BigDecimal zero = new BigDecimal("0.00");
-        // 促销模版
-        if (rMap.containsKey(SALE) && ref.getSalePrice() != null && !ref.getSalePrice().equals(zero)) {
-            try {
-                Date begin = DateTimeUtils.parseDate(ref.getPromotionBegin());
-                Date end = DateTimeUtils.parseDate(ref.getPromotionEnd());
-                Date now = new Date();
-                if ((begin == null || end == null) || (begin.before(now) && end.after(now))) {
-                    return func.apply(rMap.get(SALE));
-                }
-            } catch (ParseException ignored) {
-                log.warn("Date parseException: {}", ref);
-            }
-        }
-        // 会员模版
-        if (rMap.containsKey(MEMBER) && ref.getMemberPrice() != null && !ref.getMemberPrice().equals(zero)) {
-            return func.apply(rMap.get(MEMBER));
-        }
-        // 默认模版
-        return func.apply(jo);
-    }
-
     @SneakyThrows
     @Override
     public String render(EptThemeTemplate theme) {
@@ -521,7 +464,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                         // 根据策略切换模版
                         EptTemplateSubs subs = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
                         // 根据策略切换模版
-                        EptTemplateSubs cache = refTemplate(goodsMapper.selectById(goodsId), subs, t -> t);
+                        EptTemplateSubs cache = iMediaService.refTemplate(goodsMapper.selectById(goodsId), subs, t -> t);
                         BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
 
                         g2d.drawImage(buffer, component.getX(), component.getY(), null);

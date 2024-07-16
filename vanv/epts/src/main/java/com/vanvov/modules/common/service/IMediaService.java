@@ -1,10 +1,14 @@
 package com.vanvov.modules.common.service;
 
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.vanvov.modules.common.domain.EptTemplateSubs;
 import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.device.domain.EptMediaDevice;
+import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.domain.EptThemeTemplate;
+
+import java.util.function.Function;
 
 /**
  * @author HuangYongLang
@@ -39,4 +43,10 @@ public interface IMediaService {
      */
     void relations(Long[] componentIds);
 
+    /**
+     * @param ref  绑定商品
+     * @param jo   默认模版
+     * @param func 回调
+     */
+    <T> T refTemplate(EptGoods ref, EptTemplateSubs jo, Function<EptTemplateSubs, T> func);
 }

@@ -475,6 +475,9 @@ public class ModuleServiceImpl implements IModuleService {
         } else {
             image = ImageUtils.createBufferImage(subs.getWidth(), subs.getHeight(), BufferedImage.TYPE_INT_RGB, refColor(subs.getBackgroundColor()));
         }
+        // 绑定的商品
+        EptGoods refGoods = goodsMapper.selectById(goodsId);
+        subs = SpringUtils.getBean(IMediaService.class).refTemplate(refGoods, subs, t -> t);
         // 有效组件分成动态静态两部分
         Map<String, List<EptAttribute>> mAttr = subs.getSubs().get(0).getAttributes()
                 .stream().filter(t -> StrUtils.isNotBlank(t.getType()))
@@ -482,8 +485,6 @@ public class ModuleServiceImpl implements IModuleService {
                 .peek(t -> t.setKeep(t.isKeep()))
                 .collect(Collectors.groupingBy(t -> t.getType().contains("d-") ? "DYNAMIC" : "SHARE"));
         if (!mAttr.isEmpty()) {
-            // 绑定的商品
-            EptGoods refGoods = goodsMapper.selectById(goodsId);
             Map<String, Object> obj = goodsUtils.refGoods(refGoods);
             // 有视频链接
             if (meta != null && refGoods != null) {
