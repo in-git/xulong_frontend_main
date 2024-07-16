@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { form } from "../form";
+import { form } from "../data/form";
 
 const tc = translate("公共模块");
 </script>
@@ -31,3 +31,4 @@ const tc = translate("公共模块");
   column-gap: 12px;
 }
 </style>
+../data/form

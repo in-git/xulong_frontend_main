@@ -58,8 +58,8 @@ import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { computed, onMounted, ref } from "vue";
-import columns, { fixedFields, transferColumns } from "../columns";
-import { extendsFields, form } from "../form";
+import columns, { fixedFields, transferColumns } from "../data/columns";
+import { extendsFields, form } from "../data/form";
 
 const tableConfig = getGoodsTableConfig();
 const emit = defineEmits(["update:show"]);
@@ -169,3 +169,4 @@ const field = computed(() => {
 <style lang="scss" scoped>
 @import "./style";
 </style>
+../data/columns ../data/form

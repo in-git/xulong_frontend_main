@@ -12,38 +12,14 @@
           </a-button>
 
           <div class="relative">
-            <a-dropdown-button @click="showCategory = true">
-              {{ t["分类"] }}
-
-              <template #icon>
-                <icon-down />
-              </template>
-              <template #content>
-                <a-card :bordered="false" :title="t['分类']" style="width: 260px">
-                  <div v-if="categoryList.length > 0" class="tags">
-                    <a-tag
-                      v-for="item in categoryList"
-                      :key="item.categoryId"
-                      class="cursor-pointer"
-                      :color="query.category === item.categoryName ? '#108ee9' : ''"
-                      @click="selectByCategory(item.categoryName)"
-                    >
-                      {{ item.categoryName }}
-                    </a-tag>
-                  </div>
-                  <template v-else>
-                    <a-empty></a-empty>
-                  </template>
-                  <template #extra>
-                    <a-tag color="red" class="cursor-pointer" @click="resetQuery">
-                      {{ t["清空"] }}
-                    </a-tag>
-                  </template>
-                </a-card>
-              </template>
-            </a-dropdown-button>
-
-            <Category></Category>
+            <a-select
+              v-model="query.category"
+              allow-clear
+              style="width: 120px"
+              :options="categoryList"
+              @change="search"
+            >
+            </a-select>
           </div>
 
           <a-select
@@ -58,7 +34,7 @@
         <div class="flex align-center gc-4">
           <BatchUpgrade v-bind="createConfig" />
           <BatchUpgrade v-bind="updateConfig" />
-          <a-button type="outline" @click="exportManifestFile">
+          <a-button type="outline" @click="manifestFile">
             {{ t["导出商品清单"] }} <IconExport />
           </a-button>
           <a-dropdown>
@@ -85,7 +61,7 @@
         v-bind="comTableConfig"
         v-model:selectedKeys="selectedKeys"
         :columns="columnsData"
-        :loading="tableLoading"
+        :loading="table.loading"
         :page-position="comTableConfig.pagePosition"
         :bordered="{
           bodyCell: comTableConfig.bordered.bodyCell,
@@ -93,7 +69,7 @@
           headerCell: comTableConfig.bordered.headerCell,
           cell: comTableConfig.bordered.cell
         }"
-        :data="tableData"
+        :data="table.data"
         :row-selection="{
           showCheckedAll: true,
           type: 'checkbox',
@@ -110,7 +86,7 @@
           simple: comTableConfig.pagination.simple,
           showMore: comTableConfig.pagination.showMore
         }"
-        @row-dblclick="rowDblClick"
+        @row-dblclick="editItem"
         @page-change="pageChange"
         @page-size-change="pageSizeChange"
       >
@@ -176,198 +152,52 @@
 </template>
 
 <script setup lang="ts">
-import { queryField } from "@/api/service/field/field";
-import {
-  delGoods,
-  getGoods,
-  listGoods,
-  manifestFile,
-  setGoodsIsPrivate,
-  setGoodsIsPrivateBatch
-} from "@/api/service/goods/goods";
-import { Goods } from "@/api/service/goods/types";
+import { manifestFile } from "@/api/service/goods/goods";
 import { scopeOptions } from "@/data/system/selection";
-import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
-import { IResponse } from "@/interface/http/IAxios";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
-import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
-import columns from "./columns";
-
+import columns from "./data/columns";
+import { shareOptions } from "./data/options";
 import BatchUpgrade from "../../components/BatchUpgrade.vue";
 import GlobalSearch from "../../components/GlobalSearch.vue";
-import { categoryList, showCategory } from "./category/category";
-import Category from "./category/category.vue";
+import { showCategory } from "./category/category";
 import ExtendsForm from "./extends-form/extends-form.vue";
-import { extendsFields, fileList, form, resetForm, showGoods } from "./form";
+import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
+import {
+  createConfig,
+  updateConfig,
+  query,
+  queryObject,
+  selectedKeys,
+  table,
+  categoryList
+} from "./data/table";
+import {
+  getList,
+  pageChange,
+  delByIds,
+  editItem,
+  search,
+  create,
+  getCateGoryList
+} from "./data/curd";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
 const tc = translate("公共模块");
 
-const tableLoading = ref(false);
-const { selectedKeys } = useTableConfig([]);
-const tableData = ref([] as Array<Goods>);
 const showColumnConfig = ref(false);
 
-const createConfig = {
-  downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/goods/goods/xlsx`,
-  uploadText: "商品批量添加",
-  uploadType: "0",
-  downloadType: "0"
-};
-const updateConfig = {
-  downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/goods/goods/xlsx`,
-  uploadText: "商品批量改价",
-  uploadType: "1",
-  downloadType: "1"
-};
-const queryObject = {
-  pageNum: 1,
-  pageSize: 20,
-  total: 0,
-  orderByColumn: "goods_id",
-  isAsc: "desc",
-  /* Query bar code conditions */
-  barCode: "",
-  /* Search the condition of the product name */
-  keyword: "",
-  // If you need to go through another query, just create a new field here
-  // These fields must come from the "./columns" file
-  retailPrice: "",
-  category: "",
-  scope: "3"
-};
-// This corresponds to the search conditions.
-const query = ref({
-  ...queryObject
-});
-const getResult = (result: IResponse<any>) => {
-  if (result.code === 200) {
-    Message.success(result.msg);
-  }
-};
-/*  */
-const shareOptions = [
-  {
-    title: t.value["所有商品公开"],
-    async action() {
-      const result = await setGoodsIsPrivate(1);
-      getResult(result);
-    }
-  },
-  {
-    title: t.value["所有商品私有"],
-    async action() {
-      const result = await setGoodsIsPrivate(0);
-      getResult(result);
-    }
-  },
-  {
-    title: t.value["选中商品公开"],
-    async action() {
-      const result = await setGoodsIsPrivateBatch(1, selectedKeys.value);
-      getResult(result);
-    }
-  },
-  {
-    title: t.value["选中商品私有"],
-    async action() {
-      const result = await setGoodsIsPrivateBatch(0, selectedKeys.value);
-      getResult(result);
-    }
-  }
-];
-async function getList() {
-  tableLoading.value = true;
-  const res = await listGoods({
-    ...query.value
-  });
-  tableData.value = res.rows;
-  query.value.total = res.total;
-  tableLoading.value = false;
-
-  const { data: fields } = await queryField();
-
-  tableData.value = tableData.value.map((e) => {
-    if (e.expands) {
-      e.expands.forEach((v) => {
-        const target = fields.find((m: any) => {
-          if (m.fieldId === v.fieldId) {
-            return m;
-          }
-          return null;
-        });
-        if (!target) return;
-        //    @ts-ignore
-        e[target.fieldCode] = v.value;
-      });
-    }
-    return e;
-  });
-}
-
 onMounted(async () => {
+  getCateGoryList();
   await getList();
 });
-function pageChange(index: number) {
-  query.value.pageNum = index;
-  getList();
-}
 
-const create = () => {
-  resetForm();
-  form.value.expands = extendsFields.value;
-  showGoods.value = true;
-};
-const delByIds = async (id?: any) => {
-  let ids = [];
-  if (id) {
-    ids = [id];
-  } else {
-    ids = selectedKeys.value;
-  }
-  const result = await delGoods(ids);
-  if (result.code === 200) {
-    Message.success(result.msg);
-    getList();
-  }
-  selectedKeys.value = [];
-};
-
-/**
- * 注释: 编辑
- *
- * */
-const editItem = async (item?: any) => {
-  let config = "";
-  if (!item) {
-    // eslint-disable-next-line prefer-destructuring
-    config = selectedKeys.value[0] as any;
-  } else {
-    config = item.goodsId;
-  }
-  showGoods.value = true;
-  const res = await getGoods(config);
-
-  form.value = {
-    ...res.data,
-    barCode: res.data.barCode
-  };
-  form.value.disable = item.disable;
-  fileList.value.push(form.value.goodsPhoto);
-};
-/**
- * 注释: 保存
- *
- * */
 const submit = () => {
   bus.emit("submit");
 };
@@ -376,13 +206,7 @@ bus.on((_, category: string) => {
   query.value.category = category;
   getList();
 });
-/**
- * 注释: 双击行编辑
- *
- * */
-const rowDblClick = (record: Goods | any) => {
-  editItem(record);
-};
+
 const comTableConfig = computed(() => {
   return getGoodsTableConfig().tableConfig;
 });
@@ -407,39 +231,20 @@ const columnsData = computed(() => {
   });
   return result;
 });
-// const refresh = () => {
-//   query.value = {
-//     pageNum: 1,
-//     pageSize: 10,
-//     total: 0,
-//     orderByColumn: "goods_id",
-//     goodsName: "",
-//     isAsc: "desc",
-//     barcode: "",
-//   };
-//   getList();
-// };
-const search = () => {
-  query.value.pageNum = 1;
-  getList();
-};
+
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
 const selectByCategory = (category: string) => {
   query.value.category = category;
-  getList();
+  search();
 };
 const resetQuery = () => {
   query.value = {
     ...queryObject
   };
   getList();
-};
-
-const exportManifestFile = async () => {
-  await manifestFile();
 };
 </script>
 
@@ -465,3 +270,4 @@ const exportManifestFile = async () => {
   grid-template-columns: repeat(auto-fit, 40px);
 }
 </style>
+./data/columns ./data/form

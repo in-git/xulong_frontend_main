@@ -63,7 +63,7 @@ import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 import { fields } from "./data";
 import { categoryList } from "../category/category";
-import { form, showGoods } from "../form";
+import { form, showGoods } from "../data/form";
 
 const staticForm = ref();
 
@@ -130,3 +130,4 @@ input {
   column-gap: 12px;
 }
 </style>
+../data/form
