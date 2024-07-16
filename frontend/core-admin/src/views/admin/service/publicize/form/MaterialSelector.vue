@@ -2,20 +2,21 @@
   <div>
     <a-row :gutter="12">
       <a-col :span="6">
-        <a-form-item>
+        <a-form-item class="relative">
           <template #label>
-            <div class="text-nowrap mr-8">图片</div>
+            <div class="text-nowrap mr-8">资源</div>
           </template>
           <input v-model="data.url" />
           <a-button v-if="!data.url" @click="upload">上传</a-button>
           <template v-else>
-            <div class="image relative">
-              <img :src="data.url" width="60px" />
-              <div class="absolute close">
-                <IconClose @click="data.url = ''" />
-              </div>
+            <div class="resource relative">
+              <img :src="data.url" height="60px" />
+              <video :src="data.url" height="60px"></video>
             </div>
           </template>
+          <div class="absolute close">
+            <IconClose v-if="data.url" @click="data.url = ''" />
+          </div>
         </a-form-item>
       </a-col>
       <a-col :span="7">
@@ -83,5 +84,15 @@ input {
   position: absolute;
   top: 0;
   right: 0;
+  color: white;
+  background-color: #b1b0b09f;
+  padding: 0 4px;
+}
+.resource {
+  height: 60px;
+  img,
+  video {
+    position: absolute;
+  }
 }
 </style>

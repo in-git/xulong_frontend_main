@@ -1,32 +1,6 @@
 import { computed } from "vue";
 import { librarySizeData } from "./table";
 
-export const typeOptions = [
-  {
-    label: "图片",
-    value: "0"
-  },
-  {
-    label: "视频",
-    value: "1"
-  },
-  {
-    label: "字体",
-    value: "2"
-  },
-  {
-    label: "文档",
-    value: "3"
-  },
-  {
-    label: "归档",
-    value: "4"
-  },
-  {
-    label: "其他",
-    value: "5"
-  }
-];
 export const shareOptions = [
   {
     label: "所有素材",

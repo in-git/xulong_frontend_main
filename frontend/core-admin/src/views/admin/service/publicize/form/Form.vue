@@ -79,18 +79,18 @@
       </a-card>
 
       <a-card v-else-if="step === 3" title="时间" :body-style="bodyStyle">
-        <TimeSelector
-          v-for="(item, key) in form.publishTime"
-          :key="key"
-          :value="item"
-          @del="delTime(item.id)"
-        ></TimeSelector>
+        <div class="flex gr-8 flex-col">
+          <TimeSelector
+            v-for="(item, key) in form.publishTime"
+            :key="key"
+            :value="item"
+            @del="delTime(item.id)"
+          ></TimeSelector>
+        </div>
         <template #extra> <a-button @click="addTime">新增</a-button></template>
         <a-empty v-if="form.publishTime.length === 0" />
       </a-card>
-      <div v-if="step === 3" class="text-right mt-12">
-        <a-button :loading="table.loading" type="primary" html-type="submit"> 保存 </a-button>
-      </div>
+      <NextStep v-model:step="step" :loading="table.loading" />
     </a-form>
     <FileSelector v-model:visible="visible" @change="selectFile"></FileSelector>
   </div>
@@ -111,6 +111,7 @@ import DeviceSelector from "./DeviceSelector.vue";
 import Group from "./Group.vue";
 import MaterialSelector from "./MaterialSelector.vue";
 import TimeSelector from "./TimeSelector.vue";
+import NextStep from "./NextStep.vue";
 
 const step = ref(1);
 const visible = ref();
@@ -142,7 +143,7 @@ const submit = async () => {
 
 const addTime = () => {
   form.value.publishTime.push({
-    type: "",
+    type: "0",
     start: "",
     end: "",
     work: [],

@@ -14,14 +14,19 @@
           <template #cover>
             <div class="text-center p-8 media">
               <a-image
-                v-if="item.type === '0'"
+                v-if="item.type.includes('0')"
                 height="80"
                 width="120"
                 fit="contain"
                 :src="item.uri"
               >
               </a-image>
-              <video v-else-if="1" controls :src="item.uri" height="120"></video>
+              <video
+                v-else-if="item.type.includes('1')"
+                controls
+                :src="item.uri"
+                height="120"
+              ></video>
             </div>
           </template>
           <a-card-meta>
@@ -56,7 +61,7 @@ const t = translate("素材库");
 const tc = translate("公共模块");
 const props = defineProps<{
   limit: number;
-  type: "0" | "1" | string;
+  type?: "0" | "1";
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {

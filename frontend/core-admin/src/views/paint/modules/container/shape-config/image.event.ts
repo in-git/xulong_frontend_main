@@ -3,7 +3,7 @@ import { currentShape } from "@/data/bus/shapes";
 import { ref } from "vue";
 
 export const fileSelectorConfig = ref({
-  type: "1",
+  type: ["1"],
   show: false
 });
 
@@ -16,11 +16,11 @@ export const setMediaSrc = (library: Library[]) => {
 };
 
 export const setImage = () => {
-  fileSelectorConfig.value.type = "0";
+  fileSelectorConfig.value.type = ["0"];
   fileSelectorConfig.value.show = true;
 };
 
 export const setVideo = () => {
-  fileSelectorConfig.value.type = "1";
+  fileSelectorConfig.value.type = ["1"];
   fileSelectorConfig.value.show = true;
 };

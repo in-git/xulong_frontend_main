@@ -1,6 +1,10 @@
 <template>
   <div v-show="visible" v-if="visible" class="file-selector flex flex-col">
-    <HeadVue @change="onChange" @update:visible="emit('update:visible', false)"></HeadVue>
+    <HeadVue
+      :disable-selected="!!type"
+      @change="onChange"
+      @update:visible="emit('update:visible', false)"
+    ></HeadVue>
     <CardVue :limit="limit" :type="type"></CardVue>
   </div>
 </template>
@@ -18,11 +22,10 @@ withDefaults(
   defineProps<{
     visible: boolean | undefined;
     limit?: number;
-    type?: "0" | "1" | string;
+    type?: "0" | "1";
   }>(),
   {
-    limit: 1,
-    type: "0"
+    limit: 1
   }
 );
 const onChange = () => {

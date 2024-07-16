@@ -2,7 +2,7 @@
   <div class="px-12">
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
       <a-row :gutter="12" class="py-12">
-        <a-col :span="6">
+        <a-col :span="4">
           <a-form-item :label="t['素材尺寸']">
             <a-select
               v-model="libraryQuery.sizeId"
@@ -13,7 +13,18 @@
             </a-select>
           </a-form-item>
         </a-col>
-        <a-col :span="6">
+        <a-col :span="4">
+          <a-form-item :label="t['素材类型']">
+            <a-select
+              v-model="libraryQuery.type"
+              allow-clear
+              :disabled="disableSelected"
+              :options="translateOptions(typeOptions, '素材库')"
+              @change="listLibrary"
+            />
+          </a-form-item>
+        </a-col>
+        <a-col :span="4">
           <a-form-item :label="t['素材名称']">
             <a-input-search v-model="libraryQuery.name" allow-clear @search="listLibrary">
             </a-input-search>
@@ -48,18 +59,33 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { selectedLibrary } from "../card/data";
-import { listLibrary } from "../data/curd";
+import { translateOptions } from "@/utils/form";
+import { getDictList } from "@/api/service/dict/utils";
+import { DICT_ENUM } from "@/enum/dict.enum";
+import { ref, onMounted } from "vue";
 import { libraryQuery, librarySizeData } from "../data/table";
+import { listLibrary } from "../data/curd";
+import { selectedLibrary } from "../card/data";
+
+const typeOptions = ref([]);
 
 const t = translate("素材库");
 const tc = translate("公共模块");
 const emit = defineEmits(["update:visible", "change"]);
-
+defineProps<{
+  disableSelected?: boolean;
+}>();
+const getOptions = async () => {
+  typeOptions.value = await getDictList(DICT_ENUM.MATERIAL_TYPE);
+};
 const change = (current: number) => {
   libraryQuery.value.pageNum = current;
   listLibrary();
 };
+
+onMounted(() => {
+  getOptions();
+});
 </script>
 
 <style lang="scss" scoped>
