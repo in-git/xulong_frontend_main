@@ -78,10 +78,14 @@ watch(
   props,
   () => {
     if (props.value.type === "0") {
-      time.value = [
-        `${props.value.start} ${props.value.work[0]}`,
-        `${props.value.end} ${props.value.work[1]}`
-      ];
+      if (props.value.start || props.value.end) {
+        time.value = [
+          `${props.value.start} ${props.value.work[0]}`,
+          `${props.value.end} ${props.value.work[1]}`
+        ];
+      }
+
+      console.log(time.value);
     }
     if (props.value.type === "1") {
       time.value = [`${props.value.start}`, `${props.value.end}`];
