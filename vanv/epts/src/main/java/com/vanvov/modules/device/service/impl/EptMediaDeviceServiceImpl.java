@@ -1547,7 +1547,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 每个商品的类别
         Map<String, String> mMap = goodsList.stream().filter(t -> StrUtils.isNotBlank(t.getCategory())).collect(Collectors.toMap(t -> "" + t.getGoodsId(), EptGoods::getCategory));
         for (EptMediaDevice device : devices) {
-            String string = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).filter(Objects::nonNull).collect(Collectors.joining(","));
+            Set<String> strings = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).collect(Collectors.toSet());
+            strings.addAll(Arrays.stream(device.getLabel().split(",")).collect(Collectors.toSet()));
+            String string = String.join(",", strings);
             LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
             updateWrapper.set(EptMediaDevice::getLabel, string).eq(EptMediaDevice::getMediaId, device.getMediaId());
             log.info("Update category {} -> {} {}", device.getMediaId(), string, baseMapper.update(updateWrapper));
