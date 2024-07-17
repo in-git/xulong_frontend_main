@@ -123,9 +123,16 @@ export const labelGroup = (data: LabelGroup) => {
   });
 };
 
-export const labelOptions = () => {
+export const fetchLabelOptions = () => {
   return http.request({
     url: `media/device/label/options`,
+    method: "get"
+  });
+};
+
+export const automaticGrouping = () => {
+  return http.request({
+    url: `media/device/groups`,
     method: "get"
   });
 };

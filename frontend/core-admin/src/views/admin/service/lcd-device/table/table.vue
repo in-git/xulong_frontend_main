@@ -54,6 +54,9 @@
           </a-tag>
         </div>
       </template>
+      <template #label="{ record }">
+        <a-select v-model="record.label" :options="labelOptions"> </a-select>
+      </template>
     </a-table>
     <Group />
   </div>
@@ -65,14 +68,15 @@ import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
-import { dispatch, edit, list, unbound } from "../data/curd";
-import { keys, query, table } from "../data/table";
+import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
+import { keys, query, table, labelOptions } from "../data/table";
 import Group from "./Group.vue";
 
 const t = translate("LCD设备");
 
 onMounted(async () => {
   await list();
+  getLabelOptions();
 });
 
 const pageChange = (page: number) => {

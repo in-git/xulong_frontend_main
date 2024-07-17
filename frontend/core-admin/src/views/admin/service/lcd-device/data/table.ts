@@ -22,3 +22,4 @@ export const query = ref<IQueryParams>({
 export const keys = ref<string[]>([]);
 export const librarySizeOptions = ref();
 export const resolutionList = ref();
+export const labelOptions = ref();

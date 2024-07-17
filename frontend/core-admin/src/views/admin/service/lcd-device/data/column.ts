@@ -4,10 +4,6 @@ const columns: any[] = [
     title: "设备ID"
   },
   {
-    dataIndex: "status",
-    title: "状态"
-  },
-  {
     dataIndex: "storeName",
     title: "门店名称"
   },
@@ -19,6 +15,7 @@ const columns: any[] = [
     dataIndex: "templateName",
     title: "模板名称"
   },
+
   {
     dataIndex: "resolutionDesc",
     title: "分辨率"
@@ -26,6 +23,10 @@ const columns: any[] = [
   {
     title: "固件版本",
     dataIndex: "fwVersion"
+  },
+  {
+    dataIndex: "label",
+    title: "分组"
   },
   {
     dataIndex: "operation",

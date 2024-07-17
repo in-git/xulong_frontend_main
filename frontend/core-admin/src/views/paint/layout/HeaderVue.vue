@@ -76,7 +76,7 @@ const save = async () => {
   if (stageConfig.value.id) {
     send();
     const result = await getBoundCount(stageConfig.value.id);
-    if (parseInt(result.data, 10) > 0) {
+    if (Number(result.data) > 0) {
       tipsModal.value = true;
       Modal.confirm({
         title: t.value["立即下发"],

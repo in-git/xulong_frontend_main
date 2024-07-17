@@ -1,5 +1,5 @@
 import { saveTpl } from "@/api/service/template/template";
-import { currentStage, stageConfig } from "@/data/bus/stage";
+import { stageConfig } from "@/data/bus/stage";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
@@ -20,27 +20,3 @@ export const send = async (immediately = false) => {
     Message.success(result.msg);
   }
 };
-
-/**
- * @description: 保存
- */
-// export const saveTemplate = async () => {
-//   if (stageConfig.value.lcd) {
-//     stageConfig.value.id = currentStage.value.id;
-//   }
-//   const params = {
-//     stage: stageConfig.value,
-//     templateList: [],
-//     lcd: stageConfig.value.lcd
-//   };
-//   let flag = false;
-
-//   if (stageConfig.value.id) {
-//     flag = true;
-//   }
-//   const result = await saveTpl(params, flag);
-//   if (result.code === 200) {
-//     Message.success("success");
-//     stageConfig.value.id = result.data.templateId;
-//   }
-// };

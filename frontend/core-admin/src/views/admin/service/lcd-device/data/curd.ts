@@ -2,6 +2,7 @@ import {
   deleteMedia,
   fetchMediaList,
   getMediaById,
+  fetchLabelOptions,
   unboundMedia
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
@@ -16,7 +17,7 @@ import {
   selectedProductIds
 } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
-import { keys, librarySizeOptions, query, resolutionList, table } from "./table";
+import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
 import { showDispatch } from "../../device/form";
 
 export const list = async () => {
@@ -117,4 +118,8 @@ export const getResolution = async () => {
       label: item.description
     };
   });
+};
+export const getLabelOptions = async () => {
+  const data = await fetchLabelOptions();
+  labelOptions.value = data.data || [];
 };

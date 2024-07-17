@@ -25,9 +25,6 @@
 
           <a-col :span="18">
             <div class="flex gc-4 flex-wrap justify-right">
-              <a-button :disabled="keys.length === 0" @click="showGroupModal = true">
-                {{ t["分组"] }}
-              </a-button>
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
               </a-button>
@@ -63,6 +60,9 @@
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
+        <div>
+          <a-button type="text" @click="group">自动分配</a-button>
+        </div>
       </div>
     </a-card>
 
@@ -73,14 +73,15 @@
 </template>
 
 <script setup lang="ts">
-import { lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
+import { automaticGrouping, lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
 import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { ref } from "vue";
+import { resp } from "@/utils/form";
 import { create, list } from "../data/curd";
-import { showGroupModal, upgradeModal } from "../data/form";
+import { upgradeModal } from "../data/form";
 import { keys, query } from "../data/table";
 
 const updateConfig = {
@@ -89,6 +90,11 @@ const updateConfig = {
   downloadLink: `/media/device/xlsx`,
   uploadLink: `/media/device/xlsx`,
   uploadText: "批量绑定LCD"
+};
+
+const group = async () => {
+  await resp(automaticGrouping);
+  list();
 };
 const manifest = () => {
   lcdManifest();
