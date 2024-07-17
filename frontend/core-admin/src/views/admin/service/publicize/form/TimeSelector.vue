@@ -84,8 +84,6 @@ watch(
           `${props.value.end} ${props.value.work[1]}`
         ];
       }
-
-      console.log(time.value);
     }
     if (props.value.type === "1") {
       time.value = [`${props.value.start}`, `${props.value.end}`];

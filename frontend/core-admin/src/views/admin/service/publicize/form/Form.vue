@@ -11,6 +11,7 @@
           </div>
         </div>
       </a-card>
+
       <a-card class="mb-8">
         <a-steps changeable :current="step" @change="setCurrent">
           <a-step>基础信息</a-step>
@@ -104,7 +105,7 @@ import FileSelector from "@/views/admin/components/file-selector/FileSelector.vu
 import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { list } from "../data/curd";
-import { form, showForm } from "../data/form";
+import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";
 import { table } from "../data/table";
 import DeviceSelector from "./DeviceSelector.vue";
@@ -138,6 +139,7 @@ const submit = async () => {
   }
   table.value.loading = false;
   list();
+  resetForm();
   showForm.value = false;
 };
 

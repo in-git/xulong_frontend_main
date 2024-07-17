@@ -3,12 +3,7 @@
     <div class="flex justify-between align-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gc-4 x-button px-16 align-center">
-          <a-popover
-            v-model:popup-visible="modal"
-            trigger="click"
-            position="right"
-            :title="t['警告']"
-          >
+          <a-popover trigger="click" position="right" :title="t['警告']">
             <a-button type="outline">
               <IconHome />
             </a-button>
@@ -16,10 +11,10 @@
               {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gc-4">
-                <a-button status="danger" @click="clear">
+                <a-button @click="clear">
                   {{ tc["确定"] }}
                 </a-button>
-                <a-button status="success" @click="modal = false">
+                <a-button>
                   {{ tc["取消"] }}
                 </a-button>
               </div>
@@ -47,33 +42,12 @@
         </div>
       </div>
       <div class="flex-1 flex justify-right">
-        <!-- 个人中心 -->
-        <!-- <div class="pr-4 relative">
-          <div class="flex flex-s cursor-pointer" @click="displayUserInfo">
-            <a-avatar :size="32">
-              <IconUser />
-            </a-avatar>
-          </div>
-          <UserInfo v-model:show="showUserInfo" />
-        </div> -->
         <a-button type="text" @click="exportJson">
           <IconExport></IconExport>
         </a-button>
       </div>
     </div>
   </div>
-
-  <a-modal
-    v-model:visible="tipsModal"
-    :ok-text="t['确定']"
-    :cancel-text="t['取消']"
-    :title="t['立即下发']"
-    width="300px"
-    :closable="false"
-    @ok="send"
-  >
-    {{ t["立即下发"] }}
-  </a-modal>
 </template>
 
 <script setup lang="ts">
@@ -82,12 +56,11 @@ import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { saveTemplate, send } from "../modules/preview/bus";
+import { Modal } from "@arco-design/web-vue";
+import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 
-const modal = ref(false);
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const router = useRouter();
@@ -95,19 +68,25 @@ const clear = () => {
   router.back();
 };
 const randomName = () => {
-  stageConfig.value.id = "";
   stageConfig.value.name = nanoid().slice(0, 5);
 };
 
 const save = async () => {
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
+    send();
     const result = await getBoundCount(stageConfig.value.id);
     if (parseInt(result.data, 10) > 0) {
       tipsModal.value = true;
+      Modal.confirm({
+        title: t.value["立即下发"],
+        content: t.value["立即下发"],
+        onOk() {
+          send(true);
+        }
+      });
     }
   }
-  saveTemplate();
 };
 const preview = () => {
   showPreview.value = true;
