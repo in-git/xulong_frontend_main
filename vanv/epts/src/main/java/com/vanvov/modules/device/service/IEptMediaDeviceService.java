@@ -171,4 +171,11 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param mediaIds 设备ID
      */
     int labels(Long deptId, String label, List<String> mediaIds);
+
+    /**
+     * 自动分组
+     *
+     * @param deptId 门店ID
+     */
+    void autoGroups(Long deptId);
 }

@@ -4,6 +4,7 @@ import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
 import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
 import com.vanvov.modules.goods.category.service.IEptGoodsCategoryService;
 import com.vanvov.modules.goods.category.vo.EptGoodsCategoryVo;
@@ -11,6 +12,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -114,5 +116,21 @@ public class EptGoodsCategoryController {
             return MessageUtils.message("delete.num.of.data", categoryList.size());
         }
         return "SUCCESS";
+    }
+
+    @SuccessHandle
+    @PreAuthorize("hasPermission(#baseReq,'system:data:list,system:data:query')")
+    @GetMapping("kv")
+    public Object kv(EptGoodsCategoryVo vo) {
+        List<EptGoodsCategoryVo> list = iEptGoodsCategoryService.mList(vo);
+        if (list == null || list.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return list.stream().map(t -> {
+            Map<String, String> map = new HashMap<>();
+            map.put("label", t.getCategoryName());
+            map.put("value", t.getCategoryName());
+            return map;
+        }).collect(Collectors.toList());
     }
 }

@@ -61,7 +61,6 @@ import com.vanvov.modules.theme.domain.EptThemeComponent;
 import com.vanvov.modules.theme.domain.EptThemeTemplate;
 import com.vanvov.modules.theme.mapper.EptThemeComponentMapper;
 import com.vanvov.modules.theme.service.IEptThemeTemplateService;
-import com.vanvov.system.domain.SysUser;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -240,22 +239,12 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     @Override
     public void boundTemplate(HttpServletRequest request, HttpServletResponse resp) {
         try (OutputStream out = resp.getOutputStream()) {
-            SysUser sysUser = tokenService.getLoginUser(request).getUser();
-            final Locale locale = tokenService.getBrowseLocale();
+            final Locale locale = tokenService.getBrowseLocale(request);
             String name = MessageUtils.message("lcd.batch.bind.file", locale);
-            // LCD尺寸的模板
-            LambdaQueryWrapper<EptResolution> rWrapper = new LambdaQueryWrapper<>();
-            rWrapper.eq(EptResolution::getCode, "101");
-            List<Long> resolutions = iEptResolutionService.tables(rWrapper).values().stream().map(EptResolution::getResolutionId).collect(Collectors.toList());
 
-            LambdaQueryWrapper<EptTemplate> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(EptTemplate::getMajor, "0").eq(EptTemplate::getDeptId, sysUser.getDeptId()).in(EptTemplate::getResolutionId, resolutions);
-
-            String[] templates = iEptTemplateService.list(wrapper).stream().map(EptTemplate::getTemplateName).toArray(String[]::new);
             // 表头
             List<List<String>> strings = RefUtils.refColumnsList(EptMediaDeviceVo.class, Relations.class, locale);
             Map<Integer, String[]> map = new HashMap<>();
-            map.put(2, templates);
             byte[] bytes = EasyExcelUtils.exportExcel(name, strings, map);
 
             resp.setContentType("application/octet-stream;charset=utf-8");
@@ -350,16 +339,19 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             return;
         }
 
-        List<String> strings = new ArrayList<>(objects);
-
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
-        wrapper.isNotNull(EptMediaDevice::getFwVersion).isNotNull(EptMediaDevice::getResp).last(" AND INET_ATON(fw_version) >= INET_ATON('1.3.0')");
+        wrapper.isNotNull(EptMediaDevice::getFwVersion)
+                .isNotNull(EptMediaDevice::getResp)
+                .last(" AND INET_ATON(fw_version) >= INET_ATON('1.3.0')");
 
         if ("0".equals(type)) {
+            List<String> strings = new ArrayList<>(objects);
             wrapper.eq(strings.size() == 1, EptMediaDevice::getMediaId, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
         } else if ("2".equals(type)) {
-            // 分组设备
-            wrapper.eq(strings.size() == 1, EptMediaDevice::getLabel, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
+            String string = String.join(",", objects);
+            // FIND_IN_SET('分组',`groups`)
+            // groups REGEXP REPLACE('A组,B组',',','|')
+            wrapper.isNotNull(EptMediaDevice::getLabel).apply(" REGEXP REPLACE(" + string + ")");
         }
 
         List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
@@ -795,7 +787,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             LambdaQueryWrapper<EptThemeTemplate> hWrapper = new LambdaQueryWrapper<>();
             hWrapper.select(EptThemeTemplate::getThemeId, EptThemeTemplate::getThemeName)
                     .eq(EptThemeTemplate::getDeptId, deptId)
-                    .and(wr -> wr.in(!themeIds.isEmpty(), EptThemeTemplate::getThemeId).or().in(!themeNames.isEmpty(), EptThemeTemplate::getThemeName, themeNames));
+                    .and(wr -> wr.in(!themeIds.isEmpty(), EptThemeTemplate::getThemeId, themeIds).or().in(!themeNames.isEmpty(), EptThemeTemplate::getThemeName, themeNames));
 
             iEptThemeTemplateService.list(hWrapper).stream().filter(t -> StringUtils.isNotBlank(t.getThemeName())).forEach(t -> mTheme.put(t.getThemeName().strip(), t.getThemeId()));
 
@@ -1496,7 +1488,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         if (devices.isEmpty()) return new ArrayList<>();
 
-        return devices.stream().map(EptMediaDevice::getLabel).distinct().map(string -> {
+        return devices.stream().map(EptMediaDevice::getLabel).filter(StrUtils::isNotBlank).distinct().map(string -> {
             Map<String, String> option = new HashMap<>();
             option.put("label", string);
             option.put("value", string);
@@ -1521,6 +1513,47 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(EptMediaDevice::getLabel, label).in(EptMediaDevice::getMediaId, strings);
         return baseMapper.update(updateWrapper);
+    }
+
+    @Override
+    public void autoGroups(Long deptId) {
+        if (deptId == null) return;
+
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getRef)
+                .isNotNull(EptMediaDevice::getRef)
+                .eq(EptMediaDevice::getDeptId, deptId);
+        List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
+
+        if (devices == null || devices.isEmpty()) {
+            log.error("Not found device in store [{}]", deptId);
+            return;
+        }
+        // 商品ID集合
+        List<String> products = devices.stream().flatMap(t -> t.getRef().toJavaList(JSONObject.class).stream().map(t1 -> t1.getString("value")).filter(StrUtils::isInteger)).distinct().collect(Collectors.toList());
+        if (products.isEmpty()) {
+            log.error("Not bound any goods in devices {}", devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.joining(",")));
+            return;
+        }
+
+        LambdaQueryWrapper<EptGoods> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(EptGoods::getGoodsId, EptGoods::getCategory)
+                .isNotNull(EptGoods::getCategory)
+                .eq(products.size() == 1, EptGoods::getGoodsId, products.get(0))
+                .in(products.size() > 1, EptGoods::getGoodsId, products);
+        List<EptGoods> goodsList = goodsMapper.selectList(queryWrapper);
+        if (goodsList == null || goodsList.isEmpty()) {
+            log.error("Not found goods in {}", products);
+            return;
+        }
+        // 每个商品的类别
+        Map<String, String> mMap = goodsList.stream().filter(t -> StrUtils.isNotBlank(t.getCategory())).collect(Collectors.toMap(t -> "" + t.getGoodsId(), EptGoods::getCategory));
+        for (EptMediaDevice device : devices) {
+            String string = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).filter(Objects::nonNull).collect(Collectors.joining(","));
+            LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
+            updateWrapper.set(EptMediaDevice::getLabel, string).eq(EptMediaDevice::getMediaId, device.getMediaId());
+            log.info("Update category {} -> {} {}", device.getMediaId(), string, baseMapper.update(updateWrapper));
+        }
     }
 
     @Override

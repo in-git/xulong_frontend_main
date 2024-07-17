@@ -113,11 +113,18 @@ public class EptStationServiceImpl extends ServiceImpl<EptStationMapper, EptStat
             if (keys.contains(num)) return;
             keys.add(num);
         }
-        if (lambdaQuery().eq(EptStation::getStationNum, num).count() > 0) {
+        LambdaQueryWrapper<EptStation> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(EptStation::getStationNum, num);
+        EptStation one = baseMapper.selectOne(queryWrapper);
+        if (one != null) {
             LambdaUpdateWrapper<EptStation> wrapper = new LambdaUpdateWrapper<>();
             wrapper.set(EptStation::getStatus, status).eq(EptStation::getStationNum, num).eq(EptStation::getStatus, OnlineStatus.ON_LINE.equals(status) ? OnlineStatus.OFF_LINE : OnlineStatus.ON_LINE);
 
             func.accept(update(wrapper));
+
+            if (OnlineStatus.ON_LINE.equals(status) && one.getBelongSn() != null) {
+                mqttResp(num, one.getBelongSn());
+            }
         }
         // 标记基站状态
         redisCacheService.setObjectCache(RedisKey.GROUP_STATION_STATE + num, status.getValue(), 30, TimeUnit.MINUTES);

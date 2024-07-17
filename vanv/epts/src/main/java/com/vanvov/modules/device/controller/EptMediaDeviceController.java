@@ -40,7 +40,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
@@ -376,36 +379,13 @@ public class EptMediaDeviceController {
         return iEptMediaDeviceService.labels(loginUser.getUser().getDeptId(), label, mediaIds);
     }
 
-    @SuccessHandle
-    @PostMapping("groups")
-    public Object groups(HttpServletRequest request, @NotNull MultipartFile file) throws IOException {
-        List<Map<String, String>> list = EasyExcelUtils.parseExcel(file.getBytes());
-        if (list.isEmpty()) {
-            throw new CustomI18nException("poi.read.invalid");
-        }
-
+    @SuccessHandle(value = false)
+    @GetMapping("groups")
+    public Object groups(HttpServletRequest request) {
         LoginUser loginUser = tokenService.getLoginUser(request);
-
-        Locale locale = tokenService.getBrowseLocale(loginUser);
-
-        final String code = MessageUtils.message(locale, "poi.head.lcd.code");
-        final String group = MessageUtils.message(locale, "poi.head.lcd.group");
-
-        Map<String, List<Map<String, String>>> tMap = list.stream().map(t -> {
-            Map<String, String> map = new HashMap<>();
-            map.put("id", t.get(code));
-            map.put("group", t.get(group));
-            return map;
-        }).collect(Collectors.groupingBy(t -> t.get("group")));
-
-        if (tMap.isEmpty()) return 0;
-
         Long deptId = loginUser.getUser().getDeptId();
-        int sum = 0;
-        for (Map.Entry<String, List<Map<String, String>>> entry : tMap.entrySet()) {
-            sum += iEptMediaDeviceService.labels(deptId, entry.getKey(), entry.getValue().stream().map(t -> t.get("id")).collect(Collectors.toList()));
-        }
-        return sum;
+        iEptMediaDeviceService.autoGroups(deptId);
+        return "SUCCESS";
     }
 
     /**
