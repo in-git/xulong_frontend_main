@@ -13,7 +13,7 @@ export class HttpServer {
   request<T>(config: AxiosRequestConfig): Promise<any> {
     return new Promise((resolve, reject) => {
       this.axios(config)
-        .then((res: AxiosResponse) => {
+        .then((res: AxiosResponse<T>) => {
           resolve(res);
         })
         .catch((err: any) => {

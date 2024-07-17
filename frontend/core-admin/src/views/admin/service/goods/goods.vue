@@ -172,19 +172,10 @@ import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
 import { shareOptions } from "./data/options";
 import BatchUpgrade from "../../components/BatchUpgrade.vue";
-import GlobalSearch from "../../components/GlobalSearch.vue";
 import ExtendsForm from "./extends-form/extends-form.vue";
 import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
-import {
-  createConfig,
-  updateConfig,
-  query,
-  queryObject,
-  selectedKeys,
-  table,
-  categoryList
-} from "./data/table";
+import { createConfig, updateConfig, query, selectedKeys, table, categoryList } from "./data/table";
 import {
   getList,
   pageChange,
@@ -244,35 +235,12 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-
-const resetQuery = () => {
-  query.value = {
-    ...queryObject
-  };
-  getList();
-};
 </script>
 
 <style scoped lang="scss">
-.search-input {
-  width: 400px;
-  input {
-    width: 300px;
-    border: 2px solid #111;
-    border-radius: 20px;
-    text-align: center;
-    color: #333;
-    line-height: 36px;
-  }
-  button {
-    border: none;
-    width: 60px;
-  }
-}
 .tags {
   display: grid;
   gap: 8px;
   grid-template-columns: repeat(auto-fit, 40px);
 }
 </style>
-./data/columns ./data/form

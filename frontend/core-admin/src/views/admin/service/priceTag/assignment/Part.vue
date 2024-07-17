@@ -45,9 +45,9 @@ import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { computed, onMounted, ref } from "vue";
-import { selectKeys } from "../../goods/category/category";
 import { selectedKeys, tableData } from "../data/form";
 
+const selectKeys = ref<string[]>([]);
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const storeList = ref<SelectOptionData[]>([]);

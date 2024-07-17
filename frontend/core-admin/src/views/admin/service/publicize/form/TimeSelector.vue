@@ -5,11 +5,11 @@
     </div>
     <div class="flex gc-12 align-center justify-between">
       <div v-if="data.type === '0' || data.type === '2'">
-        <a-range-picker v-model="time" show-time @change="setDate" />
+        <a-range-picker v-model="time" show-time @clear="setDate" @change="setDate" />
       </div>
 
       <div v-if="data.type === '1' || data.type === '3'">
-        <a-time-picker v-model="time" type="time-range" @change="setDate" />
+        <a-time-picker v-model="time" type="time-range" @clear="setDate" @change="setDate" />
       </div>
       <div v-if="data.type === '3'">
         <WeekPicker v-model="data.work" />
@@ -44,9 +44,24 @@ const del = () => {
   emit("del");
 };
 const setDate = () => {
-  console.log(time.value);
+  let start = "";
+  let end = "";
+  if (!time.value) return;
+  if (data.value.type === "1") {
+    const [startTime, endTime] = time.value;
+    start = startTime;
+    end = endTime;
+  }
+  if (data.value.type === "0") {
+    const [startTime, endTime] = time.value;
 
-  const [start, end] = time.value;
+    const [startDate, sTime] = startTime.split(" ");
+    const [endDate, eTime] = endTime.split(" ");
+    start = sTime;
+    end = eTime;
+    data.value.work = [startDate, endDate];
+  }
+
   data.value.start = start;
   data.value.end = end;
   emit("update:value", data.value);
@@ -58,14 +73,20 @@ const clear = () => {
   time.value = undefined;
   emit("update:value", data.value);
 };
-onMounted(() => {
-  data.value = props.value;
-});
 
 watch(
   props,
   () => {
-    time.value = [props.value.start, props.value.end];
+    if (props.value.type === "0") {
+      time.value = [
+        `${props.value.start} ${props.value.work[0]}`,
+        `${props.value.end} ${props.value.work[1]}`
+      ];
+    }
+    if (props.value.type === "1") {
+      time.value = [`${props.value.start}`, `${props.value.end}`];
+    }
+    data.value = props.value;
   },
   { deep: true, immediate: true }
 );
