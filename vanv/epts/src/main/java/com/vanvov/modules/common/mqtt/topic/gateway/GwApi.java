@@ -31,6 +31,6 @@ public class GwApi extends Topic {
 
     @Override
     public String sendAddr() {
-        return "/epts/s2c/" + stationNum + "/reqServer";
+        return "$delayed/5//epts/s2c/" + stationNum + "/reqServer";
     }
 }
