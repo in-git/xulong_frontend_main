@@ -836,39 +836,37 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         sWrapper.select(EptThemeTemplate::getThemeId)
                 .eq(EptThemeTemplate::getThemeId, deptId);
 
-        Set<Long> iTheme = iEptThemeTemplateService.list(sWrapper).stream().map(EptThemeTemplate::getThemeId).collect(Collectors.toSet());
-
         // 门店可用模板ID
         LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
         tWrapper.select(EptTemplate::getTemplateId)
                 .eq(EptTemplate::getDeptId, deptId)
                 .or().eq(EptTemplate::getDeptId, parentId);
 
-        Set<Long> iTemplate = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
-
-
         // 门店所有设备
         LambdaQueryWrapper<EptMediaDevice> dWrapper = new LambdaQueryWrapper<>();
-        dWrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId)
+        dWrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, EptMediaDevice::getFwVersion)
                 .eq(EptMediaDevice::getDeptId, deptId);
 
         List<EptMediaDevice> devices = baseMapper.selectList(dWrapper);
         if (devices == null || devices.isEmpty()) return 0;
-        // 设备ID
-        Set<String> mDevices = devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toSet());
+        // 设备
+        Map<String, Long> mDevices = devices.stream().collect(Collectors.toMap(EptMediaDevice::getMediaId, t -> StrUtils.version2integer(t.getFwVersion())));
         // 已绑定的模板
         Map<String, Long> mDeviceTemplate = devices.stream().filter(t -> t.getTemplateId() != null).collect(Collectors.toMap(EptMediaDevice::getMediaId, EptMediaDevice::getTemplateId, (v1, v2) -> v1));
-
-        Object[] objects = list.parallelStream().filter(t -> mDevices.contains(t.getMediaId())).map(t -> {
+        // 新版
+        Long integer = StrUtils.version2integer("1.3.0");
+        Object[] objects = list.parallelStream().filter(t -> mDevices.containsKey(t.getMediaId())).map(t -> {
+            // 绑定主题/模板
             Long id = t.getTemplateId();
-            String name = t.getTemplateName();
-
             // 查找主题
-            Long template = t.getTemplateId() == null ? (mTheme.getOrDefault(name, null)) : (iTheme.contains(id) ? id : null);
-            // 查询模板
-            if (template == null) {
-                template = t.getTemplateId() == null ? (mTemplate.getOrDefault(name, mDeviceTemplate.get(t.getMediaId()))) : (iTemplate.contains(id) ? id : mDeviceTemplate.get(t.getMediaId()));
+            String name = t.getTemplateName();
+            Long template;
+            if (mDevices.get(t.getMediaId()) >= integer) {
+                template = mTheme.containsValue(id) ? id : mTheme.getOrDefault(name, mDeviceTemplate.get(t.getMediaId()));
+            } else {
+                template = mTemplate.containsValue(id) ? id : mTemplate.getOrDefault(name, mDeviceTemplate.get(t.getMediaId()));
             }
+
             // 商品绑定
             List<JSONObject> ref = new ArrayList<>();
             String[] barcode = t.getBarcode() == null ? new String[0] : t.getBarcode().split(",");
@@ -884,7 +882,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             }
 
             LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
-            wrapper.set(template != null, EptMediaDevice::getTemplateId, template)
+            wrapper.set(EptMediaDevice::getTemplateId, template)
                     .set(EptMediaDevice::getRef, JSON.toJSONString(ref, JSONWriter.Feature.WriteNullStringAsEmpty))
                     .eq(EptMediaDevice::getMediaId, t.getMediaId());
 
