@@ -6,5 +6,6 @@ package com.vanvov.modules.common.service;
  * @description
  * @date 2024/7/16
  */
-public interface IRenderService {
+public interface IFunService {
+
 }
