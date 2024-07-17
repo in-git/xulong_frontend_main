@@ -341,8 +341,8 @@ public class EptPriceTagController {
      */
     @SuccessHandle(false)
     @PostMapping("xlsx")
-    public Object parseTemplate(@NotNull MultipartFile file) throws Exception {
-        int i = iEptPriceTagService.multi(file.getBytes(), file.getOriginalFilename());
+    public Object parseTemplate(HttpServletRequest request, @NotNull MultipartFile file) throws Exception {
+        int i = iEptPriceTagService.refTags(request, file.getBytes());
         return MessageUtils.message("tag.batch.bind.success", i);
     }
 

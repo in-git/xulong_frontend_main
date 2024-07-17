@@ -100,7 +100,7 @@ public interface IEptPriceTagService extends ICommonService<EptPriceTag, EptPric
      *
      * @param bytes 字节流
      */
-    int multi(byte[] bytes, String file) throws IOException;
+    int refTags(HttpServletRequest request, byte[] bytes) throws IOException;
 
     /**
      * 入库

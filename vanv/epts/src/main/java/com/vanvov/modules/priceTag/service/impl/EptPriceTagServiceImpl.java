@@ -416,10 +416,11 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
      * @param bytes 字节流
      */
     @Override
-    public int multi(byte[] bytes, String file) {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+    public int refTags(HttpServletRequest request, byte[] bytes) {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        Locale locale = tokenService.getBrowseLocale(loginUser);
         Long deptId = loginUser.getUser().getDeptId();
-        final Locale locale = tokenService.getBrowseLocale();
+
         List<EptPriceTagVo> list = RefUtils.refExcel2Object(EptPriceTagVo.class, Relations.class, bytes, locale);
         // 查询模板
         final Map<String, Long> mTemplate = new HashMap<>();
@@ -429,24 +430,28 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
         Long[] templateIds = list.stream().map(EptPriceTagVo::getTemplateId).distinct().toArray(Long[]::new);
         // 模版名称
         String[] templates = list.stream().map(EptPriceTagVo::getTemplateName).filter(Objects::nonNull).distinct().toArray(String[]::new);
+        // 查找当前允许操作的模板
         if (templateIds.length > 0 || templates.length > 0) {
             List<EptTemplate> eptTemplates = iEptTemplateService.lambdaQuery().select(EptTemplate::getTemplateId, EptTemplate::getTemplateName, EptTemplate::getAlias).eq(EptTemplate::getMajor, "0")
                     // 查询本门店下的模板
-                    .eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0]).in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds)).or(templates.length > 0, wr1 -> wr1.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0]).in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates)))).list();
-            Map<String, Long> collected = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
+                    .eq(EptTemplate::getDeptId, deptId).and(wr -> wr.eq(templateIds.length == 1, EptTemplate::getTemplateId, templateIds[0])
+                            .in(templateIds.length > 1, EptTemplate::getTemplateId, Arrays.asList(templateIds))
+                            .or(templates.length > 0, wr1 -> wr1.eq(templates.length == 1, EptTemplate::getTemplateName, templates[0])
+                                    .in(templates.length > 1, EptTemplate::getTemplateName, Arrays.asList(templates))))
+                    .eq(EptTemplate::getDeptId, deptId)
+                    .last("or dept_id = (select parent_id from ept_store where id = " + deptId + ")")
+                    .list();
+            Map<String, Long> tTemplate = eptTemplates.stream().collect(Collectors.toMap(t -> t.getTemplateName().strip(), EptTemplate::getTemplateId, (v1, v2) -> v1));
             // 所有与名字关联的模版
-            mTemplate.putAll(collected);
+            mTemplate.putAll(tTemplate);
             // 所有模版屏数
             mAlias.putAll(eptTemplates.stream().collect(Collectors.toMap(EptTemplate::getTemplateId, t -> StrUtils.isBlank(t.getAlias()) ? "a" : t.getAlias(), (v1, v2) -> v1)));
         }
-
-        // 当前门店可用模版ID
-        LambdaQueryWrapper<EptTemplate> tWrapper = new LambdaQueryWrapper<>();
-        tWrapper.select(EptTemplate::getTemplateId).eq(EptTemplate::getDeptId, deptId).last("or dept_id = (select parent_id from ept_store where id = " + deptId + ")");
-        Set<Long> collected = iEptTemplateService.list(tWrapper).stream().map(EptTemplate::getTemplateId).collect(Collectors.toSet());
-
         // 查询基站
-        List<EptStation> stations = iEptStationService.lambdaQuery().eq(EptStation::getDeptId, deptId).list();
+        LambdaQueryWrapper<EptStation> sWrapper = new LambdaQueryWrapper<>();
+        sWrapper.eq(EptStation::getDeptId, deptId);
+        List<EptStation> stations = iEptStationService.list(sWrapper);
+
         Map<String, Long> mStation = stations.stream().collect(Collectors.toMap(EptStation::getStationNum, EptStation::getStationId, (v1, v2) -> v1));
         // 查询商品
         Map<String, Long> mGoods;
@@ -483,24 +488,22 @@ public class EptPriceTagServiceImpl extends ServiceImpl<EptPriceTagMapper, EptPr
             Long id = mTags.get(t.getTagCode());
 
             LambdaUpdateWrapper<EptPriceTag> wrapper = new LambdaUpdateWrapper<>();
-            Long templateId = t.getTemplateId() == null ? (t.getTemplateName() == null ? null : mTemplate.get(t.getTemplateName().strip())) : (collected.contains(t.getTemplateId()) ? t.getTemplateId() : null);
-            // 指定有模版ID但未找到模版,通过模版名称查找
-            if (templateId == null && t.getTemplateId() != null && t.getTemplateName() != null) {
-                templateId = mTemplate.get(t.getTemplateName().strip());
-            }
+            Long templateId = mTemplate.containsValue(t.getTemplateId()) ? t.getTemplateId() : mTemplate.getOrDefault(t.getTemplateName().strip(), mTagsTemplate.get(t.getTagCode()));
             // 没有基站使用最新添加的基站
-            Long stationId = t.getStationNum() == null ? null : mStation.get(t.getStationNum());
-            if (stationId == null && !stations.isEmpty()) {
+            Long stationId = mStation.getOrDefault(t.getStationNum(), null);
+            if (stationId == null && !mStation.isEmpty()) {
                 stationId = stations.stream().max(Comparator.comparing(EptStation::getCreateTime)).map(EptStation::getStationId).orElse(null);
             }
-            wrapper.set(stationId != null, EptPriceTag::getStationId, stationId).set(templateId != null, EptPriceTag::getTemplateId, templateId).set(EptPriceTag::getBindingTime, LocalDateTime.now())
+            wrapper.set(stationId != null, EptPriceTag::getStationId, stationId)
+                    .set(templateId != null, EptPriceTag::getTemplateId, templateId)
+                    .set(EptPriceTag::getBindingTime, LocalDateTime.now())
                     // 清除旧版绑定关系
                     .set(EptPriceTag::getGoodsId, null).eq(EptPriceTag::getTagId, id);
             // 多商品绑定
             if (templateId != null || mTagsTemplate.containsKey(t.getTagCode())) {
                 // 通过ID查询模版屏数
                 Long mTemplateId = mTagsTemplate.get(t.getTagCode());
-                String string = mAlias.get(templateId != null ? templateId : mTemplateId);
+                String string = mAlias.getOrDefault(templateId, "" + mTemplateId);
                 if (string == null || string.isEmpty()) {
                     LambdaQueryWrapper<EptTemplate> queryWrapper = new LambdaQueryWrapper<>();
                     queryWrapper.select(EptTemplate::getAlias).eq(EptTemplate::getTemplateId, mTemplateId);
