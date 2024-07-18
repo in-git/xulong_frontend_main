@@ -16,9 +16,9 @@ import lombok.SneakyThrows;
 import org.quartz.SchedulerException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
@@ -116,15 +116,17 @@ public class EptPublicizeController {
     /**
      * 删除广告投放
      */
+    @Transactional(rollbackFor = Exception.class)
     @ApiOperation("删除广告投放")
     @PreAuthorize("hasAuthority('publicize:publicize:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
         List<Long> list = Arrays.asList(ids);
+
         if (!iEptPublicizeService.removeByIds(list)) {
             throw new CustomI18nException();
         }
-        iEptPublicizeService.dropPublicize(request, list);
+        iEptPublicizeService.dropPublicize(list);
         return "SUCCESS";
     }
 }

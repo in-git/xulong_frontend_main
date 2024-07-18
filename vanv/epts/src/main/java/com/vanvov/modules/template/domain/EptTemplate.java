@@ -78,7 +78,7 @@ public class EptTemplate implements Serializable {
     /**
      * 关联模版
      */
-    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "`ref`",typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray ref;
 
     /**

@@ -18,7 +18,6 @@ import java.util.Date;
  * @date 2022-12-29
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_store")
 public class EptStore implements Serializable {

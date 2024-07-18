@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -17,9 +16,8 @@ import java.util.Date;
  * @date 2024-05-17
  */
 @Data
-@Accessors
 @NoArgsConstructor
-@TableName("ept_publicize")
+@TableName(value = "ept_publicize",autoResultMap = true)
 public class EptPublicize implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -44,7 +42,7 @@ public class EptPublicize implements Serializable {
     /**
      * 投放素材
      */
-    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "`materials`", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray materials;
 
     /**
@@ -65,13 +63,13 @@ public class EptPublicize implements Serializable {
     /**
      * 投放对象
      */
-    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "`objects`", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray objects;
 
     /**
      * 投放时间
      */
-    @TableField(typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "`publish_time`", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JSONArray publishTime;
 
     /**

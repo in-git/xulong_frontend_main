@@ -18,7 +18,6 @@ import java.util.Date;
  * @date 2024-03-01
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_resource_size")
 public class EptResourceSize implements Serializable {

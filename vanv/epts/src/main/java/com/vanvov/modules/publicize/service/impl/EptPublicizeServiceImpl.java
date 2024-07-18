@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.vanvov.common.core.domain.LoginUser;
+import com.vanvov.common.utils.ServletUtils;
 import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.publicize.domain.EptPublicize;
@@ -15,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -61,10 +61,10 @@ public class EptPublicizeServiceImpl extends ServiceImpl<EptPublicizeMapper, Ept
     }
 
     @Override
-    public void dropPublicize(HttpServletRequest request, List<Long> list) {
+    public void dropPublicize(List<Long> list) {
         if (list.isEmpty()) return;
 
-        LoginUser loginUser = tokenService.getLoginUser(request);
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
         Long deptId = loginUser.getUser().getDeptId();
         LambdaQueryWrapper<EptPublicize> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(list.size() == 1, EptPublicize::getId, list.get(0))

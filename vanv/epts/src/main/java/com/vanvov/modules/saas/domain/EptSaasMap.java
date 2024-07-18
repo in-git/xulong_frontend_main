@@ -18,7 +18,6 @@ import java.util.Date;
  * @date 2023-04-06
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_saas_map")
 public class EptSaasMap implements Serializable {

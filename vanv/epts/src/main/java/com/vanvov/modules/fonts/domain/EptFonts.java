@@ -18,7 +18,6 @@ import java.util.Date;
  * @date 2023-05-23
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_fonts")
 public class EptFonts implements Serializable {

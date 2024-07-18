@@ -17,7 +17,6 @@ import java.util.Date;
  * @date 2024-05-30
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName(value = "ept_theme_component", autoResultMap = true)
 public class EptThemeComponent implements Serializable {

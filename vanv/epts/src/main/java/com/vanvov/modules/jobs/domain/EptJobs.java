@@ -19,7 +19,6 @@ import java.util.Date;
  * @date 2023-05-23
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_jobs")
 public class EptJobs implements Serializable {

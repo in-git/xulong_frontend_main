@@ -4,7 +4,6 @@ import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.vo.EptPublicizeVo;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -19,5 +18,5 @@ public interface IEptPublicizeService extends ICommonService<EptPublicize, EptPu
      *
      * @param list 广告ID
      */
-    void dropPublicize(HttpServletRequest request, List<Long> list);
+    void dropPublicize(List<Long> list);
 }

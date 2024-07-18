@@ -17,7 +17,6 @@ import java.util.Date;
  * @date 2024-03-01
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_queue_upgrade")
 public class EptQueueUpgrade implements Serializable {

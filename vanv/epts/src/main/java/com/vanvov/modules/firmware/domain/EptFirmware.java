@@ -18,7 +18,6 @@ import java.util.Date;
  * @date 2023-02-06
  */
 @Data
-@Accessors
 @NoArgsConstructor
 @TableName("ept_firmware")
 public class EptFirmware implements Serializable {
