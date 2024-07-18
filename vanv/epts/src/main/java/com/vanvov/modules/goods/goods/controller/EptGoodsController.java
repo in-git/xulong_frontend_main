@@ -431,6 +431,7 @@ public class EptGoodsController {
         iEptGoodsExpandService.remove(new LambdaQueryWrapper<EptGoodsExpand>().in(EptGoodsExpand::getGoodsId, goodsIds));
         // 解绑商品
         RefUtils.refObject(iEptPriceTagService, EptPriceTag::getGoodsId, goodsIds.toArray(Serializable[]::new));
+        // TODO 删除商品前校验
         return goodsIds;
     }
 

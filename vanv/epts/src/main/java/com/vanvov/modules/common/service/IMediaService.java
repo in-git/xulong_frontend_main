@@ -18,6 +18,12 @@ import java.util.function.Function;
  */
 public interface IMediaService {
     /**
+     * @param theme   主题
+     * @param devices 设备
+     */
+    void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices);
+
+    /**
      * 批量
      */
     void branch(ModuleConfigure configure, SFunction<EptMediaDevice, ?> column, Object... objects);

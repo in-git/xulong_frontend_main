@@ -35,7 +35,10 @@ import com.vanvov.modules.common.service.IMediaService;
 import com.vanvov.modules.common.service.IModuleService;
 import com.vanvov.modules.common.service.RedisCacheManage;
 import com.vanvov.modules.common.service.RedisCacheService;
-import com.vanvov.modules.common.utils.*;
+import com.vanvov.modules.common.utils.EasyExcelUtils;
+import com.vanvov.modules.common.utils.FileUtils;
+import com.vanvov.modules.common.utils.RefUtils;
+import com.vanvov.modules.common.utils.StrUtils;
 import com.vanvov.modules.common.vo.DomainShift;
 import com.vanvov.modules.device.domain.EptMediaDevice;
 import com.vanvov.modules.device.mapper.EptMediaDeviceMapper;
@@ -80,14 +83,11 @@ import java.awt.image.CropImageFilter;
 import java.awt.image.FilteredImageSource;
 import java.awt.image.ImageFilter;
 import java.io.*;
-import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.*;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -129,8 +129,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
     private final RedisCacheService redisCacheService;
 
-    private final ScheduledExecutorService executorService;
-
     private final IModuleService iModuleService;
 
     private final IMediaService iMediaService;
@@ -140,8 +138,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final EptThemeComponentMapper componentMapper;
 
     private final EptGoodsMapper goodsMapper;
-
-    private final GoodsUtils goodsUtils;
 
     /**
      * @param vo 查询参数
@@ -454,232 +450,6 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }
     }
 
-    @Override
-    public void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices) {
-        if (devices == null || devices.length == 0) return;
-
-        int width = theme.getWidth();
-        int height = theme.getHeight();
-
-        RedisCacheManage<EptThemeComponent> manage = new RedisCacheManage<>(RedisKey.JSON_REF_COMPONENT_DATA, redisCacheService);
-        // 组件
-        List<EptThemeAssembly> components = theme.getImage().toJavaList(EptThemeAssembly.class).stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
-        // 背景
-        BufferedImage background = StrUtils.isURL(theme.getBackground()) ? ImageUtils.readImageSrc(theme.getBackground(), 1280) : null;
-        // 边框
-        BufferedImage texture = StrUtils.isURL(theme.getTexture()) ? ImageUtils.readImageSrc(theme.getTexture(), 1280) : null;
-        // 各设备多线程执行
-        for (EptMediaDevice device : devices) {
-            // 绑定的商品
-            List<JSONObject> objects = device.getRef().toJavaList(JSONObject.class);
-
-            Map<String, Long> tMap = objects.stream().collect(Collectors.toMap(t -> t.getString("label"), t -> t.getLongValue("value", -1L)));
-            executorService.schedule(() -> {
-                try {
-                    // 组件层
-                    BufferedImage bucket = ImageUtils.createAlphaBufferImage(theme.getWidth(), theme.getHeight());
-                    Graphics g2d = bucket.getGraphics();
-
-                    int offsetXV = 0, offsetYV = 0, widthV = 0, heightV = 0;
-
-                    List<JSONObject> videos = new ArrayList<>();
-
-                    boolean player = false;
-                    List<String> videoUri = new ArrayList<>();
-                    char ch = 'a';
-                    for (EptThemeAssembly component : components) {
-                        Long goodsId = tMap.get("" + ch);
-                        ch += 1;
-                        // 根据策略切换模版
-                        EptTemplateSubs subs = manage.readCache(component.getTemplateId(), componentMapper, EptThemeComponent::getComponents, t -> t.getObject("stage", EptTemplateSubs.class));
-                        // 根据策略切换模版
-                        EptTemplateSubs cache = iMediaService.refTemplate(goodsMapper.selectById(goodsId), subs, t -> t);
-                        BufferedImage buffer = iModuleService.component(cache, goodsId, true, t -> t, videoUri::add);
-
-                        g2d.drawImage(buffer, component.getX(), component.getY(), null);
-                        // 视频组件
-                        EptAttribute attribute = cache.getSubs().get(0).getAttributes().get(0);
-                        if (attribute.getType().contains("video")) {
-                            // 视频组件x轴
-                            offsetXV = component.getX() + attribute.getX();
-                            // 视频组件y轴
-                            offsetYV = component.getY() + attribute.getY();
-                            // 视频组件宽度
-                            widthV = component.getWidth();
-                            // 视频组件高度
-                            heightV = component.getHeight();
-                            if ("d-video".equals(attribute.getType())) {
-                                player = true;
-                            }
-                            // 静态视频
-                            if ("video".equals(attribute.getType())) {
-                                ObjectMeta meta = iModuleService.objectMeta(attribute.getSrc());
-                                if (meta == null) continue;
-                                JSONObject video = new JSONObject();
-                                // 视频md5
-                                video.put("md5", meta.getMd5());
-                                // 视频URL
-                                video.put("url", meta.getUrl());
-                                // 文件大小
-                                video.put("length", meta.getLength());
-                                // 文件格式
-                                video.put("format", meta.getFormat());
-
-                                videos.add(video);
-                            }
-                        }
-                    }
-
-                    if (player) {
-                        for (String string : videoUri) {
-                            ObjectMeta meta = iModuleService.objectMeta(string);
-                            if (meta == null) continue;
-                            JSONObject video = new JSONObject();
-                            // 视频md5
-                            video.put("md5", meta.getMd5());
-                            // 视频URL
-                            video.put("url", meta.getUrl());
-                            // 文件大小
-                            video.put("length", meta.getLength());
-                            // 文件格式
-                            video.put("format", meta.getFormat());
-
-                            videos.add(video);
-                        }
-                    }
-
-                    g2d.dispose();
-
-                    // 预览图
-                    BufferedImage prev = ImageUtils.createAlphaBufferImage(theme.getWidth(), theme.getHeight());
-                    Graphics graphics = prev.createGraphics();
-                    // 背景
-                    if (background != null) {
-                        graphics.drawImage(background, 0, 0, null);
-                    }
-                    // 边框
-                    if (texture != null) {
-                        graphics.drawImage(texture, 0, 0, null);
-                    }
-                    // 组件
-                    graphics.drawImage(bucket, 0, 0, null);
-                    graphics.dispose();
-
-                    // 绑定的商品
-                    Map<String, Object> refGoods = goodsUtils.refGoods(goodsMapper.selectById(tMap.get("a")));
-
-                    String format = "png";
-                    // 绝对路径
-                    String path = VanvConfig.getTemplateTagPath();
-                    // 相对路径
-                    String rPath = FileUtils.relativePath(path, VanvConfig.getProfile());
-
-                    try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-                        // 视频区域设置为透明
-                        if (!videos.isEmpty()) {
-                            Color color = new Color(0, 0, 0, 0);
-                            for (int x = 0; x < widthV; x++) {
-                                for (int y = 0; y < heightV; y++) {
-                                    int offsetX = x + offsetXV;
-                                    int offsetY = y + offsetYV;
-                                    bucket.setRGB(offsetX, offsetY, color.getRGB());
-                                }
-                            }
-                        }
-                        // 组件层
-                        ImageIO.write(bucket, format, output);
-                        String uri = iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, device.getMediaId() + "_cc", format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
-                        // 预览图
-                        output.reset();
-                        ImageIO.write(prev, format, output);
-                        String prevUrl = iModuleService.bufferImageToURL(config.isOss(), false, output.toByteArray(), path, rPath, device.getMediaId(), format, string -> config.isOss() ? string : VanvConfig.getHttpPre() + string);
-
-                        // 响应内容
-                        JSONArray resp = new JSONArray();
-                        // 背景层、纹理层、编辑层
-                        String[] strings = new String[]{theme.getBackground(), theme.getTexture(), uri};
-
-                        // 图片
-                        for (int i = 0; i < strings.length; i++) {
-                            ObjectMeta meta = iModuleService.objectMeta(strings[i]);
-                            if (meta == null) continue;
-
-                            JSONObject layer = new JSONObject();
-                            layer.put("order", i + 1);
-                            layer.put("offsetX", 0);
-                            layer.put("offsetY", 0);
-                            layer.put("width", width);
-                            layer.put("height", height);
-                            layer.put("format", meta.getFormat());
-                            layer.put("md5", meta.getMd5());
-                            layer.put("length", meta.getLength());
-                            layer.put("url", meta.getUrl());
-                            resp.add(layer);
-                        }
-                        // 视频
-                        if (!videos.isEmpty()) {
-                            JSONObject layer = new JSONObject();
-                            layer.put("order", resp.size() + 1);
-                            layer.put("offsetX", offsetXV);
-                            layer.put("offsetY", offsetYV);
-                            layer.put("width", widthV);
-                            layer.put("height", heightV);
-                            layer.put("format", "VIDEO");
-                            layer.put("videos", videos);
-                            resp.add(layer);
-                        }
-                        // 下发状态&下发数据&各数据md5值
-                        LambdaUpdateWrapper<EptMediaDevice> wrapper = new LambdaUpdateWrapper<>();
-                        int nLast = device.getNLast() + 1;
-                        wrapper.set(EptMediaDevice::getTemplateId, theme.getThemeId())
-                                .set(EptMediaDevice::getUri, prevUrl)
-                                .set(EptMediaDevice::getResp, resp.toString())
-                                .set(EptMediaDevice::getStatus, OnlineStatus.ON_LINE)
-                                .set(EptMediaDevice::getNLast, nLast < 0x80 ? nLast : 0x01)
-                                .eq(EptMediaDevice::getMediaId, device.getMediaId());
-                        if (baseMapper.update(wrapper) == 0) {
-                            log.error("TEMPLATE RENDER: [{}] 更新失败", device.getMediaId());
-                            return;
-                        }
-                        // 队列ID
-                        long queueId = StrUtils.snowId();
-                        EptMediaQueue media = new EptMediaQueue();
-                        // 任务ID
-                        media.setQueueId(queueId);
-                        // LCD编码
-                        media.setMediaId(device.getMediaId());
-                        // 商品ID
-                        media.setGoodsId((Long) refGoods.get("goodsId"));
-                        // 商品条码
-                        media.setBarCode((String) refGoods.get("barCode"));
-                        // 商品名称
-                        media.setGoodsName((String) refGoods.get("goodsName"));
-                        // 商品零售价
-                        media.setRetailPrice((BigDecimal) refGoods.get("retailPrice"));
-                        // 下发门店
-                        media.setDeptId(device.getDeptId());
-                        // 下发尺寸
-                        media.setResolutionId(device.getResolutionId());
-                        // 下发时间
-                        media.setSendTime(new Date());
-                        // 下发类型
-                        media.setTriggerType(configure.getTrigger());
-                        // 数据版本
-                        media.setNLast(nLast);
-                        // 状态
-                        media.setStatus(QueueStatus.UPDATING);
-                        if (!mediaQueueService.save(media)) {
-                            log.error("LCD下发任务存储失败 {} : {}", device.getMediaId(), refGoods.get("goodsName"));
-                        }
-                    } catch (IOException e) {
-                        log.error("RGB IMAGE WRITE TO BYTES ERROR!", e);
-                    }
-                } catch (RuntimeException e) {
-                    log.error("Device image draw error!", e);
-                }
-            }, 500, TimeUnit.MILLISECONDS);
-        }
-    }
 
     @Override
     public void bound(EptBoundThemeVo vo) {
@@ -716,7 +486,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             updateWrapper.set(EptMediaDevice::getRef, list.toString()).eq(EptMediaDevice::getMediaId, device.getMediaId());
             baseMapper.update(updateWrapper);
         }
-        render(theme, new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), device);
+        iMediaService.render(theme, new ModuleConfigure(TriggerType.BIND, StrUtils.snowId()), device);
     }
 
     @GenParamValue
@@ -1590,7 +1360,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 每个商品的类别
         Map<String, String> mMap = goodsList.stream().filter(t -> StrUtils.isNotBlank(t.getCategory())).collect(Collectors.toMap(t -> "" + t.getGoodsId(), EptGoods::getCategory));
         for (EptMediaDevice device : devices) {
-            Set<String> strings = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).collect(Collectors.toSet());
+            Set<String> strings = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).filter(Objects::nonNull).collect(Collectors.toSet());
             if (device.getLabel() != null && !device.getLabel().isEmpty()) {
                 strings.addAll(Arrays.stream(device.getLabel().split(",")).collect(Collectors.toSet()));
             }

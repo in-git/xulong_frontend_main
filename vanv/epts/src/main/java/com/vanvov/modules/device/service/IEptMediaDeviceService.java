@@ -2,7 +2,6 @@ package com.vanvov.modules.device.service;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.vanvov.common.core.domain.LoginUser;
-import com.vanvov.modules.common.domain.ModuleConfigure;
 import com.vanvov.modules.common.domain.ObjectMeta;
 import com.vanvov.modules.common.service.ICommonService;
 import com.vanvov.modules.device.domain.EptMediaDevice;
@@ -58,12 +57,6 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      * @param objects  查询索引
      */
     void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects);
-
-    /**
-     * @param theme   主题
-     * @param devices 设备
-     */
-    void render(EptThemeTemplate theme, ModuleConfigure configure, EptMediaDevice... devices);
 
     /**
      * 绑定
