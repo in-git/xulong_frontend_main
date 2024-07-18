@@ -1,3 +1,4 @@
+import { getTimeZone } from "@/utils/utils";
 import { ref } from "vue";
 
 export const showForm = ref(false);
@@ -9,7 +10,8 @@ const formObj: Publicize = {
   type: "0",
   objects: [],
   publishTime: [],
-  timeZone: ""
+  timeZone: getTimeZone(),
+  publishStatus: "0"
 };
 export const form = ref<Publicize>({
   ...formObj

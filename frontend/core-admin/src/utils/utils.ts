@@ -209,3 +209,6 @@ export function praseStrEmpty(str: string) {
   }
   return str;
 }
+export const getTimeZone = () => {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+};

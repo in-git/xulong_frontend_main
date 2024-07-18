@@ -1,5 +1,6 @@
 // 首先引入axios和上一步封装的cookie方法
 import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
+import { getTimeZone } from "@/utils/utils";
 import { Message } from "@arco-design/web-vue";
 import axios, { AxiosInstance } from "axios";
 
@@ -24,7 +25,7 @@ export class Interceptors {
 
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
-          config.headers.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          config.headers.timeZone = getTimeZone();
         }
         return config;
       },

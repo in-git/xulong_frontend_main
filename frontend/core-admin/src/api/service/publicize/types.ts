@@ -22,4 +22,5 @@ interface Publicize {
   id?: string;
   publishTime: PublishTime[];
   timeZone: string;
+  publishStatus: "1" | "0";
 }
