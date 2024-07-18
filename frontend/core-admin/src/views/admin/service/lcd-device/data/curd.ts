@@ -10,12 +10,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { getTheme, previewTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
-import {
-  canvasConfig,
-  componentList,
-  currentTemplate,
-  selectedProductIds
-} from "../dispatch/data/data";
+import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
 import { showDispatch } from "../../device/form";
@@ -121,5 +116,14 @@ export const getResolution = async () => {
 };
 export const getLabelOptions = async () => {
   const data = await fetchLabelOptions();
-  labelOptions.value = data.data || [];
+  const group: any[] = [];
+  data.data.forEach((e: any) => {
+    e.label.split(",").forEach((v: string) => {
+      group.push({
+        label: v,
+        value: v
+      });
+    });
+  });
+  labelOptions.value = group;
 };

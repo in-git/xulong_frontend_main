@@ -55,7 +55,7 @@
         </div>
       </template>
       <template #label="{ record }">
-        <a-select v-model="record.label" :options="labelOptions"> </a-select>
+        <a-select v-model="record.label" multiple :options="labelOptions"> </a-select>
       </template>
     </a-table>
     <Group />

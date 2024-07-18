@@ -61,7 +61,7 @@
           <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
         </div>
         <div>
-          <a-button type="text" @click="group">自动分配</a-button>
+          <a-button type="text" @click="group">自动分组</a-button>
         </div>
       </div>
     </a-card>

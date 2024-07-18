@@ -4,6 +4,10 @@ const columns: any[] = [
     title: "设备ID"
   },
   {
+    dataIndex: "status",
+    title: "状态"
+  },
+  {
     dataIndex: "storeName",
     title: "门店名称"
   },
@@ -26,7 +30,8 @@ const columns: any[] = [
   },
   {
     dataIndex: "label",
-    title: "分组"
+    title: "分组",
+    width: 200
   },
   {
     dataIndex: "operation",

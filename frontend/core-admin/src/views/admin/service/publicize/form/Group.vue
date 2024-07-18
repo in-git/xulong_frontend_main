@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { labelOptions } from "@/api/service/lcd-device/lcd-device";
+import { fetchLabelOptions } from "@/api/service/lcd-device/lcd-device";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import { form } from "../data/form";
@@ -26,7 +26,7 @@ import { form } from "../data/form";
 const options = ref<SelectOptionData[]>();
 
 onMounted(async () => {
-  const data = await labelOptions();
+  const data = await fetchLabelOptions();
   options.value = data.data;
 });
 
