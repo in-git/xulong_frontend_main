@@ -72,9 +72,9 @@ const randomName = () => {
 };
 
 const save = async () => {
+  send();
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
-    send();
     const result = await getBoundCount(stageConfig.value.id);
     if (Number(result.data) > 0) {
       tipsModal.value = true;

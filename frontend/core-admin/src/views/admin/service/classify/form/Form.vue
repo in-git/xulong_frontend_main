@@ -21,7 +21,6 @@ import { form, showForm } from "../data/form";
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-
   if (form.value.categoryId) {
     await resp(updateCategory, form.value);
   } else {
