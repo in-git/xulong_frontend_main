@@ -704,7 +704,7 @@ public class ModuleServiceImpl implements IModuleService {
     }
 
     @Override
-    public ObjectMeta objectMeta(String uri) {
+    public ObjectMeta objectMeta(String uri, Integer second) {
         if (uri == null || uri.isEmpty()) return null;
 
         ObjectMeta meta;
@@ -727,10 +727,16 @@ public class ModuleServiceImpl implements IModuleService {
             meta = new ObjectMeta();
             meta.setLength(metadata.getContentLength());
             meta.setMd5(metadata.getETag().toLowerCase());
+            meta.setSecond(second == null ? 0 : second);
         }
         meta.setUrl(uri);
         meta.setFormat(FileUtils.suffixName(uri).toUpperCase());
         return meta;
+    }
+
+    @Override
+    public ObjectMeta objectMeta(String uri) {
+        return objectMeta(uri, null);
     }
 
     @Override

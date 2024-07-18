@@ -375,6 +375,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             layer.put("md5", meta.getMd5());
             layer.put("length", meta.getLength());
             layer.put("url", meta.getUrl());
+            layer.put("second", meta.getSecond());
             resp.add(layer);
         }
 
@@ -391,7 +392,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             t.put("length", meta.getLength());
             // 文件格式
             t.put("format", meta.getFormat());
-
+            // 时长
+            t.put("second", meta.getSecond());
             videos.add(t);
         }
         if (!videos.isEmpty()) {
@@ -414,7 +416,42 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         }).collect(Collectors.toList());
 
         // 更新到广告
-        updateBatchById(deviceList);
+        if (updateBatchById(deviceList)) {
+            List<EptMediaQueue> queueList = deviceList.stream().map(device -> {
+                // 队列ID
+                long queueId = StrUtils.snowId();
+                EptMediaQueue media = new EptMediaQueue();
+                // 任务ID
+                media.setQueueId(queueId);
+                // LCD编码
+                media.setMediaId(device.getMediaId());
+                // 商品ID
+                media.setGoodsId(null);
+                // 商品条码
+                media.setBarCode(null);
+                // 商品名称
+                media.setGoodsName(null);
+                // 商品零售价
+                media.setRetailPrice(null);
+                // 下发门店
+                media.setDeptId(device.getDeptId());
+                // 下发尺寸
+                media.setResolutionId(device.getResolutionId());
+                // 下发时间
+                media.setSendTime(new Date());
+                // 下发类型
+                media.setTriggerType(TriggerType.TIMER_UPDATE);
+                // 数据版本
+                media.setNLast(device.getNLast());
+                // 状态
+                media.setStatus(QueueStatus.UPDATING);
+                return media;
+            }).collect(Collectors.toList());
+
+            if (!mediaQueueService.saveBatch(queueList)) {
+                log.error("LCD下发任务存储失败 {}", queueList.size());
+            }
+        }
     }
 
     @Override
@@ -1258,15 +1295,21 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 if (objects.stream().anyMatch(t -> "VIDEO".equalsIgnoreCase(t.getString("format")))) {
                     resp = resp.stream().filter(t -> !"VIDEO".equalsIgnoreCase(t.getString("format"))).collect(Collectors.toList());
                 }
-                int size = resp.get(resp.size() - 1).getInteger("order");
+                int size1 = resp.get(resp.size() - 1).getInteger("order") + 1;
+                List<JSONObject> publicize = new ArrayList<>();
+                int size = 1;
                 List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {
                 });
                 for (JSONObject object : metaList) {
-                    size += 1;
-                    object.put("order", size);
-                    resp.add(object);
+                    object.put("order", size++);
+                    publicize.add(object);
+
+                    JSONObject object1 = object.toJavaObject(JSONObject.class);
+                    object1.put("order", size1++);
+                    resp.add(object1);
                 }
                 data.put("Layers", resp);
+                data.put("Publicizes", publicize);
             }
             data.put("nLast", device.getNLast());
             // 更新下发队列状态
@@ -1548,7 +1591,9 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         Map<String, String> mMap = goodsList.stream().filter(t -> StrUtils.isNotBlank(t.getCategory())).collect(Collectors.toMap(t -> "" + t.getGoodsId(), EptGoods::getCategory));
         for (EptMediaDevice device : devices) {
             Set<String> strings = device.getRef().toJavaList(JSONObject.class).stream().map(t -> mMap.getOrDefault(t.getString("value"), null)).collect(Collectors.toSet());
-            strings.addAll(Arrays.stream(device.getLabel().split(",")).collect(Collectors.toSet()));
+            if (device.getLabel() != null && !device.getLabel().isEmpty()) {
+                strings.addAll(Arrays.stream(device.getLabel().split(",")).collect(Collectors.toSet()));
+            }
             String string = String.join(",", strings);
             LambdaUpdateWrapper<EptMediaDevice> updateWrapper = new LambdaUpdateWrapper<>();
             updateWrapper.set(EptMediaDevice::getLabel, string).eq(EptMediaDevice::getMediaId, device.getMediaId());

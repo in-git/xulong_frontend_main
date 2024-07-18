@@ -130,6 +130,13 @@ public interface IModuleService {
      *
      * @param uri 文件路径
      */
+    ObjectMeta objectMeta(String uri, Integer second);
+
+    /**
+     * 读取文件信息
+     *
+     * @param uri 文件路径
+     */
     ObjectMeta objectMeta(String uri);
 
     /**

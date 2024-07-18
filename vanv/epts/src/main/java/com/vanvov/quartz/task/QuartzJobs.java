@@ -549,7 +549,7 @@ public class QuartzJobs {
         Set<String> objects = new HashSet<>(publicize.getObjects().toJavaList(String.class));
 
         if ("0".equals(type)) {
-            List<ObjectMeta> objectMetas = publicize.getMaterials().toJavaList(JSONObject.class).stream().map(t -> iModuleService.objectMeta(t.getString("url"))).filter(Objects::nonNull).collect(Collectors.toList());
+            List<ObjectMeta> objectMetas = publicize.getMaterials().toJavaList(JSONObject.class).stream().map(t -> iModuleService.objectMeta(t.getString("url"), t.getInteger("second"))).filter(Objects::nonNull).collect(Collectors.toList());
             iEptMediaDeviceService.publicize(name, width, height, objectMetas, publicize.getType(), objects);
         } else {
             iEptMediaDeviceService.publicize(name, width, height, new ArrayList<>(), publicize.getType(), objects);

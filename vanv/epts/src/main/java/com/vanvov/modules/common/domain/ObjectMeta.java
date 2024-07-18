@@ -30,4 +30,8 @@ public final class ObjectMeta {
      * 文件格式
      */
     private String format;
+    /**
+     * 时长
+     */
+    private int second;
 }

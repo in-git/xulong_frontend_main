@@ -1,7 +1,10 @@
 package com.vanvov.modules.publicize.controller;
 
+import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.modules.common.annotation.GenParamValue;
+import com.vanvov.modules.common.annotation.SuccessHandle;
 import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.service.IEptPublicizeService;
 import com.vanvov.modules.publicize.vo.EptPublicizeVo;
@@ -10,13 +13,16 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import org.quartz.SchedulerException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * @author vanv
@@ -88,16 +94,37 @@ public class EptPublicizeController {
         return vo;
     }
 
+    @SuccessHandle
+    @PreAuthorize("hasAuthority('jobs:jobs:edit')")
+    @PutMapping("enable")
+    public Object enable(@RequestBody JSONObject object) throws SchedulerException {
+        Long id = object.getLong("id");
+        Long deptId = object.getLong("deptId");
+        String value = "0".equals(object.getString("status")) ? "0" : "1";
+        LambdaUpdateWrapper<EptPublicize> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(EptPublicize::getPublishStatus, value)
+                .eq(EptPublicize::getId, id)
+                .eq(EptPublicize::getDeptId, deptId);
+        if (!iEptPublicizeService.update(wrapper)) {
+            throw new CustomI18nException();
+        }
+        EptPublicize publicize = iEptPublicizeService.getById(id);
+        quartzJobs.change(publicize);
+        return publicize;
+    }
+
     /**
      * 删除广告投放
      */
     @ApiOperation("删除广告投放")
     @PreAuthorize("hasAuthority('publicize:publicize:remove')")
     @DeleteMapping("/{ids}")
-    public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
-        if (!iEptPublicizeService.removeByIds(Arrays.asList(ids))) {
+    public Object remove(HttpServletRequest request, @NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
+        List<Long> list = Arrays.asList(ids);
+        if (!iEptPublicizeService.removeByIds(list)) {
             throw new CustomI18nException();
         }
+        iEptPublicizeService.dropPublicize(request, list);
         return "SUCCESS";
     }
 }
