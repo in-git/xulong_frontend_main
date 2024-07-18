@@ -1,16 +1,24 @@
 // 首先引入axios和上一步封装的cookie方法
+import { LocalForageEnum } from "@/enum/localforage";
 import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
 import { getTimeZone } from "@/utils/utils";
 import { Message } from "@arco-design/web-vue";
 import axios, { AxiosInstance } from "axios";
-
 // eslint-disable-next-line import/prefer-default-export
 export class Interceptors {
   instance: AxiosInstance;
 
   constructor() {
+    const isDev = import.meta.env.MODE === "development";
+    let baseUrl = "";
+    if (isDev) {
+      baseUrl = localStorage.getItem(LocalForageEnum.BASE_URL) || import.meta.env.VITE_BASEURL;
+    } else {
+      baseUrl = import.meta.env.VITE_BASEURL;
+    }
+
     this.instance = axios.create({
-      baseURL: import.meta.env.VITE_BASEURL,
+      baseURL: baseUrl,
       timeout: 20000
     });
     this.init();
@@ -40,21 +48,21 @@ export class Interceptors {
       (response) => {
         const res = response.data;
         /* 没有权限 */
+
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);
           window.location.href = "/";
           return Promise.resolve(res);
         }
-        /* 处理参数错误 */
         if (res.code === 500) {
+          /* 处理参数错误 */
           Message.warning(res.msg);
           // setHttpWarning("请求错误", report);
           return res.msg;
         }
-
-        /* 成功返回 */
         if (res.code !== 200) {
+          /* 成功返回 */
           return res.msg;
         }
         if (!response.status.toString().startsWith("2") || res.code === -1) {

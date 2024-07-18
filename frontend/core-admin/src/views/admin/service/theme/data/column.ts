@@ -5,10 +5,7 @@ const columns: TableColumnData[] = [
     title: "主题名称",
     dataIndex: "themeName"
   },
-  {
-    title: "主题边框",
-    dataIndex: "themeBord"
-  },
+
   {
     title: "宽度",
     dataIndex: "width"

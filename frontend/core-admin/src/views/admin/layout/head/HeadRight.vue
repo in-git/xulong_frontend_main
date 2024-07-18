@@ -66,7 +66,7 @@
 <script setup lang="ts">
 import { logoff, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { getLangList, setLang } from "@/i18n";
+import { getLangList, langList, setLang } from "@/i18n";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
@@ -95,12 +95,6 @@ const data = [
 
 const visible = ref(false);
 
-/**
- * 注释:退出登录
- *
- * */
-const langList = ref([] as Array<any>);
-
 const host = import.meta.env.VITE_BASEURL;
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
@@ -115,10 +109,6 @@ const updateTranslationFile = async () => {
     Message.warning(res.data.msg);
   }
 };
-
-onMounted(async () => {
-  langList.value = await getLangList();
-});
 </script>
 
 <style lang="scss" scoped>

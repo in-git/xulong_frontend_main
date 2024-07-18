@@ -3,6 +3,7 @@ import { updateLang } from "./api/service/user";
 import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
 import { getToken } from "./store/modules/user/utils";
 
+export const langList = ref([] as Array<any>);
 const host = import.meta.env.VITE_BASEURL;
 /* 获取语言列表 */
 export async function getLangList() {

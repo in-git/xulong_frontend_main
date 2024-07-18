@@ -11,6 +11,7 @@ declare module 'vue' {
     Drag: typeof import('./components/drag/index.vue')['default']
     DynoItem: typeof import('./components/drag-vue/components/DynoItem.vue')['default']
     Header: typeof import('./components/drag/header.vue')['default']
+    Major: typeof import('./components/major/Major.vue')['default']
     Modal: typeof import('./components/modal/Modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

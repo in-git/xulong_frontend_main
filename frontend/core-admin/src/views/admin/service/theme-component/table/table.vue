@@ -40,6 +40,9 @@
       <template #imgSrc="{ record }">
         <img :src="`${record.imgSrc}?=${nanoid()}`" height="60" />
       </template>
+      <template #major="{ record }">
+        <Major :major="record.major"></Major>
+      </template>
     </a-table>
   </div>
 </template>

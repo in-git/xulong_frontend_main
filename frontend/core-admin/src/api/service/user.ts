@@ -6,8 +6,6 @@ export function login(username: string, password: string) {
   const data = {
     username,
     password
-    // code,
-    // uuid
   };
   return http.request({
     url: "/login",

@@ -1,6 +1,6 @@
 <template>
-  <a-config-provider :size="'small'" :locale="locales[comLang] || enUS">
-    <HomeVue v-if="getToken()"></HomeVue>
+  <a-config-provider :size="'small'" :locale="comLang || enUS">
+    <HomeVue v-if="store.$state.token"></HomeVue>
     <LoginVue v-else></LoginVue>
   </a-config-provider>
 </template>
@@ -9,17 +9,30 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed } from "vue";
+import { computed, watch } from "vue";
+import { useMagicKeys } from "@vueuse/core";
 import { getToken } from "./store/modules/user/utils";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import LoginVue from "./views/login/LoginVue.vue";
+import { systemStore } from "./store/modules/system/system";
+import { userStore } from "./store/modules/user/user";
 
+const keys = useMagicKeys();
+const shiftCtrlF10 = keys["Shift+Ctrl+F10"];
+const store = userStore();
 const comLang = computed(() => {
-  return import.meta.env.VITE_LANG || "en";
+  const locales: any = {
+    zh: zhCN,
+    en: enUS,
+    lg_4: th
+  };
+  return locales[import.meta.env.VITE_LANG] || "en";
 });
-const locales: any = {
-  zh: zhCN,
-  en: enUS,
-  lg_4: th
-};
+/* 清空本地配置 */
+watch(shiftCtrlF10, (v) => {
+  if (v) {
+    localStorage.clear();
+    window.location.reload();
+  }
+});
 </script>

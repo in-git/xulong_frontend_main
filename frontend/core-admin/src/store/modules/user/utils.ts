@@ -41,5 +41,5 @@ export const setToken = (token: string) => {
  *
  * */
 export const getToken = () => {
-  return storeToRefs(userStore()).token.value;
+  return userStore().$state.token;
 };

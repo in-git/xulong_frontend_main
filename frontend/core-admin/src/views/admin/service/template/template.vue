@@ -93,8 +93,7 @@
         </template>
 
         <template #major="{ record }">
-          <a-tag v-if="`${record.major}` === E_MAJOR.MAIN">{{ t["主"] }}</a-tag>
-          <a-tag v-else>{{ t["副"] }}</a-tag>
+          <Major :major="record.major"></Major>
         </template>
 
         <template #share="{ record }">

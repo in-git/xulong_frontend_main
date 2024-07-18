@@ -17,7 +17,8 @@ export const systemStore = defineStore("system", {
         message: undefined as any,
         local: "",
         version: ""
-      }
+      },
+      baseUrl: ""
     };
   },
   persist: true
