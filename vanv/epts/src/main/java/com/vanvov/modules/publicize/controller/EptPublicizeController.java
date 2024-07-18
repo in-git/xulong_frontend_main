@@ -1,10 +1,15 @@
 package com.vanvov.modules.publicize.controller;
 
 import com.alibaba.fastjson2.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
+import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.service.IEptPublicizeService;
 import com.vanvov.modules.publicize.vo.EptPublicizeVo;
@@ -21,8 +26,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * @author vanv
@@ -36,8 +40,10 @@ import java.util.List;
 @RestController
 @RequestMapping("/publicize/publicize")
 public class EptPublicizeController {
+    private final TokenService tokenService;
     private final QuartzJobs quartzJobs;
     private final IEptPublicizeService iEptPublicizeService;
+    private final IEptMediaDeviceService iEptMediaDeviceService;
 
     /**
      * 查询广告投放
@@ -121,12 +127,30 @@ public class EptPublicizeController {
     @PreAuthorize("hasAuthority('publicize:publicize:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
-        List<Long> list = Arrays.asList(ids);
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        Long deptId = loginUser.getUser().getDeptId();
 
-        if (!iEptPublicizeService.removeByIds(list)) {
+        LambdaQueryWrapper<EptPublicize> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ids.length == 1, EptPublicize::getId, ids[0])
+                .in(ids.length > 1, EptPublicize::getId, Arrays.asList(ids))
+                .eq(EptPublicize::getDeptId, deptId);
+
+        List<EptPublicize> publicizes = iEptPublicizeService.list(wrapper);
+        if (publicizes == null || publicizes.isEmpty()) return "SUCCESS";
+
+        if (!iEptPublicizeService.removeByIds(publicizes)) {
             throw new CustomI18nException();
         }
-        iEptPublicizeService.dropPublicize(list);
+
+        publicizes.forEach(t -> {
+            String size = t.getPublicizeSize();
+            String[] strings = size.split("\\*");
+            int width = Integer.parseInt(strings[0]);
+            int height = Integer.parseInt(strings[1]);
+            // 设备列表
+            Set<String> objects = new HashSet<>(t.getObjects().toJavaList(String.class));
+            iEptMediaDeviceService.publicize(t.getName(), width, height, new ArrayList<>(), t.getType(), objects);
+        });
         return "SUCCESS";
     }
 }

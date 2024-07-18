@@ -47,6 +47,7 @@ public class InvokeQuartzJob extends AbstractQuartzJob {
         if (o instanceof EptJobs) {
             String[] strings = context.getJobDetail().getKey().getName().split("_");
             ((QuartzJobs) SpringUtils.getBean("quartzJobs")).execute(((EptJobs) o).getId(), strings[strings.length - 1]);
+            return;
         }
         // 广告推送
         if (o instanceof EptPublicize) {

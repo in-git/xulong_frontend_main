@@ -1068,8 +1068,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 int size1 = resp.get(resp.size() - 1).getInteger("order") + 1;
                 List<JSONObject> publicize = new ArrayList<>();
                 int size = 1;
-                List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {
-                });
+                List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {});
                 for (JSONObject object : metaList) {
                     object.put("order", size++);
                     publicize.add(object);
