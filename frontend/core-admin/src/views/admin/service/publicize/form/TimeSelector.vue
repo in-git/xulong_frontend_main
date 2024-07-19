@@ -21,11 +21,12 @@
 
 <script setup lang="ts">
 import WeekPicker from "@/components/WeekPicker.vue";
-import { onMounted, ref, watch } from "vue";
+import { ref, watch } from "vue";
+import { ScheduleTypeEnum } from "@/enum/system.enum";
 import { planOptions } from "../../scheduled";
 
 interface PublishTime {
-  type: string;
+  type: any;
   start: string;
   end: string;
   work: string[];
@@ -47,12 +48,14 @@ const setDate = () => {
   let start = "";
   let end = "";
   if (!time.value) return;
-  if (data.value.type === "1") {
+  /* 每天都执行|自定义日期 */
+  if ([ScheduleTypeEnum.DAILY, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
     const [startTime, endTime] = time.value;
     start = startTime;
     end = endTime;
   }
-  if (data.value.type === "0") {
+  /* 执行一次 */
+  if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
     const [startTime, endTime] = time.value;
 
     const [startDate, sTime] = startTime.split(" ");
@@ -77,15 +80,16 @@ const clear = () => {
 watch(
   props,
   () => {
-    if (props.value.type === "0") {
-      if (props.value.start || props.value.end) {
+    /* 回显日期 */
+    if ([ScheduleTypeEnum.DAILY, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
+      if (props.value.start && props.value.end) {
         time.value = [
           `${props.value.start} ${props.value.work[0]}`,
           `${props.value.end} ${props.value.work[1]}`
         ];
       }
     }
-    if (props.value.type === "1") {
+    if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     }
     data.value = props.value;
