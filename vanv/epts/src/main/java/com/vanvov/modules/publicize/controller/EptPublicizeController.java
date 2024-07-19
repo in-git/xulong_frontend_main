@@ -127,30 +127,36 @@ public class EptPublicizeController {
     @PreAuthorize("hasAuthority('publicize:publicize:remove')")
     @DeleteMapping("/{ids}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] ids) {
-        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
-        Long deptId = loginUser.getUser().getDeptId();
+        try {
 
-        LambdaQueryWrapper<EptPublicize> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(ids.length == 1, EptPublicize::getId, ids[0])
-                .in(ids.length > 1, EptPublicize::getId, Arrays.asList(ids))
-                .eq(EptPublicize::getDeptId, deptId);
+            LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+            Long deptId = loginUser.getUser().getDeptId();
 
-        List<EptPublicize> publicizes = iEptPublicizeService.list(wrapper);
-        if (publicizes == null || publicizes.isEmpty()) return "SUCCESS";
+            LambdaQueryWrapper<EptPublicize> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(ids.length == 1, EptPublicize::getId, ids[0])
+                    .in(ids.length > 1, EptPublicize::getId, Arrays.asList(ids))
+                    .eq(EptPublicize::getDeptId, deptId);
 
-        if (!iEptPublicizeService.removeByIds(publicizes)) {
-            throw new CustomI18nException();
+            List<EptPublicize> publicizes = iEptPublicizeService.list(wrapper);
+            if (publicizes == null || publicizes.isEmpty()) return "SUCCESS";
+
+            if (!iEptPublicizeService.removeByIds(publicizes)) {
+                throw new CustomI18nException();
+            }
+
+            publicizes.forEach(t -> {
+                String size = t.getPublicizeSize();
+                String[] strings = size.split("\\*");
+                int width = Integer.parseInt(strings[0]);
+                int height = Integer.parseInt(strings[1]);
+                // 设备列表
+                Set<String> objects = new HashSet<>(t.getObjects().toJavaList(String.class));
+                iEptMediaDeviceService.publicize(t.getName(), width, height, new ArrayList<>(), t.getType(), objects);
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-
-        publicizes.forEach(t -> {
-            String size = t.getPublicizeSize();
-            String[] strings = size.split("\\*");
-            int width = Integer.parseInt(strings[0]);
-            int height = Integer.parseInt(strings[1]);
-            // 设备列表
-            Set<String> objects = new HashSet<>(t.getObjects().toJavaList(String.class));
-            iEptMediaDeviceService.publicize(t.getName(), width, height, new ArrayList<>(), t.getType(), objects);
-        });
         return "SUCCESS";
     }
 }

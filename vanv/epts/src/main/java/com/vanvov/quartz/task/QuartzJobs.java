@@ -89,13 +89,13 @@ public class QuartzJobs {
         List<JSONObject> jsonObjects = publicize.getPublishTime().toJavaList(JSONObject.class);
 
         for (int index = 0; index < jsonObjects.size(); index++) {
-            String name = publicize.getName() + "_" + index + "_" + i;
+            String prefix = publicize.getName() + "_" + index + "_";
+            String name = prefix + i;
 
             JSONObject object = jsonObjects.get(index);
             // 计划类型(0单次 1每天 2自定义日期 3星期)
             String type = object.getString("type");
 
-            //String type = "0";
             String start = object.getString("start");
             String end = object.getString("end");
 
@@ -103,10 +103,8 @@ public class QuartzJobs {
             LocalTime time;
             if ("0".equals(i)) {
                 time = LocalTime.parse(Optional.of(start).orElse("08:00:00"));
-                //time = LocalTime.now(zoneId).plusSeconds(30);
             } else {
                 time = LocalTime.parse(Optional.of(end).orElse("22:00:00"));
-                //time = LocalTime.now(zoneId).plusMinutes(5);
             }
             // 日期、周
             String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
@@ -143,7 +141,7 @@ public class QuartzJobs {
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    // scheduler.pauseJob(JobKey.jobKey(name, group));
+                    scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
                 continue;
             }
@@ -152,9 +150,9 @@ public class QuartzJobs {
             // 还原任务
             if ("1".equals(i)) {
                 // 任务不存在或已过期，终止任务
-                if (!scheduler.checkExists(JobKey.jobKey(name + "_0", group))) {
+                if (!scheduler.checkExists(JobKey.jobKey(prefix + "_0", group))) {
                     logger.info("广告投放任务不存在，中止任务. {} {}", name, group);
-                    return;
+                    continue;
                 }
             }
 
@@ -177,9 +175,9 @@ public class QuartzJobs {
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    // scheduler.pauseJob(JobKey.jobKey(name, group));
+                    scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
-                return;
+                continue;
             }
             // 时区转换
             time = DateTimeUtils.serverTime(LocalDateTime.of(LocalDate.now(), time), zoneId).toLocalTime();
@@ -199,13 +197,13 @@ public class QuartzJobs {
                 Date date = CronUtils.getNextExecution(corn);
                 if (date == null) {
                     logger.warn("已过期的表达式 {} {}", zoneId, corn);
-                    return;
+                    continue;
                 }
                 CronTrigger trigger = builder.withSchedule(CronScheduleBuilder.cronSchedule(corn)).build();
                 scheduler.scheduleJob(details, trigger);
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
-                    // scheduler.pauseJob(JobKey.jobKey(name, group));
+                    scheduler.pauseJob(JobKey.jobKey(name, group));
                 }
             } else {
                 logger.warn("无效的表达式 {}", corn);
