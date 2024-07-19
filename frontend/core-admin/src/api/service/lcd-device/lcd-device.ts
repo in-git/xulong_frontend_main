@@ -123,10 +123,13 @@ export const labelGroup = (data: LabelGroup) => {
   });
 };
 
-export const fetchLabelOptions = () => {
+export const fetchLabelOptions = (loadAll: boolean) => {
   return http.request({
     url: `media/device/label/options`,
-    method: "get"
+    method: "get",
+    params: {
+      loadAll
+    }
   });
 };
 

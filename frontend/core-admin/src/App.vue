@@ -9,14 +9,16 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed, watch } from "vue";
+import { computed, watch, onMounted } from "vue";
 import { useMagicKeys } from "@vueuse/core";
-import { getToken } from "./store/modules/user/utils";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import LoginVue from "./views/login/LoginVue.vue";
-import { systemStore } from "./store/modules/system/system";
 import { userStore } from "./store/modules/user/user";
+import { getLangList, langList } from "./i18n";
 
+onMounted(async () => {
+  langList.value = await getLangList();
+});
 const keys = useMagicKeys();
 const shiftCtrlF10 = keys["Shift+Ctrl+F10"];
 const store = userStore();

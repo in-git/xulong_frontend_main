@@ -4,7 +4,7 @@
       v-model:selected-keys="form.objects"
       :data="table.data"
       :loading="table.loading"
-      :columns="columns"
+      :columns="formatColumns(columns)"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: form.objects,
@@ -17,7 +17,11 @@
       }"
       @page-change="pageChange"
       @change="onChange"
-    ></a-table>
+    >
+      <template #goodsName="{ record }">
+        <ProductTag :data="record.goodsName.split(',')"></ProductTag>
+      </template>
+    </a-table>
   </div>
 </template>
 
@@ -26,6 +30,7 @@ import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { onMounted, ref } from "vue";
+import { formatColumns } from "@/utils/form";
 import { form } from "../data/form";
 
 const table = ref<TableConfig<LibrarySize>>({

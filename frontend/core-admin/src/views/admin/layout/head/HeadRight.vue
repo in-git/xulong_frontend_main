@@ -66,11 +66,11 @@
 <script setup lang="ts">
 import { logoff, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { getLangList, langList, setLang } from "@/i18n";
+import { langList, setLang } from "@/i18n";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
 import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
 import FontVue from "./font/Font.vue";

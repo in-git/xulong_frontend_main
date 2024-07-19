@@ -12,8 +12,6 @@
         {{ item.label }}
       </a-list-item>
     </a-list>
-
-    <a-empty v-if="options?.length === 0" />
   </div>
 </template>
 
@@ -26,7 +24,7 @@ import { form } from "../data/form";
 const options = ref<SelectOptionData[]>();
 
 onMounted(async () => {
-  const data = await fetchLabelOptions();
+  const data = await fetchLabelOptions(true);
   options.value = data.data;
 });
 

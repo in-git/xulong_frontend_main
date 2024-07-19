@@ -53,16 +53,21 @@ const setDate = () => {
     const [startTime, endTime] = time.value;
     start = startTime;
     end = endTime;
-  }
-  /* 执行一次 */
-  if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
+  } else if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
+    /* 执行一次 */
     const [startTime, endTime] = time.value;
-
     const [startDate, sTime] = startTime.split(" ");
     const [endDate, eTime] = endTime.split(" ");
     start = sTime;
     end = eTime;
     data.value.work = [startDate, endDate];
+  }
+  /* 每周执行 */
+  if (data.value.type === ScheduleTypeEnum.WEEKLY) {
+    const [startTime, endTime] = time.value;
+    start = startTime;
+    end = endTime;
+    data.value.work = [startTime, endTime];
   }
 
   data.value.start = start;

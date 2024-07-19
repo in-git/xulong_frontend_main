@@ -13,6 +13,7 @@ declare module 'vue' {
     Header: typeof import('./components/drag/header.vue')['default']
     Major: typeof import('./components/major/Major.vue')['default']
     Modal: typeof import('./components/modal/Modal.vue')['default']
+    ProductTag: typeof import('./components/product-tag/ProductTag.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     WeekPicker: typeof import('./components/WeekPicker.vue')['default']

@@ -114,8 +114,9 @@ export const getResolution = async () => {
     };
   });
 };
+
 export const getLabelOptions = async () => {
-  const data = await fetchLabelOptions();
+  const data = await fetchLabelOptions(false);
   const group: any[] = [];
   data.data.forEach((e: any) => {
     e.label.split(",").forEach((v: string) => {
@@ -125,5 +126,20 @@ export const getLabelOptions = async () => {
       });
     });
   });
-  labelOptions.value = group;
+
+  /*  */
+  labelOptions.value = [
+    {
+      label: "0",
+      value: "0"
+    },
+    {
+      label: "1",
+      value: "2"
+    },
+    {
+      label: "4",
+      value: "4"
+    }
+  ];
 };
