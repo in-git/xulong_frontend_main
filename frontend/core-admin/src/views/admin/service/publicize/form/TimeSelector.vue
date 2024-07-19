@@ -49,18 +49,20 @@ const setDate = () => {
   let end = "";
   if (!time.value) return;
   /* 每天都执行|自定义日期 */
-  if ([ScheduleTypeEnum.DAILY, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
-    const [startTime, endTime] = time.value;
-    start = startTime;
-    end = endTime;
-  } else if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
+  if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
     /* 执行一次 */
     const [startTime, endTime] = time.value;
     const [startDate, sTime] = startTime.split(" ");
     const [endDate, eTime] = endTime.split(" ");
     start = sTime;
     end = eTime;
+    console.log("单次", start, end, startDate, endDate);
+
     data.value.work = [startDate, endDate];
+  } else if (data.value.type === ScheduleTypeEnum.DAILY) {
+    const [startTime, endTime] = time.value;
+    start = startTime;
+    end = endTime;
   }
   /* 每周执行 */
   if (data.value.type === ScheduleTypeEnum.WEEKLY) {
@@ -86,7 +88,7 @@ watch(
   props,
   () => {
     /* 回显日期 */
-    if ([ScheduleTypeEnum.DAILY, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
+    if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
       if (props.value.start && props.value.end) {
         time.value = [
           `${props.value.start} ${props.value.work[0]}`,
@@ -94,7 +96,7 @@ watch(
         ];
       }
     }
-    if (data.value.type === ScheduleTypeEnum.ONE_TIME) {
+    if (data.value.type === ScheduleTypeEnum.DAILY) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     }
     data.value = props.value;
