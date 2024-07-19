@@ -34,6 +34,7 @@
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
+          {{ form.category }}
         </a-form-item>
         <!--  -->
 
@@ -75,7 +76,6 @@ import { categoryList } from "../data/table";
 
 const staticForm = ref();
 
-const category = ref();
 const props = defineProps<{
   getList: any;
 }>();
@@ -84,15 +84,6 @@ const t = translate("商品信息");
 
 const bus = useEventBus("submit");
 
-const getCategory = async () => {
-  const data = await queryCategory();
-  category.value = data.data.map((item: GoodsCategory) => {
-    return {
-      label: item.categoryName,
-      value: item.categoryName
-    };
-  });
-};
 const validate = async () => {
   try {
     const result = await staticForm.value.validate();
@@ -122,10 +113,6 @@ const validate = async () => {
 bus.on(() => {
   validate();
 });
-
-watch(categoryList, () => {
-  getCategory();
-});
 </script>
 
 <style lang="scss" scoped>
@@ -138,4 +125,3 @@ input {
   column-gap: 12px;
 }
 </style>
-../data/form

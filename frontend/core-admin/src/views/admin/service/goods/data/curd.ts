@@ -80,7 +80,7 @@ export const getCateGoryList = async () => {
   categoryList.value = data.data.map((e: any) => {
     return {
       label: e.categoryName,
-      value: e.categoryId
+      value: e.categoryName
     };
   });
 };
