@@ -359,9 +359,9 @@ public class EptMediaDeviceController {
      */
     @SuccessHandle
     @GetMapping("label/options")
-    public Object options(HttpServletRequest request) {
+    public Object options(HttpServletRequest request, @RequestParam(name = "loadAll", required = false) Boolean load) {
         LoginUser loginUser = tokenService.getLoginUser(request);
-        return iEptMediaDeviceService.options(loginUser.getUser().getDeptId());
+        return iEptMediaDeviceService.options(loginUser.getUser().getDeptId(), load != null && load);
     }
 
     /**
