@@ -51,6 +51,7 @@ import java.util.stream.Collectors;
 @Component("quartzJobs")
 public class QuartzJobs {
     private static final Logger logger = LoggerFactory.getLogger("quartz-jobs");
+    private final Pattern CHECK_TIME = Pattern.compile("[0-2][0-3]:[0-5][0-9]");
     private final EptJobsMapper jobsMapper;
     private final EptPublicizeMapper publicizeMapper;
     private final Scheduler scheduler;
@@ -102,9 +103,9 @@ public class QuartzJobs {
             //发布&还原
             LocalTime time;
             if ("0".equals(i)) {
-                time = LocalTime.parse(Optional.of(start).orElse("08:00:00"));
+                time = LocalTime.parse(CHECK_TIME.matcher(start).matches() ? start : "08:00:00");
             } else {
-                time = LocalTime.parse(Optional.of(end).orElse("22:00:00"));
+                time = LocalTime.parse(CHECK_TIME.matcher(end).matches() ? end : "22:00:00");
             }
             // 日期、周
             String[] strings = Optional.of(object.getString("work")).filter(JSON::isValid).map(t1 -> JSON.parseObject(t1, new TypeReference<String[]>() {
@@ -139,6 +140,7 @@ public class QuartzJobs {
                 // 触发器
                 SimpleTrigger trigger = builder.startAt(DateTimeUtils.dateTimeToDate(dateTime)).withSchedule(SimpleScheduleBuilder.simpleSchedule()).build();
                 scheduler.scheduleJob(details, trigger);
+
                 // 暂停任务
                 if (publicize.getPublishStatus().equals("1")) {
                     scheduler.pauseJob(JobKey.jobKey(name, group));
@@ -150,7 +152,7 @@ public class QuartzJobs {
             // 还原任务
             if ("1".equals(i)) {
                 // 任务不存在或已过期，终止任务
-                if (!scheduler.checkExists(JobKey.jobKey(prefix + "_0", group))) {
+                if (!scheduler.checkExists(JobKey.jobKey(prefix + "0", group))) {
                     logger.info("广告投放任务不存在，中止任务. {} {}", name, group);
                     continue;
                 }

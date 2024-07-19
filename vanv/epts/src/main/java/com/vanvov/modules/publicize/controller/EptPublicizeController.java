@@ -154,7 +154,6 @@ public class EptPublicizeController {
                 iEptMediaDeviceService.publicize(t.getName(), width, height, new ArrayList<>(), t.getType(), objects);
             });
         } catch (Exception e) {
-            e.printStackTrace();
             throw new RuntimeException(e);
         }
         return "SUCCESS";
