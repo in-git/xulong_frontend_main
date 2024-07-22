@@ -47,6 +47,8 @@ import com.vanvov.modules.device.vo.EptBoundThemeVo;
 import com.vanvov.modules.device.vo.EptMediaDeviceVo;
 import com.vanvov.modules.firmware.domain.EptFirmware;
 import com.vanvov.modules.firmware.service.IEptFirmwareService;
+import com.vanvov.modules.goods.category.domain.EptGoodsCategory;
+import com.vanvov.modules.goods.category.mapper.EptGoodsCategoryMapper;
 import com.vanvov.modules.goods.goods.domain.EptGoods;
 import com.vanvov.modules.goods.goods.mapper.EptGoodsMapper;
 import com.vanvov.modules.goods.goods.service.IEptGoodsService;
@@ -138,6 +140,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     private final EptThemeComponentMapper componentMapper;
 
     private final EptGoodsMapper goodsMapper;
+
+    private final EptGoodsCategoryMapper categoryMapper;
 
     /**
      * @param vo 查询参数
@@ -331,7 +335,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     @Override
     public void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects) {
         if (!"3".equals(type) && objects.isEmpty()) {
-            log.warn("{} Not found device. {} => {}", name, type, objects);
+            log.error("{} Not found device. {} => {}", name, type, objects);
             return;
         }
 
@@ -352,7 +356,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
         List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
         if (devices == null || devices.isEmpty()) {
-            log.warn("Not ref device. {} => {}", type, objects);
+            log.error("Not ref device. {} => {}", type, objects);
             return;
         }
 
@@ -404,12 +408,16 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             resp.add(layer);
         }
 
+        boolean empty = resp.isEmpty();
         String string = resp.toJSONString();
-        List<EptMediaDevice> deviceList = devices.stream().peek(t -> {
-            int nLast = t.getNLast() + 1;
-            t.setNLast(nLast < 0x80 ? nLast : 0x01);
-            t.setPublish(string);
-        }).collect(Collectors.toList());
+        List<EptMediaDevice> deviceList = devices.stream()
+                .filter(t -> (empty ? "1" : "0").equals(t.getIdle()))
+                .peek(t -> {
+                    int nLast = t.getNLast() + 1;
+                    t.setNLast(nLast < 0x80 ? nLast : 0x01);
+                    t.setPublish(string);
+                    t.setIdle(empty ? "0" : "1");
+                }).collect(Collectors.toList());
 
         // 更新到广告
         if (updateBatchById(deviceList)) {
@@ -1065,17 +1073,15 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
                 if (objects.stream().anyMatch(t -> "VIDEO".equalsIgnoreCase(t.getString("format")))) {
                     resp = resp.stream().filter(t -> !"VIDEO".equalsIgnoreCase(t.getString("format"))).collect(Collectors.toList());
                 }
-                int size1 = resp.get(resp.size() - 1).getInteger("order") + 1;
+
                 List<JSONObject> publicize = new ArrayList<>();
                 int size = 1;
-                List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {});
+                List<JSONObject> metaList = JSON.parseObject(publish, new TypeReference<>() {
+                });
+
                 for (JSONObject object : metaList) {
                     object.put("order", size++);
                     publicize.add(object);
-
-                    JSONObject object1 = object.toJavaObject(JSONObject.class);
-                    object1.put("order", size1++);
-                    resp.add(object1);
                 }
                 data.put("Layers", resp);
                 data.put("Publicizes", publicize);
@@ -1291,17 +1297,30 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public List<Map<String, String>> options(Long deptId) {
+    public List<Map<String, String>> options(Long deptId, boolean category) {
         LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
         wrapper.select(EptMediaDevice::getLabel).isNotNull(EptMediaDevice::getLabel).eq(EptMediaDevice::getDeptId, deptId);
         List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
 
         if (devices.isEmpty()) return new ArrayList<>();
 
-        return devices.stream().map(EptMediaDevice::getLabel).filter(StrUtils::isNotBlank).distinct().map(string -> {
+        Set<String> strings = devices.stream().map(EptMediaDevice::getLabel).flatMap(t -> Arrays.stream(t.split(","))).collect(Collectors.toSet());
+        if (category) {
+            LambdaQueryWrapper<EptGoodsCategory> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.select(EptGoodsCategory::getCategoryName)
+                    .isNotNull(EptGoodsCategory::getCategoryName)
+                    .eq(EptGoodsCategory::getDeptId, deptId)
+                    .or().eq(EptGoodsCategory::getDeptId, 0);
+
+            List<EptGoodsCategory> categoryList = categoryMapper.selectList(queryWrapper);
+            if (categoryList != null && !categoryList.isEmpty()) {
+                strings.addAll(categoryList.stream().map(EptGoodsCategory::getCategoryName).collect(Collectors.toSet()));
+            }
+        }
+        return strings.stream().filter(t -> !t.isEmpty()).map(t -> {
             Map<String, String> option = new HashMap<>();
-            option.put("label", string);
-            option.put("value", string);
+            option.put("label", t);
+            option.put("value", t);
             return option;
         }).collect(Collectors.toList());
     }

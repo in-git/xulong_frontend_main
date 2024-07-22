@@ -432,6 +432,9 @@ public class ModuleServiceImpl implements IModuleService {
             }
         }
 
+        // 无关联模板
+        if (rMap.isEmpty()) return func.apply(jo);
+
         final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
         // 库存模版
         if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {

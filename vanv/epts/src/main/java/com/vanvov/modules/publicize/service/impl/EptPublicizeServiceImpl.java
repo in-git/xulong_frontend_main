@@ -3,9 +3,7 @@ package com.vanvov.modules.publicize.service.impl;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.GenParamValue;
-import com.vanvov.modules.device.service.IEptMediaDeviceService;
 import com.vanvov.modules.publicize.domain.EptPublicize;
 import com.vanvov.modules.publicize.mapper.EptPublicizeMapper;
 import com.vanvov.modules.publicize.service.IEptPublicizeService;
@@ -26,9 +24,6 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @Service
 public class EptPublicizeServiceImpl extends ServiceImpl<EptPublicizeMapper, EptPublicize> implements IEptPublicizeService {
-    private final TokenService tokenService;
-    private final IEptMediaDeviceService iEptMediaDeviceService;
-
     /**
      * 广告投放 分页查询接口
      *

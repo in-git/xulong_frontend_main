@@ -61,6 +61,7 @@ CREATE TABLE `ept_media_device` (
     `template_id` bigint(20) DEFAULT NULL COMMENT '模板Id',
     `resp` json DEFAULT NULL COMMENT '响应报文',
     `publish` json DEFAULT NULL COMMENT '广告',
+    `idle` char(1) DEFAULT '0' COMMENT '空闲(0是 1否)',
     `resolution_id` bigint(20) NOT NULL COMMENT '尺寸',
     `dept_id` bigint(20) DEFAULT NULL COMMENT '门店ID',
     `n_last` bigint(20) DEFAULT 0 NULL COMMENT '数据版本',

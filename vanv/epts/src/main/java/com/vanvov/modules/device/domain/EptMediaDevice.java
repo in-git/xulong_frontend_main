@@ -94,6 +94,11 @@ public class EptMediaDevice implements Serializable {
     private String publish;
 
     /**
+     * 空闲
+     */
+    private String idle;
+
+    /**
      * 尺寸
      */
     private Long resolutionId;

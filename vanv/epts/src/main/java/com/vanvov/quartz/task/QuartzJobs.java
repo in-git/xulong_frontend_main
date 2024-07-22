@@ -51,7 +51,7 @@ import java.util.stream.Collectors;
 @Component("quartzJobs")
 public class QuartzJobs {
     private static final Logger logger = LoggerFactory.getLogger("quartz-jobs");
-    private final Pattern CHECK_TIME = Pattern.compile("[0-2][0-3]:[0-5][0-9]");
+    private final Pattern CHECK_TIME = Pattern.compile("(([0-1][0-9])|(2[0-3]))(:[0-5][0-9]){2}");
     private final EptJobsMapper jobsMapper;
     private final EptPublicizeMapper publicizeMapper;
     private final Scheduler scheduler;
@@ -90,7 +90,7 @@ public class QuartzJobs {
         List<JSONObject> jsonObjects = publicize.getPublishTime().toJavaList(JSONObject.class);
 
         for (int index = 0; index < jsonObjects.size(); index++) {
-            String prefix = publicize.getName() + "_" + index + "_";
+            String prefix = "[" + publicize.getName() + "|" + publicize.getDeptId() + "|" + index + "]_";
             String name = prefix + i;
 
             JSONObject object = jsonObjects.get(index);
@@ -194,7 +194,7 @@ public class QuartzJobs {
             } else {
                 corn = corn + "* * ?";
             }
-            logger.info("星期/每天:{} {} {} 表达式:{} 状态:{}", name, zoneId, strings, corn, "0".equals(publicize.getPublishStatus()) ? "正常" : "暂停");
+            logger.info("星期/每天:{} {} {} 表达式:{} 状态:{}", name, zoneId, strings, corn, "0".equals(publicize.getPublishStatus()) ? "投放中" : "未投放");
             if (CronUtils.isValid(corn)) {
                 Date date = CronUtils.getNextExecution(corn);
                 if (date == null) {
@@ -224,8 +224,8 @@ public class QuartzJobs {
         }
         // 时区
         ZoneId zoneId = Optional.ofNullable(jobs.getTimeZone()).filter(t -> ZoneId.getAvailableZoneIds().contains(t)).map(ZoneId::of).orElse(ZoneId.systemDefault());
+        String name = "[" + jobs.getName() + "|" + jobs.getDeptId() + "]_" + i;
 
-        String name = jobs.getName() + "_" + i;
         String group = "TIMER_" + jobs.getDeptId();
         // 变价&还原
         LocalTime time;
@@ -551,8 +551,10 @@ public class QuartzJobs {
         if ("0".equals(type)) {
             List<ObjectMeta> objectMetas = publicize.getMaterials().toJavaList(JSONObject.class).stream().map(t -> iModuleService.objectMeta(t.getString("url"), t.getInteger("second"))).filter(Objects::nonNull).collect(Collectors.toList());
             iEptMediaDeviceService.publicize(name, width, height, objectMetas, publicize.getType(), objects);
+            logger.info("广告推送 {}", publicize.getName());
         } else {
             iEptMediaDeviceService.publicize(name, width, height, new ArrayList<>(), publicize.getType(), objects);
+            logger.info("广告结束 {}", publicize.getName());
         }
     }
 }

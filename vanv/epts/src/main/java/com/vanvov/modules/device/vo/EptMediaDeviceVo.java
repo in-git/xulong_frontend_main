@@ -134,6 +134,12 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     private String publish;
 
     /**
+     * 空闲
+     */
+    @ExcelIgnore
+    private String idle;
+
+    /**
      * 尺寸
      */
     @FieldExecuteAttr(required = "尺寸不能为空")
