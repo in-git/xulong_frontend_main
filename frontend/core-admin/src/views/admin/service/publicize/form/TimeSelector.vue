@@ -66,14 +66,6 @@ const setDate = () => {
   emit("update:value", data.value);
 };
 
-const clear = () => {
-  data.value.start = "";
-  data.value.end = "";
-  data.value.work = [];
-  time.value = undefined;
-  emit("update:value", data.value);
-};
-
 watch(
   props,
   () => {
@@ -90,6 +82,7 @@ watch(
     } else if (props.type === ScheduleTypeEnum.WEEKLY) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     }
+    data.value = props.value;
   },
   { deep: true, immediate: true }
 );

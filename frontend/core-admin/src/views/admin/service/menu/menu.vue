@@ -143,7 +143,6 @@ import { formData, resetForm, showForm } from "./form";
  * */
 const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("菜单管理");
-const td = translate("菜单");
 const treeData = ref();
 const expandedKeys = ref([]);
 
