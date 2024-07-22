@@ -55,7 +55,11 @@
         </div>
       </template>
       <template #label="{ record }">
-        <a-select v-model="record.label" multiple :options="labelOptions"> </a-select>
+        <a-select v-model="record.label" multiple :options="labelOptions" @change="selectGroup">
+          <template #footer>
+            <a-button type="primary">确定</a-button>
+          </template>
+        </a-select>
       </template>
     </a-table>
     <Group />
@@ -86,6 +90,10 @@ const pageChange = (page: number) => {
 const pageSizeChange = (pageSize: number) => {
   query.value.pageNum = pageSize;
   list();
+};
+
+const selectGroup = () => {
+  console.log("复制");
 };
 </script>
 
