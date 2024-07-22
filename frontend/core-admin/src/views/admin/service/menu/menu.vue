@@ -176,7 +176,7 @@ const getList = async () => {
   const parentMenu = [
     {
       menuId: "0",
-      menuName: "主页",
+      menuName: td.value["首页"],
       children: treeData.value
     }
   ];
