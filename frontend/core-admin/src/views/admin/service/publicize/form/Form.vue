@@ -80,11 +80,17 @@
       </a-card>
 
       <a-card v-else-if="step === 3" title="时间" :body-style="bodyStyle">
+        <template #title>
+          <div>
+            <a-radio-group v-model="form.type" :options="planOptions"></a-radio-group>
+          </div>
+        </template>
         <div class="flex gr-8 flex-col">
           <TimeSelector
             v-for="(item, key) in form.publishTime"
             :key="key"
             :value="item"
+            :type="form.type"
             @del="delTime(item.id)"
           ></TimeSelector>
         </div>
@@ -113,6 +119,7 @@ import Group from "./Group.vue";
 import MaterialSelector from "./MaterialSelector.vue";
 import TimeSelector from "./TimeSelector.vue";
 import NextStep from "./NextStep.vue";
+import { planOptions } from "../../scheduled";
 
 const step = ref(1);
 const visible = ref();
@@ -145,7 +152,6 @@ const submit = async () => {
 
 const addTime = () => {
   form.value.publishTime.push({
-    type: "0",
     start: "",
     end: "",
     work: [],
@@ -163,11 +169,11 @@ const addMaterial = () => {
 };
 
 const delMaterial = (id: string) => {
-  form.value.materials = form.value.materials.filter((e) => e.id !== id);
+  form.value.materials = form.value.materials.filter((e: any) => e.id !== id);
 };
 
 const delTime = (id: string) => {
-  form.value.publishTime = form.value.publishTime.filter((e) => e.id !== id);
+  form.value.publishTime = form.value.publishTime.filter((e: any) => e.id !== id);
 };
 </script>
 

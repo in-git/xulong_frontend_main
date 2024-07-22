@@ -84,13 +84,7 @@ export class Interceptors {
             deleteUserInfo();
             window.location.href = "/";
           }
-        } else {
-          // let report = {
-          //   消息: error.message,
-          // };
-          // setHttpWarning("请求超时", report);
         }
-
         Message.warning(`error:${error}`);
         const err = { errCode: -110, errMsg: error.message || "Error" };
         // eslint-disable-next-line consistent-return

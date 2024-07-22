@@ -10,7 +10,7 @@ const columns: TableColumnData[] = [
     dataIndex: "publicizeSize"
   },
   {
-    title: "素材大小（字节）",
+    title: "素材大小",
     dataIndex: "materialsBytes"
   },
   {
@@ -21,7 +21,6 @@ const columns: TableColumnData[] = [
     title: "发布状态",
     dataIndex: "publishStatus"
   },
-
   {
     title: "操作",
     dataIndex: "operation"

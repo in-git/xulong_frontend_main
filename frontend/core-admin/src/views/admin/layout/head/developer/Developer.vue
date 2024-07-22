@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { logoff } from "@/api/service/utils";
 import { LocalForageEnum } from "@/enum/localforage";
 import { systemStore } from "@/store/modules/system/system";
 
@@ -50,7 +51,8 @@ const options = [
 const onChange = (value: any) => {
   system.$state.baseUrl = value;
   localStorage.setItem(LocalForageEnum.BASE_URL, value);
-  window.location.reload();
+
+  logoff();
 };
 </script>
 

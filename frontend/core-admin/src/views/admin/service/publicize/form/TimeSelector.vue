@@ -1,19 +1,14 @@
 <template>
   <a-card>
-    <div class="mb-12">
-      <a-radio-group v-model="data.type" :options="planOptions" @change="clear"></a-radio-group>
-    </div>
     <div class="flex gc-12 align-center justify-between">
-      <div v-if="data.type === '0' || data.type === '2'">
+      <div v-if="type === '0' || type === '2'">
         <a-range-picker v-model="time" show-time @clear="setDate" @change="setDate" />
       </div>
 
-      <div v-if="data.type === '1' || data.type === '3'">
+      <div v-if="type === '1' || type === '3'">
         <a-time-picker v-model="time" type="time-range" @clear="setDate" @change="setDate" />
       </div>
-      <div v-if="data.type === '3'">
-        <WeekPicker v-model="data.work" />
-      </div>
+      <div v-if="type === '3'"><WeekPicker v-model="data.work" /></div>
       <a-button @click="del"> 删除 </a-button>
     </div>
   </a-card>
@@ -23,10 +18,8 @@
 import WeekPicker from "@/components/WeekPicker.vue";
 import { ref, watch } from "vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
-import { planOptions } from "../../scheduled";
 
 interface PublishTime {
-  type: any;
   start: string;
   end: string;
   work: string[];
@@ -34,9 +27,8 @@ interface PublishTime {
 
 const time = ref();
 const emit = defineEmits(["update:value", "del"]);
-const props = defineProps<{ value: PublishTime }>();
+const props = defineProps<{ value: PublishTime; type: ScheduleTypeEnum }>();
 const data = ref<PublishTime>({
-  type: "",
   start: "",
   end: "",
   work: []
@@ -49,27 +41,24 @@ const setDate = () => {
   let end = "";
   if (!time.value) return;
   /* 每天都执行|自定义日期 */
-  if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
+  if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(props.type)) {
     /* 执行一次 */
     const [startTime, endTime] = time.value;
     const [startDate, sTime] = startTime.split(" ");
     const [endDate, eTime] = endTime.split(" ");
     start = sTime;
     end = eTime;
-    console.log("单次", start, end, startDate, endDate);
-
     data.value.work = [startDate, endDate];
-  } else if (data.value.type === ScheduleTypeEnum.DAILY) {
-    const [startTime, endTime] = time.value;
-    start = startTime;
-    end = endTime;
-  }
-  /* 每周执行 */
-  if (data.value.type === ScheduleTypeEnum.WEEKLY) {
+  } else if (props.type === ScheduleTypeEnum.DAILY) {
     const [startTime, endTime] = time.value;
     start = startTime;
     end = endTime;
     data.value.work = [startTime, endTime];
+  } else if (props.type === ScheduleTypeEnum.WEEKLY) {
+    /* 每周执行 */
+    const [startTime, endTime] = time.value;
+    start = startTime;
+    end = endTime;
   }
 
   data.value.start = start;
@@ -80,6 +69,7 @@ const setDate = () => {
 const clear = () => {
   data.value.start = "";
   data.value.end = "";
+  data.value.work = [];
   time.value = undefined;
   emit("update:value", data.value);
 };
@@ -88,18 +78,18 @@ watch(
   props,
   () => {
     /* 回显日期 */
-    if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(data.value.type)) {
+    if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(props.type)) {
       if (props.value.start && props.value.end) {
         time.value = [
           `${props.value.start} ${props.value.work[0]}`,
           `${props.value.end} ${props.value.work[1]}`
         ];
       }
-    }
-    if (data.value.type === ScheduleTypeEnum.DAILY) {
+    } else if (props.type === ScheduleTypeEnum.DAILY) {
+      time.value = [`${props.value.start}`, `${props.value.end}`];
+    } else if (props.type === ScheduleTypeEnum.WEEKLY) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     }
-    data.value = props.value;
   },
   { deep: true, immediate: true }
 );

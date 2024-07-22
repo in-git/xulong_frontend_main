@@ -19,7 +19,7 @@ import { ref, watch } from "vue";
 const props = defineProps<{
   modelValue: any[];
 }>();
-const selectedKeys = ref(new Set());
+const selectedKeys = ref<Set<string>>(new Set<string>());
 const emit = defineEmits(["update:modelValue"]);
 const t = translate("定时任务");
 watch(
@@ -27,7 +27,6 @@ watch(
   () => {
     selectedKeys.value.clear();
     props.modelValue.forEach((item: string) => {
-      if (typeof item === "string") return;
       selectedKeys.value.add(item);
     });
   },
@@ -36,7 +35,7 @@ watch(
     immediate: true
   }
 );
-const selectItem = (week: number) => {
+const selectItem = (week: string) => {
   if (selectedKeys.value.has(week)) {
     selectedKeys.value.delete(week);
   } else {
@@ -47,31 +46,31 @@ const selectItem = (week: number) => {
 const weeks = ref([
   {
     label: t.value["一"],
-    value: 2
+    value: "2"
   },
   {
     label: t.value["二"],
-    value: 3
+    value: "3"
   },
   {
     label: t.value["三"],
-    value: 4
+    value: "4"
   },
   {
     label: t.value["四"],
-    value: 5
+    value: "5"
   },
   {
     label: t.value["五"],
-    value: 6
+    value: "6"
   },
   {
     label: t.value["六"],
-    value: 7
+    value: "7"
   },
   {
     label: t.value["日"],
-    value: 1
+    value: "1"
   }
 ]);
 </script>

@@ -1,5 +1,6 @@
 import http from "@/api/config/http";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { Publicize } from "./types";
 
 export const selectPublicizeById = (id: string) => {
   return http.request({
