@@ -8,18 +8,20 @@
           </a-button>
           <a-popover trigger="click">
             <a-button v-auth class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
-              导出编码
+              <span>{{ tc["导出"] }}</span>
               <template #icon> <IconExport /> </template>
             </a-button>
             <template #content>
               <a-input-number
                 v-model="exportConfig.count"
                 :max="1000000"
-                placeholder="请输入数量"
+                placeholder="Please input the number of codes to be exported"
                 class="mb-8"
               >
               </a-input-number>
-              <a-button long type="primary" @click="exportCodes">确定</a-button>
+              <a-button long type="primary" @click="exportCodes">
+                {{ tc["确定"] }}
+              </a-button>
             </template>
           </a-popover>
         </div>

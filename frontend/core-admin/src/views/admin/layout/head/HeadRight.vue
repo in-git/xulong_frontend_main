@@ -53,7 +53,7 @@
         </a-card>
       </template>
     </a-dropdown>
-    <a-modal v-model:visible="visible" width="800px" title="操作">
+    <a-modal v-model:visible="visible" width="800px" title="Actions">
       <AuditVue v-if="userInfo?.admin" />
     </a-modal>
     <BatchUpdate></BatchUpdate>

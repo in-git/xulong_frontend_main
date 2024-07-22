@@ -2,10 +2,10 @@
   <div>
     <a-table :data="tableData" :columns="columns">
       <template #actions="{ record }">
-        <a-button @click="active(record)">审核</a-button>
+        <a-button @click="active(record)"> Audit </a-button>
       </template>
       <template #status="{ record }">
-        <a-tag>{{ record.status === 0 ? "是" : "否" }}</a-tag>
+        <a-tag>{{ record.status === 0 ? "Yes" : "No" }}</a-tag>
       </template>
     </a-table>
   </div>
@@ -18,13 +18,14 @@ import { Message } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 
 const tableData = ref<IAudit[]>([]);
+
 const columns = [
   { title: "UID", dataIndex: "uid" },
   { title: "Platform", dataIndex: "platform" },
   { title: "Extend Params", dataIndex: "extendParams", tootips: true },
-  { title: "状态", dataIndex: "status", slotName: "status" },
+  { title: "Status", dataIndex: "status", slotName: "status" },
   {
-    title: "操作",
+    title: "Actions",
     slotName: "actions"
   }
 ];
