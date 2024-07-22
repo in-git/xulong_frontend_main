@@ -48,7 +48,7 @@
       </template>
       <template #status="{ record }">
         <a-badge :color="getStatus(record.status).color"></a-badge>
-        {{ getStatus(record.status).title }}
+        {{ ts[getStatus(record.status).title] }}
       </template>
     </a-table>
     <Reject></Reject>
@@ -69,6 +69,7 @@ import { reasonForm, showRejectModal } from "./reject-form/data";
 import Reject from "./reject-form/Reject.vue";
 
 const t = translate("素材审核");
+const ts = translate("素材库");
 onMounted(() => {
   getLibraryList();
 });
