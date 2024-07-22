@@ -16,7 +16,7 @@
       <a-form-item :label="t['角色分配']">
         <div class="w-100">
           <div>
-            <a-checkbox v-model="checkStrictly" v-auth>父子关联</a-checkbox>
+            <a-checkbox v-model="checkStrictly" v-auth>Relevancy</a-checkbox>
           </div>
           <a-card class="tree w-100">
             <a-tree

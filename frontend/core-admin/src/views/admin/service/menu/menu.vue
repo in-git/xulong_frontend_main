@@ -61,7 +61,7 @@
         <a-form-item :label="t['菜单名称']" field="menuName" required>
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <a-form-item label="父级">
+        <a-form-item label="Parent">
           <a-tree-select
             v-model="formData.parentId"
             :expanded-keys="[]"
@@ -102,16 +102,16 @@
             </template>
           </a-popover>
         </a-form-item>
-        <a-form-item field="path" label="菜单类型">
+        <a-form-item field="path" label="Menu Type">
           <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
         </a-form-item>
-        <a-form-item field="menuType" label="路由">
+        <a-form-item field="menuType" label="Router">
           <a-input v-model="formData.path" :options="typeOptions"></a-input>
         </a-form-item>
-        <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms">
+        <a-form-item v-if="formData.menuType === 'C'" label="Auth" field="perms">
           <a-input v-model="formData.perms"></a-input>
         </a-form-item>
-        <a-form-item field="visible" label="是否显示">
+        <a-form-item field="visible" label="Show">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
@@ -154,11 +154,11 @@ const root = ref();
 const loading = ref(true);
 const typeOptions = [
   {
-    label: "二级菜单",
+    label: "Menu",
     value: "M"
   },
   {
-    label: "按钮",
+    label: "Button",
     value: "C"
   }
 ];
