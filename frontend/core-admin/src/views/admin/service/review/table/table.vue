@@ -27,11 +27,11 @@
     >
       <template #optional="{ record }">
         <a-dropdown-button size="mini" @click.stop="allow(record.resId)">
-          通过
+          {{ t["通过"] }}
           <template #content>
             <a-menu style="width: 120px">
-              <a-menu-item @click="delLibrary(record.resId)"> 删除 </a-menu-item>
-              <a-menu-item @click="reject(record.resId)"> 驳回 </a-menu-item>
+              <a-menu-item @click="delLibrary(record.resId)"> {{ t["删除"] }} </a-menu-item>
+              <a-menu-item @click="reject(record.resId)">{{ t["驳回"] }} </a-menu-item>
             </a-menu>
           </template>
         </a-dropdown-button>
