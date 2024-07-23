@@ -184,6 +184,7 @@ CREATE TABLE `ept_publicize`(
   `materials_bytes` bigint(11) NOT NULL DEFAULT 0 COMMENT '内容大小',
   `type` char(1) NOT NULL DEFAULT '0' COMMENT '目标类型(0选择设备 1全部设备 2分组设备)',
   `time_zone` varchar(20) DEFAULT '' COMMENT '时区',
+  `time_type` char(1) DEFAULT '0' COMMENT '触发类型(0单次 1每天 2自定义日期 3星期)',
   `objects` json NOT NULL COMMENT '投放对象',
   `publish_time` json NOT NULL COMMENT '投放时间',
   `publish_status` char(1) NOT NULL DEFAULT '1' COMMENT '投放状态 (0投放中 1未投放)',

@@ -17,7 +17,7 @@ import java.util.Date;
  */
 @Data
 @NoArgsConstructor
-@TableName(value = "ept_publicize",autoResultMap = true)
+@TableName(value = "ept_publicize", autoResultMap = true)
 public class EptPublicize implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -59,6 +59,11 @@ public class EptPublicize implements Serializable {
      * 时区
      */
     private String timeZone;
+
+    /**
+     * 触发类型(0单次 1每天 2自定义日期 3星期)
+     */
+    private String timeType;
 
     /**
      * 投放对象

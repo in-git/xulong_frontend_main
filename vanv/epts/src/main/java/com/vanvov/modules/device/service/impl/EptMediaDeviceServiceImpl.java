@@ -348,10 +348,10 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             List<String> strings = new ArrayList<>(objects);
             wrapper.eq(strings.size() == 1, EptMediaDevice::getMediaId, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
         } else if ("2".equals(type)) {
-            String string = String.join(",", objects);
+            String string = String.join("|", objects);
             // FIND_IN_SET('分组',`groups`)
             // groups REGEXP REPLACE('A组,B组',',','|')
-            wrapper.isNotNull(EptMediaDevice::getLabel).apply(" REGEXP REPLACE(" + string + ")");
+            wrapper.isNotNull(EptMediaDevice::getLabel).apply(" label REGEXP '^" + string + "$'");
         }
 
         List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
@@ -1309,8 +1309,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             LambdaQueryWrapper<EptGoodsCategory> queryWrapper = new LambdaQueryWrapper<>();
             queryWrapper.select(EptGoodsCategory::getCategoryName)
                     .isNotNull(EptGoodsCategory::getCategoryName)
-                    .eq(EptGoodsCategory::getDeptId, deptId)
-                    .or().eq(EptGoodsCategory::getDeptId, 0);
+                    .eq(EptGoodsCategory::getDeptId, deptId).or().eq(EptGoodsCategory::getDeptId, 0);
 
             List<EptGoodsCategory> categoryList = categoryMapper.selectList(queryWrapper);
             if (categoryList != null && !categoryList.isEmpty()) {

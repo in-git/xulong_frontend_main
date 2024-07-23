@@ -6,7 +6,6 @@ import com.vanvov.common.enums.QueueStatus;
 import com.vanvov.common.enums.TriggerType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 import java.math.BigDecimal;

@@ -1,7 +1,10 @@
 package com.vanvov.modules.goods.category.controller;
 
+import com.vanvov.common.core.domain.LoginUser;
 import com.vanvov.common.exception.CustomI18nException;
 import com.vanvov.common.utils.MessageUtils;
+import com.vanvov.common.utils.ServletUtils;
+import com.vanvov.framework.web.service.TokenService;
 import com.vanvov.modules.common.annotation.Disable;
 import com.vanvov.modules.common.annotation.GenParamValue;
 import com.vanvov.modules.common.annotation.SuccessHandle;
@@ -33,6 +36,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/goods/category")
 public class EptGoodsCategoryController {
+    private final TokenService tokenService;
     private final IEptGoodsCategoryService iEptGoodsCategoryService;
 
     /**
@@ -92,6 +96,9 @@ public class EptGoodsCategoryController {
     @ApiOperation("修改商品类别")
     @PutMapping
     public Object edit(@RequestBody @Valid EptGoodsCategoryVo vo) {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        iEptGoodsCategoryService.permission(loginUser, vo.getCategoryId());
+
         if (iEptGoodsCategoryService.lambdaQuery().eq(EptGoodsCategory::getDeptId, vo.getDeptId()).eq(EptGoodsCategory::getCategoryName, vo.getCategoryName()).count() > 0) {
             throw new CustomI18nException("form.input.exists", vo.getCategoryName());
         }
@@ -107,6 +114,9 @@ public class EptGoodsCategoryController {
     @ApiOperation("删除商品类别")
     @DeleteMapping("/{categoryIds}")
     public Object remove(@NotEmpty(message = "form.input.key.empty") @PathVariable Long[] categoryIds) {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        iEptGoodsCategoryService.permissions(loginUser, categoryIds);
+
         // 查询相关联的字段
         List<EptGoodsCategory> categoryList = iEptGoodsCategoryService.lambdaQuery().select(EptGoodsCategory::getCategoryId).eq(categoryIds.length == 1, EptGoodsCategory::getCategoryId, categoryIds[0]).in(categoryIds.length > 1, EptGoodsCategory::getCategoryId, Arrays.stream(categoryIds).collect(Collectors.toSet())).list();
         if (!categoryList.isEmpty()) {

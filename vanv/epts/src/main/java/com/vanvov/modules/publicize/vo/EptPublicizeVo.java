@@ -67,11 +67,18 @@ public class EptPublicizeVo extends PramsVo implements Serializable {
     @FieldExecuteAttr(required = "目标类型不能为空")
     @ExcelProperty("目标类型(0选择设备 1全部设备 2分组设备)")
     private String type;
+
     /**
      * 时区
      */
     @ExcelProperty("时区")
     private String timeZone;
+
+    /**
+     * 触发类型(0单次 1每天 2自定义日期 3星期)
+     */
+    @ExcelProperty("触发类型")
+    private String timeType;
 
 
     /**
