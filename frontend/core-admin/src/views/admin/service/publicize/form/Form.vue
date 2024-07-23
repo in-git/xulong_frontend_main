@@ -58,17 +58,17 @@
       <a-card v-else-if="step === 2" title="素材">
         <div>
           <a-radio-group
-            v-model="form.objects"
+            v-model="form.type"
             type="button"
             class="mb-4"
             :options="objectsOptions"
           ></a-radio-group>
           <div>
             <a-card :body-style="bodyStyle">
-              <template v-if="form.type === '0'">
+              <template v-if="form.type === DeviceTypeEnum.CUSTOM">
                 <DeviceSelector />
               </template>
-              <template v-else-if="form.type === '1'">
+              <template v-else-if="form.type === DeviceTypeEnum.GROUP">
                 <Group />
               </template>
               <template v-else>
@@ -90,7 +90,7 @@
             v-for="(item, key) in form.publishTime"
             :key="key"
             :value="item"
-            :type="form.type"
+            :type="form.timeType"
             @del="delTime(item.id)"
           ></TimeSelector>
         </div>
@@ -110,6 +110,7 @@ import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
 import { ref, onUnmounted } from "vue";
+import { DeviceTypeEnum } from "@/enum/system.enum";
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";
@@ -147,6 +148,7 @@ const submit = async () => {
   table.value.loading = false;
   list();
   resetForm();
+  step.value = 1;
   showForm.value = false;
 };
 
@@ -175,10 +177,6 @@ const delMaterial = (id: string) => {
 const delTime = (id: string) => {
   form.value.publishTime = form.value.publishTime.filter((e: any) => e.id !== id);
 };
-
-onUnmounted(() => {
-  resetForm();
-});
 </script>
 
 <style lang="scss" scoped></style>

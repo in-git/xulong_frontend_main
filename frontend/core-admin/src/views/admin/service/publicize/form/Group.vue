@@ -29,12 +29,17 @@ onMounted(async () => {
 });
 
 const selectItem = (item: SelectOptionData) => {
-  form.value.objects.push(item.label!);
+  if (form.value.objects.includes(item.label!)) {
+    form.value.objects = form.value.objects.filter((v) => v !== item.label!);
+  } else {
+    form.value.objects.push(item.label!);
+  }
 };
 </script>
 
 <style lang="scss" scoped>
 .active {
-  color: var(--primary);
+  background: var(--primary);
+  color: white;
 }
 </style>

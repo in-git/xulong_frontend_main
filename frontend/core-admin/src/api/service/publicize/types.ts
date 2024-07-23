@@ -1,4 +1,4 @@
-import { ScheduleTypeEnum } from "@/enum/system.enum";
+import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 
 interface PublishTime {
   start: string;
@@ -18,10 +18,11 @@ export interface Publicize {
   name: string;
   publicizeSize: string;
   materials: Material[];
-  type: ScheduleTypeEnum;
+  type: DeviceTypeEnum;
   objects: string[];
   id?: string;
   publishTime: PublishTime[];
   timeZone: string;
   publishStatus: "1" | "0";
+  timeType: ScheduleTypeEnum;
 }

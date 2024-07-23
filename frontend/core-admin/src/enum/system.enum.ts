@@ -9,3 +9,8 @@ export enum ScheduleTypeEnum {
   /* 星期 */
   WEEKLY = "3"
 }
+export enum DeviceTypeEnum {
+  ALL = "2",
+  GROUP = "1",
+  CUSTOM = "0"
+}
