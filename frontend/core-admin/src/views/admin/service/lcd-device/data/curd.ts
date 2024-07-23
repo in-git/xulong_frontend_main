@@ -18,7 +18,13 @@ import { showDispatch } from "../../device/form";
 export const list = async () => {
   table.value.loading = true;
   const data = await fetchMediaList(query.value);
-  table.value.data = data.rows;
+  table.value.data = data.rows.map((e: Media) => {
+    if (e.label) {
+      e.label = e.label.split(",");
+    }
+    console.log(e.label);
+    return e;
+  });
   query.value.total = data.total;
   table.value.loading = false;
 };
@@ -118,6 +124,8 @@ export const getResolution = async () => {
 export const getLabelOptions = async () => {
   const data = await fetchLabelOptions(false);
   const group: any[] = [];
+  console.log(data);
+
   data.data.forEach((e: any) => {
     e.label.split(",").forEach((v: string) => {
       group.push({

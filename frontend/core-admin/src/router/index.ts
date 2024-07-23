@@ -1,4 +1,4 @@
-import { getToken } from "@/store/modules/user/utils";
+import { ref } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 const modules: any = import.meta.glob("../views/admin/service/*/*.vue");

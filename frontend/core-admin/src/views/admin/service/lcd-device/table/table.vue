@@ -55,9 +55,11 @@
         </div>
       </template>
       <template #label="{ record }">
-        <a-select v-model="record.label" multiple :options="labelOptions" @change="selectGroup">
+        <a-select v-model="record.label" multiple :options="labelOptions">
           <template #footer>
-            <a-button type="primary">确定</a-button>
+            <div class="text-right py-4 px-4">
+              <a-button type="primary" @click="changeGroup(record)">确定</a-button>
+            </div>
           </template>
         </a-select>
       </template>
@@ -69,8 +71,10 @@
 <script setup lang="ts">
 import { isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
-import { formatColumns } from "@/utils/form";
+import { formatColumns, resp } from "@/utils/form";
 import { onMounted } from "vue";
+import { labelGroup } from "@/api/service/lcd-device/lcd-device";
+import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";
 import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
 import { keys, query, table, labelOptions } from "../data/table";
@@ -92,8 +96,12 @@ const pageSizeChange = (pageSize: number) => {
   list();
 };
 
-const selectGroup = () => {
-  console.log("复制");
+const changeGroup = (record: Media) => {
+  console.log("复制", record.label);
+  resp(labelGroup, {
+    label: record.label.join(","),
+    mediaIds: [record.mediaId]
+  });
 };
 </script>
 
