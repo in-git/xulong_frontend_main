@@ -13,7 +13,8 @@ import { resp } from "@/utils/form";
 import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
-import { showDispatch } from "../../device/form";
+import { deviceMode, showDispatch } from "../../device/form";
+import { form as tagFrom } from "../../priceTag/data/form";
 
 export const list = async () => {
   table.value.loading = true;
@@ -65,12 +66,15 @@ export const dispatch = async (record: Media) => {
   showForm.value = false;
 
   if (!record.fwVersion) {
+    deviceMode.value = "lcd";
     showDispatch.value = true;
+    tagFrom.value.tagId = record.mediaId;
     return;
   }
   const version = Number(record.fwVersion.split(".").join(""));
   if (version < 130) {
     showDispatch.value = true;
+    deviceMode.value = "lcd";
     return;
   }
 

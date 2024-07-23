@@ -1,6 +1,7 @@
 import http from "@/api/config/http";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
+import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";
 
@@ -58,19 +59,22 @@ interface GoodsList {
   value: string;
 }
 
-interface PreviewMediaConfig {
-  templateId: string;
-  goodsList: GoodsList[];
-}
-
-export function boundMedia(data: any) {
+type BoundData = {
+  themeId: string;
+  mediaId: string;
+  goodsList?: string[];
+};
+export function boundMedia(data: BoundData) {
   return http.request({
     url: `/media/device/bound`,
     method: "put",
     data
   });
 }
-
+interface PreviewMediaConfig {
+  templateId: string;
+  goodsList: GoodsList[];
+}
 export function previewMedia(data: PreviewMediaConfig) {
   return http.request({
     url: `/media/device/preview`,

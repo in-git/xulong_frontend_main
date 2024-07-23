@@ -29,8 +29,10 @@ import { saveAndSend } from "@/api/service/priceTag/priceTag";
 import translate from "@/hook/useTranslate";
 import { Message } from "@arco-design/web-vue";
 import { computed, ref } from "vue";
+import { boundMedia } from "@/api/service/lcd-device/lcd-device";
+import { resp } from "@/utils/form";
 import { form, stationList } from "../priceTag/data/form";
-import { goodsList, showDispatch } from "./form";
+import { deviceMode, goodsList, showDispatch } from "./form";
 
 const loading = ref(false);
 const t = translate("绑定下发");
@@ -51,26 +53,32 @@ const onWheel = (e: WheelEvent) => {
  * 注释: 保存下发
  *
  * */
-const save = () => {
+const save = async () => {
   loading.value = true;
-
   const { tagId, templateId, goodsId } = form.value;
-  try {
-    saveAndSend({
-      tagId,
-      templateId,
-      goodsId,
-      stationId: stationId.value,
-      goodsList: goodsList.value
-    }).then((res) => {
-      if (res.code === 200) {
-        Message.success(res.msg);
+  if (deviceMode.value === "ink") {
+    try {
+      const { code, msg } = await saveAndSend({
+        tagId,
+        templateId,
+        goodsId,
+        stationId: stationId.value,
+        goodsList: goodsList.value
+      });
+      if (code === 200) {
+        Message.success(msg);
       }
       loading.value = false;
+      showDispatch.value = false;
+    } catch (error) {
+      loading.value = false;
+    }
+  } else {
+    resp(boundMedia, {
+      themeId: templateId,
+      mediaId: tagId,
+      goodsList: goodsList.value
     });
-    showDispatch.value = false;
-  } catch (error) {
-    loading.value = false;
   }
 };
 </script>

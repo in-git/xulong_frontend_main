@@ -60,9 +60,7 @@ const bound = async () => {
     // 当前选中的模板 ID
     themeId: currentTemplate.value,
     // 表单中的媒体 ID
-    mediaId: form.value.mediaId,
-    // 组件列表
-    components: componentList.value
+    mediaId: form.value.mediaId
   };
   // 等待 boundMedia 接口响应
   await resp(boundMedia, data);
