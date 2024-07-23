@@ -333,7 +333,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
     }
 
     @Override
-    public void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects) {
+    public synchronized void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects) {
         if (!"3".equals(type) && objects.isEmpty()) {
             log.error("{} Not found device. {} => {}", name, type, objects);
             return;

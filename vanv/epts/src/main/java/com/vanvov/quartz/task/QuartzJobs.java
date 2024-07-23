@@ -89,13 +89,14 @@ public class QuartzJobs {
         // 时间
         List<JSONObject> jsonObjects = publicize.getPublishTime().toJavaList(JSONObject.class);
 
+        // 计划类型(0单次 1每天 2自定义日期 3星期)
+        String type = publicize.getTimeType();
+
         for (int index = 0; index < jsonObjects.size(); index++) {
             String prefix = "[" + publicize.getName() + "|" + publicize.getDeptId() + "|" + index + "]_";
             String name = prefix + i;
 
             JSONObject object = jsonObjects.get(index);
-            // 计划类型(0单次 1每天 2自定义日期 3星期)
-            String type = object.getString("type");
 
             String start = object.getString("start");
             String end = object.getString("end");
