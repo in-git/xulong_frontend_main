@@ -82,7 +82,7 @@
       <a-card v-else-if="step === 3" title="时间" :body-style="bodyStyle">
         <template #title>
           <div>
-            <a-radio-group v-model="form.type" :options="planOptions"></a-radio-group>
+            <a-radio-group v-model="form.timeType" :options="planOptions"></a-radio-group>
           </div>
         </template>
         <div class="flex gr-8 flex-col">
