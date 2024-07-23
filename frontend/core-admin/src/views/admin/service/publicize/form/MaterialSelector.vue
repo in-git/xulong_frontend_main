@@ -10,8 +10,8 @@
           <a-button v-if="!data.url" @click="upload">上传</a-button>
           <template v-else>
             <div class="resource relative">
-              <img :src="data.url" height="60px" />
-              <video :src="data.url" height="60px"></video>
+              <img :src="`${data.url}?r=${Math.random()}`" height="60px" />
+              <video :src="`${data.url}?r=${Math.random()}`" height="60px"></video>
             </div>
           </template>
           <div class="absolute close">
@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref, onUnmounted, watch } from "vue";
 
 const emit = defineEmits(["upload", "del"]);
 
@@ -69,8 +69,22 @@ const props = defineProps<{
   value: Data;
 }>();
 
-onMounted(() => {
-  data.value = props.value;
+watch(
+  props,
+  () => {
+    data.value = props.value;
+  },
+  {
+    deep: true,
+    immediate: true
+  }
+);
+onUnmounted(() => {
+  data.value = {
+    second: 0,
+    name: "",
+    url: ""
+  };
 });
 </script>
 
