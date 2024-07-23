@@ -1,3 +1,4 @@
+import { Publicize } from "@/api/service/publicize/types";
 import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 

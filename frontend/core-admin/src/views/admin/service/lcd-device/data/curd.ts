@@ -22,7 +22,6 @@ export const list = async () => {
     if (e.label) {
       e.label = e.label.split(",");
     }
-    console.log(e.label);
     return e;
   });
   query.value.total = data.total;
@@ -122,10 +121,8 @@ export const getResolution = async () => {
 };
 
 export const getLabelOptions = async () => {
-  const data = await fetchLabelOptions(false);
+  const data = await fetchLabelOptions(true);
   const group: any[] = [];
-  console.log(data);
-
   data.data.forEach((e: any) => {
     e.label.split(",").forEach((v: string) => {
       group.push({
@@ -135,19 +132,5 @@ export const getLabelOptions = async () => {
     });
   });
 
-  /*  */
-  labelOptions.value = [
-    {
-      label: "0",
-      value: "0"
-    },
-    {
-      label: "1",
-      value: "2"
-    },
-    {
-      label: "4",
-      value: "4"
-    }
-  ];
+  labelOptions.value = group;
 };

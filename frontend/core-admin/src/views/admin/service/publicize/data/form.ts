@@ -1,3 +1,5 @@
+import { Publicize } from "@/api/service/publicize/types";
+import { ScheduleTypeEnum } from "@/enum/system.enum";
 import { getTimeZone } from "@/utils/utils";
 import { ref } from "vue";
 
@@ -7,11 +9,11 @@ const formObj: Publicize = {
   name: "",
   publicizeSize: "800*450",
   materials: [],
-  type: "0",
   objects: [],
   publishTime: [],
   timeZone: getTimeZone(),
-  publishStatus: "0"
+  publishStatus: "0",
+  type: ScheduleTypeEnum.ONE_TIME
 };
 export const form = ref<Publicize>({
   ...formObj

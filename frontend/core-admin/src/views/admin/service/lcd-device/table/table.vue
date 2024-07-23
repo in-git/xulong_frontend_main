@@ -91,17 +91,18 @@ const pageChange = (page: number) => {
   query.value.pageNum = page;
   list();
 };
+
 const pageSizeChange = (pageSize: number) => {
   query.value.pageNum = pageSize;
   list();
 };
 
-const changeGroup = (record: Media) => {
-  console.log("复制", record.label);
-  resp(labelGroup, {
+const changeGroup = async (record: Media) => {
+  await resp(labelGroup, {
     label: record.label.join(","),
     mediaIds: [record.mediaId]
   });
+  list();
 };
 </script>
 

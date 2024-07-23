@@ -58,7 +58,7 @@
       <a-card v-else-if="step === 2" title="素材">
         <div>
           <a-radio-group
-            v-model="form.type"
+            v-model="form.objects"
             type="button"
             class="mb-4"
             :options="objectsOptions"
@@ -109,7 +109,7 @@ import { createPublicize, updatePublicize } from "@/api/service/publicize";
 import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+import { ref, onUnmounted } from "vue";
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";
@@ -175,6 +175,10 @@ const delMaterial = (id: string) => {
 const delTime = (id: string) => {
   form.value.publishTime = form.value.publishTime.filter((e: any) => e.id !== id);
 };
+
+onUnmounted(() => {
+  resetForm();
+});
 </script>
 
 <style lang="scss" scoped></style>
