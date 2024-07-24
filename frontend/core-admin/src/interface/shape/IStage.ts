@@ -88,4 +88,6 @@ export interface IStage {
   alias?: "a" | "b";
   /* 是否为LCD */
   lcd: boolean;
+  /* 是否翻转 */
+  orientation: boolean;
 }

@@ -56,8 +56,9 @@ const onWheel = (e: WheelEvent) => {
 const save = async () => {
   loading.value = true;
   const { tagId, templateId, goodsId } = form.value;
-  if (deviceMode.value === "ink") {
-    try {
+
+  try {
+    if (deviceMode.value === "ink") {
       const { code, msg } = await saveAndSend({
         tagId,
         templateId,
@@ -68,18 +69,18 @@ const save = async () => {
       if (code === 200) {
         Message.success(msg);
       }
-      loading.value = false;
-      showDispatch.value = false;
-    } catch (error) {
-      loading.value = false;
+    } else {
+      await resp(boundMedia, {
+        themeId: templateId,
+        mediaId: tagId,
+        goodsList: goodsList.value
+      });
     }
-  } else {
-    resp(boundMedia, {
-      themeId: templateId,
-      mediaId: tagId,
-      goodsList: goodsList.value
-    });
+  } catch (error) {
+    loading.value = false;
   }
+  loading.value = false;
+  showDispatch.value = false;
 };
 </script>
 

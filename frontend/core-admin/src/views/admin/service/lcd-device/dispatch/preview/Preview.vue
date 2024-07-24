@@ -60,7 +60,14 @@ const bound = async () => {
     // 当前选中的模板 ID
     themeId: currentTemplate.value,
     // 表单中的媒体 ID
-    mediaId: form.value.mediaId
+    mediaId: form.value.mediaId,
+    // 组件列表
+    goodsList: componentList.value.map((e, i) => {
+      return {
+        label: i,
+        value: e.productIds[0] || null
+      };
+    })
   };
   // 等待 boundMedia 接口响应
   await resp(boundMedia, data);

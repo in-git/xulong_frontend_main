@@ -47,6 +47,10 @@
               <div>LCD模板</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
+            <div class="flex justify-between align-center">
+              <div>是否翻转</div>
+              <a-checkbox v-model="stageConfig.orientation"></a-checkbox>
+            </div>
           </a-card>
         </div>
         <div class="device-size flex-1">
