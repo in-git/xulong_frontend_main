@@ -109,7 +109,7 @@ import { createPublicize, updatePublicize } from "@/api/service/publicize";
 import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
-import { ref, onUnmounted } from "vue";
+import { ref } from "vue";
 import { DeviceTypeEnum } from "@/enum/system.enum";
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
@@ -148,6 +148,7 @@ const submit = async () => {
   table.value.loading = false;
   list();
   resetForm();
+  form.value.materials = [];
   step.value = 1;
   showForm.value = false;
 };

@@ -20,8 +20,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { create, list, search } from "../data/curd";
-import { query } from "../data/table";
+import { create, list } from "../data/curd";
 
 const tc = translate("公共模块");
 </script>

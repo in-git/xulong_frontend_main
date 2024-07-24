@@ -137,8 +137,17 @@ const confirm = () => {
 
   if (res) {
     const { width, height, scale } = res;
-    splitScreen(width, height);
-    setStageSize(width, height, Number(scale));
+    let w = 0;
+    let h = 0;
+    if (stageConfig.value.orientation) {
+      w = height;
+      h = width;
+    } else {
+      w = width;
+      h = height;
+    }
+    splitScreen(w, h);
+    setStageSize(w, h, Number(scale));
     setPerfectScale();
   }
 };
