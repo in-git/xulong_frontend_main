@@ -92,6 +92,7 @@
             :value="item"
             :type="form.timeType"
             @del="delTime(item.id)"
+            @update:week="updateWeek"
           ></TimeSelector>
         </div>
         <template #extra> <a-button @click="addTime">新增</a-button></template>
@@ -137,7 +138,11 @@ const selectFile = (files: Library[]) => {
   // eslint-disable-next-line prefer-destructuring
   form.value.materials[index.value].url = files[0].uri;
 };
-
+const updateWeek = (week: string[]) => {
+  form.value.publishTime.forEach((e) => {
+    e.work = week;
+  });
+};
 const submit = async () => {
   table.value.loading = true;
   if (form.value.id) {

@@ -24,7 +24,7 @@
           <template #label>
             <div class="text-nowrap mr-8">名称</div>
           </template>
-          <a-input v-model="data.name" />
+          <a-input v-model="data.name" allow-clear />
         </a-form-item>
       </a-col>
       <a-col :span="7">
@@ -32,7 +32,7 @@
           <template #label>
             <div class="text-nowrap">时间</div>
           </template>
-          <a-input-number v-model="data.second" />
+          <a-input-number v-model="data.second" allow-clear />
         </a-form-item>
       </a-col>
       <a-col :span="3">

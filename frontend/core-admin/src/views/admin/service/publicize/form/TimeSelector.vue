@@ -8,7 +8,9 @@
       <div v-if="type === '1' || type === '3'">
         <a-time-picker v-model="time" type="time-range" @clear="setDate" @change="setDate" />
       </div>
-      <div v-if="type === '3'"><WeekPicker v-model="data.work" /></div>
+      <div v-if="type === '3'">
+        <WeekPicker v-model="data.work" @update:model-value="updateWeek" />
+      </div>
       <a-button @click="del"> 删除 </a-button>
     </div>
   </a-card>
@@ -26,7 +28,7 @@ interface PublishTime {
 }
 
 const time = ref();
-const emit = defineEmits(["update:value", "del"]);
+const emit = defineEmits(["update:value", "del", "update:week"]);
 const props = defineProps<{ value: PublishTime; type: ScheduleTypeEnum }>();
 const data = ref<PublishTime>({
   start: "",
@@ -65,7 +67,9 @@ const setDate = () => {
   data.value.end = end;
   emit("update:value", data.value);
 };
-
+const updateWeek = (week: string[]) => {
+  emit("update:week", week);
+};
 watch(
   props,
   () => {
