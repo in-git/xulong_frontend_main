@@ -26,6 +26,7 @@ export const createPublicize = (data: Publicize) => {
 };
 
 export const updatePublicize = (data: Publicize) => {
+  data.work = data.work.join(",");
   return http.request({
     url: "/publicize/publicize",
     method: "put",

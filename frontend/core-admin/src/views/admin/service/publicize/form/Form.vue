@@ -87,7 +87,7 @@
         </template>
         <div class="flex gr-8 flex-col">
           <div v-if="form.timeType === ScheduleTypeEnum.WEEKLY">
-            <WeekPicker v-model="form.work" />
+            <WeekPicker v-model="form.week" />
           </div>
 
           <TimeSelector

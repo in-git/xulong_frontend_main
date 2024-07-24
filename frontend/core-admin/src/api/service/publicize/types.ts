@@ -25,5 +25,5 @@ export interface Publicize {
   timeZone: string;
   publishStatus: "1" | "0";
   timeType: ScheduleTypeEnum;
-  work: string[];
+  week: any;
 }
