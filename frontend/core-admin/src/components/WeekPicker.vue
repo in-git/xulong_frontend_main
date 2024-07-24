@@ -26,9 +26,11 @@ watch(
   props,
   () => {
     selectedKeys.value.clear();
-    props.modelValue.forEach((item: string) => {
-      selectedKeys.value.add(item);
-    });
+    if (props.modelValue) {
+      props.modelValue.forEach((item: string) => {
+        selectedKeys.value.add(item);
+      });
+    }
   },
   {
     deep: true,
