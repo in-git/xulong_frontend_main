@@ -8,16 +8,13 @@
       <div v-if="type === '1' || type === '3'">
         <a-time-picker v-model="time" type="time-range" @clear="setDate" @change="setDate" />
       </div>
-      <div v-if="type === '3'">
-        <WeekPicker v-model="data.work" @update:model-value="updateWeek" />
-      </div>
+
       <a-button @click="del"> 删除 </a-button>
     </div>
   </a-card>
 </template>
 
 <script setup lang="ts">
-import WeekPicker from "@/components/WeekPicker.vue";
 import { ref, watch } from "vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
 
@@ -56,20 +53,12 @@ const setDate = () => {
     start = startTime;
     end = endTime;
     data.value.work = [startTime, endTime];
-  } else if (props.type === ScheduleTypeEnum.WEEKLY) {
-    /* 每周执行 */
-    const [startTime, endTime] = time.value;
-    start = startTime;
-    end = endTime;
   }
-
   data.value.start = start;
   data.value.end = end;
   emit("update:value", data.value);
 };
-const updateWeek = (week: string[]) => {
-  emit("update:week", week);
-};
+
 watch(
   props,
   () => {
@@ -84,7 +73,7 @@ watch(
     } else if (props.type === ScheduleTypeEnum.DAILY) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     } else if (props.type === ScheduleTypeEnum.WEEKLY) {
-      time.value = [`${props.value.start}`, `${props.value.end}`];
+      // time.value = [`${props.value.start}`, `${props.value.end}`];
     }
     data.value = props.value;
   },

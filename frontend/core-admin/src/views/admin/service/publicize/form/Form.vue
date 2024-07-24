@@ -86,6 +86,10 @@
           </div>
         </template>
         <div class="flex gr-8 flex-col">
+          <div v-if="form.timeType === ScheduleTypeEnum.WEEKLY">
+            <WeekPicker v-model="form.work" />
+          </div>
+
           <TimeSelector
             v-for="(item, key) in form.publishTime"
             :key="key"
@@ -111,7 +115,8 @@ import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
-import { DeviceTypeEnum } from "@/enum/system.enum";
+import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
+import WeekPicker from "@/components/WeekPicker.vue";
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";

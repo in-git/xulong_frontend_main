@@ -14,7 +14,8 @@ const formObj: Publicize = {
   timeZone: getTimeZone(),
   publishStatus: "0",
   timeType: ScheduleTypeEnum.ONE_TIME,
-  type: DeviceTypeEnum.CUSTOM
+  type: DeviceTypeEnum.CUSTOM,
+  work: []
 };
 export const form = ref<Publicize>({
   ...formObj
