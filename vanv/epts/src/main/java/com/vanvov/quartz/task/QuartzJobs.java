@@ -430,6 +430,27 @@ public class QuartzJobs {
     }
 
     /**
+     * 删除广告任务
+     */
+    public void remove(EptPublicize... publicizes) throws SchedulerException {
+        if (publicizes == null) return;
+        for (EptPublicize publicize : publicizes) {
+            String group = "TIMER_" + publicize.getDeptId();
+            // 清除旧任务
+            int size = publicize.getPublishTime().size();
+            for (int i = 0; i < 2; i++) {
+                for (int index = 0; index < size; index++) {
+                    String prefix = "[" + publicize.getName() + "|" + publicize.getDeptId() + "|" + index + "]_";
+                    JobKey jobKey = JobKey.jobKey(prefix + i, group);
+                    if (scheduler.checkExists(jobKey)) {
+                        scheduler.deleteJob(jobKey);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * 初始化计划任务
      */
     public void startup() throws SchedulerException {

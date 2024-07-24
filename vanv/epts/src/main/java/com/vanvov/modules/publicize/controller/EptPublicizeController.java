@@ -152,7 +152,9 @@ public class EptPublicizeController {
                 // 设备列表
                 Set<String> objects = new HashSet<>(t.getObjects().toJavaList(String.class));
                 iEptMediaDeviceService.publicize(t.getName(), width, height, new ArrayList<>(), t.getType(), objects);
+
             });
+            quartzJobs.remove(publicizes.toArray(EptPublicize[]::new));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
