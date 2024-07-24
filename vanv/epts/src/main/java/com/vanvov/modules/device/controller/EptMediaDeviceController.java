@@ -299,7 +299,7 @@ public class EptMediaDeviceController {
     @ApiOperation("保存与下发")
     @PutMapping(value = "bound")
     public Object bound(@RequestBody JSONObject jo) {
-        if (!jo.containsKey("components")) {
+        if (!jo.containsKey("templateId")) {
             EptMediaDeviceVo vo = jo.toJavaObject(EptMediaDeviceVo.class);
             iEptMediaDeviceService.permission(tokenService.getLoginUser(ServletUtils.getRequest()), vo.getMediaId());
             iEptMediaDeviceService.bound(vo);
