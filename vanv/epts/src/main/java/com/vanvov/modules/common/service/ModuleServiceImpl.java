@@ -435,6 +435,12 @@ public class ModuleServiceImpl implements IModuleService {
         // 无关联模板
         if (rMap.isEmpty()) return func.apply(jo);
 
+        Map<String, Object> refGoods = goodsUtils.refGoods(ref);
+        Object object = refGoods.getOrDefault("price1_description", null);
+        if (object != null && rMap.containsKey(object.toString())) {
+            return func.apply(rMap.get(object.toString()));
+        }
+
         final String STOCK = "stock", SALE = "salePrice", MEMBER = "memberPrice";
         // 库存模版
         if (rMap.containsKey(STOCK) && ref.getStock() != null && ref.getStock() == 0) {
@@ -940,6 +946,8 @@ public class ModuleServiceImpl implements IModuleService {
         boolean mode = resolution != null && "0".equals(resolution.getMode());
         // 翻转
         int degree = (resolution == null || resolution.getToRotate() == 0) ? 0 : 1;
+        // 方向
+        boolean orientation = subs.isOrientation();
         // 单色颜色
         ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
         // 前置URL
@@ -1066,9 +1074,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 黑白
-                    BufferedImage degreeImage = degreeImage(degree, tbwCache);
-
-                    images.add(degreeImage);
+                    images.add(orientation ? degreeImage(degree, tbwCache) : tbwCache);
 
                     BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     graphics = trwCache.createGraphics();
@@ -1077,7 +1083,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 红白
-                    images.add(degreeImage(degree, trwCache));
+                    images.add(orientation ? degreeImage(degree, trwCache) : trwCache);
                 }
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
@@ -1104,7 +1110,7 @@ public class ModuleServiceImpl implements IModuleService {
                         boolean overwrite = priceTag.getImgSrc() == null || draw_num == null || draw_num < configure.getGroup();
                         // 设置预览图
                         if (overwrite) {
-                            imgSrc = bufferImageToURL(config.isOss(), true, bytes/*image*/, path, rPath, priceTag.getTagCode(), format, string -> config.isOss() ? string : httpPre + string);
+                            imgSrc = bufferImageToURL(config.isOss(), true, bytes, path, rPath, priceTag.getTagCode(), format, string -> config.isOss() ? string : httpPre + string);
                             redisCacheService.setObjectCache(DRAW_KEY, configure.getGroup(), 12, TimeUnit.HOURS);
                         } else {
                             imgSrc = priceTag.getImgSrc();
