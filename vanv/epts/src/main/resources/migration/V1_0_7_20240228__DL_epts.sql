@@ -182,7 +182,7 @@ CREATE TABLE `ept_publicize`(
   `publicize_size` varchar(20) NOT NULL DEFAULT '800*450' COMMENT '广告尺寸',
   `materials` json NOT NULL COMMENT '投放素材',
   `materials_bytes` bigint(11) NOT NULL DEFAULT 0 COMMENT '内容大小',
-  `type` char(1) NOT NULL DEFAULT '0' COMMENT '目标类型(0选择设备 1全部设备 2分组设备)',
+  `type` char(1) NOT NULL DEFAULT '0' COMMENT '目标类型(0选择设备 1分组设备 2全部设备)',
   `time_zone` varchar(20) DEFAULT '' COMMENT '时区',
   `time_type` char(1) DEFAULT '0' COMMENT '触发类型(0单次 1每天 2自定义日期 3星期)',
   `week` varchar(15) DEFAULT '' COMMENT '星期',

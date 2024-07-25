@@ -73,7 +73,7 @@ public class QuartzJobs {
      * 创建广告任务
      */
     private void trigger(EptPublicize publicize, String i) throws SchedulerException {
-        if (publicize == null || publicize.getObjects() == null || (!publicize.getType().equals("1") && publicize.getObjects().isEmpty()))
+        if (publicize == null || publicize.getObjects() == null || (!publicize.getType().equals("2") && publicize.getObjects().isEmpty()))
             return;
         // 800*1024
         Pattern pattern = Pattern.compile("\\d{1,3}\\*\\d{1,4}");

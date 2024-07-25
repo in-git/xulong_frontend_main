@@ -334,8 +334,8 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
 
     @Override
     public synchronized void publicize(@NotNull String name, int width, int height, List<ObjectMeta> metaList, String type, Set<String> objects) {
-        if (!"3".equals(type) && objects.isEmpty()) {
-            log.error("{} Not found device. {} => {}", name, type, objects);
+        if (!"2".equals(type) && objects.isEmpty()) {
+            log.error("{} device list empty. {} => {}", name, type, objects);
             return;
         }
 
@@ -347,7 +347,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         if ("0".equals(type)) {
             List<String> strings = new ArrayList<>(objects);
             wrapper.eq(strings.size() == 1, EptMediaDevice::getMediaId, strings.get(0)).in(strings.size() > 1, EptMediaDevice::getMediaId, strings);
-        } else if ("2".equals(type)) {
+        } else if ("1".equals(type)) {
             String string = String.join("|", objects);
             // FIND_IN_SET('分组',`groups`)
             // groups REGEXP REPLACE('A组,B组',',','|')
@@ -812,7 +812,15 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         Map<String, Long> parents = iEptStoreService.parents(user);
         Map<Long, String> tParents = parents.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey, (v1, v2) -> v1));
         // 标签ID
-        List<EptMediaDevice> devices = lambdaQuery().select(EptMediaDevice::getMediaId, EptMediaDevice::getDeptId).in(EptMediaDevice::getMediaId, maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet())).list();
+        LambdaQueryWrapper<EptMediaDevice> wrapper = new LambdaQueryWrapper<>();
+        Set<String> stringSet = maps.stream().map(DomainShift::getTagCode).filter(StringUtils::isNotBlank).collect(Collectors.toSet());
+
+        if (stringSet.isEmpty()) {
+            throw new CustomI18nException();
+        }
+        wrapper.select(EptMediaDevice::getMediaId, EptMediaDevice::getDeptId)
+                .in(EptMediaDevice::getMediaId, stringSet);
+        List<EptMediaDevice> devices = baseMapper.selectList(wrapper);
         Set<String> strings = devices.stream().map(EptMediaDevice::getMediaId).collect(Collectors.toSet());
         // 标签归属
         Map<String, String> tDept = devices.stream().collect(Collectors.toMap(EptMediaDevice::getMediaId, t -> {
