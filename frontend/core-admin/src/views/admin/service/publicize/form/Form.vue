@@ -150,6 +150,7 @@ const updateWeek = (week: string[]) => {
 };
 const submit = async () => {
   table.value.loading = true;
+  form.value.week = form.value.week?.join(",");
   if (form.value.id) {
     await resp(updatePublicize, form.value);
   } else {
