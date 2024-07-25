@@ -53,6 +53,10 @@ const setDate = () => {
     start = startTime;
     end = endTime;
     data.value.work = [startTime, endTime];
+  } else if (props.type === ScheduleTypeEnum.WEEKLY) {
+    const [startTime, endTime] = time.value;
+    start = startTime;
+    end = endTime;
   }
   data.value.start = start;
   data.value.end = end;
@@ -73,7 +77,7 @@ watch(
     } else if (props.type === ScheduleTypeEnum.DAILY) {
       time.value = [`${props.value.start}`, `${props.value.end}`];
     } else if (props.type === ScheduleTypeEnum.WEEKLY) {
-      // time.value = [`${props.value.start}`, `${props.value.end}`];
+      time.value = [`${props.value.start}`, `${props.value.end}`];
     }
     data.value = props.value;
   },
