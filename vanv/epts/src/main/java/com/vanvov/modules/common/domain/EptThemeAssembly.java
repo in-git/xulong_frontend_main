@@ -61,8 +61,4 @@ public class EptThemeAssembly implements Serializable {
     @JsonProperty("z")
     private int z;
 
-    /**
-     * 绑定的商品
-     */
-    private Long[] productIds;
 }

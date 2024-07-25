@@ -77,7 +77,7 @@ public class EptMediaDeviceVo extends PramsVo implements Serializable {
     private String uri;
 
     /**
-     * 关联模版
+     * 关联商品
      */
     @ExcelIgnore
     @JSONField(name = "goodsList")

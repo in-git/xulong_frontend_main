@@ -474,19 +474,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
             throw new CustomTipsException("Not found device [" + vo.getMediaId() + "]");
         }
 
-        List<EptThemeAssembly> components = theme.getImage().toJavaList(EptThemeAssembly.class).stream().sorted(Comparator.comparing(EptThemeAssembly::getZ)).collect(Collectors.toList());
-
-        JSONArray list = new JSONArray();
-        char ch = 'a';
-        String path = "{\"label\":\"\",\"value\":\"\"}";
-        for (EptThemeAssembly t : components) {
-            Long[] productIds = t.getProductIds();
-            JSONObject object = JSON.parseObject(path);
-            JSONPath.set(object, "$.label", ch);
-            JSONPath.set(object, "$.value", productIds == null || productIds.length == 0 ? "" : "" + productIds[0]);
-            list.add(object);
-            ch += 1;
-        }
+        JSONArray list = vo.getRef() == null ? new JSONArray() : vo.getRef();
         device.setRef(list);
 
         if (!list.isEmpty()) {

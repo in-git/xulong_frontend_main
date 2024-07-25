@@ -1,5 +1,8 @@
 package com.vanvov.modules.device.vo;
 
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vanvov.modules.common.domain.EptThemeAssembly;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -26,7 +29,9 @@ public class EptBoundThemeVo {
     private Long themeId;
 
     /**
-     * 组件
+     * 关联商品
      */
-    private List<EptThemeAssembly> components;
+    @JSONField(name = "goodsList")
+    @JsonProperty("goodsList")
+    private JSONArray ref;
 }
