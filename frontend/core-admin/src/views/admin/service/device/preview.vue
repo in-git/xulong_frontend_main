@@ -71,7 +71,7 @@ const save = async () => {
       }
     } else {
       await resp(boundMedia, {
-        themeId: templateId,
+        templateId,
         mediaId: tagId,
         goodsList: goodsList.value
       });
