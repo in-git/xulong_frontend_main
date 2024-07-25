@@ -61,7 +61,7 @@ const fileList = ref<FileItem[]>([]);
 const accept = () => {
   const mime: any = {
     "0": "image/*",
-    "1": "video/mp4",
+    "1": "video/mp4,video/avi",
     "2": ".ttf, .otf, .woff, .woff2"
   };
   return mime[libraryForm.value.type];
