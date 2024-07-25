@@ -64,7 +64,7 @@ const bound = async () => {
     // 组件列表
     goodsList: componentList.value.map((e, i) => {
       return {
-        label: i,
+        label: String.fromCharCode(97 + i),
         value: e.productIds[0] || null
       };
     })

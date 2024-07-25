@@ -15,7 +15,7 @@ const formObj: Publicize = {
   publishStatus: "0",
   timeType: ScheduleTypeEnum.ONE_TIME,
   type: DeviceTypeEnum.CUSTOM,
-  work: []
+  week: []
 };
 export const form = ref<Publicize>({
   ...formObj
