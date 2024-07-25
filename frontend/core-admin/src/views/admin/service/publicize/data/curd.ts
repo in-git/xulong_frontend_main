@@ -9,7 +9,7 @@ export const list = async () => {
   table.value.loading = true;
   const data = await listPublicize(query.value);
   table.value.data = data.rows.map((e) => {
-    e.week = e.week.split(",");
+    e.week = e.week?.split(",");
     return e;
   });
   table.value.loading = false;
