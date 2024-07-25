@@ -1005,7 +1005,7 @@ public class EptMediaDeviceServiceImpl extends ServiceImpl<EptMediaDeviceMapper,
         // 未上传版本号
         if (currentVersion == null || currentVersion.isEmpty()) return false;
         // 未指定升级版本号
-        String targetVersion = device.getFwVersion();
+        String targetVersion = device.getFwTarget();
         if (targetVersion == null || targetVersion.isEmpty()) return false;
         // 版本比较
         if (StrUtils.version2integer(targetVersion) <= StrUtils.version2integer(currentVersion)) return false;
