@@ -80,6 +80,12 @@ public class EptPublicizeVo extends PramsVo implements Serializable {
     @ExcelProperty("触发类型")
     private String timeType;
 
+    /**
+     * 星期
+     */
+    @ExcelProperty("星期")
+    private String week;
+
 
     /**
      * 投放对象

@@ -13,6 +13,7 @@
         <result property="type" column="type"/>
         <result property="timeZone" column="time_zone"/>
         <result property="timeType" column="time_type"/>
+        <result property="week" column="week"/>
         <result property="objects" column="objects" jdbcType="JAVA_OBJECT"
                 javaType="com.alibaba.fastjson2.JSONArray"
                 typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
@@ -24,7 +25,7 @@
     </resultMap>
     <!-- 列表字段 -->
     <sql id="EptPublicize_Column_List">
-        id , name , publicize_size , `materials` , materials_bytes , type , time_zone , time_type , `objects` ,
+        id , name , publicize_size , `materials` , materials_bytes , type , time_zone , time_type , week ,`objects` ,
         `publish_time` , publish_status , dept_id , create_by , create_time , update_by , update_time
     </sql>
     <!-- 列表查询-->

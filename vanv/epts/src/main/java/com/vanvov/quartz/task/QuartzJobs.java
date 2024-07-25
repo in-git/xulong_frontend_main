@@ -190,7 +190,7 @@ public class QuartzJobs {
             // 指定星期循环
             if ("3".equals(type)) {
                 Pattern tPattern = Pattern.compile("^[1-7]$");
-                String week = Arrays.stream(strings).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
+                String week = Arrays.stream(publicize.getWeek().split(",")).filter(t1 -> tPattern.matcher(t1).matches()).collect(Collectors.joining(","));
                 corn = corn + ((!week.isEmpty()) ? " ? * " + week : "* * ?");
             } else {
                 corn = corn + "* * ?";

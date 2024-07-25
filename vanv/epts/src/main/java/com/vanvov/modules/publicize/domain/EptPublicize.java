@@ -66,6 +66,11 @@ public class EptPublicize implements Serializable {
     private String timeType;
 
     /**
+     * 星期
+     */
+    private String week;
+
+    /**
      * 投放对象
      */
     @TableField(value = "`objects`", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
