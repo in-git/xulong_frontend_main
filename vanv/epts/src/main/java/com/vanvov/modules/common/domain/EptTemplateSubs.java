@@ -75,6 +75,11 @@ public class EptTemplateSubs {
     private boolean lcd;
 
     /**
+     * 方向 (false: 保持不变 true: 宽高对调)
+     */
+    private boolean orientation;
+
+    /**
      * 组件元素
      */
     @JSONField(name = "components")
