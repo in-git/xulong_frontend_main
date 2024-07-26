@@ -22,6 +22,8 @@ export const form = ref<Publicize>({
 });
 
 export const resetForm = () => {
+  formObj.materials = [];
+  formObj.publishTime = [];
   form.value = {
     ...formObj
   };

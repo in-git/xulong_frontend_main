@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, onUnmounted, watch } from "vue";
+import { ref, watch } from "vue";
 
 const emit = defineEmits(["upload", "del"]);
 
@@ -79,13 +79,6 @@ watch(
     immediate: true
   }
 );
-onUnmounted(() => {
-  data.value = {
-    second: 0,
-    name: "",
-    url: ""
-  };
-});
 </script>
 
 <style lang="scss" scoped>

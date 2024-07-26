@@ -75,6 +75,7 @@ export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
 /* 翻译Options */
 export const translateOptions = (options: any[], moduleName: string) => {
   const t = translate(moduleName);
+  if (!options) return [];
   return options.map((e) => {
     e.label = t.value[e.label] || e.label;
     return e;

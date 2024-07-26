@@ -69,6 +69,7 @@ export const dispatch = async (record: Media) => {
     deviceMode.value = "lcd";
     showDispatch.value = true;
     tagFrom.value.tagId = record.mediaId;
+    tagFrom.value.resolutionId = record.resolutionId;
     return;
   }
   const version = Number(record.fwVersion.split(".").join(""));

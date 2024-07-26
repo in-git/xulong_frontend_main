@@ -42,7 +42,7 @@
           <a-card title="动态新增" class="w-100" :body-style="bodyStyle">
             <MaterialSelector
               v-for="(item, key) in form.materials"
-              :key="key"
+              :key="item.id"
               :value="item"
               @upload="upload(key)"
               @del="delMaterial(item.id)"
@@ -148,20 +148,27 @@ const updateWeek = (week: string[]) => {
     e.work = week;
   });
 };
-const submit = async () => {
-  table.value.loading = true;
-  form.value.week = form.value.week?.join(",");
-  if (form.value.id) {
-    await resp(updatePublicize, form.value);
-  } else {
-    await resp(createPublicize, form.value);
-  }
-  table.value.loading = false;
-  list();
+
+const reset = async () => {
+  await list();
   resetForm();
-  form.value.materials = [];
   step.value = 1;
   showForm.value = false;
+  table.value.loading = false;
+};
+const submit = async () => {
+  try {
+    table.value.loading = true;
+    form.value.week = form.value.week?.join(",");
+    if (form.value.id) {
+      await resp(updatePublicize, form.value);
+    } else {
+      await resp(createPublicize, form.value);
+    }
+    reset();
+  } catch (error) {
+    reset();
+  }
 };
 
 const addTime = () => {
