@@ -2,13 +2,13 @@
   <div class="h-100 image-container relative flex-1">
     <div class="flex flex-col h-100 gr-2">
       <div class="w-100 flex justify-between container-header py-12 px-16">
-        <div class="flex gc-4">
+        <div class="flex gc-4 align-center">
           <div class="text-14 text-bold">
             {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
           </div>
 
           <a-popover position="bottom" trigger="click">
-            <a-button>
+            <a-button shape="round" type="text">
               <div>{{ t["更多"] }}</div>
               <IconDown />
             </a-button>
@@ -36,19 +36,14 @@
             </template>
           </a-popover>
         </div>
-        <div class="flex gc-4 align-center">
-          <a-button @click="previewImage">
+        <div>
+          <a-button shape="round" type="text" @click="previewImage">
             <IconRefresh />
           </a-button>
-          <!-- <div class="dispatch cursor-pointer px-16" @click="saveTemplate">
-            <span>{{ t["保存"] }}</span>
-          </div> -->
         </div>
       </div>
-      <div class="flex-1">
-        <div class="w-100 h-100 flex flex-s">
-          <img class="w-80 h-80" :src="previewImageSrc" />
-        </div>
+      <div class="flex-1 text-center h-100">
+        <img :src="previewImageSrc" />
       </div>
     </div>
   </div>
@@ -110,14 +105,15 @@ onMounted(async () => {
     line-height: 24px;
   }
 
-  img {
-    object-fit: contain;
-  }
   .tags {
     background-color: #333;
     color: white;
     border-radius: 2px;
     padding: 0 12px;
   }
+}
+img {
+  height: 100%;
+  object-fit: cover;
 }
 </style>

@@ -22,7 +22,10 @@
               {{ item.label }}
             </li>
           </ul>
-          <a-divider></a-divider>
+          <div class="flex justify-between align-center py-12">
+            <div>是否翻转</div>
+            <a-checkbox v-model="stageConfig.orientation"></a-checkbox>
+          </div>
           <div class="mb-12">{{ t["分屏"] }}</div>
           <ul class="flex w-100 flex-wrap direction">
             <li
@@ -129,10 +132,17 @@ const confirm = () => {
   stageConfig.value.subs = [];
   if (res) {
     const { width, height, scale } = res;
-    // setStageSize(width, height, Number(scale));
-
-    setStageSize(width, height, Number(scale));
-    splitScreen(width, height);
+    let w = 0;
+    let h = 0;
+    if (stageConfig.value.orientation) {
+      w = height;
+      h = width;
+    } else {
+      w = width;
+      h = height;
+    }
+    splitScreen(w, h);
+    setStageSize(w, h, Number(scale));
     setPerfectScale();
   }
 };
