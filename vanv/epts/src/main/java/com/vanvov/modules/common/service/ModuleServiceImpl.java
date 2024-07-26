@@ -945,9 +945,8 @@ public class ModuleServiceImpl implements IModuleService {
         // 模式 (单色/全彩)
         boolean mode = resolution != null && "0".equals(resolution.getMode());
         // 翻转
-        int degree = (resolution == null || resolution.getToRotate() == 0) ? 0 : 1;
-        // 方向
-        boolean orientation = subs.isOrientation();
+        int rotate = (resolution == null || resolution.getToRotate() == 0) ? 0 : 1;
+        int degree = subs.isOrientation() ? rotate == 1 ? 0 : 1 : rotate;
         // 单色颜色
         ShakeRGB.ShakeColor shakeColor = ShakeRGB.findShakeColor(subs.getDeviceColor());
         // 前置URL
@@ -1074,7 +1073,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 黑白
-                    images.add(!orientation ? degreeImage(degree, tbwCache) : tbwCache);
+                    images.add(degreeImage(degree, tbwCache));
 
                     BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     graphics = trwCache.createGraphics();
@@ -1083,7 +1082,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 红白
-                    images.add(!orientation ? degreeImage(degree, trwCache) : trwCache);
+                    images.add(degreeImage(degree, trwCache));
                 }
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
