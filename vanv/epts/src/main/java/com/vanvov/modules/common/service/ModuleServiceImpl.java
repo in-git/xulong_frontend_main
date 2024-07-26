@@ -1074,7 +1074,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 黑白
-                    images.add(orientation ? degreeImage(degree, tbwCache) : tbwCache);
+                    images.add(!orientation ? degreeImage(degree, tbwCache) : tbwCache);
 
                     BufferedImage trwCache = ImageUtils.createBufferImage(width, height, BufferedImage.TYPE_BYTE_BINARY, null);
                     graphics = trwCache.createGraphics();
@@ -1083,7 +1083,7 @@ public class ModuleServiceImpl implements IModuleService {
                     }
                     graphics.dispose();
                     // 红白
-                    images.add(orientation ? degreeImage(degree, trwCache) : trwCache);
+                    images.add(!orientation ? degreeImage(degree, trwCache) : trwCache);
                 }
                 // 绑定的商品
                 EptGoods ref = defId == null ? goodsMapper.selectById(tMap.get("a")) : goodsMapper.selectById(defId);
