@@ -1,9 +1,9 @@
-import { SelectOptionData } from '@arco-design/web-vue';
+import { SelectOptionData } from "@arco-design/web-vue";
 
 // eslint-disable-next-line no-shadow
-export enum EMAJOR {
-  MAIN = '0',
-  SUB = '1',
+export enum ENUM_MAJOR {
+  MAIN = "0",
+  SUB = "1"
 }
 export interface ITemplate {
   templateId?: string;
@@ -14,7 +14,7 @@ export interface ITemplate {
   imgSrc: string;
   scale: number;
   deptId: string;
-  share: '0' | '1';
+  share: "0" | "1";
   resolution: {
     resolutionId: string;
     width: number;
@@ -29,8 +29,8 @@ export interface ITemplate {
   resolutionHeight: number;
   templateList: Array<any>;
   /* 是否是主模板 */
-  major: EMAJOR;
-  goodsList?: any[]
+  major: ENUM_MAJOR;
+  goodsList?: any[];
 }
 export type TemplateStatistics = {
   desc: string;

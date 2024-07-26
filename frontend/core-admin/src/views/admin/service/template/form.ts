@@ -1,53 +1,21 @@
-import { EMAJOR, ITemplate } from "@/api/service/template/types";
+import { ENUM_MAJOR, ITemplate } from "@/api/service/template/types";
 import { ref } from "vue";
 
 /* 字段列表 */
-export const getFiledList = () => {
-  return [
-    {
-      param: "salePrice",
-      template: ""
-    },
-    {
-      param: "memberPrice",
-      template: ""
-    },
-    {
-      param: "stock",
-      template: ""
-    },
-    {
-      param: "stock",
-      template: "",
-      title: "库存"
-    },
-    {
-      param: "O",
-      template: "",
-      title: "O"
-    },
-    {
-      param: "F",
-      template: "",
-      title: "F"
-    },
-    {
-      param: "N",
-      template: "",
-      title: "N"
-    },
-    {
-      param: "P",
-      template: "",
-      title: "P"
-    },
-    {
-      param: "C",
-      template: "",
-      title: "C"
-    }
-  ];
-};
+export const templateList = [
+  {
+    param: "salePrice",
+    template: ""
+  },
+  {
+    param: "memberPrice",
+    template: ""
+  },
+  {
+    param: "stock",
+    template: ""
+  }
+];
 const formObject: ITemplate = {
   templateId: "",
   templateName: "",
@@ -70,9 +38,9 @@ const formObject: ITemplate = {
   resolutionDesc: "",
   resolutionWidth: 0,
   resolutionHeight: 0,
-  major: EMAJOR.MAIN,
+  major: ENUM_MAJOR.MAIN,
   /* 关联的模板列表 */
-  templateList: getFiledList()
+  templateList
 };
 
 export const form = ref<ITemplate>({
@@ -80,10 +48,13 @@ export const form = ref<ITemplate>({
 });
 
 export function resetForm() {
-  formObject.templateList = getFiledList();
   form.value = {
     ...formObject
   };
+  formObject.templateList = templateList.map((e) => {
+    e.param = "";
+    return e;
+  });
 }
 export const orderList = [];
 export const paramOptions = [
@@ -98,6 +69,26 @@ export const paramOptions = [
   {
     label: "库存",
     value: "stock"
+  },
+  {
+    value: "O",
+    label: "O"
+  },
+  {
+    value: "F",
+    label: "F"
+  },
+  {
+    value: "N",
+    label: "N"
+  },
+  {
+    value: "P",
+    label: "P"
+  },
+  {
+    value: "C",
+    label: "C"
   }
 ];
 export const mojorList = [

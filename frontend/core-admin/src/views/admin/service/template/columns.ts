@@ -53,18 +53,6 @@ export const columns: Array<TableColumnData> = [
     },
     width: 120
   },
-  // {
-  //   title: "宽",
-  //   dataIndex: "resolutionWidth",
-  // },
-  // {
-  //   title: "高",
-  //   dataIndex: "resolutionHeight",
-  // },
-  // {
-  //   title: "模板ID",
-  //   dataIndex: "templateId",
-  // },
   {
     title: "操作",
     dataIndex: "optional",

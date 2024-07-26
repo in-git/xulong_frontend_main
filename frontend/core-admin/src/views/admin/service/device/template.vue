@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { preview } from "@/api/service/priceTag/priceTag";
 import { listTemplate } from "@/api/service/template/template";
-import { EMAJOR, ITemplate } from "@/api/service/template/types";
+import { ENUM_MAJOR, ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
@@ -76,7 +76,7 @@ const query = ref<Required<IQueryParams>>({
   total: 0,
   resolutionId: "",
   templateName: "",
-  major: EMAJOR.MAIN,
+  major: ENUM_MAJOR.MAIN,
   orderByColumn: "create_time",
   isAsc: "desc",
   scoped: "0",

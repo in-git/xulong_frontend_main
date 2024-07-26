@@ -93,7 +93,7 @@
         </template>
 
         <template #major="{ record }">
-          <a-tag v-if="`${record.major}` === EMAJOR.MAIN">{{ t["主"] }}</a-tag>
+          <a-tag v-if="`${record.major}` === ENUM_MAJOR.MAIN">{{ t["主"] }}</a-tag>
           <a-tag v-else>{{ t["副"] }}</a-tag>
         </template>
 
@@ -163,7 +163,11 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item v-if="form.major === EMAJOR.MAIN" field="templateColor" :label="t['关联模板']">
+        <a-form-item
+          v-if="form.major === ENUM_MAJOR.MAIN"
+          field="templateColor"
+          :label="t['关联模板']"
+        >
           <div class="flex gr-8 flex-col">
             <div
               v-for="(item, key) in form.templateList"
@@ -172,7 +176,7 @@
             >
               <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
                 <template v-for="(item, key) in paramOptions" :key="key">
-                  <a-option :value="item.value">{{ ts[item.label] }}</a-option>
+                  <a-option :value="item.value">{{ ts[item.label] || item.label }}</a-option>
                 </template>
               </a-select>
               <a-select
@@ -229,7 +233,7 @@ import {
   refOptions,
   updateTemplate
 } from "@/api/service/template/template";
-import { EMAJOR, ITemplate } from "@/api/service/template/types";
+import { ENUM_MAJOR, ITemplate } from "@/api/service/template/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
@@ -241,7 +245,7 @@ import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
-import { form, getFiledList, mojorList, paramOptions, resetForm } from "./form";
+import { form, templateList, mojorList, paramOptions, resetForm } from "./form";
 
 const newTemplate = ref({
   show: false,
@@ -326,14 +330,14 @@ const editTemplate = async (record: ITemplate) => {
   resetForm();
   form.value = record;
   if (!record.templateList || record.templateList.length === 0) {
-    form.value.templateList = getFiledList();
+    form.value.templateList = templateList;
   }
   /* 补充的列表 */
 
   form.value.templateList = form.value.templateList.concat(
     JSON.parse(
       JSON.stringify(
-        new Array(3 - record.templateList.length).fill({
+        new Array(Math.abs(3 - record.templateList.length)).fill({
           param: "",
           template: ""
         })
@@ -370,6 +374,7 @@ async function saveOrUpdate() {
   modelBox.value = false;
   getResult(result.code, result.msg);
   resetForm();
+  form.value.templateList = templateList;
 }
 
 /* 删除选中的项目 */
@@ -420,16 +425,6 @@ const submit = async () => {
 };
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
-  getList();
-};
-/**
- * 注释:重置筛选
- *
- * */
-const resetQuery = () => {
-  query.value = {
-    ...queryObject
-  };
   getList();
 };
 

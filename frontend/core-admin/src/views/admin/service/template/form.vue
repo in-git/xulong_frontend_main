@@ -38,7 +38,11 @@
         </a-select>
       </a-form-item>
 
-      <a-form-item v-if="form.major === EMAJOR.MAIN" field="templateColor" :label="t['关联模板']">
+      <a-form-item
+        v-if="form.major === ENUM_MAJOR.MAIN"
+        field="templateColor"
+        :label="t['关联模板']"
+      >
         <div class="flex gr-8 flex-col">
           <div
             v-for="(item, key) in form.templateList"
@@ -72,7 +76,7 @@
 
 <script setup lang="ts">
 import { updateTemplate } from "@/api/service/template/template";
-import { EMAJOR } from "@/api/service/template/types";
+import { ENUM_MAJOR } from "@/api/service/template/types";
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { SelectOptionData } from "@arco-design/web-vue";
