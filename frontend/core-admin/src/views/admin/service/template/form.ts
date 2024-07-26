@@ -15,6 +15,36 @@ export const getFiledList = () => {
     {
       param: "stock",
       template: ""
+    },
+    {
+      param: "stock",
+      template: "",
+      title: "库存"
+    },
+    {
+      param: "O",
+      template: "",
+      title: "O"
+    },
+    {
+      param: "F",
+      template: "",
+      title: "F"
+    },
+    {
+      param: "N",
+      template: "",
+      title: "N"
+    },
+    {
+      param: "P",
+      template: "",
+      title: "P"
+    },
+    {
+      param: "C",
+      template: "",
+      title: "C"
     }
   ];
 };
