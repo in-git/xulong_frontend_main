@@ -15,9 +15,9 @@ export const getFiledList = () => {
       title: "会员价"
     },
     {
-      param: "F",
+      param: "stock",
       template: "",
-      title: "F"
+      title: "库存"
     }
   ];
 };
