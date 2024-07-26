@@ -62,10 +62,10 @@ public class EptPublicizeVo extends PramsVo implements Serializable {
     private Long materialsBytes;
 
     /**
-     * 目标类型(0选择设备 1全部设备 2分组设备)
+     * 目标类型(0选择设备 1分组设备 2全部设备)
      */
     @FieldExecuteAttr(required = "目标类型不能为空")
-    @ExcelProperty("目标类型(0选择设备 1全部设备 2分组设备)")
+    @ExcelProperty("目标类型(0选择设备 1分组设备 2全部设备)")
     private String type;
 
     /**

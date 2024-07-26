@@ -154,7 +154,7 @@ public interface IEptMediaDeviceService extends ICommonService<EptMediaDevice, E
      *
      * @param deptId 门店ID
      */
-    List<Map<String, String>> options(Long deptId,boolean category);
+    List<Map<String, String>> options(Long deptId, boolean category);
 
     /**
      * 设备批量分组
