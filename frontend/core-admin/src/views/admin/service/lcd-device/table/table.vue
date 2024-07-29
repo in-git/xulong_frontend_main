@@ -98,8 +98,12 @@ const pageSizeChange = (pageSize: number) => {
 };
 
 const changeGroup = async (record: Media) => {
+  let label: string = record.label.join(",");
+  if (label.startsWith(",")) {
+    label = label.slice(1);
+  }
   await resp(labelGroup, {
-    label: record.label.join(","),
+    label,
     mediaIds: [record.mediaId]
   });
   list();
