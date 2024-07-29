@@ -143,9 +143,9 @@
           <a-select v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
         </a-form-item>
 
-        <a-form-item field="mojor" :label="t['模式']">
+        <a-form-item field="major" :label="t['模式']">
           <a-radio-group v-model="form.major">
-            <a-radio v-for="(item, key) in mojorList" :key="key" :value="item.value">
+            <a-radio v-for="(item, key) in majorList" :key="key" :value="item.value">
               {{ t[item.label] }}
             </a-radio>
           </a-radio-group>
@@ -243,9 +243,9 @@ import { deviceColorList, isList, scopeOptions } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";
-import { columns } from "./columns";
-import { getResolution, resolutionList } from "./data";
-import { form, templateList, mojorList, paramOptions, resetForm } from "./form";
+import { columns } from "./data/columns";
+import { getResolution, resolutionList } from "./data/data";
+import { form, templateList, majorList, paramOptions, resetForm } from "./data/form";
 
 const newTemplate = ref({
   show: false,
@@ -332,18 +332,6 @@ const editTemplate = async (record: ITemplate) => {
   if (!record.templateList || record.templateList.length === 0) {
     form.value.templateList = templateList;
   }
-  /* 补充的列表 */
-
-  form.value.templateList = form.value.templateList.concat(
-    JSON.parse(
-      JSON.stringify(
-        new Array(Math.abs(3 - record.templateList.length)).fill({
-          param: "",
-          template: ""
-        })
-      )
-    )
-  );
   await getTemplateOptions(record.templateId || "");
   getResolution();
   modelBox.value = true;

@@ -1,6 +1,40 @@
 import { ENUM_MAJOR, ITemplate } from "@/api/service/template/types";
 import { ref } from "vue";
 
+export const paramOptions = [
+  {
+    label: "促销价",
+    value: "salePrice"
+  },
+  {
+    label: "会员价",
+    value: "memberPrice"
+  },
+  {
+    label: "库存",
+    value: "stock"
+  },
+  {
+    value: "O",
+    label: "O"
+  },
+  {
+    value: "F",
+    label: "F"
+  },
+  {
+    value: "N",
+    label: "N"
+  },
+  {
+    value: "P",
+    label: "P"
+  },
+  {
+    value: "C",
+    label: "C"
+  }
+];
 /* 字段列表 */
 export const templateList = [
   {
@@ -40,7 +74,12 @@ const formObject: ITemplate = {
   resolutionHeight: 0,
   major: ENUM_MAJOR.MAIN,
   /* 关联的模板列表 */
-  templateList
+  templateList: paramOptions.map((e) => {
+    return {
+      param: e.label,
+      template: ""
+    };
+  })
 };
 
 export const form = ref<ITemplate>({
@@ -51,47 +90,16 @@ export function resetForm() {
   form.value = {
     ...formObject
   };
-  formObject.templateList = templateList.map((e) => {
-    e.param = "";
-    return e;
+  formObject.templateList = paramOptions.map((e) => {
+    return {
+      param: e.label,
+      template: ""
+    };
   });
 }
 export const orderList = [];
-export const paramOptions = [
-  {
-    label: "促销价",
-    value: "salePrice"
-  },
-  {
-    label: "会员价",
-    value: "memberPrice"
-  },
-  {
-    label: "库存",
-    value: "stock"
-  },
-  {
-    value: "O",
-    label: "O"
-  },
-  {
-    value: "F",
-    label: "F"
-  },
-  {
-    value: "N",
-    label: "N"
-  },
-  {
-    value: "P",
-    label: "P"
-  },
-  {
-    value: "C",
-    label: "C"
-  }
-];
-export const mojorList = [
+
+export const majorList = [
   {
     label: "主模板",
     value: "0"
