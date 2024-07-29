@@ -36,6 +36,14 @@ export const paramOptions = [
     label: "C"
   }
 ];
+const getOptions = () => {
+  return useCloned(paramOptions).cloned.value.map((e) => {
+    return {
+      param: e.value,
+      template: ""
+    };
+  });
+};
 /* 字段列表 */
 export const templateList = [
   {
@@ -91,13 +99,9 @@ export function resetForm() {
   form.value = {
     ...formObject
   };
-  formObject.templateList = paramOptions.map((e) => {
-    return {
-      param: e.label,
-      template: ""
-    };
-  });
+  formObject.templateList = getOptions();
 }
+
 export const orderList = [];
 
 export const majorList = [
