@@ -1,4 +1,5 @@
 import { ENUM_MAJOR, ITemplate } from "@/api/service/template/types";
+import { useCloned } from "@vueuse/core";
 import { ref } from "vue";
 
 export const paramOptions = [
@@ -74,9 +75,9 @@ const formObject: ITemplate = {
   resolutionHeight: 0,
   major: ENUM_MAJOR.MAIN,
   /* 关联的模板列表 */
-  templateList: paramOptions.map((e) => {
+  templateList: useCloned(paramOptions).cloned.value.map((e) => {
     return {
-      param: e.label,
+      param: e.value,
       template: ""
     };
   })

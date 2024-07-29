@@ -42,7 +42,7 @@
           </a-button>
         </div>
       </div>
-      <div class="flex-1 text-center h-100">
+      <div class="flex-1 text-center h-100 p-12 image-preview">
         <img :src="previewImageSrc" />
       </div>
     </div>
@@ -91,7 +91,6 @@ onMounted(async () => {
 .image-container {
   background-color: #f8f8f8;
   color: black;
-  max-height: 500px;
   .container-header {
     background-color: white;
     line-height: 24px;
@@ -113,7 +112,10 @@ onMounted(async () => {
   }
 }
 img {
-  height: 100%;
+  width: 100%;
   object-fit: cover;
+}
+.image-preview {
+  overflow-y: auto;
 }
 </style>
