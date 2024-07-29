@@ -23,8 +23,12 @@
             </li>
           </ul>
           <div class="flex justify-between align-center py-12">
-            <div>是否翻转</div>
-            <a-checkbox v-model="stageConfig.orientation"></a-checkbox>
+            <div>水平翻转</div>
+            <a-checkbox v-model="stageConfig.flipX"></a-checkbox>
+          </div>
+          <div class="flex justify-between align-center py-12">
+            <div>垂直翻转</div>
+            <a-checkbox v-model="stageConfig.flipY"></a-checkbox>
           </div>
           <div class="mb-12">{{ t["分屏"] }}</div>
           <ul class="flex w-100 flex-wrap direction">
@@ -134,7 +138,7 @@ const confirm = () => {
     const { width, height, scale } = res;
     let w = 0;
     let h = 0;
-    if (stageConfig.value.orientation) {
+    if (stageConfig.value.flipX) {
       w = height;
       h = width;
     } else {

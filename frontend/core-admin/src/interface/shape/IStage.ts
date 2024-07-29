@@ -86,6 +86,8 @@ export interface IStage {
   components: IShapeProps[];
   /* 别名 */
   alias?: "a" | "b";
-  /* 是否翻转 */
-  orientation: boolean;
+  /* 翻转成水平 */
+  flipX: boolean;
+  /* 翻转成垂直 */
+  flipY: boolean;
 }
