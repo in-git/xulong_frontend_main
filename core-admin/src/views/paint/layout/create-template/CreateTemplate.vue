@@ -1,14 +1,11 @@
 <template>
   <div v-show="show" class="wrap flex flex-s">
     <div class="inner flex flex-col justify-between">
-      <div class="input">
-        <input
-          ref="input"
-          v-model="stageConfig.name"
-          type="text"
-          :placeholder="t['请输入模板名称']"
-        />
+      <div class="flex justify-between w-100">
+        <a-input v-model="stageConfig.name" type="text" :placeholder="t['请输入模板名称']" />
+        <a-button type="primary" @click="confirm">{{ t["确定"] }}</a-button>
       </div>
+
       <div class="flex-1 flex gc-8">
         <div class="sidebar">
           <div class="mb-12">{{ t["价签颜色"] }}</div>
@@ -22,14 +19,8 @@
               {{ item.label }}
             </li>
           </ul>
-          <div class="flex justify-between align-center py-12">
-            <div>水平翻转</div>
-            <a-checkbox v-model="stageConfig.flipX"></a-checkbox>
-          </div>
-          <div class="flex justify-between align-center py-12">
-            <div>垂直翻转</div>
-            <a-checkbox v-model="stageConfig.flipY"></a-checkbox>
-          </div>
+          <Flip @change="onChange"></Flip>
+
           <div class="mb-12">{{ t["分屏"] }}</div>
           <ul class="flex w-100 flex-wrap direction">
             <li
@@ -63,10 +54,6 @@
           </ul>
         </div>
       </div>
-
-      <div class="text-center">
-        <div class="confirm" @click="confirm">{{ t["确定"] }}</div>
-      </div>
     </div>
   </div>
 </template>
@@ -84,19 +71,24 @@ import {
 import { deviceColorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
-import { CSSProperties, onMounted, ref, watch } from "vue";
+import { CSSProperties, watch } from "vue";
 import { IDirection, directions, splitScreen } from "./create-template";
+import Flip from "./Flip.vue";
 
 const t = translate("模板模块");
 
 const emit = defineEmits(["update:show"]);
+
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;
 };
-const input = ref();
+const onChange = (item: any) => {
+  stageConfig.value.flipX = item.flipX;
+  stageConfig.value.flipY = item.flipY;
+};
 const props = defineProps<{
   show: boolean;
 }>();
@@ -114,12 +106,7 @@ const shapeStyle = (item: IResolution): CSSProperties => {
     width: `${40}px`
   };
 };
-onMounted(() => {
-  const inputEl = input.value as HTMLInputElement;
-  inputEl.onfocus = () => {
-    inputEl.select();
-  };
-});
+
 const selectColor = (color: any) => {
   stageConfig.value.deviceColor = color;
 };
@@ -138,7 +125,7 @@ const confirm = () => {
     const { width, height, scale } = res;
     let w = 0;
     let h = 0;
-    if (stageConfig.value.flipX) {
+    if (stageConfig.value.flipY) {
       w = height;
       h = width;
     } else {

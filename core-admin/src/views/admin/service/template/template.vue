@@ -342,7 +342,6 @@ const selectedKeys = ref([]);
 onMounted(async () => {
   /* 价签尺寸列表 */
   const result = await listResolution();
-
   ratioList.value = result.rows.map((item) => {
     return {
       label: item.description,
