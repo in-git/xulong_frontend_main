@@ -125,7 +125,7 @@ const confirm = () => {
     const { width, height, scale } = res;
     let w = 0;
     let h = 0;
-    if (stageConfig.value.flipX) {
+    if (!stageConfig.value.flipX) {
       w = height;
       h = width;
     } else {
