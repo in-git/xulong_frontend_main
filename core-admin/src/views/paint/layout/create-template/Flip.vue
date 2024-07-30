@@ -33,13 +33,13 @@ const data = [
     rotate: 90
   },
   {
-    flipX: false,
-    swap: true,
+    flipX: true,
+    swap: false,
     rotate: 180
   },
   {
-    flipX: true,
-    swap: false,
+    flipX: false,
+    swap: true,
     rotate: -90
   }
 ];
