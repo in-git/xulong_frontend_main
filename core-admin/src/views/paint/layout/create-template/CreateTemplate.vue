@@ -87,7 +87,7 @@ const selectDirection = (item: IDirection) => {
 };
 const onChange = (item: any) => {
   stageConfig.value.flipX = item.flipX;
-  stageConfig.value.flipY = item.flipY;
+  stageConfig.value.swap = item.swap;
 };
 const props = defineProps<{
   show: boolean;

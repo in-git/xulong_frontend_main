@@ -24,22 +24,22 @@ const active = ref(0);
 const data = [
   {
     flipX: false,
-    flipY: false,
+    swap: false,
     rotate: 0
   },
   {
     flipX: true,
-    flipY: true,
+    swap: true,
     rotate: 90
   },
   {
     flipX: false,
-    flipY: true,
+    swap: true,
     rotate: 180
   },
   {
     flipX: true,
-    flipY: false,
+    swap: false,
     rotate: -90
   }
 ];

@@ -36,7 +36,7 @@ export const paramOptions = [
     label: "C"
   }
 ];
-const getOptions = () => {
+export const getFieldOptions = () => {
   return useCloned(paramOptions).cloned.value.map((e) => {
     return {
       param: e.value,
@@ -99,7 +99,7 @@ export function resetForm() {
   form.value = {
     ...formObject
   };
-  formObject.templateList = getOptions();
+  formObject.templateList = getFieldOptions();
 }
 
 export const orderList = [];

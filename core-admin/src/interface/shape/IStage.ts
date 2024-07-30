@@ -89,5 +89,5 @@ export interface IStage {
   /* 翻转成水平 */
   flipX: boolean;
   /* 翻转成垂直 */
-  flipY: boolean;
+  swap: boolean;
 }

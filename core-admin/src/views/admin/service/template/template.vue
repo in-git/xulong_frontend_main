@@ -245,7 +245,14 @@ import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./data/columns";
 import { getResolution, resolutionList } from "./data/data";
-import { form, templateList, majorList, paramOptions, resetForm } from "./data/form";
+import {
+  form,
+  templateList,
+  majorList,
+  paramOptions,
+  resetForm,
+  getFieldOptions
+} from "./data/form";
 
 const newTemplate = ref({
   show: false,
@@ -301,8 +308,8 @@ const getList = () => {
     loading.value = false;
     tableData.value = res.rows.map((e) => {
       e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
-      if (!e.templateList) {
-        e.templateList = form.value.templateList;
+      if (!e.templateList || e.templateList.length === 0) {
+        e.templateList = getFieldOptions();
       }
       return e;
     });
@@ -329,8 +336,10 @@ function pageChange(index: number) {
 const editTemplate = async (record: ITemplate) => {
   resetForm();
   form.value = record;
+  console.log(record.templateList);
+
   if (!record.templateList || record.templateList.length === 0) {
-    form.value.templateList = templateList;
+    form.value.templateList = getFieldOptions();
   }
   await getTemplateOptions(record.templateId || "");
   getResolution();
