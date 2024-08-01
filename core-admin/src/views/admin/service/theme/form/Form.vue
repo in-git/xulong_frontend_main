@@ -23,7 +23,7 @@
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
         <a-form-item required label="分类" field="category">
-          <a-select v-model="themForm.category" :options="categoryList"></a-select>
+          <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 
         <a-form-item required label="宽度" field="width" disabled>
@@ -45,17 +45,15 @@
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
-import { getDictList } from "@/api/service/dict/utils";
-import { DICT_ENUM } from "@/enum/dict.enum";
+
 import { showBoard, showForm, themForm } from "../data/form";
+import { getCategoryList } from "../data/curd";
+import { themeCategoryList } from "../data/table";
 
 const loading = ref(false);
-const categoryList = ref();
 
 const resolutionList = ref<IResolution[]>([]);
-const getCategoryList = async () => {
-  categoryList.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
-};
+
 const submit = async () => {
   showForm.value = false;
   showBoard.value = true;

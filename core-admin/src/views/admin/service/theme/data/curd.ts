@@ -1,7 +1,9 @@
 import { deleteTheme, getTheme, listTheme } from "@/api/service/theme/theme";
+import { getDictList } from "@/api/service/dict/utils";
+import { DICT_ENUM } from "@/enum/dict.enum";
 import { componentList, componentObj, currentComponent } from "../board/data/data";
 import { resetForm, showForm, themForm } from "./form";
-import { keys, query, table } from "./table";
+import { keys, query, table, themeCategoryList } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -36,4 +38,7 @@ export const del = async (id?: string) => {
 export const search = () => {
   query.value.pageNum = 1;
   list();
+};
+export const getCategoryList = async () => {
+  themeCategoryList.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
 };

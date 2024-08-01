@@ -1,12 +1,16 @@
 <template>
   <div class="board-head px-12">
-    <div class="flex justify-between align-center h-100">
-      <div class="flex" style="height: 28px">
-        <a-input v-model="themForm.themeName" allow-clear>
-          <template #prepend> 标题 </template>
-        </a-input>
-        <a-divider direction="vertical"></a-divider>
-        <a-link class="text-nowrap" @click="visible = true"> 选择背景 </a-link>
+    <div class="flex justify-between align-center h-100" style="height: 42px">
+      <div class="flex">
+        <div class="flex">
+          <a-input v-model="themForm.themeName" allow-clear>
+            <template #prepend> 标题 </template>
+          </a-input>
+          <a-divider direction="vertical"></a-divider>
+          <a-link class="text-nowrap" @click="visible = true"> 选择背景 </a-link>
+        </div>
+        <a-select v-model="themForm.category" style="width: 200px" :options="themeCategoryList">
+        </a-select>
       </div>
       <div class="flex gc-4">
         <a-button size="mini" @click="close">取消</a-button>
@@ -26,6 +30,7 @@ import { ref } from "vue";
 import { list } from "../../data/curd";
 import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList } from "../data/data";
+import { themeCategoryList } from "../../data/table";
 
 const visible = ref(false);
 

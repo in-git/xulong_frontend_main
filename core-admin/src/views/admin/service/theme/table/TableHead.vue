@@ -22,6 +22,16 @@
             </a-form-item>
           </a-col>
           <a-col :span="6">
+            <a-form-item label="主题分类">
+              <a-select
+                v-model="query.category"
+                allow-clear
+                :options="themeCategoryList"
+                @clear="search"
+              />
+            </a-form-item>
+          </a-col>
+          <a-col :span="6">
             <div class="flex gc-12">
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>
               <a-button type="primary" @click="list"> {{ tc["查询"] }}</a-button>
@@ -48,7 +58,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { create, list, search } from "../data/curd";
-import { query } from "../data/table";
+import { query, themeCategoryList } from "../data/table";
 
 const tc = translate("公共模块");
 </script>
