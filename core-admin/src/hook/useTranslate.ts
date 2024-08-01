@@ -11,7 +11,7 @@ export default function translate(module: string): Ref<any> {
       if (message) {
         setLang(local);
       } else {
-        setLang("zh");
+        setLang("en");
       }
     }
     return lang.value.message[module];

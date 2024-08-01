@@ -30,6 +30,7 @@
             search-button
             allow-clear
             @search="search"
+            @keydown.enter="search"
           ></a-input-search>
 
           <div class="flex text-nowrap align-center gc-12">

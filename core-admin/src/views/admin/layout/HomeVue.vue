@@ -45,13 +45,13 @@ import { breadcrumbItems } from "./sidebar/data";
 const tc = translate("菜单");
 
 const sysStore = systemStore();
-const initLang = async () => {
-  if (sysStore.$state.language.local) {
-    setLang(sysStore.$state.language.local);
-  } else {
-    setProfile();
-  }
-};
+// const initLang = async () => {
+//   if (sysStore.$state.language.local) {
+//     setLang(sysStore.$state.language.local);
+//   } else {
+//     setProfile();
+//   }
+// };
 /**
  * 注释:初始化页面设置
  *
@@ -67,7 +67,7 @@ const getPageSetting = async () => {
 };
 
 onMounted(async () => {
-  await initLang();
+  // await initLang();
   getPageSetting();
 });
 </script>

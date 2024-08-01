@@ -85,9 +85,7 @@ const pageChange = (page: number) => {
   list();
 };
 
-const onChange = () => {
-  console.log("===");
-};
+const onChange = () => {};
 </script>
 
 <style lang="scss" scoped></style>

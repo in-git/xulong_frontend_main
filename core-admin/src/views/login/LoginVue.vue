@@ -50,12 +50,11 @@
 </template>
 
 <script setup lang="ts">
-import { login } from "@/api/service/user";
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-// eslint-disable-next-line import/no-cycle
 import { setProfile } from "@/api/service/user/utils";
+import { login } from "@/api/service/user";
 import { gotoHome } from "./routers";
 
 interface FormState {
@@ -142,7 +141,6 @@ const onFinish = async () => {
   loading.value = true;
   try {
     const result = await login(formState.value.username, formState.value.password);
-
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
@@ -172,6 +170,10 @@ const onFinish = async () => {
   width: 100vw;
   height: 100vh;
   position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
   .login-form {
     background-color: white;
     backdrop-filter: blur(2px);

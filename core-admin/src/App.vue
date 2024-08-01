@@ -1,7 +1,6 @@
 <template>
   <a-config-provider :size="'small'" :locale="comLang || enUS">
-    <HomeVue v-if="store.$state.token"></HomeVue>
-    <LoginVue v-else></LoginVue>
+    <HomeVue></HomeVue>
   </a-config-provider>
 </template>
 
@@ -12,8 +11,6 @@ import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
 import { computed, watch, onMounted } from "vue";
 import { useMagicKeys } from "@vueuse/core";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
-import LoginVue from "./views/login/LoginVue.vue";
-import { userStore } from "./store/modules/user/user";
 import { getLangList, langList } from "./i18n";
 
 onMounted(async () => {
@@ -21,7 +18,6 @@ onMounted(async () => {
 });
 const keys = useMagicKeys();
 const shiftCtrlF10 = keys["Shift+Ctrl+F10"];
-const store = userStore();
 const comLang = computed(() => {
   const locales: any = {
     zh: zhCN,

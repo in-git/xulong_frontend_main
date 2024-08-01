@@ -106,7 +106,7 @@ export const dispatch = async (record: Media) => {
     }
     dispatchModal.value = true;
   } catch (error) {
-    console.log(error);
+    // error
   }
 };
 

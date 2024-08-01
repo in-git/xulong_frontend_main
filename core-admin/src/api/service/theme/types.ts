@@ -11,4 +11,5 @@ export interface LcdTheme {
   image: DragBox[];
   scale: number;
   imgSrc: string;
+  category: string;
 }

@@ -51,7 +51,6 @@ const options = [
 const onChange = (value: any) => {
   system.$state.baseUrl = value;
   localStorage.setItem(LocalForageEnum.BASE_URL, value);
-
   logoff();
 };
 </script>

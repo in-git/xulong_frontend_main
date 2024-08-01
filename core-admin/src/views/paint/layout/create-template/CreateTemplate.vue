@@ -88,13 +88,14 @@ import {
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
-
-import { deviceColorList } from "@/data/system/selection";
+import { ref, onMounted, CSSProperties } from "vue";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
-import { CSSProperties } from "vue";
+import { getDictList } from "@/api/service/dict/utils";
+import { DICT_ENUM } from "@/enum/dict.enum";
 import { IDirection, directions, splitScreen } from "./create-template";
 
+const deviceColorList = ref();
 const t = translate("模板模块");
 
 const emit = defineEmits(["update:show"]);
@@ -102,7 +103,9 @@ const emit = defineEmits(["update:show"]);
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;
 };
-
+const getDeviceList = async () => {
+  deviceColorList.value = await getDictList(DICT_ENUM.DEVICE_COLOR);
+};
 const props = defineProps<{
   show: boolean;
 }>();
@@ -151,6 +154,10 @@ const confirm = () => {
     setPerfectScale();
   }
 };
+
+onMounted(() => {
+  getDeviceList();
+});
 </script>
 
 <style lang="scss" scoped>
