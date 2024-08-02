@@ -61,7 +61,7 @@
         <a-form-item :label="t['菜单名称']" field="menuName" required>
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <a-form-item label="Parent">
+        <!-- <a-form-item label="Parent">
           <a-tree-select
             v-model="formData.parentId"
             :expanded-keys="[]"
@@ -74,7 +74,7 @@
               icon: 'none'
             }"
           ></a-tree-select>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item field="orderNum" :label="t['排序']" required>
           <a-input-number v-model="formData.orderNum"></a-input-number>
         </a-form-item>
@@ -102,21 +102,21 @@
             </template>
           </a-popover>
         </a-form-item>
-        <a-form-item field="path" label="Menu Type">
+        <!-- <a-form-item field="path" label="Menu Type">
           <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
-        </a-form-item>
-        <a-form-item field="menuType" label="Router">
+        </a-form-item> -->
+        <!-- <a-form-item field="path" label="Router">
           <a-input v-model="formData.path" :options="typeOptions"></a-input>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item v-if="formData.menuType === 'C'" label="Auth" field="perms">
           <a-input v-model="formData.perms"></a-input>
         </a-form-item>
-        <a-form-item field="visible" label="Show">
+        <!-- <a-form-item field="visible" label="Show">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
           </a-radio-group>
-        </a-form-item>
+        </a-form-item> -->
         <a-form-item>
           <a-button html-type="submit">{{ t["保存"] }}</a-button>
         </a-form-item>

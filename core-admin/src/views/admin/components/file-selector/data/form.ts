@@ -5,7 +5,7 @@ export const libraryForm = ref<Library>({
   resId: "",
   name: "",
   type: "0",
-  lang: "zh",
+  lang: "th",
   word: "",
   uri: "",
   md5: "",

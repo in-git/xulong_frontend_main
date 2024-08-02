@@ -15,7 +15,6 @@
     <a-drawer
       v-model:visible="showForm"
       popup-container=".drawer"
-      title="Edit"
       width="500px"
       :footer="false"
       :mask-closable="false"

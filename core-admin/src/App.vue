@@ -1,5 +1,5 @@
 <template>
-  <a-config-provider :locale="locales[mode] || enUS">
+  <a-config-provider :locale="th">
     <HomeVue v-if="getToken()"></HomeVue>
     <LoginVue v-else></LoginVue>
   </a-config-provider>

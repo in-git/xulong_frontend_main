@@ -4,7 +4,6 @@
     <a-drawer
       v-model:visible="showForm"
       popup-container=".drawer"
-      title="EDIT"
       width="500px"
       :footer="false"
       :mask-closable="false"

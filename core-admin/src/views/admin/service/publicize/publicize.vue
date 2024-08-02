@@ -5,7 +5,6 @@
       v-model:visible="showForm"
       width="800px"
       popup-container=".draw"
-      title="Edit"
       :footer="false"
       :mask-closable="false"
     >

@@ -15,9 +15,9 @@
       </a-form-item>
       <a-form-item :label="t['角色分配']">
         <div class="w-100">
-          <div>
+          <!-- <div>
             <a-checkbox v-model="checkStrictly" v-auth>Relevancy</a-checkbox>
-          </div>
+          </div> -->
           <a-card class="tree w-100">
             <a-tree
               v-model:checked-keys="form.menuIds"
