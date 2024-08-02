@@ -4,7 +4,6 @@
     <CardVue></CardVue>
     <a-drawer
       v-model:visible="showLibraryForm"
-      title="Create"
       width="400px"
       popup-container=".main-layout"
       :footer="false"
