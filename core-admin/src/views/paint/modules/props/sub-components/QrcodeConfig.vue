@@ -43,6 +43,7 @@ import { colorList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { watch } from "vue";
 import ColorPicker from "../../components/color-picker/ColorPicker.vue";
+import { getColorList } from "../../data/common";
 
 const t = translate("模板模块");
 

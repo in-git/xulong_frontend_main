@@ -2,6 +2,7 @@ import { delGoods, getGoods, listGoods } from "@/api/service/goods/goods";
 import { queryField } from "@/api/service/field/field";
 import { resp } from "@/utils/form";
 import { queryCategory } from "@/api/service/classify/classify";
+import { toCamelCase } from "@/utils/format";
 import { categoryList, query, selectedKeys, table } from "./table";
 import { extendsFields, fileList, form, resetForm, showGoods } from "./form";
 
@@ -26,8 +27,7 @@ export const getList = async () => {
           return null;
         });
         if (!target) return;
-        //    @ts-ignore
-        e[target.fieldCode] = v.value;
+        e[toCamelCase(target.fieldCode)] = v.value;
       });
     }
     return e;
