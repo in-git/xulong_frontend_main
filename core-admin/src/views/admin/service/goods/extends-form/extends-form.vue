@@ -6,7 +6,6 @@
           <a-form-item
             v-for="(item, key) in form.expands"
             :key="key"
-            field="goodsName"
             :rules="{ message: tc['校验失败'] }"
             :label="item.fieldName"
           >
@@ -23,6 +22,7 @@ import translate from "@/hook/useTranslate";
 import { form } from "../form";
 
 const tc = translate("公共模块");
+console.log(form.value.expands);
 </script>
 
 <style lang="scss" scoped>

@@ -286,7 +286,7 @@ const shareOptions = [
     }
   }
 ];
-async function getList() {
+const getList = async () => {
   tableLoading.value = true;
   const res = await listGoods({
     ...query.value
@@ -308,12 +308,12 @@ async function getList() {
         });
         if (!target) return;
         //    @ts-ignore
-        e[target.fieldCode] = v.value;
+        e[toCamelCase(target.fieldCode)] = v.value;
       });
     }
     return e;
   });
-}
+};
 
 onMounted(async () => {
   await getList();
@@ -403,6 +403,8 @@ const columnsData = computed(() => {
       }) > -1
     );
   });
+  console.log(result);
+
   return result;
 });
 // const refresh = () => {
