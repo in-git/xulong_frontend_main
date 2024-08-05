@@ -168,6 +168,7 @@ import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
+import { toCamelCase } from "@/utils/format";
 import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
@@ -211,9 +212,6 @@ const comTableConfig = computed(() => {
   return getGoodsTableConfig().tableConfig;
 });
 const columnsData = computed(() => {
-  function toCamelCase(str: string): string {
-    return str.replace(/[-_](\w)/g, (_, c) => c.toUpperCase());
-  }
   const result = columns.value.filter((item) => {
     item.title = t.value[item.title as string] || item.title;
     item.align = "center";
