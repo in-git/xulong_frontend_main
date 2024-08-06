@@ -33,9 +33,6 @@
         <a-checkbox v-model="stageConfig.ghostHandle">
           <span class="text-12 text-999">{{ t["镂空手柄"] }}</span>
         </a-checkbox>
-        <a-checkbox v-model="stageConfig.showOutline">
-          <span class="text-12 text-999">dashed</span>
-        </a-checkbox>
       </div>
     </x-collapse>
     <!-- <a-modal

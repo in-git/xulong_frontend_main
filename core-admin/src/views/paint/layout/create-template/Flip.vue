@@ -1,5 +1,5 @@
 <template>
-  <a-card class="mt-4">
+  <a-card class="mt-4" title="เลือกทิศทาง">
     <div class="flex gc-4 justify-between">
       <div
         v-for="(item, key) in data"

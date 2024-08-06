@@ -95,7 +95,7 @@
         <a-form-item field="promotionEnd" :label="t['促销结束']">
           <a-input v-model="form.promotionEnd" allow-clear />
         </a-form-item>
-        <a-form-item field="promotionEnd" label="SKU">
+        <a-form-item field="promotionEnd" label="หน่วยจัดเก็บสต๊อก">
           <a-input v-model="form.sku" allow-clear />
         </a-form-item>
         <a-form-item field="productionDate" :label="t['生产日期']">
