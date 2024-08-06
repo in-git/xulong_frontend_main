@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-auth>
     <a-popover trigger="click" position="right">
       <a-button shape="circle">
         <IconCode />
