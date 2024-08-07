@@ -29,6 +29,7 @@
           </a-card>
 
           <a-divider></a-divider>
+
           <a-card :bordered="false" :title="t['分屏']">
             <div class="flex p-12 g-8">
               <a-card
@@ -43,7 +44,7 @@
           </a-card>
           <a-divider></a-divider>
           <a-card :body-style="{ padding: '12px' }">
-            <div class="flex justify-between align-center">
+            <div v-auth class="flex justify-between align-center">
               <div>LCD模板</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>

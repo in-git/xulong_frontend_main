@@ -1,5 +1,5 @@
 <template>
-  <a-select v-model="model" allow-clear :options="scopeOptions" @change="onChange"> </a-select>
+  <a-select v-model="model" allow-clear :options="scopeOptions" @change="onChange" />
 </template>
 
 <script setup lang="ts">

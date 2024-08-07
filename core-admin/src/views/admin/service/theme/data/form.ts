@@ -14,7 +14,9 @@ const formObj: LcdTheme = {
   scale: 1,
   image: [],
   imgSrc: "",
-  category: ""
+  category: "",
+  share: "1",
+  major: "0"
 };
 
 export const themForm = ref<LcdTheme>({

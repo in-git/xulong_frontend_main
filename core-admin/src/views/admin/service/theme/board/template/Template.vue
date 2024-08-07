@@ -45,6 +45,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
@@ -56,7 +57,8 @@ const loading = ref(false);
 const templateQuery = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 10,
-  total: 0
+  total: 0,
+  major: ENUM_MAJOR.MAIN
 });
 const getTemplateList = async () => {
   loading.value = true;

@@ -22,6 +22,11 @@
         <a-form-item required label="缩放" field="scale" disabled>
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
+
+        <a-form-item required label="是否共享" field="share">
+          <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
+        </a-form-item>
+
         <a-form-item required label="分类" field="category">
           <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
@@ -46,6 +51,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
 
+import { isList } from "@/data/system/selection";
 import { showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
 import { themeCategoryList } from "../data/table";

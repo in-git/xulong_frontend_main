@@ -78,7 +78,11 @@
           <div class="flex flex-col gr-12">
             <div class="flex align-center justify-between">
               <div class="text-nowrap">{{ t["范围"] }}</div>
-              <Scope v-model="query.scope" style="width: 120px" @change="getList" />
+              <select v-model="query.scope" style="width: 120px" @change="getList">
+                <option v-for="(item, key) in scopeOptions" :key="key" :value="item.value">
+                  {{ item.label }}
+                </option>
+              </select>
             </div>
             <div>
               <a-checkbox-group
@@ -334,7 +338,7 @@ import {
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
 import { listStore } from "@/api/service/store/store";
-import { deviceColorList } from "@/data/system/selection";
+import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";

@@ -1,10 +1,6 @@
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { SelectOptionData } from "@arco-design/web-vue";
 
-// eslint-disable-next-line no-shadow
-export enum E_MAJOR {
-  MAIN = "0",
-  SUB = "1"
-}
 export interface ITemplate {
   templateId?: string;
   templateName: string;
@@ -29,7 +25,7 @@ export interface ITemplate {
   resolutionHeight: number;
   templateList: Array<any>;
   /* 是否是主模板 */
-  major: E_MAJOR;
+  major: ENUM_MAJOR;
   goodsList?: any[];
 }
 export type TemplateStatistics = {

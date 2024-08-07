@@ -9,8 +9,16 @@ export enum ScheduleTypeEnum {
   /* 星期 */
   WEEKLY = "3"
 }
+
+/* 设备类型 */
 export enum DeviceTypeEnum {
   ALL = "2",
   GROUP = "1",
   CUSTOM = "0"
+}
+
+/* 主副模版 */
+export enum ENUM_MAJOR {
+  MAIN = "0",
+  SUB = "1"
 }

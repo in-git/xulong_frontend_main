@@ -4,5 +4,6 @@ export enum DICT_ENUM {
   MATERIAL_TYPE = "material_type",
   LIGHT_QUEUE_STATUS = "light_queue",
   DEVICE_COLOR = "device_color",
-  THEME_CATEGORY = "theme"
+  THEME_CATEGORY = "theme",
+  IS = "is"
 }

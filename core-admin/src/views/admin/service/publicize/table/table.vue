@@ -36,20 +36,31 @@
           </a-dropdown-button>
         </div>
       </template>
+      <template #type="{ record }">
+        {{
+          getOptionLabel({
+            options: publishTypeOption,
+            value: record.type,
+            moduleName: "广告模块"
+          })
+        }}
+      </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { formatColumns } from "@/utils/form";
+import { formatColumns, getOptionLabel } from "@/utils/form";
 import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
+import { publishTypeOption } from "../data/options";
 
 const tc = translate("公共模块");
+
 onMounted(async () => {
   await list();
 });

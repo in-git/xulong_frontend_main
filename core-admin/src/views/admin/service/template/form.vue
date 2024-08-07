@@ -38,7 +38,7 @@
         </a-select>
       </a-form-item>
 
-      <a-form-item v-if="form.major === E_MAJOR.MAIN" field="templateColor" label="关联副模板">
+      <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" field="templateColor" label="关联副模板">
         <div class="flex gr-8 flex-col">
           <div
             v-for="(item, key) in form.templateList"
@@ -72,11 +72,11 @@
 
 <script setup lang="ts">
 import { updateTemplate } from "@/api/service/template/template";
-import { E_MAJOR } from "@/api/service/template/types";
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { ref } from "vue";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { resolutionList } from "./data";
 import { form, majorList, paramOptions, resetForm } from "./form";
 
@@ -88,7 +88,7 @@ const refTemplateOptions = ref<SelectOptionData[]>([]);
 
 /* 保存或者更新 */
 async function saveOrUpdate() {
-  const result = await updateTemplate(form.value);
+  await updateTemplate(form.value);
   resetForm();
 }
 </script>
