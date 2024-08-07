@@ -11,25 +11,28 @@
         auto-label-width
       >
         <a-row :gutter="12">
-          <a-col :span="6">
-            <a-form-item label="主题名称">
-              <a-input
-                v-model="query.themeName"
-                allow-clear
-                @clear="search"
-                @keydown.enter="search"
-              />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item label="主题分类">
-              <a-select
-                v-model="query.category"
-                allow-clear
-                :options="themeCategoryList"
-                @clear="search"
-              />
-            </a-form-item>
+          <a-col :span="18">
+            <div class="flex gc-12">
+              <a-form-item label="主题名称">
+                <a-input
+                  v-model="query.themeName"
+                  allow-clear
+                  @clear="search"
+                  @keydown.enter="search"
+                />
+              </a-form-item>
+              <a-form-item label="主题分类">
+                <a-select
+                  v-model="query.category"
+                  allow-clear
+                  :options="themeCategoryList"
+                  @clear="search"
+                />
+              </a-form-item>
+              <a-form-item label="范围">
+                <Scope v-model="query.scope" @change="search"></Scope>
+              </a-form-item>
+            </div>
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">

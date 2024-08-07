@@ -12,13 +12,7 @@
         </div>
         <div class="flex">
           <div class="flex gc-4">
-            <a-select
-              v-model="query.scope"
-              style="width: 160px"
-              :options="scopeOptions"
-              @change="getList"
-            >
-            </a-select>
+            <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
             <a-input-search
               v-model="query.templateName"
               search-button
@@ -238,7 +232,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 // eslint-disable-next-line import/no-cycle
-import { deviceColorList, isList, scopeOptions } from "@/data/system/selection";
+import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import InDelete from "../../components/InDelete.vue";

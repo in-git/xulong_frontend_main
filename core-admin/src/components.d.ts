@@ -16,6 +16,7 @@ declare module 'vue' {
     ProductTag: typeof import('./components/product-tag/ProductTag.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Scope: typeof import('./components/scope/Scope.vue')['default']
     WeekPicker: typeof import('./components/WeekPicker.vue')['default']
   }
 }

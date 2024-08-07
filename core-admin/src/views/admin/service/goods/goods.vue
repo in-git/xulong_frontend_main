@@ -45,8 +45,7 @@
             </a-select>
           </div>
           <div style="width: 320px">
-            <a-select v-model="query.scope" allow-clear :options="scopeOptions" @change="getList">
-            </a-select>
+            <Scope v-model="query.scope" @change="getList" />
           </div>
         </div>
       </a-col>
@@ -163,7 +162,6 @@
 
 <script setup lang="ts">
 import { manifestFile } from "@/api/service/goods/goods";
-import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
