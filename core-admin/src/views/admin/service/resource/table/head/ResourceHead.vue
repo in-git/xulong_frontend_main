@@ -11,23 +11,18 @@
         <a-row :gutter="12" class="border-bottom">
           <a-col :span="6">
             <a-form-item field="value1" :label="t['商品名称']">
-              <a-input
-                v-model="goodsQuery.goodsName"
-                class="w-100"
-                allow-clear
-                @change="loadGoods"
-              />
+              <a-input v-model="goodsQuery.goodsName" class="w-100" allow-clear @change="search" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <a-form-item field="value1" :label="t['条形码']">
-              <a-input v-model="goodsQuery.barCode" class="w-100" allow-clear @change="loadGoods" />
+              <a-input v-model="goodsQuery.barCode" class="w-100" allow-clear @change="search" />
             </a-form-item>
           </a-col>
 
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="loadGoods"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
           <a-col :span="6">
@@ -43,7 +38,7 @@
         <a-row>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="loadGoods">
+              <a-button type="primary" @click="search">
                 {{ tc["刷新"] }}
               </a-button>
             </div>
@@ -63,7 +58,7 @@ import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
 import { ref } from "vue";
-import { goodsQuery, loadGoods } from "../../data/data";
+import { goodsQuery, search } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
 
 const bus = useEventBus("resourceBus");

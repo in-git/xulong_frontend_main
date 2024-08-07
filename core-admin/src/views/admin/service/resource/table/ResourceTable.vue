@@ -88,7 +88,7 @@ onMounted(async () => {
 });
 
 const selector = ref({
-  type: "1",
+  type: "1" as any,
   show: false,
   key: "goodsPhoto" // videoPhoto
 });

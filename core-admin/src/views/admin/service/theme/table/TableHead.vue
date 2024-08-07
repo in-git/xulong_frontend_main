@@ -27,6 +27,7 @@
                   allow-clear
                   :options="themeCategoryList"
                   @clear="search"
+                  @change="search"
                 />
               </a-form-item>
               <a-form-item label="范围">
@@ -37,7 +38,7 @@
           <a-col :span="6">
             <div class="flex gc-12">
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-              <a-button type="primary" @click="list"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
