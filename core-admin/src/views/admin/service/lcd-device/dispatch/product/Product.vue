@@ -5,8 +5,8 @@
         <a-input-search
           v-model="query.goodsName"
           allow-clear
-          @search="getList"
-          @keydown.enter="getList"
+          @search="search"
+          @keydown.enter="search"
         />
       </template>
       <div v-if="!!currentComponent && currentComponent.id">
@@ -88,6 +88,11 @@ const pageChange = (num: number) => {
 };
 const pageSizeChange = (num: number) => {
   query.value.pageSize = num;
+  getList();
+};
+
+const search = () => {
+  query.value.pageNum = 1;
   getList();
 };
 watch(dispatchModal, () => {
