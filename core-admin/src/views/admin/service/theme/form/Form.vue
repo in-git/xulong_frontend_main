@@ -7,7 +7,7 @@
         </a-form-item>
 
         <a-form-item v-if="!themForm.themeId" label="选择分辨率">
-          <a-select>
+          <a-select :key="themForm.themeId" v-model="resolutionId">
             <a-option
               v-for="(item, key) in resolutionList"
               :key="key"
@@ -57,7 +57,7 @@ import { getCategoryList } from "../data/curd";
 import { themeCategoryList } from "../data/table";
 
 const loading = ref(false);
-
+const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
 
 const submit = async () => {
@@ -71,7 +71,6 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
-  resetForm();
   await getCategoryList();
   const data = await listResolution({
     pageNum: 1,
@@ -83,6 +82,7 @@ onMounted(async () => {
 });
 
 watch(showForm, (v) => {
+  resolutionId.value = "";
   if (v && themForm.value.themeId) {
     submit();
   }
