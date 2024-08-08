@@ -54,8 +54,8 @@ import { onMounted, ref, watch } from "vue";
 import { isList } from "@/data/system/selection";
 import { showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
-import { themeCategoryList } from "../data/table";
 
+const themeCategoryList = ref();
 const loading = ref(false);
 const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
@@ -71,7 +71,7 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
-  await getCategoryList();
+  themeCategoryList.value = await getCategoryList();
   const data = await listResolution({
     pageNum: 1,
     pageSize: 30,

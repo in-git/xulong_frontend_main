@@ -61,10 +61,16 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { create, list, search } from "../data/curd";
-import { query, themeCategoryList } from "../data/table";
+import { ref, onMounted } from "vue";
+import { create, getCategoryList, list, search } from "../data/curd";
+import { query } from "../data/table";
 
 const tc = translate("公共模块");
+
+const themeCategoryList = ref();
+onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
+});
 </script>
 
 <style lang="scss" scoped>

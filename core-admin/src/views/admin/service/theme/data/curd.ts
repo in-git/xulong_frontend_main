@@ -3,7 +3,7 @@ import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { componentList, componentObj, currentComponent } from "../board/data/data";
 import { resetForm, showForm, themForm } from "./form";
-import { keys, query, table, themeCategoryList } from "./table";
+import { keys, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -40,5 +40,6 @@ export const search = () => {
   list();
 };
 export const getCategoryList = async () => {
-  themeCategoryList.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
+  const data = await getDictList(DICT_ENUM.THEME_CATEGORY);
+  return data;
 };

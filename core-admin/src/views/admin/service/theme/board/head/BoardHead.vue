@@ -26,13 +26,13 @@ import { Library } from "@/api/service/library/types";
 import { createTheme, updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { ref } from "vue";
-import { list } from "../../data/curd";
+import { ref, onMounted } from "vue";
+import { getCategoryList, list } from "../../data/curd";
 import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList } from "../data/data";
-import { themeCategoryList } from "../../data/table";
 
 const visible = ref(false);
+const themeCategoryList = ref();
 
 const close = async () => {
   resetForm();
@@ -55,6 +55,10 @@ const save = async () => {
 const selectPic = (item: Library[]) => {
   themForm.value.background = item[0].uri;
 };
+
+onMounted(() => {
+  themeCategoryList.value = getCategoryList();
+});
 </script>
 
 <style lang="scss" scoped>

@@ -20,6 +20,16 @@
           <IconRefresh />
         </a-button>
       </div>
+      <div class="flex text-nowrap gc-8 align-center my-12">
+        <div>分类</div>
+        <a-select
+          v-model="query.category"
+          allow-clear
+          :options="themeCategoryList"
+          @change="getList"
+        >
+        </a-select>
+      </div>
       <a-spin :loading="loading" class="w-100">
         <a-row :gutter="8">
           <a-col
@@ -55,11 +65,13 @@ import { listTheme, previewTheme } from "@/api/service/theme/theme";
 import { LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
-import { ref, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { dispatchModal, form } from "../../data/form";
 import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
+import { getCategoryList } from "../../../theme/data/curd";
 
+const themeCategoryList = ref();
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
 const loading = ref(false);
@@ -90,7 +102,9 @@ watch(dispatchModal, () => {
   currentTemplate.value = form.value.templateId!;
   getList();
 });
-
+onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
+});
 const selectItem = async (item: LcdTheme) => {
   canvasConfig.value.themeId = item.themeId;
   canvasConfig.value.width = item.width!;

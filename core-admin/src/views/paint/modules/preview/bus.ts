@@ -1,6 +1,5 @@
 import { saveTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
-import router from "@/router";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
 
