@@ -65,19 +65,20 @@ export const getTagSize = async () => {
 export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
-
-  if (!record.fwVersion) {
-    deviceMode.value = "lcd";
+  const setOldVersion = () => {
     showDispatch.value = true;
+    deviceMode.value = "lcd";
     tagFrom.value.tagId = record.mediaId;
     tagFrom.value.resolutionId = record.resolutionId;
+  };
+  if (!record.fwVersion) {
+    setOldVersion();
 
     return;
   }
   const version = Number(record.fwVersion.split(".").join(""));
   if (version < 130) {
-    showDispatch.value = true;
-    deviceMode.value = "lcd";
+    setOldVersion();
     return;
   }
 
