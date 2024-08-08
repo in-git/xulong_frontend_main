@@ -52,7 +52,7 @@ import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
 
 import { isList } from "@/data/system/selection";
-import { resetForm, showBoard, showForm, themForm } from "../data/form";
+import { showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
 import { themeCategoryList } from "../data/table";
 
@@ -77,7 +77,6 @@ onMounted(async () => {
     pageSize: 30,
     mode: 1
   });
-
   resolutionList.value = data.rows;
 });
 
