@@ -52,7 +52,7 @@ import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
 
 import { isList } from "@/data/system/selection";
-import { showBoard, showForm, themForm } from "../data/form";
+import { resetForm, showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
 import { themeCategoryList } from "../data/table";
 
@@ -71,6 +71,7 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
+  resetForm();
   await getCategoryList();
   const data = await listResolution({
     pageNum: 1,

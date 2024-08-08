@@ -34,7 +34,6 @@
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
-          {{ form.category }}
         </a-form-item>
         <!--  -->
 
@@ -63,10 +62,8 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
-import { queryCategory } from "@/api/service/goods/category";
+import { ref } from "vue";
 import { addGoods, updateGoods } from "@/api/service/goods/goods";
-import { GoodsCategory } from "@/api/service/goods/types";
 import { isList } from "@/data/system/selection";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
