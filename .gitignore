@@ -51,3 +51,4 @@ rebel.xml
 
 *.zip
 !/frontend/core-admin/.env.development
+core-admin/pnpm-lock.yaml

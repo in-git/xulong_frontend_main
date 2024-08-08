@@ -35,9 +35,8 @@ export class Interceptors {
           config.headers.Authorization = `Bearer ${token}`;
           config.headers.timeZone = getTimeZone();
         } else {
-          console.log(config);
           if (config.url === "/login") return config;
-          throw new Error("token is null");
+          return false;
         }
         return config;
       },
