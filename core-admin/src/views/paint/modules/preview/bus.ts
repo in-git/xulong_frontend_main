@@ -1,7 +1,7 @@
 import { saveTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
+import router from "@/router";
 import { Message } from "@arco-design/web-vue";
-import { nanoid } from "nanoid";
 import { ref } from "vue";
 
 export const previewImageSrc = ref();
@@ -17,8 +17,8 @@ export const send = async (immediately = false) => {
 
   const result = await saveTpl(params, immediately);
   if (result.code === 200) {
-    stageConfig.value.id = result.data.templateId;
+    const id = result.data.templateId || result.data.componentId;
+    stageConfig.value.id = id;
     Message.success(result.msg);
-    stageConfig.value.name = nanoid(8);
   }
 };

@@ -21,7 +21,6 @@
             </template>
           </a-popover>
         </div>
-
         <!-- 顶部图形工具栏 -->
       </div>
       <div class="flex align-center gc-4">
@@ -71,6 +70,9 @@ const randomName = () => {
   stageConfig.value.name = nanoid().slice(0, 5);
 };
 
+/**
+ * @description: 下发
+ */
 const save = async () => {
   send();
   /* 如果ID为空则保存新的模板 */

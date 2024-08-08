@@ -42,9 +42,10 @@
               </a-card>
             </div>
           </a-card>
-          <a-divider></a-divider>
-          <a-card :body-style="{ padding: '12px' }">
-            <div v-auth class="flex justify-between align-center">
+
+          <a-card v-auth :body-style="{ padding: '12px' }">
+            <a-divider></a-divider>
+            <div class="flex justify-between align-center">
               <div>LCD模板</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
