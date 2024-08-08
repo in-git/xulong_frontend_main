@@ -14,6 +14,9 @@ export default function translate(module: string): Ref<any> {
         setLang("en");
       }
     }
+    if (!lang.value.message) {
+      return {};
+    }
     return lang.value.message[module];
   });
 }

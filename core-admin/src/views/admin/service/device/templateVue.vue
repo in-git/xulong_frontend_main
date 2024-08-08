@@ -22,8 +22,8 @@
         v-model="query.templateName"
         :placeholder="t['请输入模板名称']"
         class="mb-8"
-        @keydown.enter="getList"
-        @search="getList"
+        @keydown.enter="search"
+        @search="search"
       ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
         <a-row>
@@ -81,7 +81,7 @@ const query = ref<Required<IQueryParams>>({
   orderByColumn: "create_time",
   isAsc: "desc",
   scoped: "0",
-  scope: ""
+  scope: "3"
 });
 const getList = async () => {
   try {
@@ -130,10 +130,12 @@ onMounted(() => {
   query.value.resolutionId = form.value.resolutionId ?? "";
   query.value.templateName = "";
 });
-
-watch(showDispatch, () => {
+const search = () => {
   query.value.pageNum = 1;
   getList();
+};
+watch(showDispatch, () => {
+  search();
 });
 </script>
 
@@ -148,4 +150,3 @@ watch(showDispatch, () => {
   height: 100%;
 }
 </style>
-../priceTag/data/form

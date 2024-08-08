@@ -22,3 +22,13 @@ export enum ENUM_MAJOR {
   MAIN = "0",
   SUB = "1"
 }
+/**
+ * @description:数据范围
+ */
+
+export enum ENUM_DATA_SCOPE {
+  THIS_SHOP = "0",
+  SUB_SHOP = "1",
+  THIS_AND_SUB_SHOP = "2",
+  ALL = "3"
+}
