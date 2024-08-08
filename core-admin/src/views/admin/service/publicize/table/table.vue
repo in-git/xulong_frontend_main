@@ -40,7 +40,7 @@
         {{
           getOptionLabel({
             options: publishTypeOption,
-            value: record.type,
+            value: record.timeType,
             moduleName: "广告模块"
           })
         }}

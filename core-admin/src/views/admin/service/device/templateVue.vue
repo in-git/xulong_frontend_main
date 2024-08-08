@@ -63,7 +63,7 @@ import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
-import { ENUM_MAJOR } from "@/enum/system.enum";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
 import { goodsList, showDispatch } from "./form";
 
@@ -81,7 +81,7 @@ const query = ref<Required<IQueryParams>>({
   orderByColumn: "create_time",
   isAsc: "desc",
   scoped: "0",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.ALL
 });
 const getList = async () => {
   try {

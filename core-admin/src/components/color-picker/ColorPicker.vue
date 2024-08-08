@@ -9,8 +9,8 @@
 </template>
 
 <script setup lang="ts">
+import { getColorList } from "@/views/paint/modules/data/common";
 import { ref, watch } from "vue";
-import { getColorList } from "../../data/common";
 
 const emits = defineEmits(["update:modelValue", "change"]);
 const props = defineProps<{

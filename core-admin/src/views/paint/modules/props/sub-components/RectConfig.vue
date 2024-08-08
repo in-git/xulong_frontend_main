@@ -17,7 +17,6 @@
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
-import ColorPicker from "../../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
 </script>

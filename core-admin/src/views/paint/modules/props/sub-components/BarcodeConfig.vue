@@ -34,8 +34,6 @@ import { previewBarCode } from "@/api/service/utils";
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
-import ColorPicker from "../../components/color-picker/ColorPicker.vue";
-import { getColorList } from "../../data/common";
 
 const t = translate("模板模块");
 
