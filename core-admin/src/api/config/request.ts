@@ -36,7 +36,7 @@ export class Interceptors {
           config.headers.timeZone = getTimeZone();
         } else {
           if (config.url === "/login") return config;
-          return false;
+          throw new Error("NO_TOKEN");
         }
         return config;
       },
@@ -88,6 +88,8 @@ export class Interceptors {
             window.location.href = "/";
           }
         }
+
+        if (error.toString().includes("NO_TOKEN")) return;
         Message.warning(`error:${error}`);
         const err = { errCode: -110, errMsg: error.message || "Error" };
         // eslint-disable-next-line consistent-return

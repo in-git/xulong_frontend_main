@@ -36,6 +36,7 @@ import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { systemStore } from "@/store/modules/system/system";
 import { onMounted } from "vue";
+import { getToken } from "@/store/modules/user/utils";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
 import { pageForm } from "./head/user-setting/bus";
@@ -68,7 +69,8 @@ const getPageSetting = async () => {
 
 onMounted(async () => {
   // await initLang();
-  getPageSetting();
+
+  if (getToken()) getPageSetting();
 });
 </script>
 
