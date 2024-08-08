@@ -10,6 +10,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { getTheme, previewTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
@@ -70,6 +71,7 @@ export const dispatch = async (record: Media) => {
     showDispatch.value = true;
     tagFrom.value.tagId = record.mediaId;
     tagFrom.value.resolutionId = record.resolutionId;
+
     return;
   }
   const version = Number(record.fwVersion.split(".").join(""));

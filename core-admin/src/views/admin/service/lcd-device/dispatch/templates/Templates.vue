@@ -56,6 +56,7 @@ import { LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch } from "vue";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { dispatchModal, form } from "../../data/form";
 import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
 
@@ -67,7 +68,8 @@ const query = ref<IQueryParams>({
   pageSize: 10,
   total: 0,
   isAsc: "desc",
-  themeName: ""
+  themeName: "",
+  scope: ENUM_DATA_SCOPE.ALL
 });
 
 const getList = async () => {

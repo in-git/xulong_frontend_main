@@ -80,7 +80,6 @@ const query = ref<Required<IQueryParams>>({
   major: ENUM_MAJOR.MAIN,
   orderByColumn: "create_time",
   isAsc: "desc",
-  scoped: "0",
   scope: ENUM_DATA_SCOPE.ALL
 });
 const getList = async () => {

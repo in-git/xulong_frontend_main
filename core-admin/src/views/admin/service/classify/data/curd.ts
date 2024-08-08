@@ -9,7 +9,6 @@ export const list = async () => {
   table.value.data = data.rows;
   query.value.total = data.total;
   table.value.loading = false;
-  console.log(data);
 };
 
 export const edit = async (id?: string) => {
