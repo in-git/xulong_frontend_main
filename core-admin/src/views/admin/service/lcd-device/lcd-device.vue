@@ -58,7 +58,6 @@ const t = translate("公共模块");
 watch(
   [showDispatch, dispatchModal],
   (v) => {
-    console.log("关闭触发", v);
     if (!v[0] || !v[1]) {
       currentComponent.value = undefined;
       list();

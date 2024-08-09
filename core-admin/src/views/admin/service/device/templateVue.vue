@@ -65,7 +65,7 @@ import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
-import { deviceMode, goodsList, showDispatch } from "./form";
+import { deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
 
 const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
@@ -105,17 +105,12 @@ const pageChange = (num: number) => {
 
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
-  let params: any = {};
+
   if (!item.goodsList) {
-    params = [
-      {
-        label: "a",
-        value: ""
-      }
-    ];
+    goodsList.value = form.value.goodsList;
+    selectedGoods.value = [form.value.goodsList[0].value];
   } else {
-    goodsList.value = item.goodsList;
-    params = item.goodsList.map((e) => {
+    goodsList.value = item.goodsList.map((e) => {
       form.value.goodsList.forEach((v) => {
         if (v.label === e.label) {
           e.value = v.value;
@@ -124,10 +119,9 @@ const selectItem = async (item: ITemplate) => {
       return e;
     });
   }
-
   const { data } = await preview({
     templateId: form.value.templateId,
-    goodsList: params,
+    goodsList: goodsList.value,
     tagCode: form.value.tagCode
   });
 
@@ -144,8 +138,8 @@ const search = () => {
   getList();
 };
 watch(showDispatch, async () => {
-  form.value.imgSrc = "";
   if (deviceMode.value === "lcd" && form.value.templateId) {
+    form.value.imgSrc = "";
     const data = await getTemplate(form.value.templateId);
     selectItem(data.data);
   }
