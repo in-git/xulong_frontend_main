@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gc-24 align-center">
+  <div v-if="getToken()" class="flex gc-24 align-center">
     <Developer />
     <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
 
@@ -67,7 +67,7 @@
 import { logoff, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
 import { langList, setLang } from "@/i18n";
-import { getUserInfo } from "@/store/modules/user/utils";
+import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";

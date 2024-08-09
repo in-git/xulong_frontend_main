@@ -55,6 +55,7 @@ import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { setProfile } from "@/api/service/user/utils";
 import { login } from "@/api/service/user";
+import { setLang } from "@/i18n";
 import { gotoHome } from "./routers";
 
 interface FormState {
@@ -109,6 +110,7 @@ watch(
     if (token.length > 0) {
       setToken(token);
       await setProfile();
+      gotoHome();
     }
   },
   {

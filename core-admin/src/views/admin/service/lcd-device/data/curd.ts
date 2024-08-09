@@ -70,6 +70,7 @@ export const dispatch = async (record: Media) => {
     deviceMode.value = "lcd";
     tagFrom.value.tagId = record.mediaId;
     tagFrom.value.resolutionId = record.resolutionId;
+    if (record.templateId) tagFrom.value.templateId = `${record.templateId}`;
   };
   if (!record.fwVersion) {
     setOldVersion();

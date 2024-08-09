@@ -8,16 +8,13 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed, watch, onMounted } from "vue";
-import { useMagicKeys } from "@vueuse/core";
+import { computed, onMounted } from "vue";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 import { getLangList, langList } from "./i18n";
 
 onMounted(async () => {
   langList.value = await getLangList();
 });
-const keys = useMagicKeys();
-const shiftCtrlF10 = keys["Shift+Ctrl+F10"];
 const comLang = computed(() => {
   const locales: any = {
     zh: zhCN,
@@ -25,12 +22,5 @@ const comLang = computed(() => {
     lg_4: th
   };
   return locales[import.meta.env.VITE_LANG] || "en";
-});
-/* 清空本地配置 */
-watch(shiftCtrlF10, (v) => {
-  if (v) {
-    localStorage.clear();
-    window.location.reload();
-  }
 });
 </script>

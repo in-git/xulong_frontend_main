@@ -10,7 +10,6 @@
       fullscreen
       title-align="start"
       :footer="false"
-      @cancel="close"
     >
       <Dispatch></Dispatch>
     </a-modal>
@@ -42,6 +41,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
+import { watch } from "vue";
 import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
@@ -51,12 +51,23 @@ import TableVue from "./table/table.vue";
 import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { currentComponent } from "./dispatch/data/data";
+import { list } from "./data/curd";
 
 const t = translate("公共模块");
 
-const close = () => {
-  currentComponent.value = undefined;
-};
+watch(
+  [showDispatch, dispatchModal],
+  (v) => {
+    console.log("关闭触发", v);
+    if (!v[0] || !v[1]) {
+      currentComponent.value = undefined;
+      list();
+    }
+  },
+  {
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped></style>
