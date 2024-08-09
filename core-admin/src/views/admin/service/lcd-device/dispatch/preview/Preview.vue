@@ -36,6 +36,7 @@ import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch } from "vue";
 import router from "@/router";
+import { Message } from "@arco-design/web-vue";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
 import { dispatchModal, form } from "../../data/form";
@@ -72,9 +73,9 @@ const bound = async () => {
   };
   // 等待 boundMedia 接口响应
   await resp(boundMedia, data);
+  await list();
   // 绑定完成后，关闭模态框
   dispatchModal.value = false;
-  list();
   currentComponent.value = undefined;
 };
 

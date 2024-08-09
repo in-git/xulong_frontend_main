@@ -76,13 +76,13 @@ const save = async () => {
         mediaId: tagId,
         goodsList: goodsList.value
       });
+      list();
     }
   } catch (error) {
     loading.value = false;
   }
   loading.value = false;
   showDispatch.value = false;
-  list();
 };
 </script>
 
