@@ -176,7 +176,15 @@ import ExtendsForm from "./extends-form/extends-form.vue";
 import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
 import { createConfig, updateConfig, query, selectedKeys, table, categoryList } from "./data/table";
-import { getList, pageChange, delByIds, editItem, search, create } from "./data/curd";
+import {
+  getList,
+  pageChange,
+  delByIds,
+  editItem,
+  search,
+  create,
+  getCateGoryList
+} from "./data/curd";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
@@ -186,6 +194,7 @@ const showColumnConfig = ref(false);
 
 onMounted(async () => {
   await getList();
+  getCateGoryList();
 });
 
 const submit = () => {

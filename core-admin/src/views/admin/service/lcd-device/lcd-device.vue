@@ -10,6 +10,7 @@
       fullscreen
       title-align="start"
       :footer="false"
+      @cancel="close"
     >
       <Dispatch></Dispatch>
     </a-modal>
@@ -49,8 +50,13 @@ import Upgrade from "./table/Upgrade.vue";
 import TableVue from "./table/table.vue";
 import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
+import { currentComponent } from "./dispatch/data/data";
 
 const t = translate("公共模块");
+
+const close = () => {
+  currentComponent.value = undefined;
+};
 </script>
 
 <style lang="scss" scoped></style>

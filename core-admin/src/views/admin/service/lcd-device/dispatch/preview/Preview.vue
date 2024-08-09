@@ -73,6 +73,7 @@ const bound = async () => {
   await resp(boundMedia, data);
   // 绑定完成后，关闭模态框
   dispatchModal.value = false;
+  currentComponent.value = undefined;
 };
 
 const selectItem = (item: DragBox) => {
