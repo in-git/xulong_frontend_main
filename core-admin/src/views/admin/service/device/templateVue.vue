@@ -105,21 +105,13 @@ const pageChange = (num: number) => {
 
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
-
-  if (!item.goodsList) {
-    if (form.value.goodsList) {
-      goodsList.value = form.value.goodsList;
-      selectedGoods.value = [form.value.goodsList[0].value];
-    }
-  } else {
-    goodsList.value = item.goodsList.map((e) => {
-      form.value.goodsList.forEach((v) => {
-        if (v.label === e.label) {
-          e.value = v.value;
-        }
-      });
-      return e;
-    });
+  if (!goodsList.value) {
+    goodsList.value = [
+      {
+        label: "a",
+        value: ""
+      }
+    ];
   }
   const { data } = await preview({
     templateId: form.value.templateId,
@@ -140,10 +132,12 @@ const search = () => {
   getList();
 };
 watch(showDispatch, async () => {
-  if (deviceMode.value === "lcd" && form.value.templateId) {
+  if (deviceMode.value === "lcd") {
     form.value.imgSrc = "";
-    const data = await getTemplate(form.value.templateId);
-    selectItem(data.data);
+    if (form.value.templateId) {
+      const data = await getTemplate(form.value.templateId);
+      selectItem(data.data);
+    }
   }
   search();
 });

@@ -47,6 +47,7 @@ import {
   previewToggle,
   selectedProductIds
 } from "../data/data";
+import { list } from "../../data/curd";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
@@ -73,6 +74,7 @@ const bound = async () => {
   await resp(boundMedia, data);
   // 绑定完成后，关闭模态框
   dispatchModal.value = false;
+  list();
   currentComponent.value = undefined;
 };
 
