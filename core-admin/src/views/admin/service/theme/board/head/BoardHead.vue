@@ -56,8 +56,8 @@ const selectPic = (item: Library[]) => {
   themForm.value.background = item[0].uri;
 };
 
-onMounted(() => {
-  themeCategoryList.value = getCategoryList();
+onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
 });
 </script>
 
