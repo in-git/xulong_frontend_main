@@ -135,7 +135,7 @@ import { currentShape } from "@/data/bus/shapes";
 import translate from "@/hook/useTranslate";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { onMounted, ref, watch } from "vue";
-import ColorPicker from "../../components/color-picker/ColorPicker.vue";
+
 import TextPosition from "./TextPosition.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";
 /**

@@ -6,3 +6,7 @@ interface DictData {
   dictSort: number;
   status: string;
 }
+interface DictOption {
+  value: string;
+  label: string;
+}

@@ -1,15 +1,15 @@
 <template>
   <div style="width: 140px" class="flex gc-4">
-    <div v-for="(item, key) in colorList" :key="key" @click="selectItem(item)">
-      <div :class="['color-' + item.value]" class="color-item flex flex-s">
-        <IconCheck v-if="currentValue === item.value" />
+    <div v-for="(item, key) in getColorList" :key="key" @click="selectItem(item)">
+      <div :class="['color-' + item]" class="color-item flex flex-s">
+        <IconCheck v-if="currentValue === item" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { colorList } from "@/data/system/selection";
+import { getColorList } from "@/views/paint/modules/data/common";
 import { ref, watch } from "vue";
 
 const emits = defineEmits(["update:modelValue", "change"]);
@@ -27,10 +27,10 @@ watch(
     immediate: true
   }
 );
-const selectItem = (item: any) => {
-  currentValue.value = item.value;
-  emits("update:modelValue", item.value);
-  emits("change", item.value);
+const selectItem = (item: string) => {
+  currentValue.value = item;
+  emits("update:modelValue", item);
+  emits("change", item);
 };
 </script>
 
@@ -43,6 +43,10 @@ const selectItem = (item: any) => {
 }
 .color-red {
   background-color: red;
+  color: white;
+}
+.color-yellow {
+  background-color: yellow;
   color: white;
 }
 .color-black {

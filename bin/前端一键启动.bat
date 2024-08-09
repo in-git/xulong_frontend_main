@@ -1,3 +1,3 @@
 @echo off
-cd ../xulong-pc
+cd ../core-admin/
 npm run dev

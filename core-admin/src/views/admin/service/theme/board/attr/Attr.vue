@@ -24,7 +24,7 @@
       <a-card title="基本操作" class="mt-12">
         <div class="flex g-8 flex-wrap">
           <a-button status="danger" @click="deleteComponent"> 删除 </a-button>
-          <a-button @click="edit"> 编辑 </a-button>
+          <a-button v-auth @click="edit"> 编辑 </a-button>
           <a-button @click="moveUp"> 上移 </a-button>
           <a-button @click="moveDown"> 下移 </a-button>
         </div>

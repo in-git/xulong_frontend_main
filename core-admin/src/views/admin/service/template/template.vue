@@ -12,13 +12,7 @@
         </div>
         <div class="flex">
           <div class="flex gc-4">
-            <a-select
-              v-model="query.scope"
-              style="width: 160px"
-              :options="scopeOptions"
-              @change="getList"
-            >
-            </a-select>
+            <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
             <a-input-search
               v-model="query.templateName"
               search-button
@@ -163,7 +157,7 @@
         </a-form-item>
 
         <a-form-item
-          v-if="form.major === E_MAJOR.MAIN"
+          v-if="form.major === ENUM_MAJOR.MAIN"
           field="templateColor"
           :label="t['关联模板']"
         >
@@ -232,15 +226,15 @@ import {
   refOptions,
   updateTemplate
 } from "@/api/service/template/template";
-import { E_MAJOR, ITemplate } from "@/api/service/template/types";
+import { ITemplate } from "@/api/service/template/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
-// eslint-disable-next-line import/no-cycle
-import { deviceColorList, isList, scopeOptions } from "@/data/system/selection";
+import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";

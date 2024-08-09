@@ -13,7 +13,8 @@ export const query = ref<IQueryParams>({
   pageSize: 10,
   total: 0,
   orderByColumn: "field_id",
-  isAsc: "desc"
+  isAsc: "desc",
+  scope: "3"
 });
 
 // 已选中的元素数组

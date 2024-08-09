@@ -9,7 +9,9 @@ export function listCategory(query?: IQueryParams): Promise<ITableResponse<Goods
     params: query
   });
 }
-export function queryCategory(query?: IQueryParams): Promise<ITableResponse<GoodsCategory>> {
+export function queryCategory(
+  query?: Partial<IQueryParams>
+): Promise<ITableResponse<GoodsCategory>> {
   return http.request({
     url: "/goods/category/query",
     method: "get",

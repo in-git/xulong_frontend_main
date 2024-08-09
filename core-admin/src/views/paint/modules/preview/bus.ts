@@ -16,7 +16,8 @@ export const send = async (immediately = false) => {
 
   const result = await saveTpl(params, immediately);
   if (result.code === 200) {
-    stageConfig.value.id = result.data.templateId;
+    const id = result.data.templateId || result.data.componentId;
+    stageConfig.value.id = id;
     Message.success(result.msg);
   }
 };

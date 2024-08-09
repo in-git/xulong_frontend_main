@@ -37,7 +37,10 @@ export const canvasConfig = ref<LcdTheme>({
   themeBoard: "",
   deptId: null,
   image: [],
-  imgSrc: ""
+  imgSrc: "",
+  category: "",
+  share: "0",
+  major: "0"
 });
 
 export const componentList = ref<DragBox[]>([]);

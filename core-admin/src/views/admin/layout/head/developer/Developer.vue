@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-auth>
     <a-popover trigger="click" position="right">
       <a-button shape="circle">
         <IconCode />
@@ -51,7 +51,6 @@ const options = [
 const onChange = (value: any) => {
   system.$state.baseUrl = value;
   localStorage.setItem(LocalForageEnum.BASE_URL, value);
-
   logoff();
 };
 </script>

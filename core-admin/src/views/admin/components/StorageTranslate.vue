@@ -27,7 +27,7 @@
       </a-tab-pane>
     </a-tabs>
 
-    <a-modal v-model:visible="modal" :title="tc['结果']">
+    <a-modal v-model:visible="modal" :title="tc['结果']" :footer=false>
       <template v-if="result">
         <UploadResult v-bind="result" />
       </template>

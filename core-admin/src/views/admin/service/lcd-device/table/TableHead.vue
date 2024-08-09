@@ -58,7 +58,8 @@
             </a-button>
           </div>
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
-          <a-select v-model="query.scope" :options="scopeOptions" @change="changeScope"> </a-select>
+
+          <Scope v-model="query.scope" @change="changeScope"> </Scope>
         </div>
         <div>
           <a-button type="text" @click="group">自动分组</a-button>
@@ -74,7 +75,6 @@
 
 <script setup lang="ts">
 import { automaticGrouping, lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
-import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";

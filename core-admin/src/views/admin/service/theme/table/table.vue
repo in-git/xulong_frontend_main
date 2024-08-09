@@ -25,7 +25,11 @@
       </template>
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
+          <a-dropdown-button
+            size="mini"
+            :disabled="isSelf(record.deptId)"
+            @click="edit(record[table.rowKey])"
+          >
             <IconEdit />
             <template #content>
               <a-doption @click="del(record[table.rowKey])">
@@ -46,6 +50,7 @@
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { onMounted } from "vue";
+import { isSelf } from "@/utils/perm";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
@@ -55,7 +60,6 @@ const tc = translate("公共模块");
 onMounted(async () => {
   await list();
 });
-
 const pageChange = (page: number) => {
   query.value.pageNum = page;
   list();

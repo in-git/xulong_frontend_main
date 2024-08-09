@@ -36,6 +36,7 @@ import translate from "@/hook/useTranslate";
 import { setLang } from "@/i18n";
 import { systemStore } from "@/store/modules/system/system";
 import { onMounted } from "vue";
+import { getToken } from "@/store/modules/user/utils";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
 import { pageForm } from "./head/user-setting/bus";
@@ -45,13 +46,13 @@ import { breadcrumbItems } from "./sidebar/data";
 const tc = translate("菜单");
 
 const sysStore = systemStore();
-const initLang = async () => {
-  if (sysStore.$state.language.local) {
-    setLang(sysStore.$state.language.local);
-  } else {
-    setProfile();
-  }
-};
+// const initLang = async () => {
+//   if (sysStore.$state.language.local) {
+//     setLang(sysStore.$state.language.local);
+//   } else {
+//     setProfile();
+//   }
+// };
 /**
  * 注释:初始化页面设置
  *
@@ -67,8 +68,9 @@ const getPageSetting = async () => {
 };
 
 onMounted(async () => {
-  await initLang();
-  getPageSetting();
+  // await initLang();
+
+  if (getToken()) getPageSetting();
 });
 </script>
 

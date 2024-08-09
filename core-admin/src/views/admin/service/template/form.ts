@@ -1,4 +1,5 @@
-import { E_MAJOR, ITemplate } from "@/api/service/template/types";
+import { ITemplate } from "@/api/service/template/types";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { ref } from "vue";
 
 /* 字段列表 */
@@ -43,7 +44,7 @@ const formObject: ITemplate = {
   resolutionDesc: "",
   resolutionWidth: 0,
   resolutionHeight: 0,
-  major: E_MAJOR.MAIN,
+  major: ENUM_MAJOR.MAIN,
   /* 关联的模板列表 */
   templateList: getFiledList()
 };

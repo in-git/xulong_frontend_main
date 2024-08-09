@@ -187,4 +187,3 @@ watch(showDispatch, () => {
   text-transform: uppercase;
 }
 </style>
-../priceTag/data/form

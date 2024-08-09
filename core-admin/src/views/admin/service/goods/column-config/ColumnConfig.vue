@@ -58,6 +58,7 @@ import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { computed, onMounted, ref } from "vue";
+import { toCamelCase } from "@/utils/format";
 import columns, { fixedFields, transferColumns } from "../data/columns";
 import { extendsFields, form } from "../data/form";
 
@@ -77,7 +78,7 @@ const close = () => {
 };
 /* 判断动态列表是否激活 */
 const isActive = (item: any) => {
-  return tableConfig.defaultField.find((e) => item.dataIndex === e);
+  return tableConfig.defaultField.find((e) => toCamelCase(item.dataIndex) === e);
 };
 onMounted(async () => {
   columns.value = [];
@@ -116,10 +117,11 @@ const selectStaticItem = (item: any) => {
   }
 };
 const selectDynamicItem = (item: any) => {
-  if (tableConfig.defaultField.findIndex((e) => e === item.dataIndex) < 0) {
-    tableConfig.defaultField.push(item.dataIndex);
+  const dataIndex = toCamelCase(item.dataIndex);
+  if (tableConfig.defaultField.findIndex((e) => e === dataIndex) < 0) {
+    tableConfig.defaultField.push(toCamelCase(dataIndex));
   } else {
-    tableConfig.defaultField = tableConfig.defaultField.filter((e) => e !== item.dataIndex);
+    tableConfig.defaultField = tableConfig.defaultField.filter((e) => e !== toCamelCase(dataIndex));
   }
 };
 const staticColumns = computed(() => {
@@ -169,4 +171,3 @@ const field = computed(() => {
 <style lang="scss" scoped>
 @import "./style";
 </style>
-../data/columns ../data/form

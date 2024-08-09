@@ -7,7 +7,7 @@
         </a-form-item>
 
         <a-form-item v-if="!themForm.themeId" label="选择分辨率">
-          <a-select>
+          <a-select :key="themForm.themeId" v-model="resolutionId">
             <a-option
               v-for="(item, key) in resolutionList"
               :key="key"
@@ -21,6 +21,14 @@
 
         <a-form-item required label="缩放" field="scale" disabled>
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
+        </a-form-item>
+
+        <a-form-item required label="是否共享" field="share">
+          <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
+        </a-form-item>
+
+        <a-form-item required label="分类" field="category">
+          <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 
         <a-form-item required label="宽度" field="width" disabled>
@@ -42,11 +50,16 @@
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
+
+import { isList } from "@/data/system/selection";
 import { showBoard, showForm, themForm } from "../data/form";
+import { getCategoryList } from "../data/curd";
 
+const themeCategoryList = ref();
 const loading = ref(false);
-
+const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
+
 const submit = async () => {
   showForm.value = false;
   showBoard.value = true;
@@ -58,6 +71,7 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
   const data = await listResolution({
     pageNum: 1,
     pageSize: 30,
@@ -67,6 +81,7 @@ onMounted(async () => {
 });
 
 watch(showForm, (v) => {
+  resolutionId.value = "";
   if (v && themForm.value.themeId) {
     submit();
   }

@@ -14,7 +14,8 @@ export const query = ref<IQueryParams>({
   total: 0,
   isAsc: "desc",
   themeName: "",
-  orderByColumn: "create_time"
+  orderByColumn: "create_time",
+  scope: "3"
 });
 
 // 已选中的元素数组

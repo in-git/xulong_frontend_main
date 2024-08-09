@@ -44,8 +44,7 @@ import {
   stageConfig
 } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { watch } from "vue";
-import ColorPicker from "../components/color-picker/ColorPicker.vue";
+import { watch, computed } from "vue";
 
 const t = translate("模板模块");
 

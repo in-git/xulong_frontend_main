@@ -29,6 +29,7 @@
           </a-card>
 
           <a-divider></a-divider>
+
           <a-card :bordered="false" :title="t['分屏']">
             <div class="flex p-12 g-8">
               <a-card
@@ -41,16 +42,17 @@
               </a-card>
             </div>
           </a-card>
-          <a-divider></a-divider>
-          <a-card :body-style="{ padding: '12px' }">
+
+          <a-card v-auth :body-style="{ padding: '12px' }">
+            <a-divider></a-divider>
             <div class="flex justify-between align-center">
               <div>LCD模板</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
-            <div class="flex justify-between align-center">
+            <!-- <div class="flex justify-between align-center">
               <div>是否翻转</div>
               <a-checkbox v-model="stageConfig.orientation"></a-checkbox>
-            </div>
+            </div> -->
           </a-card>
         </div>
         <div class="device-size flex-1">
@@ -88,13 +90,14 @@ import {
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
-
-import { deviceColorList } from "@/data/system/selection";
+import { ref, onMounted, CSSProperties } from "vue";
 import translate from "@/hook/useTranslate";
 import { resolutionList } from "@/views/paint/layout/init";
-import { CSSProperties } from "vue";
+import { getDictList } from "@/api/service/dict/utils";
+import { DICT_ENUM } from "@/enum/dict.enum";
 import { IDirection, directions, splitScreen } from "./create-template";
 
+const deviceColorList = ref();
 const t = translate("模板模块");
 
 const emit = defineEmits(["update:show"]);
@@ -102,7 +105,9 @@ const emit = defineEmits(["update:show"]);
 const selectDirection = (item: IDirection) => {
   stageConfig.value.split = item.direction;
 };
-
+const getDeviceList = async () => {
+  deviceColorList.value = await getDictList(DICT_ENUM.DEVICE_COLOR);
+};
 const props = defineProps<{
   show: boolean;
 }>();
@@ -151,6 +156,10 @@ const confirm = () => {
     setPerfectScale();
   }
 };
+
+onMounted(() => {
+  getDeviceList();
+});
 </script>
 
 <style lang="scss" scoped>

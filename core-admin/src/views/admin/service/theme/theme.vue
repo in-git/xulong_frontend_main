@@ -23,13 +23,14 @@ import { componentList } from "./board/data/data";
 import { showBoard, showForm } from "./data/form";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
-import { edit } from "./data/curd";
+import { edit, getCategoryList } from "./data/curd";
 
 const route = useRoute();
 const { id } = route.query;
 if (id) {
   edit(`${id}`);
 }
+getCategoryList();
 onUnmounted(() => {
   showBoard.value = false;
   componentList.value = [];
