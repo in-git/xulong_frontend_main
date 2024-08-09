@@ -107,8 +107,10 @@ const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
 
   if (!item.goodsList) {
-    goodsList.value = form.value.goodsList;
-    selectedGoods.value = [form.value.goodsList[0].value];
+    if (form.value.goodsList) {
+      goodsList.value = form.value.goodsList;
+      selectedGoods.value = [form.value.goodsList[0].value];
+    }
   } else {
     goodsList.value = item.goodsList.map((e) => {
       form.value.goodsList.forEach((v) => {
