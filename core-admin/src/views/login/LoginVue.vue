@@ -105,7 +105,6 @@ watch(
     if (!token || token.length === 0) return;
     setToken(token);
     await setProfile();
-    debugger;
     gotoHome();
   },
   {

@@ -81,7 +81,9 @@ export const dispatch = async (record: Media) => {
         }
       ];
     } else {
-      selectedGoods.value = [goodsList.value[0].value];
+      const productItem = goodsList.value[0];
+      if (!productItem) return;
+      selectedGoods.value = [productItem.value];
     }
   };
   if (!record.fwVersion) {
