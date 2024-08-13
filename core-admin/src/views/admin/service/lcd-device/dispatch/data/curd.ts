@@ -8,7 +8,7 @@ import {
 
 // eslint-disable-next-line import/prefer-default-export
 export const clearCanvasData = () => {
-  canvasConfig.value = themeData;
+  canvasConfig.value = { ...themeData };
   componentList.value = [];
   currentComponent.value = undefined;
   selectedProductIds.value = [];
