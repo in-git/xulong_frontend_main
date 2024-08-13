@@ -24,10 +24,7 @@ export const componentObj: DragBox = {
   version: 0,
   scale: 1
 };
-
-//
-export const currentComponent = ref<DragBox>();
-export const canvasConfig = ref<LcdTheme>({
+export const themeData: LcdTheme = {
   width: 0,
   height: 0,
   background: "",
@@ -41,6 +38,8 @@ export const canvasConfig = ref<LcdTheme>({
   category: "",
   share: "0",
   major: "0"
-});
+};
+export const currentComponent = ref<DragBox>();
+export const canvasConfig = ref<LcdTheme>({ ...themeData });
 
 export const componentList = ref<DragBox[]>([]);

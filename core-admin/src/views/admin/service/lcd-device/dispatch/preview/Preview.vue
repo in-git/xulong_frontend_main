@@ -54,6 +54,7 @@ const t = translate("LCD设备");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
+  componentList.value = [];
 };
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
