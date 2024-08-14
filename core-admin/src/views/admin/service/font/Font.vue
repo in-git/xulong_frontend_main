@@ -23,7 +23,7 @@ import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { Message } from "@arco-design/web-vue";
-import { onMounted, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import { showFontModal } from "./bus";
 import { columns } from "./columns";
 

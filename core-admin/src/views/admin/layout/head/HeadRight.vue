@@ -58,7 +58,6 @@
       <AuditVue v-if="userInfo?.admin" />
     </a-modal>
     <BatchUpdate></BatchUpdate>
-    <FontVue></FontVue>
   </div>
 </template>
 
@@ -73,7 +72,6 @@ import { ref } from "vue";
 import router from "@/router";
 import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
-import FontVue from "./font/Font.vue";
 
 import Developer from "./developer/Developer.vue";
 
@@ -123,4 +121,4 @@ const updateTranslationFile = async () => {
   padding: 0;
 }
 </style>
-../../service/user-setting/bus
+../../service/user-setting/bus ../../service/font/font/Font.vue
