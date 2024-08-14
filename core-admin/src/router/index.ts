@@ -12,6 +12,11 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("../views/paint/layout/ContainerVue.vue")
   },
   {
+    path: "/user-settings",
+    name: "user-settings",
+    component: () => import("../views/admin/service/user-setting/UserSetting.vue")
+  },
+  {
     path: "/login",
     name: "login",
     component: () => import("../views/login/LoginVue.vue")

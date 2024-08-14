@@ -36,9 +36,9 @@ import { onMounted } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
-import { pageForm } from "./head/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
+import { pageForm } from "../service/user-setting/bus";
 
 const tc = translate("菜单");
 
@@ -101,3 +101,4 @@ onMounted(async () => {
   background-color: white;
 }
 </style>
+../service/user-setting/bus

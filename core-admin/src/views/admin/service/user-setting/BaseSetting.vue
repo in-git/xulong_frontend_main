@@ -10,19 +10,20 @@
       }"
       @submit-success="submit"
     >
-      <a-card :bordered="false">
-        <a-form-item field="nickName" :label="t['昵称']" :rules="[{ required: true }]">
-          <a-input v-model="form.nickName" />
-        </a-form-item>
-
-        <a-row>
-          <a-col :span="12" :offset="6">
-            <a-button type="primary" long html-type="submit">
+      <a-form-item field="nickName" :label="t['昵称']" :rules="[{ required: true }]">
+        <div class="flex">
+          <a-input v-model="form.nickName"> </a-input>
+          <div>
+            <a-button long html-type="submit">
               {{ tc["保存"] }}
             </a-button>
-          </a-col>
-        </a-row>
-      </a-card>
+          </div>
+        </div>
+      </a-form-item>
+
+      <a-row>
+        <a-col :span="12" :offset="6"> </a-col>
+      </a-row>
     </a-form>
   </div>
 </template>

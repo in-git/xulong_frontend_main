@@ -16,16 +16,18 @@
           :label="t['网页标题']"
           :rules="[{ message: '2-16', minLength: 2, maxLength: 16 }]"
         >
-          <a-input
-            v-model="pageForm.title"
-            :max-length="16"
-            show-word-limit
-            :placeholder="t['请输入页面标题']"
-          />
+          <div>
+            <a-input
+              v-model="pageForm.title"
+              :max-length="16"
+              show-word-limit
+              :placeholder="t['请输入页面标题']"
+            />
+          </div>
         </a-form-item>
 
         <a-form-item field="logo" :label="t['主题']">
-          <div class="text-right w-100">
+          <div>
             <a-radio-group
               v-model="pageForm.theme"
               :options="translateOptions(themeOptions, '用户管理')"
@@ -41,7 +43,7 @@
         </a-form-item>
 
         <a-row>
-          <a-col :span="12" :offset="6">
+          <a-col :span="2" :offset="6">
             <a-button type="primary" long html-type="submit">
               {{ tc["保存"] }}
             </a-button>

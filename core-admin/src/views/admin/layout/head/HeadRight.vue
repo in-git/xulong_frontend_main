@@ -38,7 +38,7 @@
         <a-card :bordered="false" style="width: 300px" :title="userInfo?.userName">
           <a-descriptions :column="1" :data="data"> </a-descriptions>
           <a-menu>
-            <a-menu-item @click="showUserModal = true">
+            <a-menu-item @click="userSetting">
               {{ t["个人中心"] }}
               <template #icon>
                 <IconUser />
@@ -59,7 +59,6 @@
     </a-modal>
     <BatchUpdate></BatchUpdate>
     <FontVue></FontVue>
-    <UserSetting />
   </div>
 </template>
 
@@ -71,12 +70,11 @@ import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 import { ref } from "vue";
+import router from "@/router";
 import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
 import FontVue from "./font/Font.vue";
-import UserSetting from "./user-setting/UserSetting.vue";
 
-import { showUserModal } from "./user-setting/bus";
 import Developer from "./developer/Developer.vue";
 
 const t = translate("系统主页");
@@ -96,6 +94,11 @@ const data = [
 const visible = ref(false);
 
 const host = import.meta.env.VITE_BASEURL;
+
+const userSetting = () => {
+  router.push({ name: "user-setting" });
+};
+
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
 const updateTranslationFile = async () => {
   const file = await useUploadFile(
@@ -120,3 +123,4 @@ const updateTranslationFile = async () => {
   padding: 0;
 }
 </style>
+../../service/user-setting/bus
