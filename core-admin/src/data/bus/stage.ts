@@ -34,7 +34,6 @@ export const stageObject: IStage = {
   split: "0",
   subs: [],
   components: [],
-  orientation: false,
   flipX: false,
   swap: false
 };
