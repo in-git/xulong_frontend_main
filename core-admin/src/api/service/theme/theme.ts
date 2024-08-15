@@ -61,3 +61,9 @@ export const previewTheme = (goodsId: string, componentId: string) => {
     }
   });
 };
+export const themeFunc = (id: string) => {
+  return http.request({
+    url: `/theme/template/func/${id}`,
+    method: "get"
+  });
+};

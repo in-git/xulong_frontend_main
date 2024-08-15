@@ -44,7 +44,7 @@
         </a-row>
       </a-form>
 
-      <div>
+      <div class="flex justify-between">
         <div class="flex gc-12">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
@@ -54,6 +54,7 @@
           </a-button>
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
         </div>
+        <a-button :disabled="keys.length !== 1" @click="func"> 设为解绑模版 </a-button>
       </div>
     </a-card>
   </div>
@@ -62,8 +63,10 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { ref, onMounted } from "vue";
+import { themeFunc } from "@/api/service/theme/theme";
+import { resp } from "@/utils/form";
 import { create, getCategoryList, list, search } from "../data/curd";
-import { query } from "../data/table";
+import { keys, query } from "../data/table";
 
 const tc = translate("公共模块");
 
@@ -71,6 +74,10 @@ const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
 });
+
+const func = () => {
+  resp(themeFunc, keys.value[0]);
+};
 </script>
 
 <style lang="scss" scoped>
