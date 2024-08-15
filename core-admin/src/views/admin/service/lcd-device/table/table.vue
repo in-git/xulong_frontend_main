@@ -17,6 +17,7 @@
         total: query.total,
         pageSize: query.pageSize
       }"
+      :scroll="{ x: '120%' }"
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
@@ -54,6 +55,16 @@
           </a-tag>
         </div>
       </template>
+      <template #display="{ record }">
+        <a-switch
+          v-model="record.display"
+          checked-children="显示"
+          un-checked-children="不显示"
+          checked-value="0"
+          unchecked-value="1"
+          @change="changeDisplay(record)"
+        ></a-switch>
+      </template>
       <template #label="{ record }">
         <a-select v-model="record.label" multiple :options="labelOptions">
           <template #footer>
@@ -73,7 +84,7 @@ import { isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { formatColumns, resp } from "@/utils/form";
 import { onMounted } from "vue";
-import { labelGroup } from "@/api/service/lcd-device/lcd-device";
+import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";
 import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
@@ -96,7 +107,13 @@ const pageSizeChange = (pageSize: number) => {
   query.value.pageNum = pageSize;
   list();
 };
-
+const changeDisplay = async (record: Media) => {
+  await resp(deviceConfig, {
+    display: record.display === "0" ? "1" : "0",
+    mediaIds: [record.mediaId]
+  });
+  list();
+};
 const changeGroup = async (record: Media) => {
   let label: string = record.label.join(",");
   if (label.startsWith(",")) {
