@@ -60,8 +60,8 @@
           v-model="record.display"
           checked-children="显示"
           un-checked-children="不显示"
-          checked-value="0"
-          unchecked-value="1"
+          checked-value="1"
+          unchecked-value="0"
           @change="changeDisplay(record)"
         ></a-switch>
       </template>
@@ -109,7 +109,7 @@ const pageSizeChange = (pageSize: number) => {
 };
 const changeDisplay = async (record: Media) => {
   await resp(deviceConfig, {
-    display: record.display === "0" ? "1" : "0",
+    display: record.display,
     mediaIds: [record.mediaId]
   });
   list();

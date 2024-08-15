@@ -62,6 +62,11 @@
           <Scope v-model="query.scope" @change="changeScope"> </Scope>
         </div>
         <div>
+          <a-button-group>
+            <a-button @click="batchDisplay('1')">批量显示</a-button>
+            <a-button @click="batchDisplay('0')">批量隐藏</a-button>
+          </a-button-group>
+
           <a-button type="text" @click="group">自动分组</a-button>
         </div>
       </div>
@@ -74,7 +79,12 @@
 </template>
 
 <script setup lang="ts">
-import { automaticGrouping, lcdManifest, lcdRelations } from "@/api/service/lcd-device/lcd-device";
+import {
+  automaticGrouping,
+  deviceConfig,
+  lcdManifest,
+  lcdRelations
+} from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
@@ -91,6 +101,8 @@ const updateConfig = {
   uploadLink: `/media/device/xlsx`,
   uploadText: "批量绑定LCD"
 };
+const tc = translate("公共模块");
+const t = translate("LCD设备");
 
 const group = async () => {
   await resp(automaticGrouping);
@@ -114,9 +126,6 @@ const translateProps = {
   }
 };
 
-const tc = translate("公共模块");
-const t = translate("LCD设备");
-
 const translateModal = ref(false);
 const search = () => {
   query.value.pageNum = 1;
@@ -124,6 +133,14 @@ const search = () => {
 };
 const changeScope = () => {
   query.value.pageNum = 1;
+  list();
+};
+
+const batchDisplay = async (display: "1" | "0") => {
+  await resp(deviceConfig, {
+    display,
+    mediaIds: keys.value
+  });
   list();
 };
 </script>
