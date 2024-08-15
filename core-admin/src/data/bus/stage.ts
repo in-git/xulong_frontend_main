@@ -35,7 +35,8 @@ export const stageObject: IStage = {
   subs: [],
   components: [],
   lcd: false,
-  orientation: false
+  flexX: false,
+  swap: false
 };
 
 export const stageConfig = ref<IStage>({

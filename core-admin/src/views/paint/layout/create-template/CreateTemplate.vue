@@ -138,13 +138,13 @@ const confirm = () => {
     }
     return null;
   });
+  // resetStage();
   stageConfig.value.subs = [];
-
   if (res) {
     const { width, height, scale } = res;
     let w = 0;
     let h = 0;
-    if (stageConfig.value.orientation) {
+    if (stageConfig.value.swap) {
       w = height;
       h = width;
     } else {
