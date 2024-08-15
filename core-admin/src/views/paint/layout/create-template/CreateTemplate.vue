@@ -28,7 +28,7 @@
             </a-list>
           </a-card>
 
-          <a-divider></a-divider>
+          <Flip @change="onChange"></Flip>
 
           <a-card :bordered="false" :title="t['分屏']">
             <div class="flex p-12 g-8">
@@ -96,6 +96,7 @@ import { resolutionList } from "@/views/paint/layout/init";
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { IDirection, directions, splitScreen } from "./create-template";
+import Flip from "./Flip.vue";
 
 const deviceColorList = ref();
 const t = translate("模板模块");
@@ -129,7 +130,7 @@ const shapeStyle = (item: IResolution): CSSProperties => {
 const selectColor = (color: any) => {
   stageConfig.value.deviceColor = color;
 };
-
+const onChange = () => {};
 const confirm = () => {
   emit("update:show", !props.show);
   const res = resolutionList.value.find((e) => {
