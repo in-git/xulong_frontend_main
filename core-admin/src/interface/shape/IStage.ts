@@ -89,7 +89,7 @@ export interface IStage {
   /* 是否为LCD */
   lcd: boolean;
   /* 水平 */
-  flexX: boolean;
+  flipX: boolean;
   /* 垂直翻转 */
   swap: boolean;
 }

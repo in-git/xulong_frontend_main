@@ -1,5 +1,5 @@
 <template>
-  <a-card class="mt-4" title="เลือกทิศทาง">
+  <a-card class="mt-4" title="翻转" :body-style="{ padding: '12px' }">
     <div class="flex gc-4 justify-between">
       <div
         v-for="(item, key) in data"

@@ -130,7 +130,10 @@ const shapeStyle = (item: IResolution): CSSProperties => {
 const selectColor = (color: any) => {
   stageConfig.value.deviceColor = color;
 };
-const onChange = () => {};
+const onChange = (item: any) => {
+  stageConfig.value.flipX = item.flipX;
+  stageConfig.value.swap = item.swap;
+};
 const confirm = () => {
   emit("update:show", !props.show);
   const res = resolutionList.value.find((e) => {

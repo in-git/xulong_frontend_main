@@ -35,7 +35,7 @@ export const stageObject: IStage = {
   subs: [],
   components: [],
   lcd: false,
-  flexX: false,
+  flipX: false,
   swap: false
 };
 
