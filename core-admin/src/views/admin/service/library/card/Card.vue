@@ -1,5 +1,6 @@
 <template>
-  <div class="card mt-12" :bordered="false" :loading="libraryTable.loading">
+  <div class="card mt-12 flex gc-4" :bordered="false" :loading="libraryTable.loading">
+    <Category />
     <a-grid
       v-if="libraryTable.data.length > 0"
       :cols="{ xs: 4, sm: 3, md: 4, lg: 4, xl: 5, xxl: 6 }"
@@ -67,6 +68,7 @@ import { onMounted } from "vue";
 import { reviewStatusList } from "../../review/data/options";
 import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
 import { libraryTable } from "../data/table";
+import Category from "./Category.vue";
 
 const t = translate("素材库");
 const store = userStore();

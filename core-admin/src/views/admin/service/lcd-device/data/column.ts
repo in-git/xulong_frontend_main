@@ -27,7 +27,7 @@ const columns: TableColumnData[] = [
   },
 
   {
-    title: "显示二维码",
+    title: "控制",
     dataIndex: "display"
   },
   {

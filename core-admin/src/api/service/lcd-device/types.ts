@@ -41,4 +41,5 @@ export interface Media {
   label: any;
   goodsList: any[];
   display: "0" | "1";
+  conn: "0" | "1";
 }

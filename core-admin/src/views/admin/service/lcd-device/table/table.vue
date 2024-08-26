@@ -56,14 +56,26 @@
         </div>
       </template>
       <template #display="{ record }">
+        <div>
+          <a-switch
+            v-model="record.display"
+            checked-value="1"
+            unchecked-value="0"
+            @change="changeDisplay(record)"
+          >
+            <template #checked> 显示 </template>
+            <template #unchecked> 不显示 </template>
+          </a-switch>
+        </div>
         <a-switch
-          v-model="record.display"
-          checked-children="显示"
-          un-checked-children="不显示"
+          v-model="record.conn"
           checked-value="1"
           unchecked-value="0"
-          @change="changeDisplay(record)"
-        ></a-switch>
+          @change="changeConnect(record)"
+        >
+          <template #checked> 长链接 </template>
+          <template #unchecked> 短连接 </template>
+        </a-switch>
       </template>
       <template #label="{ record }">
         <a-select v-model="record.label" multiple :options="labelOptions">
@@ -110,6 +122,16 @@ const pageSizeChange = (pageSize: number) => {
 const changeDisplay = async (record: Media) => {
   await resp(deviceConfig, {
     display: record.display,
+    conn: record.conn,
+    mediaIds: [record.mediaId]
+  });
+  list();
+};
+
+const changeConnect = async (record: Media) => {
+  await resp(deviceConfig, {
+    display: record.display,
+    conn: record.conn,
     mediaIds: [record.mediaId]
   });
   list();
