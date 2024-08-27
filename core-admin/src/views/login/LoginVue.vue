@@ -42,6 +42,9 @@
         </a-form>
       </div>
     </div>
+    <div v-if="mode === 'en'" class="beian">
+      <a href="http://beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备17118117号-3</a>
+    </div>
   </div>
 </template>
 
@@ -52,7 +55,7 @@ import { useRoute } from "vue-router";
 import { setProfile } from "@/api/service/user/utils";
 import { login } from "@/api/service/user";
 // eslint-disable-next-line import/no-cycle
-import { gotoHome } from "./routers";
+import { goHome } from "./routers";
 
 interface FormState {
   username: string;
@@ -94,7 +97,7 @@ const loading = ref(false);
 
 onMounted(async () => {
   if (getToken()) {
-    gotoHome();
+    goHome();
   }
 });
 watch(
@@ -105,7 +108,7 @@ watch(
     if (!token || token.length === 0) return;
     setToken(token);
     await setProfile();
-    gotoHome();
+    goHome();
   },
   {
     deep: true,
@@ -140,7 +143,7 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      gotoHome();
+      goHome();
     }
     loading.value = false;
   } catch (error) {
@@ -181,6 +184,18 @@ const onFinish = async () => {
   }
   .form {
     width: 400px;
+  }
+  .beian {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background: black;
+
+    text-align: center;
+    width: 100%;
+    a {
+      color: white;
+    }
   }
 }
 </style>

@@ -12,7 +12,8 @@ import { IShapeProps } from "./IShape";
 export enum IDeviceColor {
   BW = "0",
   BWR = "1",
-  BWY = "2"
+  BWY = "2",
+  BWRY = "3"
 }
 /* 颜色合集 */
 // eslint-disable-next-line no-shadow
@@ -20,7 +21,7 @@ export enum IColor {
   WHITE = "white",
   BLACK = "black",
   RED = "red",
-  TRASNPARENT = "transparent"
+  TRANSPARENT = "transparent"
 }
 
 // eslint-disable-next-line no-shadow

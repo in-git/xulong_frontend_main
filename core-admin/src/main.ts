@@ -6,7 +6,7 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import directives from "./directives/index";
 import plugins from "./plugins";
-import router, { globComponents, loadServiceComponents } from "./router/index";
+import router, { loadServiceComponents } from "./router/index";
 
 import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";

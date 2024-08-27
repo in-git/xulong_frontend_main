@@ -31,9 +31,9 @@ export async function setLang(lang: string) {
   if (oldLang.local === lang && !!oldLang.message) return;
   setLanguage(lang, data);
 
-  // window.location.reload();
+  window.location.reload();
 }
 export const updateUserLang = async (lang: string) => {
-  await setLang(lang);
   await updateLang(lang);
+  await setLang(lang);
 };

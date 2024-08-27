@@ -15,6 +15,6 @@ export const getMenus = async () => {
  *  允许进入首页
  *
  * */
-export const gotoHome = (path?: string) => {
+export const goHome = (path?: string) => {
   window.location.href = path || "/";
 };

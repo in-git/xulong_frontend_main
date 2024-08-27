@@ -10,7 +10,12 @@
       <template #content>
         <a-card style="width: 160px" :body-style="{ padding: '0' }" :bordered="false">
           <a-menu>
-            <a-menu-item v-for="(item, key) in langList" :key="key" long @click="setLang(item.key)">
+            <a-menu-item
+              v-for="(item, key) in langList"
+              :key="key"
+              long
+              @click="updateUserLang(item.key)"
+            >
               <div v-if="item.value === '中文'">Chinese</div>
               <div v-else>
                 {{ item.value }}
@@ -64,7 +69,7 @@
 <script setup lang="ts">
 import { logoff, updateFile } from "@/api/service/utils";
 import translate from "@/hook/useTranslate";
-import { langList, setLang } from "@/i18n";
+import { langList, setLang, updateUserLang } from "@/i18n";
 import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
@@ -77,7 +82,6 @@ import Developer from "./developer/Developer.vue";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();
-
 const data = [
   {
     label: t.value["用户昵称"],
