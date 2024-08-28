@@ -11,7 +11,9 @@ import router, { globComponents, loadServiceComponents } from "./router/index";
 import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";
 import "in-less";
+import { getLangList } from "./i18n";
 
+getLangList();
 loadServiceComponents();
 
 const pinia = createPinia();

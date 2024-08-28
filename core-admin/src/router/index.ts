@@ -1,18 +1,6 @@
 import { ref } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
-const modules: any = import.meta.glob("../views/admin/service/*/*.vue");
-const extractFileName = (filePath: string): string => {
-  // 使用 '/' 进行路径分割，并取最后一个元素作为文件名
-  const parts = filePath.split("/");
-  const fileNameWithExtension = parts[parts.length - 1];
-
-  // 去除文件扩展名部分
-  const fileNameWithoutExtension = fileNameWithExtension.split(".")[0];
-
-  return fileNameWithoutExtension;
-};
-
 export const routes: Array<RouteRecordRaw> = [
   {
     redirect: "/home",

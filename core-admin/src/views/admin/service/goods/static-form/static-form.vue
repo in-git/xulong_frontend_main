@@ -35,6 +35,15 @@
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
         </a-form-item>
+        <a-form-item field="productionDate" :label="t['生产日期']">
+          <a-input v-model="form.productionDate" allow-clear />
+        </a-form-item>
+        <a-form-item field="promotionEnd" :label="t['促销结束']">
+          <a-input v-model="form.promotionEnd" allow-clear />
+        </a-form-item>
+        <a-form-item field="promotionBegin" :label="t['促销开始']">
+          <a-input v-model="form.promotionEnd" allow-clear />
+        </a-form-item>
         <!--  -->
 
         <a-form-item field="share" :label="t['是否共享']">

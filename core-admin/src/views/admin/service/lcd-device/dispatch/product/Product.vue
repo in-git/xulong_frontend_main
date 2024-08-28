@@ -9,7 +9,7 @@
           @keydown.enter="search"
         />
       </template>
-      <div v-if="!!currentComponent && currentComponent.id">
+      <div v-if="!!currentComponent && currentComponent.id" :key="updateKey">
         <a-table
           v-model:selectedKeys="selectedProductIds"
           class="mt-8"
@@ -50,7 +50,7 @@ import { currentComponent, previewToggle, selectedProductIds } from "../data/dat
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
-
+const updateKey = ref(0);
 const loading = ref(false);
 const query = ref<IQueryParams>({
   pageNum: 1,
@@ -96,6 +96,8 @@ const search = () => {
   getList();
 };
 watch(dispatchModal, () => {
+  // eslint-disable-next-line no-plusplus
+  updateKey.value++;
   if (!dispatchModal.value) return;
   getList();
 });

@@ -1,35 +1,22 @@
 <template>
-  <div style="width: 140px" class="flex gc-4">
+  <div style="width: 140px" class="flex gc-4 align-center">
     <div v-for="(item, key) in getColorList" :key="key" @click="selectItem(item)">
       <div :class="['color-' + item]" class="color-item flex flex-s">
-        <IconCheck v-if="currentValue === item" />
+        <IconCheck v-if="model === item" />
       </div>
     </div>
+    <input v-model="model" v-auth type="color" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { getColorList } from "@/views/paint/modules/data/common";
-import { ref, watch } from "vue";
 
-const emits = defineEmits(["update:modelValue", "change"]);
-const props = defineProps<{
-  modelValue: string;
-}>();
-const currentValue = ref();
-watch(
-  props,
-  () => {
-    currentValue.value = props.modelValue;
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
+const model = defineModel("modelValue");
+const emits = defineEmits(["change"]);
+
 const selectItem = (item: string) => {
-  currentValue.value = item;
-  emits("update:modelValue", item);
+  model.value = item;
   emits("change", item);
 };
 </script>

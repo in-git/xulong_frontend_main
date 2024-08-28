@@ -39,7 +39,7 @@ export function addTpl(data: { stage: IStage; templateList: Array<IShapeProps> }
 }
 
 // 查询模板管理详细
-export function getTemplate(id: string) {
+export function getTemplate(id: string): Promise<IResponse<ITemplate>> {
   return http.request({
     url: `/template/template/${id}`,
     method: "get"

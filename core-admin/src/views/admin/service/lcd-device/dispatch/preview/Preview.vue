@@ -34,7 +34,7 @@ import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
-import { watch } from "vue";
+import { watch, onUnmounted } from "vue";
 import router from "@/router";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { DragBox } from "../../../theme/board/data/types";
@@ -47,10 +47,15 @@ import {
   previewToggle,
   selectedProductIds
 } from "../data/data";
+import { list } from "../../data/curd";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
-
+const clearData = () => {
+  currentComponent.value = undefined;
+  selectedProductIds.value = [];
+  componentList.value = [];
+};
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
  */
@@ -71,9 +76,10 @@ const bound = async () => {
   };
   // 等待 boundMedia 接口响应
   await resp(boundMedia, data);
+  await list();
   // 绑定完成后，关闭模态框
   dispatchModal.value = false;
-  currentComponent.value = undefined;
+  clearData();
 };
 
 const selectItem = (item: DragBox) => {
@@ -100,6 +106,10 @@ const edit = () => {
 };
 watch(previewToggle, () => {
   preview();
+});
+
+onUnmounted(() => {
+  clearData();
 });
 </script>
 
