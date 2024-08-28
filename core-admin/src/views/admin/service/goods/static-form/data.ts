@@ -56,13 +56,17 @@ export const fields = [
   {
     key: "qrcodeUrl",
     label: "二维码"
+  },
+  {
+    key: "productionDate",
+    label: "生产日期"
+  },
+  {
+    key: "promotionEnd",
+    label: "促销结束"
+  },
+  {
+    key: "promotionBegin",
+    label: "促销开始"
   }
-  // {
-  //   key: "promotionEnd",
-  //   label: "促销结束"
-  // }
-  // {
-  //   key: "promotionBegin",
-  //   label: "促销开始"
-  // },
 ];
