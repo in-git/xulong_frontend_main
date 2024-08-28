@@ -42,6 +42,9 @@
         </a-form>
       </div>
     </div>
+    <div class="beian">
+      <a href="http://beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备17118117号-3</a>
+    </div>
   </div>
 </template>
 
@@ -181,6 +184,18 @@ const onFinish = async () => {
   }
   .form {
     width: 400px;
+  }
+}
+.beian {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  z-index: 100;
+  background-color: black;
+  a {
+    color: white;
   }
 }
 </style>
