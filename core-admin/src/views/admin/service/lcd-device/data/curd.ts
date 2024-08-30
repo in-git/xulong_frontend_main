@@ -104,7 +104,7 @@ export const dispatch = async (record: Media) => {
         const { data } = await getTheme(templateId);
         if (data) {
           componentList.value = data.image;
-          mediaData.ref.forEach(async (e: any, i: number) => {
+          mediaData.ref?.forEach(async (e: any, i: number) => {
             const component = componentList.value[i];
             if (component) {
               component.productIds = [e.value];
