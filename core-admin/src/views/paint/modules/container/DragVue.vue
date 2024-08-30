@@ -223,16 +223,13 @@
       </div>
     </DynoItem>
     <!-- position -->
-
-    <!-- auxiliaryLine -->
-    <AuxiliaryLine v-show="currentStage.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { DynoItem } from "@/components/drag-vue/index";
 
-import { addIdInSet, currentShape, dragBoxConfig, selectSet } from "@/data/bus/shapes";
+import { addIdInSet, currentShape, selectSet } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import translate from "@/hook/useTranslate";
@@ -240,7 +237,6 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties } from "vue";
-import AuxiliaryLine from "./AuxiliaryLine.vue";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 
@@ -339,8 +335,7 @@ const parentMousedown = (e: MouseEvent) => {
 <script lang="ts">
 export default {
   components: {
-    DynoItem,
-    AuxiliaryLine
+    DynoItem
   }
 };
 </script>
