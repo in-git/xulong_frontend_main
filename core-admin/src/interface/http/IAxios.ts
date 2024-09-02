@@ -21,7 +21,7 @@ export interface IResponse<T> {
   msg: string;
   data: T;
 }
-export interface TableConfig<T> {
+export interface TableConfig<T = undefined> {
   data: T[];
   loading: boolean;
   rowKey: string;

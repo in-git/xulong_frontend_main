@@ -1,3 +1,4 @@
+import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { computed, ref } from "vue";
 
@@ -6,7 +7,7 @@ export default (columns: Array<any>) => {
     return getTableConfig().value;
   });
   const loading = ref(true);
-  const initColums = (): any => {
+  const initColumns = (): any => {
     return columns.map((item) => {
       return {
         fixed: true,
@@ -38,6 +39,26 @@ export default (columns: Array<any>) => {
     rowSelection,
     selectedKeys,
     loading,
-    initColums
+    initColumns
   };
+};
+
+export const useQuery = (query?: IQueryParams) => {
+  const obj: IQueryParams = {
+    pageSize: 20,
+    pageNum: 1
+  };
+
+  return ref({
+    ...Object.assign(obj, query)
+  });
+};
+export const useTable = (config: Partial<TableConfig>) => {
+  const data: TableConfig = {
+    data: [],
+    loading: false,
+    rowKey: ""
+  };
+
+  return ref(Object.assign(data, config));
 };
