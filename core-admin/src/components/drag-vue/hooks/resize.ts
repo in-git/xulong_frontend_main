@@ -1,16 +1,7 @@
-import { computed, onBeforeUnmount, ref } from 'vue';
-import {
-  calcResizeLimits,
-  restrictToBounds,
-  snapToGrid,
-} from '../utils/bounds';
-import {
-  addEvent,
-  computeHeight,
-  computeWidth,
-  removeEvent,
-} from '../utils/dom';
-import events from '../utils/events';
+import { computed, onBeforeUnmount, ref } from "vue";
+import { calcResizeLimits, restrictToBounds, snapToGrid } from "../utils/bounds";
+import { addEvent, computeHeight, computeWidth, removeEvent } from "../utils/dom";
+import events from "../utils/events";
 
 type ParamsType = {
   props: any;
@@ -35,7 +26,7 @@ export default function useResize(params: ParamsType) {
     aspectFactor,
     parentHeight,
     eventsFor,
-    resetBoundsAndMouseState,
+    resetBoundsAndMouseState
   } = params;
   const widthTouched = ref(false);
   const heightTouched = ref(false);
@@ -47,26 +38,18 @@ export default function useResize(params: ParamsType) {
     return props.handles;
   });
   const resizingOnX = computed(
-    () =>
-      Boolean(props.handle) &&
-      (props.handle.includes('l') || props.handle.includes('r'))
+    () => Boolean(props.handle) && (props.handle.includes("l") || props.handle.includes("r"))
   );
   const resizingOnY = computed(
-    () =>
-      Boolean(props.handle) &&
-      (props.handle.includes('t') || props.handle.includes('b'))
+    () => Boolean(props.handle) && (props.handle.includes("t") || props.handle.includes("b"))
   );
   const handleResize = (e: any) => {
     let leftTmp = domRect.left;
     let topTmp = domRect.top;
     let rightTmp = domRect.right;
     let bottomTmp = domRect.bottom;
-    const tmpDeltaX =
-      mouseClickPosition.value.mouseX -
-      (e.touches ? e.touches[0].pageX : e.pageX);
-    const tmpDeltaY =
-      mouseClickPosition.value.mouseY -
-      (e.touches ? e.touches[0].pageY : e.pageY);
+    const tmpDeltaX = mouseClickPosition.value.mouseX - (e.touches ? e.touches[0].pageX : e.pageX);
+    const tmpDeltaY = mouseClickPosition.value.mouseY - (e.touches ? e.touches[0].pageY : e.pageY);
     if (!widthTouched.value && tmpDeltaX) {
       // eslint-disable-next-line no-param-reassign
       widthTouched.value = true;
@@ -75,24 +58,17 @@ export default function useResize(params: ParamsType) {
       // eslint-disable-next-line no-param-reassign
       heightTouched.value = true;
     }
-    const [deltaX, deltaY] = snapToGrid(
-      props.grid,
-      tmpDeltaX,
-      tmpDeltaY,
-      props.scale
-    );
-    if (handleFiltered.value.includes('b')) {
+    const [deltaX, deltaY] = snapToGrid(props.grid, tmpDeltaX, tmpDeltaY, props.scale);
+    if (handleFiltered.value.includes("b")) {
       bottomTmp = restrictToBounds(
         mouseClickPosition.value.bottom + deltaY,
         domRect.bounds.minBottom,
         domRect.bounds.maxBottom
       );
       if (props.lockAspectRatio && resizingOnY) {
-        rightTmp =
-          domRect.right -
-          (domRect.bottom - bottomTmp.value) * aspectFactor.value;
+        rightTmp = domRect.right - (domRect.bottom - bottomTmp.value) * aspectFactor.value;
       }
-    } else if (handleFiltered.value.includes('t')) {
+    } else if (handleFiltered.value.includes("t")) {
       topTmp = restrictToBounds(
         mouseClickPosition.value.top - deltaY!,
         domRect.bounds.minTop,
@@ -102,17 +78,16 @@ export default function useResize(params: ParamsType) {
         leftTmp = domRect.left - (domRect.top - topTmp) * aspectFactor.value;
       }
     }
-    if (handleFiltered.value.includes('r')) {
+    if (handleFiltered.value.includes("r")) {
       rightTmp = restrictToBounds(
         mouseClickPosition.value.right + deltaX,
         domRect.bounds.minRight,
         domRect.bounds.maxRight
       );
       if (props.lockAspectRatio && resizingOnX) {
-        bottomTmp =
-          domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
+        bottomTmp = domRect.bottom - (domRect.right - rightTmp) / aspectFactor.value;
       }
-    } else if (handleFiltered.value.includes('l')) {
+    } else if (handleFiltered.value.includes("l")) {
       leftTmp = restrictToBounds(
         mouseClickPosition.value.left - deltaX!,
         domRect.bounds.minLeft,
@@ -126,15 +101,7 @@ export default function useResize(params: ParamsType) {
     const widthTmp = computeWidth(parentWidth.value, leftTmp, rightTmp);
     // eslint-disable-next-line no-undef
     const heightTmp = computeHeight(parentHeight.value, topTmp, bottomTmp);
-    if (
-      props.onResize(
-        handleFiltered.value,
-        leftTmp,
-        topTmp,
-        widthTmp,
-        heightTmp
-      ) === false
-    ) {
+    if (props.onResize(handleFiltered.value, leftTmp, topTmp, widthTmp, heightTmp) === false) {
       return;
     }
     // eslint-disable-next-line no-param-reassign
@@ -149,13 +116,7 @@ export default function useResize(params: ParamsType) {
     domRect.width = widthTmp;
     // eslint-disable-next-line no-param-reassign
     domRect.height = heightTmp;
-    context.emit(
-      'resizing',
-      domRect.left,
-      domRect.top,
-      domRect.width,
-      domRect.height
-    );
+    context.emit("resizing", domRect.left, domRect.top, domRect.width, domRect.height);
     // eslint-disable-next-line no-param-reassign
     resizing.value = true;
   };
@@ -167,13 +128,7 @@ export default function useResize(params: ParamsType) {
     resizeEnable.value = false;
     // eslint-disable-next-line no-param-reassign
     resizing.value = false;
-    context.emit(
-      'resize-stop',
-      domRect.left,
-      domRect.top,
-      domRect.width,
-      domRect.height
-    );
+    context.emit("resize-stop", domRect.left, domRect.top, domRect.width, domRect.height);
     removeEvent(document.documentElement, eventsFor.value.move, handleResize);
   };
   const handleDown = (handle: any, e: any) => {
@@ -188,7 +143,7 @@ export default function useResize(params: ParamsType) {
     if (e.stopPropagation) e.stopPropagation();
     // Here we avoid a dangerous recursion by faking
     // corner handles as middle handles
-    if (props.lockAspectRatio && !handle.includes('m')) {
+    if (props.lockAspectRatio && !handle.includes("m")) {
       // eslint-disable-next-line no-param-reassign
       handleFiltered.value = `m${handle.substring(1)}`;
     } else {
@@ -237,14 +192,14 @@ export default function useResize(params: ParamsType) {
     handleDown(handle, e);
   };
   onBeforeUnmount(() => {
-    removeEvent(document.documentElement, 'mouseup', handleUp);
-    removeEvent(document.documentElement, 'touchstart', handleUp);
+    removeEvent(document.documentElement, "mouseup", handleUp);
+    removeEvent(document.documentElement, "touchstart", handleUp);
   });
   return {
     handleResize,
     handleDown,
     handleTouchDown,
     actualHandles,
-    resizing,
+    resizing
   };
 }
