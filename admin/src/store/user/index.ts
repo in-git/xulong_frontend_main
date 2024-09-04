@@ -5,8 +5,8 @@ const useUserStore = defineStore('user', {
   state: (): UserState => ({
     name: '',
     token: '',
-    history: [],
     userInfo: undefined,
+    lang: 'en',
   }),
   persist: true,
 });

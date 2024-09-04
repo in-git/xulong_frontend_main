@@ -5,9 +5,18 @@ export default createRouter({
   routes: [
     {
       path: '/',
-      name: '/',
-      meta: { title: '' },
+      name: '/login',
+      meta: { title: 'Login' },
       component: () => import('@/views/admin/layout/login/login.vue'),
+    },
+    {
+      path: '/index',
+      name: 'index',
+      meta: { title: 'Layout' },
+      component: () => import('@/views/admin/layout/content/LayoutContent.vue'),
+      redirect: {
+        name: 'home',
+      },
       children: [],
     },
   ],

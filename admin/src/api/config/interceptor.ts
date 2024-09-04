@@ -1,13 +1,16 @@
+import { LocalstorageEnum } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 
+axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
+
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
-    if (config.headers) {
-      const userStore = useUserStore();
-      config.headers.Authorization = `Bearer ${userStore.$state.token}`;
+    const token = localStorage.getItem(LocalstorageEnum.TOKEN);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
@@ -43,3 +46,4 @@ axios.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+export { axios };

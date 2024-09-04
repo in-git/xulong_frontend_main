@@ -74,7 +74,13 @@ export default defineConfig(() => {
       include: ['@ant-design/icons-vue', 'ant-design-vue', 'vue-use'],
     },
     server: {
-      /* 是否自动打开，在linux上运行请关闭，否则会报错 */
+      proxy: {
+        '/api': {
+          target: 'http://localhost:4567/',
+          changeOrigin: true,
+          rewrite: path => path.replace(/^\/api/, ''),
+        },
+      },
       open: true,
       port: 4567,
     },

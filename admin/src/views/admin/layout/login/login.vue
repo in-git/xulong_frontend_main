@@ -3,7 +3,8 @@
     <div class="background absolute top-0 w-full h-full"></div>
     <div class="w-[400px]">
       <a-card>
-        <a-form :model="formState" :rules="loginRules" autocomplete="off" layout="vertical" @finish="onFinish">
+        <a-form :model="formState" :rules="loginRules" autocomplete="off" layout="vertical" @finish="onFinish"
+          class="pb-8">
           <div class="text-[2rem] mb-4">
             {{ currentLang.title }}
           </div>
@@ -12,8 +13,8 @@
             <a-input v-model:value="formState.username" allow-clear />
           </a-form-item>
 
-          <a-form-item name:value="password" :label="currentLang.password">
-            <a-input-password v-model="formState.password" />
+          <a-form-item name="password" :label="currentLang.password">
+            <a-input-password v-model:value="formState.password" />
           </a-form-item>
           <a-button block long html-type="submit" :loading="loading" type="primary" class="mt-8">
             {{ currentLang.login }}
@@ -29,8 +30,13 @@
 </template>
 
 <script setup lang="ts">
+import { login } from "@/api/modules/user/user"
 import { loginTextInformation, loginRules } from "./data"
+import { notify } from "@/utils/common/common"
+import { getToken, setToken } from "@/store/user/utils"
+import { getUserRouters } from "@/api/modules/user/utils"
 
+const router = useRouter()
 interface FormState {
   username: string
   password: string
@@ -55,10 +61,25 @@ if (mode === "zh") {
   currentLang.value = loginTextInformation.en
 }
 
+const goHome = () => {
+  const token = getToken()
+  if (token) {
+    router.push("/index/home")
+  }
+}
+onMounted(() => {
+  goHome()
+})
 const onFinish = async () => {
   loading.value = true
   try {
-
+    const { data } = await login(formState.value)
+    console.log(data)
+    notify(data)
+    setToken(data.data.token)
+    getUserRouters()
+    goHome()
+    loading.value = false
   } catch (error) {
     loading.value = false
   }
@@ -71,7 +92,7 @@ const onFinish = async () => {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  filter: brightness(90%);
+  filter: brightness(96%);
 }
 
 .login {

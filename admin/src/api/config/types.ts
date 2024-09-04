@@ -38,7 +38,7 @@ export interface TableResponse<T> {
 }
 
 /* 不分页的数据列表返回 */
-export interface Response<T = undefined> {
+export interface IResponse<T = undefined> {
   msg: string;
   code: number;
   data: T;

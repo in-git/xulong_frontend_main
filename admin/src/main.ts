@@ -9,13 +9,15 @@ import App from './App.vue';
 import './style/index.scss';
 import './style/tailwind.scss';
 import router from './router';
-
+import './api/config/interceptor';
+import { getUserRouters } from './api/modules/user/utils';
 const app = createApp(App);
-const pinia = createPinia();
-pinia.use(piniaPluginPersistedstate);
-
-app.use(MotionPlugin);
-app.use(Antd);
-app.use(router);
-app.use(pinia);
-app.mount('#app');
+getUserRouters().then(() => {
+  app.use(MotionPlugin);
+  app.use(router);
+  app.mount('#app');
+  app.use(Antd);
+  const pinia = createPinia();
+  pinia.use(piniaPluginPersistedstate);
+  app.use(pinia);
+});

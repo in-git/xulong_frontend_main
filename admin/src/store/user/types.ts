@@ -6,6 +6,6 @@ export interface UserHistory {
 export interface UserState {
   name?: string;
   token: string;
-  history: UserHistory[];
   userInfo: any;
+  lang: string;
 }
