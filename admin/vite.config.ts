@@ -10,15 +10,14 @@ import { fileURLToPath, URL } from 'url';
 import { defineConfig } from 'vite';
 import OptimizationPersist from 'vite-plugin-optimize-persist';
 import PkgConfig from 'vite-plugin-package-config';
-
 /* 配置信息 */
 export default defineConfig(() => {
   const lifecycle = process.env.npm_lifecycle_event;
   return {
     base: '/',
-
     plugins: [
       PkgConfig(),
+
       OptimizationPersist(),
       vue(),
       codeInspectorPlugin({

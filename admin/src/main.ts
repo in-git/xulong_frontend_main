@@ -7,8 +7,9 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
 import App from './App.vue';
 import './style/index.scss';
+import './style/tailwind.scss';
 import router from './router';
-import 'unocss';
+
 const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
