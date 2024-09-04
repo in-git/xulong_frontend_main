@@ -1,7 +1,9 @@
 <template>
   <div v-if="getToken()" class="flex gc-24 align-center">
     <Developer />
-    <a-button v-auth shape="circle" @click="visible = true"> <IconCheck /> </a-button>
+    <a-button v-auth shape="circle" @click="visible = true">
+      <IconCheck />
+    </a-button>
 
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
       <a-button shape="circle">
@@ -10,12 +12,7 @@
       <template #content>
         <a-card style="width: 160px" :body-style="{ padding: '0' }" :bordered="false">
           <a-menu>
-            <a-menu-item
-              v-for="(item, key) in langList"
-              :key="key"
-              long
-              @click="updateUserLang(item.key)"
-            >
+            <a-menu-item v-for="(item, key) in langList" :key="key" long @click="updateUserLang(item.key)">
               <div v-if="item.value === '中文'">Chinese</div>
               <div v-else>
                 {{ item.value }}
@@ -67,21 +64,21 @@
 </template>
 
 <script setup lang="ts">
-import { logoff, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
-import { langList, updateUserLang } from "@/i18n";
-import { getToken, getUserInfo } from "@/store/modules/user/utils";
-import { useUploadFile } from "@/utils/file";
-import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
-import router from "@/router";
-import AuditVue from "./audit/Audit.vue";
-import BatchUpdate from "./batch-update/BatchUpdate.vue";
+import { logoff, updateFile } from "@/api/service/utils"
+import translate from "@/hook/useTranslate"
+import { langList, updateUserLang } from "@/i18n"
+import { getToken, getUserInfo } from "@/store/modules/user/utils"
+import { useUploadFile } from "@/utils/file"
+import { Message } from "@arco-design/web-vue"
+import { ref } from "vue"
+import router from "@/router"
+import AuditVue from "./audit/Audit.vue"
+import BatchUpdate from "./batch-update/BatchUpdate.vue"
 
-import Developer from "./developer/Developer.vue";
+import Developer from "./developer/Developer.vue"
 
-const t = translate("系统主页");
-const userInfo = getUserInfo();
+const t = translate("系统主页")
+const userInfo = getUserInfo()
 const data = [
   {
     label: t.value["用户昵称"],
@@ -91,29 +88,29 @@ const data = [
     label: t.value["门店编号"],
     value: userInfo?.storeNo
   }
-];
+]
 
-const visible = ref(false);
+const visible = ref(false)
 
-const host = import.meta.env.VITE_BASEURL;
+const host = import.meta.env.VITE_BASEURL
 
 const userSetting = () => {
-  router.push({ name: "user-setting" });
-};
+  router.push({ name: "user-setting" })
+}
 
-const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;
+const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`
 const updateTranslationFile = async () => {
   const file = await useUploadFile(
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  );
-  const url = "/v2/sys/api/language";
-  const res = await updateFile(file, url);
+  )
+  const url = "/v2/sys/api/language"
+  const res = await updateFile(file, url)
   if (res.status === 200 && res.data.code === 200) {
-    Message.success(res.data.msg);
+    Message.success(res.data.msg)
   } else {
-    Message.warning(res.data.msg);
+    Message.warning(res.data.msg)
   }
-};
+}
 </script>
 
 <style lang="scss" scoped>
@@ -121,8 +118,8 @@ const updateTranslationFile = async () => {
   background: white;
   border: 1px solid #ddd;
 }
+
 :deep(.arco-menu-inner) {
   padding: 0;
 }
 </style>
-../../service/user-setting/bus ../../service/font/font/Font.vue

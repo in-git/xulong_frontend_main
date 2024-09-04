@@ -34,7 +34,7 @@ import { login } from "@/api/modules/user/user"
 import { loginTextInformation, loginRules } from "./data"
 import { notify } from "@/utils/common/common"
 import { getToken, setToken } from "@/store/user/utils"
-import { getUserRouters } from "@/api/modules/user/utils"
+import { getProfile, getUserRouters } from "@/api/modules/user/utils"
 
 const router = useRouter()
 interface FormState {
@@ -74,8 +74,8 @@ const onFinish = async () => {
   loading.value = true
   try {
     const { data } = await login(formState.value)
-    console.log(data)
     notify(data)
+    getProfile()
     setToken(data.data.token)
     getUserRouters()
     goHome()

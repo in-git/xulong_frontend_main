@@ -1,3 +1,5 @@
+import type { UserProfile } from '@/api/modules/user/user';
+
 export interface UserHistory {
   username: string;
   password: string;
@@ -6,6 +8,6 @@ export interface UserHistory {
 export interface UserState {
   name?: string;
   token: string;
-  userInfo: any;
+  userInfo?: UserProfile;
   lang: string;
 }

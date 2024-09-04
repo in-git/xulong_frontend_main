@@ -1,8 +1,9 @@
-import { setToken } from '@/store/user/utils';
-import { userRouters, type UserRouter } from './user';
+import { getToken, setToken } from '@/store/user/utils';
+import { getDetails, getUserProfile, userRouters, type UserRouter } from './user';
 import router from '@/router';
 import { localComponents } from '@/initial';
 import { LocalstorageEnum } from '@/enum/system';
+import useUserStore from '@/store/user';
 
 export const getUserRouters = async () => {
   let localRouters = localStorage.getItem(LocalstorageEnum.USER_ROUTERS);
@@ -42,4 +43,26 @@ export const getUserRouters = async () => {
 };
 export const logoff = () => {
   setToken('');
+  localStorage.setItem(LocalstorageEnum.LANG, 'en');
+};
+
+export const getProfile = async () => {
+  const token = getToken();
+  if (token) {
+    const { data } = await getUserProfile();
+    const store = useUserStore();
+    store.$state.userInfo = data;
+    localStorage.setItem(LocalstorageEnum.LANG, data.data.user.lang);
+  }
+};
+
+interface AccountInfo {
+  logo: string;
+  title: string;
+}
+export const getAccountInfo = async (): Promise<AccountInfo> => {
+  const { data } = await getDetails();
+  const info: AccountInfo = JSON.parse(data.data);
+  document.title = info.title;
+  return info;
 };

@@ -10,9 +10,13 @@ import './style/index.scss';
 import './style/tailwind.scss';
 import router from './router';
 import './api/config/interceptor';
-import { getUserRouters } from './api/modules/user/utils';
+import { getProfile, getUserRouters } from './api/modules/user/utils';
+import { initI18n } from './i18n';
 const app = createApp(App);
-getUserRouters().then(() => {
+
+const bootstrap = async () => {
+  await getUserRouters();
+  await initI18n();
   app.use(MotionPlugin);
   app.use(router);
   app.mount('#app');
@@ -20,4 +24,6 @@ getUserRouters().then(() => {
   const pinia = createPinia();
   pinia.use(piniaPluginPersistedstate);
   app.use(pinia);
-});
+};
+
+bootstrap();

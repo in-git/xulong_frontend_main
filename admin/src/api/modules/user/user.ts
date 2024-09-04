@@ -1,5 +1,6 @@
 import { type IResponse } from '@/api/config/types';
 import axios from 'axios';
+import type { AccountInfo } from './types';
 
 type LoginForm = {
   username: string;
@@ -33,4 +34,11 @@ export const login = (data: LoginForm) => {
 };
 export const userRouters = () => {
   return axios.get<IResponse<UserRouter[]>>('/getRouters');
+};
+
+export const getUserProfile = () => {
+  return axios.get<IResponse<AccountInfo>>('/system/user/profile');
+};
+export const getDetails = () => {
+  return axios.get<IResponse<string>>('/store/store/details');
 };
