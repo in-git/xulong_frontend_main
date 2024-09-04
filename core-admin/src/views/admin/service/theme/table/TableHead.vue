@@ -17,8 +17,8 @@
               <Scope v-model="query.scope" @change="search"></Scope>
             </a-form-item>
             <div class="flex gc-12">
+              <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -31,7 +31,7 @@
 import translate from "@/hook/useTranslate"
 import { ref, onMounted } from "vue"
 
-import { getCategoryList, search } from "../data/curd"
+import { create, getCategoryList, search } from "../data/curd"
 import { query } from "../data/table"
 
 const tc = translate("公共模块")
