@@ -2,7 +2,7 @@
   <div class="sidebar">
     <a-card>
       <template #cover>
-        <XImage :height="120" :src="image" v-if="!!image" />
+        <XImage style="object-fit: contain;" :height="84" :src="image" v-if="!!image" />
       </template>
       我的菜单
     </a-card>
@@ -11,6 +11,7 @@
         <TreeItem :item="item" />
       </template>
     </a-menu>
+
   </div>
 </template>
 
@@ -21,17 +22,16 @@ import { gotoRouter } from '@/router/utils'
 import { parentRouters, currentRouter } from '../data/router'
 
 const selectedKeys = ref()
+const loading = ref(false)
 defineProps<{
   image: string
 }>()
 
 const onSelect = (data: any) => {
   const target = findUserRouter(userMenus.value, data.key, 'id')
-
   if (target) {
     gotoRouter(target.path)
   }
-
 }
 const expandMenus = computed(() => {
   let keys = parentRouters.value.map(e => {
@@ -41,7 +41,6 @@ const expandMenus = computed(() => {
 })
 
 watch(currentRouter, () => {
-
   const target = findUserRouter(userMenus.value, currentRouter.value, 'path')
   if (target) {
     selectedKeys.value = [target.id]

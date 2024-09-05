@@ -17,7 +17,14 @@ export default createRouter({
       redirect: {
         name: 'home',
       },
-      children: [],
+      children: [
+        {
+          path: 'user-center',
+          name: 'use-center',
+          meta: { title: 'User' },
+          component: () => import('@/views/admin/modules/user-center/user-center.vue'),
+        },
+      ],
     },
   ],
 });

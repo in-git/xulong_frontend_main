@@ -8,9 +8,7 @@
       <a-layout>
         <a-layout-content>
           <Tabs>
-            <a-card>
-              <RouterView />
-            </a-card>
+            <RouterView />
           </Tabs>
         </a-layout-content>
       </a-layout>
@@ -34,6 +32,5 @@ onMounted(async () => {
 <style lang="scss" scoped>
 :deep(.ant-layout) {
   height: calc(100vh) !important;
-
 }
 </style>
