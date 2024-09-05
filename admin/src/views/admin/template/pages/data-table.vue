@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { formatColumns } from '@/utils/common/common';
-import { columns, columnsRef } from '../data/columns';
+import { columns } from '../data/columns';
 import { list, edit } from '../data/curd';
 import { query, table } from '../data/data';
 import { form } from '../data/form';
