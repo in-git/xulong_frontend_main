@@ -5,6 +5,7 @@ import { listMenu, type IMenu } from '@/api/modules/auth/menu';
 export const create = () => {
   allowEditMenu.value = true;
 };
+
 export const list = async () => {
   table.value.loading = true;
   /* fetchData */

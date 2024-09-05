@@ -1,15 +1,14 @@
 import { allowEditMenu } from './data';
 import { query, table } from '../data/data';
-import { listMenu } from '@/api/modules/menu/menu';
-import type { IMenu } from '@/api/modules/menu/types';
 
 export const create = () => {
   allowEditMenu.value = true;
 };
 export const list = async () => {
   table.value.loading = true;
-  const { data } = await listMenu();
+
   table.value.loading = false;
+  query.value.total;
 };
 
 export const edit = (id?: string) => {
