@@ -2,8 +2,15 @@
   <div>
     <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]">
-      <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef" :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }">
+      <a-form
+        layout="vertical"
+        @finish="submit"
+        :rules="formRules"
+        :model="form"
+        ref="formRef"
+        :label-col="{ span: 4 }"
+        :wrapper-col="{ span: 8 }"
+      >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item label="字段1">
             <a-input allow-clear />
@@ -20,26 +27,26 @@
 </template>
 
 <script setup lang="ts">
-import { list } from '../data/curd'
-import { allowEditMenu, table } from '../data/data'
-import { formRef, form, formRules } from '../data/form'
+import { list } from '../data/curd';
+import { allowEditMenu, table } from '../data/data';
+import { formRef, form, formRules } from '../data/form';
 
 const back = () => {
-  allowEditMenu.value = false
-  reset()
-}
+  allowEditMenu.value = false;
+  reset();
+};
 const submit = () => {
   if (form.value.id) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  reset()
-  list()
-}
+  reset();
+  list();
+};
 const reset = () => {
-  formRef.value?.resetFields()
-}
+  formRef.value?.resetFields();
+};
 </script>
 
 <style lang="scss" scoped></style>

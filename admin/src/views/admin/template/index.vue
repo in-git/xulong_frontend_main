@@ -15,6 +15,7 @@ import DataTable from './pages/data-table.vue'
 onMounted(() => {
   list()
 })
+
 onUnmounted(() => {
   resetForm()
 })

@@ -13,11 +13,13 @@ export const list = async () => {
   table.value.data = buildTree(data.data);
   table.value.loading = false;
 };
-export const update = () => {
+export const edit = (id?: string) => {
+  const ids = id ? [id] : table.value.keys;
   allowEditMenu.value = true;
   table.value.loading = false;
 };
-export const remove = async () => {
+export const remove = async (id?: string) => {
+  const ids = id ? [id] : table.value.keys;
   allowEditMenu.value = true;
   await list();
   table.value.loading = false;

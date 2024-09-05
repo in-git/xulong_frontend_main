@@ -1,11 +1,19 @@
 <template>
   <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" class="my-4">
     <a-breadcrumb class="mt-4">
-      <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">{{ item.meta.title }}</a-breadcrumb-item>
+      <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
+        {{ item.meta.title }}
+      </a-breadcrumb-item>
     </a-breadcrumb>
-    <a-divider></a-divider>
-    <a-tabs animated @tab-click="onSelect" v-model:active-key="currentRouter" type="editable-card" hideAdd
-      @edit="onEdit">
+    <a-divider class="my-4"></a-divider>
+    <a-tabs
+      animated
+      @tab-click="onSelect"
+      v-model:active-key="currentRouter"
+      type="editable-card"
+      hideAdd
+      @edit="onEdit"
+    >
       <a-tab-pane :tab="item.meta.title" v-for="item in computedTab" :key="item.path">
         <slot></slot>
       </a-tab-pane>
@@ -14,41 +22,37 @@
 </template>
 
 <script setup lang="ts">
-import type { UserRouter } from '@/api/modules/user/user'
-import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/utils'
-import { gotoRouter } from '@/router/utils'
-import usePageStore from '@/store/pages'
-import { currentRouter, parentRouters, listenedRouters } from '../data/router'
+import type { UserRouter } from '@/api/modules/user/user';
+import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/utils';
+import { gotoRouter } from '@/router/utils';
+import usePageStore from '@/store/pages';
+import { currentRouter, parentRouters, listenedRouters } from '../data/router';
 
-
-
-const pageStore = usePageStore()
-
+const pageStore = usePageStore();
 
 const onEdit = (path: any) => {
-  let tabs = pageStore.$state.tabs
-  pageStore.$state.tabs = tabs.filter((item: UserRouter) => item.path !== path)
-  const last = pageStore.$state.tabs[tabs.length - 1]
-  currentRouter.value = last.path
-  gotoRouter(currentRouter.value)
-}
+  let tabs = pageStore.$state.tabs;
+  pageStore.$state.tabs = tabs.filter((item: UserRouter) => item.path !== path);
+  const last = pageStore.$state.tabs[tabs.length - 1];
+  currentRouter.value = last.path;
+  gotoRouter(currentRouter.value);
+};
 
 const onSelect = (path: any) => {
-  gotoRouter(path)
-}
-listenedRouters()
+  gotoRouter(path);
+};
+listenedRouters();
 
 const computedTab = computed(() => {
   if (pageStore.$state.tabs.length === 0) {
-    let target = findUserRouter(userMenus.value, 'home')
+    let target = findUserRouter(userMenus.value, 'home');
     if (target) {
-      return [target]
+      return [target];
     }
-    return []
+    return [];
   }
-  return pageStore.$state.tabs
-})
-
+  return pageStore.$state.tabs;
+});
 </script>
 
 <style lang="scss" scoped>

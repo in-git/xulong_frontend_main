@@ -35,28 +35,28 @@
 </template>
 
 <script setup lang="ts">
-import useColumnsStore from '@/store/columns/index'
-import { formatColumns } from '@/utils/common/common'
-import { message, type TableColumnType } from 'ant-design-vue'
+import useColumnsStore from '@/store/columns/index';
+import { formatColumns } from '@/utils/common/common';
+import { message, type TableColumnType } from 'ant-design-vue';
 
 interface ColumnProps extends TableColumnType {
-  show?: boolean
+  show?: boolean;
 }
-const emit = defineEmits(['update:columns'])
-const cols = ref()
+const emit = defineEmits(['update:columns']);
+const cols = ref();
 
-const store = useColumnsStore()
+const store = useColumnsStore();
 
 const props = defineProps<{
-  columns: ColumnProps[]
+  columns: ColumnProps[];
   /* 模块名，必须，用于区分本地存储的列 */
-  moduleName: string
-  raw: ColumnProps[]
-}>()
+  moduleName: string;
+  raw: ColumnProps[];
+}>();
 
 const onChange = () => {
-  emit('update:columns', cols.value)
-}
+  emit('update:columns', cols.value);
+};
 /**
  * @description:
  * 还原所有列
@@ -70,16 +70,16 @@ const reset = () => {
           show: true,
           title: e.title,
           dataIndex: e.dataIndex,
-        }
-      })
+        };
+      });
     }
 
-    return e
-  })
-  cols.value = formatColumns(props.raw)
-  onChange()
-  message.success('已还原')
-}
+    return e;
+  });
+  cols.value = formatColumns(props.raw);
+  onChange();
+  message.success('已还原');
+};
 /**
  * @description:
  * 初始化
@@ -89,34 +89,34 @@ const reset = () => {
 const init = () => {
   const colArr = props.columns.map(e => {
     if (typeof e.show === 'undefined') {
-      e.show = true
+      e.show = true;
     }
-    return e
-  })
+    return e;
+  });
 
   const target = store.$state.find(e => {
     if (e.moduleName === props.moduleName) {
-      return e
+      return e;
     }
-    return null
-  })
+    return null;
+  });
   if (!target) {
     store.$state.push({
       moduleName: props.moduleName,
       columns: colArr as any,
-    })
+    });
   } else {
-    cols.value = target.columns
+    cols.value = target.columns;
   }
-}
+};
 onMounted(() => {
-  init()
-  emit('update:columns', cols.value || props.columns)
-})
+  init();
+  emit('update:columns', cols.value || props.columns);
+});
 const computedColumns = computed(() => {
-  init()
-  return cols.value
-})
+  init();
+  return cols.value;
+});
 </script>
 
 <style lang="scss" scoped>
