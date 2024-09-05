@@ -1,5 +1,4 @@
 import { LocalstorageEnum } from '@/enum/system';
-import useUserStore from '.';
 
 export const getToken = (): string | null => {
   return localStorage.getItem(LocalstorageEnum.TOKEN);

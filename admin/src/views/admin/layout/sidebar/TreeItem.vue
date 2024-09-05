@@ -5,7 +5,7 @@
         <template v-if="m.children && m.children.length > 0">
           <TreeItem :item="m"></TreeItem>
         </template>
-        <a-menu-item v-else :key="m.id">
+        <a-menu-item v-else :key="m.path">
           {{ m.meta.title }}
         </a-menu-item>
       </template>

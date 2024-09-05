@@ -72,3 +72,47 @@ export const getAccountInfo = async (): Promise<AccountInfo> => {
   document.title = info.title;
   return info;
 };
+export const getParentPaths = (root: UserRouter[], targetPath: string): string[] => {
+  // 递归搜索树形结构中的路径
+  function findPath(node: UserRouter, path: string): string[] | null {
+    if (node.path === path) {
+      return [node.path];
+    }
+
+    for (const child of node.children) {
+      const result = findPath(child, path);
+      if (result) {
+        return [node.path, ...result];
+      }
+    }
+
+    return null;
+  }
+
+  // 在树的每一个根节点下查找路径
+  for (const node of root) {
+    const result = findPath(node, targetPath);
+    if (result) {
+      return result;
+    }
+  }
+
+  return [];
+};
+export const findUserRouterByPath = (root: UserRouter[], targetPath: string): UserRouter | null => {
+  const find = (nodes: UserRouter[]): UserRouter | null => {
+    if (!nodes) return null;
+    for (const node of nodes) {
+      if (node.path === targetPath) {
+        return node;
+      }
+      const childResult = find(node.children);
+      if (childResult) {
+        return childResult;
+      }
+    }
+    return null;
+  };
+
+  return find(root);
+};

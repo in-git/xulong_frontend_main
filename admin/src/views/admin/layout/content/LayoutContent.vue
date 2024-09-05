@@ -5,18 +5,13 @@
     </a-layout-sider>
     <a-layout>
       <LayoutHead></LayoutHead>
-
       <a-layout>
-
         <a-layout-content>
           <Tabs>
-
             <a-card>
               <RouterView />
             </a-card>
           </Tabs>
-
-
         </a-layout-content>
       </a-layout>
     </a-layout>

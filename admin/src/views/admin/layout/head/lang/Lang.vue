@@ -20,8 +20,6 @@
 
 <script setup lang="ts">
 import { langList } from '@/i18n'
-
-
 </script>
 
 <style lang="scss" scoped>

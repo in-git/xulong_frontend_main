@@ -14,15 +14,30 @@
             {{ info.lang }}
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">
-              平台：{{ info.platform }}
+              平台：
+            </span>
+            <span>
+              {{ info.platform }}
             </span>
           </div>
           <div class="flex gap-2 items-center">
             <Lang />
             <a-divider type="vertical"></a-divider>
-            <div class="system__icon">
-              <UserOutlined />
-            </div>
+            <a-popover placement="bottomRight" trigger="click">
+              <div class="system__icon">
+                <UserOutlined />
+              </div>
+              <template #content>
+                <a-menu>
+                  <a-menu-item key="user-center">
+                    个人中心
+                  </a-menu-item>
+                  <a-menu-item key="logout">
+                    退出登录
+                  </a-menu-item>
+                </a-menu>
+              </template>
+            </a-popover>
           </div>
         </div>
       </div>
@@ -32,7 +47,6 @@
 </template>
 
 <script setup lang="ts">
-import { GifOutlined, GiftFilled } from "@ant-design/icons-vue"
 import Lang from "./lang/Lang.vue"
 import useUserStore from '@/store/user'
 
@@ -46,5 +60,9 @@ const info = computed(() => userStore.$state.userInfo)
 .user-info {
   line-height: 24px;
   height: 24px;
+}
+
+.ant-menu {
+  border: none !important;
 }
 </style>
