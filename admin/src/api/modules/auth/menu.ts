@@ -21,7 +21,7 @@ export interface IMenu {
   updateBy: string;
   updateTime: string;
   remark: string;
-  params: Record<string, unknown>;
+  params?: Record<string, unknown>;
   children: IMenu[];
   meta: any;
 }
@@ -41,10 +41,10 @@ export const updateMenu = (data: IMenu) => {
   return axios.put(`${prefix}`, data);
 };
 
-export const deleteMenu = (id: number) => {
+export const deleteMenu = (id: string) => {
   return axios.delete(`${prefix}/${id}`);
 };
 
-export const getMenuById = (id: number) => {
-  return axios.get(`${prefix}/${id}`);
+export const getMenuById = (id: string) => {
+  return axios.get<IResponse<IMenu>>(`${prefix}/${id}`);
 };

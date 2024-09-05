@@ -1,6 +1,6 @@
-import { allowEditMenu } from './data';
-import { query, table } from '../data/data';
-import { listMenu, type IMenu } from '@/api/modules/auth/menu';
+import { allowEditMenu, query, table } from '../data/data';
+import { getMenuById, listMenu, type IMenu } from '@/api/modules/auth/menu';
+import { form } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -13,8 +13,10 @@ export const list = async () => {
   table.value.data = buildTree(data.data);
   table.value.loading = false;
 };
-export const edit = (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
+export const edit = async (id?: string) => {
+  const targetId = id ? id : table.value.keys[0];
+  const { data } = await getMenuById(`${targetId}`);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };

@@ -38,8 +38,8 @@ const menuColumns: TableColumnType[] = [
   },
   {
     title: '操作',
-    key: 'actions',
-    dataIndex: 'actions',
+    key: 'operation',
+    dataIndex: 'operation',
     fixed: 'right',
   },
 ];
