@@ -1,36 +1,43 @@
 <template>
   <div>
-    <a-page-header :on-back="back" title="编辑信息"></a-page-header>
+    <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
+    <a-spin :spinning="table.loading" class="w-[100%]">
+      <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef" :label-col="{ span: 4 }"
+        :wrapper-col="{ span: 8 }">
+        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
+          <a-form-item label="字段1">
+            <a-input allow-clear />
+          </a-form-item>
 
-    <a-form @finish="submit" :rules="formRules" :model="form" ref="formRef" :label-col="{ span: 4 }"
-      :wrapper-col="{ span: 8 }">
-      <a-form-item label="字段1">
-        <a-input />
-      </a-form-item>
-
-      <a-row>
-        <a-col :offset="4">
-          <a-button type="primary" htmlType="submit" :loading="table.loading">保存</a-button>
-          <a-button @click="reset">重置</a-button>
-        </a-col>
-      </a-row>
-    </a-form>
+          <div class="flex gap-4">
+            <a-button type="primary" htmlType="submit">保存</a-button>
+            <a-button @click="reset">重置</a-button>
+          </div>
+        </a-card>
+      </a-form>
+    </a-spin>
   </div>
 </template>
 
 <script setup lang="ts">
+import { list } from '../data/curd'
 import { allowEditMenu, table } from '../data/data'
 import { formRef, form, formRules } from '../data/form'
 
-
 const back = () => {
   allowEditMenu.value = false
+  reset()
 }
 const submit = () => {
-
+  if (form.value.id) {
+    /* 添加 */
+  } else {
+    /* 修改 */
+  }
+  reset()
+  list()
 }
 const reset = () => {
-  console.log()
   formRef.value?.resetFields()
 }
 </script>

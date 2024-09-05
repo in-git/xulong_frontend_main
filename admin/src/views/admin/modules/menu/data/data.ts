@@ -4,6 +4,6 @@ export const allowEditMenu = ref(false);
 
 export const query = useQuery();
 export const table = useTable({
-  rowKey: 'id',
-  moduleName: 'user',
+  rowKey: 'menuId',
+  moduleName: 'menu',
 });

@@ -1,6 +1,6 @@
 import type { TableColumnType } from 'ant-design-vue';
 
-export const menuColumns: TableColumnType[] = [
+const menuColumns: TableColumnType[] = [
   {
     title: '菜单名称',
     key: 'menuName',
@@ -22,16 +22,6 @@ export const menuColumns: TableColumnType[] = [
     dataIndex: 'icon',
   },
   {
-    title: 'ID',
-    key: 'menuId',
-    dataIndex: 'menuId',
-  },
-  {
-    title: '操作',
-    key: 'actions',
-    dataIndex: 'actions',
-  },
-  {
     title: '组件路径',
     key: 'component',
     dataIndex: 'component',
@@ -46,4 +36,13 @@ export const menuColumns: TableColumnType[] = [
     key: 'menuType',
     dataIndex: 'menuType',
   },
+  {
+    title: '操作',
+    key: 'actions',
+    dataIndex: 'actions',
+    fixed: 'right',
+  },
 ];
+const menuColumnsRef = ref(menuColumns);
+
+export { menuColumns, menuColumnsRef };
