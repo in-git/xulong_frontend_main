@@ -20,8 +20,6 @@ export const formatColumns = (columns: ColumnProps[]) => {
     if (typeof e.show === 'undefined') {
       e.show = true;
     } else if (e.show) {
-      console.log(e);
-
       return e;
     }
   });
