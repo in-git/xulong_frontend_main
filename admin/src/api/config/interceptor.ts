@@ -3,6 +3,7 @@ import useUserStore from '@/store/user';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
+import { logoff } from '../modules/user/utils';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
 
@@ -29,6 +30,7 @@ axios.interceptors.response.use(
       message.warn('没有权限');
       throw new Error(res.msg || '没有权限');
     } else if (res.code === 401) {
+      logoff();
     } else if (res.code === 404) {
       message.warn(`当前版本不支持这个功能`);
     }

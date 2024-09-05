@@ -1,14 +1,15 @@
 import { createI18n } from 'vue-i18n';
 import axios from 'axios';
 import { LocalstorageEnum } from './enum/system';
-const host = import.meta.env.VITE_BASEURL;
 
+const host = import.meta.env.VITE_BASEURL;
+export const langList = ref<LangItem[]>([]);
 interface LangList {
-  data: Datum[];
+  data: LangItem[];
   version: number;
 }
 
-interface Datum {
+interface LangItem {
   resource: string;
   value: string;
   key: string;
@@ -17,6 +18,7 @@ const http = axios.create();
 const getLangList = async () => {
   const mapUrl = `${host}/profile/language/language.json`;
   const { data } = await http.get<LangList>(mapUrl);
+  langList.value = data.data;
   return data;
 };
 const i18n = createI18n({

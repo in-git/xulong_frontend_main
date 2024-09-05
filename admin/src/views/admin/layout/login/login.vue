@@ -75,9 +75,9 @@ const onFinish = async () => {
   try {
     const { data } = await login(formState.value)
     notify(data)
-    getProfile()
+    await getProfile()
     setToken(data.data.token)
-    getUserRouters()
+    await getUserRouters()
     goHome()
     loading.value = false
   } catch (error) {

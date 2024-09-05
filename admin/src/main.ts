@@ -10,7 +10,7 @@ import './style/index.scss';
 import './style/tailwind.scss';
 import router from './router';
 import './api/config/interceptor';
-import { getProfile, getUserRouters } from './api/modules/user/utils';
+import { getUserRouters } from './api/modules/user/utils';
 import { initI18n } from './i18n';
 const app = createApp(App);
 

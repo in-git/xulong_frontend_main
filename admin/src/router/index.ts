@@ -4,7 +4,7 @@ export default createRouter({
   history: createWebHashHistory(),
   routes: [
     {
-      path: '/',
+      path: '/login',
       name: '/login',
       meta: { title: 'Login' },
       component: () => import('@/views/admin/layout/login/login.vue'),

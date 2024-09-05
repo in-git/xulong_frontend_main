@@ -17,7 +17,6 @@ export default defineConfig(() => {
     base: '/',
     plugins: [
       PkgConfig(),
-
       OptimizationPersist(),
       vue(),
       codeInspectorPlugin({

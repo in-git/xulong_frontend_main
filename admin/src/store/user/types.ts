@@ -1,4 +1,4 @@
-import type { UserProfile } from '@/api/modules/user/user';
+import type { UserProfile } from '@/api/modules/user/types';
 
 export interface UserHistory {
   username: string;

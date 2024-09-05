@@ -1,14 +1,14 @@
 <template>
   <a-layout>
-    <a-layout-header class="header">
+    <a-card :bordered="false" :body-style="{ padding: 0 }">
       <LayoutHead :image="logoSrc"></LayoutHead>
-    </a-layout-header>
-    <a-layout>
-      <a-layout-sider width="200" style="background: #fff">
+    </a-card>
+    <a-layout class="flex gap-4">
+      <a-layout-sider theme="light">
         <LayoutSidebar />
       </a-layout-sider>
-      <a-layout style="padding: 0 24px 24px">
-        <a-breadcrumb style="margin: 16px 0">
+      <a-layout>
+        <a-breadcrumb class="my-4">
           <a-breadcrumb-item>Home</a-breadcrumb-item>
           <a-breadcrumb-item>List</a-breadcrumb-item>
           <a-breadcrumb-item>App</a-breadcrumb-item>
@@ -34,21 +34,9 @@ onMounted(async () => {
 })
 
 </script>
-<style>
-#components-layout-demo-top-side-2 .logo {
-  float: left;
-  width: 120px;
-  height: 31px;
-  margin: 16px 24px 16px 0;
-  background: rgba(255, 255, 255, 0.3);
-}
+<style lang="scss" scoped>
+:deep(.ant-layout) {
+  height: calc(100vh - 36px) !important;
 
-.ant-row-rtl #components-layout-demo-top-side-2 .logo {
-  float: right;
-  margin: 16px 0 16px 24px;
-}
-
-.site-layout-background {
-  background: #fff;
 }
 </style>

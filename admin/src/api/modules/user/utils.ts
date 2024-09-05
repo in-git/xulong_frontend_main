@@ -44,6 +44,7 @@ export const getUserRouters = async () => {
 export const logoff = () => {
   setToken('');
   localStorage.setItem(LocalstorageEnum.LANG, 'en');
+  router.push('/login');
 };
 
 export const getProfile = async () => {
@@ -51,7 +52,7 @@ export const getProfile = async () => {
   if (token) {
     const { data } = await getUserProfile();
     const store = useUserStore();
-    store.$state.userInfo = data;
+    store.$state.userInfo = data.data.user;
     localStorage.setItem(LocalstorageEnum.LANG, data.data.user.lang);
   }
 };
