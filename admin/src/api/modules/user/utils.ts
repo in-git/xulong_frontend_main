@@ -4,6 +4,7 @@ import router from '@/router';
 import { localComponents } from '@/initial';
 import { LocalstorageEnum } from '@/enum/system';
 import useUserStore from '@/store/user';
+import { Modal } from 'ant-design-vue';
 
 export const userMenus = ref<UserRouter[]>([]);
 
@@ -47,9 +48,14 @@ export const getUserRouters = async () => {
 
 /* User Logout */
 export const logoff = () => {
-  setToken('');
-  localStorage.setItem(LocalstorageEnum.LANG, 'en');
-  router.push('/login');
+  Modal.confirm({
+    title: '将会清空所有信息',
+    onOk() {
+      setToken('');
+      localStorage.setItem(LocalstorageEnum.LANG, 'en');
+      router.push('/login');
+    },
+  });
 };
 
 export const getProfile = async () => {
@@ -69,7 +75,7 @@ interface AccountInfo {
 export const getAccountInfo = async (): Promise<AccountInfo> => {
   const { data } = await getDetails();
   const info: AccountInfo = JSON.parse(data.data);
-  document.title = info.title;
+  document.title = info?.title || 'ESL';
   return info;
 };
 export const getParentPaths = (data: UserRouter[], path: string): UserRouter[] => {

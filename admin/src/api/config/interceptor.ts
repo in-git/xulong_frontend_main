@@ -4,6 +4,8 @@ import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 import { logoff } from '../modules/user/utils';
+import { setToken } from '@/store/user/utils';
+import router from '@/router';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
 
@@ -30,7 +32,9 @@ axios.interceptors.response.use(
       message.warn('没有权限');
       throw new Error(res.msg || '没有权限');
     } else if (res.code === 401) {
-      logoff();
+      setToken('');
+      localStorage.setItem(LocalstorageEnum.LANG, 'en');
+      router.push('/login');
     } else if (res.code === 404) {
       message.warn(`当前版本不支持这个功能`);
     }

@@ -2,54 +2,59 @@
   <div class="sidebar">
     <a-card>
       <template #cover>
-        <XImage style="object-fit: contain;" :height="84" :src="image" v-if="!!image" />
+        <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>
       我的菜单
     </a-card>
-    <a-menu v-model:selected-keys="selectedKeys" :open-keys="expandMenus" @select="onSelect" mode="inline">
+    <a-menu
+      v-model:selected-keys="selectedKeys"
+      :open-keys="expandMenus"
+      @select="onSelect"
+      mode="inline"
+    >
       <template v-for="item in userMenus" :key="item.id">
         <TreeItem :item="item" />
       </template>
     </a-menu>
-
   </div>
 </template>
 
 <script setup lang="ts">
-import { findUserRouter, userMenus } from '@/api/modules/user/utils'
-import TreeItem from "./TreeItem.vue"
-import { gotoRouter } from '@/router/utils'
-import { parentRouters, currentRouter } from '../data/router'
+import { findUserRouter, userMenus } from '@/api/modules/user/utils';
+import TreeItem from './TreeItem.vue';
+import { gotoRouter } from '@/router/utils';
+import { parentRouters, currentRouter } from '../data/router';
 
-const selectedKeys = ref()
-const loading = ref(false)
+const selectedKeys = ref();
 defineProps<{
-  image: string
-}>()
+  image?: string | undefined;
+}>();
 
 const onSelect = (data: any) => {
-  const target = findUserRouter(userMenus.value, data.key, 'id')
+  const target = findUserRouter(userMenus.value, data.key, 'id');
   if (target) {
-    gotoRouter(target.path)
+    gotoRouter(target.path);
   }
-}
+};
 const expandMenus = computed(() => {
   let keys = parentRouters.value.map(e => {
-    return e.id
-  })
-  return keys
-})
+    return e.id;
+  });
+  return keys;
+});
 
-watch(currentRouter, () => {
-  const target = findUserRouter(userMenus.value, currentRouter.value, 'path')
-  if (target) {
-    selectedKeys.value = [target.id]
-  }
-}, {
-  immediate: true
-})
-
-
+watch(
+  currentRouter,
+  () => {
+    const target = findUserRouter(userMenus.value, currentRouter.value, 'path');
+    if (target) {
+      selectedKeys.value = [target.id];
+    }
+  },
+  {
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped></style>

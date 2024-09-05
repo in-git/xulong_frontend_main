@@ -28,3 +28,7 @@ export const detail = () => {
   allowEditMenu.value = true;
   table.value.loading = false;
 };
+export const search = () => {
+  query.value.pageNum = 1;
+  list();
+};

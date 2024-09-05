@@ -5,6 +5,7 @@
       @change="pageChange"
       table-layout="fixed"
       class="mt-4"
+      size="small"
       sticky
       :row-selection="{
         selectedRowKeys: table.keys,
@@ -12,7 +13,11 @@
       }"
       bordered
       :loading="table.loading"
-      :pagination="false"
+      :pagination="{
+        pageSize: query.pageSize,
+        current: query.pageNum,
+        total: query.total,
+      }"
       :customRow="customRow"
       :rowKey="table.rowKey"
       :columns="formatColumns(columns)"

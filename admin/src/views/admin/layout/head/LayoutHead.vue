@@ -3,19 +3,21 @@
     <a-card :bordered="false" :body-style="{ padding: 0 }">
       <div class="h-[100%] head px-4 py-2">
         <div class="flex gap-2 items-center justify-between w-[100%] text-[12px]">
-          <div class="flex items-center user-info " v-if="info">
+          <div class="flex items-center user-info" v-if="info">
             账号信息：
+            <span class="text-gray-400">用户：</span>
+            <span>{{ info.userName }}</span>
+            <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">门店编码：</span>
-            <span> {{ info.storeNo }}</span>
+            <span>{{ info.storeNo }}</span>
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">
-              <GlobalOutlined /> 语言：
+              <GlobalOutlined />
+              语言：
             </span>
             {{ info.lang }}
             <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">
-              平台：
-            </span>
+            <span class="text-gray-400">平台：</span>
             <span>
               {{ info.platform }}
             </span>
@@ -29,12 +31,8 @@
               </div>
               <template #content>
                 <a-menu>
-                  <a-menu-item key="user-center">
-                    个人中心
-                  </a-menu-item>
-                  <a-menu-item key="logout">
-                    退出登录
-                  </a-menu-item>
+                  <a-menu-item key="user-center">个人中心</a-menu-item>
+                  <a-menu-item key="logout" @click="logoff">退出登录</a-menu-item>
                 </a-menu>
               </template>
             </a-popover>
@@ -42,18 +40,17 @@
         </div>
       </div>
     </a-card>
-
   </div>
 </template>
 
 <script setup lang="ts">
-import Lang from "./lang/Lang.vue"
-import useUserStore from '@/store/user'
+import { logoff } from '@/api/modules/user/utils';
+import Lang from './lang/Lang.vue';
+import useUserStore from '@/store/user';
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
-
-const info = computed(() => userStore.$state.userInfo)
+const info = computed(() => userStore.$state.userInfo);
 </script>
 
 <style lang="scss" scoped>

@@ -12,9 +12,23 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item :rules="{ required: true }" field="nickName" label="昵称">
+            <a-input v-model:value="form.nickName" />
           </a-form-item>
+
+          <a-form-item :rules="{ required: true }" field="userName" label="'用户名'">
+            <a-input v-model:value="form.userName" />
+          </a-form-item>
+
+          <a-form-item field="telephone" label="手机号">
+            <a-input v-model:value="form.telephone" />
+          </a-form-item>
+
+          <a-form-item field="password" label="密码">
+            <a-input-password v-model:value="form.password" />
+          </a-form-item>
+
+          <a-form-item field="roleIds" label="角色"></a-form-item>
 
           <div class="flex gap-4">
             <a-button type="primary" htmlType="submit">保存</a-button>

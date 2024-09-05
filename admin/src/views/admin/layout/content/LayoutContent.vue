@@ -24,8 +24,8 @@ const logoSrc = ref<string>('');
 getProfile();
 
 onMounted(async () => {
-  const { logo } = await getAccountInfo();
-  logoSrc.value = logo;
+  const data = await getAccountInfo();
+  logoSrc.value = data?.logo;
 });
 </script>
 <style lang="scss" scoped>

@@ -12,7 +12,11 @@
       }"
       bordered
       :loading="table.loading"
-      :pagination="false"
+      :pagination="{
+        pageSize: query.pageSize,
+        current: query.pageNum,
+        total: query.total,
+      }"
       :customRow="customRow"
       :rowKey="table.rowKey"
       :columns="formatColumns(menuColumns)"
