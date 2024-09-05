@@ -44,16 +44,10 @@ export interface IResponse<T = undefined> {
   data: T;
 }
 
-export interface TableConfig<T = {}, Q = IQuery> {
+export interface TableConfig<T = {}> {
   rowKey: string;
   data: T[];
   loading: boolean;
-  /* 模块名，用于存储表头，必须唯一 */
   moduleName: string;
-  /* 浏览模式 */
-  viewMode?: 'card' | 'table';
   keys: (string | number)[];
-  query: IQuery<Partial<Q>>;
-  contextmenu: ItemType[];
-  reset: () => any;
 }
