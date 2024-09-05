@@ -43,7 +43,7 @@ interface ColumnProps extends TableColumnType {
   show?: boolean;
 }
 const emit = defineEmits(['update:columns']);
-const cols = ref();
+const cols = ref<ColumnProps[]>([]);
 
 const store = useColumnsStore();
 
@@ -65,15 +65,15 @@ const reset = () => {
   store.$state = store.$state.filter(e => {
     if (e.moduleName === props.moduleName) {
       // @ts-ignore
-      e.columns = formatColumns(props.raw, true).map(e => {
+      e.columns = formatColumns(props.raw).map(e => {
         return {
           show: true,
           title: e.title,
           dataIndex: e.dataIndex,
+          ...e,
         };
       });
     }
-
     return e;
   });
   cols.value = formatColumns(props.raw);
@@ -100,6 +100,8 @@ const init = () => {
     }
     return null;
   });
+  console.log(target);
+
   if (!target) {
     store.$state.push({
       moduleName: props.moduleName,
@@ -113,7 +115,8 @@ onMounted(() => {
   init();
   emit('update:columns', cols.value || props.columns);
 });
-const computedColumns = computed(() => {
+
+const computedColumns: any = computed(() => {
   init();
   return cols.value;
 });

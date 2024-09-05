@@ -3,7 +3,6 @@
     <DataHead />
     <a-table
       @change="pageChange"
-      table-layout="fixed"
       class="mt-4"
       sticky
       :row-selection="{
