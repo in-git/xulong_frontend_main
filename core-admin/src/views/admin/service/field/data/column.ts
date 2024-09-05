@@ -8,8 +8,7 @@ const columns: TableColumnData[] = [
     title: "操作",
     dataIndex: "operation",
     slotName: "operation",
-    fixed: "right",
-    width: 160
+    fixed: "right"
   }
 ];
 
