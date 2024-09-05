@@ -1,9 +1,11 @@
 import { allowEditMenu } from './data';
 import { query, table } from '../data/data';
 import { queueUpgradeList } from '@/api/modules/esl/upgrade';
+import { resetForm } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
+  resetForm();
 };
 export const list = async () => {
   table.value.loading = true;

@@ -100,8 +100,6 @@ const init = () => {
     }
     return null;
   });
-  console.log(target);
-
   if (!target) {
     store.$state.push({
       moduleName: props.moduleName,

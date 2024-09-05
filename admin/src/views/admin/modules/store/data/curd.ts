@@ -1,9 +1,10 @@
 import { listStore } from '@/api/modules/auth/store';
 import { allowEditMenu, query, table } from '../data/data';
-import { form } from './form';
+import { form, resetForm } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
+  resetForm();
 };
 export const list = async () => {
   table.value.loading = true;

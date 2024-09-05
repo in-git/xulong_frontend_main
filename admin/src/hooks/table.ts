@@ -4,6 +4,8 @@ export const useQuery = (config?: Partial<IQuery>): Ref<IQuery> => {
   let obj: IQuery = {
     pageNum: 1,
     pageSize: 15,
+    orderByColumn: 'create_time',
+    isAsc: 'desc',
   };
   return ref<IQuery>(Object.assign(obj, config));
 };

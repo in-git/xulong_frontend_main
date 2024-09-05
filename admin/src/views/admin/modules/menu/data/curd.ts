@@ -1,9 +1,10 @@
 import { allowEditMenu, query, table } from '../data/data';
 import { getMenuById, listMenu, type IMenu } from '@/api/modules/auth/menu';
-import { form } from './form';
+import { form, resetForm } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
+  resetForm();
 };
 
 export const list = async () => {

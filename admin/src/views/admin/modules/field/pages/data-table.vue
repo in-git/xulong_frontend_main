@@ -28,6 +28,16 @@
             编辑
             <EditOutlined />
           </a-button>
+          <a-popconfirm
+            placement="bottomLeft"
+            title="将会删除这条数据"
+            @confirm="remove(record[table.rowKey])"
+          >
+            <a-button type="link" danger>
+              删除
+              <DeleteOutlined />
+            </a-button>
+          </a-popconfirm>
         </template>
       </template>
     </a-table>
@@ -37,7 +47,7 @@
 <script setup lang="ts">
 import { formatColumns } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
-import { list, edit } from '../data/curd';
+import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';
 import { form } from '../data/form';
 import { useArrayFilter } from '@vueuse/core';

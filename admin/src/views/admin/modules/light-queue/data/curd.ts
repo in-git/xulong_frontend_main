@@ -1,9 +1,11 @@
 import { allowEditMenu } from './data';
 import { query, table } from '../data/data';
 import { lightQueueList } from '@/api/modules/esl/light-queue';
+import { resetForm } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
+  resetForm();
 };
 export const list = async () => {
   table.value.loading = true;

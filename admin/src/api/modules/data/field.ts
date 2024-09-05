@@ -23,13 +23,13 @@ export const queryField = (query?: { fieldType: 1 | 0 | 2; status?: 0 | 1 }) => 
 };
 
 // 删除商品字段
-export const delField = (fieldId: Array<string>) => {
+export const delField = (fieldId: (string | number)[]) => {
   return axios.delete<IResponse<any>>(`${prefix}/${fieldId.join(',')}`);
 };
 
 // 获取商品字段
 export const getField = (fieldId: string) => {
-  return axios.get<IResponse>(`${prefix}/${fieldId}`);
+  return axios.get<IResponse<Field>>(`${prefix}/${fieldId}`);
 };
 
 // 新增商品字段

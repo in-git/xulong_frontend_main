@@ -1,9 +1,11 @@
-import { getField, listField } from '@/api/modules/data/field';
+import { delField, getField, listField } from '@/api/modules/data/field';
 import { allowEditMenu, query, table } from './data';
-import { form } from './form';
+import { form, formRef, resetForm } from './form';
+import { notify } from '@/utils/common/common';
 
 export const create = () => {
   allowEditMenu.value = true;
+  resetForm();
 };
 export const list = async () => {
   table.value.loading = true;
@@ -23,7 +25,8 @@ export const edit = async (id?: string) => {
 
 export const remove = async (id?: string) => {
   const ids = id ? [id] : table.value.keys;
-  allowEditMenu.value = true;
+  const { data } = await delField(ids);
+  notify(data);
   await list();
   table.value.loading = false;
 };
