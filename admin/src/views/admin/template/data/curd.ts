@@ -1,5 +1,5 @@
-import { allowEditMenu } from './data';
-import { query, table } from '../data/data';
+import { allowEditMenu, query, table } from '../data/data';
+import { form } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -11,8 +11,8 @@ export const list = async () => {
   query.value.total;
 };
 
-export const edit = (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
+export const edit = async (id?: string) => {
+  const targetId = id ? id : table.value.keys[0];
   allowEditMenu.value = true;
   table.value.loading = false;
 };
