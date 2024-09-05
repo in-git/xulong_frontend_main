@@ -8,7 +8,7 @@
       </a-tooltip>
       <template #content>
         <div class="pop-content">
-          <ul class="w-100">
+          <ul class="w-100 grid grid-cols-2 gap-x-8">
             <li v-for="item in computedColumns">
               <div>
                 {{ item.title }}
@@ -121,7 +121,7 @@ const computedColumns = computed(() => {
 
 <style lang="scss" scoped>
 .pop-content {
-  width: 100%;
+  width: 240px;
 
   li {
     display: flex;
