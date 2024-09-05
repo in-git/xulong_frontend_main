@@ -1,7 +1,6 @@
 import { allowEditMenu } from './data';
 import { query, table } from '../data/data';
-import { listMenu } from '@/api/modules/menu/menu';
-import type { IMenu } from '@/api/modules/menu/types';
+import { listMenu, type IMenu } from '@/api/modules/auth/menu';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -29,7 +28,7 @@ export const detail = () => {
   table.value.loading = false;
 };
 
-export function buildTree(data: IMenu[], parentId = '0') {
+export const buildTree = (data: IMenu[], parentId = '0') => {
   const result = [];
   for (const item of data) {
     if (item.parentId === parentId) {
@@ -41,4 +40,4 @@ export function buildTree(data: IMenu[], parentId = '0') {
     }
   }
   return result;
-}
+};

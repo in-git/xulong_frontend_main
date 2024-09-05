@@ -1,7 +1,6 @@
 import { allowEditMenu } from './data';
 import { query, table } from '../data/data';
-
-import { lightQueueList } from '@/api/modules/light-queue/light-queue';
+import { lightQueueList } from '@/api/modules/esl/light-queue';
 
 export const create = () => {
   allowEditMenu.value = true;
