@@ -32,10 +32,13 @@ const pageStore = usePageStore();
 
 const onEdit = (path: any) => {
   let tabs = pageStore.$state.tabs;
+  if (tabs.length === 1) return;
   pageStore.$state.tabs = tabs.filter((item: UserRouter) => item.path !== path);
-  const last = pageStore.$state.tabs[tabs.length - 1];
-  currentRouter.value = last.path;
-  gotoRouter(currentRouter.value);
+  const last = pageStore.$state.tabs[pageStore.$state.tabs.length - 1];
+  if (last) {
+    currentRouter.value = last.path;
+    gotoRouter(currentRouter.value);
+  }
 };
 
 const onSelect = (path: any) => {

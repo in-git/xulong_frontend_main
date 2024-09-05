@@ -1,5 +1,6 @@
-import { allowEditMenu, query, table } from './data';
-import { form, resetForm } from './form';
+import { libraryList } from '@/api/modules/data/library';
+import { allowEditMenu, query, table } from '../data/data';
+import { resetForm } from './form';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -7,9 +8,10 @@ export const create = () => {
 };
 export const list = async () => {
   table.value.loading = true;
-
+  const { data } = await libraryList(query.value);
+  table.value.data = data.rows;
   table.value.loading = false;
-  query.value.total;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {
