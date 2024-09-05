@@ -72,38 +72,35 @@ export const getAccountInfo = async (): Promise<AccountInfo> => {
   document.title = info.title;
   return info;
 };
-export const getParentPaths = (root: UserRouter[], targetPath: string): string[] => {
-  // 递归搜索树形结构中的路径
-  function findPath(node: UserRouter, path: string): string[] | null {
-    if (node.path === path) {
-      return [node.path];
-    }
-
-    for (const child of node.children) {
-      const result = findPath(child, path);
-      if (result) {
-        return [node.path, ...result];
+export const getParentPaths = (data: UserRouter[], path: string): UserRouter[] => {
+  if (!data) return [];
+  const findParent = (nodes: UserRouter[], targetPath: string): UserRouter[] => {
+    for (const node of nodes) {
+      if (node.path === targetPath) {
+        return [node];
+      }
+      if (node.children?.length > 0) {
+        const result = findParent(node.children, targetPath);
+        if (result.length > 0) {
+          return [node, ...result];
+        }
       }
     }
+    return [];
+  };
 
-    return null;
-  }
-
-  // 在树的每一个根节点下查找路径
-  for (const node of root) {
-    const result = findPath(node, targetPath);
-    if (result) {
-      return result;
-    }
-  }
-
-  return [];
+  return findParent(data, path);
 };
-export const findUserRouterByPath = (root: UserRouter[], targetPath: string): UserRouter | null => {
+
+export const findUserRouter = (
+  root: UserRouter[],
+  target: string,
+  key: 'path' | 'id' = 'path',
+): UserRouter | null => {
   const find = (nodes: UserRouter[]): UserRouter | null => {
     if (!nodes) return null;
     for (const node of nodes) {
-      if (node.path === targetPath) {
+      if (node[key] === target) {
         return node;
       }
       const childResult = find(node.children);

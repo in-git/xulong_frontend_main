@@ -1,6 +1,6 @@
 import usePageStore from '@/store/pages';
 import router from '.';
-import { findUserRouterByPath, userMenus } from '@/api/modules/user/utils';
+import { findUserRouter, userMenus } from '@/api/modules/user/utils';
 
 /**
  * @description:
@@ -16,7 +16,7 @@ export const gotoRouter = (path: string) => {
 
 export const createRouterTab = (path: string) => {
   const pageStore = usePageStore();
-  const target = findUserRouterByPath(userMenus.value, path);
+  const target = findUserRouter(userMenus.value, path);
   const isExist = pageStore.$state.tabs.find(e => {
     if (e.path === path) {
       return e;

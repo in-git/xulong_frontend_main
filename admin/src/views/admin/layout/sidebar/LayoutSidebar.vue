@@ -6,7 +6,7 @@
       </template>
       我的菜单
     </a-card>
-    <a-menu selectable @select="onSelect" mode="inline">
+    <a-menu v-model:selected-keys="selectedKeys" :open-keys="expandMenus" @select="onSelect" mode="inline">
       <template v-for="item in userMenus" :key="item.id">
         <TreeItem :item="item" />
       </template>
@@ -15,18 +15,42 @@
 </template>
 
 <script setup lang="ts">
-import { userMenus } from '@/api/modules/user/utils'
+import { findUserRouter, userMenus } from '@/api/modules/user/utils'
 import TreeItem from "./TreeItem.vue"
-import { createRouterTab, gotoRouter } from '@/router/utils'
+import { gotoRouter } from '@/router/utils'
+import { parentRouters, currentRouter } from '../data/router'
 
+const selectedKeys = ref()
 defineProps<{
   image: string
 }>()
 
 const onSelect = (data: any) => {
-  gotoRouter(data.key)
+  const target = findUserRouter(userMenus.value, data.key, 'id')
+
+  if (target) {
+    gotoRouter(target.path)
+  }
 
 }
+const expandMenus = computed(() => {
+  let keys = parentRouters.value.map(e => {
+    return e.id
+  })
+  return keys
+})
+
+watch(currentRouter, () => {
+
+  const target = findUserRouter(userMenus.value, currentRouter.value, 'path')
+  if (target) {
+    selectedKeys.value = [target.id]
+  }
+}, {
+  immediate: true
+})
+
+
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,10 +1,11 @@
 <template>
-  <a-card :body-style="{ padding: '1rem', paddingTop: '0' }" class="my-4">
+  <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" class="my-4">
     <a-breadcrumb class="mt-4">
-      <a-breadcrumb-item>Home</a-breadcrumb-item>
+      <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">{{ item.meta.title }}</a-breadcrumb-item>
     </a-breadcrumb>
     <a-divider></a-divider>
-    <a-tabs @tab-click="onSelect" v-model:active-key="currentTab" type="editable-card" hideAdd @edit="onEdit">
+    <a-tabs animated @tab-click="onSelect" v-model:active-key="currentRouter" type="editable-card" hideAdd
+      @edit="onEdit">
       <a-tab-pane :tab="item.meta.title" v-for="item in computedTab" :key="item.path">
         <slot></slot>
       </a-tab-pane>
@@ -14,11 +15,12 @@
 
 <script setup lang="ts">
 import type { UserRouter } from '@/api/modules/user/user'
-import { findUserRouterByPath, userMenus } from '@/api/modules/user/utils'
+import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/utils'
 import { gotoRouter } from '@/router/utils'
 import usePageStore from '@/store/pages'
+import { currentRouter, parentRouters, listenedRouters } from '../data/router'
 
-const currentTab = ref('home')
+
 
 const pageStore = usePageStore()
 
@@ -27,19 +29,18 @@ const onEdit = (path: any) => {
   let tabs = pageStore.$state.tabs
   pageStore.$state.tabs = tabs.filter((item: UserRouter) => item.path !== path)
   const last = pageStore.$state.tabs[tabs.length - 1]
-  currentTab.value = last.path
-  gotoRouter(currentTab.value)
-  console.log(pageStore.$state.tabs)
+  currentRouter.value = last.path
+  gotoRouter(currentRouter.value)
 }
 
 const onSelect = (path: any) => {
   gotoRouter(path)
 }
-
+listenedRouters()
 
 const computedTab = computed(() => {
   if (pageStore.$state.tabs.length === 0) {
-    let target = findUserRouterByPath(userMenus.value, 'home')
+    let target = findUserRouter(userMenus.value, 'home')
     if (target) {
       return [target]
     }
