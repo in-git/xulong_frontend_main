@@ -5,6 +5,8 @@ import { localComponents } from '@/initial';
 import { LocalstorageEnum } from '@/enum/system';
 import useUserStore from '@/store/user';
 
+export const userMenus = ref<UserRouter[]>([]);
+
 export const getUserRouters = async () => {
   let localRouters = localStorage.getItem(LocalstorageEnum.USER_ROUTERS);
   let routers: UserRouter[] = [];
@@ -16,6 +18,7 @@ export const getUserRouters = async () => {
     routers = data.data;
     localStorage.setItem(LocalstorageEnum.USER_ROUTERS, JSON.stringify(routers));
   }
+  userMenus.value = routers;
   const filterTree = (data: UserRouter[]) => {
     return data.map(item => {
       if (item.children) {
@@ -41,6 +44,8 @@ export const getUserRouters = async () => {
   };
   filterTree(routers);
 };
+
+/* User Logout */
 export const logoff = () => {
   setToken('');
   localStorage.setItem(LocalstorageEnum.LANG, 'en');

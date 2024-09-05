@@ -1,20 +1,22 @@
 <template>
-  <a-layout>
-    <a-card :bordered="false" :body-style="{ padding: 0 }">
-      <LayoutHead :image="logoSrc"></LayoutHead>
-    </a-card>
-    <a-layout class="flex gap-4">
-      <a-layout-sider theme="light">
-        <LayoutSidebar />
-      </a-layout-sider>
+  <a-layout class="flex gap-4">
+    <a-layout-sider theme="light">
+      <LayoutSidebar :image="logoSrc" />
+    </a-layout-sider>
+    <a-layout>
+      <LayoutHead></LayoutHead>
+
       <a-layout>
-        <a-breadcrumb class="my-4">
-          <a-breadcrumb-item>Home</a-breadcrumb-item>
-          <a-breadcrumb-item>List</a-breadcrumb-item>
-          <a-breadcrumb-item>App</a-breadcrumb-item>
-        </a-breadcrumb>
-        <a-layout-content :style="{ background: '#fff', padding: '24px', margin: 0, minHeight: '280px' }">
-          <RouterView />
+
+        <a-layout-content>
+          <Tabs>
+
+            <a-card>
+              <RouterView />
+            </a-card>
+          </Tabs>
+
+
         </a-layout-content>
       </a-layout>
     </a-layout>
@@ -24,7 +26,7 @@
 import LayoutHead from "../head/LayoutHead.vue"
 import { getAccountInfo, getProfile } from '@/api/modules/user/utils'
 import LayoutSidebar from '../sidebar/LayoutSidebar.vue'
-
+import Tabs from "../tabs/Tabs.vue"
 const logoSrc = ref<string>('')
 getProfile()
 
@@ -36,7 +38,7 @@ onMounted(async () => {
 </script>
 <style lang="scss" scoped>
 :deep(.ant-layout) {
-  height: calc(100vh - 36px) !important;
+  height: calc(100vh) !important;
 
 }
 </style>
