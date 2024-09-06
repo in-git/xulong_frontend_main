@@ -1,6 +1,6 @@
 <template>
-  <a-card class="canvas flex-1" :body-style="{ height: '100%', padding: '0' }">
-    <div class="h-[100%] flex flex-col w-[100%] p-4">
+  <a-card class="canvas" :body-style="{ height: '100%', padding: '0' }">
+    <div class="h-[100%] flex flex-col w-[100%] px-4">
       <div class="flex justify-between head p-4 items-center">
         <div>预览图</div>
       </div>
@@ -37,6 +37,7 @@ const items = [
   border-radius: 0;
   border-top: none;
   border-bottom: none;
+  min-width: 30vw;
   .head {
     border-bottom: 1px solid var(--border-color);
   }

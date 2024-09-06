@@ -19,5 +19,5 @@ export const useTable = <T>(config?: Partial<TableConfig<T>>) => {
     rowKey: '',
     moduleName: '',
   };
-  return ref<Partial<TableConfig<T>>>(Object.assign(obj, config));
+  return ref<TableConfig<T>>(Object.assign(obj, config));
 };

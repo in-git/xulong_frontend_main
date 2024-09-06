@@ -96,7 +96,7 @@ onMounted(() => {
     border-radius: var(--radius);
     overflow: hidden;
   }
-  min-width: 200px;
+  min-width: 300px;
   :deep(.ant-card-body) {
     border-top: 1px solid var(--border-color);
   }

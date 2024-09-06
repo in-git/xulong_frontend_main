@@ -1,8 +1,8 @@
 <template>
   <a-card class="distribution relative" :body-style="{ height: '100%', padding: '0' }">
     <div class="flex h-[100%]">
-      <DistributionTemplate></DistributionTemplate>
-      <div class="flex flex-col gap-4">
+      <div class="flex gap-4 flex-1">
+        <DistributionTemplate></DistributionTemplate>
         <DistributionProduction />
         <DistributionTag />
       </div>

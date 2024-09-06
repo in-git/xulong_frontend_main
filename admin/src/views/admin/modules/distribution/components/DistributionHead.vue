@@ -6,7 +6,7 @@
           <span class="font-bold">{{ title }}</span>
           <slot></slot>
         </div>
-        <a-input-search size="small" placeholder="请输入模版名称" allow-clear></a-input-search>
+        <a-input-search size="small" placeholder="请输入关键字" allow-clear></a-input-search>
         <a-pagination
           v-if="query"
           v-model:current="query.pageNum"
