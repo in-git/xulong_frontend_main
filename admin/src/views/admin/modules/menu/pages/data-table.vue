@@ -29,6 +29,12 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'menuType'">
+          {{ getLabel(menuTypeOptions, record.menuType) }}
+        </template>
+        <template v-else-if="column.key === 'isFrame'">
+          {{ getLabel(isOptions, record.isFrame) }}
+        </template>
       </template>
     </a-table>
   </div>
@@ -44,6 +50,9 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { getLabel } from '@/utils/common/utils';
+import { menuTypeOptions } from '../data/options';
+import { isOptions } from '@/data/system.options';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

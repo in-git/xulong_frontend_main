@@ -12,53 +12,26 @@
       <a-card class="flex-1 status" :loading="loading" title="状态">
         <div class="grid grid-cols-3 gap-4" v-if="state">
           <a-card :body-style="{ padding: 0 }">
-            <h1 class="text-[1.5rem]">标签状态</h1>
+            <h1>标签状态</h1>
             <div class="tag-items">
-              <div>
-                <span class="text-[1.2rem]">在线设备</span>
-                <a-tag :bordered="false" color="green">
-                  {{ state.tag.online }}
-                </a-tag>
-              </div>
-
-              <div class="text-[1.2rem]">
-                离线设备
-                <a-tag :bordered="false" color="red">{{ state.tag.offline }}</a-tag>
-              </div>
+              <a-statistic title="在线设备" :value="state.tag.online" />
+              <a-statistic title="离线设备" :value="state.tag.offline" />
             </div>
           </a-card>
           <a-card :body-style="{ padding: 0 }">
-            <h1 class="text-[1.5rem]">基站状态</h1>
+            <h1>基站状态</h1>
             <div class="tag-items">
-              <div class="text-[1.2rem]">
-                <span>在线设备</span>
-                <a-tag :bordered="false" color="green">{{ state.station.online }}</a-tag>
-              </div>
-
-              <div class="text-[1.2rem]">
-                <span>离线设备</span>
-                <a-tag :bordered="false" color="red">{{ state.station.offline }}</a-tag>
-              </div>
+              <a-statistic title="在线设备" :value="state.station.online" />
+              <a-statistic title="离线设备" :value="state.station.offline" />
             </div>
           </a-card>
 
           <a-card :body-style="{ padding: 0 }">
-            <h1 class="text-[1.5rem]">下发日志</h1>
+            <h1>下发日志</h1>
             <div class="tag-items">
-              <div class="text-[1.2rem]">
-                <span>已完成</span>
-                <a-tag :bordered="false" color="green">{{ state.queue.updated }}</a-tag>
-              </div>
-
-              <div class="text-[1.2rem]">
-                <span>已过期</span>
-                <a-tag :bordered="false" color="red">{{ state.queue.timeout }}</a-tag>
-              </div>
-
-              <div class="text-[1.2rem]">
-                <span>更新中</span>
-                <a-tag :bordered="false" color="yellow">{{ state.queue.updating }}</a-tag>
-              </div>
+              <a-statistic title="已完成" :value="state.queue.updated" />
+              <a-statistic title="已过期" :value="state.queue.timeout" />
+              <a-statistic title="更新中" :value="state.queue.updating" />
             </div>
           </a-card>
         </div>

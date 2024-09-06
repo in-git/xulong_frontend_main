@@ -55,7 +55,7 @@ type Items = {
 };
 export const getLabel = (items: Items[], value: string) => {
   return items?.find(e => {
-    if (e.value === value) {
+    if (e.value == value) {
       return e;
     }
   })?.label;

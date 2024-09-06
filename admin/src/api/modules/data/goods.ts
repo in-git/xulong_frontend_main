@@ -24,8 +24,6 @@ export interface Goods {
   model: string;
   goodsVideo: string;
   tagCount: TagStatistics[];
-
-  /*  */
   shelfLife: string;
   specif: string;
   sku: string;
@@ -76,12 +74,12 @@ export const delGoods = (goodsId: Array<string>) => axios.delete(`${prefix}/${go
 export const getGoods = (goodsId: string): Promise<IResponse<Goods>> =>
   axios.get(`${prefix}/${goodsId}`);
 
-export const updateGoods = (data: Goods) => axios.put(prefix, data);
+export const updateGoods = (data: Goods) => axios.put<IResponse>(prefix, data);
 
 export const addGoods = (data: Goods) => axios.post(prefix, data);
 
-export const findGoodsExpandFields = (loadAll = true): Promise<IResponse<Array<any>>> =>
-  axios.get(`${prefix}/findGoodsExpandFields`, { params: { loadAll } });
+export const findGoodsExpandFields = (loadAll = true) =>
+  axios.get<IResponse>(`${prefix}/findGoodsExpandFields`, { params: { loadAll } });
 
 export const goodsTemplate = () => axios.get(`${prefix}/downImportTemplate`);
 
@@ -93,7 +91,7 @@ export const setGoodsIsPrivate = (isPrivate: 1 | 0) =>
   axios.get(`${prefix}/touchGenre/${isPrivate}`);
 
 export const setGoodsIsPrivateBatch = (isPrivate: 1 | 0, goodsIds: Array<string>) =>
-  axios.post(`${prefix}/share/${isPrivate}`, goodsIds);
+  axios.post<IResponse>(`${prefix}/share/${isPrivate}`, goodsIds);
 
 export const goodsAutoMatch = () => axios.get(`${prefix}/autoMatch`);
 

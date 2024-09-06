@@ -10,7 +10,7 @@ export default createRouter({
       component: () => import('@/views/admin/layout/login/login.vue'),
     },
     {
-      path: '/index',
+      path: '/',
       name: 'index',
       meta: { title: 'Layout' },
       component: () => import('@/views/admin/layout/content/LayoutContent.vue'),

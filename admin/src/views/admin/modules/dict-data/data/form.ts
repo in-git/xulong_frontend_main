@@ -1,0 +1,23 @@
+import type { DictData } from '@/api/modules/auth/dict.data';
+import type { Rule } from 'ant-design-vue/es/form';
+
+const formObj: DictData = {
+  dictId: '',
+  dictValue: '',
+  dictName: '',
+  dictType: '',
+  dictSort: 0,
+  status: '0',
+};
+export const form = ref({
+  ...formObj,
+});
+
+export const formRef = ref();
+
+export const resetForm = () => {
+  form.value = {
+    ...formObj,
+  };
+};
+export const formRules: Record<string, Rule[]> = {};
