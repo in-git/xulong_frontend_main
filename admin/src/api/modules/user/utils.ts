@@ -2,14 +2,20 @@ import { getToken, setToken } from '@/store/user/utils';
 import { getDetails, getUserProfile, userRouters, type UserRouter } from './user';
 import router from '@/router';
 import { localComponents } from '@/initial';
-import { LocalstorageEnum } from '@/enum/system';
+import { LOCALSTORAGE_ENUM } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { Modal } from 'ant-design-vue';
 
 export const userMenus = ref<UserRouter[]>([]);
 
+export const clearMenus = async () => {
+  localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
+  await getUserRouters();
+  window.location.reload();
+};
+
 export const getUserRouters = async () => {
-  let localRouters = localStorage.getItem(LocalstorageEnum.USER_ROUTERS);
+  let localRouters = localStorage.getItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
   let routers: UserRouter[] = [];
   const { data } = await userRouters();
   if (!data.data) return;
@@ -17,7 +23,7 @@ export const getUserRouters = async () => {
     routers = JSON.parse(localRouters);
   } else {
     routers = data.data;
-    localStorage.setItem(LocalstorageEnum.USER_ROUTERS, JSON.stringify(routers));
+    localStorage.setItem(LOCALSTORAGE_ENUM.USER_ROUTERS, JSON.stringify(routers));
   }
   userMenus.value = routers;
   const filterTree = (data: UserRouter[]) => {
@@ -50,9 +56,11 @@ export const getUserRouters = async () => {
 export const logoff = () => {
   Modal.confirm({
     title: '将会清空所有信息',
+    centered: true,
     onOk() {
       setToken('');
-      localStorage.setItem(LocalstorageEnum.LANG, 'en');
+      localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
+      localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
       router.push('/login');
     },
   });
@@ -64,7 +72,7 @@ export const getProfile = async () => {
     const { data } = await getUserProfile();
     const store = useUserStore();
     store.$state.userInfo = data.data.user;
-    localStorage.setItem(LocalstorageEnum.LANG, data.data.user.lang);
+    localStorage.setItem(LOCALSTORAGE_ENUM.LANG, data.data.user.lang);
   }
 };
 

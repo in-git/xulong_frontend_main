@@ -1,4 +1,4 @@
-import { LocalstorageEnum } from '@/enum/system';
+import { LOCALSTORAGE_ENUM } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
@@ -11,7 +11,7 @@ axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
 
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
-    const token = localStorage.getItem(LocalstorageEnum.TOKEN);
+    const token = localStorage.getItem(LOCALSTORAGE_ENUM.TOKEN);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -33,7 +33,7 @@ axios.interceptors.response.use(
       throw new Error(res.msg || '没有权限');
     } else if (res.code === 401) {
       setToken('');
-      localStorage.setItem(LocalstorageEnum.LANG, 'en');
+      localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
       router.push('/login');
     } else if (res.code === 404) {
       message.warn(`当前版本不支持这个功能`);

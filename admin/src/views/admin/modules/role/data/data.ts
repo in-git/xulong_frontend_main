@@ -7,3 +7,4 @@ export const table = useTable({
   rowKey: 'roleId',
   moduleName: 'role',
 });
+export const menuRoleTree = ref();

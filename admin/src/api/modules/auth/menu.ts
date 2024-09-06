@@ -1,5 +1,6 @@
 import type { IQuery, IResponse } from '@/api/config/types';
 import axios from 'axios';
+import { IS_ENUM } from '@/enum/system';
 
 export interface IMenu {
   menuId: string;
@@ -9,10 +10,10 @@ export interface IMenu {
   orderNum: number;
   path: string;
   component: string;
-  isFrame: 1 | 0;
+  isFrame: IS_ENUM;
   isCache: string;
   menuType: 'M' | 'F' | 'C';
-  visible: string;
+  visible: IS_ENUM;
   status: string;
   perms: string;
   icon: string;
@@ -29,8 +30,10 @@ export interface IMenu {
 const prefix = '/system/menu';
 
 // 查询菜单列表
-export const listMenu = () => {
-  return axios.get<IResponse<IMenu[]>>(`${prefix}/list`);
+export const listMenu = (query: IQuery) => {
+  return axios.get<IResponse<IMenu[]>>(`${prefix}/list`, {
+    params: query,
+  });
 };
 
 export const addMenu = (data: IMenu) => {

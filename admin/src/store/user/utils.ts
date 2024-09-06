@@ -1,9 +1,9 @@
-import { LocalstorageEnum } from '@/enum/system';
+import { LOCALSTORAGE_ENUM } from '@/enum/system';
 
 export const getToken = (): string | null => {
-  return localStorage.getItem(LocalstorageEnum.TOKEN);
+  return localStorage.getItem(LOCALSTORAGE_ENUM.TOKEN);
 };
 
 export const setToken = (token: string) => {
-  localStorage.setItem(LocalstorageEnum.TOKEN, token);
+  localStorage.setItem(LOCALSTORAGE_ENUM.TOKEN, token);
 };

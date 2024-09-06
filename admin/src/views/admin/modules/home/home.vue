@@ -38,7 +38,7 @@
       </a-card>
     </div>
     <a-card title="设备变动">
-      <div id="device"></div>
+      <div id="device" :key="update"></div>
     </a-card>
   </div>
 </template>
@@ -57,6 +57,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { onMounted } from 'vue';
 import { deviceData } from './data';
 import { getHomePageState, type HomeState } from '@/api/modules/esl/home';
+
 echarts.use([
   TitleComponent,
   TooltipComponent,
@@ -69,21 +70,32 @@ echarts.use([
   GridComponent,
 ]);
 
+const update = ref(0);
 const loading = ref();
 const state = ref<HomeState>();
-onMounted(async () => {
+let charts: echarts.ECharts | undefined = undefined;
+
+const setCharts = () => {
+  const dom = document.getElementById('device');
+  if (dom) {
+    dom.querySelector('canvas');
+    charts = echarts.init(dom);
+  }
+};
+const getData = async () => {
   loading.value = true;
   const { data } = await getHomePageState();
   state.value = data.data;
   deviceData.value.xAxis.data = Object.keys(state.value.hz).map((e: any) => e);
   nextTick(() => {
-    const dom = document.getElementById('device');
-    if (!dom) return;
-    dom.querySelector('canvas');
-    let charts = echarts.init(dom);
+    if (!charts) return;
     charts.setOption(deviceData.value, true);
     loading.value = false;
   });
+};
+onMounted(async () => {
+  setCharts();
+  getData();
 });
 </script>
 

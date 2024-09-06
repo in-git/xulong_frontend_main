@@ -20,19 +20,14 @@
               <a-form-item label="菜单名称" name="menuName">
                 <a-input allow-clear v-model:value="form.menuName" />
               </a-form-item>
-              <a-form-item label="组件路径" name="component">
-                <a-input allow-clear v-model:value="form.component" />
-              </a-form-item>
-              <a-form-item label="路由" name="path">
-                <a-input allow-clear v-model:value="form.path" />
-              </a-form-item>
-            </a-col>
-            <a-col :span="12">
-              <a-form-item label="是否为链接" name="isFrame">
-                <a-radio-group :options="isOptions" v-model:value="form.isFrame" />
-              </a-form-item>
               <a-form-item label="菜单类型" name="menuType">
                 <a-radio-group :options="menuTypeOptions" v-model:value="form.menuType" />
+              </a-form-item>
+              <a-form-item label="组件路径" name="component" v-if="form.menuType === 'C'">
+                <a-input allow-clear v-model:value="form.component" />
+              </a-form-item>
+              <a-form-item label="是否显示" name="hidden">
+                <a-radio-group :options="isOptions" v-model:value="form.visible" />
               </a-form-item>
               <a-form-item label="排序" name="orderNum">
                 <a-input-number
@@ -40,6 +35,12 @@
                   v-model:value="form.orderNum"
                   class="w-[100%]"
                 ></a-input-number>
+              </a-form-item>
+              <a-form-item label="是否为链接" name="isFrame">
+                <a-radio-group :options="isOptions" v-model:value="form.isFrame" />
+              </a-form-item>
+              <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
+                <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
             </a-col>
           </a-row>
@@ -60,34 +61,41 @@ import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { menuTypeOptions } from '../data/options';
+import { addMenu, updateMenu } from '@/api/modules/auth/menu';
+import { notify } from '@/utils/common/common';
+import type { IResponse } from '@/api/config/types';
 
-const treeData = ref<any>();
-const parentMenu = [
-  {
-    menuId: '0',
-    menuName: '主页',
-    children: table.value.data,
-  },
-];
+const treeData = ref();
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
-  if (form.value.menuId) {
-    /* 添加 */
+const submit = async () => {
+  let result: IResponse | undefined = undefined;
+  if (!form.value.menuId) {
+    const { data } = await addMenu(form.value);
+    result = data;
   } else {
-    /* 修改 */
+    const { data } = await updateMenu(form.value);
+    result = data;
   }
+  notify(result!);
   reset();
   list();
+  allowEditMenu.value = false;
 };
 const reset = () => {
   formRef.value?.resetFields();
 };
 
 onMounted(() => {
-  treeData.value = parentMenu;
+  treeData.value = [
+    {
+      menuId: '0',
+      menuName: '主页',
+      children: table.value.data,
+    },
+  ];
 });
 </script>
 

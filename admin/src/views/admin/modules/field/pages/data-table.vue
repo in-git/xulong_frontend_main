@@ -39,6 +39,9 @@
             </a-button>
           </a-popconfirm>
         </template>
+        <template v-else-if="column.key === 'status'">
+          <Status :status="record.status"></Status>
+        </template>
       </template>
     </a-table>
   </div>

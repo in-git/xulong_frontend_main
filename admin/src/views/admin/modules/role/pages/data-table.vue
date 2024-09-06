@@ -29,6 +29,10 @@
             <EditOutlined />
           </a-button>
         </template>
+
+        <template v-else-if="column.key === 'status'">
+          {{ getLabel(statusOptions, record.status) }}
+        </template>
       </template>
     </a-table>
   </div>
@@ -45,6 +49,8 @@ import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
 import type { EditOutlined } from '@ant-design/icons-vue';
+import { statusOptions } from '@/data/system.options';
+import { getLabel } from '@/utils/common/utils';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

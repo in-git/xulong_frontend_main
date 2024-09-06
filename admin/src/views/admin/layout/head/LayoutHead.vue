@@ -32,7 +32,7 @@
               <template #content>
                 <a-menu>
                   <a-menu-item key="user-center">个人中心</a-menu-item>
-                  <a-menu-item key="logout" @click="logoff">退出登录</a-menu-item>
+                  <a-menu-item key="logout" danger @click="logoff">退出登录</a-menu-item>
                 </a-menu>
               </template>
             </a-popover>

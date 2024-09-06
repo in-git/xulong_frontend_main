@@ -10,7 +10,6 @@ const columns: TableColumnType[] = [
   {
     title: '操作',
     dataIndex: 'operation',
-    slotName: 'operation',
     fixed: 'right',
   },
 ];

@@ -1,6 +1,6 @@
 import { createI18n } from 'vue-i18n';
 import axios from 'axios';
-import { LocalstorageEnum } from './enum/system';
+import { LOCALSTORAGE_ENUM } from './enum/system';
 
 const host = import.meta.env.VITE_BASEURL;
 export const langList = ref<LangItem[]>([]);
@@ -33,7 +33,7 @@ export const initI18n = async () => {
 
 /* 设置语言 */
 export const setMessage = async () => {
-  const locale = localStorage.getItem(LocalstorageEnum.LANG) || 'en';
+  const locale = localStorage.getItem(LOCALSTORAGE_ENUM.LANG) || 'en';
   const url = `${host}/profile/language/${locale}.json`;
   const { data } = await http.get(url);
   i18n.global.setLocaleMessage(locale, data);

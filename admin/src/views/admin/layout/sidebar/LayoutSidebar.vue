@@ -4,7 +4,12 @@
       <template #cover>
         <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>
-      我的菜单
+      <div class="flex justify-between">
+        <span>我的菜单</span>
+        <span>
+          <SyncOutlined @click="clearMenus" />
+        </span>
+      </div>
     </a-card>
     <a-menu
       v-model:selected-keys="selectedKeys"
@@ -20,10 +25,11 @@
 </template>
 
 <script setup lang="ts">
-import { findUserRouter, userMenus } from '@/api/modules/user/utils';
+import { findUserRouter, userMenus, clearMenus } from '@/api/modules/user/utils';
 import TreeItem from './TreeItem.vue';
 import { gotoRouter } from '@/router/utils';
 import { parentRouters, currentRouter } from '../data/router';
+import { SyncOutlined } from '@ant-design/icons-vue';
 
 const selectedKeys = ref();
 defineProps<{

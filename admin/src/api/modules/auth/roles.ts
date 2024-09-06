@@ -1,4 +1,5 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
+import type { STATUS_ENUM } from '@/enum/system';
 import axios from 'axios';
 
 const prefix = '/system/role';
@@ -10,7 +11,7 @@ export interface SystemRole {
   dataScope: string;
   menuCheckStrictly: boolean;
   deptCheckStrictly: boolean;
-  status: string;
+  status: STATUS_ENUM;
   createBy?: any;
   createTime: string;
   updateBy?: any;

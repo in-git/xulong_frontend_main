@@ -2,7 +2,7 @@
   <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" class="my-4">
     <a-breadcrumb class="mt-4">
       <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
-        {{ item.meta.title }}
+        {{ item.meta?.title }}
       </a-breadcrumb-item>
     </a-breadcrumb>
     <a-divider class="my-4"></a-divider>
@@ -14,7 +14,7 @@
       hideAdd
       @edit="onEdit"
     >
-      <a-tab-pane :tab="item.meta.title" v-for="item in computedTab" :key="item.path">
+      <a-tab-pane :tab="item.meta?.title" v-for="item in computedTab" :key="item.path">
         <slot></slot>
       </a-tab-pane>
     </a-tabs>
@@ -33,8 +33,15 @@ const pageStore = usePageStore();
 const onEdit = (path: any) => {
   let tabs = pageStore.$state.tabs;
   if (tabs.length === 1) return;
-  pageStore.$state.tabs = tabs.filter((item: UserRouter) => item.path !== path);
-  const last = pageStore.$state.tabs[pageStore.$state.tabs.length - 1];
+  let currentIndex = 0;
+  pageStore.$state.tabs = tabs.filter((item: UserRouter, i) => {
+    if (item.path !== path) {
+      return item;
+    } else {
+      currentIndex = i;
+    }
+  });
+  const last = pageStore.$state.tabs[currentIndex];
   if (last) {
     currentRouter.value = last.path;
     gotoRouter(currentRouter.value);

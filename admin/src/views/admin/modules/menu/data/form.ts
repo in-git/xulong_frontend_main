@@ -1,18 +1,19 @@
 import type { IMenu } from '@/api/modules/auth/menu';
+import { IS_ENUM } from '@/enum/system';
 import type { Rule } from 'ant-design-vue/es/form';
 
 const formObj: IMenu = {
   menuId: '',
   menuName: '',
   parentName: null,
-  parentId: '',
+  parentId: '0',
   orderNum: 0,
   path: '',
   component: '',
-  isFrame: 0,
+  isFrame: IS_ENUM.NOT,
   isCache: '',
   menuType: 'M',
-  visible: '',
+  visible: IS_ENUM.IS,
   status: '',
   perms: '',
   icon: '',
@@ -34,4 +35,10 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<string, Rule[]> = {
+  menuName: [{ required: true, trigger: 'blur' }],
+  path: [{ required: true, trigger: 'blur' }],
+  component: [{ required: true, trigger: 'blur' }],
+  parentId: [{ required: true, trigger: 'blur' }],
+  menuType: [{ required: true, trigger: 'blur' }],
+};

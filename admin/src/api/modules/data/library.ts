@@ -1,13 +1,5 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios';
-export interface LibrarySize {
-  sizeId: string;
-  sizeDesc: string;
-  width: number;
-  height: number;
-  createTime: string;
-  updateTime?: any;
-}
 
 export type LibraryType = '0' | '1' | '2' | '3' | '4' | '5';
 

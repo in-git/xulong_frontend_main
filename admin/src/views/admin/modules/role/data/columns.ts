@@ -6,6 +6,14 @@ const columns: TableColumnType[] = [
     dataIndex: 'roleName',
   },
   {
+    title: '备注',
+    dataIndex: 'remark',
+  },
+  {
+    title: '状态',
+    dataIndex: 'status',
+  },
+  {
     title: '操作',
     dataIndex: 'operation',
     width: 120,
