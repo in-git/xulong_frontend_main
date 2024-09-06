@@ -74,3 +74,9 @@ video::-webkit-media-controls-enclosure {
 video::-webkit-media-controls-panel {
   width: calc(100% + 30px);
 }
+
+button {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center !important;
+}

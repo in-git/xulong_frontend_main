@@ -1,0 +1,18 @@
+[
+  {
+    "origin": "pluname1",
+    "target": "goodsName"
+  },
+  {
+    "origin": "plunr",
+    "target": "barCode"
+  },
+  {
+    "origin": "Price",
+    "target": "retailPrice"
+  },
+  {
+    "origin": "PriceUnit",
+    "target": "salesUnit"
+  }
+]
