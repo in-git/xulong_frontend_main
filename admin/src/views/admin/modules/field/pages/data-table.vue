@@ -40,7 +40,7 @@
           </a-popconfirm>
         </template>
         <template v-else-if="column.key === 'status'">
-          <Status :status="record.status"></Status>
+          <StatusLabel :status="record.status"></StatusLabel>
         </template>
       </template>
     </a-table>

@@ -1,4 +1,4 @@
-import type { IQuery } from '@/api/config/types';
+import type { IQuery, TableResponse } from '@/api/config/types';
 import type { SelectProps } from 'ant-design-vue/es/vc-select';
 import axios from 'axios';
 
@@ -39,7 +39,7 @@ export type TemplateStatistics = {
 };
 
 export const listTemplate = (query?: IQuery) => {
-  return axios.get(`${prefix}/list`, { params: query });
+  return axios.get<TableResponse<ITemplate>>(`${prefix}/list`, { params: query });
 };
 
 export const listMarket = (query?: IQuery) => {
