@@ -1,3 +1,5 @@
+import { SYS_THEME } from "./enum/system"
+
 const modules = import.meta.glob('./views/admin/modules/**/*.vue');
 
 interface DynamicComponents {
@@ -7,6 +9,8 @@ interface DynamicComponents {
   };
 }
 export const localComponents = ref<DynamicComponents>({});
+
+export const systemTheme = ref(SYS_THEME.LIGHT);
 
 Object.keys(modules).forEach((path: string) => {
   for (const path in modules) {

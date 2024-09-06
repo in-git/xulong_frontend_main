@@ -26,6 +26,9 @@
               <a-form-item label="组件路径" name="component" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.component" />
               </a-form-item>
+              <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
+                <a-input allow-clear v-model:value="form.path" />
+              </a-form-item>
               <a-form-item label="是否显示" name="hidden">
                 <a-radio-group :options="isOptions" v-model:value="form.visible" />
               </a-form-item>
@@ -38,9 +41,6 @@
               </a-form-item>
               <a-form-item label="是否为链接" name="isFrame">
                 <a-radio-group :options="isOptions" v-model:value="form.isFrame" />
-              </a-form-item>
-              <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
-                <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
             </a-col>
           </a-row>

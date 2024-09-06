@@ -1,8 +1,8 @@
 import { getToken, setToken } from '@/store/user/utils';
 import { getDetails, getUserProfile, userRouters, type UserRouter } from './user';
 import router from '@/router';
-import { localComponents } from '@/initial';
-import { LOCALSTORAGE_ENUM } from '@/enum/system';
+import { localComponents, systemTheme } from '@/initial';
+import { LOCALSTORAGE_ENUM, SYS_THEME } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { Modal } from 'ant-design-vue';
 
@@ -61,6 +61,8 @@ export const logoff = () => {
       setToken('');
       localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
       localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
+      localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
+      systemTheme.value = SYS_THEME.LIGHT;
       router.push('/login');
     },
   });
@@ -79,11 +81,13 @@ export const getProfile = async () => {
 interface AccountInfo {
   logo: string;
   title: string;
+  theme: SYS_THEME;
 }
 export const getAccountInfo = async (): Promise<AccountInfo> => {
   const { data } = await getDetails();
   const info: AccountInfo = JSON.parse(data.data);
   document.title = info?.title || 'ESL';
+  systemTheme.value = info?.theme || SYS_THEME.LIGHT;
   return info;
 };
 export const getParentPaths = (data: UserRouter[], path: string): UserRouter[] => {

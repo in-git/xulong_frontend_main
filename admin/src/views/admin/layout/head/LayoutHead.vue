@@ -22,8 +22,10 @@
               {{ info.platform }}
             </span>
           </div>
-          <div class="flex gap-2 items-center">
+          <div class="flex items-center">
             <Lang />
+            <a-divider type="vertical"></a-divider>
+            <SysTheme></SysTheme>
             <a-divider type="vertical"></a-divider>
             <a-popover placement="bottomRight" trigger="click">
               <div class="system__icon">
@@ -31,7 +33,9 @@
               </div>
               <template #content>
                 <a-menu>
-                  <a-menu-item key="user-center">个人中心</a-menu-item>
+                  <a-menu-item key="user-center">
+                    <RouterLink to="/user-center">个人中心</RouterLink>
+                  </a-menu-item>
                   <a-menu-item key="logout" danger @click="logoff">退出登录</a-menu-item>
                 </a-menu>
               </template>
@@ -47,6 +51,7 @@
 import { logoff } from '@/api/modules/user/utils';
 import Lang from './lang/Lang.vue';
 import useUserStore from '@/store/user';
+import SysTheme from './SysTheme.vue';
 
 const userStore = useUserStore();
 

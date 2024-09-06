@@ -1,4 +1,5 @@
 import type { IQuery, TableResponse } from '@/api/config/types';
+import type { SYS_THEME } from '@/enum/system';
 import axios from 'axios';
 
 export interface IStore {
@@ -14,7 +15,11 @@ export interface IStore {
   userId: string;
   storeNo: string;
 }
-
+export interface PageForm {
+  title: string;
+  logo: string;
+  theme: SYS_THEME;
+}
 const prefix = '/store/store';
 
 // 查询门店列表

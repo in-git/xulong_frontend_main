@@ -13,6 +13,7 @@
       type="editable-card"
       hideAdd
       @edit="onEdit"
+      destroy-inactive-tab-pane
     >
       <a-tab-pane :tab="item.meta?.title" v-for="item in computedTab" :key="item.path">
         <slot></slot>

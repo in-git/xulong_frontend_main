@@ -1,4 +1,5 @@
 import type { UserRouter } from '@/api/modules/user/user';
+import { LOCALSTORAGE_ENUM } from '@/enum/system';
 import { defineStore } from 'pinia';
 
 type PageStore = {
@@ -6,7 +7,7 @@ type PageStore = {
   theme: 'dark' | 'light';
 };
 
-const usePageStore = defineStore('page', {
+const usePageStore = defineStore(LOCALSTORAGE_ENUM.PAGE, {
   state: (): PageStore => ({
     tabs: [],
     theme: 'light',

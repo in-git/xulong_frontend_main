@@ -48,8 +48,8 @@ export interface Media {
   conn: '0' | '1';
 }
 
-export function mediaQueue(query?: IQuery) {
+export const mediaQueue = (query?: IQuery) => {
   return axios.get<TableResponse<MediaQueue>>(`/media/queue/list`, {
     params: query,
   });
-}
+};
