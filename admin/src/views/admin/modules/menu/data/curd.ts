@@ -1,5 +1,5 @@
 import { allowEditMenu, query, table } from '../data/data';
-import { getMenuById, listMenu, type IMenu } from '@/api/modules/auth/menu';
+import { deleteMenu, getMenuById, listMenu, type IMenu } from '@/api/modules/auth/menu';
 import { form, resetForm } from './form';
 
 export const create = () => {
@@ -22,10 +22,9 @@ export const edit = async (id?: string) => {
   table.value.loading = false;
 };
 export const remove = async (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
-  allowEditMenu.value = true;
+  const target = id ? id : table.value.keys;
+  await deleteMenu(`${target}`);
   await list();
-  table.value.loading = false;
 };
 export const detail = () => {
   allowEditMenu.value = true;

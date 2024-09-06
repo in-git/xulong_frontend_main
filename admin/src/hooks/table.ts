@@ -1,21 +1,23 @@
 import type { IQuery, TableConfig } from '@/api/config/types';
 
-export const useQuery = (config?: Partial<IQuery>): Ref<IQuery> => {
+export const useQuery = <T>(config?: Partial<IQuery<T>>): Ref<IQuery<T>> => {
   let obj: IQuery = {
     pageNum: 1,
     pageSize: 15,
     orderByColumn: 'create_time',
     isAsc: 'desc',
   };
-  return ref<IQuery>(Object.assign(obj, config));
+  let result: any = Object.assign(obj, config);
+  // @ts-ignore
+  return ref<IQuery<T>>(result);
 };
 export const useTable = <T>(config?: Partial<TableConfig<T>>) => {
-  let obj: TableConfig = {
+  let obj: TableConfig<T> = {
     data: [],
     loading: false,
     keys: [],
     rowKey: '',
     moduleName: '',
   };
-  return ref<TableConfig<T>>(Object.assign(obj, config));
+  return ref<Partial<TableConfig<T>>>(Object.assign(obj, config));
 };

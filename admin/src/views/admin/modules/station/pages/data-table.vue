@@ -29,6 +29,7 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'status'"></template>
       </template>
     </a-table>
   </div>

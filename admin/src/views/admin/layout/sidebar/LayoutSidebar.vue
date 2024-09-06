@@ -1,6 +1,6 @@
 <template>
-  <div class="sidebar">
-    <a-card>
+  <div class="h-[100vh] overflow-auto">
+    <a-card class="sticky top-0 z-10">
       <template #cover>
         <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>

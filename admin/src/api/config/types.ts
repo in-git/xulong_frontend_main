@@ -44,7 +44,7 @@ export interface IResponse<T = undefined> {
   data: T;
 }
 
-export interface TableConfig<T = {}> {
+export interface TableConfig<T> {
   rowKey: string;
   data: T[];
   loading: boolean;

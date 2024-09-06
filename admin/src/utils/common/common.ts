@@ -19,7 +19,8 @@ export const formatColumns = (columns: ColumnProps[]) => {
     e.align = 'center';
     if (typeof e.show === 'undefined') {
       e.show = true;
-    } else if (e.show) {
+    }
+    if (e.show) {
       return e;
     }
   });

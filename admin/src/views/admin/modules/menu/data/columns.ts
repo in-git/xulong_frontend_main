@@ -5,6 +5,7 @@ const menuColumns: TableColumnType[] = [
     title: '菜单名称',
     key: 'menuName',
     dataIndex: 'menuName',
+    width: 200,
   },
   {
     title: '排序',
@@ -41,6 +42,7 @@ const menuColumns: TableColumnType[] = [
     key: 'operation',
     dataIndex: 'operation',
     fixed: 'right',
+    width: 200,
   },
 ];
 const menuColumnsRef = ref(menuColumns);
