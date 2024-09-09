@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="标题">
+    <a-card title="素材库">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item label="搜索">
           <div class="flex gap-4">
@@ -11,7 +11,7 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
+          <Scope v-model="query.scope" @change="search" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

@@ -1,39 +1,39 @@
 <template>
   <div>
     <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
-    <a-spin :spinning="table.loading" class="w-[100%]" v-if="userData">
+    <a-spin :spinning="table.loading" class="w-[100%]" v-if="userInfo">
       <a-form
         layout="vertical"
         @finish="submit"
         :rules="formRules"
-        :model="userData.user"
+        :model="userInfo.user"
         ref="formRef"
         :label-col="{ span: 4 }"
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item :rules="{ required: true }" name="nickName" label="昵称">
-            <a-input v-model:value="userData.user.nickName" />
+            <a-input v-model:value="userInfo.user.nickName" />
           </a-form-item>
 
           <a-form-item :rules="{ required: true }" name="userName" label="用户名">
-            <a-input v-model:value="userData.user.userName" />
+            <a-input v-model:value="userInfo.user.userName" />
           </a-form-item>
 
           <a-form-item name="telephone" label="手机号">
-            <a-input-number class="w-[100%]" v-model:value="userData.user.telephone" />
+            <a-input-number class="w-[100%]" v-model:value="userInfo.user.telephone" />
           </a-form-item>
 
           <a-form-item name="password" label="密码">
-            <a-input-password v-model:value="userData.user.password" />
+            <a-input-password v-model:value="userInfo.user.password" />
           </a-form-item>
 
           <a-form-item label="角色">
             <a-select
               allow-clear
               :field-names="{ label: 'roleName', value: 'roleId' }"
-              :options="userData.roles"
-              v-model:value="userData.roleIds"
+              :options="userInfo.roles"
+              v-model:value="userInfo.roleIds"
               mode="multiple"
             ></a-select>
           </a-form-item>
@@ -53,7 +53,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 
-import { formRef, userData, formRules } from '../data/form';
+import { formRef, userInfo, formRules } from '../data/form';
 import { addUser, updateUser } from '@/api/modules/user/user';
 import { notify } from '@/utils/common/common';
 
@@ -63,12 +63,12 @@ const back = () => {
 };
 const submit = async () => {
   let result: IResponse | undefined = undefined;
-  userData.value.user.roleIds = userData.value.roleIds;
-  if (!userData.value.user.userId) {
-    const { data } = await addUser(userData.value.user);
+  userInfo.value.user.roleIds = userInfo.value.roleIds;
+  if (!userInfo.value.user.userId) {
+    const { data } = await addUser(userInfo.value.user);
     result = data;
   } else {
-    const { data } = await updateUser(userData.value.user);
+    const { data } = await updateUser(userInfo.value.user);
     result = data;
   }
   notify(result);

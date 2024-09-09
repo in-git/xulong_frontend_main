@@ -1,14 +1,15 @@
 import { getUser, listUser } from '@/api/modules/user/user';
 import { allowEditMenu, query, table } from '../data/data';
-import { userData, resetForm } from './form';
+
 import { listRole } from '@/api/modules/auth/roles';
+import { resetForm, userInfo } from './form';
 
 export const create = async () => {
   allowEditMenu.value = true;
 
   resetForm();
   const { data } = await listRole();
-  userData.value.roles = data.data;
+  userInfo.value.roles = data.data;
 };
 export const list = async () => {
   table.value.loading = true;
@@ -21,8 +22,7 @@ export const list = async () => {
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
   const { data } = await getUser(`${targetId}`);
-  userData.value = data.data;
-  console.log(userData.value);
+  userInfo.value = data.data;
 
   allowEditMenu.value = true;
   table.value.loading = false;

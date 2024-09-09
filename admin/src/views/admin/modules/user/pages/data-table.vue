@@ -44,7 +44,6 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
-import { userData } from '../data/form';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

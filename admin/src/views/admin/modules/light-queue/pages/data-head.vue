@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { columns, columnsRef } from '../data/columns';
-import { create, list, remove } from '../data/curd';
+import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
 </script>
 

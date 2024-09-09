@@ -19,4 +19,20 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<string, Rule[]> = {
+  sizeId: [
+    {
+      required: true,
+    },
+  ],
+  sizeDesc: [
+    {
+      required: true,
+    },
+  ],
+  width: [
+    {
+      required: true,
+    },
+  ],
+};

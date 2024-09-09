@@ -27,14 +27,14 @@ const formObj: UserDetail = {
   },
 };
 
-export const userData = ref<UserDetail>({
+export const userInfo = ref<UserDetail>({
   ...formObj,
 });
 
 export const formRef = ref();
 
 export const resetForm = () => {
-  userData.value = {
+  userInfo.value = {
     ...formObj,
   };
 };
