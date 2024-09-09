@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="标题">
+    <a-card title="闪灯记录">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item label="搜索">
           <div class="flex gap-4">
@@ -9,9 +9,6 @@
             </div>
             <a-button @click="list">搜索</a-button>
           </div>
-        </a-form-item>
-        <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="标题">
+    <a-card title="下发记录">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item label="搜索">
           <div class="flex gap-4">
