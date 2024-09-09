@@ -30,8 +30,32 @@
             </a-button>
           </XConfirm>
         </template>
+        <template v-else-if="column.key === 'goodsPhoto'">
+          <div class="w-[100%] flex justify-center gap-4">
+            <XImage v-if="record.goodsPhoto" :src="record.goodsPhoto" :height="84"></XImage>
+            <div class="plus-button" @click="selectImage(record as Goods)">
+              <PlusOutlined />
+            </div>
+          </div>
+        </template>
+        <template v-else-if="column.key === 'video'">
+          <div class="w-[100%] flex justify-center gap-4">
+            <video
+              v-if="record.goodsVideo"
+              :height="84"
+              controls
+              :width="120"
+              controlslist="nodownload"
+              :src="record.goodsVideo"
+            ></video>
+            <div class="plus-button">
+              <PlusOutlined />
+            </div>
+          </div>
+        </template>
       </template>
     </a-table>
+    <FileSelector :type="imageSelector.type" v-model:visible="imageSelector.visible"></FileSelector>
   </div>
 </template>
 
@@ -45,8 +69,14 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import type { Goods } from '@/api/modules/data/goods';
+
+const imageSelector = ref({
+  visible: false,
+  type: '',
+});
 /* 行事件 */
-const customRow = (record: any) => {
+const customRow = (record: Goods) => {
   return {
     onClick() {
       let rowKey = table.value.rowKey;
@@ -81,8 +111,20 @@ const pageChange = (
   }
   list();
 };
-
+const selectImage = (item: Goods) => {
+  imageSelector.value.visible = true;
+};
 const computedColumns = computed(() => columnsRef.value);
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.plus-button {
+  width: 84px;
+  height: 84px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+</style>
