@@ -1,9 +1,7 @@
 import { LOCALSTORAGE_ENUM } from '@/enum/system';
-import useUserStore from '@/store/user';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
-import { logoff } from '../modules/user/utils';
 import { setToken } from '@/store/user/utils';
 import router from '@/router';
 

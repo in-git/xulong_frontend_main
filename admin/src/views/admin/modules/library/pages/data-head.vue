@@ -1,7 +1,10 @@
 <template>
   <div>
     <a-card title="素材库">
-      <a-form :label-col="{ span: 2 }" label-align="left">
+      <template #extra>
+        <XVisible v-model="displayFilter" />
+      </template>
+      <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
@@ -14,7 +17,14 @@
           <Scope v-model="query.scope" @change="search" />
         </a-form-item>
         <a-form-item label="选择类型">
-          <a-radio-group v-model="query.type" allow-clear :options="typeOptions" @change="list" />
+          <a-radio-group
+            button-style="outline"
+            option-type="button"
+            v-model:value="query.type"
+            allow-clear
+            :options="typeOptions"
+            @change="list"
+          />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -50,6 +60,8 @@ import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
 import { typeOptions } from '../data/options';
+
+const displayFilter = ref(true);
 </script>
 
 <style lang="scss" scoped></style>

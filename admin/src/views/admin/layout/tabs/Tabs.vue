@@ -1,6 +1,6 @@
 <template>
-  <a-card :body-style="{ padding: '1rem', overflow: 'hidden' }" :bordered="false">
-    <div class="flex justify-between items-center mt-4 flex-1">
+  <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" :bordered="false">
+    <div class="flex justify-between items-center mt-4 flex-1 px-4">
       <a-breadcrumb>
         <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
           {{ item.meta?.title }}

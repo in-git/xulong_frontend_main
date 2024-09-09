@@ -12,8 +12,8 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="上传文件">
+            <Uploader :accept="accept()" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
@@ -35,9 +36,18 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
+const accept = () => {
+  const mime: any = {
+    '0': 'image/*',
+    '1': 'video/mp4,video/avi',
+    '2': '.ttf, .otf, .woff, .woff2',
+  };
+  return mime[form.value.type];
+};
+
 const submit = () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.resId) {
     /* 添加 */
   } else {
     /* 修改 */
@@ -50,4 +60,8 @@ const reset = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-card) {
+  box-shadow: none !important;
+}
+</style>

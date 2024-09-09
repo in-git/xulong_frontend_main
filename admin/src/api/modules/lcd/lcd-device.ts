@@ -1,4 +1,4 @@
-import type { IQuery } from '@/api/config/types';
+import type { IQuery, TableResponse } from '@/api/config/types';
 import axios from 'axios';
 import { fileTemplate } from '../utils/files';
 
@@ -59,6 +59,10 @@ type BoundData = {
 };
 // Base URL for the API
 const prefix = '/media/device';
+
+export const mediaDeviceList = (query: IQuery) => {
+  return axios.get<TableResponse<Media>>(`/media/device/list`, { params: query });
+};
 
 export const fetchMediaList = (query: IQuery) => {
   const q = { ...query };

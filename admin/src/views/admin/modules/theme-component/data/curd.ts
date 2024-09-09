@@ -1,3 +1,4 @@
+import { listThemeComponents } from '@/api/modules/lcd/theme.components';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
 
@@ -7,9 +8,10 @@ export const create = () => {
 };
 export const list = async () => {
   table.value.loading = true;
-
+  const { data } = await listThemeComponents(query.value);
+  table.value.data = data.rows;
   table.value.loading = false;
-  query.value.total;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {

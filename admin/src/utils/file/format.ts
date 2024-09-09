@@ -5,6 +5,9 @@
  * @return {string}
  */
 export const joinUrl = (base: string, ...paths: string[]): string => {
+  if (!base) {
+    return '';
+  }
   const cleanPaths: string[] = paths.map(path => path?.replace(/^\/+|\/+$/g, ''));
   const joinedPath: string = cleanPaths.join('/');
   return `${base.replace(/\/+$/, '')}/${joinedPath}`;

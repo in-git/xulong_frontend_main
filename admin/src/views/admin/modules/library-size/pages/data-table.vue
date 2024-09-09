@@ -28,6 +28,12 @@
             编辑
             <EditOutlined />
           </a-button>
+          <XConfirm @confirm="remove(record[table.rowKey])">
+            <a-button type="link" danger>
+              删除
+              <DeleteOutlined />
+            </a-button>
+          </XConfirm>
         </template>
       </template>
     </a-table>
@@ -37,7 +43,7 @@
 <script setup lang="ts">
 import { formatColumns } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
-import { list, edit } from '../data/curd';
+import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';
 import { form } from '../data/form';
 import { useArrayFilter } from '@vueuse/core';

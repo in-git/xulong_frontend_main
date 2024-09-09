@@ -17,5 +17,3 @@ const themeMap: any = {
 
 const algorithm = computed(() => themeMap[systemTheme.value]);
 </script>
-
-<style lang="scss" scoped></style>
