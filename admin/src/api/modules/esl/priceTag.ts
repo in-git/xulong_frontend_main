@@ -1,6 +1,7 @@
-import type { IQuery, TableResponse } from '@/api/config/types';
+import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios';
 import { fileTemplate } from '../utils/files';
+import type { IResolution } from '../data/resolution';
 
 export interface ITag {
   tagId: string;
@@ -117,7 +118,7 @@ export const listResolution = (query?: IQuery) => {
 };
 
 export const queryResolution = () => {
-  return axios.get('/resolution/resolution/query');
+  return axios.get<IResponse<IResolution[]>>('/resolution/resolution/query');
 };
 
 export const saveAndSend = (data: Partial<ITag> & { goodsList: any[] }) => {

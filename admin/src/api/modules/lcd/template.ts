@@ -43,7 +43,7 @@ export const listTemplate = (query?: IQuery) => {
 };
 
 export const listMarket = (query?: IQuery) => {
-  return axios.get(`${prefix}/market`, { params: query });
+  return axios.get<TableResponse<ITemplate>>(`${prefix}/market`, { params: query });
 };
 
 export const previewTpl = (data: any) => {

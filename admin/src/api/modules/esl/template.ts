@@ -48,7 +48,7 @@ export const previewTpl = (data: any) => {
   return axios.post(`${prefix}/previewTpl`, data);
 };
 
-export const addTpl = (data: { stage: any; templateList: Array<any> }) => {
+export const addTpl = (data: { stage: any; templateList: string[] }) => {
   return axios.post(`${prefix}/addTpl`, data);
 };
 
@@ -69,7 +69,7 @@ export const delTemplate = (id: Array<string>) => {
 };
 
 export const copyTemplate = (data: { copyList: string[]; rename: string }) => {
-  return axios.post<IResponse<any>>(`${prefix}/copy`, data);
+  return axios.post<IResponse>(`${prefix}/copy`, data);
 };
 
 export const refOptions = (id: string) => {
