@@ -1,19 +1,21 @@
-import type { IQuery, TableResponse } from '@/api/config/types';
+import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import type { SYS_THEME } from '@/enum/system';
 import axios from 'axios';
+import type { IResolution } from '../data/resolution';
 
 export interface IStore {
   id: string;
   parentId: string;
   storeName: string;
   storeManager: string;
-  telephone: string;
-  equipmentCount: number | null;
-  createTime: string;
-  username: string;
-  password: string;
-  userId: string;
   storeNo: string;
+  telephone: string;
+  status: string;
+  renew: string;
+  expire: null;
+  details: string;
+  createTime: string;
+  updateTime: string;
 }
 export interface PageForm {
   title: string;
@@ -33,8 +35,8 @@ export const delStore = (id: Array<string>) => {
 };
 
 // 查询门店
-export const editStore = (id: string) => {
-  return axios.get(`${prefix}/${id}`);
+export const editStore = (id: string | number) => {
+  return axios.get<IResponse<IStore>>(`${prefix}/${id}`);
 };
 
 // 新增门店

@@ -1,3 +1,5 @@
+import type { SystemRole } from '../auth/roles';
+
 export interface AccountInfo {
   paths: Paths;
   menus: Menu[];
@@ -27,7 +29,16 @@ export interface UserProfile {
   userName: string;
   storeNo: string;
   platform: string;
+  password: string;
+  roles?: SystemRole[];
+  roleIds?: string[];
 }
 interface Paths {
   [key: string]: string;
+}
+
+export interface UserDetail {
+  roleIds: string[];
+  roles: SystemRole[];
+  user: UserProfile;
 }

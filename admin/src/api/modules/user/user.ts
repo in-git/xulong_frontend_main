@@ -1,6 +1,6 @@
 import { type IQuery, type IResponse, type TableResponse } from '@/api/config/types';
 import axios from 'axios';
-import type { AccountInfo, UserProfile } from './types';
+import type { AccountInfo, UserDetail, UserProfile } from './types';
 
 type LoginForm = {
   username: string;
@@ -39,6 +39,7 @@ export const userRouters = () => {
 export const getUserProfile = () => {
   return axios.get<IResponse<AccountInfo>>('/system/user/profile');
 };
+
 export const getDetails = () => {
   return axios.get<IResponse<string>>('/store/store/details');
 };
@@ -64,8 +65,8 @@ export const updateUser = (data: Partial<UserProfile>) => {
 };
 
 // 查询用户详细
-export const getUser = (userId: string) => {
-  return axios.get(`${prefix}/${userId}`);
+export const getUser = (userId = '') => {
+  return axios.get<IResponse<UserDetail>>(`${prefix}/${userId}`);
 };
 
 // 用户密码重置

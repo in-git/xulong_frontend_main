@@ -5,9 +5,14 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入"></a-input>
+              <a-input
+                @keydown.enter="search"
+                v-model:value="query.userName"
+                placeholder="请输入用户名"
+                allow-clear
+              ></a-input>
             </div>
-            <a-button @click="list">搜索</a-button>
+            <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
@@ -44,8 +49,8 @@
 
 <script setup lang="ts">
 import { columns, columnsRef } from '../data/columns';
-import { create, list, remove } from '../data/curd';
-import { table } from '../data/data';
+import { create, list, remove, search } from '../data/curd';
+import { table, query } from '../data/data';
 </script>
 
 <style lang="scss" scoped></style>

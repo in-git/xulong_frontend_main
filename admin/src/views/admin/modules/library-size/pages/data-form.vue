@@ -12,8 +12,16 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="宽度" name="width">
+            <a-input-number class="w-[100%]" allow-clear v-model:value="form.width" />
+          </a-form-item>
+
+          <a-form-item label="高度" name="height">
+            <a-input-number class="w-[100%]" allow-clear v-model:value="form.height" />
+          </a-form-item>
+
+          <a-form-item label="描述" name="sizeDesc">
+            <a-textarea allow-clear v-model:value="form.sizeDesc" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -31,18 +39,25 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { createLibrarySize, updateLibrarySize } from '@/api/modules/data/library.size';
+import { notify } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
   let result: IResponse | undefined = undefined;
   if (!form.value.sizeId) {
+    const { data } = await createLibrarySize(form.value);
+    result = data;
     /* 添加 */
   } else {
     /* 修改 */
+    const { data } = await updateLibrarySize(form.value);
+    result = data;
   }
+  notify(result!);
   reset();
   list();
 };

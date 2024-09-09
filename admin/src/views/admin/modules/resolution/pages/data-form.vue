@@ -12,8 +12,26 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="宽度" name="width">
+            <a-input allow-clear v-model:value="form.width" />
+          </a-form-item>
+          <a-form-item label="高度" name="height">
+            <a-input allow-clear v-model:value="form.width" />
+          </a-form-item>
+          <a-form-item label="缩放" name="scale">
+            <a-input-number allow-clear v-model:value="form.scale" />
+          </a-form-item>
+          <a-form-item label="模式" name="mode">
+            <a-input allow-clear v-model:value="form.mode" />
+          </a-form-item>
+          <a-form-item label="旋转" name="toRotate">
+            <a-input allow-clear v-model:value="form.toRotate" />
+          </a-form-item>
+          <a-form-item label="颜色" name="color">
+            <a-input allow-clear v-model:value="form.color" />
+          </a-form-item>
+          <a-form-item label="描述" name="description">
+            <a-textarea allow-clear v-model:value="form.description" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -27,6 +45,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
@@ -35,15 +54,16 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.resolutionId) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  reset();
-  list();
+
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

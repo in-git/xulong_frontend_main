@@ -40,18 +40,17 @@ import { formatColumns } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
 import { list, edit } from '../data/curd';
 import { query, table } from '../data/data';
-import { form } from '../data/form';
 import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { userData } from '../data/form';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
     onClick() {
       let rowKey = table.value.rowKey;
       const id = (record as any)[rowKey];
-      form.value = record;
       if (!table.value.keys.includes(id)) {
         table.value.keys.push(id);
       } else {

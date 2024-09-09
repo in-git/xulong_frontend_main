@@ -1,4 +1,4 @@
-import { listResolution } from '@/api/modules/data/resolution';
+import { getResolution, listResolution } from '@/api/modules/data/resolution';
 import { allowEditMenu, query, table } from './data';
 import { form, resetForm } from './form';
 
@@ -16,6 +16,8 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getResolution(targetId);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };

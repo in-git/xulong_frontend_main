@@ -1,4 +1,4 @@
-import { listStore } from '@/api/modules/auth/store';
+import { editStore, listStore } from '@/api/modules/auth/store';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
 
@@ -16,6 +16,10 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await editStore(targetId);
+  console.log(data.data);
+
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };

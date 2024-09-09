@@ -6,16 +6,19 @@ const formObj: IStore = {
   parentId: '',
   storeName: '',
   storeManager: '',
-  telephone: '',
-  equipmentCount: null,
-  createTime: '',
-  username: '',
-  password: '',
-  userId: '',
   storeNo: '',
+  telephone: '',
+  status: '',
+  renew: '',
+  expire: null,
+  details: '',
+  createTime: '',
+  updateTime: '',
 };
 
-export const form = ref();
+export const form = ref<IStore>({
+  ...formObj,
+});
 
 export const formRef = ref();
 

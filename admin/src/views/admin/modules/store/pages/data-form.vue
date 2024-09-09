@@ -12,8 +12,23 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="门店名称" name="storeName">
+            <a-input allow-clear v-model:value="form.storeName" />
+          </a-form-item>
+
+          <a-form-item label="门店管理者" name="storeManager">
+            <a-input allow-clear v-model:value="form.storeManager" />
+          </a-form-item>
+
+          <a-form-item label="联系电话" name="telephone">
+            <a-input allow-clear v-model:value="form.telephone" />
+          </a-form-item>
+
+          <a-form-item label="账号" name="storeNo">
+            <a-input allow-clear v-model:value="form.storeName" />
+          </a-form-item>
+          <a-form-item label="密码" name="storeNo">
+            <a-input-password allow-clear />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -27,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';

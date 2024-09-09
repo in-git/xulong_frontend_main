@@ -5,7 +5,11 @@ export interface ColumnProps extends TableColumnType {
   show?: boolean;
 }
 
-export const notify = <T = any>(data: IResponse<T>) => {
+export const notify = <T = any>(data?: IResponse<T>) => {
+  if (!data) {
+    message.warn('请求发生问题');
+    return;
+  }
   if (data.code === 200) {
     return message.success(data.msg);
   } else {
