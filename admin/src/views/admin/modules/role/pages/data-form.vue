@@ -12,16 +12,24 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item field="roleKey" label="角色名称">
+          <a-form-item field="roleName" label="角色名称">
             <a-input v-model:value="form.roleName"></a-input>
           </a-form-item>
-          <a-form-item field="remark" label="备注">
-            <a-input v-model:value="form.remark"></a-input>
-          </a-form-item>
+
           <a-form-item label="菜单分配">
+            <a-checkbox v-model:checked="form.menuCheckStrictly" class="mb-4">父子联动</a-checkbox>
             <a-card>
-              <a-tree></a-tree>
+              <a-tree
+                checkable
+                :field-names="{ key: 'id', title: 'label' }"
+                :treeData="treeData"
+                :check-strictly="form.menuCheckStrictly"
+                v-model:checked-keys="roleSelectedKeys"
+              ></a-tree>
             </a-card>
+          </a-form-item>
+          <a-form-item field="remark" label="备注">
+            <a-textarea v-model:value="form.remark"></a-textarea>
           </a-form-item>
           <div class="flex gap-4">
             <a-button type="primary" htmlType="submit">保存</a-button>
@@ -34,26 +42,50 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
-import { allowEditMenu, table } from '../data/data';
+import { allowEditMenu, roleSelectedKeys, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { getUserProfile } from '@/api/modules/user/user';
+import { addRole } from '@/api/modules/auth/roles';
+import { updateRole } from '@/api/modules/auth/roles';
+import { notify } from '@/utils/common/common';
+import { nanoid } from 'nanoid';
 
+const treeData = ref();
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
-  if (form.value.id) {
-    /* 添加 */
+const submit = async () => {
+  form.value.menuIds = roleSelectedKeys.value;
+  console.log(form.value);
+  let result: IResponse | undefined = undefined;
+  if (!form.value.roleId) {
+    form.value.roleKey = nanoid();
+
+    const { data } = await addRole(form.value);
+    result = data;
   } else {
-    /* 修改 */
+    const { data } = await updateRole(form.value);
+    result = data;
   }
+
+  notify(result);
   reset();
-  list();
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();
 };
+
+onMounted(async () => {
+  if (!treeData.value) {
+    const { data } = await getUserProfile();
+    treeData.value = data.data.menus;
+  }
+});
 </script>
 
 <style lang="scss" scoped></style>

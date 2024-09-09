@@ -24,6 +24,7 @@
 import { onMounted } from 'vue';
 import '../init';
 import { getLocalConfig, configList } from '../init';
+
 const langOptions = [
   {
     label: '泰国',

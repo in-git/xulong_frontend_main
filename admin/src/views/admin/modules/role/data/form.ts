@@ -18,7 +18,9 @@ const formObj: SystemRole = {
   admin: false,
   roleId: '',
 };
-export const form = ref();
+export const form = ref<SystemRole>({
+  ...formObj,
+});
 
 export const formRef = ref();
 
@@ -27,4 +29,6 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<string, Rule[]> = {
+  roleName: [{ required: true }],
+};

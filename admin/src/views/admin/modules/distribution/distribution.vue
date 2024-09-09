@@ -1,12 +1,12 @@
 <template>
   <a-card class="distribution relative" :body-style="{ height: '100%', padding: '0' }">
     <div class="flex h-[100%]">
-      <div class="flex gap-4 flex-1">
-        <DistributionTemplate></DistributionTemplate>
+      <DistributionTemplate></DistributionTemplate>
+      <DistributionCanvas />
+      <div>
         <DistributionProduction />
         <DistributionTag />
       </div>
-      <DistributionCanvas />
     </div>
   </a-card>
 </template>

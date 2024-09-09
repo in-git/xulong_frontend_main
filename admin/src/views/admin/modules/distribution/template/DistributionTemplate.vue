@@ -91,6 +91,7 @@ onMounted(() => {
   overflow: hidden;
 }
 .template {
+  max-width: 500px;
   li {
     border: 1px solid transparent;
     border-radius: var(--radius);

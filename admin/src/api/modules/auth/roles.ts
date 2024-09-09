@@ -36,7 +36,7 @@ export const addRole = (data: SystemRole) => {
 };
 
 // 删除角色
-export const delRole = (roleId: string[]) => {
+export const delRole = (roleId: (string | number)[]) => {
   return axios.delete<IResponse>(`${prefix}/${roleId}`);
 };
 
@@ -47,5 +47,11 @@ export const updateRole = (data: SystemRole) => {
 
 // 查询角色详细
 export const getRole = (roleId: string) => {
-  return axios.get<IResponse>(`${prefix}/${roleId}`);
+  return axios.get<IResponse<SystemRole>>(`${prefix}/${roleId}`);
 };
+interface RoleMenuTreeselect {
+  checkedKeys: any[];
+}
+export function roleMenuTreeselect(roleId: string) {
+  return axios.get<IResponse<RoleMenuTreeselect>>(`/system/menu/roleMenuTreeselect/${roleId}`);
+}

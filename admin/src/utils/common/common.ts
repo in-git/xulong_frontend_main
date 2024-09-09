@@ -17,9 +17,6 @@ export const formatColumns = (columns: ColumnProps[]) => {
     e.ellipsis = true;
     e.key = `${e.dataIndex}`;
     e.align = 'center';
-    if (typeof e.show === 'undefined') {
-      e.show = true;
-    }
     if (e.show) {
       return e;
     }

@@ -1,5 +1,5 @@
-import { allowEditMenu, query, table } from '../data/data';
-import { getRole, listRole } from '@/api/modules/auth/roles';
+import { allowEditMenu, query, roleSelectedKeys, table } from '../data/data';
+import { delRole, getRole, listRole, roleMenuTreeselect } from '@/api/modules/auth/roles';
 import { form, resetForm } from './form';
 
 export const create = () => {
@@ -16,15 +16,18 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
-  const { data } = await getRole(`${targetId}`);
-  form.value = data.data;
-
+  const { data: formResult } = await getRole(`${targetId}`);
+  const { data } = await roleMenuTreeselect(`${targetId}`);
+  form.value = formResult.data;
+  console.log(data);
+  roleSelectedKeys.value = data.data.checkedKeys;
   allowEditMenu.value = true;
   table.value.loading = false;
 };
 
 export const remove = async (id?: string) => {
   const ids = id ? [id] : table.value.keys;
+  delRole(ids);
   allowEditMenu.value = true;
   await list();
   table.value.loading = false;

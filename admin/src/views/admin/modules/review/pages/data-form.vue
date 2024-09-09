@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
@@ -36,7 +37,8 @@ const back = () => {
   reset();
 };
 const submit = () => {
-  if (form.value.id) {
+  let result: IResponse | undefined = undefined;
+  if (!form.value.resId) {
     /* 添加 */
   } else {
     /* 修改 */

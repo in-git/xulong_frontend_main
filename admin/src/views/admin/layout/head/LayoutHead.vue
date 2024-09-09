@@ -4,9 +4,6 @@
       <div class="h-[100%] head px-4 py-2">
         <div class="flex gap-2 items-center justify-between w-[100%] text-[12px]">
           <div class="flex items-center user-info" v-if="info">
-            <div class="system__icon">
-              <ExpandOutlined />
-            </div>
             <a-divider type="vertical"></a-divider>
             账号信息：
             <span class="text-gray-400">用户：</span>

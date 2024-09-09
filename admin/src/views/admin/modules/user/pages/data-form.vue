@@ -50,7 +50,8 @@ const back = () => {
   reset();
 };
 const submit = () => {
-  if (form.value.id) {
+  let result:IResponse|undefined = undefined
+  if (!form.value.id) {
     /* 添加 */
   } else {
     /* 修改 */

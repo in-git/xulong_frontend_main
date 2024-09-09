@@ -1,5 +1,5 @@
 <template>
-  <a-card class="canvas" :body-style="{ height: '100%', padding: '0' }">
+  <a-card class="canvas flex-1" :body-style="{ height: '100%', padding: '0' }">
     <div class="h-[100%] flex flex-col w-[100%] px-4">
       <div class="flex justify-between head p-4 items-center">
         <div>预览图</div>
