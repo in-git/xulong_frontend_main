@@ -3,7 +3,7 @@
     <a-layout-sider theme="light">
       <LayoutSidebar :image="logoSrc" />
     </a-layout-sider>
-    <a-layout>
+    <a-layout class="flex flex-col gap-4">
       <LayoutHead></LayoutHead>
       <a-layout>
         <a-layout-content>

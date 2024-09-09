@@ -1,6 +1,7 @@
-import { listCarousel } from '@/api/modules/data/carousel';
+import { notify } from '@/utils/common/common';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
+import { deleteCategory, listCategory } from '@/api/modules/data/classify';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -8,7 +9,7 @@ export const create = () => {
 };
 export const list = async () => {
   table.value.loading = true;
-  const { data } = await listCarousel(query.value);
+  const { data } = await listCategory(query.value);
   table.value.data = data.rows;
   table.value.loading = false;
   query.value.total = data.total;
@@ -22,9 +23,9 @@ export const edit = async (id?: string) => {
 
 export const remove = async (id?: string) => {
   const ids = id ? [id] : table.value.keys;
-  allowEditMenu.value = true;
+  const { data } = await deleteCategory(ids);
+  notify(data);
   await list();
-  table.value.loading = false;
 };
 
 export const detail = () => {

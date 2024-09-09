@@ -24,9 +24,7 @@ export const edit = async (id?: string) => {
 
 export const remove = async (id?: string) => {
   const ids = id ? [id] : table.value.keys;
-  allowEditMenu.value = true;
   await list();
-  table.value.loading = false;
 };
 
 export const detail = () => {

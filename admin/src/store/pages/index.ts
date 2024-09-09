@@ -5,12 +5,14 @@ import { defineStore } from 'pinia';
 type PageStore = {
   tabs: UserRouter[];
   theme: 'dark' | 'light';
+  showTabs: boolean;
 };
 
 const usePageStore = defineStore(LOCALSTORAGE_ENUM.PAGE, {
   state: (): PageStore => ({
     tabs: [],
     theme: 'light',
+    showTabs: true,
   }),
   persist: true,
 });

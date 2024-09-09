@@ -5,7 +5,6 @@
       @change="pageChange"
       table-layout="fixed"
       class="mt-4"
-      sticky
       :row-selection="{
         selectedRowKeys: table.keys,
         onChange: (k: any[]) => (table.keys = k),

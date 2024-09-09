@@ -1,5 +1,5 @@
 <template>
-  <a-radio-group v-bind="$attrs" v-on="$emit" v-model:value="scope" :options="scopeOptions" />
+  <a-radio-group v-bind="$attrs" v-model:value="scope" :options="scopeOptions" />
 </template>
 
 <script setup lang="ts">

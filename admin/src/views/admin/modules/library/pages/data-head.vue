@@ -13,6 +13,9 @@
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search" />
         </a-form-item>
+        <a-form-item label="选择类型">
+          <a-radio-group v-model="query.type" allow-clear :options="typeOptions" @change="list" />
+        </a-form-item>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
@@ -46,6 +49,7 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import { typeOptions } from '../data/options';
 </script>
 
 <style lang="scss" scoped></style>

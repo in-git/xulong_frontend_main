@@ -1,23 +1,31 @@
 <template>
-  <a-card
-    :bordered="false"
-    class="template"
-    :body-style="{ padding: '0 1rem', height: '100%', overflowY: 'auto' }"
-    :loading="table.loading"
-  >
-    <DistributionHead
-      title="选择模版"
-      v-model:query="query"
-      @on-change="onChange"
-      class="border-b sticky top-0 z-10"
-    >
-      <div class="system__icon" v-if="column === 1" @click="column = 2">
-        <TableOutlined />
+  <div class="template">
+    <a-card :bordered="false" class="sticky top-0 z-10" :body-style="{ padding: '1rem' }">
+      <div class="font-bold text-[1.5rem] flex justify-between items-center">
+        <div>选择模版</div>
+        <div>
+          <div class="system__icon" v-if="column === 1" @click="column = 2">
+            <TableOutlined />
+          </div>
+          <div class="system__icon" v-else @click="column = 1">
+            <UnorderedListOutlined />
+          </div>
+        </div>
       </div>
-      <div class="system__icon" v-else @click="column = 1">
-        <UnorderedListOutlined />
+      <div class="mt-4">
+        <a-input-search></a-input-search>
       </div>
-    </DistributionHead>
+      <div class="mt-4">
+        <a-pagination
+          v-model:current="query.pageNum"
+          :page-size="query.pageSize"
+          :total="query.total"
+          size="small"
+          @change="onChange"
+        ></a-pagination>
+      </div>
+    </a-card>
+
     <ul class="grid gap-4 pt-4" :class="[`grid-cols-${column}`]">
       <li
         v-for="item in table.data"
@@ -42,17 +50,15 @@
         </a-card>
       </li>
     </ul>
-  </a-card>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { listTemplate, type ITemplate } from '@/api/modules/esl/template';
 import { useQuery, useTable } from '@/hooks/table';
 import { distributionConfig } from '../data/data';
-import { TableOutlined } from '@ant-design/icons-vue';
-import DistributionHead from '../components/DistributionHead.vue';
 
-const column = ref(1);
+const column = ref(2);
 const table = useTable<ITemplate>();
 
 const query = useQuery<ITemplate>({
@@ -91,13 +97,15 @@ onMounted(() => {
   overflow: hidden;
 }
 .template {
-  max-width: 500px;
+  width: 360px;
+  height: 100%;
+  overflow-y: auto;
   li {
     border: 1px solid transparent;
     border-radius: var(--radius);
     overflow: hidden;
   }
-  min-width: 300px;
+
   :deep(.ant-card-body) {
     border-top: 1px solid var(--border-color);
   }

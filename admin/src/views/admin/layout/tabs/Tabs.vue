@@ -1,12 +1,23 @@
 <template>
-  <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" class="my-4">
-    <a-breadcrumb class="mt-4">
-      <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
-        {{ item.meta?.title }}
-      </a-breadcrumb-item>
-    </a-breadcrumb>
+  <a-card :body-style="{ padding: '1rem', overflow: 'hidden' }" :bordered="false">
+    <div class="flex justify-between items-center mt-4 flex-1">
+      <a-breadcrumb>
+        <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
+          {{ item.meta?.title }}
+        </a-breadcrumb-item>
+      </a-breadcrumb>
+      <div>
+        <div class="system__icon" @click="displayTabs(false)" v-if="pageStore.$state.showTabs">
+          <EyeOutlined />
+        </div>
+        <div class="system__icon" @click="displayTabs(true)" v-else>
+          <EyeInvisibleFilled />
+        </div>
+      </div>
+    </div>
     <a-divider class="my-4"></a-divider>
     <a-tabs
+      v-if="pageStore.$state.showTabs"
       animated
       @tab-click="onSelect"
       v-model:active-key="currentRouter"
@@ -19,6 +30,7 @@
         <slot></slot>
       </a-tab-pane>
     </a-tabs>
+    <slot v-else></slot>
   </a-card>
 </template>
 
@@ -28,6 +40,7 @@ import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/ut
 import { gotoRouter } from '@/router/utils';
 import usePageStore from '@/store/pages';
 import { currentRouter, parentRouters, listenedRouters } from '../data/router';
+import { EyeInvisibleFilled, type EyeOutlined } from '@ant-design/icons-vue';
 
 const pageStore = usePageStore();
 
@@ -48,7 +61,9 @@ const onEdit = (path: any) => {
     gotoRouter(currentRouter.value);
   }
 };
-
+const displayTabs = (boolean: boolean) => {
+  pageStore.$state.showTabs = boolean;
+};
 const onSelect = (path: any) => {
   gotoRouter(path);
 };

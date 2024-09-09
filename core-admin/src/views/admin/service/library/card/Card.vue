@@ -20,7 +20,7 @@
             <div v-if="item.status === '0'" class="media">
               <a-image v-if="item.type === '0'" height="120" fit="contain" :src="item.uri" />
               <video
-                v-else-if="1"
+                v-else-if="item.type === '1'"
                 :key="item.uri"
                 controls
                 :src="item.uri"

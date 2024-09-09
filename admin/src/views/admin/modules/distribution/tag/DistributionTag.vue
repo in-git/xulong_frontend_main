@@ -1,7 +1,25 @@
 <template>
   <div class="tag px-4 flex-1">
-    <DistributionHead title="标签" v-model:query="query" @on-change="onChange"></DistributionHead>
-    <a-list size="small" :data-source="table.data" :loading="table.loading" :load-more="true">
+    <a-input-search placeholder="请输入关键字" class="mt-4" allow-clear></a-input-search>
+    <div class="my-4">
+      <a-pagination
+        v-model:current="query.pageNum"
+        :page-size="query.pageSize"
+        :total="query.total"
+        size="small"
+        @change="onChange"
+        responsive
+        showLessItems
+        showQuickJumper
+      ></a-pagination>
+    </div>
+    <a-list
+      size="small"
+      :data-source="table.data"
+      :loading="table.loading"
+      :load-more="true"
+      :pagination="false"
+    >
       <template #renderItem="{ item }">
         <a-list-item class="p-0">
           <a-list-item-meta :title="item.tagCode">
@@ -17,7 +35,6 @@
 
 <script setup lang="ts">
 import { useQuery, useTable } from '@/hooks/table';
-import DistributionHead from '../components/DistributionHead.vue';
 import { listPriceTag, type ITag } from '@/api/modules/esl/priceTag';
 
 const query = useQuery();
@@ -30,7 +47,11 @@ const getTags = async () => {
   table.value.loading = false;
 };
 
-const onChange = () => {};
+const onChange = (page: number, pageSize: number) => {
+  query.value.pageSize = pageSize;
+  query.value.pageNum = page;
+  getTags();
+};
 
 onMounted(() => {
   getTags();
@@ -39,7 +60,6 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .tag {
-  min-width: 240px;
-  border-top: 1px solid var(--border-color);
+  width: 360px;
 }
 </style>

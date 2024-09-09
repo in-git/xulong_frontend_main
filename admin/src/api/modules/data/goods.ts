@@ -71,8 +71,8 @@ export const exportGoods = (query?: IQuery) => axios.get(`${prefix}/export`, { p
 
 export const delGoods = (goodsId: Array<string>) => axios.delete(`${prefix}/${goodsId.join(',')}`);
 
-export const getGoods = (goodsId: string): Promise<IResponse<Goods>> =>
-  axios.get(`${prefix}/${goodsId}`);
+export const getGoods = (goodsId: string | number) =>
+  axios.get<IResponse<Goods>>(`${prefix}/${goodsId}`);
 
 export const updateGoods = (data: Goods) => axios.put<IResponse>(prefix, data);
 

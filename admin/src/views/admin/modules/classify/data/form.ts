@@ -1,6 +1,10 @@
+import type { GoodsCategory } from '@/api/modules/data/classify';
 import type { Rule } from 'ant-design-vue/es/form';
 
-const formObj: any = {};
+const formObj: GoodsCategory = {
+  categoryName: '',
+  categoryId: '',
+};
 export const form = ref({
   ...formObj,
 });

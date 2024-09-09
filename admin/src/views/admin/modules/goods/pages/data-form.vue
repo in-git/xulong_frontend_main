@@ -2,25 +2,52 @@
   <div>
     <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]">
-      <a-form
-        layout="vertical"
-        @finish="submit"
-        :rules="formRules"
-        :model="form"
-        ref="formRef"
-        :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }"
-      >
-        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
-          </a-form-item>
+      <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef">
+        <a-row>
+          <a-col :span="12">
+            <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
+              <a-form-item label="商品名称" name="goodsName">
+                <a-input allow-clear v-model:value="form.goodsName" />
+              </a-form-item>
+              <a-form-item label="条形码" name="barCode">
+                <a-input allow-clear v-model:value="form.barCode" />
+              </a-form-item>
 
-          <div class="flex gap-4">
-            <a-button type="primary" htmlType="submit">保存</a-button>
-            <a-button @click="reset">重置</a-button>
-          </div>
-        </a-card>
+              <a-form-item label="会员价" name="memberPrice">
+                <a-input-number class="w-[100%]" allow-clear v-model:value="form.memberPrice" />
+              </a-form-item>
+
+              <a-form-item label="零售价" name="memberPrice">
+                <a-input-number class="w-[100%]" allow-clear v-model:value="form.retailPrice" />
+              </a-form-item>
+
+              <a-form-item label="促销价" name="memberPrice">
+                <a-input-number class="w-[100%]" allow-clear v-model:value="form.salePrice" />
+              </a-form-item>
+
+              <div class="flex gap-4">
+                <a-button type="primary" htmlType="submit">保存</a-button>
+                <a-button @click="reset">重置</a-button>
+              </div>
+            </a-card>
+          </a-col>
+          <a-col :span="12">
+            <a-tabs>
+              <a-tab-pane key="1" tab="其他字段">
+                <a-card>
+                  <a-form-item v-for="item in fields" :label="item.label">
+                    <a-input v-model:value="(form as any)[item.key]"></a-input>
+                  </a-form-item>
+                </a-card>
+              </a-tab-pane>
+              <a-tab-pane key="2" tab="附加字段">
+                <a-form-item v-for="(item, key) in form.expands" :key="key" :label="item.fieldName">
+                  <a-input v-model="item.value" allow-clear :max-length="250" show-word-limit />
+                </a-form-item>
+              </a-tab-pane>
+            </a-tabs>
+          </a-col>
+        </a-row>
       </a-form>
     </a-spin>
   </div>
@@ -30,6 +57,7 @@
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
+import { fields } from '../data/options';
 import { formRef, form, formRules } from '../data/form';
 
 const back = () => {
@@ -38,7 +66,7 @@ const back = () => {
 };
 const submit = () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.goodsId) {
     /* 添加 */
   } else {
     /* 修改 */
@@ -51,4 +79,12 @@ const reset = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-card) {
+  box-shadow: none;
+}
+:deep(.ant-tabs-content-holder) {
+  height: 650px;
+  overflow-y: auto;
+}
+</style>

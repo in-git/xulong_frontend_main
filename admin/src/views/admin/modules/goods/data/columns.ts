@@ -27,7 +27,7 @@ const columns: ColumnProps[] = [
   { title: '部门', dataIndex: 'department' },
   {
     title: '操作',
-    dataIndex: 'optional',
+    dataIndex: 'operation',
     fixed: 'right',
     width: 150,
   },

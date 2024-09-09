@@ -12,8 +12,8 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="分类名称" name="categoryName">
+            <a-input allow-clear v-model:value="form.categoryName" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -31,24 +31,35 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { addCategory } from '@/api/modules/data/classify';
+import { notify } from '@/utils/common/common';
+import { updateCategory } from '@/api/modules/data/classify';
+import type { GoodsCategory } from '@/api/modules/data/classify';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
-  let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
-    /* 添加 */
+const submit = async () => {
+  let result: IResponse<GoodsCategory>;
+  if (!form.value.categoryId) {
+    const { data } = await addCategory(form.value);
+    result = data;
   } else {
-    /* 修改 */
+    const { data } = await updateCategory(form.value);
+    result = data;
   }
-  reset();
-  list();
+  notify(result);
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-card) {
+  box-shadow: none;
+}
+</style>
