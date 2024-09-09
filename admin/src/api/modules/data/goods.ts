@@ -95,7 +95,7 @@ export const setGoodsIsPrivateBatch = (isPrivate: 1 | 0, goodsIds: Array<string>
 
 export const goodsAutoMatch = () => axios.get(`${prefix}/autoMatch`);
 
-export const removeUrl = (id: string) => axios.get(`${prefix}/removeUrl/${id}`);
+export const removeUrl = (id: string | number) => axios.get(`${prefix}/removeUrl/${id}`);
 
 export const goodsRecordList = (query: IQuery) =>
   axios.get(`/goods/record/list`, { params: query });

@@ -19,6 +19,7 @@
     "@vueuse/core": "^10.11.0",
     "@vueuse/integrations": "^10.11.0",
     "@vueuse/motion": "^2.2.3",
+    "ali-oss": "^6.21.0",
     "animate.css": "^4.1.1",
     "ant-design-vue": "^4.2.3",
     "axios": "^1.7.2",
@@ -48,6 +49,7 @@
   },
   "devDependencies": {
     "@ant-design/icons-vue": "^7.0.1",
+    "@types/ali-oss": "^6.16.11",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^20.14.9",
     "@types/nprogress": "^0.2.3",

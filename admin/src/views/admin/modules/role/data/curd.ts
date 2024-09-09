@@ -19,7 +19,6 @@ export const edit = async (id?: string) => {
   const { data: formResult } = await getRole(`${targetId}`);
   const { data } = await roleMenuTreeselect(`${targetId}`);
   form.value = formResult.data;
-  console.log(data);
   roleSelectedKeys.value = data.data.checkedKeys;
   allowEditMenu.value = true;
   table.value.loading = false;

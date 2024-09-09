@@ -8,13 +8,26 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
+              <a-input
+                v-model:value="query.name"
+                placeholder="请输入"
+                allow-clear
+                @keydown.enter="list"
+              ></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search" />
+        </a-form-item>
+        <a-form-item label="尺寸大小">
+          <a-radio-group
+            class="w-fit"
+            :options="listLibrarySizeOptions"
+            v-model:value="query.sizeId"
+            @change="search"
+          />
         </a-form-item>
         <a-form-item label="选择类型">
           <a-radio-group
@@ -59,7 +72,7 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
-import { typeOptions } from '../data/options';
+import { listLibrarySizeOptions, typeOptions } from '../data/options';
 
 const displayFilter = ref(true);
 </script>

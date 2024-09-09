@@ -74,6 +74,7 @@ export const getProfile = async () => {
     const { data } = await getUserProfile();
     const store = useUserStore();
     store.$state.userInfo = data.data.user;
+    store.$state.paths = data.data.paths;
     localStorage.setItem(LOCALSTORAGE_ENUM.LANG, data.data.user.lang);
   }
 };

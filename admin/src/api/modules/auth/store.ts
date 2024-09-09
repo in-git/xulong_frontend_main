@@ -1,7 +1,6 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import type { SYS_THEME } from '@/enum/system';
 import axios from 'axios';
-import type { IResolution } from '../data/resolution';
 
 export interface IStore {
   id: string;

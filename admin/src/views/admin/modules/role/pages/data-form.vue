@@ -59,7 +59,6 @@ const back = () => {
 };
 const submit = async () => {
   form.value.menuIds = roleSelectedKeys.value;
-  console.log(form.value);
   let result: IResponse | undefined = undefined;
   if (!form.value.roleId) {
     form.value.roleKey = nanoid();

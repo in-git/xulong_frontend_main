@@ -8,6 +8,8 @@ const useUserStore = defineStore(LOCALSTORAGE_ENUM.USER, {
     token: '',
     userInfo: undefined,
     lang: 'en',
+    paths: {},
+    oss: true,
   }),
   persist: true,
 });

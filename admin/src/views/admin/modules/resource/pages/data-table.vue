@@ -24,10 +24,11 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
-          <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
-            <EditOutlined />
-          </a-button>
+          <XConfirm @confirm="remove(record[column.key])">
+            <a-button danger type="text">
+              <DeleteOutlined />
+            </a-button>
+          </XConfirm>
         </template>
       </template>
     </a-table>

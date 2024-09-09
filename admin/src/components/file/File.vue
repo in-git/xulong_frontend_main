@@ -1,5 +1,5 @@
 <template>
-  <div class="p-2 text-center border m-2 flex flex-col">
+  <div class="p-2 text-center border m-2 flex flex-col" @dblclick="selectItem">
     <div class="flex-1">
       <XImage v-if="item.type === '0'" :height="120" :src="item.uri"></XImage>
       <video
@@ -19,9 +19,14 @@
 <script setup lang="ts">
 import type { Library } from '@/api/modules/data/library';
 
-defineProps<{
+const props = defineProps<{
   item: Library;
 }>();
+
+const emit = defineEmits(['onSelect']);
+const selectItem = () => {
+  emit('onSelect', props.item);
+};
 </script>
 
 <style lang="scss" scoped>

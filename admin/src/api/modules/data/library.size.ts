@@ -28,6 +28,6 @@ export const updateLibrarySize = (data: LibrarySize) => {
   return axios.put(`${prefix}`, data);
 };
 
-export const getLibrarySize = (id: strin | number) => {
+export const getLibrarySize = (id: string | number) => {
   return axios.get(`${prefix}/${id}`);
 };

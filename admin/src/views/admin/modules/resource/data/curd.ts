@@ -1,5 +1,7 @@
+import { listGoods, removeUrl } from '@/api/modules/data/goods';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
+import { notify } from '@/utils/common/common';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -7,9 +9,10 @@ export const create = () => {
 };
 export const list = async () => {
   table.value.loading = true;
-
+  const { data } = await listGoods(query.value);
+  table.value.data = data.rows;
   table.value.loading = false;
-  query.value.total;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {
@@ -19,7 +22,9 @@ export const edit = async (id?: string) => {
 };
 
 export const remove = async (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
+  const targetId = id ? id : table.value.keys[0];
+  const { data } = await removeUrl(targetId);
+  notify(data);
   await list();
 };
 

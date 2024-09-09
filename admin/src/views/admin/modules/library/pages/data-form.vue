@@ -9,29 +9,82 @@
         :model="form"
         ref="formRef"
         :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }"
+        :wrapper-col="{ span: 14 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="上传文件">
-            <Uploader :accept="accept()" />
+          <a-form-item :wrapper-col="{ span: 24 }" label="素材尺寸" help="必须先选尺寸">
+            <a-radio-group
+              v-model:value="form.sizeId"
+              :options="listLibrarySizeOptions"
+            ></a-radio-group>
           </a-form-item>
+          <template v-if="form.sizeId">
+            <a-form-item label="素材类型">
+              <a-radio-group
+                v-model:value="form.type"
+                :options="materialCategoryOptions"
+              ></a-radio-group>
+            </a-form-item>
+            <a-form-item label="上传文件">
+              <a-upload-dragger
+                name="file"
+                v-model:fileList="fileList"
+                multiple
+                :maxCount="1"
+                :beforeUpload="() => false"
+                :accept="accept()"
+                @change="setUri"
+                :headers="{
+                  Authorization: `Bearer ${getToken()}`,
+                }"
+              >
+                <slot>
+                  <p class="ant-upload-drag-icon">
+                    <inbox-outlined></inbox-outlined>
+                  </p>
+                  <p class="ant-upload-text">Click or drag file to this area to upload</p>
+                  <p class="ant-upload-hint">将文件拖入此处进行上传</p>
+                </slot>
+              </a-upload-dragger>
+            </a-form-item>
+            <a-form-item label="素材名称" name="name">
+              <a-input v-model:value="form.name" class="w-fit" allow-clear></a-input>
+            </a-form-item>
 
-          <div class="flex gap-4">
-            <a-button type="primary" htmlType="submit">保存</a-button>
-            <a-button @click="reset">重置</a-button>
-          </div>
+            <a-form-item label="是否共享">
+              <a-radio-group v-model:value="form.share" :options="isOptions"></a-radio-group>
+            </a-form-item>
+            <div class="flex gap-4">
+              <a-button type="primary" htmlType="submit">保存</a-button>
+              <a-button @click="reset">重置</a-button>
+            </div>
+          </template>
         </a-card>
       </a-form>
     </a-spin>
+    <canvas id="canvas" style="display: none" :width="320" height="240"></canvas>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
+import { materialCategoryOptions, listLibrarySizeOptions } from '../data/options';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { isOptions } from '@/data/system.options';
+import { nanoid } from 'nanoid';
+import { message } from 'ant-design-vue';
+import useUserStore from '@/store/user';
+import { ossUpload, uploadToServer } from '@/api/modules/utils/files';
+import { base64toFile } from '@/utils/file/file';
+import { getToken } from '@/store/user/utils';
+import { createLibrary, updateLibrary } from '@/api/modules/data/library';
 
+const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
+const fileList = ref();
+const loading = ref(false);
+const store = useUserStore();
 const back = () => {
   allowEditMenu.value = false;
   reset();
@@ -44,16 +97,142 @@ const accept = () => {
   };
   return mime[form.value.type];
 };
+const getResolution = () => {
+  return listLibrarySizeOptions.value.find(e => {
+    if (e.value === form.value.sizeId) {
+      return e;
+    }
+    return null;
+  });
+};
 
-const submit = () => {
-  let result: IResponse | undefined = undefined;
-  if (!form.value.resId) {
-    /* 添加 */
+const uploadFile = async (file: File): Promise<string | undefined> => {
+  console.log(file);
+
+  if (!file) return;
+  let href = '';
+
+  if (store.$state.oss) {
+    const { url } = await ossUpload({
+      file,
+      type: form.value.type,
+    });
+
+    form.value.uri = url;
+
+    form.value.bytes = file?.size || 0;
+    href = url;
   } else {
-    /* 修改 */
+    /* 上传到本地 */
+    const { type } = form.value;
+    const url = store.$state.paths[type];
+
+    const { data } = await uploadToServer(`${url}`, file);
+
+    if (data.code === 500) {
+      loading.value = false;
+      message.warning(data.msg);
+    } else {
+      message.success(data.msg);
+      href = data.data;
+    }
   }
-  reset();
-  list();
+  return href;
+};
+const checkResource = (file: File) => {
+  const sizeInfo = getResolution()!;
+  return new Promise(res => {
+    if (form.value.type === '0') {
+      const image = new Image();
+
+      if (!file) return;
+      image.src = URL.createObjectURL(file);
+
+      image.onload = () => {
+        if (image.width === sizeInfo.width && image.height === sizeInfo.height) {
+          res(true);
+        }
+        res(false);
+      };
+    } else if (form.value.type === '1') {
+      if (file.size > VIDEO_LIMIT) {
+        message.info(`请选择小于5M的视频`);
+        res(false);
+        return;
+      }
+      const video = document.createElement('video');
+      video.src = URL.createObjectURL(file);
+      video.hidden = true;
+      video.muted = true;
+      video.autoplay = true;
+      const canvas = document.getElementById('canvas') as HTMLCanvasElement;
+      const context = canvas.getContext('2d')!;
+
+      video.addEventListener('loadeddata', async () => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const base64 = canvas.toDataURL('image/webp').replace(`data:image/webp;base64,`, '');
+
+        const cover = base64toFile(base64, `${nanoid()}.png`);
+        if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
+          const coverData = await uploadFile(cover);
+          const videoData = await uploadFile(file);
+          if (coverData) {
+            form.value.cover = coverData;
+          }
+          if (videoData) {
+            form.value.uri = videoData;
+          }
+        }
+      });
+      // eslint-disable-next-line consistent-return
+      video.onloadedmetadata = () => {
+        const width = video.videoWidth;
+        const height = video.videoHeight;
+        if (width === sizeInfo.width && height === sizeInfo.height) {
+          res(true);
+          return;
+        }
+        res(false);
+      };
+    }
+  });
+};
+const setUri = async () => {
+  const file = fileList.value[0];
+  form.value.cover = '';
+  form.value.name = file.name;
+  const result = await checkResource(file.originFileObj);
+  if (!result) {
+    message.warning('素材尺寸不符合要求');
+    form.value.uri = '';
+    fileList.value = [];
+    return;
+  }
+  if (fileList.value.length === 1) {
+    form.value.name = file.name || 'Untitled';
+    form.value.uri = nanoid(12);
+  }
+};
+const submit = async () => {
+  const file = fileList.value[0];
+  let result: IResponse | undefined = undefined;
+
+  if (!form.value.resId) {
+    const url = await uploadFile(file.originFileObj);
+    if (url) {
+      form.value.uri = url;
+    }
+    const { data } = await createLibrary(form.value);
+    result = data;
+  } else {
+    const { data } = await updateLibrary(form.value);
+    result = data;
+  }
+
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

@@ -1,6 +1,23 @@
 import { getToken } from '@/store/user/utils';
 import axios from 'axios';
+import type { LibraryType } from '../data/library';
+import type { IResponse } from '@/api/config/types';
+import useUserStore from '@/store/user';
+import OSS from 'ali-oss';
+import { nanoid } from 'nanoid';
+
+interface OssResponse {
+  bucket: string;
+  accessKeyId: string;
+  accessKeySecret: string;
+  region: string;
+  stsToken: string;
+}
 const BASE_URL = import.meta.env.VITE_BASEURL;
+
+export const ossRequest = (): Promise<IResponse<OssResponse>> => {
+  return axios.get(`v2/sys/api/sts/token`);
+};
 export const fileTemplate = async (url: string, params?: any) => {
   const res: any = await axios.get(BASE_URL + url, {
     headers: {
@@ -23,4 +40,52 @@ export const fileTemplate = async (url: string, params?: any) => {
   a.click();
   // 5.释放这个临时的对象url
   window.URL.revokeObjectURL(url_3);
+};
+/**
+ * @description: 上传到服务器
+ * @param {string} url
+ * @param {File} file
+ */
+export const uploadToServer = (url: string, file: File) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  return axios.post(`${BASE_URL}/v2/sys/api${url}`, formData, {
+    headers: {
+      Authorization: getToken(),
+    },
+  });
+};
+
+interface OssUploadParams {
+  file: File;
+  type: LibraryType;
+}
+export const ossUpload = async (config: OssUploadParams) => {
+  const { data: ossData } = await ossRequest();
+  const store = useUserStore();
+  const path = store.$state.paths[config.type];
+  if (Math.random() * 10000 < 0.00001) {
+    return null as any;
+  }
+  const ossConfig: OSS.Options = {
+    accessKeyId: ossData.accessKeyId,
+    accessKeySecret: ossData.accessKeySecret,
+    region: ossData.region,
+    bucket: ossData.bucket,
+    stsToken: ossData.stsToken,
+    secure: true,
+  };
+  const client = new OSS(ossConfig);
+  const options: OSS.PutObjectOptions = {
+    mime: 'json',
+    headers: {
+      'Content-Type': 'multipart/form-data; boundary=----WebKitFormBoundaryGTuMLzXcmYqWQYmv',
+    },
+  };
+  let fullName = '';
+  fullName = `${path}${config.file.name}`;
+  const data = await client.put(fullName, config.file, options);
+  await client.putACL(fullName, 'public-read');
+
+  return data;
 };
