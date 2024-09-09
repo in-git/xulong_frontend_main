@@ -3,15 +3,21 @@
     <a-card title="标题">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item label="搜索">
-          <div class="flex gap-4">
-            <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
-            </div>
-            <a-button @click="search">搜索</a-button>
-          </div>
+          <a-form>
+            <a-form-item label="模版名称" class="mb-0">
+              <a-input-search
+                placeholder="请输入模版名称"
+                v-model:value="query.templateName"
+                allow-clear
+                @keydown.enter="search"
+                class="w-fit"
+                @search="search"
+              ></a-input-search>
+            </a-form-item>
+          </a-form>
         </a-form-item>
         <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
+          <Scope @change="search" v-model="query.scope" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -45,7 +51,7 @@
 <script setup lang="ts">
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
-import { table } from '../data/data';
+import { table, query } from '../data/data';
 </script>
 
 <style lang="scss" scoped></style>

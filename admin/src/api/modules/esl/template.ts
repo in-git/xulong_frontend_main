@@ -11,7 +11,7 @@ export interface ITemplate {
   scale: number;
   deptId: string;
   share: '0' | '1';
-  resolution: {
+  resolution?: {
     resolutionId: string;
     width: number;
     height: number;

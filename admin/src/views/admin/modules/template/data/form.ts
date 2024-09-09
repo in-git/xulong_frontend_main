@@ -1,6 +1,29 @@
+import type { ITemplate } from '@/api/modules/esl/template';
 import type { Rule } from 'ant-design-vue/es/form';
 
-const formObj: any = {};
+const formObj: ITemplate = {
+  templateName: '',
+  templateColor: '',
+  templateData: undefined,
+  imgSrc: '',
+  scale: 0,
+  deptId: '',
+  share: '0',
+  resolution: {
+    resolutionId: '',
+    width: 0,
+    height: 0,
+    description: '',
+    dpi: 0,
+    scale: 0,
+    toRotate: 0,
+  },
+  resolutionDesc: '',
+  resolutionWidth: 0,
+  resolutionHeight: 0,
+  templateList: [],
+  major: undefined,
+};
 export const form = ref({
   ...formObj,
 });

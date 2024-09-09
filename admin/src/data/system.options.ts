@@ -1,4 +1,4 @@
-import { IS_ENUM, STATUS_ENUM } from '@/enum/system';
+import { IS_ENUM, QUERY_SCOPE, STATUS_ENUM } from '@/enum/system';
 
 export const isOptions = [
   {
@@ -19,5 +19,24 @@ export const statusOptions = [
   {
     label: '禁用',
     value: STATUS_ENUM.DISABLE,
+  },
+];
+
+export const scopeOptions = [
+  {
+    label: '所有',
+    value: QUERY_SCOPE.ALL,
+  },
+  {
+    label: '仅自己',
+    value: QUERY_SCOPE.SELF,
+  },
+  {
+    label: '仅下级',
+    value: QUERY_SCOPE.CHILD,
+  },
+  {
+    label: '所有下级',
+    value: QUERY_SCOPE.ALL_CHILD,
   },
 ];

@@ -1,5 +1,4 @@
-import type { SystemRole } from '@/api/modules/auth/roles';
-import type { UserDetail, UserProfile } from '@/api/modules/user/types';
+import type { UserDetail } from '@/api/modules/user/types';
 import type { Rule } from 'ant-design-vue/es/form';
 
 const formObj: UserDetail = {

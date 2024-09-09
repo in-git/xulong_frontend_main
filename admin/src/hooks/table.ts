@@ -1,4 +1,5 @@
 import type { IQuery, TableConfig } from '@/api/config/types';
+import { QUERY_SCOPE } from '@/enum/system';
 
 export const useQuery = <T>(config?: Partial<IQuery<T>>): Ref<IQuery<T>> => {
   let obj: IQuery = {
@@ -6,6 +7,7 @@ export const useQuery = <T>(config?: Partial<IQuery<T>>): Ref<IQuery<T>> => {
     pageSize: 15,
     orderByColumn: 'create_time',
     isAsc: 'desc',
+    scope: QUERY_SCOPE.ALL,
   };
   let result: any = Object.assign(obj, config);
   // @ts-ignore

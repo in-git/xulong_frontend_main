@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
-import { table } from '../data/data';
+import { table,query } from '../data/data';
 </script>
 
 <style lang="scss" scoped></style>

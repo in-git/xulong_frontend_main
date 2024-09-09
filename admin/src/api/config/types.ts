@@ -1,5 +1,6 @@
 /* 请求钩子函数方法 */
 
+import type { QUERY_SCOPE } from '@/enum/system';
 import type { ItemType } from 'ant-design-vue';
 
 export type IOption = {
@@ -27,6 +28,7 @@ export type IQuery<T = Record<string, any>> = {
   };
   orderByColumn?: string;
   total?: number;
+  scope?: QUERY_SCOPE;
 } & T;
 
 /* 带分页数据列表的返回 */

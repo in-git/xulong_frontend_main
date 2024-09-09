@@ -11,7 +11,7 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
+          <Scope @change="search" v-model="query.scope" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
-import { table } from '../data/data';
+import { table, query } from '../data/data';
 </script>
 
 <style lang="scss" scoped></style>

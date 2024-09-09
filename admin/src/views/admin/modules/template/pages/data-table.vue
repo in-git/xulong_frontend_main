@@ -16,6 +16,7 @@
         pageSize: query.pageSize,
         current: query.pageNum,
         total: query.total,
+        position: ['topRight', 'bottomRight'],
       }"
       :customRow="customRow"
       :rowKey="table.rowKey"
@@ -29,8 +30,22 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'imgSrc'">
+          <a-button type="text" @click="imageVisible = !imageVisible">
+            <EyeOutlined />
+          </a-button>
+        </template>
       </template>
     </a-table>
+
+    <a-image
+      v-if="imageVisible"
+      :preview="{
+        visible: imageVisible,
+        onVisibleChange: () => (imageVisible = !imageVisible),
+      }"
+      :src="form.imgSrc"
+    />
   </div>
 </template>
 
@@ -44,6 +59,10 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { EyeOutlined } from '@ant-design/icons-vue';
+
+const imageVisible = ref(false);
+
 /* 行事件 */
 const customRow = (record: any) => {
   return {
