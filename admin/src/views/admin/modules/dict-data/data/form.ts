@@ -20,4 +20,11 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof DictData, Rule[]> = {
+  dictId: [],
+  dictValue: [],
+  dictName: [{ required: true }],
+  dictType: [{ required: true }],
+  dictSort: [{ required: true }],
+  status: [],
+};

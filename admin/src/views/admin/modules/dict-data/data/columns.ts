@@ -2,10 +2,6 @@ import type { TableColumnType } from 'ant-design-vue';
 
 const columns: TableColumnType[] = [
   {
-    title: '字典 ID',
-    dataIndex: 'dictId',
-  },
-  {
     title: '字典值',
     dataIndex: 'dictValue',
   },

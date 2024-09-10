@@ -7,12 +7,18 @@
 
 <script setup lang="ts">
 import { list } from './data/curd';
-import { allowEditMenu } from './data/data';
+import { allowEditMenu, query } from './data/data';
 import { resetForm } from './data/form';
 import DataForm from './pages/data-form.vue';
 import DataTable from './pages/data-table.vue';
 
+const route = useRoute();
 onMounted(() => {
+  const routerQuery = route.query;
+  if (routerQuery.type) {
+    query.value.dictType = `${routerQuery.type}`;
+  }
+
   list();
 });
 

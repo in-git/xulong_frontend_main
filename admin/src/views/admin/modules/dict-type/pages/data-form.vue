@@ -12,8 +12,16 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="字典名称" name="dictName">
+            <a-input allow-clear v-model:value="form.dictName" />
+          </a-form-item>
+
+          <a-form-item label="字典类型" name="dictType">
+            <a-input allow-clear v-model:value="form.dictType" />
+          </a-form-item>
+
+          <a-form-item label="字典值" name="dictValue">
+            <a-input allow-clear v-model:value="form.dictValue" />
           </a-form-item>
 
           <div class="flex gap-4">

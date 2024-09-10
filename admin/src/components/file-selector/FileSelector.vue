@@ -10,6 +10,16 @@
       <a-card>
         <!--  -->
         <a-form>
+          <a-form-item>
+            <div class="flex justify-between items-center">
+              <div class="flex gap-4">
+                <a-button @click="listLibrary">刷新</a-button>
+              </div>
+              <div>
+                <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
+              </div>
+            </div>
+          </a-form-item>
           <a-form-item label="素材尺寸">
             <a-radio-group
               v-model:value="query.sizeId"
@@ -24,48 +34,47 @@
               @search="search"
             ></a-input-search>
           </a-form-item>
-          <a-form-item>
-            <div class="flex justify-between items-center">
-              <div class="flex gap-4">
-                <a-button @click="listLibrary">刷新</a-button>
-              </div>
-              <div>
-                <a-pagination
-                  v-model:current="query.pageNum"
-                  :page-size="query.pageSize"
-                  :total="query.total"
-                  size="small"
-                  @change="onChange"
-                  responsive
-                  showLessItems
-                ></a-pagination>
-              </div>
-            </div>
-          </a-form-item>
         </a-form>
 
         <ul class="flex-1 grid grid-cols-6" v-if="table.data.length > 0">
-          <li v-for="item in table.data" :key="item.resId" class="cursor-pointer">
-            <File :item="item"></File>
+          <li
+            v-for="item in table.data"
+            :key="item.resId"
+            @click="selectItem(item)"
+            @dblclick="confirm"
+            class="cursor-pointer"
+          >
+            <File :item="item" :class="{ selected: item.uri === selected }"></File>
           </li>
         </ul>
         <a-empty v-else />
       </a-card>
       <div class="absolute right-4 bottom-4">
-        <a-button type="primary">确定</a-button>
+        <a-pagination
+          v-model:current="query.pageNum"
+          :page-size="query.pageSize"
+          :total="query.total"
+          size="small"
+          @change="onChange"
+          responsive
+          showLessItems
+        ></a-pagination>
       </div>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { libraryList, type Library } from '@/api/modules/data/library';
+import { libraryList, type Library, type LibraryType } from '@/api/modules/data/library';
 import { librarySizeList, type LibrarySize } from '@/api/modules/data/library.size';
+import type { LIBRARY_ENUM } from '@/enum/system';
 import { useQuery, useTable } from '@/hooks/table';
 import { CloseOutlined } from '@ant-design/icons-vue';
 
 const librarySizeData = ref();
 const visible = defineModel<boolean>('visible');
+const selected = defineModel<string>('selected');
+const emit = defineEmits(['select']);
 const query = useQuery<Library>({
   name: '',
   sizeId: '',
@@ -102,11 +111,20 @@ const onChange = (page: number, pageSize: number) => {
   query.value.pageNum = page;
   listLibrary();
 };
-defineProps<{
-  type: string;
+const selectItem = (item: Library) => {
+  selected.value = item.uri;
+};
+
+const confirm = () => {
+  visible.value = false;
+  emit('select', selected.value);
+};
+const props = defineProps<{
+  type: LIBRARY_ENUM;
 }>();
 
 onMounted(() => {
+  query.value.type = props.type;
   listLibrarySize();
   listLibrary();
 });
@@ -120,5 +138,9 @@ onMounted(() => {
   left: 0;
   z-index: 10;
   background-color: var(--background-color);
+}
+
+.selected {
+  border: 1px solid var(--primary);
 }
 </style>

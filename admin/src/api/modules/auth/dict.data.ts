@@ -20,7 +20,7 @@ export const listDictData = (query: IQuery) => {
   return axios.get<TableResponse<DictData>>(`${prefix}/list`, { params: query });
 };
 
-export const getDictData = (id: string) => {
+export const getDictData = (id: string | number) => {
   return axios.get<IResponse>(`${prefix}/${id}`);
 };
 
@@ -32,7 +32,7 @@ export const updateDictData = (data: DictData) => {
   return axios.put(`${prefix}`, data);
 };
 
-export const delDictData = (id: string) => {
+export const delDictData = (id: string | number) => {
   return axios.delete(`${prefix}/${id}`);
 };
 

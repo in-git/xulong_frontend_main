@@ -7,12 +7,14 @@
     >
       <template v-if="!item.hidden">
         <template v-for="m in item.children">
-          <template v-if="m.children && m.children.length > 0">
-            <TreeItem :item="m"></TreeItem>
+          <template v-if="!m.hidden">
+            <template v-if="m.children && m.children.length > 0">
+              <TreeItem :item="m"></TreeItem>
+            </template>
+            <a-menu-item v-else :key="m.id">
+              {{ m.meta?.title }}
+            </a-menu-item>
           </template>
-          <a-menu-item v-else :key="m.id">
-            {{ m.meta?.title }}
-          </a-menu-item>
         </template>
       </template>
     </a-sub-menu>

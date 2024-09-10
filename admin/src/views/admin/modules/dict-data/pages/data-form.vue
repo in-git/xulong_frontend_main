@@ -12,8 +12,16 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="字典名称" name="dictName">
+            <a-input allow-clear v-model:value="form.dictName" />
+          </a-form-item>
+
+          <a-form-item label="字典值" name="dictValue">
+            <a-input allow-clear v-model:value="form.dictValue" />
+          </a-form-item>
+
+          <a-form-item label="字典类型" name="dictType">
+            <a-input allow-clear disabled v-model:value="form.dictType" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -27,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
@@ -37,7 +46,7 @@ const back = () => {
 };
 const submit = () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.dictId) {
     /* 添加 */
   } else {
     /* 修改 */

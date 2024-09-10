@@ -7,7 +7,7 @@ const formObj: DictType = {
   dictType: '',
   dictValue: '',
 };
-export const form = ref({
+export const form = ref<DictType>({
   ...formObj,
 });
 
@@ -18,4 +18,9 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof DictType, Rule[]> = {
+  dictName: [{ required: true }],
+  dictType: [{ required: true }],
+  dictValue: [],
+  dictId: [],
+};

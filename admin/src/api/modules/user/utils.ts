@@ -54,18 +54,12 @@ export const getUserRouters = async () => {
 
 /* User Logout */
 export const logoff = () => {
-  Modal.confirm({
-    title: '将会清空所有信息',
-    centered: true,
-    onOk() {
-      setToken('');
-      localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
-      localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
-      localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
-      systemTheme.value = SYS_THEME.LIGHT;
-      router.push('/login');
-    },
-  });
+  setToken('');
+  localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
+  localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
+  localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
+  systemTheme.value = SYS_THEME.LIGHT;
+  router.push('/login');
 };
 
 export const getProfile = async () => {

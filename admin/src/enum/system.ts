@@ -35,3 +35,12 @@ export enum DICT_ENUM {
   MATERIAL_CATEGORY = 'material_category',
   IS = 'is',
 }
+
+export enum LIBRARY_ENUM {
+  IMAGE = '0',
+  VIDEO = '1',
+  AUDIO = '2',
+  TEXT = '3',
+  FILE = '4',
+  OTHER = '5',
+}

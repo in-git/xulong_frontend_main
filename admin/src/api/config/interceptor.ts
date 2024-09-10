@@ -2,8 +2,7 @@ import { LOCALSTORAGE_ENUM } from '@/enum/system';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
-import { setToken } from '@/store/user/utils';
-import router from '@/router';
+import { logoff } from '../modules/user/utils';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
 
@@ -30,9 +29,7 @@ axios.interceptors.response.use(
       message.warn('没有权限');
       throw new Error(res.msg || '没有权限');
     } else if (res.code === 401) {
-      setToken('');
-      localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
-      router.push('/login');
+      logoff();
     } else if (res.code === 404) {
       message.warn(`当前版本不支持这个功能`);
     }

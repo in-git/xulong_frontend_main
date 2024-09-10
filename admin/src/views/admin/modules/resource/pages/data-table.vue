@@ -3,7 +3,6 @@
     <DataHead />
     <a-table
       @change="pageChange"
-      table-layout="fixed"
       class="mt-4"
       sticky
       :row-selection="{
@@ -25,21 +24,19 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <XConfirm @confirm="remove(record[column.key])">
-            <a-button danger type="text">
-              <DeleteOutlined />
-            </a-button>
+            <a-button danger type="text">删除素材</a-button>
           </XConfirm>
         </template>
         <template v-else-if="column.key === 'goodsPhoto'">
           <div class="w-[100%] flex justify-center gap-4">
             <XImage v-if="record.goodsPhoto" :src="record.goodsPhoto" :height="84"></XImage>
-            <div class="plus-button" @click="selectImage(record as Goods)">
+            <a-card class="plus-button" @click="selectImage(record as Goods)">
               <PlusOutlined />
-            </div>
+            </a-card>
           </div>
         </template>
         <template v-else-if="column.key === 'video'">
-          <div class="w-[100%] flex justify-center gap-4">
+          <div class="w-[100%] flex justify-center gap-4" @click="selectVideo(record as Goods)">
             <video
               v-if="record.goodsVideo"
               :height="84"
@@ -48,19 +45,30 @@
               controlslist="nodownload"
               :src="record.goodsVideo"
             ></video>
-            <div class="plus-button">
+            <a-card class="plus-button">
               <PlusOutlined />
-            </div>
+            </a-card>
           </div>
         </template>
       </template>
     </a-table>
-    <FileSelector :type="imageSelector.type" v-model:visible="imageSelector.visible"></FileSelector>
+    <FileSelector
+      v-model:selected="form.goodsPhoto"
+      v-model:visible="imageSelectorVisible"
+      :type="LIBRARY_ENUM.IMAGE"
+      @select="save"
+    ></FileSelector>
+    <FileSelector
+      v-model:selected="form.goodsVideo"
+      v-model:visible="videoSelectorVisible"
+      :type="LIBRARY_ENUM.VIDEO"
+      @select="save"
+    ></FileSelector>
   </div>
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from '@/utils/common/common';
+import { formatColumns, notify } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
 import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';
@@ -69,12 +77,11 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
-import type { Goods } from '@/api/modules/data/goods';
+import { updateGoods, type Goods } from '@/api/modules/data/goods';
+import { LIBRARY_ENUM } from '@/enum/system';
 
-const imageSelector = ref({
-  visible: false,
-  type: '',
-});
+const imageSelectorVisible = ref(false);
+const videoSelectorVisible = ref(false);
 /* 行事件 */
 const customRow = (record: Goods) => {
   return {
@@ -111,8 +118,19 @@ const pageChange = (
   }
   list();
 };
+
 const selectImage = (item: Goods) => {
-  imageSelector.value.visible = true;
+  form.value = item;
+  imageSelectorVisible.value = true;
+};
+const selectVideo = (item: Goods) => {
+  form.value = item;
+  videoSelectorVisible.value = true;
+};
+
+const save = async () => {
+  const { data } = await updateGoods(form.value);
+  notify(data);
 };
 const computedColumns = computed(() => columnsRef.value);
 </script>

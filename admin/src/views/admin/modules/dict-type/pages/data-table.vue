@@ -28,6 +28,15 @@
             编辑
             <EditOutlined />
           </a-button>
+          <XConfirm type="link" @click="remove(record[table.rowKey])">
+            编辑
+            <DeleteOutlined />
+          </XConfirm>
+        </template>
+        <template v-else-if="column.key === 'dictType'">
+          <a-button type="link" @click="selectType(record.dictType)">
+            {{ record.dictType }}
+          </a-button>
         </template>
       </template>
     </a-table>
@@ -44,6 +53,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import router from '@/router';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -80,7 +90,9 @@ const pageChange = (
   }
   list();
 };
-
+const selectType = (type: string) => {
+  router.push({ path: `/index/dict-data`, query: { type } });
+};
 const computedColumns = computed(() => columnsRef.value);
 </script>
 
