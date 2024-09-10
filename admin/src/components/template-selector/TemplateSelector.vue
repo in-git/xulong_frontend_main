@@ -1,6 +1,6 @@
 <template>
   <div class="template">
-    <a-card :bordered="false" class="sticky top-0 z-10" :body-style="{ padding: '1rem' }">
+    <a-card class="sticky top-0 z-10" :body-style="{ padding: '1rem' }">
       <div class="font-bold text-[1.5rem] flex justify-between items-center">
         <div>选择模版</div>
         <div>
@@ -90,6 +90,8 @@ const search = () => {
   getList();
 };
 const selectItem = (item: ITemplate) => {
+  console.log(item);
+
   emit('select', item);
   current.value = item.templateId!;
 };
@@ -119,10 +121,6 @@ onMounted(() => {
     border: 1px solid transparent;
     border-radius: var(--radius);
     overflow: hidden;
-  }
-
-  :deep(.ant-card-body) {
-    border-top: 1px solid var(--border-color);
   }
 }
 .active {

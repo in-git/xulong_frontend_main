@@ -44,6 +44,7 @@ import type { LcdTheme } from '@/api/modules/lcd/theme';
 const editCanvas = (item: LcdTheme) => {
   displayCanvas.value = true;
   form.value = item;
+  console.log(item);
 };
 </script>
 

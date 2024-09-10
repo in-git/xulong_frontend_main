@@ -27,16 +27,17 @@ export const resetForm = () => {
 };
 export const formRules: Record<keyof LcdTheme, Rule[]> = {
   themeId: [],
-  themeName: [],
+  themeName: [{ required: true }],
   themeBoard: [],
   deptId: [],
-  width: [],
-  height: [],
+  width: [{ required: true }],
+  height: [{ required: true }],
   background: [],
   image: [],
   scale: [],
   imgSrc: [],
-  category: [],
-  share: [],
+  category: [{ required: true }],
+  share: [{ required: true }],
   major: [],
+  sizeId: [{ required: true }],
 };

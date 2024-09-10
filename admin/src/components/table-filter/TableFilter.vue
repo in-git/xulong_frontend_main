@@ -78,7 +78,6 @@ const reset = () => {
   });
   cols.value = formatColumns(props.raw);
   onChange();
-  message.success('已还原');
 };
 /**
  * @description:
@@ -101,17 +100,14 @@ const init = () => {
     return null;
   });
   if (!target) {
-    store.$state.push({
-      moduleName: props.moduleName,
-      columns: colArr as any,
-    });
+    reset();
   } else {
     cols.value = target.columns;
   }
 };
 onMounted(() => {
   init();
-  emit('update:columns', cols.value || props.columns);
+  emit('update:columns', cols.value);
 });
 
 const computedColumns: any = computed(() => {

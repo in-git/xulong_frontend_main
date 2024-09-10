@@ -1,18 +1,18 @@
 <template>
-  <div class="canvas-container" @mousedown="startDrag">
-    <div class="parent" :style="style">
+  <div class="canvas-container" @mousedown="startDrag" ref="containerRef" @wheel="wheelEvent">
+    <div class="target-container" :style="style">
       <draggable-resizable-vue
-        v-for="item in data.image"
+        v-for="item in data"
         :key="item.id"
         v-model:x="item.x"
         v-model:y="item.y"
         v-model:h="item.h"
         v-model:w="item.w"
         :class="[{ active: item.id === current?.id }]"
-        parent=".parent"
+        parent=".target-container"
         :z="item.z"
         :resizable="false"
-        :scale="props.data"
+        :scale="props.scale"
         :draggable="edit"
         @click="selectItem(item)"
       >
@@ -20,32 +20,41 @@
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">
-        <div>{{ data.width }}px</div>
+        <div>{{ width }}px</div>
       </div>
       <div class="line-h">
-        <div>{{ data.height }}px</div>
+        <div>{{ height }}px</div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { LcdTheme } from '@/api/modules/lcd/theme';
 import type { DragBox } from '@/types/theme';
 import { useEventListener } from '@vueuse/core';
 import DraggableResizableVue from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 
+const containerRef = ref<HTMLElement | null>();
 const stage = ref({
   x: 0,
   y: 0,
 });
 
 const current = defineModel<DragBox>('modelValue');
+onMounted(() => {
+  if (!containerRef.value) return;
+  const { width, height } = containerRef.value.getBoundingClientRect();
+  stage.value.x = (width - props.width) / 2;
+  stage.value.y = (height - props.height) / 2;
+});
 const props = withDefaults(
   defineProps<{
-    data: LcdTheme;
-    edit: boolean;
+    data: DragBox[];
+    width: number;
+    height: number;
+    background: string;
+    edit?: boolean;
     scale: number;
   }>(),
   {
@@ -79,58 +88,47 @@ const selectItem = (item: DragBox) => {
   emit('update:modelValue', item);
 };
 
-const wheelEvent = useEventListener('wheel', e => {
+const wheelEvent = (e: WheelEvent) => {
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
-  const scaleDelta = Number(Math.min(Math.max(props.data.scale + delta, 0.2), 2).toFixed(1));
+
+  const scaleDelta = Number(Math.min(Math.max(props.scale + delta, 0.2), 2).toFixed(1));
   emit('update:scale', scaleDelta);
-});
+};
 
 const style = computed((): CSSProperties => {
-  const background = props.data.background ? `url(${props.data.background})` : 'white';
-
+  const background = props.background ? `url(${props.background})` : 'white';
   return {
-    width: `${props.data.width}px`,
-    height: `${props.data.height}px`,
+    width: `${props.width}px`,
+    height: `${props.height}px`,
     background,
-    transform: `scale(${props.data.scale})`,
+    transform: `scale(${props.scale}) translate(${stage.value.x / props.scale}px, ${stage.value.y / props.scale}px)`,
     border: '1px solid #ddd',
-    left: `${stage.value.x}px`,
-    top: `${stage.value.y}px`,
   };
-});
-
-onUnmounted(() => {
-  wheelEvent();
 });
 </script>
 
 <style lang="scss" scoped>
-.parent {
-  height: 100%;
-  width: 100%;
-  position: relative;
-  background-color: white;
-  background-repeat: no-repeat !important;
-}
-
 .canvas-container {
-  width: 100%;
-  height: 100% !important;
-  border: 1px solid #ddd;
-  background-color: #f8f8f8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-color);
   background-size: cover;
   background-position: center;
-
   overflow: hidden;
-  .active {
-    border: 1px solid var(--primary) !important;
+  border-radius: var(--radius);
+  .target-container {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    background-repeat: no-repeat !important;
+    background-size: cover;
+    background-position: center;
   }
 }
+.active {
+  border: 2px solid var(--primary) !important;
+}
 .drv {
-  border: 1px solid #000;
+  border: 2px dashed transparent;
 }
 .line-h {
   position: absolute;

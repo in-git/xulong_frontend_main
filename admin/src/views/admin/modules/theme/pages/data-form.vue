@@ -7,11 +7,11 @@
         <a-row :gutter="12">
           <a-col :span="12">
             <a-card>
-              <a-form-item label="主题名称">
+              <a-form-item label="主题名称" name="themeName">
                 <a-input allow-clear class="w-fit" v-model:value="form.themeName" />
               </a-form-item>
-              <a-form-item label="选择尺寸" v-if="!form.themeId">
-                <a-radio-group v-model:value="size">
+              <a-form-item label="选择尺寸" v-if="!form.themeId" name="sizeId">
+                <a-radio-group v-model:value="form.sizeId">
                   <a-radio
                     v-for="item in eslResolutionOptions"
                     @click="setWH(item)"
@@ -20,6 +20,12 @@
                     {{ item?.label }}
                   </a-radio>
                 </a-radio-group>
+              </a-form-item>
+              <a-form-item label="主题分类" name="category">
+                <a-radio-group
+                  :options="themeTypeOptions"
+                  v-model:value="form.category"
+                ></a-radio-group>
               </a-form-item>
               <a-form-item label="宽度" name="width">
                 <a-input-number allow-clear disabled class="w-fit" v-model:value="form.width" />
@@ -30,14 +36,10 @@
               <a-form-item label="是否共享">
                 <a-radio-group :options="isOptions" v-model:value="form.share"></a-radio-group>
               </a-form-item>
-              <a-form-item label="主题分类">
-                <a-radio-group
-                  :options="themeTypeOptions"
-                  v-model:value="form.category"
-                ></a-radio-group>
-              </a-form-item>
+
               <div class="flex gap-4">
-                <a-button type="primary" htmlType="submit">保存</a-button>
+                <a-button type="primary" htmlType="submit" v-if="form.themeId">保存</a-button>
+                <a-button type="primary" htmlType="submit" v-else>绘制</a-button>
                 <a-button @click="reset">重置</a-button>
               </div>
             </a-card>
@@ -46,15 +48,29 @@
             <a-card>
               <a-form-item label="主题背景">
                 <div class="flex gap-4">
-                  <XImage :src="form.background" :height="300" style="object-fit: contain"></XImage>
-                  <div class="border w-[200px] flex justify-center items-center cursor-pointer">
+                  <a-card class="flex-1">
+                    <XImage
+                      :src="form.background"
+                      :height="300"
+                      style="object-fit: contain"
+                    ></XImage>
+                    <div class="absolute right-4 bottom-0">
+                      <a-button danger class="my-4" shape="circle" @click="form.background = ''">
+                        <DeleteOutlined />
+                      </a-button>
+                    </div>
+                  </a-card>
+                  <div
+                    class="border w-[200px] flex justify-center items-center cursor-pointer flex-1"
+                    @click="visible = true"
+                  >
                     <span class="text-[2rem] text-gray-500">
                       <plus-outlined />
                     </span>
                   </div>
                   <button
-                    type="button"
-                    class="border create w-[200px] flex justify-center items-center"
+                    type="submit"
+                    class="border create w-[200px] flex justify-center items-center flex-1"
                   >
                     <span class="text-[2rem]">绘制</span>
                   </button>
@@ -65,36 +81,44 @@
         </a-row>
       </a-form>
     </a-spin>
+    <FileSelector
+      :type="LIBRARY_ENUM.IMAGE"
+      v-model:selected="form.background"
+      v-model:visible="visible"
+      :sizeId="form.sizeId"
+    ></FileSelector>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
-import { allowEditMenu, table } from '../data/data';
+import { allowEditMenu, displayCanvas, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { themeTypeOptions, eslResolutionOptions } from '../data/options';
 import type { IResolution } from '@/api/modules/data/resolution';
 import { isOptions } from '@/data/system.options';
 import { updateTheme } from '@/api/modules/lcd/theme';
 import { notify } from '@/utils/common/common';
+import { LIBRARY_ENUM } from '@/enum/system';
 
-const size = ref();
+const visible = ref(false);
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
 
 const setWH = (e: IResolution) => {
-  console.log(e);
   form.value.width = e.width;
   form.value.height = e.height;
 };
 const submit = async () => {
-  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.themeId) {
+    displayCanvas.value = true;
+    return;
   } else {
+    table.value.loading = true;
     const { data } = await updateTheme(form.value);
     result = data;
   }
@@ -113,5 +137,8 @@ const reset = () => {
   background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
   background-blend-mode: difference;
   border-radius: var(--radius);
+}
+button:disabled {
+  cursor: not-allowed;
 }
 </style>

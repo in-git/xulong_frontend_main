@@ -137,7 +137,7 @@ onMounted(() => {
   top: 0;
   left: 0;
   z-index: 10;
-  background-color: var(--background-color);
+  background-color: var(--opacity-background);
 }
 
 .selected {

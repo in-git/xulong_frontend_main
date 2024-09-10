@@ -32,6 +32,7 @@ export interface LcdTheme {
   category: string;
   share: '0' | '1';
   major: '0' | '1';
+  sizeId?: string;
 }
 
 export const getTheme = (id: string | number) => {

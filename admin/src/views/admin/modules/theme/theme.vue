@@ -2,7 +2,7 @@
   <div>
     <DataTable v-if="!allowEditMenu"></DataTable>
     <DataForm v-else></DataForm>
-    <ThemeCanvas v-model:visible="displayCanvas" :data="form" />
+    <ThemeCanvas @update="list" v-model:visible="displayCanvas" :data="form" />
   </div>
 </template>
 
