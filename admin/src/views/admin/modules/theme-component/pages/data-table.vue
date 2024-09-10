@@ -29,8 +29,21 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'imgSrc'">
+          <a-button shape="circle" type="text" @click="visible = !visible">
+            <EyeOutlined />
+          </a-button>
+        </template>
       </template>
     </a-table>
+    <a-image
+      class="hidden"
+      :preview="{
+        visible,
+        onVisibleChange: () => (visible = !visible),
+      }"
+      :src="form.imgSrc"
+    ></a-image>
   </div>
 </template>
 
@@ -44,6 +57,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+
+const visible = ref(false);
 /* 行事件 */
 const customRow = (record: any) => {
   return {

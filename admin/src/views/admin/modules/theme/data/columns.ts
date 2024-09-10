@@ -1,7 +1,7 @@
 import type { TableColumnType } from 'ant-design-vue';
 
 const columns: TableColumnType[] = [
-  { title: 'id', dataIndex: 'id' },
+  { title: 'id', dataIndex: 'themeId' },
   {
     title: '主题名称',
     dataIndex: 'themeName',

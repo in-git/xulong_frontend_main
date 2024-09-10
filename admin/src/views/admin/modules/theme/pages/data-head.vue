@@ -11,7 +11,14 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
+          <Scope v-model="query.scope" @change="search"></Scope>
+        </a-form-item>
+        <a-form-item label="类型">
+          <a-radio-group
+            :options="themeTypeOptions"
+            v-model:value="query.category"
+            @change="search"
+          ></a-radio-group>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -46,6 +53,7 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import { themeTypeOptions } from '../data/options';
 </script>
 
 <style lang="scss" scoped></style>
