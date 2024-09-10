@@ -1,4 +1,5 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
+import type { DragBox } from '@/types/theme';
 import axios from 'axios';
 
 export interface ThemeData {
@@ -17,31 +18,6 @@ export const listTheme = (query?: IQuery) => {
   return axios.get<TableResponse<LcdTheme>>(`${baseURL}/list`, { params: query });
 };
 
-export interface DragBox {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  /* 用于区分主题模板 */
-  templateId: string;
-  /* 预览图 */
-  imageSrc: string;
-  /* 用于增删改查 */
-  id: string;
-  /* 是否可移动 */
-  draggable: boolean;
-  /* 是否可调整大小 */
-  resizable: boolean;
-  /* 商品ID */
-  productIds: string[];
-  /* 模板名 */
-  name: string;
-  /* 层级 */
-  z: number;
-  /* 版本号 */
-  version: number;
-  scale: number;
-}
 export interface LcdTheme {
   themeId: string;
   themeName: string;
@@ -58,7 +34,7 @@ export interface LcdTheme {
   major: '0' | '1';
 }
 
-export const getTheme = (id: string) => {
+export const getTheme = (id: string | number) => {
   return axios.get<IResponse<LcdTheme>>(`${baseURL}/${id}`);
 };
 

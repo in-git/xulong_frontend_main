@@ -1,7 +1,20 @@
+import type { LcdTheme } from '@/api/modules/lcd/theme';
 import type { Rule } from 'ant-design-vue/es/form';
 
-const formObj: any = {};
-export const form = ref({
+const formObj: LcdTheme = {
+  themeId: '',
+  themeName: '',
+  themeBoard: '',
+  deptId: null,
+  background: '',
+  image: [],
+  scale: 0,
+  imgSrc: '',
+  category: '',
+  share: '0',
+  major: '0',
+};
+export const form = ref<LcdTheme>({
   ...formObj,
 });
 
@@ -12,4 +25,18 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof LcdTheme, Rule[]> = {
+  themeId: [],
+  themeName: [],
+  themeBoard: [],
+  deptId: [],
+  width: [],
+  height: [],
+  background: [],
+  image: [],
+  scale: [],
+  imgSrc: [],
+  category: [],
+  share: [],
+  major: [],
+};

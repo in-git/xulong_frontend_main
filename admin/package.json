@@ -3,8 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "dev:host": "vite --host",
+    "dev": "vite --host",
     "dev:force": "vite --force",
     "build": "vue-tsc --noEmit && vite build",
     "report": "vite build",

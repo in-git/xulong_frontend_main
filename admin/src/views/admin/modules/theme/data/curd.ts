@@ -1,4 +1,4 @@
-import { listTheme } from '@/api/modules/lcd/theme';
+import { getTheme, listTheme } from '@/api/modules/lcd/theme';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
 
@@ -16,6 +16,8 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getTheme(targetId);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };

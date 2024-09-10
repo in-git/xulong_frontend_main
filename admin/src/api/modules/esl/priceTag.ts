@@ -53,7 +53,6 @@ type VersionType = {
 
 export const listPriceTag = (query?: IQuery) => {
   query = JSON.parse(JSON.stringify(query));
-
   return axios.get<TableResponse<ITag>>('/priceTag/priceTag/list', { params: query });
 };
 
@@ -111,14 +110,6 @@ export const transportAll = (to: string, from: string) => {
 
 export const relations = () => {
   return fileTemplate('/priceTag/priceTag/relations?scope=0');
-};
-
-export const listResolution = (query?: IQuery) => {
-  return axios.get('/resolution/resolution/list', { params: query });
-};
-
-export const queryResolution = () => {
-  return axios.get<IResponse<IResolution[]>>('/resolution/resolution/query');
 };
 
 export const saveAndSend = (data: Partial<ITag> & { goodsList: any[] }) => {

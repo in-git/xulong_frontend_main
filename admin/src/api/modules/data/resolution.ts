@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { fileTemplate } from '../utils/files';
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
+
 export interface IResolution {
   resolutionId: string;
   width: number;
@@ -15,6 +16,10 @@ export interface IResolution {
 }
 
 const prefix = '/resolution/resolution';
+
+export const queryResolution = () => {
+  return axios.get<IResponse<IResolution[]>>(`${prefix}/query`);
+};
 
 // 查询分辨率列表
 export const listResolution = (query?: IQuery) => {
