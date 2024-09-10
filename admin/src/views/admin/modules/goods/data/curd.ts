@@ -15,6 +15,7 @@ export const list = async () => {
 };
 
 export const edit = async (id?: string) => {
+  table.value.loading = true;
   const targetId = id ? id : table.value.keys[0];
   const { data } = await getGoods(targetId);
   form.value = data.data;

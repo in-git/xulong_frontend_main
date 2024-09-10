@@ -7,12 +7,11 @@
         </a-breadcrumb-item>
       </a-breadcrumb>
       <div>
-        <div class="system__icon" @click="displayTabs(false)" v-if="pageStore.$state.showTabs">
-          <EyeOutlined />
-        </div>
-        <div class="system__icon" @click="displayTabs(true)" v-else>
-          <EyeInvisibleFilled />
-        </div>
+        <SwitchIcon
+          :hidden-icon="EyeInvisibleFilled"
+          :visible-icon="EyeOutlined"
+          v-model:modal-value="pageStore.$state.showTabs"
+        ></SwitchIcon>
       </div>
     </div>
     <a-divider class="my-4"></a-divider>
@@ -40,7 +39,7 @@ import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/ut
 import { gotoRouter } from '@/router/utils';
 import usePageStore from '@/store/pages';
 import { currentRouter, parentRouters, listenedRouters } from '../data/router';
-import { EyeInvisibleFilled, type EyeOutlined } from '@ant-design/icons-vue';
+import { EyeInvisibleFilled, EyeOutlined } from '@ant-design/icons-vue';
 
 const pageStore = usePageStore();
 

@@ -44,7 +44,7 @@
             @dblclick="confirm"
             class="cursor-pointer"
           >
-            <File :item="item" :class="{ selected: item.uri === selected }"></File>
+            <File :item="item" :class="{ selected: item.resId === activeId }"></File>
           </li>
         </ul>
         <a-empty v-else />
@@ -74,6 +74,7 @@ import { CloseOutlined } from '@ant-design/icons-vue';
 const librarySizeData = ref();
 const visible = defineModel<boolean>('visible');
 const selected = defineModel<string>('selected');
+const activeId = defineModel<string>('activeId');
 const emit = defineEmits(['select']);
 const query = useQuery<Library>({
   name: '',
@@ -113,6 +114,7 @@ const onChange = (page: number, pageSize: number) => {
 };
 const selectItem = (item: Library) => {
   selected.value = item.uri;
+  activeId.value = item.resId;
 };
 
 const confirm = () => {

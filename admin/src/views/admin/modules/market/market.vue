@@ -64,11 +64,11 @@
 <script setup lang="ts">
 import { listMarket } from '@/api/modules/lcd/template';
 import { useQuery, useTable } from '@/hooks/table';
-import { queryResolution } from '@/api/modules/esl/priceTag';
 import type { IResolution } from '@/api/modules/data/resolution';
 import { copyTemplate, type ITemplate } from '@/api/modules/esl/template';
 import type { LabeledValue } from 'ant-design-vue/es/select';
 import { notify } from '@/utils/common/common';
+import { getLcdResolutionOptions } from '@/api/modules/utils/data';
 
 interface Template {
   copyList: string[];
@@ -85,7 +85,7 @@ const newTemplate = ref<Template>({
   rename: '',
 });
 const table = useTable<ITemplate>();
-const resolutionList = ref<LabeledValue[]>([]);
+const resolutionList = ref();
 
 /*  */
 const getMarketData = async () => {
@@ -94,15 +94,7 @@ const getMarketData = async () => {
   table.value.data = data.rows;
 };
 const getResolution = async () => {
-  const { data } = await queryResolution();
-  resolutionList.value = data.data.map((item: IResolution) => ({
-    label: item.description,
-    value: item.resolutionId,
-  }));
-  resolutionList.value.unshift({
-    label: '所有',
-    value: '',
-  });
+  resolutionList.value = await getLcdResolutionOptions();
 };
 const search = () => {
   query.value.pageNum = 1;

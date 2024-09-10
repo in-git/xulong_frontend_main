@@ -33,6 +33,10 @@ export const getLcdResolutionOptions = async () => {
       ...e,
     };
   });
+  options.value.unshift({
+    label: '所有',
+    value: '',
+  });
   return options.value;
 };
 export const getThemeDictType = async () => {

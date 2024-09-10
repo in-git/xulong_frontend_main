@@ -27,7 +27,15 @@
     >
       <template #renderItem="{ item }">
         <a-list-item class="p-0">
-          <a-list-item-meta :description="item.goodsName"></a-list-item-meta>
+          <a-list-item-meta :title="item.goodsName">
+            <template #description>
+              <div class="flex items-center">
+                <div>条码：{{ item.barCode }}</div>
+                <a-divider type="vertical" />
+                <div>会员价:{{ item.memberPrice }}</div>
+              </div>
+            </template>
+          </a-list-item-meta>
         </a-list-item>
       </template>
     </a-list>
@@ -36,9 +44,11 @@
 
 <script setup lang="ts">
 import { useQuery, useTable } from '@/hooks/table';
-import { listGoods } from '@/api/modules/data/goods';
+import { listGoods, type Goods } from '@/api/modules/data/goods';
 
-const query = useQuery();
+const query = useQuery<Goods>();
+const current = defineModel<string>('id');
+
 const table = useTable();
 const getProduct = async () => {
   table.value.loading = true;

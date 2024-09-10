@@ -59,20 +59,26 @@ import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { fields } from '../data/options';
 import { formRef, form, formRules } from '../data/form';
+import { addGoods, updateGoods } from '@/api/modules/data/goods';
+import { notify } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.goodsId) {
-    /* 添加 */
+    const { data } = await addGoods(form.value);
+    result = data;
   } else {
-    /* 修改 */
+    const { data } = await updateGoods(form.value);
+    result = data;
   }
-  reset();
-  list();
+  notify(result);
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

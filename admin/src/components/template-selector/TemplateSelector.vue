@@ -1,20 +1,20 @@
 <template>
   <div class="template">
-    <a-card class="sticky top-0 z-10" :body-style="{ padding: '1rem' }">
+    <a-card class="sticky top-0 z-10" :bordered="false" :body-style="{ padding: '1rem' }">
       <div class="font-bold text-[1.5rem] flex justify-between items-center">
         <div>选择模版</div>
         <div>
-          <div class="system__icon" v-if="column === 1" @click="column = 2">
-            <TableOutlined />
-          </div>
-          <div class="system__icon" v-else @click="column = 1">
-            <UnorderedListOutlined />
-          </div>
+          <SwitchIcon
+            :hidden-icon="TableOutlined"
+            :visible-icon="UnorderedListOutlined"
+            v-model:modal-value="column"
+          ></SwitchIcon>
         </div>
       </div>
       <div class="mt-4">
         <a-input-search
           allow-clear
+          placeholder="请输入模版名称"
           v-model:value="query.templateName"
           @search="search"
         ></a-input-search>
@@ -30,7 +30,7 @@
       </div>
     </a-card>
 
-    <ul class="grid gap-4 pt-4" :class="[`grid-cols-${column}`]">
+    <ul class="grid gap-4 p-4" :class="[`grid-cols-${column ? 1 : 2}`]">
       <li
         v-for="item in table.data"
         :key="item.templateId"
@@ -40,7 +40,11 @@
       >
         <a-card :body-style="{ padding: '1rem' }">
           <template #cover>
-            <XImage style="object-fit: contain" :height="96" :src="item.imgSrc"></XImage>
+            <XImage
+              style="object-fit: contain"
+              :height="column ? 160 : 96"
+              :src="item.imgSrc"
+            ></XImage>
           </template>
           <a-card-meta :title="item.templateName || '无标题'">
             <template #description>
@@ -61,6 +65,7 @@
 import type { IQuery } from '@/api/config/types';
 import { listTemplate, type ITemplate } from '@/api/modules/esl/template';
 import { useQuery, useTable } from '@/hooks/table';
+import { TableOutlined, UnorderedListOutlined } from '@ant-design/icons-vue';
 
 const props = defineProps<{
   query: IQuery<ITemplate>;
@@ -71,7 +76,7 @@ const current = defineModel<string>('id');
 const emit = defineEmits(['select']);
 
 const templateQuery = useQuery<ITemplate>();
-const column = ref(2);
+const column = ref(false);
 const table = useTable<ITemplate>();
 
 const getList = async () => {

@@ -1,7 +1,7 @@
 <template>
   <a-card class="canvas flex-1" :body-style="{ height: '100%', padding: '0' }">
     <div class="h-[100%] flex flex-col w-[100%] px-4">
-      <div class="flex justify-between head p-4 items-center">
+      <div class="flex justify-between head p-4 items-center font-bold text-[1.5rem]">
         <div>预览图</div>
       </div>
       <div class="flex flex-1 justify-center items-center w-[100%] px-8">

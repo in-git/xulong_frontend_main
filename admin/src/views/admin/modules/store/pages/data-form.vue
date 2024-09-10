@@ -27,7 +27,7 @@
           <a-form-item label="账号" name="storeNo">
             <a-input allow-clear v-model:value="form.storeName" />
           </a-form-item>
-          <a-form-item label="密码" name="storeNo">
+          <a-form-item label="密码" name="password">
             <a-input-password allow-clear />
           </a-form-item>
 
