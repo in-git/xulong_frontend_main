@@ -11,8 +11,10 @@ import { allowEditMenu } from './data/data';
 import { resetForm } from './data/form';
 import DataForm from './pages/data-form.vue';
 import DataTable from './pages/data-table.vue';
+import { getOptions } from './data/options';
 
 onMounted(() => {
+  getOptions();
   list();
 });
 

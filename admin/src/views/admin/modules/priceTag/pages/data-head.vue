@@ -5,13 +5,28 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
+              <a-input
+                placeholder="请输入商品名称，模版名称，基站名称，标签名称，区域"
+                v-model:value="query.keyword"
+                allow-clear
+                @keydown.enter="search"
+              ></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
           <Scope @change="search" v-model="query.scope" />
+        </a-form-item>
+        <a-form-item label="门店">
+          <StoreOptions v-model="query.filterId" @change="search" />
+        </a-form-item>
+        <a-form-item label="选择尺寸">
+          <a-radio-group
+            :options="eslResolutionOptions"
+            @change="search"
+            v-model:value="query.resolutionId"
+          ></a-radio-group>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -43,9 +58,11 @@
 </template>
 
 <script setup lang="ts">
+import { eslResolutionOptions } from '@/api/modules/utils/data';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import { storeOptions } from '@/api/modules/utils/data';
 </script>
 
 <style lang="scss" scoped></style>

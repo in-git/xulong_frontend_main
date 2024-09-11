@@ -1,4 +1,4 @@
-import type { IQuery, TableResponse } from '@/api/config/types';
+import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios'; // 确保你导入了正确的 axios 实例或配置
 
 export interface LibrarySize {
@@ -12,6 +12,9 @@ export interface LibrarySize {
 
 const prefix = '/library/size';
 
+export const queryLibrarySize = () => {
+  return axios.get<IResponse<LibrarySize[]>>(`${prefix}/query`);
+};
 export const librarySizeList = (query: IQuery) => {
   return axios.get<TableResponse<LibrarySize>>(`${prefix}/list`, { params: query });
 };

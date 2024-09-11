@@ -39,6 +39,7 @@ export interface ITag {
   location: string;
   alias: 'a' | 'b' | 'c';
   goodsList: any[];
+  store?: string;
 }
 
 type Firmware = {

@@ -1,6 +1,3 @@
-import type { Goods } from '@/api/modules/data/goods';
-import type { ITag } from '@/api/modules/esl/priceTag';
-import type { ITemplate } from '@/api/modules/esl/template';
 import { useQuery } from '@/hooks/table';
 
 type DistributionQuery = {
@@ -10,6 +7,8 @@ type DistributionQuery = {
 
 type DistributionConfig = {
   templateId: string;
+  productId: string;
+  tagId: string;
 };
 export const distributionQuery = useQuery<DistributionQuery>({
   templateId: '',
@@ -17,4 +16,6 @@ export const distributionQuery = useQuery<DistributionQuery>({
 });
 export const distributionConfig = ref<DistributionConfig>({
   templateId: '',
+  productId: '',
+  tagId: '',
 });

@@ -24,6 +24,8 @@ export interface PageForm {
 const prefix = '/store/store';
 
 // 查询门店列表
+export const queryStore = () => axios.get<IResponse<IStore[]>>(`${prefix}/query`);
+// 查询门店列表
 export const listStore = (query: IQuery) => {
   return axios.get<TableResponse<IStore>>(`${prefix}/list`, { params: query });
 };

@@ -1,49 +1,52 @@
 import type { LabelValueType } from 'ant-design-vue/es/vc-tree-select/interface';
 import { queryResolution } from '../data/resolution';
-import { DICT_ENUM } from '@/enum/system';
+import { DICT_ENUM, QUERY_SCOPE } from '@/enum/system';
 import { getDictList } from '@/utils/common/dict';
-import { librarySizeList } from '../data/library.size';
+import { queryLibrarySize } from '../data/library.size';
+import type { LabeledValue } from 'ant-design-vue/es/select';
+import { listStore, queryStore } from '../auth/store';
+import { fetchOptions } from '@/utils/common/bin';
+
+const eslResolutionOptions = ref<LabeledValue[]>([]);
+const lcdResolutionOptions = ref<LabeledValue[]>([]);
+const themeTypeOptions = ref<LabeledValue[]>([]);
+const storeOptions = ref<LabeledValue[]>([]);
 
 export const getEslResolutionOptions = async () => {
-  const options = ref<LabelValueType[]>([]);
-  if (options.value.length > 0) {
-    return options.value;
-  }
   const { data } = await queryResolution();
-  options.value = data.data.map(e => {
-    return {
-      label: e.description,
-      value: e.resolutionId,
-      ...e,
-    };
+  return fetchOptions(eslResolutionOptions, {
+    labelKey: 'description',
+    valueKey: 'resolutionId',
+    rows: data.data,
   });
-  return options.value;
 };
 
 export const getLcdResolutionOptions = async () => {
-  const options = ref<LabelValueType[]>([]);
-  if (options.value.length > 0) {
-    return options.value;
-  }
-  const { data } = await librarySizeList({ pageSize: 30, pageNum: 1 });
-  options.value = data.rows.map(e => {
-    return {
-      label: e.sizeDesc,
-      value: e.sizeId,
-      ...e,
-    };
+  const { data } = await queryLibrarySize();
+  return fetchOptions(lcdResolutionOptions, {
+    labelKey: 'sizeDesc',
+    valueKey: 'sizeId',
+    rows: data.data,
   });
-  options.value.unshift({
-    label: '所有',
-    value: '',
-  });
-  return options.value;
 };
+
 export const getThemeDictType = async () => {
-  const options = ref<LabelValueType[]>([]);
-  if (options.value.length > 0) {
-    return options.value;
+  const themeTypeOptions = ref<LabelValueType[]>([]);
+  if (themeTypeOptions.value.length > 0) {
+    return themeTypeOptions.value;
   }
-  options.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
-  return options.value;
+  themeTypeOptions.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
+
+  return themeTypeOptions.value;
 };
+
+export const getStoreOptions = async () => {
+  const { data } = await listStore({ pageNum: 1, pageSize: 100, scope: QUERY_SCOPE.ALL });
+  return fetchOptions(storeOptions, {
+    labelKey: 'storeName',
+    valueKey: 'id',
+    rows: data.rows,
+  });
+};
+
+export { eslResolutionOptions, lcdResolutionOptions, themeTypeOptions, storeOptions };

@@ -15,7 +15,7 @@
         <a-input-search
           allow-clear
           placeholder="请输入模版名称"
-          v-model:value="query.templateName"
+          v-model:value="templateQuery.templateName"
           @search="search"
         ></a-input-search>
       </div>
@@ -75,7 +75,7 @@ const current = defineModel<string>('id');
 
 const emit = defineEmits(['select']);
 
-const templateQuery = useQuery<ITemplate>();
+const templateQuery = useQuery<ITemplate>({ templateName: '' });
 const column = ref(false);
 const table = useTable<ITemplate>();
 
@@ -107,7 +107,9 @@ const onChange = (page: number, pageSize: number) => {
   getList();
 };
 onMounted(() => {
-  templateQuery.value = props.query;
+  console.log(props.query);
+
+  if (props.query) templateQuery.value = props.query;
   getList();
 });
 </script>

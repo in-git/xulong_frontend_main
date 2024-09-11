@@ -3,18 +3,14 @@
     <a-card title="模版管理">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item label="搜索">
-          <a-form>
-            <a-form-item label="模版名称" class="mb-0">
-              <a-input-search
-                placeholder="请输入模版名称"
-                v-model:value="query.templateName"
-                allow-clear
-                @keydown.enter="search"
-                class="w-fit"
-                @search="search"
-              ></a-input-search>
-            </a-form-item>
-          </a-form>
+          <a-input-search
+            placeholder="请输入模版名称"
+            v-model:value="query.templateName"
+            allow-clear
+            @keydown.enter="search"
+            class="w-fit"
+            @search="search"
+          ></a-input-search>
         </a-form-item>
         <a-form-item label="选择范围">
           <Scope @change="search" v-model="query.scope" />
