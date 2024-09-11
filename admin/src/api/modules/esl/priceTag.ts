@@ -1,6 +1,6 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios';
-import { fileTemplate } from '../utils/files';
+import { downloadFileTemplate } from '../utils/files';
 import type { IResolution } from '../data/resolution';
 
 export interface ITag {
@@ -94,11 +94,11 @@ export const downloadTemplate = (url: string) => {
 };
 
 export const downloadFile = () => {
-  return fileTemplate('/priceTag/priceTag/export');
+  return downloadFileTemplate('/priceTag/priceTag/export');
 };
 
 export const manifestFile = () => {
-  return fileTemplate('/priceTag/priceTag/manifest?scope=0');
+  return downloadFileTemplate('/priceTag/priceTag/manifest?scope=0');
 };
 
 export const transportPart = (to: string, list?: string[]) => {
@@ -110,7 +110,7 @@ export const transportAll = (to: string, from: string) => {
 };
 
 export const relations = () => {
-  return fileTemplate('/priceTag/priceTag/relations?scope=0');
+  return downloadFileTemplate('/priceTag/priceTag/relations?scope=0');
 };
 
 export const saveAndSend = (data: Partial<ITag> & { goodsList: any[] }) => {

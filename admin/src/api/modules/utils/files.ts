@@ -1,10 +1,12 @@
 import { getToken } from '@/store/user/utils';
-import axios from 'axios';
+import axios, { type AxiosResponse } from 'axios';
 import type { LibraryType } from '../data/library';
 import type { IResponse } from '@/api/config/types';
 import useUserStore from '@/store/user';
 import OSS from 'ali-oss';
-import { nanoid } from 'nanoid';
+import { message } from 'ant-design-vue';
+import { useUploadFile } from '@/utils/file/file';
+import { joinUrl } from '@/utils/file/format';
 
 interface OssResponse {
   bucket: string;
@@ -18,8 +20,8 @@ const BASE_URL = import.meta.env.VITE_BASEURL;
 export const ossRequest = (): Promise<IResponse<OssResponse>> => {
   return axios.get(`v2/sys/api/sts/token`);
 };
-export const fileTemplate = async (url: string, params?: any) => {
-  const res: any = await axios.get(BASE_URL + url, {
+export const downloadFileTemplate = async (url: string, params?: any) => {
+  const res = await axios.get(BASE_URL + url, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
       ContentType: 'multipart/form-data',
@@ -88,4 +90,37 @@ export const ossUpload = async (config: OssUploadParams) => {
   await client.putACL(fullName, 'public-read');
 
   return data;
+};
+
+const uploadURL = `/v2/sys/api/upload`;
+export const uploadFile = (file: File, type?: string, url: string = uploadURL) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  if (type) {
+    formData.append('type', type.toString());
+  }
+
+  return axios.post(BASE_URL + url, formData, {
+    headers: {
+      Authorization: getToken(),
+    },
+  });
+};
+
+type UploadParams = {
+  link: string;
+  type?: '0' | '1';
+};
+export const uploadTemplate = async (config: UploadParams) => {
+  const file = await useUploadFile('.xls,.xlsx');
+  const formData = new FormData();
+  formData.append('file', file);
+  if (config.type) {
+    formData.append('type', config.type);
+  }
+  return axios.post(joinUrl(BASE_URL, config.link), formData, {
+    headers: {
+      Authorization: getToken(),
+    },
+  });
 };

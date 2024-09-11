@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { fileTemplate } from '../utils/files';
+import { downloadFileTemplate } from '../utils/files';
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 export interface TagStatistics {
   count: number;
@@ -83,9 +83,9 @@ export const findGoodsExpandFields = (loadAll = true) =>
 
 export const goodsTemplate = () => axios.get(`${prefix}/downImportTemplate`);
 
-export const downloadFile = () => fileTemplate(`${prefix}/export`);
+export const downloadFile = () => downloadFileTemplate(`${prefix}/export`);
 
-export const manifestFile = () => fileTemplate(`${prefix}/manifest?scope=0`);
+export const manifestFile = () => downloadFileTemplate(`${prefix}/manifest?scope=0`);
 
 export const setGoodsIsPrivate = (isPrivate: 1 | 0) =>
   axios.get(`${prefix}/touchGenre/${isPrivate}`);

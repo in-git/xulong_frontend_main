@@ -1,7 +1,10 @@
 <template>
   <div>
     <a-card title="价签管理">
-      <a-form :label-col="{ span: 2 }" label-align="left">
+      <template #extra>
+        <XVisible v-model="displayFilter" />
+      </template>
+      <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
@@ -22,11 +25,11 @@
           <StoreOptions v-model="query.filterId" @change="search" />
         </a-form-item>
         <a-form-item label="选择尺寸">
-          <a-radio-group
-            :options="eslResolutionOptions"
-            @change="search"
-            v-model:value="query.resolutionId"
-          ></a-radio-group>
+          <EslResolutions @change="search" v-model="query.resolutionId" />
+        </a-form-item>
+        <a-divider></a-divider>
+        <a-form-item label="操作">
+          <Operations></Operations>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -58,11 +61,11 @@
 </template>
 
 <script setup lang="ts">
-import { eslResolutionOptions } from '@/api/modules/utils/data';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
-import { storeOptions } from '@/api/modules/utils/data';
+import Operations from './operations.vue';
+const displayFilter = ref(true);
 </script>
 
 <style lang="scss" scoped></style>

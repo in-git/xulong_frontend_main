@@ -1,6 +1,6 @@
 import type { IQuery, TableResponse } from '@/api/config/types';
 import axios from 'axios';
-import { fileTemplate } from '../utils/files';
+import { downloadFileTemplate } from '../utils/files';
 
 export interface MediaQueue {
   queueId: string;
@@ -108,11 +108,11 @@ export const downloadManifest = () => {
 };
 
 export const lcdManifest = () => {
-  return fileTemplate(`${prefix}/manifest?scope=0`);
+  return downloadFileTemplate(`${prefix}/manifest?scope=0`);
 };
 
 export const lcdRelations = () => {
-  return fileTemplate(`${prefix}/relations?scope=0`);
+  return downloadFileTemplate(`${prefix}/relations?scope=0`);
 };
 type Firmware = {
   resolutionId: string;

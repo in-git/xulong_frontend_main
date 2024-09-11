@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { fileTemplate } from '../utils/files';
+import { downloadFileTemplate } from '../utils/files';
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 
 export interface IResolution {
@@ -51,5 +51,5 @@ type ExportCodeParam = {
 };
 
 export const exportCode = (params: ExportCodeParam) => {
-  return fileTemplate('/v2/sys/api/auto/id', params);
+  return downloadFileTemplate('/v2/sys/api/auto/id', params);
 };

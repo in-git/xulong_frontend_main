@@ -30,14 +30,7 @@
           />
         </a-form-item>
         <a-form-item label="选择类型">
-          <a-radio-group
-            button-style="outline"
-            option-type="button"
-            v-model:value="query.type"
-            allow-clear
-            :options="typeOptions"
-            @change="list"
-          />
+          <ThemeTypeOptions v-model="query.type" @change="list" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
