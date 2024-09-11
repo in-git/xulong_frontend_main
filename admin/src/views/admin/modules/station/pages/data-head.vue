@@ -18,6 +18,12 @@
         <a-form-item label="选择范围">
           <Scope @change="search" v-model="query.scope" />
         </a-form-item>
+        <a-form-item label="操作">
+          <div class="flex gap-4">
+            <UploadGroup v-bind="migrationConfig" />
+            <UploadGroup v-bind="storageConfig" />
+          </div>
+        </a-form-item>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
@@ -48,9 +54,27 @@
 </template>
 
 <script setup lang="ts">
+import type { UploadGroupParams } from '@/api/modules/utils/files';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+
+const migrationConfig: UploadGroupParams = {
+  uploadType: '',
+  downloadType: '',
+  downloadLink: '/station/station/shift/xlsx',
+  uploadLink: '/station/station/shift/xlsx',
+  uploadText: '转移',
+  showResult: true,
+};
+const storageConfig: UploadGroupParams = {
+  uploadType: '',
+  downloadType: '',
+  downloadLink: '/station/station/warehouse/xlsx',
+  uploadLink: '/station/station/warehouse/xlsx',
+  uploadText: '入库',
+  showResult: true,
+};
 </script>
 
 <style lang="scss" scoped></style>

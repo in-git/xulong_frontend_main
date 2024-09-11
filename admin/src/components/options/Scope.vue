@@ -1,5 +1,7 @@
 <template>
-  <a-radio-group v-bind="$attrs" v-model:value="scope" :options="scopeOptions" />
+  <div>
+    <a-radio-group v-bind="$attrs" v-model:value="scope" :options="scopeOptions" />
+  </div>
 </template>
 
 <script setup lang="ts">

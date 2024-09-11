@@ -6,44 +6,89 @@
         layout="vertical"
         @finish="submit"
         :rules="formRules"
-        :model="form"
-        ref="formRef"
         :label-col="{ span: 4 }"
         :wrapper-col="{ span: 8 }"
+        :model="form"
+        ref="formRef"
       >
-        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
-          </a-form-item>
-
-          <div class="flex gap-4">
-            <a-button type="primary" htmlType="submit">保存</a-button>
-            <a-button @click="reset">重置</a-button>
+        <a-form-item>
+          <div class="flex justify-between mb-4 px-8">
+            <div>基站列表</div>
+            <a-button @click="getStations" :loading="stationTable.loading">刷新</a-button>
           </div>
-        </a-card>
+          <a-table
+            :columns="stationColumns"
+            :data="stationTable.data"
+            :loading="stationTable.loading"
+          >
+            <template #bodyCell="{ record, column }">
+              <template v-if="column.key === 'operation'">
+                <a-button type="text" @click="selectItem(record)">选择</a-button>
+              </template>
+            </template>
+          </a-table>
+        </a-form-item>
+
+        <a-form-item label="基站名称" name="stationName">
+          <a-input allow-clear v-model:value="form.stationName" />
+        </a-form-item>
+
+        <a-form-item label="基站编码" name="stationNum">
+          <a-input allow-clear v-model:value="form.stationNum" />
+        </a-form-item>
+
+        <a-form-item label="基站IP" name="stationIp">
+          <a-input allow-clear disabled v-model:value="form.stationIp" />
+        </a-form-item>
+
+        <a-form-item label="Mac地址" name="stationIp">
+          <a-input allow-clear disabled v-model:value="form.mac" />
+        </a-form-item>
+
+        <div class="flex gap-4">
+          <a-button type="primary" htmlType="submit">保存</a-button>
+          <a-button @click="reset">重置</a-button>
+        </div>
       </a-form>
     </a-spin>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
-
+import { stationColumns } from '../data/columns';
+import { getStationNews } from '@/api/modules/esl/station';
+import { useTable } from '@/hooks/table';
+const stationTable = useTable();
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+
+const getStations = async () => {
+  stationTable.value.loading = true;
+  const { data } = await getStationNews();
+  stationTable.value.data = data.data;
+  stationTable.value.loading = false;
+};
+onMounted(async () => {
+  getStations();
+});
+const selectItem = (data: any) => {
+  console.log(data);
+};
+const submit = async () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.stationId) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  reset();
-  list();
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

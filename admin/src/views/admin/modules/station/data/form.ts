@@ -25,4 +25,16 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof Station, Rule[]> = {
+  stationId: [],
+  stationNum: [],
+  stationName: [],
+  stationIp: [],
+  mac: [],
+  status: [],
+  deptId: [],
+  rangeTag: [],
+  sendTimes: [],
+  createTime: [],
+  retainSend: [],
+};

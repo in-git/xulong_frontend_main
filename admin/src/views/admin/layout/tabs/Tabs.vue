@@ -60,9 +60,7 @@ const onEdit = (path: any) => {
     gotoRouter(currentRouter.value);
   }
 };
-const displayTabs = (boolean: boolean) => {
-  pageStore.$state.showTabs = boolean;
-};
+
 const onSelect = (path: any) => {
   gotoRouter(path);
 };

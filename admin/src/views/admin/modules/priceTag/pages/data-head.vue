@@ -27,10 +27,7 @@
         <a-form-item label="选择尺寸">
           <EslResolutions @change="search" v-model="query.resolutionId" />
         </a-form-item>
-        <a-divider></a-divider>
-        <a-form-item label="操作">
-          <Operations></Operations>
-        </a-form-item>
+        <more />
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
@@ -64,7 +61,7 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
-import Operations from './operations.vue';
+import more from './sub-pages/more.vue';
 const displayFilter = ref(true);
 </script>
 

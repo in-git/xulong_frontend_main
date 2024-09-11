@@ -1,0 +1,38 @@
+<template>
+  <div>
+    <div class="text-center text-blue-400">
+      <div class="system__icon text-[12px]" @click="displayMore = !displayMore">
+        更多操作
+        <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
+      </div>
+    </div>
+    <div v-if="displayMore">
+      <a-divider></a-divider>
+      <a-form-item label="操作">
+        <Operations></Operations>
+      </a-form-item>
+      <div v-admin>
+        <a-form-item label="管理员">
+          <div class="flex gap-4">
+            <Upgrade />
+            <a-button @click="upload">上传固件</a-button>
+          </div>
+        </a-form-item>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { uploadTemplate } from '@/api/modules/utils/files';
+import Operations from './operations.vue';
+import { DoubleLeftOutlined } from '@ant-design/icons-vue';
+import Upgrade from './upgrade.vue';
+
+const displayMore = ref(false);
+const upload = () => {
+  uploadTemplate({ link: '/firmware/firmware/upload', fileType: 'bin' });
+};
+</script>
+
+<style lang="scss" scoped></style>

@@ -48,7 +48,7 @@ type Firmware = {
 };
 
 type VersionType = {
-  tags: string[];
+  tags: (number | string)[];
   firmware: Firmware;
 };
 
@@ -78,11 +78,11 @@ export const upgradeFirmware = (data: { tags: Array<string> }) => {
 };
 
 export const listFw = (resolutionId: string) => {
-  return axios.get(`/firmware/firmware/listFw`, { params: { resolutionId } });
+  return axios.get<IResponse<string[]>>(`/firmware/firmware/listFw`, { params: { resolutionId } });
 };
 
-export const light = (data: { times: number; color: string; tags: string[] }) => {
-  return axios.post('priceTag/priceTag/light', data);
+export const light = (data: { times: number; color: string; tags: (string | number)[] }) => {
+  return axios.post<IResponse>('priceTag/priceTag/light', data);
 };
 
 export const powerState = () => {

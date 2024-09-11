@@ -1,4 +1,4 @@
-import { listStation } from '@/api/modules/esl/station';
+import { getStationById, listStation } from '@/api/modules/esl/station';
 import { allowEditMenu, query, table } from './data';
 import { form, resetForm } from './form';
 
@@ -15,7 +15,10 @@ export const list = async () => {
 };
 
 export const edit = async (id?: string) => {
+  table.value.loading = true;
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getStationById(targetId);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };

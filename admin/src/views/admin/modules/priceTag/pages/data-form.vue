@@ -12,8 +12,22 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="价签编码">
+            <a-input allow-clear v-model:value="form.tagCode" />
+          </a-form-item>
+
+          <a-form-item label="区域">
+            <a-input allow-clear v-model:value="form.location" />
+          </a-form-item>
+
+          <a-form-item label="尺寸">
+            <esl-resolutions disabled v-model="form.resolutionId" />
+          </a-form-item>
+          <a-form-item label="颜色">
+            <device-color-options disabled v-model="form.tagColor" />
+          </a-form-item>
+          <a-form-item label="基站">
+            <StationOptions disabled v-model="form.stationId" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -38,7 +52,7 @@ const back = () => {
 };
 const submit = () => {
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.tagId) {
     /* 添加 */
   } else {
     /* 修改 */

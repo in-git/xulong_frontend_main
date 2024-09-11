@@ -32,7 +32,7 @@ export const listStation = (query?: IQuery) => {
 
 // 查询基站管理列表
 export const queryStation = () => {
-  return axios.get<TableResponse<Station>>(`${prefix}/query`);
+  return axios.get<IResponse<Station[]>>(`${prefix}/query`);
 };
 
 // 删除基站管理
@@ -58,6 +58,11 @@ export const updateStation = (data: Station) => {
 // 更新硬件
 export const upgradeStation = (data: any) => {
   return axios.post(`${prefix}/upgrade`, data);
+};
+
+// 更新硬件
+export const getStationById = (id: string | number) => {
+  return axios.get<IResponse<Station>>(`${prefix}/${id}`);
 };
 
 // 查询基站下的所有列表

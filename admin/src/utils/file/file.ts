@@ -1,10 +1,11 @@
 export const useUploadFile = (accept?: string) => {
-  const input = document.createElement("input");
+  const input = document.createElement('input');
   input.hidden = true;
-  input.type = "file";
-  input.accept = accept ?? "*";
+  input.type = 'file';
+
+  input.accept = accept || '*';
   input.click();
-  return new Promise<File>((res) => {
+  return new Promise<File>(res => {
     input.onchange = () => {
       const { files } = input;
       if (files?.length === 1) {
@@ -18,7 +19,7 @@ export const useUploadFile = (accept?: string) => {
 export const toBase64 = (file: File) => {
   const reader = new FileReader();
   reader.readAsDataURL(file);
-  return new Promise<string>((res) => {
+  return new Promise<string>(res => {
     reader.onload = () => {
       res(reader.result as string);
     };
@@ -28,7 +29,7 @@ export const toBase64 = (file: File) => {
 export const toText = (file: File) => {
   const reader = new FileReader();
   reader.readAsText(file);
-  return new Promise<string>((res) => {
+  return new Promise<string>(res => {
     reader.onload = () => {
       res(reader.result as string);
     };
@@ -40,7 +41,7 @@ export const isJson = (str: string): boolean => {
   try {
     const obj = JSON.parse(str);
     // 等于这个条件说明就是JSON字符串 会返回true
-    if (typeof obj === "object" && obj) {
+    if (typeof obj === 'object' && obj) {
       return true;
     }
     // 不是就返回false
@@ -60,10 +61,10 @@ export const base64toFile = (base64String: string, filename: string): File => {
   const byteArray = new Uint8Array(byteNumbers);
 
   // 创建Blob对象
-  const blob = new Blob([byteArray], { type: "application/octet-stream" });
+  const blob = new Blob([byteArray], { type: 'application/octet-stream' });
 
   // 创建文件对象
-  const file = new File([blob], filename, { type: "application/octet-stream" });
+  const file = new File([blob], filename, { type: 'application/octet-stream' });
 
   return file;
 };

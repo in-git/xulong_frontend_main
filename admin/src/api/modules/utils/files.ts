@@ -127,9 +127,12 @@ export const uploadFile = (file: File, type?: string, url: string = uploadURL) =
 type UploadParams = {
   link: string;
   type?: '0' | '1' | '';
+  fileType?: string;
 };
 export const uploadTemplate = async (config: UploadParams) => {
-  const file = await useUploadFile('.xls,.xlsx');
+  console.log(config.fileType);
+
+  const file = await useUploadFile(config.fileType || '.xls,.xlsx');
   const formData = new FormData();
   formData.append('file', file);
   if (config.type) {

@@ -13,6 +13,6 @@ interface QueryTag {
 }
 export const query = useQuery<QueryTag & ITag>();
 export const table = useTable<ITag>({
-  rowKey: 'tagId',
+  rowKey: 'tagCode',
   moduleName: 'priceTag',
 });

@@ -1,5 +1,9 @@
 import type { TableColumnType } from 'ant-design-vue';
-
+const stationColumns = [
+  { title: '基站编码', dataIndex: 'stationNum' },
+  { title: '基站IP', dataIndex: 'stationIp' },
+  { title: '操作', dataIndex: 'operation' },
+];
 const columns: TableColumnType[] = [
   { title: '基站名称', dataIndex: 'stationName' },
   { title: '状态', dataIndex: 'status' },
@@ -17,4 +21,4 @@ const columns: TableColumnType[] = [
 ];
 const columnsRef = ref(columns);
 
-export { columns, columnsRef };
+export { columns, columnsRef, stationColumns };

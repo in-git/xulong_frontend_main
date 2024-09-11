@@ -13,6 +13,17 @@
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
+
+        <a-form-item label="商品分类">
+          <ClassifyOptions @change="search" v-model="query.category" />
+        </a-form-item>
+
+        <a-form-item label="操作">
+          <div class="flex gap-4">
+            <UploadGroup v-bind="createConfig" />
+            <UploadGroup v-bind="updateConfig" />
+          </div>
+        </a-form-item>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
@@ -20,6 +31,15 @@
           <a-button @click="list" :loading="table.loading">刷新</a-button>
         </div>
         <div class="flex gap-4">
+          <a-dropdown>
+            <a-button type="text">
+              共享
+              <DownOutlined class="text-[10px]" />
+            </a-button>
+            <template #overlay>
+              <a-menu :items="productShareOptions"></a-menu>
+            </template>
+          </a-dropdown>
           <a-popconfirm
             title="将会删除多个数据"
             @confirm="remove()"
@@ -43,9 +63,28 @@
 </template>
 
 <script setup lang="ts">
+import type { UploadGroupParams } from '@/api/modules/utils/files';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import { productShareOptions } from '../data/options';
+
+const createConfig: UploadGroupParams = {
+  downloadLink: `/goods/goods/xlsx`,
+  uploadLink: `/goods/goods/xlsx`,
+  uploadText: '商品批量添加',
+  uploadType: '0',
+  downloadType: '0',
+  showResult: false,
+};
+const updateConfig: UploadGroupParams = {
+  downloadLink: `/goods/goods/xlsx`,
+  uploadLink: `/goods/goods/xlsx`,
+  uploadText: '商品批量改价',
+  uploadType: '1',
+  downloadType: '1',
+  showResult: false,
+};
 </script>
 
 <style lang="scss" scoped></style>

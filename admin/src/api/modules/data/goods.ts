@@ -90,7 +90,7 @@ export const manifestFile = () => downloadFileTemplate(`${prefix}/manifest?scope
 export const setGoodsIsPrivate = (isPrivate: 1 | 0) =>
   axios.get(`${prefix}/touchGenre/${isPrivate}`);
 
-export const setGoodsIsPrivateBatch = (isPrivate: 1 | 0, goodsIds: Array<string>) =>
+export const setGoodsIsPrivateBatch = (isPrivate: 1 | 0, goodsIds: (string | number)[]) =>
   axios.post<IResponse>(`${prefix}/share/${isPrivate}`, goodsIds);
 
 export const goodsAutoMatch = () => axios.get(`${prefix}/autoMatch`);

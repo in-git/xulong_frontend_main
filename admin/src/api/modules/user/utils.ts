@@ -5,6 +5,7 @@ import { localComponents, systemTheme } from '@/initial';
 import { LOCALSTORAGE_ENUM, SYS_THEME } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { Modal } from 'ant-design-vue';
+import { parentRouters } from '@/views/admin/layout/data/router';
 
 export const userMenus = ref<UserRouter[]>([]);
 
@@ -59,6 +60,8 @@ export const logoff = () => {
   localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
   localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
   systemTheme.value = SYS_THEME.LIGHT;
+  parentRouters.value = [];
+
   router.push('/login');
 };
 

@@ -1,3 +1,42 @@
+import { setGoodsIsPrivate, setGoodsIsPrivateBatch } from '@/api/modules/data/goods';
+import { table } from './data';
+import { notify } from '@/utils/common/common';
+import type { MenuItemType } from 'ant-design-vue/es/menu/src/interface';
+
+export const productShareOptions: MenuItemType[] = [
+  {
+    label: '所有商品公开',
+    key: '1',
+    async onClick() {
+      const { data } = await setGoodsIsPrivate(1);
+      notify(data);
+    },
+  },
+  {
+    label: '所有商品私有',
+    key: '2',
+    async onClick() {
+      const { data } = await setGoodsIsPrivate(0);
+      notify(data);
+    },
+  },
+  {
+    label: '选中商品公开',
+    key: '3',
+    async onClick() {
+      const { data } = await setGoodsIsPrivateBatch(1, table.value.keys);
+      notify(data);
+    },
+  },
+  {
+    label: '选中商品私有',
+    key: '4',
+    async onClick() {
+      const { data } = await setGoodsIsPrivateBatch(0, table.value.keys);
+      notify(data);
+    },
+  },
+];
 export const fields = [
   {
     key: 'specif',
