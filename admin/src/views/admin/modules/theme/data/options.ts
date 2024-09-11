@@ -1,4 +1,5 @@
-import { getLcdResolutionOptions, getThemeDictType } from '@/api/modules/utils/data';
+import { getLcdResolutionOptions } from '@/api/modules/utils/data';
+import { getThemeDictType } from '@/api/modules/utils/dict.data';
 
 export const themeTypeOptions = ref<any[]>([]);
 

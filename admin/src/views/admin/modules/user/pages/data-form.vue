@@ -62,6 +62,7 @@ const back = () => {
   reset();
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   userInfo.value.user.roleIds = userInfo.value.roleIds;
   if (!userInfo.value.user.userId) {

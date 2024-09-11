@@ -119,6 +119,7 @@ const setWH = (e: IResolution) => {
   form.value.height = e.height;
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.themeId) {
     displayCanvas.value = true;

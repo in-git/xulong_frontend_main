@@ -63,6 +63,8 @@ const selectProduct = (data: Goods) => {
 };
 onMounted(() => {
   const data: any = route.query;
+  console.log(data);
+
   if (
     !data ||
     (Object.keys(data).length === 0 && !data.productId && !data.tagCode && !data.templateId)

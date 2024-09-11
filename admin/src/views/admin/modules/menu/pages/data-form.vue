@@ -71,6 +71,7 @@ const back = () => {
   reset();
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.menuId) {
     const { data } = await addMenu(form.value);

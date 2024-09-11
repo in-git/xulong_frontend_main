@@ -27,4 +27,17 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof IStore, Rule[]> = {
+  id: [],
+  parentId: [],
+  storeName: [{ required: true }],
+  storeManager: [],
+  storeNo: [],
+  telephone: [],
+  status: [],
+  renew: [],
+  expire: [],
+  details: [],
+  createTime: [],
+  updateTime: [],
+};

@@ -7,7 +7,7 @@
       </div>
     </div>
     <div v-if="displayMore">
-      <a-divider></a-divider>
+      <a-divider class="mt-2 mb-6"></a-divider>
       <a-form-item label="操作">
         <Operations></Operations>
       </a-form-item>

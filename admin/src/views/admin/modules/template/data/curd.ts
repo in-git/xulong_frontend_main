@@ -1,6 +1,8 @@
 import { listTemplate } from '@/api/modules/lcd/template';
 import { allowEditMenu, query, table } from '../data/data';
 import { resetForm } from './form';
+import { delTemplate } from '@/api/modules/esl/template';
+import { notify } from '@/utils/common/common';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -22,6 +24,8 @@ export const edit = async (id?: string) => {
 
 export const remove = async (id?: string) => {
   const ids = id ? [id] : table.value.keys;
+  const { data } = await delTemplate(ids);
+  notify(data);
   await list();
 };
 

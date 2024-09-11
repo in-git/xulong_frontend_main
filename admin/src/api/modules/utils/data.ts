@@ -1,13 +1,11 @@
-import type { LabelValueType } from 'ant-design-vue/es/vc-tree-select/interface';
 import { queryResolution } from '../data/resolution';
-import { DICT_ENUM, QUERY_SCOPE } from '@/enum/system';
-import { getDictList } from '@/utils/common/dict';
 import { queryLibrarySize } from '../data/library.size';
 import type { LabeledValue } from 'ant-design-vue/es/select';
-import { listStore, queryStore } from '../auth/store';
+import { listStore } from '../auth/store';
 import { fetchOptions } from '@/utils/common/bin';
 import { queryCategory } from '../data/classify';
 import { queryStation } from '../esl/station';
+import { QUERY_SCOPE } from '@/enum/system';
 
 const eslResolutionOptions = ref<LabeledValue[]>([]);
 const lcdResolutionOptions = ref<LabeledValue[]>([]);
@@ -40,16 +38,6 @@ export const getLcdResolutionOptions = async () => {
     valueKey: 'sizeId',
     rows: data.data,
   });
-};
-
-export const getThemeDictType = async () => {
-  const themeTypeOptions = ref<LabelValueType[]>([]);
-  if (themeTypeOptions.value.length > 0) {
-    return themeTypeOptions.value;
-  }
-  themeTypeOptions.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
-
-  return themeTypeOptions.value;
 };
 
 export const getStoreOptions = async () => {

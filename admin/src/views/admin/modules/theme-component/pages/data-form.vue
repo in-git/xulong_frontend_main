@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
@@ -35,15 +36,16 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
-  let result:IResponse|undefined = undefined
-  if (!form.value.id) {
+const submit = async () => {
+  table.value.loading = true;
+  let result: IResponse | undefined = undefined;
+  if (!form.value.templateId) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  reset();
-  list();
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

@@ -12,8 +12,14 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="模版名称">
+            <a-input allow-clear v-model:value="form.templateName" />
+          </a-form-item>
+          <a-form-item label="是否共享">
+            <is-options v-model="form.share"></is-options>
+          </a-form-item>
+          <a-form-item label="尺寸">
+            <esl-resolutions v-model="form.resolutionId" disabled />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -31,20 +37,24 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { updateTemplate } from '@/api/modules/esl/template';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
-    /* 添加 */
-  } else {
-    /* 修改 */
+  table.value.loading = true;
+
+  if (form.value.templateId) {
+    let { data } = await updateTemplate(form.value);
+    result = data;
   }
-  reset();
-  list();
+  table.value.loading = false;
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

@@ -25,6 +25,7 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
+          <a-button type="link" @click="distribution(record as ITag)">下发</a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
             编辑
             <EditOutlined />
@@ -45,6 +46,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import type { ITag } from '@/api/modules/esl/priceTag';
+import router from '@/router';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -65,7 +68,14 @@ const customRow = (record: any) => {
     },
   };
 };
-
+const distribution = (tag: ITag) => {
+  router.push({
+    name: 'distribution',
+    query: {
+      tagCode: tag.tagCode,
+    },
+  });
+};
 /* 分页事件触发 */
 const pageChange = (
   pagination: TablePaginationConfig,

@@ -47,6 +47,7 @@ const back = () => {
   reset();
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.sizeId) {
     const { data } = await createLibrarySize(form.value);

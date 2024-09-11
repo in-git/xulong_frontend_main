@@ -81,6 +81,7 @@ const selectItem = (data: any) => {
   console.log(data);
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.stationId) {
     /* 添加 */

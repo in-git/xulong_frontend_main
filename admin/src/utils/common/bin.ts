@@ -9,7 +9,7 @@ type RowOptionsParams<T> = {
 
 /* 把数据库的值转成下拉列表,菜单等 */
 export const rowsToOptions = <T>(config: RowOptionsParams<T>): LabeledValue[] => {
-  return config.rows.map(e => {
+  return config.rows?.map(e => {
     return {
       label: (e as any)[config.labelKey],
       value: (e as any)[config.valueKey],
@@ -23,6 +23,9 @@ export const isDev = () => {
 };
 export const fetchOptions = <T>(options: Ref<LabeledValue[]>, data: RowOptionsParams<T>) => {
   if (options.value.length === 0) {
+    if (!data.rows) {
+      data.rows = [];
+    }
     options.value = rowsToOptions(data);
     options.value.unshift({
       label: '所有',

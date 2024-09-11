@@ -35,4 +35,21 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof ITemplate, Rule[]> = {
+  resolutionId: [],
+  scale: [],
+  templateId: [],
+  templateName: [{ required: true }],
+  templateColor: [],
+  templateData: [],
+  imgSrc: [],
+  deptId: [],
+  share: [],
+  resolution: [],
+  resolutionDesc: [],
+  resolutionWidth: [],
+  resolutionHeight: [],
+  templateList: [],
+  major: [],
+  goodsList: [],
+};

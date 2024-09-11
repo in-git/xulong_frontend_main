@@ -46,20 +46,29 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { addStore, updateStore } from '@/api/modules/auth/store';
+import { notify } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.id) {
+    const { data } = await addStore(form.value);
+    result = data;
     /* 添加 */
   } else {
+    const { data } = await updateStore(form.value);
+    result = data;
     /* 修改 */
   }
-  reset();
-  list();
+  table.value.loading = true;
+  notify(result);
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

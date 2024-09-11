@@ -5,13 +5,15 @@ const columns: any[] = [
     title: '价签图片',
     dataIndex: 'imgSrc',
     width: 120,
+    show: true,
   },
   {
     title: '价签编码',
     dataIndex: 'tagCode',
+    show: true,
   },
 
-  { title: '店名', dataIndex: 'storeName' },
+  { title: '店名', dataIndex: 'storeName', show: true },
   {
     title: '价签状态',
     dataIndex: 'status',
@@ -19,6 +21,7 @@ const columns: any[] = [
   {
     title: '价签尺寸',
     dataIndex: 'resolutionDesc',
+    show: true,
   },
   {
     title: '信号',
@@ -43,14 +46,14 @@ const columns: any[] = [
   { title: '区域', dataIndex: 'location' },
   // { title: "价签ID", dataIndex: "tagId" },
   // { title: "剩余电量", dataIndex: "power" },
-  { title: '基站名称', dataIndex: 'stationName' },
+  { title: '基站名称', dataIndex: 'stationName', show: true },
   // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
   // { title: "商品ID", dataIndex: "goodsId" },
   // { title: "模板ID", dataIndex: "templateId" },
   // { title: "价签ID", dataIndex: "stationId" },
   // { title: "价签尺寸", dataIndex: "resolutionId" },
-  { title: '商品', dataIndex: 'goodsName', width: 180 },
-  { title: '条形码', dataIndex: 'barcode', width: 180 },
+  { title: '商品', dataIndex: 'goodsName', width: 180, show: true },
+  { title: '条形码', dataIndex: 'barcode', width: 180, show: true },
   // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
   // { title: "分辨率高度", dataIndex: "resolutionHeight" },
   // { title: "基站编码", dataIndex: "stationNum" },
@@ -71,6 +74,7 @@ const columns: any[] = [
     dataIndex: 'operation',
     fixed: 'right',
     width: 120,
+    show: true,
   },
 ];
 const columnsRef = ref(columns);

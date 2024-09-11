@@ -64,7 +64,7 @@ export const updateTemplate = (data: ITemplate) => {
   return axios.put<IResponse<any>>(`${prefix}`, data);
 };
 
-export const delTemplate = (id: Array<string>) => {
+export const delTemplate = (id: Array<string | number>) => {
   return axios.delete<IResponse<any>>(`${prefix}/${id}`);
 };
 

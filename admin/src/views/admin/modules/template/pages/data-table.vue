@@ -29,6 +29,12 @@
             编辑
             <EditOutlined />
           </a-button>
+          <a-button type="link" @click="draw(record as any)">绘制</a-button>
+          <XConfirm @confirm="remove(record[table.rowKey])">
+            <a-button danger type="link">
+              <DeleteOutlined />
+            </a-button>
+          </XConfirm>
         </template>
         <template v-else-if="column.key === 'imgSrc'">
           <a-button type="text" @click="imageVisible = !imageVisible">
@@ -60,9 +66,11 @@ import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
 import { EyeOutlined } from '@ant-design/icons-vue';
+import type { ITemplate } from '@/api/modules/esl/template';
 
 const imageVisible = ref(false);
 
+const draw = (record: ITemplate) => {};
 /* 行事件 */
 const customRow = (record: any) => {
   return {

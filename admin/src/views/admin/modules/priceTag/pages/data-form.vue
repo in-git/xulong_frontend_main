@@ -10,6 +10,7 @@
         ref="formRef"
         :label-col="{ span: 4 }"
         :wrapper-col="{ span: 8 }"
+        :disabled="isAdmin()"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item label="价签编码">
@@ -45,20 +46,22 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { isAdmin } from '@/utils/auth/perm';
+import { updatePriceTag } from '@/api/modules/esl/priceTag';
 
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
-  if (!form.value.tagId) {
-    /* 添加 */
-  } else {
-    /* 修改 */
+  if (form.value.tagId) {
+    const { data } = await updatePriceTag(form.value);
+    result = data;
   }
-  reset();
-  list();
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

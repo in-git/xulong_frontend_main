@@ -20,10 +20,7 @@
           </a-form-item>
           <template v-if="form.sizeId">
             <a-form-item label="素材类型">
-              <a-radio-group
-                v-model:value="form.type"
-                :options="materialCategoryOptions"
-              ></a-radio-group>
+              <material-category v-model="form.type" />
             </a-form-item>
             <a-form-item label="上传文件">
               <a-upload-dragger
@@ -69,7 +66,7 @@
 <script setup lang="ts">
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
-import { materialCategoryOptions, listLibrarySizeOptions } from '../data/options';
+import { listLibrarySizeOptions } from '../data/options';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { isOptions } from '@/data/system.options';

@@ -55,6 +55,7 @@ const back = () => {
   reset();
 };
 const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.resolutionId) {
     /* 添加 */

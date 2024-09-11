@@ -11,7 +11,8 @@
 </template>
 
 <script setup lang="ts">
-import { themeTypeOptions, getThemeDictType } from '@/api/modules/utils/data';
+import { themeTypeOptions } from '@/api/modules/utils/data';
+import { getThemeDictType } from '@/api/modules/utils/dict.data';
 
 const modelValue = defineModel('modelValue');
 onMounted(() => {

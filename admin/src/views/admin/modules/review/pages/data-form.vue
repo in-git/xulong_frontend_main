@@ -36,15 +36,16 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const submit = () => {
+const submit = async () => {
+  table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.resId) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  reset();
-  list();
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();
