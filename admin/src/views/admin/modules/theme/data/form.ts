@@ -1,5 +1,6 @@
 import type { LcdTheme } from '@/api/modules/lcd/theme';
-import type { Rule } from 'ant-design-vue/es/form';
+import type { FormProps, Rule } from 'ant-design-vue/es/form';
+import type { FormHTMLAttributes } from 'vue';
 
 const formObj: LcdTheme = {
   themeId: '',

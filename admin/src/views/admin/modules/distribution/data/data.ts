@@ -9,16 +9,20 @@ type DistributionQuery = {
 type DistributionConfig = {
   templateId: string;
   productId: string;
+  stationId: string;
   tagId: string;
 };
+
 export const distributionQuery = useQuery<DistributionQuery>({
   templateId: '',
   resolutionId: '',
 });
+
 export const distributionConfig = ref<DistributionConfig>({
   templateId: '',
   productId: '',
   tagId: '',
+  stationId: '',
 });
 
 export const currentStep = ref(-1);
@@ -42,9 +46,11 @@ interface DistributionStep {
   id: string;
   key: 'templateId' | 'productId' | 'tagId';
 }
+
 export const setDistributionStep = (step: DistributionStep) => {
   if (step.id) {
     distributionSteps.value[step.index].status = 'finish';
+    distributionSteps.value[step.index].description = step.id;
     distributionConfig.value[step.key] = step.id;
   }
 };

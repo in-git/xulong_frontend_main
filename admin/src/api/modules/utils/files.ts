@@ -8,6 +8,23 @@ import { message } from 'ant-design-vue';
 import { useUploadFile } from '@/utils/file/file';
 import { joinUrl } from '@/utils/file/format';
 
+export interface UploadResult {
+  sum: number;
+  suc: number;
+  exists: number;
+  unknown: number;
+  tips: any[];
+}
+
+export interface UploadGroupParams {
+  uploadType: '0' | '1' | '';
+  downloadType: '0' | '1' | '';
+  downloadLink: string;
+  uploadLink: string;
+  uploadText: string;
+  showResult: boolean;
+}
+
 interface OssResponse {
   bucket: string;
   accessKeyId: string;
@@ -118,7 +135,7 @@ export const uploadTemplate = async (config: UploadParams) => {
   if (config.type) {
     formData.append('type', config.type);
   }
-  return axios.post(joinUrl(BASE_URL, config.link), formData, {
+  return axios.post<IResponse<UploadResult>>(joinUrl(BASE_URL, config.link), formData, {
     headers: {
       Authorization: getToken(),
     },

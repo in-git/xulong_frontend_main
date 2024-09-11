@@ -8,19 +8,18 @@
             :disabled="!distributionConfig.templateId || !distributionConfig.productId"
           >
             <a-button @click="previewImage">预览</a-button>
-            <a-button type="primary">下发</a-button>
+            <a-button type="primary" @click="distribution">下发</a-button>
           </a-button-group>
         </div>
       </div>
       <div class="flex flex-1 justify-center items-center w-[100%]">
-        <a-steps
-          direction="vertical"
-          :current="currentStep"
-          :items="distributionSteps"
-          v-if="!distributionConfig.tagId || !distributionConfig.templateId"
-        ></a-steps>
+        <div v-if="!distributionConfig.tagId || !distributionConfig.templateId" class="w-[60%]">
+          <a-steps direction="vertical" :current="currentStep" :items="distributionSteps"></a-steps>
+        </div>
         <div class="preview w-[100%] h-[100%] flex justify-center items-center" v-else>
-          <a-image :src="imageSrc" />
+          <a-spin :spinning="loading" class="w-[100%] h-[100%]">
+            <a-image :src="imageSrc" />
+          </a-spin>
         </div>
       </div>
     </div>
@@ -30,16 +29,33 @@
 <script setup lang="ts">
 import { preview, saveAndSend } from '@/api/modules/esl/priceTag';
 import { distributionSteps, currentStep, distributionConfig } from '../data/data';
+import { screenList } from '../screen/screen';
+import { notify } from '@/utils/common/common';
+
 const imageSrc = ref();
+const loading = ref(false);
 
 const previewImage = async () => {
-  if (!distributionConfig.value.productId || !distributionConfig.value.templateId) return;
+  if (!distributionConfig.value.tagId || !distributionConfig.value.templateId) return;
+  loading.value = true;
   const { data } = await preview({
-    goodsList: [],
+    goodsList: screenList.value,
     templateId: distributionConfig.value.templateId,
     tagCode: distributionConfig.value.tagId,
   });
+  loading.value = false;
   imageSrc.value = data.data;
+};
+/* 下发 */
+const distribution = async () => {
+  const { data } = await saveAndSend({
+    tagId: distributionConfig.value.tagId,
+    templateId: distributionConfig.value.tagId,
+    goodsId: distributionConfig.value.productId,
+    stationId: distributionConfig.value.stationId,
+    goodsList: screenList.value,
+  });
+  notify(data);
 };
 watch(
   distributionConfig,

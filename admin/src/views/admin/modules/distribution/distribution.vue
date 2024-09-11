@@ -9,11 +9,16 @@
       <DistributionCanvas />
       <div class="flex flex-col h-[100%] overflow-y-auto w-[300px]">
         <div class="p-2">
-          <a-segmented block :options="options" v-model:value="current"></a-segmented>
+          <a-segmented
+            block
+            :options="distributionSelectorOptions"
+            v-model:value="current"
+          ></a-segmented>
         </div>
 
         <ProductSelector @select="selectProduct" v-show="current === 'product'"></ProductSelector>
         <TagSelector @select="selectTag" v-show="current === 'tag'"></TagSelector>
+        <Screen v-show="current === 'screen'"></Screen>
       </div>
     </div>
   </a-card>
@@ -22,11 +27,14 @@
 <script setup lang="ts">
 import DistributionCanvas from './canvas/DistributionCanvas.vue';
 import { distributionConfig, setDistributionStep } from './data/data';
+import { distributionSelectorOptions } from './data/options';
+import Screen from './screen/Screen.vue';
 import type { ITemplate } from '@/api/modules/esl/template';
 import type { Goods } from '@/api/modules/data/goods';
 import type { ITag } from '@/api/modules/esl/priceTag';
+import { currentScreen } from './screen/screen';
 
-const current = ref('product');
+const current = ref('tag');
 
 const route = useRoute();
 
@@ -51,6 +59,7 @@ const selectProduct = (data: Goods) => {
     id: data.goodsId!,
     key: 'productId',
   });
+  currentScreen.value.value = distributionConfig.value.productId;
 };
 onMounted(() => {
   const data: any = route.query;
@@ -79,20 +88,6 @@ onMounted(() => {
     setDistributionStep(e);
   });
 });
-const options = [
-  {
-    label: '选择商品',
-    value: 'product',
-  },
-  {
-    label: '选择标签',
-    value: 'tag',
-  },
-  {
-    label: '选择屏幕',
-    value: 'screen',
-  },
-];
 </script>
 
 <style lang="scss" scoped>

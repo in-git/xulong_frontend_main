@@ -69,7 +69,8 @@
                     </span>
                   </div>
                   <button
-                    type="submit"
+                    @click="create"
+                    type="button"
                     class="border create w-[200px] flex justify-center items-center flex-1"
                   >
                     <span class="text-[2rem]">绘制</span>
@@ -107,7 +108,12 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
+const create = () => {
+  if (!formRef.value) return;
 
+  const isTruly = formRef.value.validate();
+  if (isTruly) displayCanvas.value = true;
+};
 const setWH = (e: IResolution) => {
   form.value.width = e.width;
   form.value.height = e.height;
