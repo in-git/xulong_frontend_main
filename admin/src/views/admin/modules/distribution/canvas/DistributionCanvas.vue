@@ -13,7 +13,7 @@
         </div>
       </div>
       <div class="flex flex-1 justify-center items-center w-[100%]">
-        <div v-if="!distributionConfig.tagId || !distributionConfig.templateId" class="w-[60%]">
+        <div v-if="!distributionConfig.productId || !distributionConfig.templateId" class="w-[60%]">
           <a-steps direction="vertical" :current="currentStep" :items="distributionSteps"></a-steps>
         </div>
         <div class="preview w-[100%] h-[100%] flex justify-center items-center" v-else>
@@ -36,12 +36,12 @@ const imageSrc = ref();
 const loading = ref(false);
 
 const previewImage = async () => {
-  if (!distributionConfig.value.tagId || !distributionConfig.value.templateId) return;
+  if (!distributionConfig.value.productId || !distributionConfig.value.templateId) return;
   loading.value = true;
   const { data } = await preview({
     goodsList: screenList.value,
     templateId: distributionConfig.value.templateId,
-    tagCode: distributionConfig.value.tagId,
+    tagCode: distributionConfig.value.tagCode,
   });
   loading.value = false;
   imageSrc.value = data.data;
@@ -49,8 +49,8 @@ const previewImage = async () => {
 /* 下发 */
 const distribution = async () => {
   const { data } = await saveAndSend({
-    tagId: distributionConfig.value.tagId,
-    templateId: distributionConfig.value.tagId,
+    tagId: distributionConfig.value.tagCode,
+    templateId: distributionConfig.value.tagCode,
     goodsId: distributionConfig.value.productId,
     stationId: distributionConfig.value.stationId,
     goodsList: screenList.value,

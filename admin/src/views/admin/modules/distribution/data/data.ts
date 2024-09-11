@@ -1,28 +1,19 @@
-import { useQuery } from '@/hooks/table';
 import type { StepProps } from 'ant-design-vue';
-
-type DistributionQuery = {
-  templateId: string;
-  resolutionId: string;
-};
 
 type DistributionConfig = {
   templateId: string;
   productId: string;
   stationId: string;
-  tagId: string;
+  tagCode: string;
+  resolutionId: string;
 };
-
-export const distributionQuery = useQuery<DistributionQuery>({
-  templateId: '',
-  resolutionId: '',
-});
 
 export const distributionConfig = ref<DistributionConfig>({
   templateId: '',
   productId: '',
-  tagId: '',
+  tagCode: '',
   stationId: '',
+  resolutionId: '',
 });
 
 export const currentStep = ref(-1);
@@ -51,6 +42,7 @@ export const setDistributionStep = (step: DistributionStep) => {
   if (step.id) {
     distributionSteps.value[step.index].status = 'finish';
     distributionSteps.value[step.index].description = step.id;
+    // @ts-ignore
     distributionConfig.value[step.key] = step.id;
   }
 };

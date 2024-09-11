@@ -55,14 +55,11 @@
 <script setup lang="ts">
 import { useQuery, useTable } from '@/hooks/table';
 import { listPriceTag, type ITag } from '@/api/modules/esl/priceTag';
-import type { IQuery } from '@/api/config/types';
 
 const query = useQuery<ITag>();
 const table = useTable<ITag>();
 
-const props = defineProps<{
-  query?: IQuery<ITag>;
-}>();
+const props = defineProps<Partial<ITag>>();
 
 const tagCode = defineModel<string>('tagCode');
 const modalValue = defineModel<ITag>('modalValue');
@@ -92,10 +89,13 @@ const search = () => {
   getTags();
 };
 onMounted(() => {
-  if (props.query) {
-    query.value = props.query;
-  }
+  query.value = Object.assign(query.value, props);
   getTags();
+});
+defineExpose<{
+  loadData: () => any;
+}>({
+  loadData: getTags,
 });
 </script>
 

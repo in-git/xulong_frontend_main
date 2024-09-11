@@ -30,34 +30,36 @@
       </div>
     </a-card>
 
-    <ul class="grid gap-4 p-4" :class="[`grid-cols-${column ? 1 : 2}`]">
-      <li
-        v-for="item in table.data"
-        :key="item.templateId"
-        :class="{ active: current === item.templateId }"
-        class="cursor-pointer"
-        @click="selectItem(item)"
-      >
-        <a-card :body-style="{ padding: '1rem' }">
-          <template #cover>
-            <XImage
-              style="object-fit: contain"
-              :height="column ? 160 : 96"
-              :src="item.imgSrc"
-            ></XImage>
-          </template>
-          <a-card-meta :title="item.templateName || '无标题'">
-            <template #description>
-              <div class="flex gap-2 items-center flex-nowrap text-nowrap">
-                {{ item.resolutionDesc }}
-                <a-divider type="vertical"></a-divider>
-                {{ item.resolutionWidth }} x {{ item.resolutionHeight }}
-              </div>
+    <a-spin :spinning="table.loading">
+      <ul class="grid gap-4 p-4" :class="[`grid-cols-${column ? 1 : 2}`]">
+        <li
+          v-for="item in table.data"
+          :key="item.templateId"
+          :class="{ active: current === item.templateId }"
+          class="cursor-pointer"
+          @click="selectItem(item)"
+        >
+          <a-card :body-style="{ padding: '1rem' }">
+            <template #cover>
+              <XImage
+                style="object-fit: contain"
+                :height="column ? 160 : 96"
+                :src="item.imgSrc"
+              ></XImage>
             </template>
-          </a-card-meta>
-        </a-card>
-      </li>
-    </ul>
+            <a-card-meta :title="item.templateName || '无标题'">
+              <template #description>
+                <div class="flex gap-2 items-center flex-nowrap text-nowrap">
+                  {{ item.resolutionDesc }}
+                  <a-divider type="vertical"></a-divider>
+                  {{ item.resolutionWidth }} x {{ item.resolutionHeight }}
+                </div>
+              </template>
+            </a-card-meta>
+          </a-card>
+        </li>
+      </ul>
+    </a-spin>
   </div>
 </template>
 
@@ -77,6 +79,7 @@ const column = ref(false);
 const table = useTable<ITemplate>();
 
 const getList = async () => {
+  templateQuery.value = Object.assign(templateQuery.value, props);
   try {
     table.value.loading = true;
     const { data } = await listTemplate(templateQuery.value);
@@ -102,8 +105,13 @@ const onChange = (page: number, pageSize: number) => {
   getList();
 };
 onMounted(() => {
-  templateQuery.value = Object.assign(templateQuery.value, props);
   getList();
+});
+
+defineExpose<{
+  loadData: () => any;
+}>({
+  loadData: getList,
 });
 </script>
 
