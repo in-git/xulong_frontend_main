@@ -1,46 +1,48 @@
 <template>
-  <div class="flex gap-4 flex-col">
-    <div class="grid lg:grid-cols-2 gap-4 flex-wrap">
-      <a-card title="快捷导航" class="flex-1">
-        <div class="grid grid-cols-3 gap-8">
-          <a-card>批量下发</a-card>
-          <a-card>批量下发</a-card>
-          <a-card>批量下发</a-card>
-        </div>
-      </a-card>
+  <a-spin class="w-[100%]" :spinning="loading">
+    <div class="flex gap-4 flex-col">
+      <div class="grid lg:grid-cols-2 gap-4 flex-wrap">
+        <a-card title="快捷导航" class="flex-1">
+          <div class="grid grid-cols-3 gap-8">
+            <a-card>批量下发</a-card>
+            <a-card>批量下发</a-card>
+            <a-card>批量下发</a-card>
+          </div>
+        </a-card>
 
-      <a-card class="flex-1 status" :loading="loading" title="状态">
-        <div class="grid grid-cols-3 gap-4" v-if="state">
-          <a-card :body-style="{ padding: 0 }">
-            <h1>标签状态</h1>
-            <div class="tag-items">
-              <a-statistic title="在线设备" :value="state.tag.online" />
-              <a-statistic title="离线设备" :value="state.tag.offline" />
-            </div>
-          </a-card>
-          <a-card :body-style="{ padding: 0 }">
-            <h1>基站状态</h1>
-            <div class="tag-items">
-              <a-statistic title="在线设备" :value="state.station.online" />
-              <a-statistic title="离线设备" :value="state.station.offline" />
-            </div>
-          </a-card>
+        <a-card class="flex-1 status" :loading="loading" title="状态">
+          <div class="grid grid-cols-3 gap-4" v-if="state">
+            <a-card :body-style="{ padding: 0 }">
+              <h1>标签状态</h1>
+              <div class="tag-items">
+                <a-statistic title="在线设备" :value="state.tag.online" />
+                <a-statistic title="离线设备" :value="state.tag.offline" />
+              </div>
+            </a-card>
+            <a-card :body-style="{ padding: 0 }">
+              <h1>基站状态</h1>
+              <div class="tag-items">
+                <a-statistic title="在线设备" :value="state.station.online" />
+                <a-statistic title="离线设备" :value="state.station.offline" />
+              </div>
+            </a-card>
 
-          <a-card :body-style="{ padding: 0 }">
-            <h1>下发日志</h1>
-            <div class="tag-items">
-              <a-statistic title="已完成" :value="state.queue.updated" />
-              <a-statistic title="已过期" :value="state.queue.timeout" />
-              <a-statistic title="更新中" :value="state.queue.updating" />
-            </div>
-          </a-card>
-        </div>
+            <a-card :body-style="{ padding: 0 }">
+              <h1>下发日志</h1>
+              <div class="tag-items">
+                <a-statistic title="已完成" :value="state.queue.updated" />
+                <a-statistic title="已过期" :value="state.queue.timeout" />
+                <a-statistic title="更新中" :value="state.queue.updating" />
+              </div>
+            </a-card>
+          </div>
+        </a-card>
+      </div>
+      <a-card title="设备变动">
+        <div id="device" :key="update"></div>
       </a-card>
     </div>
-    <a-card title="设备变动">
-      <div id="device" :key="update"></div>
-    </a-card>
-  </div>
+  </a-spin>
 </template>
 
 <script setup lang="ts">

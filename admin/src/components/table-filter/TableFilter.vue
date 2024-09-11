@@ -9,7 +9,7 @@
       <template #content>
         <div class="pop-content">
           <ul class="w-100 grid grid-cols-2 gap-x-8">
-            <li v-for="item in computedColumns">
+            <li v-for="item in cols">
               <div>
                 {{ item.title }}
               </div>
@@ -37,13 +37,13 @@
 <script setup lang="ts">
 import useColumnsStore from '@/store/columns/index';
 import { formatColumns } from '@/utils/common/common';
-import { message, type TableColumnType } from 'ant-design-vue';
+import { type TableColumnType } from 'ant-design-vue';
 
 interface ColumnProps extends TableColumnType {
   show?: boolean;
 }
 const emit = defineEmits(['update:columns']);
-const cols = ref<ColumnProps[]>([]);
+const cols = ref<any[]>([]);
 
 const store = useColumnsStore();
 
@@ -55,6 +55,13 @@ const props = defineProps<{
 }>();
 
 const onChange = () => {
+  store.$state = store.$state.map(e => {
+    if (e.moduleName === props.moduleName) {
+      e.columns = cols.value;
+      return e;
+    }
+    return e;
+  });
   emit('update:columns', cols.value);
 };
 /**
@@ -86,13 +93,6 @@ const reset = () => {
  * 没有存储则创建，有则读取
  */
 const init = () => {
-  const colArr = props.columns.map(e => {
-    if (typeof e.show === 'undefined') {
-      e.show = true;
-    }
-    return e;
-  });
-
   const target = store.$state.find(e => {
     if (e.moduleName === props.moduleName) {
       return e;
@@ -100,7 +100,18 @@ const init = () => {
     return null;
   });
   if (!target) {
-    reset();
+    /* 初始化 */
+    let columns = props.raw.map(e => {
+      if (typeof e.show === 'undefined') {
+        e.show = true;
+      }
+      return e;
+    });
+    store.$state.push({
+      columns: columns as any,
+      moduleName: props.moduleName,
+    });
+    cols.value = props.raw;
   } else {
     cols.value = target.columns;
   }
@@ -108,11 +119,6 @@ const init = () => {
 onMounted(() => {
   init();
   emit('update:columns', cols.value);
-});
-
-const computedColumns: any = computed(() => {
-  init();
-  return cols.value;
 });
 </script>
 

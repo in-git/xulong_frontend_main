@@ -3,32 +3,51 @@
     <div class="h-[100%] flex flex-col w-[100%] px-4">
       <div class="flex justify-between head p-4 items-center font-bold text-[1.5rem]">
         <div>预览图</div>
+        <div>
+          <a-button-group
+            :disabled="!distributionConfig.templateId || !distributionConfig.productId"
+          >
+            <a-button @click="previewImage">预览</a-button>
+            <a-button type="primary">下发</a-button>
+          </a-button-group>
+        </div>
       </div>
-      <div class="flex flex-1 justify-center items-center w-[100%] px-8">
-        <a-steps direction="vertical" :current="1" :items="items"></a-steps>
+      <div class="flex flex-1 justify-center items-center w-[100%]">
+        <a-steps
+          direction="vertical"
+          :current="currentStep"
+          :items="distributionSteps"
+          v-if="!distributionConfig.tagId || !distributionConfig.templateId"
+        ></a-steps>
+        <div class="preview w-[100%] h-[100%] flex justify-center items-center" v-else>
+          <a-image :src="imageSrc" />
+        </div>
       </div>
     </div>
   </a-card>
 </template>
 
 <script setup lang="ts">
-const description = 'This is a description.';
+import { preview, saveAndSend } from '@/api/modules/esl/priceTag';
+import { distributionSteps, currentStep, distributionConfig } from '../data/data';
+const imageSrc = ref();
 
-const items = [
-  {
-    title: '选择商品',
-    description: '这是商品名称香蕉',
+const previewImage = async () => {
+  if (!distributionConfig.value.productId || !distributionConfig.value.templateId) return;
+  const { data } = await preview({
+    goodsList: [],
+    templateId: distributionConfig.value.templateId,
+    tagCode: distributionConfig.value.tagId,
+  });
+  imageSrc.value = data.data;
+};
+watch(
+  distributionConfig,
+  () => {
+    previewImage();
   },
-  {
-    title: '选择标签',
-    description,
-    subTitle: 'Left 00:00:08',
-  },
-  {
-    title: '选择模板',
-    description,
-  },
-];
+  { immediate: true, deep: true },
+);
 </script>
 
 <style lang="scss" scoped>
@@ -41,5 +60,8 @@ const items = [
   .head {
     border-bottom: 1px solid var(--border-color);
   }
+}
+.preview {
+  background: var(--background-color);
 }
 </style>

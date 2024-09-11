@@ -118,5 +118,5 @@ export const saveAndSend = (data: Partial<ITag> & { goodsList: any[] }) => {
 };
 
 export const preview = (params: { goodsList: any[]; templateId?: string; tagCode: string }) => {
-  return axios.post('/priceTag/priceTag/preview', params);
+  return axios.post<IResponse>('/priceTag/priceTag/preview', params);
 };

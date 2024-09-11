@@ -1,22 +1,29 @@
 <template>
   <div class="template">
     <a-card class="sticky top-0 z-10" :bordered="false" :body-style="{ padding: '1rem' }">
-      <div class="font-bold text-[1.5rem] flex justify-between items-center">
-        <div>选择标签</div>
-      </div>
-
-      <div class="my-4">
-        <a-pagination
-          v-model:current="query.pageNum"
-          :page-size="query.pageSize"
-          :total="query.total"
-          size="small"
-          @change="onChange"
-          responsive
-          showLessItems
-          showQuickJumper
-          simple
-        ></a-pagination>
+      <div class="flex flex-col gap-4">
+        <div class="font-bold text-[1.5rem] flex justify-between items-center">
+          <div>选择标签</div>
+        </div>
+        <a-input-search
+          allow-clear
+          placeholder="请输入标签代码"
+          v-model:value="query.tagCode"
+          @search="search"
+        />
+        <div>
+          <a-pagination
+            v-model:current="query.pageNum"
+            :page-size="query.pageSize"
+            :total="query.total"
+            size="small"
+            @change="onChange"
+            responsive
+            showLessItems
+            showQuickJumper
+            simple
+          ></a-pagination>
+        </div>
       </div>
     </a-card>
 
@@ -59,6 +66,7 @@ const props = defineProps<{
 
 const tagCode = defineModel<string>('tagCode');
 const modalValue = defineModel<ITag>('modalValue');
+const emit = defineEmits(['select']);
 
 const getTags = async () => {
   table.value.loading = true;
@@ -76,6 +84,12 @@ const onChange = (page: number, pageSize: number) => {
 const selectItem = (tag: ITag) => {
   modalValue.value = tag;
   tagCode.value = tag.tagCode;
+  emit('select', tag);
+};
+
+const search = () => {
+  query.value.pageNum = 1;
+  getTags();
 };
 onMounted(() => {
   if (props.query) {

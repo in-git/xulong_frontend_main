@@ -26,5 +26,11 @@ export default createRouter({
         },
       ],
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: '404',
+      meta: { title: '404' },
+      component: () => import('@/views/admin/layout/login/login.vue'),
+    },
   ],
 });

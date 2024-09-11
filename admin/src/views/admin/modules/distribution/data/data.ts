@@ -1,4 +1,5 @@
 import { useQuery } from '@/hooks/table';
+import type { StepProps } from 'ant-design-vue';
 
 type DistributionQuery = {
   templateId: string;
@@ -19,3 +20,31 @@ export const distributionConfig = ref<DistributionConfig>({
   productId: '',
   tagId: '',
 });
+
+export const currentStep = ref(-1);
+export const distributionSteps = ref<StepProps[]>([
+  {
+    title: '选择商品',
+    description: '请选择商品',
+  },
+  {
+    title: '选择标签',
+    description: '请选择标签',
+  },
+  {
+    title: '选择模板',
+    description: '请选择模板',
+  },
+]);
+
+interface DistributionStep {
+  index: 0 | 1 | 2;
+  id: string;
+  key: 'templateId' | 'productId' | 'tagId';
+}
+export const setDistributionStep = (step: DistributionStep) => {
+  if (step.id) {
+    distributionSteps.value[step.index].status = 'finish';
+    distributionConfig.value[step.key] = step.id;
+  }
+};

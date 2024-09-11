@@ -5,11 +5,11 @@
       :bordered="false"
       :body-style="{ padding: '1rem' }"
     >
-      <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-4">
         <div class="font-bold text-[1.5rem] flex justify-between items-center">选择商品</div>
         <a-input-search
           allow-clear
-          placeholder="请输入模版名称"
+          placeholder="请输入商品名称"
           v-model:value="query.goodsName"
           @search="search"
         />
@@ -35,6 +35,7 @@
       :loading="table.loading"
       :load-more="true"
       split
+      class="p-2"
     >
       <template #renderItem="{ item }">
         <a-list-item
@@ -65,7 +66,7 @@ import type { IQuery } from '@/api/config/types';
 const query = useQuery<Goods>();
 const productId = defineModel<string>('productId');
 const modalValue = defineModel<Goods>('modalValue');
-
+const emit = defineEmits(['select']);
 const props = defineProps<{
   query?: IQuery<Goods>;
 }>();
@@ -81,6 +82,7 @@ const getProduct = async () => {
 const selectItem = (item: Goods) => {
   modalValue.value = item;
   productId.value = item.goodsId;
+  emit('select', item);
 };
 onMounted(() => {
   if (props.query) {

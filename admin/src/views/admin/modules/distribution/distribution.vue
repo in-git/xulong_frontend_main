@@ -2,8 +2,9 @@
   <a-card class="distribution relative" :body-style="{ height: '100%', padding: '0' }">
     <div class="flex h-[100%]">
       <TemplateSelector
-        :query="templateQuery"
         v-model="distributionConfig.templateId"
+        @select="selectTemplate"
+        :template-id="distributionConfig.templateId"
       ></TemplateSelector>
       <DistributionCanvas />
       <div class="flex flex-col h-[100%] overflow-y-auto w-[300px]">
@@ -11,32 +12,72 @@
           <a-segmented block :options="options" v-model:value="current"></a-segmented>
         </div>
 
-        <ProductSelector v-if="current === 'product'"></ProductSelector>
-        <TagSelector v-else-if="current === 'tag'"></TagSelector>
+        <ProductSelector @select="selectProduct" v-show="current === 'product'"></ProductSelector>
+        <TagSelector @select="selectTag" v-show="current === 'tag'"></TagSelector>
       </div>
     </div>
   </a-card>
 </template>
 
 <script setup lang="ts">
-import { useQuery } from '@/hooks/table';
 import DistributionCanvas from './canvas/DistributionCanvas.vue';
-import { distributionConfig } from './data/data';
-import type { IQuery } from '@/api/config/types';
+import { distributionConfig, setDistributionStep } from './data/data';
 import type { ITemplate } from '@/api/modules/esl/template';
+import type { Goods } from '@/api/modules/data/goods';
+import type { ITag } from '@/api/modules/esl/priceTag';
 
-const templateQuery = useQuery<IQuery<ITemplate>>({
-  templateId: '',
-});
 const current = ref('product');
 
 const route = useRoute();
+
+const selectTag = (data: ITag) => {
+  setDistributionStep({
+    index: 1,
+    id: data.tagCode!,
+    key: 'tagId',
+  });
+};
+const selectTemplate = (data: ITemplate) => {
+  setDistributionStep({
+    index: 2,
+    id: data.templateId!,
+    key: 'templateId',
+  });
+};
+
+const selectProduct = (data: Goods) => {
+  setDistributionStep({
+    index: 0,
+    id: data.goodsId!,
+    key: 'productId',
+  });
+};
 onMounted(() => {
   const data: any = route.query;
-  if (!data && !data.productId && !data.tagId && !data.templateId) return;
-  distributionConfig.value = data;
-
-  templateQuery.value.templateId = distributionConfig.value.templateId;
+  if (
+    !data ||
+    (Object.keys(data).length === 0 && !data.productId && !data.tagCode && !data.templateId)
+  )
+    return;
+  [
+    {
+      index: 0,
+      id: data.goodsId,
+      key: 'productId',
+    },
+    {
+      index: 1,
+      id: data.tagCode,
+      key: 'tagId',
+    },
+    {
+      index: 2,
+      id: data.templateId,
+      key: 'templateId',
+    },
+  ].forEach((e: any) => {
+    setDistributionStep(e);
+  });
 });
 const options = [
   {
@@ -46,6 +87,10 @@ const options = [
   {
     label: '选择标签',
     value: 'tag',
+  },
+  {
+    label: '选择屏幕',
+    value: 'screen',
   },
 ];
 </script>

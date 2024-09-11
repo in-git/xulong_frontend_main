@@ -62,14 +62,11 @@
 </template>
 
 <script setup lang="ts">
-import type { IQuery } from '@/api/config/types';
 import { listTemplate, type ITemplate } from '@/api/modules/esl/template';
 import { useQuery, useTable } from '@/hooks/table';
 import { TableOutlined, UnorderedListOutlined } from '@ant-design/icons-vue';
 
-const props = defineProps<{
-  query: IQuery<ITemplate>;
-}>();
+const props = defineProps<Partial<ITemplate>>();
 
 const current = defineModel<string>('id');
 
@@ -95,8 +92,6 @@ const search = () => {
   getList();
 };
 const selectItem = (item: ITemplate) => {
-  console.log(item);
-
   emit('select', item);
   current.value = item.templateId!;
 };
@@ -107,9 +102,7 @@ const onChange = (page: number, pageSize: number) => {
   getList();
 };
 onMounted(() => {
-  console.log(props.query);
-
-  if (props.query) templateQuery.value = props.query;
+  templateQuery.value = Object.assign(templateQuery.value, props);
   getList();
 });
 </script>
