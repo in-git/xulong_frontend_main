@@ -42,6 +42,8 @@ const stage = ref({
 
 const current = defineModel<DragBox>('modelValue');
 onMounted(() => {
+  console.log(props.scale);
+
   if (!containerRef.value) return;
   const { width, height } = containerRef.value.getBoundingClientRect();
   stage.value.x = (width - props.width) / 2;
@@ -88,6 +90,7 @@ const selectItem = (item: DragBox) => {
 };
 
 const wheelEvent = (e: WheelEvent) => {
+  e.preventDefault();
   const delta = e.deltaY > 0 ? 0.1 : -0.1;
 
   const scaleDelta = Number(Math.min(Math.max(props.scale + delta, 0.2), 2).toFixed(1));

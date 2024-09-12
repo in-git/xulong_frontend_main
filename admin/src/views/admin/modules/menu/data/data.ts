@@ -7,7 +7,7 @@ export const query = useQuery<IMenu>({
   orderByColumn: 'order_num',
   isAsc: 'asc',
 });
-export const table = useTable({
+export const table = useTable<IMenu>({
   rowKey: 'menuId',
-  moduleName: 'menus',
+  moduleName: 'menu',
 });

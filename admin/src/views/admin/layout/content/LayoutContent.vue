@@ -6,7 +6,7 @@
     <a-layout class="flex flex-col gap-4">
       <LayoutHead></LayoutHead>
       <a-layout>
-        <a-layout-content>
+        <a-layout-content class="h-full">
           <Tabs>
             <RouterView />
           </Tabs>
@@ -32,5 +32,8 @@ onMounted(async () => {
 :deep(.ant-layout) {
   height: calc(100vh) !important;
   overflow-y: auto;
+}
+:deep(.ant-tabs-tabpanel) {
+  height: 100% !important;
 }
 </style>

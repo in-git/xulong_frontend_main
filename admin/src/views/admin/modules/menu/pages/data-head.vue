@@ -32,8 +32,11 @@
               批量删除
             </a-button>
           </a-popconfirm>
-
-          <TableFilter :raw="columns" :columns="columnsRef" :module-name="table.moduleName" />
+          <TableFilter
+            :raw="columns"
+            v-model:columns="columnsRef"
+            :module-name="table.moduleName"
+          />
         </div>
       </div>
     </a-card>

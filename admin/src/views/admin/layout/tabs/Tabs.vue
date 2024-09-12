@@ -1,5 +1,5 @@
 <template>
-  <a-card :body-style="{ padding: '1rem', paddingTop: '0', overflow: 'hidden' }" :bordered="false">
+  <a-card :body-style="{ padding: '1rem', paddingTop: '0' }" :bordered="false">
     <div class="flex justify-between items-center mt-4 flex-1 px-4">
       <a-breadcrumb>
         <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
@@ -91,5 +91,8 @@ const computedTab = computed(() => {
 :deep(.ant-tabs-tab) {
   padding: 4px 1rem !important;
   border-radius: 4px !important;
+}
+:deep(.ant-tabs-tabpanel) {
+  height: 100% !important;
 }
 </style>

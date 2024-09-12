@@ -1,6 +1,10 @@
 <template>
   <div class="template">
-    <a-card class="sticky top-0 z-10" :bordered="false" :body-style="{ padding: '1rem' }">
+    <a-card
+      class="sticky top-0 z-10"
+      :bordered="false"
+      :body-style="{ padding: '1rem', paddingTop: '0' }"
+    >
       <div class="font-bold text-[1.5rem] flex justify-between items-center">
         <div>选择模版</div>
         <div>

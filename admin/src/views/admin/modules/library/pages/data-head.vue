@@ -60,7 +60,6 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
-import { listLibrarySizeOptions, typeOptions } from '../data/options';
 
 const displayFilter = ref(true);
 </script>
