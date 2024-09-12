@@ -15,8 +15,16 @@
         }"
       >
         <template #renderItem="{ item }">
-          <div class="p-2 text-center m-2 flex flex-col">
-            <File actions :item="item"></File>
+          <div class="p-2 text-center m-2 flex flex-col relative">
+            <div class="absolute z-10 right-0 top-0">
+              <a-checkbox @change="onCheck(item.resId)"></a-checkbox>
+            </div>
+            <File
+              @on-delete="remove(item.resId)"
+              @on-edit="edit(item.resId)"
+              actions
+              :item="item"
+            ></File>
           </div>
         </template>
       </a-list>
@@ -26,7 +34,7 @@
 
 <script setup lang="ts">
 import { query, table } from '../data/data';
-import { list } from '../data/curd';
+import { edit, list, remove } from '../data/curd';
 import DataHead from './data-head.vue';
 
 /* 分页事件触发 */
@@ -34,6 +42,15 @@ const onChange = (page: number, pageSize: number) => {
   query.value.pageNum = page;
   query.value.pageSize = pageSize;
   list();
+};
+
+const onCheck = (id: string) => {
+  if (table.value.keys.includes(id)) {
+    table.value.keys = table.value.keys.filter(e => e !== id);
+  } else {
+    table.value.keys.push(id);
+  }
+  console.log(table.value.keys);
 };
 </script>
 

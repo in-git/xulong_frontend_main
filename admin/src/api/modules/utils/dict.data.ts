@@ -4,6 +4,7 @@ import type { LabeledValue } from 'ant-design-vue/es/select';
 
 const themeTypeOptions = ref<LabeledValue[]>([]);
 const materialCategoryOptions = ref<LabeledValue[]>([]);
+const materialFileTypeOptions = ref<LabeledValue[]>([]);
 
 /* 主题类型 */
 export const getThemeDictType = async () => {
@@ -16,7 +17,10 @@ export const getThemeDictType = async () => {
 };
 
 export const getMaterialCategoryOptions = async () => {
-  materialCategoryOptions.value = await getDictList(DICT_ENUM.THEME_CATEGORY);
+  materialCategoryOptions.value = await getDictList(DICT_ENUM.MATERIAL_CATEGORY);
+};
+export const getMaterialFileTypeOptions = async () => {
+  materialFileTypeOptions.value = await getDictList(DICT_ENUM.MATERIAL_TYPE);
 };
 
-export { themeTypeOptions, materialCategoryOptions };
+export { themeTypeOptions, materialCategoryOptions, materialFileTypeOptions };

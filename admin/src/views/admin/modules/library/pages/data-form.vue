@@ -9,40 +9,47 @@
         :model="form"
         ref="formRef"
         :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 14 }"
+        :wrapper-col="{ span: 12 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item :wrapper-col="{ span: 24 }" label="素材尺寸" help="必须先选尺寸">
-            <a-radio-group
-              v-model:value="form.sizeId"
-              :options="listLibrarySizeOptions"
-            ></a-radio-group>
+            <LibrarySizeOptions v-model="form.sizeId" />
           </a-form-item>
           <template v-if="form.sizeId">
-            <a-form-item label="素材类型">
-              <material-category v-model="form.type" />
+            <a-form-item label="文件类型">
+              <MaterialFileType v-model="form.type" />
             </a-form-item>
-            <a-form-item label="上传文件">
-              <a-upload-dragger
-                name="file"
-                v-model:fileList="fileList"
-                multiple
-                :maxCount="1"
-                :beforeUpload="() => false"
-                :accept="accept()"
-                @change="setUri"
-                :headers="{
-                  Authorization: `Bearer ${getToken()}`,
-                }"
-              >
-                <slot>
-                  <p class="ant-upload-drag-icon">
-                    <inbox-outlined></inbox-outlined>
-                  </p>
-                  <p class="ant-upload-text">Click or drag file to this area to upload</p>
-                  <p class="ant-upload-hint">将文件拖入此处进行上传</p>
-                </slot>
-              </a-upload-dragger>
+            <a-form-item label="素材分类">
+              <MaterialCategory v-model="form.word" />
+            </a-form-item>
+            <a-form-item label="上传文件" :wrapper-col="{ span: 24 }">
+              <div class="flex ga-4">
+                <a-upload-dragger
+                  class="flex-1"
+                  name="file"
+                  v-model:fileList="fileList"
+                  multiple
+                  :maxCount="1"
+                  :beforeUpload="() => false"
+                  :accept="accept()"
+                  @change="setUri"
+                  :headers="{
+                    Authorization: `Bearer ${getToken()}`,
+                  }"
+                >
+                  <slot>
+                    <p class="ant-upload-drag-icon">
+                      <inbox-outlined></inbox-outlined>
+                    </p>
+                    <p class="ant-upload-hint">在这里上传文件</p>
+                    <p class="ant-upload-hint">支持点击和拖拽</p>
+                  </slot>
+                </a-upload-dragger>
+                <File :item="form" v-if="form.uri" />
+                <div v-if="form.type === '1' && form.cover">
+                  <XImage :src="form.cover" :width="100"></XImage>
+                </div>
+              </div>
             </a-form-item>
             <a-form-item label="素材名称" name="name">
               <a-input v-model:value="form.name" class="w-fit" allow-clear></a-input>
@@ -66,7 +73,6 @@
 <script setup lang="ts">
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
-import { listLibrarySizeOptions } from '../data/options';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { isOptions } from '@/data/system.options';
@@ -77,9 +83,11 @@ import { ossUpload, uploadToServer } from '@/api/modules/utils/files';
 import { base64toFile } from '@/utils/file/file';
 import { getToken } from '@/store/user/utils';
 import { createLibrary, updateLibrary } from '@/api/modules/data/library';
+import { listLibrarySizeOptions } from '@/api/modules/utils/data';
+import type { IResolution } from '@/api/modules/data/resolution';
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
-const fileList = ref();
+const fileList = ref<any[]>([]);
 const loading = ref(false);
 const store = useUserStore();
 const back = () => {
@@ -94,18 +102,21 @@ const accept = () => {
   };
   return mime[form.value.type];
 };
-const getResolution = () => {
-  return listLibrarySizeOptions.value.find(e => {
+const getResolution = (): IResolution | undefined => {
+  const target = listLibrarySizeOptions.value.find(e => {
     if (e.value === form.value.sizeId) {
       return e;
     }
     return null;
   });
+
+  if (target) {
+    // @ts-ignore
+    return target.raw;
+  }
 };
 
 const uploadFile = async (file: File): Promise<string | undefined> => {
-  console.log(file);
-
   if (!file) return;
   let href = '';
 
@@ -137,7 +148,10 @@ const uploadFile = async (file: File): Promise<string | undefined> => {
   return href;
 };
 const checkResource = (file: File) => {
-  const sizeInfo = getResolution()!;
+  const sizeInfo = getResolution();
+  if (!sizeInfo) return;
+  console.log(sizeInfo);
+
   return new Promise(res => {
     if (form.value.type === '0') {
       const image = new Image();
@@ -183,7 +197,6 @@ const checkResource = (file: File) => {
           }
         }
       });
-      // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
         const width = video.videoWidth;
         const height = video.videoHeight;
@@ -213,9 +226,10 @@ const setUri = async () => {
   }
 };
 const submit = async () => {
-  const file = fileList.value[0];
   let result: IResponse | undefined = undefined;
+  const file = fileList.value[0];
 
+  /* 创建新的素材 */
   if (!form.value.resId) {
     const url = await uploadFile(file.originFileObj);
     if (url) {
@@ -224,6 +238,7 @@ const submit = async () => {
     const { data } = await createLibrary(form.value);
     result = data;
   } else {
+    /* 更新 */
     const { data } = await updateLibrary(form.value);
     result = data;
   }

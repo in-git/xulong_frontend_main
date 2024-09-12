@@ -56,6 +56,8 @@ const onDelete = () => {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
+  max-width: 100%;
+  text-align: center;
 }
 .border {
   border-radius: var(--radius);

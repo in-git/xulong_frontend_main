@@ -4,6 +4,7 @@ type RowOptionsParams<T> = {
   labelKey: string;
   valueKey: string;
   iconKey?: string;
+  raw?: T;
   rows: T[];
 };
 
@@ -15,6 +16,7 @@ export const rowsToOptions = <T>(config: RowOptionsParams<T>): LabeledValue[] =>
       value: (e as any)[config.valueKey],
       title: (e as any)[config.labelKey],
       key: (e as any)[config.labelKey],
+      raw: e,
     };
   });
 };

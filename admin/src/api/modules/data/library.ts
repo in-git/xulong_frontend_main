@@ -50,12 +50,12 @@ export const updateLibrary = (data: Library) => {
 };
 
 // 获取单个图书馆
-export const getLibrary = (id: string) => {
-  return axios.get<IResponse>(`${prefix}/${id}`);
+export const getLibrary = (id: string | number) => {
+  return axios.get<IResponse<Library>>(`${prefix}/${id}`);
 };
 
 // 删除图书馆
-export const deleteLibrary = (ids: string[]) => {
+export const deleteLibrary = (ids: (number | string)[]) => {
   return axios.delete<IResponse>(`${prefix}/${ids.join(',')}`);
 };
 

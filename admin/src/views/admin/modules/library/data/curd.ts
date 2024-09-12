@@ -1,6 +1,8 @@
-import { libraryList } from '@/api/modules/data/library';
+import { deleteLibrary, getLibrary, libraryList } from '@/api/modules/data/library';
 import { allowEditMenu, query, table } from '../data/data';
-import { resetForm } from './form';
+import { form, resetForm } from './form';
+import { notify } from '@/utils/common/common';
+import { Modal } from 'ant-design-vue';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -16,13 +18,23 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getLibrary(targetId);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };
 
 export const remove = async (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
-  await list();
+  Modal.confirm({
+    title: '是否删除',
+    centered: true,
+    async onOk() {
+      const ids = id ? [id] : table.value.keys;
+      const { data } = await deleteLibrary(ids);
+      notify(data);
+      await list();
+    },
+  });
 };
 
 export const detail = () => {

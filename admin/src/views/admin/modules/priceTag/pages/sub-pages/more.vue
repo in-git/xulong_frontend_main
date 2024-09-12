@@ -1,9 +1,11 @@
 <template>
   <div>
     <div class="text-center text-blue-400">
-      <div class="system__icon text-[12px]" @click="displayMore = !displayMore">
-        更多操作
-        <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
+      <div class="system__icon text-[12px]">
+        <span @click="displayMore = !displayMore">
+          更多操作
+          <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
+        </span>
       </div>
     </div>
     <div v-if="displayMore">

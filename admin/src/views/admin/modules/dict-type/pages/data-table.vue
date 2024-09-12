@@ -92,7 +92,7 @@ const pageChange = (
   list();
 };
 const selectType = (type: string) => {
-  gotoRouter(`/index/dict-data`, type);
+  gotoRouter('dict-data', { type });
 };
 const computedColumns = computed(() => columnsRef.value);
 </script>

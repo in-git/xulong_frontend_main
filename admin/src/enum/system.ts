@@ -32,6 +32,7 @@ export enum DICT_ENUM {
   LIGHT_QUEUE_STATUS = 'light_queue',
   DEVICE_COLOR = 'device_color',
   THEME_CATEGORY = 'theme',
+  /* 素材分类 */
   MATERIAL_CATEGORY = 'material_category',
   IS = 'is',
 }

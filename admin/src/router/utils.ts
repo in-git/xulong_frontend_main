@@ -3,7 +3,7 @@ import router from '.';
 import { findUserRouter, userMenus } from '@/api/modules/user/utils';
 
 /**
- * @description:
+ * @description:必须使用这个方法跳转路由
  * @param {string} path
  */
 export const gotoRouter = (path: string, query?: any) => {

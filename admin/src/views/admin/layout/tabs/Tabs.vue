@@ -69,6 +69,8 @@ listenedRouters();
 const computedTab = computed(() => {
   if (pageStore.$state.tabs.length === 0) {
     let target = findUserRouter(userMenus.value, 'home');
+    console.log(target);
+
     if (target) {
       return [target];
     }

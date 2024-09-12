@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pos-absolute">
     <DataTable v-if="!allowEditMenu"></DataTable>
     <DataForm v-else></DataForm>
   </div>
@@ -14,8 +14,6 @@ import DataTable from './pages/data-table.vue';
 
 const route = useRoute();
 onMounted(() => {
-  console.log('===========');
-
   const routerQuery = route.query;
   if (routerQuery.type) {
     query.value.dictType = `${routerQuery.type}`;

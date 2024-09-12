@@ -9,10 +9,10 @@ import { QUERY_SCOPE } from '@/enum/system';
 
 const eslResolutionOptions = ref<LabeledValue[]>([]);
 const lcdResolutionOptions = ref<LabeledValue[]>([]);
-const themeTypeOptions = ref<LabeledValue[]>([]);
+
 const storeOptions = ref<LabeledValue[]>([]);
 const productClassifyOptions = ref<LabeledValue[]>([]);
-const listLibrarySizeOptions = ref<any[]>([]);
+const listLibrarySizeOptions = ref<LabeledValue[]>([]);
 const stationOptions = ref<LabeledValue[]>([]);
 
 export const getLibrarySizeOptions = async () => {
@@ -67,7 +67,7 @@ export const getStoreOptions = async () => {
 export const getStationOptions = async () => {
   const { data } = await queryStation();
   return fetchOptions(stationOptions, {
-    labelKey: 'storeName',
+    labelKey: 'stationName',
     valueKey: 'id',
     rows: data.data,
   });
@@ -76,7 +76,6 @@ export const getStationOptions = async () => {
 export {
   eslResolutionOptions,
   lcdResolutionOptions,
-  themeTypeOptions,
   storeOptions,
   stationOptions,
   productClassifyOptions,

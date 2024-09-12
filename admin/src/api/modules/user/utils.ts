@@ -4,7 +4,6 @@ import router from '@/router';
 import { localComponents, systemTheme } from '@/initial';
 import { LOCALSTORAGE_ENUM, SYS_THEME } from '@/enum/system';
 import useUserStore from '@/store/user';
-import { Modal } from 'ant-design-vue';
 import { parentRouters } from '@/views/admin/layout/data/router';
 
 export const userMenus = ref<UserRouter[]>([]);
@@ -27,6 +26,7 @@ export const getUserRouters = async () => {
     localStorage.setItem(LOCALSTORAGE_ENUM.USER_ROUTERS, JSON.stringify(routers));
   }
   userMenus.value = routers;
+
   const filterTree = (data: UserRouter[]) => {
     return data.map(item => {
       if (item.children) {
@@ -50,6 +50,7 @@ export const getUserRouters = async () => {
       return item;
     });
   };
+
   filterTree(routers);
 };
 

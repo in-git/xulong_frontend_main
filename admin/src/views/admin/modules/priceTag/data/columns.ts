@@ -73,7 +73,7 @@ const columns: any[] = [
     title: '操作',
     dataIndex: 'operation',
     fixed: 'right',
-    width: 120,
+    width: 140,
     show: true,
   },
 ];

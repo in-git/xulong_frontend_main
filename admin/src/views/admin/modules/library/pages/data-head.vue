@@ -25,7 +25,7 @@
           <LibrarySizeOptions v-model="query.sizeId" />
         </a-form-item>
         <a-form-item label="选择类型">
-          <ThemeTypeOptions v-model="query.type" @change="list" />
+          <MaterialCategory v-model="query.type" @change="list" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

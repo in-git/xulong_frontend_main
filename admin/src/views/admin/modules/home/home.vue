@@ -4,9 +4,17 @@
       <div class="grid lg:grid-cols-2 gap-4 flex-wrap">
         <a-card title="快捷导航" class="flex-1">
           <div class="grid grid-cols-3 gap-8">
-            <a-card>批量下发</a-card>
-            <a-card>批量下发</a-card>
-            <a-card>批量下发</a-card>
+            <a-card
+              class="cursor-pointer"
+              v-for="item in routerList"
+              :key="item.name"
+              @click="selectItem(item.router)"
+            >
+              <div class="text-[1.3rem] font-bold">
+                {{ item.name }}
+              </div>
+              <div class="text-gray-400 mt-6">{{ item.desc }}</div>
+            </a-card>
           </div>
         </a-card>
 
@@ -59,6 +67,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { onMounted } from 'vue';
 import { deviceData } from './data';
 import { getHomePageState, type HomeState } from '@/api/modules/esl/home';
+import { gotoRouter } from '@/router/utils';
 
 echarts.use([
   TitleComponent,
@@ -76,7 +85,26 @@ const update = ref(0);
 const loading = ref();
 const state = ref<HomeState>();
 let charts: echarts.ECharts | undefined = undefined;
-
+const routerList = [
+  {
+    name: '下发中心',
+    router: 'distribution',
+    desc: '单个设备下发预览',
+  },
+  {
+    name: '我的标签',
+    router: 'priceTag',
+    desc: '管理所有的标签',
+  },
+  {
+    name: '我的模版',
+    router: 'template',
+    desc: '管理绘制的模版',
+  },
+];
+const selectItem = (routerName: string) => {
+  gotoRouter(routerName);
+};
 const setCharts = () => {
   const dom = document.getElementById('device');
   if (dom) {

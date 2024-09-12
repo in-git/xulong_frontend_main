@@ -4,5 +4,6 @@ import type { LabeledValue } from 'ant-design-vue/es/select';
 
 export const getDictList = async (type: DICT_ENUM): Promise<LabeledValue[]> => {
   const { data } = await getDict(type);
-  return data.data;
+  let result = data.data;
+  return result;
 };

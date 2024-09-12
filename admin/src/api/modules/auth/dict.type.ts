@@ -19,4 +19,5 @@ export const updateDictType = (data: DictType) => axios.put<IResponse>(prefix, d
 
 export const delDictType = (id: string) => axios.delete<IResponse>(`${prefix}/${id}`);
 
-export const getDictType = (id: string) => axios.get<IResponse>(`${prefix}/${id}`);
+export const getDictType = (id: string | number) =>
+  axios.get<IResponse<DictType>>(`${prefix}/${id}`);
