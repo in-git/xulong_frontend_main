@@ -8,7 +8,7 @@
       </a-breadcrumb>
       <div class="flex gap-2">
         <a-tooltip title="清空所有标签">
-          <a-button danger type="link" @click="clear">
+          <a-button danger type="link" @click="clear" v-if="pageStore.$state.showTabs">
             <DeleteOutlined />
           </a-button>
         </a-tooltip>

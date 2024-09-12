@@ -43,7 +43,7 @@ const columns: TableColumnType[] = [
     dataIndex: 'operation',
     title: '操作',
     fixed: 'right',
-    width: 160,
+    width: 180,
   },
 ];
 const columnsRef = ref(columns);

@@ -1,4 +1,4 @@
-import type { IQuery, TableResponse } from '@/api/config/types';
+import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios';
 import { downloadFileTemplate } from '../utils/files';
 
@@ -80,9 +80,7 @@ export const updateMedia = (data: Media) => {
   return axios.put(prefix, data);
 };
 
-export const getMediaById = (id: string) => {
-  return axios.get(`${prefix}/${id}`);
-};
+export const getMediaById = (id: string | number) => axios.get<IResponse<Media>>(`${prefix}/${id}`);
 
 export const deleteMedia = (ids: string[]) => {
   return axios.delete(`${prefix}/${ids.join(',')}`);

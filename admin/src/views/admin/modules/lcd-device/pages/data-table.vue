@@ -24,6 +24,9 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
+          <a-button type="ghost" class="bg-yellow-300" @click="edit(record[table.rowKey])">
+            下发
+          </a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
             编辑
             <EditOutlined />

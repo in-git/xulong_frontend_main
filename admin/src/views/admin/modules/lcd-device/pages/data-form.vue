@@ -7,13 +7,47 @@
         @finish="submit"
         :rules="formRules"
         :model="form"
-        ref="formRef"
         :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }"
+        :wrapper-col="{ span: 12 }"
+        ref="formRef"
       >
-        <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+        <a-form-item>
+          <a-card>
+            <a-descriptions title="价签详情">
+              <a-descriptions-item label="MAC地址">
+                {{ form.mac }}
+              </a-descriptions-item>
+              <a-descriptions-item label="固件版本">
+                {{ form.fwVersion }}
+              </a-descriptions-item>
+              <a-descriptions-item label="尺寸信息">
+                {{ form.resolutionDesc }}
+              </a-descriptions-item>
+              <a-descriptions-item label="刷新次数">
+                {{ form.refreshTimes }}
+              </a-descriptions-item>
+              <a-descriptions-item label="商品名称">
+                {{ form.goodsName }}
+              </a-descriptions-item>
+              <a-descriptions-item label="最后更新时间">
+                {{ form.lastUpdateTime }}
+              </a-descriptions-item>
+            </a-descriptions>
+          </a-card>
+        </a-form-item>
+
+        <a-card :bordered="false">
+          <a-form-item label="设备ID" name="mediaId">
+            <a-input allow-clear v-model:value="form.mediaId" />
+          </a-form-item>
+          <a-form-item label="区域" name="location">
+            <a-input allow-clear v-model:value="form.location" />
+          </a-form-item>
+          <a-form-item label="尺寸" name="mac">
+            <LibrarySizeOptions
+              v-model:model-value="form.resolutionId"
+              disabled
+            ></LibrarySizeOptions>
           </a-form-item>
 
           <div class="flex gap-4">
@@ -27,9 +61,12 @@
 </template>
 
 <script setup lang="ts">
+import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { updateMedia, createMedia } from '@/api/modules/lcd/lcd-device';
+import { notify } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;
@@ -38,11 +75,15 @@ const back = () => {
 const submit = async () => {
   table.value.loading = true;
   let result: IResponse | undefined = undefined;
-  if (!form.value.id) {
+  if (!form.value.mediaId) {
+    const { data } = await createMedia(form.value);
+    result = data;
     /* 添加 */
   } else {
-    /* 修改 */
+    const { data } = await updateMedia(form.value);
+    result = data;
   }
+  notify(result);
   await list();
   back();
 };
@@ -51,4 +92,8 @@ const reset = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-card) {
+  box-shadow: none;
+}
+</style>

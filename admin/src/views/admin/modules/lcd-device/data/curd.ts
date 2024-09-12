@@ -1,4 +1,4 @@
-import { mediaDeviceList } from '@/api/modules/lcd/lcd-device';
+import { getMediaById, mediaDeviceList } from '@/api/modules/lcd/lcd-device';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
 
@@ -16,6 +16,9 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getMediaById(targetId);
+  form.value = data.data;
+
   allowEditMenu.value = true;
   table.value.loading = false;
 };
