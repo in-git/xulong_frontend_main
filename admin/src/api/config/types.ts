@@ -1,7 +1,6 @@
 /* 请求钩子函数方法 */
 
 import type { QUERY_SCOPE } from '@/enum/system';
-import type { ItemType } from 'ant-design-vue';
 
 export type IOption = {
   label: string;

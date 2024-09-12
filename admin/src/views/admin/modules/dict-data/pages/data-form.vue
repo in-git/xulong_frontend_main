@@ -19,6 +19,9 @@
           <a-form-item label="字典值" name="dictValue">
             <a-input allow-clear v-model:value="form.dictValue" />
           </a-form-item>
+          <a-form-item label="字典排序" name="dictSort">
+            <a-input-number :min="0" class="w-[100%]" allow-clear v-model:value="form.dictSort" />
+          </a-form-item>
 
           <a-form-item label="字典类型" name="dictType">
             <a-input allow-clear disabled v-model:value="form.dictType" />
@@ -39,6 +42,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { addDictData, updateDictData } from '@/api/modules/auth/dict.data';
 
 const back = () => {
   allowEditMenu.value = false;
@@ -48,8 +52,12 @@ const submit = async () => {
   table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.dictId) {
+    const { data } = await addDictData(form.value);
+    result = data;
     /* 添加 */
   } else {
+    const { data } = await updateDictData(form.value);
+    result = data;
     /* 修改 */
   }
   await list();

@@ -21,7 +21,7 @@ export const listDictData = (query: IQuery) => {
 };
 
 export const getDictData = (id: string | number) => {
-  return axios.get<IResponse>(`${prefix}/${id}`);
+  return axios.get<IResponse<DictData>>(`${prefix}/${id}`);
 };
 
 export const addDictData = (data: DictData) => {

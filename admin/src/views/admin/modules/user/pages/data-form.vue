@@ -21,7 +21,7 @@
           </a-form-item>
 
           <a-form-item name="telephone" label="手机号">
-            <a-input-number class="w-[100%]" v-model:value="userInfo.user.telephone" />
+            <a-input :maxlength="11" class="w-[100%]" v-model:value="userInfo.user.telephone" />
           </a-form-item>
 
           <a-form-item name="password" label="密码">
@@ -63,18 +63,22 @@ const back = () => {
 };
 const submit = async () => {
   table.value.loading = true;
-  let result: IResponse | undefined = undefined;
-  userInfo.value.user.roleIds = userInfo.value.roleIds;
-  if (!userInfo.value.user.userId) {
-    const { data } = await addUser(userInfo.value.user);
-    result = data;
-  } else {
-    const { data } = await updateUser(userInfo.value.user);
-    result = data;
+  try {
+    let result: IResponse | undefined = undefined;
+    userInfo.value.user.roleIds = userInfo.value.roleIds;
+    if (!userInfo.value.user.userId) {
+      const { data } = await addUser(userInfo.value.user);
+      result = data;
+    } else {
+      const { data } = await updateUser(userInfo.value.user);
+      result = data;
+    }
+    notify(result);
+    await list();
+    back();
+  } catch (error) {
+    table.value.loading = false;
   }
-  notify(result);
-  await list();
-  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

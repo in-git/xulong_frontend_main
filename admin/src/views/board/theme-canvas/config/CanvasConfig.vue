@@ -5,7 +5,7 @@
       <a-input v-model:value="currentTheme.themeName"></a-input>
     </a-form-item>
     <a-form-item label="选择分类" name="category" required>
-      <a-select v-model:value="currentTheme.category" :options="themeTypeOptions"></a-select>
+      <ThemeTypeOptions v-model="currentTheme.category" />
     </a-form-item>
     <a-form-item label="选择背景">
       <div
@@ -32,12 +32,6 @@
 <script setup lang="ts">
 import { LIBRARY_ENUM } from '@/enum/system';
 import { currentTheme } from '../data/data';
-import { getThemeDictType } from '@/api/modules/utils/data';
-const themeTypeOptions = ref();
-
-onMounted(async () => {
-  themeTypeOptions.value = await getThemeDictType();
-});
 const visible = ref(false);
 </script>
 

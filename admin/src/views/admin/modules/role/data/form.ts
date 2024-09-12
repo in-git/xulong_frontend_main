@@ -1,6 +1,7 @@
 import type { SystemRole } from '@/api/modules/auth/roles';
 import { STATUS_ENUM } from '@/enum/system';
 import type { Rule } from 'ant-design-vue/es/form';
+import { roleSelectedKeys } from './data';
 
 const formObj: SystemRole = {
   roleName: '',
@@ -25,10 +26,28 @@ export const form = ref<SystemRole>({
 export const formRef = ref();
 
 export const resetForm = () => {
+  roleSelectedKeys.value = [];
   form.value = {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {
+export const formRules: Record<keyof SystemRole, Rule[]> = {
   roleName: [{ required: true }],
+  roleKey: [],
+  roleSort: [],
+  dataScope: [],
+  menuCheckStrictly: [],
+  deptCheckStrictly: [],
+  status: [],
+  createBy: [],
+  createTime: [],
+  updateBy: [],
+  updateTime: [],
+  remark: [],
+  params: [],
+  flag: [],
+  menuIds: [],
+  deptIds: [],
+  admin: [],
+  roleId: [],
 };

@@ -28,6 +28,12 @@
             编辑
             <EditOutlined />
           </a-button>
+          <XConfirm @confirm="remove(record[table.rowKey])">
+            <a-button danger type="ghost">
+              删除
+              <DeleteOutlined />
+            </a-button>
+          </XConfirm>
         </template>
       </template>
     </a-table>

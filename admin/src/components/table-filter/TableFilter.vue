@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import useColumnsStore from '@/store/columns/index';
 import { formatColumns } from '@/utils/common/common';
+import { useCloned } from '@vueuse/core';
 import { type TableColumnType } from 'ant-design-vue';
 
 interface ColumnProps extends TableColumnType {
@@ -55,7 +56,7 @@ const props = defineProps<{
 }>();
 
 const onChange = () => {
-  store.$state = store.$state.map(e => {
+  store.$state.data = store.$state.data.map(e => {
     if (e.moduleName === props.moduleName) {
       e.columns = cols.value;
       return e;
@@ -64,27 +65,31 @@ const onChange = () => {
   });
   emit('update:columns', cols.value);
 };
+
+const getRawColumns = () => {
+  return useCloned(props.raw).cloned.value.map(e => {
+    if (typeof e.show === 'undefined') {
+      e.show = true;
+    } else if (typeof e.show === 'boolean' && !e.show) {
+      e.show = true;
+    }
+    return e;
+  });
+};
 /**
  * @description:
  * 还原所有列
  */
 const reset = () => {
-  store.$state = store.$state.filter(e => {
+  cols.value = getRawColumns();
+
+  store.$state.data = store.$state.data.map(e => {
     if (e.moduleName === props.moduleName) {
-      // @ts-ignore
-      e.columns = formatColumns(props.raw).map(e => {
-        return {
-          show: true,
-          title: e.title,
-          dataIndex: e.dataIndex,
-          ...e,
-        };
-      });
+      e.columns = cols.value;
     }
     return e;
   });
-  cols.value = formatColumns(props.raw);
-  onChange();
+  emit('update:columns', cols.value);
 };
 /**
  * @description:
@@ -93,7 +98,7 @@ const reset = () => {
  * 没有存储则创建，有则读取
  */
 const init = () => {
-  const target = store.$state.find(e => {
+  const target = store.$state.data.find(e => {
     if (e.moduleName === props.moduleName) {
       return e;
     }
@@ -101,25 +106,28 @@ const init = () => {
   });
   if (!target) {
     /* 初始化 */
-    let columns = props.raw.map(e => {
-      if (typeof e.show === 'undefined') {
-        e.show = true;
-      }
-      return e;
-    });
-    store.$state.push({
+    let columns = getRawColumns();
+    store.$state.data.push({
       columns: columns as any,
       moduleName: props.moduleName,
     });
-    cols.value = props.raw;
+    cols.value = getRawColumns();
   } else {
     cols.value = target.columns;
   }
-};
-onMounted(() => {
-  init();
+
   emit('update:columns', cols.value);
-});
+};
+watch(
+  props,
+  () => {
+    init();
+  },
+  {
+    immediate: true,
+    deep: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped>

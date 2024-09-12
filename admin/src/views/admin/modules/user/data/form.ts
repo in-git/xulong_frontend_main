@@ -44,8 +44,8 @@ export const formRules: Record<string, Rule[]> = {
   nickname: [{ required: true }],
   email: [{ required: true }],
   telephone: [{ len: 11 }],
-  deptId: [{ required: true }],
+  deptId: [],
   roleIds: [{ required: true }],
-  roles: [{ required: true }],
-  storeNo: [{ required: true }],
+  roles: [],
+  storeNo: [],
 };

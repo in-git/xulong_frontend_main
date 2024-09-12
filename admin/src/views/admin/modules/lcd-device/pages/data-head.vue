@@ -5,13 +5,21 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
+              <a-input
+                placeholder="请输入"
+                v-model:value="query.mediaId"
+                allow-clear
+                @keydown.enter="list"
+              ></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search"></Scope>
+        </a-form-item>
+        <a-form-item label="设备尺寸">
+          <LibrarySizeOptions v-model="query.resolutionId" @change="search"></LibrarySizeOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

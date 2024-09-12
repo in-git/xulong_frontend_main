@@ -2,35 +2,43 @@
   <div>
     <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]">
-      <a-form
-        layout="vertical"
-        @finish="submit"
-        :rules="formRules"
-        :model="form"
-        ref="formRef"
-        :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }"
-      >
+      <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item field="roleName" label="角色名称">
-            <a-input v-model:value="form.roleName"></a-input>
-          </a-form-item>
+          <a-row :gutter="24">
+            <a-col :span="12">
+              <a-form-item name="roleName" label="角色名称">
+                <a-input v-model:value="form.roleName"></a-input>
+              </a-form-item>
+              <a-form-item name="roleSort" label="排序">
+                <a-input-number class="w-[100%]" v-model:value="form.roleSort"></a-input-number>
+              </a-form-item>
+              <div v-admin>
+                <a-form-item name="roleKey" label="标志">
+                  <a-input-number class="w-[100%]" v-model:value="form.roleKey"></a-input-number>
+                </a-form-item>
+              </div>
+              <a-form-item name="remark" label="备注">
+                <a-textarea v-model:value="form.remark"></a-textarea>
+              </a-form-item>
+            </a-col>
+            <a-col :span="12">
+              <a-form-item label="菜单分配">
+                <a-checkbox v-model:checked="form.menuCheckStrictly" class="mb-4">
+                  父子联动
+                </a-checkbox>
+                <a-card>
+                  <a-tree
+                    checkable
+                    :field-names="{ key: 'id', title: 'label' }"
+                    :treeData="treeData"
+                    :check-strictly="!form.menuCheckStrictly"
+                    v-model:checked-keys="roleSelectedKeys"
+                  ></a-tree>
+                </a-card>
+              </a-form-item>
+            </a-col>
+          </a-row>
 
-          <a-form-item label="菜单分配">
-            <a-checkbox v-model:checked="form.menuCheckStrictly" class="mb-4">父子联动</a-checkbox>
-            <a-card>
-              <a-tree
-                checkable
-                :field-names="{ key: 'id', title: 'label' }"
-                :treeData="treeData"
-                :check-strictly="form.menuCheckStrictly"
-                v-model:checked-keys="roleSelectedKeys"
-              ></a-tree>
-            </a-card>
-          </a-form-item>
-          <a-form-item field="remark" label="备注">
-            <a-textarea v-model:value="form.remark"></a-textarea>
-          </a-form-item>
           <div class="flex gap-4">
             <a-button type="primary" htmlType="submit">保存</a-button>
             <a-button @click="reset">重置</a-button>

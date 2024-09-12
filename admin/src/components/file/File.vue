@@ -16,9 +16,6 @@
     <div class="filename text-center mt-4">{{ item.name }}</div>
     <div class="absolute bottom-[-2rem] left-0 actions" v-if="actions">
       <slot>
-        <a-button size="small" type="ghost" class="text-green-500" @click="selectItem">
-          <CheckOutlined />
-        </a-button>
         <a-button size="small" type="ghost" class="text-blue-500" @click="onEdit">
           <EditOutlined />
         </a-button>

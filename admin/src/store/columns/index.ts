@@ -6,14 +6,19 @@ interface Columns {
   title?: string;
   dataIndex: string;
 }
-interface StoreColumns {
+interface ColumnsItem {
   columns: Columns[];
   moduleName: string;
+}
+interface ColumnStore {
+  data: ColumnsItem[];
 }
 
 /* 系统表格表头,ModuleName必须唯一，否则会冲突 */
 const useColumnsStore = defineStore(LOCALSTORAGE_ENUM.COLUMNS, {
-  state: (): StoreColumns[] => [],
+  state: (): ColumnStore => ({
+    data: [],
+  }),
   persist: true,
 });
 

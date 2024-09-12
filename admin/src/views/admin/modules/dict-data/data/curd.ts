@@ -1,6 +1,7 @@
-import { listDictData } from '@/api/modules/auth/dict.data';
+import { delDictData, getDictData, listDictData } from '@/api/modules/auth/dict.data';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
+import { notify } from '@/utils/common/common';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -17,12 +18,16 @@ export const list = async () => {
 
 export const edit = async (id?: string) => {
   const targetId = id ? id : table.value.keys[0];
+  const { data } = await getDictData(targetId);
+  form.value = data.data;
   allowEditMenu.value = true;
   table.value.loading = false;
 };
 
 export const remove = async (id?: string) => {
-  const ids = id ? [id] : table.value.keys;
+  const ids = id ? id : table.value.keys[0];
+  const { data } = await delDictData(ids);
+  notify(data);
   await list();
 };
 
