@@ -9,4 +9,4 @@ export const table = useTable({
   moduleName: 'role',
 });
 export const menuRoleTree = ref();
-export const roleSelectedKeys = ref();
+export const roleSelectedKeys = ref<any>();

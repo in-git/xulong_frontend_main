@@ -1,6 +1,6 @@
-import { SYS_THEME } from "./enum/system"
+import { SYS_THEME } from './enum/system';
 
-const modules = import.meta.glob('./views/admin/modules/**/*.vue');
+const modules = import.meta.glob('./views/admin/modules/*/*.vue');
 
 interface DynamicComponents {
   [key: string]: {

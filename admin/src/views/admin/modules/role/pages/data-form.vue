@@ -29,10 +29,13 @@
                 <a-card>
                   <a-tree
                     checkable
+                    block-node
+                    :selectable="false"
                     :field-names="{ key: 'id', title: 'label' }"
                     :treeData="treeData"
                     :check-strictly="!form.menuCheckStrictly"
                     v-model:checked-keys="roleSelectedKeys"
+                    ref="treeRef"
                   ></a-tree>
                 </a-card>
               </a-form-item>
@@ -61,12 +64,25 @@ import { notify } from '@/utils/common/common';
 import { nanoid } from 'nanoid';
 
 const treeData = ref();
+const treeRef = ref();
 const back = () => {
   allowEditMenu.value = false;
   reset();
 };
 const submit = async () => {
-  form.value.menuIds = roleSelectedKeys.value;
+  if (roleSelectedKeys.value instanceof Array) {
+    form.value.menuIds = roleSelectedKeys.value.concat(treeRef.value.halfCheckedKeys);
+  } else {
+    form.value.menuIds = roleSelectedKeys.value.checked.concat(treeRef.value.halfCheckedKeys);
+  }
+  console.log(form.value.menuIds);
+
+  console.log('=======', roleSelectedKeys.value, treeRef.value.halfCheckedKeys);
+  if (form.value.menuCheckStrictly) {
+  } else {
+    form.value.menuIds = roleSelectedKeys.value;
+  }
+
   let result: IResponse | undefined = undefined;
   if (!form.value.roleId) {
     form.value.roleKey = nanoid();
@@ -79,7 +95,6 @@ const submit = async () => {
   }
 
   notify(result);
-  reset();
   await list();
   back();
 };
@@ -90,6 +105,8 @@ const reset = () => {
 onMounted(async () => {
   if (!treeData.value) {
     const { data } = await getUserProfile();
+    console.log(data.data.menus);
+
     treeData.value = data.data.menus;
   }
 });

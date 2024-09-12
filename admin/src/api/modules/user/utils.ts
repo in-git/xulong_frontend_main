@@ -60,9 +60,9 @@ export const logoff = () => {
   localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
   localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
   localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
+  localStorage.removeItem(LOCALSTORAGE_ENUM.USER);
   systemTheme.value = SYS_THEME.LIGHT;
   parentRouters.value = [];
-
   router.push('/login');
 };
 

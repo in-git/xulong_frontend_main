@@ -3,8 +3,14 @@
     <div class="background absolute top-0 w-full h-full"></div>
     <div class="w-[400px]">
       <a-card>
-        <a-form :model="formState" :rules="loginRules" autocomplete="off" layout="vertical" @finish="onFinish"
-          class="pb-8">
+        <a-form
+          :model="formState"
+          :rules="loginRules"
+          autocomplete="off"
+          layout="vertical"
+          @finish="onFinish"
+          class="pb-8"
+        >
           <div class="text-[2rem] mb-4">
             {{ currentLang.title }}
           </div>
@@ -30,65 +36,60 @@
 </template>
 
 <script setup lang="ts">
-import { login } from "@/api/modules/user/user"
-import { loginTextInformation, loginRules } from "./data"
-import { notify } from "@/utils/common/common"
-import { getToken, setToken } from "@/store/user/utils"
-import { getProfile, getUserRouters } from "@/api/modules/user/utils"
+import { login } from '@/api/modules/user/user';
+import { loginTextInformation, loginRules } from './data';
+import { notify } from '@/utils/common/common';
+import { getToken, setToken } from '@/store/user/utils';
+import { getProfile, getUserRouters } from '@/api/modules/user/utils';
+import { goHome, gotoRouter } from '@/router/utils';
 
-const router = useRouter()
+const router = useRouter();
 interface FormState {
-  username: string
-  password: string
+  username: string;
+  password: string;
 }
 const formState = ref<FormState>({
-  username: "",
-  password: "",
-})
-const loading = ref(false)
-const mode = import.meta.env.VITE_LANG
+  username: '',
+  password: '',
+});
+const loading = ref(false);
+const mode = import.meta.env.VITE_LANG;
 
 const currentLang = ref({
-  title: "ESL管理系统",
-  login: "登录",
-  username: "用户名",
-  password: "密码"
-})
+  title: 'ESL管理系统',
+  login: '登录',
+  username: '用户名',
+  password: '密码',
+});
 
-if (mode === "zh") {
-  currentLang.value = loginTextInformation.zh
+if (mode === 'zh') {
+  currentLang.value = loginTextInformation.zh;
 } else {
-  currentLang.value = loginTextInformation.en
+  currentLang.value = loginTextInformation.en;
 }
 
-const goHome = () => {
-  const token = getToken()
-  if (token) {
-    router.push("/index/home")
-  }
-}
 onMounted(() => {
-  goHome()
-})
+  goHome();
+});
 const onFinish = async () => {
-  loading.value = true
+  loading.value = true;
   try {
-    const { data } = await login(formState.value)
-    notify(data)
-    await getProfile()
-    setToken(data.data.token)
-    await getUserRouters()
-    goHome()
-    loading.value = false
+    const { data } = await login(formState.value);
+    notify(data);
+    await getProfile();
+    setToken(data.data.token);
+    await getUserRouters();
+    goHome();
+    loading.value = false;
   } catch (error) {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 </script>
 
 <style lang="scss" scoped>
 .background {
-  background: url("../../../../assets/image/background.webp");
+  background: url('../../../../assets/image/background.webp');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -97,7 +98,6 @@ const onFinish = async () => {
 
 .login {
   height: 100vh;
-
 }
 
 .beian {

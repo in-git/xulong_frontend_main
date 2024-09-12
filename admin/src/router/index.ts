@@ -4,23 +4,33 @@ export default createRouter({
   history: createWebHashHistory(),
   routes: [
     {
+      path: '/',
+      redirect: '/login',
+    },
+    {
       path: '/login',
       name: '/login',
       meta: { title: 'Login' },
       component: () => import('@/views/admin/layout/login/login.vue'),
     },
     {
-      path: '/',
+      path: '/index',
       name: 'index',
       meta: { title: 'Layout' },
       component: () => import('@/views/admin/layout/content/LayoutContent.vue'),
       redirect: {
-        name: 'home',
+        name: 'welcome',
       },
       children: [
         {
+          path: 'welcome',
+          name: 'welcome',
+          meta: { title: 'index' },
+          component: () => import('@/views/admin/layout/welcome/welcome.vue'),
+        },
+        {
           path: 'user-center',
-          name: 'use-center',
+          name: 'user-center',
           meta: { title: 'User' },
           component: () => import('@/views/admin/modules/user-center/user-center.vue'),
         },
@@ -30,7 +40,7 @@ export default createRouter({
       path: '/:pathMatch(.*)*',
       name: '404',
       meta: { title: '404' },
-      component: () => import('@/views/admin/layout/login/login.vue'),
+      component: () => import('@/views/admin/layout/404/404.vue'),
     },
   ],
 });

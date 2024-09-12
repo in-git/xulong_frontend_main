@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import type { UserRouter } from '@/api/modules/user/user';
-import { findUserRouter, userMenus, getParentPaths } from '@/api/modules/user/utils';
+import { findUserRouter, userMenus } from '@/api/modules/user/utils';
 import { gotoRouter } from '@/router/utils';
 import usePageStore from '@/store/pages';
 import { currentRouter, parentRouters, listenedRouters } from '../data/router';
