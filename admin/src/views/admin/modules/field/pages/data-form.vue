@@ -13,7 +13,7 @@
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item label="字段名" name="fieldName">
-            <a-input allow-clear v-model:value="form.fieldName" />
+            <a-input autofocus allow-clear v-model:value="form.fieldName" />
           </a-form-item>
 
           <a-form-item label="字段类型" name="fieldType">
@@ -54,8 +54,9 @@ const submit = async () => {
     result = data;
   }
   notify(result);
-  reset();
-  list();
+
+  await list();
+  back();
 };
 const reset = () => {
   formRef.value?.resetFields();

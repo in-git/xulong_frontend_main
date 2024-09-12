@@ -5,7 +5,6 @@
       @change="pageChange"
       class="mt-4"
       sticky
-      table-layout="fixed"
       :row-selection="{
         selectedRowKeys: table.keys,
         onChange: (k: any[]) => (table.keys = k),
@@ -93,12 +92,7 @@ const pageChange = (
   list();
 };
 
-const computedColumns = computed(() =>
-  columnsRef.value.map(e => {
-    e.width = 100;
-    return e;
-  }),
-);
+const computedColumns = computed(() => columnsRef.value);
 </script>
 
 <style lang="scss" scoped></style>

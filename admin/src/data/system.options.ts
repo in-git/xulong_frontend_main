@@ -62,3 +62,13 @@ export const deviceColorList = [
     colorList: ['white', 'black', 'red', 'yellow', 'transparent'],
   },
 ];
+export const majorList = [
+  {
+    label: '主模板',
+    value: '0',
+  },
+  {
+    label: '副模板',
+    value: '1',
+  },
+];

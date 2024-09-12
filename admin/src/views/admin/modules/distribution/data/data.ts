@@ -31,18 +31,22 @@ export const distributionSteps = ref<StepProps[]>([
     description: '请选择模板',
   },
 ]);
-
+export enum DISTRIBUTE_STEP {
+  PRODUCT = 0,
+  TAG = 1,
+  TEMPLATE = 2,
+}
 interface DistributionStep {
-  index: 0 | 1 | 2;
-  id: string;
-  key: 'templateId' | 'productId' | 'tagId';
+  index: DISTRIBUTE_STEP;
+  value: string;
+  key: 'templateId' | 'productId' | 'tagCode';
 }
 
 export const setDistributionStep = (step: DistributionStep) => {
-  if (step.id) {
+  if (step.value) {
     distributionSteps.value[step.index].status = 'finish';
-    distributionSteps.value[step.index].description = step.id;
-    // @ts-ignore
-    distributionConfig.value[step.key] = step.id;
+    distributionSteps.value[step.index].description = step.value;
+    distributionConfig.value[step.key] = step.value;
+    console.log(distributionConfig.value);
   }
 };

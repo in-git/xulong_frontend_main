@@ -22,7 +22,7 @@
             <a-form-item label="素材分类">
               <MaterialCategory v-model="form.word" />
             </a-form-item>
-            <a-form-item label="上传文件" :wrapper-col="{ span: 24 }">
+            <a-form-item label="上传文件" :wrapper-col="{ span: 16 }">
               <div class="flex ga-4">
                 <a-upload-dragger
                   class="flex-1"

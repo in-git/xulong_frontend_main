@@ -1,5 +1,5 @@
 <template>
-  <div class="canvas-sidebar h-[100%] overflow-y-auto">
+  <div class="canvas-sidebar h-[100%] overflow-y-auto w-[400px]">
     <TemplateSelector @select="onSelect" :query="query"></TemplateSelector>
   </div>
 </template>

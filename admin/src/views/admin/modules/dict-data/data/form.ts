@@ -1,4 +1,5 @@
 import type { DictData } from '@/api/modules/auth/dict.data';
+import { useCloned } from '@vueuse/core';
 import type { Rule } from 'ant-design-vue/es/form';
 
 const formObj: DictData = {
@@ -14,7 +15,6 @@ export const form = ref({
 });
 
 export const formRef = ref();
-
 export const resetForm = () => {
   form.value = {
     ...formObj,

@@ -44,22 +44,14 @@ const columns: any[] = [
   { title: '价签颜色', dataIndex: 'tagColor' },
   { title: '绑定模式', dataIndex: 'bindMode' },
   { title: '区域', dataIndex: 'location' },
-  // { title: "价签ID", dataIndex: "tagId" },
-  // { title: "剩余电量", dataIndex: "power" },
+
   { title: '基站名称', dataIndex: 'stationName', show: true },
-  // { title: "最后在线时间", dataIndex: "lastOnlineTime" },
-  // { title: "商品ID", dataIndex: "goodsId" },
-  // { title: "模板ID", dataIndex: "templateId" },
-  // { title: "价签ID", dataIndex: "stationId" },
-  // { title: "价签尺寸", dataIndex: "resolutionId" },
+
   { title: '商品', dataIndex: 'goodsName', width: 180, show: true },
   { title: '条形码', dataIndex: 'barcode', width: 180, show: true },
-  // { title: "分辨率宽度", dataIndex: "resolutionWidth" },
-  // { title: "分辨率高度", dataIndex: "resolutionHeight" },
-  // { title: "基站编码", dataIndex: "stationNum" },
+
   { title: '模板名称', dataIndex: 'templateName' },
-  // { title: "速率", dataIndex: "rate" },
-  // { title: "最近更新时间", dataIndex: "lastUpdateTime" },
+
   {
     title: '摄氏温度',
     dataIndex: 'centigrade',
@@ -73,7 +65,7 @@ const columns: any[] = [
     title: '操作',
     dataIndex: 'operation',
     fixed: 'right',
-    width: 140,
+    width: 180,
     show: true,
   },
 ];

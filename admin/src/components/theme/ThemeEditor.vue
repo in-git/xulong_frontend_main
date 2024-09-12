@@ -31,7 +31,6 @@
 
 <script setup lang="ts">
 import type { DragBox } from '@/types/theme';
-import { useEventListener } from '@vueuse/core';
 import DraggableResizableVue from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 

@@ -29,7 +29,7 @@
             <EditOutlined />
           </a-button>
           <XConfirm @confirm="remove(record[table.rowKey])">
-            <a-button danger type="ghost">
+            <a-button danger>
               删除
               <DeleteOutlined />
             </a-button>

@@ -11,7 +11,7 @@
         >
           <span>{{ item.name }}</span>
           <div class="flex actions">
-            <a-button size="small" type="ghost" @click.stop="deleteComponent">
+            <a-button size="small" type="ghost" @click="deleteComponent">
               <CloseOutlined />
             </a-button>
           </div>

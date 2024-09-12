@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { libraryList, type Library, type LibraryType } from '@/api/modules/data/library';
+import { libraryList, type Library } from '@/api/modules/data/library';
 import { librarySizeList, type LibrarySize } from '@/api/modules/data/library.size';
 import type { LIBRARY_ENUM } from '@/enum/system';
 import { useQuery, useTable } from '@/hooks/table';
@@ -143,6 +143,7 @@ onMounted(() => {
 }
 
 .selected {
-  border: 1px solid var(--primary);
+  outline: 1px solid var(--primary);
+  border-radius: var(--radius);
 }
 </style>

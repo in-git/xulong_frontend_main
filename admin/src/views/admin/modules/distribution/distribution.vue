@@ -1,15 +1,9 @@
 <template>
   <a-card class="distribution relative" :body-style="{ height: '100%', padding: '0' }">
     <div class="flex h-[100%]">
-      <TemplateSelector
-        v-model="distributionConfig.templateId"
-        @select="selectTemplate"
-        ref="templateRef"
-        :template-id="distributionConfig.templateId"
-        :resolution-id="distributionConfig.resolutionId"
-      ></TemplateSelector>
+      <TagSelector :tag-code="distributionConfig.tagCode" @select="selectTag"></TagSelector>
       <DistributionCanvas />
-      <div class="flex flex-col h-[100%] overflow-y-auto w-[300px]">
+      <div class="flex flex-col h-[100%] overflow-y-auto w-[400px]">
         <div class="p-2">
           <a-segmented
             block
@@ -19,11 +13,15 @@
         </div>
 
         <ProductSelector @select="selectProduct" v-show="current === 'product'"></ProductSelector>
-        <TagSelector
-          :tag-code="distributionConfig.tagCode"
-          @select="selectTag"
-          v-show="current === 'tag'"
-        ></TagSelector>
+        <TemplateSelector
+          v-model="distributionConfig.templateId"
+          @select="selectTemplate"
+          ref="templateRef"
+          v-show="current === 'template'"
+          :template-id="distributionConfig.templateId"
+          :resolution-id="distributionConfig.resolutionId"
+        ></TemplateSelector>
+
         <Screen v-show="current === 'screen'"></Screen>
       </div>
     </div>
@@ -32,7 +30,7 @@
 
 <script setup lang="ts">
 import DistributionCanvas from './canvas/DistributionCanvas.vue';
-import { distributionConfig, setDistributionStep } from './data/data';
+import { DISTRIBUTE_STEP, distributionConfig, setDistributionStep } from './data/data';
 import { distributionSelectorOptions } from './data/options';
 import Screen from './screen/Screen.vue';
 import type { ITemplate } from '@/api/modules/esl/template';
@@ -41,7 +39,7 @@ import type { ITag } from '@/api/modules/esl/priceTag';
 import { currentScreen } from './screen/screen';
 
 const templateRef = ref();
-const current = ref('product');
+const current = ref<'template' | 'product' | 'screen'>('template');
 
 const route = useRoute();
 
@@ -51,24 +49,24 @@ const selectTag = (data: ITag) => {
   nextTick(() => {
     templateRef.value?.loadData();
     setDistributionStep({
-      index: 1,
-      id: data.tagCode!,
-      key: 'tagId',
+      index: DISTRIBUTE_STEP.TAG,
+      key: 'tagCode',
+      value: data.tagCode!,
     });
   });
 };
 const selectTemplate = (data: ITemplate) => {
   setDistributionStep({
-    index: 2,
-    id: data.templateId!,
+    index: DISTRIBUTE_STEP.TEMPLATE,
+    value: data.templateId!,
     key: 'templateId',
   });
 };
 
 const selectProduct = (data: Goods) => {
   setDistributionStep({
-    index: 0,
-    id: data.goodsId!,
+    index: DISTRIBUTE_STEP.PRODUCT,
+    value: data.goodsId!,
     key: 'productId',
   });
   currentScreen.value.value = distributionConfig.value.productId;
@@ -78,24 +76,24 @@ onMounted(() => {
   if (resolutionId) {
     distributionConfig.value.resolutionId = resolutionId + '';
   }
-
-  [
+  let map = [
     {
-      index: 0,
-      id: productId,
+      index: DISTRIBUTE_STEP.PRODUCT,
+      value: productId,
       key: 'productId',
     },
     {
-      index: 1,
-      id: tagCode,
-      key: 'tagId',
+      index: DISTRIBUTE_STEP.TAG,
+      value: tagCode,
+      key: 'tagCode',
     },
     {
-      index: 2,
-      id: templateId,
+      index: DISTRIBUTE_STEP.TEMPLATE,
+      value: templateId,
       key: 'templateId',
     },
-  ].forEach((e: any) => {
+  ];
+  map.forEach((e: any) => {
     setDistributionStep(e);
   });
 });

@@ -19,6 +19,9 @@ const prefix = '/theme/component';
 export const listThemeComponents = (query?: IQuery) => {
   return axios.get<TableResponse<ThemeComponents>>(`${prefix}/list`, { params: query });
 };
+export const createThemeComponent = (data: ThemeComponents) => {
+  return axios.post<IResponse>(`${prefix}`, data);
+};
 
 export const getThemeComponent = (id: string) => {
   return axios.get<IResponse<ThemeComponents>>(`${prefix}/${id}`);

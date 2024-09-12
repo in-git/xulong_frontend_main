@@ -19,7 +19,7 @@
       }"
       :customRow="customRow"
       :rowKey="table.rowKey"
-      :columns="formatColumns(menuColumns)"
+      :columns="formatColumns(computedColumns)"
       :data-source="table.data"
     >
       <template #bodyCell="{ column, record }">
@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { formatColumns } from '@/utils/common/common';
-import { menuColumns } from '../data/columns';
+import { columnsRef } from '../data/columns';
 import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';
 import { form } from '../data/form';
@@ -99,6 +99,7 @@ const pageChange = (
   }
   list();
 };
+const computedColumns = computed(() => columnsRef.value);
 </script>
 
 <style lang="scss" scoped></style>

@@ -68,7 +68,7 @@ export const getStationOptions = async () => {
   const { data } = await queryStation();
   return fetchOptions(stationOptions, {
     labelKey: 'stationName',
-    valueKey: 'id',
+    valueKey: 'stationId',
     rows: data.data,
   });
 };

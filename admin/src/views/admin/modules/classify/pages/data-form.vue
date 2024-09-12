@@ -13,7 +13,7 @@
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item label="分类名称" name="categoryName">
-            <a-input allow-clear v-model:value="form.categoryName" />
+            <a-input autofocus allow-clear v-model:value="form.categoryName" />
           </a-form-item>
 
           <div class="flex gap-4">

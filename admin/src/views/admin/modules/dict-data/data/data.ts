@@ -8,3 +8,4 @@ export const table = useTable({
   rowKey: 'dictId',
   moduleName: 'dict-data',
 });
+export const dictType = ref<string>('');

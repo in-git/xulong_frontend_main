@@ -23,4 +23,15 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof ThemeComponents, Rule[]> = {
+  width: [],
+  height: [],
+  scale: [],
+  imgSrc: [],
+  deptId: [],
+  templateId: [],
+  templateName: [{ required: true }],
+  templateData: [],
+  major: [],
+  templateList: [],
+};

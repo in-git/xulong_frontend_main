@@ -33,11 +33,7 @@
             </a-button>
           </a-popconfirm>
 
-          <TableFilter
-            :raw="menuColumns"
-            :columns="menuColumnsRef"
-            :module-name="table.moduleName"
-          />
+          <TableFilter :raw="columns" :columns="columnsRef" :module-name="table.moduleName" />
         </div>
       </div>
     </a-card>
@@ -45,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import { menuColumns, menuColumnsRef } from '../data/columns';
+import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { query, table } from '../data/data';
 </script>

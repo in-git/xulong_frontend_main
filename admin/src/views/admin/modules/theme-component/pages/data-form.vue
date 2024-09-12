@@ -12,8 +12,17 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
+          <a-form-item label="模版名称">
+            <a-input allow-clear v-model:value="form.templateName" />
+          </a-form-item>
+          <a-form-item label="是否主模版">
+            <local-options option="major" v-model:modal-value="form.major"></local-options>
+          </a-form-item>
+          <a-form-item label="模版宽度" name="width">
+            <a-input disabled allow-clear v-model:value="form.width" />
+          </a-form-item>
+          <a-form-item label="模版高度" name="height">
+            <a-input disabled allow-clear v-model:value="form.height" />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -31,6 +40,9 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+import { createThemeComponent } from '@/api/modules/lcd/theme.components';
+import { updateThemeComponent } from '@/api/modules/lcd/theme.components';
+import { notify } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;
@@ -40,10 +52,14 @@ const submit = async () => {
   table.value.loading = true;
   let result: IResponse | undefined = undefined;
   if (!form.value.templateId) {
+    const { data } = await createThemeComponent(form.value);
+    result = data;
     /* 添加 */
   } else {
-    /* 修改 */
+    const { data } = await updateThemeComponent(form.value);
+    result = data;
   }
+  notify(result);
   await list();
   back();
 };

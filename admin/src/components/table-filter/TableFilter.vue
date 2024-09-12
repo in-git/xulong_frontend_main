@@ -36,7 +36,6 @@
 
 <script setup lang="ts">
 import useColumnsStore from '@/store/columns/index';
-import { formatColumns } from '@/utils/common/common';
 import { useCloned } from '@vueuse/core';
 import { type TableColumnType } from 'ant-design-vue';
 
@@ -67,7 +66,7 @@ const onChange = () => {
 };
 
 const getRawColumns = () => {
-  return useCloned(props.raw).cloned.value.map(e => {
+  return props.raw.map(e => {
     if (typeof e.show === 'undefined') {
       e.show = true;
     } else if (typeof e.show === 'boolean' && !e.show) {

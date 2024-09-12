@@ -4,8 +4,43 @@
 
     <a-spin :spinning="table.loading" class="w-[100%]">
       <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef">
-        <a-row :gutter="12">
-          <a-col :span="12">
+        <a-row>
+          <a-col :span="24" class="mb-4">
+            <a-card>
+              <a-form-item label="主题背景">
+                <div class="flex gap-4">
+                  <a-card class="flex-1">
+                    <XImage
+                      :src="form.background"
+                      :height="200"
+                      style="object-fit: contain"
+                    ></XImage>
+                    <div class="absolute right-4 bottom-0">
+                      <a-button danger class="my-4" shape="circle" @click="form.background = ''">
+                        <DeleteOutlined />
+                      </a-button>
+                    </div>
+                  </a-card>
+                  <div
+                    class="border w-[200px] flex justify-center items-center cursor-pointer flex-1"
+                    @click="visible = true"
+                  >
+                    <span class="text-[2rem] text-gray-500">
+                      <plus-outlined />
+                    </span>
+                  </div>
+                  <button
+                    @click="create"
+                    type="button"
+                    class="border create w-[200px] flex justify-center items-center"
+                  >
+                    <span class="text-[2rem]">绘制</span>
+                  </button>
+                </div>
+              </a-form-item>
+            </a-card>
+          </a-col>
+          <a-col :span="24">
             <a-card>
               <a-form-item label="主题名称" name="themeName">
                 <a-input allow-clear class="w-fit" v-model:value="form.themeName" />
@@ -27,12 +62,15 @@
                   v-model:value="form.category"
                 ></a-radio-group>
               </a-form-item>
-              <a-form-item label="宽度" name="width">
-                <a-input-number allow-clear disabled class="w-fit" v-model:value="form.width" />
-              </a-form-item>
-              <a-form-item label="高度" name="height">
-                <a-input-number allow-clear disabled class="w-fit" v-model:value="form.height" />
-              </a-form-item>
+              <div class="flex gap-4">
+                <a-form-item label="宽度" name="width">
+                  <a-input-number allow-clear disabled class="w-fit" v-model:value="form.width" />
+                </a-form-item>
+                <a-form-item label="高度" name="height">
+                  <a-input-number allow-clear disabled class="w-fit" v-model:value="form.height" />
+                </a-form-item>
+              </div>
+
               <a-form-item label="是否共享">
                 <a-radio-group :options="isOptions" v-model:value="form.share"></a-radio-group>
               </a-form-item>
@@ -42,41 +80,6 @@
                 <a-button type="primary" htmlType="submit" v-else>绘制</a-button>
                 <a-button @click="reset">重置</a-button>
               </div>
-            </a-card>
-          </a-col>
-          <a-col :span="12">
-            <a-card>
-              <a-form-item label="主题背景">
-                <div class="flex gap-4">
-                  <a-card class="flex-1">
-                    <XImage
-                      :src="form.background"
-                      :height="300"
-                      style="object-fit: contain"
-                    ></XImage>
-                    <div class="absolute right-4 bottom-0">
-                      <a-button danger class="my-4" shape="circle" @click="form.background = ''">
-                        <DeleteOutlined />
-                      </a-button>
-                    </div>
-                  </a-card>
-                  <div
-                    class="border w-[200px] flex justify-center items-center cursor-pointer flex-1"
-                    @click="visible = true"
-                  >
-                    <span class="text-[2rem] text-gray-500">
-                      <plus-outlined />
-                    </span>
-                  </div>
-                  <button
-                    @click="create"
-                    type="button"
-                    class="border create w-[200px] flex justify-center items-center flex-1"
-                  >
-                    <span class="text-[2rem]">绘制</span>
-                  </button>
-                </div>
-              </a-form-item>
             </a-card>
           </a-col>
         </a-row>
@@ -114,9 +117,9 @@ const create = () => {
   const isTruly = formRef.value.validate();
   if (isTruly) displayCanvas.value = true;
 };
-const setWH = (e: IResolution) => {
-  form.value.width = e.width;
-  form.value.height = e.height;
+const setWH = (e: { raw: IResolution }) => {
+  form.value.width = e.raw.width;
+  form.value.height = e.raw.height;
 };
 const submit = async () => {
   table.value.loading = true;

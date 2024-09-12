@@ -1,5 +1,5 @@
 <template>
-  <div class="template">
+  <div class="tag-selector">
     <a-card class="sticky top-0 z-10" :bordered="false" :body-style="{ padding: '1rem' }">
       <div class="flex flex-col gap-4">
         <div class="font-bold text-[1.5rem] flex justify-between items-center">
@@ -37,7 +37,7 @@
     >
       <template #renderItem="{ item }">
         <a-list-item
-          class="p-0 cursor-pointer"
+          class="cursor-pointer"
           @click="selectItem(item)"
           :class="{ active: item.tagCode === tagCode }"
         >
@@ -104,7 +104,11 @@ defineExpose<{
   border: 1px solid transparent;
   border-radius: var(--radius);
 }
+.tag-selector {
+  height: 100%;
+  overflow-y: auto;
+}
 .active {
-  border: 1px solid var(--primary);
+  outline: 1px solid var(--primary);
 }
 </style>

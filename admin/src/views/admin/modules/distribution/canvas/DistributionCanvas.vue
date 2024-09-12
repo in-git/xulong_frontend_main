@@ -1,9 +1,17 @@
 <template>
   <a-card class="canvas flex-1" :body-style="{ height: '100%', padding: '0' }">
     <div class="h-[100%] flex flex-col w-[100%] px-4">
-      <div class="flex justify-between head p-4 items-center font-bold text-[1.5rem]">
-        <div>预览图</div>
-        <div>
+      <div class="flex justify-between head p-4 items-center">
+        <div class="font-bold text-[1.5rem]">预览图</div>
+        <div class="flex gap-4">
+          <div class="flex gap-2 items-center">
+            <span class="text-gray-400">基站：</span>
+            <StationOptions
+              class="w-[120px]"
+              type="select"
+              v-model:model-value="distributionConfig.stationId"
+            ></StationOptions>
+          </div>
           <a-button-group>
             <a-button @click="previewImage" :disabled="!distributionConfig.templateId">
               预览

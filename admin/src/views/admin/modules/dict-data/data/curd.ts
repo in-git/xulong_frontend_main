@@ -7,13 +7,14 @@ export const create = () => {
   allowEditMenu.value = true;
 
   resetForm();
+  form.value.dictType = query.value.dictType;
 };
 export const list = async () => {
   table.value.loading = true;
   const { data } = await listDictData(query.value);
   table.value.loading = false;
   table.value.data = data.rows;
-  query.value.total;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {
