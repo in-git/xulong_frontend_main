@@ -28,8 +28,8 @@
             编辑
             <EditOutlined />
           </a-button>
-          <XConfirm type="link" @click="remove(record[table.rowKey])">
-            编辑
+          <XConfirm danger type="link" @click="remove(record[table.rowKey])">
+            删除
             <DeleteOutlined />
           </XConfirm>
         </template>
@@ -54,6 +54,7 @@ import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
 import router from '@/router';
+import { gotoRouter } from '@/router/utils';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -91,7 +92,7 @@ const pageChange = (
   list();
 };
 const selectType = (type: string) => {
-  router.push({ path: `/index/dict-data`, query: { type } });
+  gotoRouter(`/index/dict-data`, type);
 };
 const computedColumns = computed(() => columnsRef.value);
 </script>

@@ -24,14 +24,20 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
-          <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
-            <EditOutlined />
-          </a-button>
+          <div class="flex">
+            <div v-admin>
+              <a-button type="link" @click="update(record)">更新</a-button>
+            </div>
+            <a-button type="link" @click="edit(record[table.rowKey])">
+              编辑
+              <EditOutlined />
+            </a-button>
+          </div>
         </template>
         <template v-else-if="column.key === 'status'"></template>
       </template>
     </a-table>
+    <Upgrade :id="form.stationId" v-model:visible="open"></Upgrade>
   </div>
 </template>
 
@@ -45,6 +51,14 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import Upgrade from './sub-page/Upgrade.vue';
+const update = (record: any) => {
+  console.log(record);
+
+  form.value = record;
+  open.value = true;
+};
+const open = ref(false);
 /* 行事件 */
 const customRow = (record: any) => {
   return {

@@ -4,16 +4,22 @@
       <div class="flex justify-between head p-4 items-center font-bold text-[1.5rem]">
         <div>预览图</div>
         <div>
-          <a-button-group
-            :disabled="!distributionConfig.templateId || !distributionConfig.productId"
-          >
-            <a-button @click="previewImage">预览</a-button>
-            <a-button type="primary" @click="distribution">下发</a-button>
+          <a-button-group>
+            <a-button @click="previewImage" :disabled="!distributionConfig.templateId">
+              预览
+            </a-button>
+            <a-button
+              type="primary"
+              @click="distribution"
+              :disabled="!distributionConfig.templateId || !distributionConfig.tagCode"
+            >
+              下发
+            </a-button>
           </a-button-group>
         </div>
       </div>
       <div class="flex flex-1 justify-center items-center w-[100%]">
-        <div v-if="!distributionConfig.productId || !distributionConfig.templateId" class="w-[60%]">
+        <div v-if="!distributionConfig.templateId" class="w-[60%]">
           <a-steps direction="vertical" :current="currentStep" :items="distributionSteps"></a-steps>
         </div>
         <div class="preview w-[100%] h-[100%] flex justify-center items-center" v-else>
@@ -36,7 +42,7 @@ const imageSrc = ref();
 const loading = ref(false);
 
 const previewImage = async () => {
-  if (!distributionConfig.value.productId || !distributionConfig.value.templateId) return;
+  if (!distributionConfig.value.templateId) return;
   loading.value = true;
   const { data } = await preview({
     goodsList: screenList.value,

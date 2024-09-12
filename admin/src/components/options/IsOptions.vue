@@ -1,6 +1,11 @@
 <template>
   <div>
-    <a-radio-group v-bind="$attrs" v-model:value="modelValue" disabled :options="isOptions" />
+    <a-radio-group
+      v-bind="$attrs"
+      v-model:value="modelValue"
+      :disabled="disabled"
+      :options="isOptions"
+    />
   </div>
 </template>
 
@@ -8,9 +13,14 @@
 import { isOptions } from '@/data/system.options';
 const modelValue = defineModel<'1' | '0'>('modelValue');
 
-defineProps<{
-  disabled?: boolean;
-}>();
+withDefaults(
+  defineProps<{
+    disabled?: boolean;
+  }>(),
+  {
+    disabled: false,
+  },
+);
 </script>
 
 <style lang="scss" scoped></style>

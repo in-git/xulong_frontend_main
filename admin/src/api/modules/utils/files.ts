@@ -4,7 +4,6 @@ import type { LibraryType } from '../data/library';
 import type { IResponse } from '@/api/config/types';
 import useUserStore from '@/store/user';
 import OSS from 'ali-oss';
-import { message } from 'ant-design-vue';
 import { useUploadFile } from '@/utils/file/file';
 import { joinUrl } from '@/utils/file/format';
 
@@ -110,14 +109,19 @@ export const ossUpload = async (config: OssUploadParams) => {
 };
 
 const uploadURL = `/v2/sys/api/upload`;
-export const uploadFile = (file: File, type?: string, url: string = uploadURL) => {
+type Upload = {
+  file: File;
+  type?: string;
+  url: string;
+};
+export const uploadFile = (config: Upload) => {
   const formData = new FormData();
-  formData.append('file', file);
-  if (type) {
-    formData.append('type', type.toString());
+  formData.append('file', config.file);
+  if (config.type) {
+    formData.append('type', config.type);
   }
 
-  return axios.post(BASE_URL + url, formData, {
+  return axios.post(joinUrl(BASE_URL, config.url || uploadURL), formData, {
     headers: {
       Authorization: getToken(),
     },

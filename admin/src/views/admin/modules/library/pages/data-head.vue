@@ -22,12 +22,7 @@
           <Scope v-model="query.scope" @change="search" />
         </a-form-item>
         <a-form-item label="尺寸大小">
-          <a-radio-group
-            class="w-fit"
-            :options="listLibrarySizeOptions"
-            v-model:value="query.sizeId"
-            @change="search"
-          />
+          <LibrarySizeOptions v-model="query.sizeId" />
         </a-form-item>
         <a-form-item label="选择类型">
           <ThemeTypeOptions v-model="query.type" @change="list" />

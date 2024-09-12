@@ -1,5 +1,5 @@
 import { queryResolution } from '../data/resolution';
-import { queryLibrarySize } from '../data/library.size';
+import { librarySizeList, queryLibrarySize } from '../data/library.size';
 import type { LabeledValue } from 'ant-design-vue/es/select';
 import { listStore } from '../auth/store';
 import { fetchOptions } from '@/utils/common/bin';
@@ -12,7 +12,22 @@ const lcdResolutionOptions = ref<LabeledValue[]>([]);
 const themeTypeOptions = ref<LabeledValue[]>([]);
 const storeOptions = ref<LabeledValue[]>([]);
 const productClassifyOptions = ref<LabeledValue[]>([]);
+const listLibrarySizeOptions = ref<any[]>([]);
 const stationOptions = ref<LabeledValue[]>([]);
+
+export const getLibrarySizeOptions = async () => {
+  const { data } = await librarySizeList({
+    pageNum: 1,
+    pageSize: 40,
+    total: 0,
+  });
+
+  return fetchOptions(listLibrarySizeOptions, {
+    labelKey: 'sizeDesc',
+    valueKey: 'sizeId',
+    rows: data.rows,
+  });
+};
 
 export const getEslResolutionOptions = async () => {
   const { data } = await queryResolution();
@@ -65,4 +80,5 @@ export {
   storeOptions,
   stationOptions,
   productClassifyOptions,
+  listLibrarySizeOptions,
 };

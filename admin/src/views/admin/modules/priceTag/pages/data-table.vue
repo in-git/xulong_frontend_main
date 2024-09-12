@@ -73,6 +73,7 @@ const distribution = (tag: ITag) => {
     name: 'distribution',
     query: {
       tagCode: tag.tagCode,
+      resolutionId: tag.resolutionId,
     },
   });
 };

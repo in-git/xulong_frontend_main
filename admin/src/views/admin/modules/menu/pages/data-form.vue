@@ -30,7 +30,7 @@
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
               <a-form-item label="是否显示" name="hidden">
-                <a-radio-group :options="isOptions" v-model:value="form.visible" />
+                <IsOptions v-model="form.visible" />
               </a-form-item>
               <a-form-item label="排序" name="orderNum">
                 <a-input-number
@@ -40,7 +40,7 @@
                 ></a-input-number>
               </a-form-item>
               <a-form-item label="是否为链接" name="isFrame">
-                <a-radio-group :options="isOptions" v-model:value="form.isFrame" />
+                <IsOptions v-model="form.isFrame" />
               </a-form-item>
             </a-col>
           </a-row>
@@ -56,7 +56,6 @@
 </template>
 
 <script setup lang="ts">
-import { isOptions } from '@/data/system.options';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';

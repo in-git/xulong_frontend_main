@@ -16,7 +16,7 @@
       >
         <template #renderItem="{ item }">
           <div class="p-2 text-center m-2 flex flex-col">
-            <File :item="item"></File>
+            <File actions :item="item"></File>
           </div>
         </template>
       </a-list>

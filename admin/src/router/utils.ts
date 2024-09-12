@@ -5,11 +5,13 @@ import { findUserRouter, userMenus } from '@/api/modules/user/utils';
 /**
  * @description:
  * @param {string} path
- * @return {*}
  */
-export const gotoRouter = (path: string) => {
+export const gotoRouter = (path: string, query?: any) => {
   if (router.hasRoute(path)) {
-    router.push(`/index/${path}`);
+    router.push({
+      path: `/index/${path}`,
+      query,
+    });
     createRouterTab(path);
   }
 };

@@ -11,7 +11,6 @@ export const listLibrarySizeOptions = ref<any[]>([]);
 export const getOptions = async () => {
   getMaterialCategory();
   getTypeOptions();
-  getSizeOptions();
 };
 
 export const getTypeOptions = async () => {
@@ -21,20 +20,4 @@ export const getTypeOptions = async () => {
 export const getMaterialCategory = async () => {
   const data = await getDictList(DICT_ENUM.MATERIAL_TYPE);
   materialCategoryOptions.value = data;
-};
-
-export const getSizeOptions = async () => {
-  const { data } = await librarySizeList({
-    pageNum: 1,
-    pageSize: 40,
-    total: 0,
-  });
-
-  listLibrarySizeOptions.value = data.rows.map(e => {
-    return {
-      label: e.sizeDesc,
-      value: e.sizeId,
-      ...e,
-    };
-  });
 };

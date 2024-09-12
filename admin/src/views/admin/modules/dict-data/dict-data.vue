@@ -14,6 +14,8 @@ import DataTable from './pages/data-table.vue';
 
 const route = useRoute();
 onMounted(() => {
+  console.log('===========');
+
   const routerQuery = route.query;
   if (routerQuery.type) {
     query.value.dictType = `${routerQuery.type}`;

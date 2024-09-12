@@ -27,10 +27,13 @@
 </template>
 
 <script setup lang="ts">
+import { uploadFile } from '@/api/modules/utils/files';
 import { getToken } from '@/store/user/utils';
 import { joinUrl } from '@/utils/file/format';
 import type { UploadFile } from 'ant-design-vue';
+import type { UploadRequestOption } from 'ant-design-vue/es/vc-upload/interface';
 
+const uri = defineModel('uri');
 interface FileUpload {
   /* 文件上传到服务器指定的name */
   name?: string;
@@ -47,21 +50,27 @@ interface FileUpload {
   accept?: string;
   showUploadList?: boolean;
   beforeUpload?: any;
+  url?: string;
 }
 /* 文件列表,上传到本地的文件和上传到服务器的文件 */
 const fileList = ref<UploadFile[]>([]);
 const emit = defineEmits(['change', 'update:fileList']);
 
-withDefaults(defineProps<FileUpload>(), {
+const props = withDefaults(defineProps<FileUpload>(), {
   name: 'file',
   showUploadList: true,
 });
 const getAction = () => {
-  return joinUrl(import.meta.env.VITE_BASEURL, 'common/upload');
+  return joinUrl(import.meta.env.VITE_BASEURL, joinUrl(`/v2/sys/api/upload`, props.url!));
 };
+const onChange = async () => {
+  const { data } = await uploadFile({
+    file: fileList.value[0].originFileObj!,
+    url: '',
+  });
 
-const onChange = () => {
-  emit('change', fileList.value);
+  emit('change', data.data);
+  uri.value = data.data;
 };
 </script>
 

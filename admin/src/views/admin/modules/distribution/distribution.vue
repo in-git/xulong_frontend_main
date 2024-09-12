@@ -47,9 +47,8 @@ const route = useRoute();
 
 const selectTag = (data: ITag) => {
   distributionConfig.value.resolutionId = data.resolutionId;
+  distributionConfig.value.tagCode = data.tagCode;
   nextTick(() => {
-    console.log(templateRef.value);
-
     templateRef.value?.loadData();
     setDistributionStep({
       index: 1,
@@ -76,7 +75,10 @@ const selectProduct = (data: Goods) => {
 };
 onMounted(() => {
   const { productId, tagCode, templateId, resolutionId } = route.query;
-  distributionConfig.value.resolutionId = resolutionId + '';
+  if (resolutionId) {
+    distributionConfig.value.resolutionId = resolutionId + '';
+  }
+
   [
     {
       index: 0,
