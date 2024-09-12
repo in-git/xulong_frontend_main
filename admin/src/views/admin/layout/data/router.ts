@@ -1,7 +1,12 @@
 import type { UserRouter } from '@/api/modules/user/user';
 import { getParentPaths, userMenus, findUserRouter } from '@/api/modules/user/utils';
 
-export const currentRouter = ref<string>('home');
+export const defaultRouter: Partial<UserRouter> = {
+  path: 'home',
+  hidden: false,
+  component: 'home',
+};
+export const currentRouter = ref<string>(defaultRouter.path!);
 export const parentRouters = ref<UserRouter[]>([]);
 
 export const listenedRouters = () => {

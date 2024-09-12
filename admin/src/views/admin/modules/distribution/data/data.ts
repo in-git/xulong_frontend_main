@@ -7,28 +7,30 @@ type DistributionConfig = {
   tagCode: string;
   resolutionId: string;
 };
-
-export const distributionConfig = ref<DistributionConfig>({
+export const distributionObj: DistributionConfig = {
   templateId: '',
   productId: '',
   tagCode: '',
   stationId: '',
   resolutionId: '',
-});
+};
+export const distributionConfig = ref<DistributionConfig>({ ...distributionObj });
 
 export const currentStep = ref(-1);
+/* 当前位置不能随意变化 */
 export const distributionSteps = ref<StepProps[]>([
   {
     title: '选择商品',
     description: '请选择商品',
   },
   {
-    title: '选择标签',
-    description: '请选择标签',
-  },
-  {
     title: '选择模板',
     description: '请选择模板',
+  },
+  {
+    title: '选择标签',
+    description: '请选择标签',
+    disabled: true,
   },
 ]);
 export enum DISTRIBUTE_STEP {

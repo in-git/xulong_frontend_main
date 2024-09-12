@@ -2,7 +2,7 @@
   <a-card class="distribution relative" :body-style="{ height: '100%', padding: '0' }">
     <div class="flex h-[100%]">
       <TagSelector :tag-code="distributionConfig.tagCode" @select="selectTag"></TagSelector>
-      <DistributionCanvas />
+      <DistributionCanvas @change-step="changeStep" />
       <div class="flex flex-col h-[100%] overflow-y-auto w-[400px]">
         <div class="p-2">
           <a-segmented
@@ -30,7 +30,12 @@
 
 <script setup lang="ts">
 import DistributionCanvas from './canvas/DistributionCanvas.vue';
-import { DISTRIBUTE_STEP, distributionConfig, setDistributionStep } from './data/data';
+import {
+  DISTRIBUTE_STEP,
+  distributionConfig,
+  distributionObj,
+  setDistributionStep,
+} from './data/data';
 import { distributionSelectorOptions } from './data/options';
 import Screen from './screen/Screen.vue';
 import type { ITemplate } from '@/api/modules/esl/template';
@@ -39,10 +44,14 @@ import type { ITag } from '@/api/modules/esl/priceTag';
 import { currentScreen } from './screen/screen';
 
 const templateRef = ref();
-const current = ref<'template' | 'product' | 'screen'>('template');
+
+const stepMap = ['template', 'product'];
+const current = ref('template');
 
 const route = useRoute();
-
+const changeStep = (step: number) => {
+  current.value = stepMap[step];
+};
 const selectTag = (data: ITag) => {
   distributionConfig.value.resolutionId = data.resolutionId;
   distributionConfig.value.tagCode = data.tagCode;
@@ -75,6 +84,8 @@ onMounted(() => {
   const { productId, tagCode, templateId, resolutionId } = route.query;
   if (resolutionId) {
     distributionConfig.value.resolutionId = resolutionId + '';
+    templateRef.value?.loadData();
+    console.log();
   }
   let map = [
     {
@@ -96,6 +107,10 @@ onMounted(() => {
   map.forEach((e: any) => {
     setDistributionStep(e);
   });
+});
+
+onUnmounted(() => {
+  distributionConfig.value = { ...distributionObj };
 });
 </script>
 

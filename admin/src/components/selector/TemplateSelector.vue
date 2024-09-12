@@ -105,6 +105,7 @@ const onChange = (page: number, pageSize: number) => {
   getList();
 };
 onMounted(() => {
+  templateQuery.value = Object.assign(templateQuery.value, props);
   getList();
 });
 

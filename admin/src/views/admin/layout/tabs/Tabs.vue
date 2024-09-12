@@ -6,7 +6,12 @@
           {{ item.meta?.title }}
         </a-breadcrumb-item>
       </a-breadcrumb>
-      <div>
+      <div class="flex gap-2">
+        <a-tooltip title="清空所有标签">
+          <a-button danger type="link" @click="clear">
+            <DeleteOutlined />
+          </a-button>
+        </a-tooltip>
         <SwitchIcon
           :hidden-icon="EyeInvisibleFilled"
           :visible-icon="EyeOutlined"
@@ -38,7 +43,7 @@ import type { UserRouter } from '@/api/modules/user/user';
 import { findUserRouter, userMenus } from '@/api/modules/user/utils';
 import { gotoRouter } from '@/router/utils';
 import usePageStore from '@/store/pages';
-import { currentRouter, parentRouters, listenedRouters } from '../data/router';
+import { currentRouter, parentRouters, listenedRouters, defaultRouter } from '../data/router';
 import { EyeInvisibleFilled, EyeOutlined } from '@ant-design/icons-vue';
 
 const pageStore = usePageStore();
@@ -66,11 +71,13 @@ const onSelect = (path: any) => {
 };
 listenedRouters();
 
+const clear = () => {
+  pageStore.$state.tabs = [];
+  gotoRouter('home');
+};
 const computedTab = computed(() => {
   if (pageStore.$state.tabs.length === 0) {
     let target = findUserRouter(userMenus.value, 'home');
-    console.log(target);
-
     if (target) {
       return [target];
     }

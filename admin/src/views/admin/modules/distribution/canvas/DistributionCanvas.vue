@@ -28,7 +28,12 @@
       </div>
       <div class="flex flex-1 justify-center items-center w-[100%]">
         <div v-if="!distributionConfig.templateId" class="w-[60%]">
-          <a-steps direction="vertical" :current="currentStep" :items="distributionSteps"></a-steps>
+          <a-steps
+            direction="vertical"
+            @change="changeStep"
+            :current="currentStep"
+            :items="distributionSteps"
+          ></a-steps>
         </div>
         <div class="preview w-[100%] h-[100%] flex justify-center items-center" v-else>
           <a-spin :spinning="loading" class="w-[100%] h-[100%]">
@@ -48,7 +53,7 @@ import { notify } from '@/utils/common/common';
 
 const imageSrc = ref();
 const loading = ref(false);
-
+const emit = defineEmits(['changeStep']);
 const previewImage = async () => {
   if (!distributionConfig.value.templateId) return;
   loading.value = true;
@@ -70,6 +75,10 @@ const distribution = async () => {
     goodsList: screenList.value,
   });
   notify(data);
+};
+
+const changeStep = (current: number) => {
+  emit('changeStep', current);
 };
 watch(
   distributionConfig,
