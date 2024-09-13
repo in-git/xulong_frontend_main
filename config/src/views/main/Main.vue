@@ -40,8 +40,6 @@ import { useCloned } from '@vueuse/core';
 import axios from 'axios';
 import { message } from 'ant-design-vue';
 
-const baseUrl = `http://192.168.0.139:8080/api/abutment`;
-
 const loading = ref(false);
 
 onMounted(async () => {
@@ -57,12 +55,18 @@ const setOptions = () => {
 };
 const submit = async () => {
   try {
-    loading.value = true;
     mainForm.value.users = useCloned(userList.value).cloned.value;
-    const { data } = await axios.post(baseUrl, mainForm.value);
-    message.success(data.msg);
+    if (mainForm.value.users.length === 0) {
+      message.warn('必须填写用户');
+      return;
+    }
+    loading.value = true;
+    const { data } = await axios.post('/abutment', mainForm.value);
+    message.success('成功添加，3秒后自动刷新');
     loading.value = false;
-    location.reload();
+    setTimeout(() => {
+      location.reload();
+    }, 3000);
   } catch (error) {
     loading.value = false;
   }
