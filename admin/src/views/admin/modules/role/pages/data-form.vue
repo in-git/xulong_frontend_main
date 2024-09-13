@@ -75,9 +75,6 @@ const submit = async () => {
   } else {
     form.value.menuIds = roleSelectedKeys.value.checked.concat(treeRef.value.halfCheckedKeys);
   }
-  console.log(form.value.menuIds);
-
-  console.log('=======', roleSelectedKeys.value, treeRef.value.halfCheckedKeys);
   if (form.value.menuCheckStrictly) {
   } else {
     form.value.menuIds = roleSelectedKeys.value;
@@ -105,8 +102,6 @@ const reset = () => {
 onMounted(async () => {
   if (!treeData.value) {
     const { data } = await getUserProfile();
-    console.log(data.data.menus);
-
     treeData.value = data.data.menus;
   }
 });

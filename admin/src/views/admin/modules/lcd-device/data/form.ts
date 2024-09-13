@@ -23,7 +23,7 @@ const formObj: Media = {
   resolutionWidth: 0,
   resolutionHeight: 0,
   nlast: '',
-  label: undefined,
+  label: [],
   goodsList: [],
   display: '0',
   conn: '0',

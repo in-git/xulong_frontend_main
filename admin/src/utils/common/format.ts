@@ -37,3 +37,6 @@ export const convertParamsToFormat = (params: IQuery) => {
 export const toLine = (name: string) => {
   return name.replace(/([A-Z])/g, '_$1').toLowerCase();
 };
+export const getTimeZone = () => {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+};

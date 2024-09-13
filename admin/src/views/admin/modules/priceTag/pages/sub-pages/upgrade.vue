@@ -49,8 +49,6 @@ const selectItem = async () => {
 };
 const submit = async () => {
   const isTruly = await formRef.value?.validate();
-  console.log(isTruly);
-
   if (!isTruly) return;
   const { data } = await upgradeVersion({
     firmware: {

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-1 h-full w-full justify-center items-center">
+  <div class="flex flex-1 h-full w-full justify-center items-center overflow-x-auto">
     <ThemeEditor
       v-if="currentTheme"
       v-model="currentComponent"

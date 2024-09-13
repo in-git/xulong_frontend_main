@@ -150,7 +150,6 @@ const uploadFile = async (file: File): Promise<string | undefined> => {
 const checkResource = (file: File) => {
   const sizeInfo = getResolution();
   if (!sizeInfo) return;
-  console.log(sizeInfo);
 
   return new Promise(res => {
     if (form.value.type === '0') {

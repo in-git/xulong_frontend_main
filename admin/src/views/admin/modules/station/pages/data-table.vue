@@ -53,8 +53,6 @@ import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interfac
 import DataHead from './data-head.vue';
 import Upgrade from './sub-page/Upgrade.vue';
 const update = (record: any) => {
-  console.log(record);
-
   form.value = record;
   open.value = true;
 };

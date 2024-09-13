@@ -8,7 +8,7 @@ interface PublishTime {
   id: string;
 }
 
-interface Material {
+export interface Material {
   name: string;
   second: number;
   url: string;

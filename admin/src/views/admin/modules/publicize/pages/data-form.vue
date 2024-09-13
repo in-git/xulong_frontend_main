@@ -12,14 +12,13 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段1">
-            <a-input allow-clear />
-          </a-form-item>
-
-          <div class="flex gap-4">
-            <a-button type="primary" htmlType="submit">保存</a-button>
-            <a-button @click="reset">重置</a-button>
-          </div>
+          <Step></Step>
+          <template v-if="currentStep === 0">
+            <Base></Base>
+          </template>
+          <template v-if="currentStep === 1">
+            <SelectDevice></SelectDevice>
+          </template>
         </a-card>
       </a-form>
     </a-spin>
@@ -30,7 +29,11 @@
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
-import { formRef, form, formRules } from '../data/form';
+import { formRef, resetForm, form, formRules } from '../data/form';
+import Step from './advertisement/Step.vue';
+import Base from './advertisement/Base.vue';
+import SelectDevice from './advertisement/SelectDevice.vue';
+import { currentStep } from './advertisement/data';
 
 const back = () => {
   allowEditMenu.value = false;
@@ -48,8 +51,13 @@ const submit = async () => {
   back();
 };
 const reset = () => {
+  resetForm();
   formRef.value?.resetFields();
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-card) {
+  box-shadow: none;
+}
+</style>

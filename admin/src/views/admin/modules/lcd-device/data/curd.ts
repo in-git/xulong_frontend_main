@@ -1,6 +1,12 @@
-import { getMediaById, mediaDeviceList } from '@/api/modules/lcd/lcd-device';
+import {
+  deviceConfig,
+  getMediaById,
+  mediaDeviceList,
+  type Media,
+} from '@/api/modules/lcd/lcd-device';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
+import { notify } from '@/utils/common/common';
 
 export const create = () => {
   allowEditMenu.value = true;
@@ -9,7 +15,15 @@ export const create = () => {
 export const list = async () => {
   table.value.loading = true;
   const { data } = await mediaDeviceList(query.value);
-  table.value.data = data.rows;
+
+  table.value.data = data.rows.map((e: Media) => {
+    if (e.label && typeof e.label === 'string') {
+      e.label = e.label.split(',').filter(e => !!e);
+    } else {
+      e.label = [];
+    }
+    return e;
+  });
   table.value.loading = false;
   query.value.total = data.total;
 };
@@ -34,5 +48,23 @@ export const detail = () => {
 };
 export const search = () => {
   query.value.pageNum = 1;
+  list();
+};
+export const changeDisplay = async (record: Media) => {
+  const { data } = await deviceConfig({
+    display: record.display,
+    mediaIds: [record.mediaId],
+  });
+  notify(data);
+  list();
+};
+
+export const changeConnect = async (record: Media) => {
+  const { data } = await deviceConfig({
+    display: record.display,
+    conn: record.conn,
+    mediaIds: [record.mediaId],
+  });
+  notify(data);
   list();
 };

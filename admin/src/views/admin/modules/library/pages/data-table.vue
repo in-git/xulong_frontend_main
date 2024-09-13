@@ -50,7 +50,6 @@ const onCheck = (id: string) => {
   } else {
     table.value.keys.push(id);
   }
-  console.log(table.value.keys);
 };
 </script>
 

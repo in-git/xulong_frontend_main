@@ -1,5 +1,27 @@
 import type { TableColumnType } from 'ant-design-vue';
 
+const materialColumns: TableColumnType[] = [
+  {
+    title: '素材',
+    dataIndex: 'url',
+    align: 'center',
+  },
+  {
+    title: '名称',
+    dataIndex: 'name',
+    align: 'center',
+  },
+  {
+    title: '时间',
+    dataIndex: 'second',
+    align: 'center',
+  },
+  {
+    title: '操作',
+    dataIndex: 'operation',
+    align: 'center',
+  },
+];
 const columns: TableColumnType[] = [
   {
     title: '广告名称',
@@ -25,4 +47,4 @@ const columns: TableColumnType[] = [
 ];
 const columnsRef = ref(columns);
 
-export { columns, columnsRef };
+export { columns, columnsRef, materialColumns };

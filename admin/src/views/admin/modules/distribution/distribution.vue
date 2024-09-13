@@ -85,7 +85,6 @@ onMounted(() => {
   if (resolutionId) {
     distributionConfig.value.resolutionId = resolutionId + '';
     templateRef.value?.loadData();
-    console.log();
   }
   let map = [
     {

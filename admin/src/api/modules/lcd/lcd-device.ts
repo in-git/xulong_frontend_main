@@ -1,6 +1,7 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
 import axios from 'axios';
 import { downloadFileTemplate } from '../utils/files';
+import type { LabeledValue } from 'ant-design-vue/es/select';
 
 export interface MediaQueue {
   queueId: string;
@@ -42,7 +43,7 @@ export interface Media {
   resolutionWidth: number;
   resolutionHeight: number;
   nlast: string;
-  label: any;
+  label: string | string[];
   goodsList: any[];
   display: '0' | '1';
   conn: '0' | '1';
@@ -133,16 +134,16 @@ export const labelGroup = (data: LabelGroup) => {
   return axios.post(`${prefix}/label`, data);
 };
 
-export const fetchLabelOptions = (loadAll: boolean) => {
-  return axios.get(`${prefix}/label/options`, { params: { loadAll } });
-};
+export const fetchLabelOptions = (loadAll: boolean) =>
+  axios.get<IResponse<LabeledValue[]>>(`${prefix}/label/options`, { params: { loadAll } });
 
 export const automaticGrouping = () => {
   return axios.get(`${prefix}/groups`);
 };
 type DeviceConfig = {
-  display: '0' | '1';
+  display?: '0' | '1';
   mediaIds: (string | number)[];
+  conn?: '0' | '1';
 };
 export const deviceConfig = (config: DeviceConfig) => {
   return axios.post(`${prefix}/config`, config);

@@ -45,3 +45,21 @@ export enum LIBRARY_ENUM {
   FILE = '4',
   OTHER = '5',
 }
+
+export enum SCHEDULE_TYPE_ENUM {
+  /* 单次 */
+  ONE_TIME = '0',
+  /* 每天 */
+  DAILY = '1',
+  /* 自定义日期 */
+  CUSTOM_DATE = '2',
+  /* 星期 */
+  WEEKLY = '3',
+}
+
+/* 设备类型 */
+export enum DEVICE_TYPE_ENUM {
+  ALL = '2',
+  GROUP = '1',
+  CUSTOM = '0',
+}

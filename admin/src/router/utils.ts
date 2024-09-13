@@ -9,8 +9,6 @@ import { currentRouter } from '@/views/admin/layout/data/router';
  * @param {string} path
  */
 export const gotoRouter = (path: string, query?: any) => {
-  console.log(query);
-
   if (router.hasRoute(path)) {
     router.push({
       path: `/index/${path}`,

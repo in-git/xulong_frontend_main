@@ -32,15 +32,55 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'label'">
+          <a-select
+            :max-tag-count="1"
+            @change="changeGroup(record as any)"
+            class="w-full"
+            v-model:value="record.label"
+            mode="multiple"
+            :options="labelOptions"
+            allow-clear
+          ></a-select>
+        </template>
+        <template v-else-if="column.key === 'display'">
+          <a-dropdown trigger="click" placement="bottom">
+            <a-button type="ghost">
+              <SettingOutlined />
+            </a-button>
+            <template #overlay>
+              <a-card>
+                <div>
+                  显示二维码
+                  <a-switch
+                    v-model:checked="record.display"
+                    checked-value="1"
+                    unchecked-value="0"
+                    @change="changeDisplay(record as Media)"
+                  ></a-switch>
+                </div>
+                <div>
+                  长链接控制
+                  <a-switch
+                    v-model:checked="record.conn"
+                    checked-value="1"
+                    unchecked-value="0"
+                    @change="changeConnect(record as Media)"
+                  ></a-switch>
+                </div>
+              </a-card>
+            </template>
+          </a-dropdown>
+        </template>
       </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from '@/utils/common/common';
+import { formatColumns, notify } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
-import { list, edit, remove } from '../data/curd';
+import { list, edit, remove, changeDisplay, changeConnect } from '../data/curd';
 import { query, table } from '../data/data';
 import { form } from '../data/form';
 import { useArrayFilter } from '@vueuse/core';
@@ -49,6 +89,9 @@ import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interfac
 import DataHead from './data-head.vue';
 import type { Media } from '@/api/modules/lcd/lcd-device';
 import { gotoRouter } from '@/router/utils';
+import { labelOptions } from '../data/options';
+import { labelGroup } from '@/api/modules/lcd/lcd-device';
+import type { SettingOutlined } from '@ant-design/icons-vue';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -89,6 +132,21 @@ const distribution = (record: Media) => {
   gotoRouter(`lcd-distribution`, {
     mediaId: record.mediaId,
   });
+};
+
+const changeGroup = async (record: Media) => {
+  if (typeof record.label === 'object') {
+    let label: string = record.label.join(',');
+    if (label.startsWith(',')) {
+      label = label.slice(1);
+    }
+    const { data } = await labelGroup({
+      label,
+      mediaIds: [record.mediaId],
+    });
+    notify(data);
+    list();
+  }
 };
 const computedColumns = computed(() => columnsRef.value);
 </script>

@@ -49,6 +49,5 @@ export const setDistributionStep = (step: DistributionStep) => {
     distributionSteps.value[step.index].status = 'finish';
     distributionSteps.value[step.index].description = step.value;
     distributionConfig.value[step.key] = step.value;
-    console.log(distributionConfig.value);
   }
 };

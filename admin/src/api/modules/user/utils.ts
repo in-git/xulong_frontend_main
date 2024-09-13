@@ -59,7 +59,7 @@ export const logoff = () => {
   setToken('');
   localStorage.removeItem(LOCALSTORAGE_ENUM.USER_ROUTERS);
   localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
-  localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
+  // localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
   localStorage.removeItem(LOCALSTORAGE_ENUM.USER);
   pageTheme.value.algorithm = SYS_THEME.LIGHT;
   parentRouters.value = [];

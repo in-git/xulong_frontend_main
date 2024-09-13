@@ -134,8 +134,6 @@ type UploadParams = {
   fileType?: string;
 };
 export const uploadTemplate = async (config: UploadParams) => {
-  console.log(config.fileType);
-
   const file = await useUploadFile(config.fileType || '.xls,.xlsx');
   const formData = new FormData();
   formData.append('file', file);
