@@ -18,31 +18,33 @@ export const getLocalConfig = async () => {
     const json: any = await localFiles[e]();
     const key = extractDynamicPart(e);
     let data: Record<string, Object> = {
-      ref: {},
+      refs: {},
       excelColumn: {},
     };
+
     if (e.includes('ref')) {
-      data.ref = json.default;
+      data.refs = json.default;
     } else if (e.includes('excelColumn')) {
       data.excelColumn = json.default;
     }
+
     const target = configList.value.find(e => {
-      if (e.value === key) {
+      if (e.value === key?.split('-')[1]) {
         return e;
       }
     });
     if (!target) {
+      const [label, value] = key!.split('-');
       /* 不存在添加 */
       configList.value.push({
-        label: key,
+        label,
         data,
-        value: key,
+        value,
       });
     } else {
       /* 存在即更新 */
-      ['ref', 'excelColumn'].forEach(e => {
+      ['refs', 'excelColumn'].forEach(e => {
         if (Object.keys(data[e]).length > 0) {
-          console.log(e);
           target.data[e] = data[e];
         }
       });

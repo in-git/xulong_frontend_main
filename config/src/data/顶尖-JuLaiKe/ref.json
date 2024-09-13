@@ -1,0 +1,49 @@
+[
+  {
+    "origin": "item_subno",
+    "target": "sku"
+  },{
+  "origin": "item_name",
+  "target": "goodsName"
+},
+  {
+    "origin": "item_no",
+    "target": "barCode"
+  },
+  {
+    "origin": "sale_price",
+    "target": "retailPrice"
+  },
+  {
+    "origin": "vip_price",
+    "target": "memberPrice"
+  },
+  {
+    "origin": "spe_price",
+    "target": "salePrice"
+  },
+  {
+    "origin": "unit_no",
+    "target": "salesUnit"
+  },
+  {
+    "origin": "item_size",
+    "target": "specif"
+  },
+  {
+    "origin": "product_area",
+    "target": "origin"
+  },
+  {
+    "origin": "num2",
+    "target": "shelfLife"
+  },
+  {
+    "origin": "start_date",
+    "target": "promotionBegin"
+  },
+  {
+    "origin": "end_date",
+    "target": "promotionEnd"
+  }
+]

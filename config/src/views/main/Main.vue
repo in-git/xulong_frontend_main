@@ -1,21 +1,30 @@
 <template>
   <div class="h-[100vh]">
     <a-layout>
-      <a-layout-header>配置中心</a-layout-header>
-      <a-layout-content>
-        <a-row>
-          <a-col :span="12" :offset="6">
-            <a-card title="数据代理结构参数">
-              <a-form>
-                <a-form-item label="选择语言">
-                  <a-radio-group :options="langOptions"></a-radio-group>
+      <a-layout-header>获价工具</a-layout-header>
+      <a-layout-content class="pt-12">
+        <a-form :model="mainForm" @finish="submit" :disabled="loading">
+          <a-row>
+            <a-col :span="12" :offset="6">
+              <a-card title="表单填写">
+                <template #extra>
+                  <a-button type="primary" htmlType="submit">提交</a-button>
+                </template>
+
+                <a-form-item label="客户端" name="clientTypeName" required>
+                  <a-radio-group
+                    @change="setOptions"
+                    v-model:value="mainForm.clientTypeName"
+                    :options="configList"
+                  ></a-radio-group>
                 </a-form-item>
-              </a-form>
-            </a-card>
-          </a-col>
-        </a-row>
+                <a-divider></a-divider>
+                <User></User>
+              </a-card>
+            </a-col>
+          </a-row>
+        </a-form>
       </a-layout-content>
-      <a-layout-footer>Footer</a-layout-footer>
     </a-layout>
   </div>
 </template>
@@ -23,19 +32,41 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import '../init';
+import { mainForm } from './index';
 import { getLocalConfig, configList } from '../init';
+import User from './user/User.vue';
+import { userList } from './user/data';
+import { useCloned } from '@vueuse/core';
+import axios from 'axios';
+import { message } from 'ant-design-vue';
 
-const langOptions = [
-  {
-    label: '泰国',
-    value: 'th',
-  },
-];
+const baseUrl = `http://192.168.0.139:8080/api/abutment`;
+
+const loading = ref(false);
 
 onMounted(async () => {
   await getLocalConfig();
-  console.log(configList.value);
 });
+const setOptions = () => {
+  configList.value.forEach(e => {
+    if (e.value === mainForm.value.clientTypeName) {
+      mainForm.value.excelColumn = e.data.excelColumn instanceof Array ? e.data.excelColumn : [];
+      mainForm.value.refs = e.data.refs;
+    }
+  });
+};
+const submit = async () => {
+  try {
+    loading.value = true;
+    mainForm.value.users = useCloned(userList.value).cloned.value;
+    const { data } = await axios.post(baseUrl, mainForm.value);
+    message.success(data.msg);
+    loading.value = false;
+    location.reload();
+  } catch (error) {
+    loading.value = false;
+  }
+};
 </script>
 
 <style lang="scss" scoped>

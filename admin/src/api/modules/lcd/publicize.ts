@@ -1,4 +1,5 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
+import type { SCHEDULE_TYPE_ENUM } from '@/enum/system';
 import axios from 'axios';
 
 interface PublishTime {
@@ -23,7 +24,7 @@ export interface Publicize {
   objects: string[];
   id?: string;
   publishTime: PublishTime[];
-  timeZone: string;
+  timeZone: SCHEDULE_TYPE_ENUM;
   publishStatus: '1' | '0';
   timeType: string;
   week: any;
