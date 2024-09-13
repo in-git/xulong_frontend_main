@@ -1,7 +1,7 @@
 <template>
-  <div class="w-[400px] h-[100%] overflow-y-auto">
-    <div class="p-2">
-      <a-tabs>
+  <div class="w-[400px] h-full overflow-hidden">
+    <div class="p-2 h-full">
+      <a-tabs class="h-full" v-model:active-key="distributionTab">
         <a-tab-pane key="theme" tab="选择主题">
           <ThemeSelector @select="selectTheme" />
         </a-tab-pane>
@@ -15,10 +15,8 @@
 
 <script setup lang="ts">
 import type { LcdTheme } from '@/api/modules/lcd/theme';
-import { currentTheme } from '../data/data';
+import { currentTheme, distributionTab } from '../data/data';
 import type { Goods } from '@/api/modules/data/goods';
-
-const current = ref();
 
 const selectTheme = (item: LcdTheme) => {
   currentTheme.value = item;
@@ -26,4 +24,11 @@ const selectTheme = (item: LcdTheme) => {
 const selectProduct = (item: Goods) => {};
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+:deep(.ant-tabs) {
+  height: 100%;
+}
+:deep(.ant-tabs-content) {
+  height: 100% !important;
+}
+</style>

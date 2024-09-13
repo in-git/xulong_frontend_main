@@ -1,41 +1,36 @@
 <template>
   <div class="file-selector fixed flex justify-center items-center flex-col" v-if="visible">
-    <a-card class="wrapper w-[80vw] h-[90vh] overflow-y-auto">
+    <a-card class="wrapper w-[80vw] overflow-y-auto">
       <div class="flex justify-between items-center mb-4">
         <div class="text-[1.5rem] font-bold">选择文件</div>
         <div class="system__icon" @click="visible = !visible">
           <CloseOutlined />
         </div>
       </div>
-      <a-card>
+      <a-card class="mb-4">
         <!--  -->
-        <a-form>
-          <a-form-item>
+        <div class="flex gap-6 flex-col mb-4">
+          <div>
             <div class="flex justify-between items-center">
-              <div class="flex gap-4">
-                <a-button @click="listLibrary">刷新</a-button>
-              </div>
-              <div>
-                <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
-              </div>
+              <a-button @click="listLibrary">刷新</a-button>
+              <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
             </div>
-          </a-form-item>
-          <a-form-item label="素材尺寸">
-            <a-radio-group
-              v-model:value="query.sizeId"
-              @change="listLibrary"
-              :options="librarySizeData"
-            ></a-radio-group>
-          </a-form-item>
-          <a-form-item label="素材名称">
+          </div>
+          <div class="flex gap-12">
+            <span>素材尺寸</span>
+            <LibrarySizeOptions v-model="query.sizeId" @change="listLibrary"></LibrarySizeOptions>
+          </div>
+          <div class="flex gap-12">
+            <div>素材名称</div>
             <a-input-search
               v-model:value="query.name"
               class="w-fit"
               @search="search"
             ></a-input-search>
-          </a-form-item>
-        </a-form>
-
+          </div>
+        </div>
+      </a-card>
+      <a-card>
         <ul class="flex-1 grid grid-cols-6" v-if="table.data.length > 0">
           <li
             v-for="item in table.data"
@@ -49,7 +44,7 @@
         </ul>
         <a-empty v-else />
       </a-card>
-      <div class="absolute right-4 bottom-4">
+      <div class="mt-4">
         <a-pagination
           v-model:current="query.pageNum"
           :page-size="query.pageSize"

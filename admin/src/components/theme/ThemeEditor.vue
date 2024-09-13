@@ -1,6 +1,6 @@
 <template>
   <div class="canvas-container" @mousedown="startDrag" ref="containerRef" @wheel="wheelEvent">
-    <div class="target-container" :style="style">
+    <div class="target-container" :style="style" @click.self="selectStage">
       <draggable-resizable-vue
         v-for="item in data"
         :key="item.id"
@@ -34,6 +34,7 @@ import type { DragBox } from '@/types/theme';
 import DraggableResizableVue from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 
+const emit = defineEmits(['select', 'update:scale', 'click-stage']);
 const containerRef = ref<HTMLElement | null>();
 const stage = ref({
   x: 0,
@@ -42,8 +43,6 @@ const stage = ref({
 
 const current = defineModel<DragBox>('modelValue');
 onMounted(() => {
-  console.log(props.scale);
-
   if (!containerRef.value) return;
   const { width, height } = containerRef.value.getBoundingClientRect();
   stage.value.x = (width - props.width) / 2;
@@ -83,10 +82,12 @@ const startDrag = (de: MouseEvent) => {
   document.addEventListener('mousemove', mousemove);
   document.addEventListener('mouseup', mouseup);
 };
-const emit = defineEmits(['update:modelValue', 'update:scale']);
 
 const selectItem = (item: DragBox) => {
-  emit('update:modelValue', item);
+  emit('select', item);
+};
+const selectStage = () => {
+  emit('click-stage');
 };
 
 const wheelEvent = (e: WheelEvent) => {
@@ -117,6 +118,8 @@ const style = computed((): CSSProperties => {
   background-position: center;
   overflow: hidden;
   border-radius: var(--radius);
+  width: 100%;
+  height: 100%;
   .target-container {
     height: 100%;
     width: 100%;

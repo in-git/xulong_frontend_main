@@ -4,6 +4,8 @@ import { ref } from 'vue';
 
 export const componentList = ref<DragBox[]>([]);
 export const currentTheme = ref<LcdTheme>();
+
+export const distributionTab = ref<'theme' | 'product'>('theme');
 export const componentObj: DragBox = {
   x: 0,
   y: 0,

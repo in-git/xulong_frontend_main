@@ -1,5 +1,5 @@
 <template>
-  <div class="template">
+  <div class="template h-full">
     <a-card
       class="sticky top-0 z-10"
       :bordered="false"

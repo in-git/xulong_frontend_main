@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-auto distribution flex gap-4">
+  <div class="overflow-auto distribution flex gap-4 h-[100%]">
     <div class="w-[300px] h-[100%]">
       <MediaSelector />
     </div>

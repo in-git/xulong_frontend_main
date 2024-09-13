@@ -24,7 +24,7 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
-          <a-button type="ghost" class="bg-yellow-300" @click="edit(record[table.rowKey])">
+          <a-button type="ghost" class="bg-yellow-300" @click="distribution(record as any)">
             下发
           </a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
@@ -47,6 +47,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import type { Media } from '@/api/modules/lcd/lcd-device';
+import { gotoRouter } from '@/router/utils';
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -83,7 +85,11 @@ const pageChange = (
   }
   list();
 };
-
+const distribution = (record: Media) => {
+  gotoRouter(`lcd-distribution`, {
+    mediaId: record.mediaId,
+  });
+};
 const computedColumns = computed(() => columnsRef.value);
 </script>
 

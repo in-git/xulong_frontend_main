@@ -10,32 +10,40 @@
               <a-form-item label="主题背景">
                 <div class="flex gap-4">
                   <a-card class="flex-1">
-                    <XImage
-                      :src="form.background"
-                      :height="200"
-                      style="object-fit: contain"
-                    ></XImage>
-                    <div class="absolute right-4 bottom-0">
-                      <a-button danger class="my-4" shape="circle" @click="form.background = ''">
-                        <DeleteOutlined />
-                      </a-button>
+                    <div class="w-full text-center flex gap-12 relative">
+                      <XImage
+                        :src="form.background"
+                        :height="200"
+                        style="object-fit: contain"
+                      ></XImage>
+                      <div class="absolute left-4 bottom-0">
+                        <a-button
+                          danger
+                          class="my-4"
+                          shape="circle"
+                          type="primary"
+                          @click="form.background = ''"
+                        >
+                          <DeleteOutlined />
+                        </a-button>
+                      </div>
+                      <div
+                        class="border w-[120px] flex justify-center items-center cursor-pointer"
+                        @click="visible = true"
+                      >
+                        <span class="text-[2rem] text-gray-500">
+                          <plus-outlined />
+                        </span>
+                      </div>
+                      <button
+                        @click="create"
+                        type="button"
+                        class="border create w-[120px] flex justify-center items-center"
+                      >
+                        <span class="text-[2rem]">绘制</span>
+                      </button>
                     </div>
                   </a-card>
-                  <div
-                    class="border w-[200px] flex justify-center items-center cursor-pointer flex-1"
-                    @click="visible = true"
-                  >
-                    <span class="text-[2rem] text-gray-500">
-                      <plus-outlined />
-                    </span>
-                  </div>
-                  <button
-                    @click="create"
-                    type="button"
-                    class="border create w-[200px] flex justify-center items-center"
-                  >
-                    <span class="text-[2rem]">绘制</span>
-                  </button>
                 </div>
               </a-form-item>
             </a-card>
@@ -111,10 +119,10 @@ const back = () => {
   allowEditMenu.value = false;
   reset();
 };
-const create = () => {
+const create = async () => {
   if (!formRef.value) return;
+  const isTruly = await formRef.value.validate();
 
-  const isTruly = formRef.value.validate();
   if (isTruly) displayCanvas.value = true;
 };
 const setWH = (e: { raw: IResolution }) => {
