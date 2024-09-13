@@ -10,9 +10,19 @@
 	border-radius: var(--radius);
 
 	&:hover {
-		background: var(--hover-bg);
+		background: var(--hover-background);
 		svg {
 			animation: system-icon var(--transition) ease-in-out;
+		}
+	}
+	@keyframes system-icon {
+		0% {
+			opacity: 0.6;
+			transform: scale(0.9);
+		}
+		100% {
+			opacity: 1;
+			transform: scale(1.1);
 		}
 	}
 }

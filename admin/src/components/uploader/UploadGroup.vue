@@ -7,12 +7,7 @@
         </template>
         {{ uploadText }}
       </a-button>
-      <a-button @click="downloadFileTemplate(downloadLink)">
-        <template #icon>
-          <DownloadOutlined />
-        </template>
-        下载模板
-      </a-button>
+      <Download :url="downloadLink">下载模板</Download>
     </a-button-group>
     <UploadCallback
       v-if="result"
@@ -27,7 +22,6 @@
 
 <script setup lang="ts">
 import {
-  downloadFileTemplate,
   uploadTemplate,
   type UploadGroupParams,
   type UploadResult,

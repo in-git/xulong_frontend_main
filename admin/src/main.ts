@@ -28,4 +28,4 @@ const bootstrap = async () => {
   app.use(pinia);
 };
 
-bootstrap();
+await bootstrap();

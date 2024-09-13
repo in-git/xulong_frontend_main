@@ -23,6 +23,7 @@
                           shape="circle"
                           type="primary"
                           @click="form.background = ''"
+                          v-if="form.background"
                         >
                           <DeleteOutlined />
                         </a-button>

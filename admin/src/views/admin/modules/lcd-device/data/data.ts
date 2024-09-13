@@ -4,7 +4,14 @@ import { useQuery, useTable } from '@/hooks/table';
 
 export const allowEditMenu = ref(false);
 
-export const query = useQuery<Media>();
+type MediaSearch = {
+  mType?: string[];
+  keyword: string;
+};
+export const query = useQuery<Media & MediaSearch>({
+  mType: ['0', '1', '2', '3'],
+  keyword: '',
+});
 export const table = useTable({
   rowKey: 'mediaId',
   moduleName: 'lcd-device',

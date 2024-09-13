@@ -16,19 +16,19 @@
 <script setup lang="ts">
 import moonPng from '@/assets/svg/moon.svg';
 import sunPng from '@/assets/svg/sun.svg';
-import { systemTheme } from '@/initial';
 import usePageStore from '@/store/pages';
 import { pageForm } from '../../modules/user-center/data';
 import { updateDetails } from '@/api/modules/auth/store';
 import { notify } from '@/utils/common/common';
 import { SYS_THEME } from '@/enum/system';
 import { useDark } from '@vueuse/core';
+import { pageTheme } from '@/initial';
 
 const pageStore = usePageStore();
 
 const setTheme = async (theme: SYS_THEME) => {
   pageStore.$state.theme = theme;
-  systemTheme.value = theme;
+  pageTheme.value.algorithm = theme;
   pageForm.value.theme = theme;
   const isDark = useDark();
   isDark.value = theme === SYS_THEME.DARK;

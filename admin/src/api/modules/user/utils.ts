@@ -1,7 +1,7 @@
 import { getToken, setToken } from '@/store/user/utils';
 import { getDetails, getUserProfile, userRouters, type UserRouter } from './user';
 import router from '@/router';
-import { localComponents, systemTheme } from '@/initial';
+import { localComponents, pageTheme } from '@/initial';
 import { LOCALSTORAGE_ENUM, SYS_THEME } from '@/enum/system';
 import useUserStore from '@/store/user';
 import { parentRouters } from '@/views/admin/layout/data/router';
@@ -61,7 +61,7 @@ export const logoff = () => {
   localStorage.setItem(LOCALSTORAGE_ENUM.LANG, 'en');
   localStorage.removeItem(LOCALSTORAGE_ENUM.PAGE);
   localStorage.removeItem(LOCALSTORAGE_ENUM.USER);
-  systemTheme.value = SYS_THEME.LIGHT;
+  pageTheme.value.algorithm = SYS_THEME.LIGHT;
   parentRouters.value = [];
   router.push('/login');
 };
@@ -86,7 +86,7 @@ export const getAccountInfo = async (): Promise<AccountInfo> => {
   const { data } = await getDetails();
   const info: AccountInfo = JSON.parse(data.data);
   document.title = info?.title || 'ESL';
-  systemTheme.value = info?.theme || SYS_THEME.LIGHT;
+  pageTheme.value.algorithm = info?.theme || SYS_THEME.LIGHT;
   return info;
 };
 export const getParentPaths = (data: UserRouter[], path: string): UserRouter[] => {

@@ -1,10 +1,10 @@
 <template>
   <div>
     <a-button type="text" shape="circle" v-if="modelValue" @click="modelValue = !modelValue">
-      <FilterOutlined />
+      <MinusOutlined />
     </a-button>
     <a-button type="text" shape="circle" v-else @click="modelValue = !modelValue">
-      <TableOutlined />
+      <PlusOutlined />
     </a-button>
   </div>
 </template>

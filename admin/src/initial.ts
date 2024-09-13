@@ -1,7 +1,12 @@
+import type { SizeType } from 'ant-design-vue/es/config-provider';
 import { SYS_THEME } from './enum/system';
 
 const modules = import.meta.glob('./views/admin/modules/*/*.vue');
-
+interface PageTheme {
+  componentSize: SizeType;
+  algorithm: any;
+  lang: any;
+}
 interface DynamicComponents {
   [key: string]: {
     component: any;
@@ -10,7 +15,11 @@ interface DynamicComponents {
 }
 export const localComponents = ref<DynamicComponents>({});
 
-export const systemTheme = ref(SYS_THEME.LIGHT);
+export const pageTheme = ref<PageTheme>({
+  componentSize: 'middle',
+  algorithm: SYS_THEME.LIGHT,
+  lang: 'zh-CN',
+});
 
 Object.keys(modules).forEach((path: string) => {
   for (const path in modules) {

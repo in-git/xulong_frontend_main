@@ -142,7 +142,7 @@ export const automaticGrouping = () => {
 };
 type DeviceConfig = {
   display: '0' | '1';
-  mediaIds: string[];
+  mediaIds: (string | number)[];
 };
 export const deviceConfig = (config: DeviceConfig) => {
   return axios.post(`${prefix}/config`, config);

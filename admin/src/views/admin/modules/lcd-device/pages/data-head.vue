@@ -1,13 +1,16 @@
 <template>
   <div>
     <a-card title="设备管理">
-      <a-form :label-col="{ span: 2 }" label-align="left">
+      <template #extra>
+        <XVisible v-model="displayFilter" />
+      </template>
+      <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
               <a-input
                 placeholder="请输入"
-                v-model:value="query.mediaId"
+                v-model:value="query.keyword"
                 allow-clear
                 @keydown.enter="list"
               ></a-input>
@@ -15,11 +18,18 @@
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
+
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
         <a-form-item label="设备尺寸">
           <LibrarySizeOptions v-model="query.resolutionId" @change="search"></LibrarySizeOptions>
+        </a-form-item>
+        <a-form-item label="用Excel操作">
+          <ExcelVue></ExcelVue>
+        </a-form-item>
+        <a-form-item label="操作">
+          <ActionVue></ActionVue>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -54,6 +64,10 @@
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import ExcelVue from './excel.vue';
+import ActionVue from './actions.vue';
+
+const displayFilter = ref(true);
 </script>
 
 <style lang="scss" scoped></style>

@@ -24,6 +24,17 @@
             </span>
           </div>
           <div class="flex items-center">
+            <a-tooltip title="页面组件大小">
+              <a-switch
+                :checked-value="'middle'"
+                :checked-children="'中'"
+                :un-checked-children="'小'"
+                :un-checked-value="'small'"
+                @change="setComponentSize"
+                v-model:checked="pageStore.$state.componentSize"
+              ></a-switch>
+            </a-tooltip>
+            <a-divider type="vertical"></a-divider>
             <Lang />
             <a-divider type="vertical"></a-divider>
             <SysTheme></SysTheme>
@@ -35,7 +46,7 @@
               <template #content>
                 <a-menu>
                   <a-menu-item key="user-center">
-                    <RouterLink to="/user-center">个人中心</RouterLink>
+                    <RouterLink to="/index/user-center">个人中心</RouterLink>
                   </a-menu-item>
                   <a-menu-item key="logout" danger @click="logoff">退出登录</a-menu-item>
                 </a-menu>
@@ -53,10 +64,16 @@ import { logoff } from '@/api/modules/user/utils';
 import Lang from './lang/Lang.vue';
 import useUserStore from '@/store/user';
 import SysTheme from './SysTheme.vue';
+import usePageStore from '@/store/pages';
+import { pageTheme } from '@/initial';
 
 const userStore = useUserStore();
-
+const pageStore = usePageStore();
 const info = computed(() => userStore.$state.userInfo);
+
+const setComponentSize = (value: any) => {
+  pageTheme.value.componentSize = value;
+};
 </script>
 
 <style lang="scss" scoped>
