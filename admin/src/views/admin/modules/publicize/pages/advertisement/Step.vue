@@ -1,6 +1,6 @@
 <template>
   <a-card class="mb-4">
-    <a-steps :current="currentStep" :items="stepItems"></a-steps>
+    <a-steps @change="i => (currentStep = i)" :current="currentStep" :items="stepItems"></a-steps>
   </a-card>
 </template>
 

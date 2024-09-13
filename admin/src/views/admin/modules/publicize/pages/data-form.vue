@@ -19,6 +19,9 @@
           <template v-if="currentStep === 1">
             <SelectDevice></SelectDevice>
           </template>
+          <template v-if="currentStep === 2">
+            <TimeSelector></TimeSelector>
+          </template>
         </a-card>
       </a-form>
     </a-spin>
@@ -34,6 +37,7 @@ import Step from './advertisement/Step.vue';
 import Base from './advertisement/Base.vue';
 import SelectDevice from './advertisement/SelectDevice.vue';
 import { currentStep } from './advertisement/data';
+import TimeSelector from './advertisement/TimeSelector.vue';
 
 const back = () => {
   allowEditMenu.value = false;

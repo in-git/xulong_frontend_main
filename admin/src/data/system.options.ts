@@ -72,3 +72,21 @@ export const majorList = [
     value: '1',
   },
 ];
+export const planOptions = [
+  {
+    label: '单次',
+    value: '0',
+  },
+  {
+    label: '每天',
+    value: '1',
+  },
+  {
+    label: '自定义日期',
+    value: '2',
+  },
+  {
+    label: '星期',
+    value: '3',
+  },
+];
