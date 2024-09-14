@@ -30,7 +30,7 @@
     <a-modal v-model:open="visible" centered title="升级" @ok="submit">
       <a-form layout="vertical" :model="upgradeForm">
         <a-form-item label="选择尺寸">
-          <LibrarySizeOptions @change="getVersionList" v-model="upgradeForm.resolutionId" />
+          <LibrarySizeOptions @change="getVersionList" v-model:value="upgradeForm.resolutionId" />
         </a-form-item>
         <a-form-item label="选择版本"></a-form-item>
       </a-form>

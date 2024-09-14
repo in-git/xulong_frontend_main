@@ -2,7 +2,7 @@
   <div>
     <a-card title="素材库">
       <template #extra>
-        <XVisible v-model="displayFilter" />
+        <XVisible v-model:value="displayFilter" />
       </template>
       <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
@@ -19,13 +19,13 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model="query.scope" @change="search" />
+          <Scope v-model:value="query.scope" @change="search" />
         </a-form-item>
         <a-form-item label="尺寸大小">
-          <LibrarySizeOptions v-model="query.sizeId" @change="search" />
+          <LibrarySizeOptions v-model:value="query.sizeId" @change="search" />
         </a-form-item>
         <a-form-item label="选择类型">
-          <MaterialCategory v-model="query.type" @change="search" />
+          <MaterialCategory v-model:value="query.type" @change="search" />
         </a-form-item>
         <a-form-item label="文件">
           <DictOptions @change="search" :dict="DICT_ENUM.MATERIAL_TYPE"></DictOptions>

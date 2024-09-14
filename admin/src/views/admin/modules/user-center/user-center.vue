@@ -17,10 +17,10 @@
             }"
           >
             <a-form-item label="旧密码" name="oldPassword">
-              <a-input-password v-model="passwordForm.oldPassword" />
+              <a-input-password v-model:value="passwordForm.oldPassword" />
             </a-form-item>
             <a-form-item label="新密码" name="newPassword">
-              <a-input-password v-model="passwordForm.oldPassword" />
+              <a-input-password v-model:value="passwordForm.oldPassword" />
             </a-form-item>
             <a-button type="primary">保存</a-button>
           </a-form>

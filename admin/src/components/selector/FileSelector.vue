@@ -18,7 +18,10 @@
           </div>
           <div class="flex gap-12">
             <span>素材尺寸</span>
-            <LibrarySizeOptions v-model="query.sizeId" @change="listLibrary"></LibrarySizeOptions>
+            <LibrarySizeOptions
+              v-model:value="query.sizeId"
+              @change="listLibrary"
+            ></LibrarySizeOptions>
           </div>
           <div class="flex gap-12">
             <div>素材名称</div>

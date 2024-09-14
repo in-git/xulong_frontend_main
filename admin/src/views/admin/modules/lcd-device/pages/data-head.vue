@@ -2,7 +2,7 @@
   <div>
     <a-card title="设备管理">
       <template #extra>
-        <XVisible v-model="displayFilter" />
+        <XVisible v-model:value="displayFilter" />
       </template>
       <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
@@ -20,10 +20,13 @@
         </a-form-item>
 
         <a-form-item label="选择范围">
-          <Scope v-model="query.scope" @change="search"></Scope>
+          <Scope v-model:value="query.scope" @change="search"></Scope>
         </a-form-item>
         <a-form-item label="设备尺寸">
-          <LibrarySizeOptions v-model="query.resolutionId" @change="search"></LibrarySizeOptions>
+          <LibrarySizeOptions
+            v-model:value="query.resolutionId"
+            @change="search"
+          ></LibrarySizeOptions>
         </a-form-item>
         <a-form-item label="用Excel操作">
           <ExcelVue></ExcelVue>

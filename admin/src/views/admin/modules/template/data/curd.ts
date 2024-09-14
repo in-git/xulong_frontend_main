@@ -1,12 +1,13 @@
 import { listTemplate } from '@/api/modules/lcd/template';
 import { allowEditMenu, query, table } from '../data/data';
-import { resetForm } from './form';
 import { delTemplate } from '@/api/modules/esl/template';
 import { notify } from '@/utils/common/common';
+import router from '@/router';
 
 export const create = () => {
-  allowEditMenu.value = true;
-  resetForm();
+  router.push({
+    path: '/paint',
+  });
 };
 export const list = async () => {
   table.value.loading = true;

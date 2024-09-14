@@ -16,10 +16,10 @@
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
           <a-form-item label="是否共享">
-            <is-options v-model="form.share"></is-options>
+            <is-options v-model:value="form.share"></is-options>
           </a-form-item>
           <a-form-item label="尺寸">
-            <esl-resolutions v-model="form.resolutionId" disabled />
+            <esl-resolutions v-model:value="form.resolutionId" disabled />
           </a-form-item>
 
           <div class="flex gap-4">

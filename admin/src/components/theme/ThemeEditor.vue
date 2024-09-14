@@ -17,7 +17,7 @@
         @click="selectItem(item)"
         class="drag-item"
       >
-        <XImage :preview="false" :src="item.imageSrc" class="w-100 h-100" />
+        <XImage :preview="false" :src="item.imageSrc" class="w-full h-full" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">

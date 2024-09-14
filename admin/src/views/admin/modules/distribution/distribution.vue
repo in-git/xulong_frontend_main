@@ -14,7 +14,7 @@
 
         <ProductSelector @select="selectProduct" v-show="current === 'product'"></ProductSelector>
         <TemplateSelector
-          v-model="distributionConfig.templateId"
+          v-model:value="distributionConfig.templateId"
           @select="selectTemplate"
           ref="templateRef"
           v-show="current === 'template'"

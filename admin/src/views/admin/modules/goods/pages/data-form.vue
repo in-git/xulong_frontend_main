@@ -42,7 +42,12 @@
               </a-tab-pane>
               <a-tab-pane key="2" tab="附加字段">
                 <a-form-item v-for="(item, key) in form.expands" :key="key" :label="item.fieldName">
-                  <a-input v-model="item.value" allow-clear :max-length="250" show-word-limit />
+                  <a-input
+                    v-model:value="item.value"
+                    allow-clear
+                    :max-length="250"
+                    show-word-limit
+                  />
                 </a-form-item>
               </a-tab-pane>
             </a-tabs>

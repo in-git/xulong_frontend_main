@@ -22,13 +22,13 @@
           </a-form-item>
 
           <a-form-item label="尺寸" :wrapper-col="{ span: 18 }">
-            <esl-resolutions disabled v-model="form.resolutionId" />
+            <esl-resolutions disabled v-model:value="form.resolutionId" />
           </a-form-item>
           <a-form-item label="颜色">
-            <device-color-options disabled v-model="form.tagColor" />
+            <device-color-options disabled v-model:value="form.tagColor" />
           </a-form-item>
           <a-form-item label="基站" :wrapper-col="{ span: 18 }">
-            <StationOptions disabled v-model="form.stationId" />
+            <StationOptions disabled v-model:value="form.stationId" />
           </a-form-item>
 
           <div class="flex gap-4">

@@ -90,3 +90,21 @@ export const planOptions = [
     value: '3',
   },
 ];
+export const colorList = [
+  {
+    label: '白色',
+    value: 'white',
+  },
+  {
+    label: '黑色',
+    value: 'black',
+  },
+  {
+    label: '红色',
+    value: 'red',
+  },
+  {
+    label: '透明',
+    value: 'transparent',
+  },
+];

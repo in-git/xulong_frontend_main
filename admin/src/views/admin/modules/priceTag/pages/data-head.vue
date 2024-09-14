@@ -2,7 +2,7 @@
   <div>
     <a-card title="价签管理">
       <template #extra>
-        <XVisible v-model="displayFilter" />
+        <XVisible v-model:value="displayFilter" />
       </template>
       <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item label="搜索">
@@ -19,13 +19,13 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope @change="search" v-model="query.scope" />
+          <Scope @change="search" v-model:value="query.scope" />
         </a-form-item>
         <a-form-item label="门店">
-          <StoreOptions v-model="query.filterId" @change="search" />
+          <StoreOptions v-model:value="query.filterId" @change="search" />
         </a-form-item>
         <a-form-item label="选择尺寸">
-          <EslResolutions @change="search" v-model="query.resolutionId" />
+          <EslResolutions @change="search" v-model:value="query.resolutionId" />
         </a-form-item>
         <more />
       </a-form>

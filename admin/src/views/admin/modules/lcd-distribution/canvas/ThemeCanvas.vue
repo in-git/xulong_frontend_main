@@ -8,7 +8,7 @@
     </a-card>
     <ThemeEditor
       v-if="currentTheme"
-      v-model="currentComponent"
+      v-model:value="currentComponent"
       v-model:scale="currentTheme.scale"
       :data="currentTheme.image"
       :width="currentTheme.width!"

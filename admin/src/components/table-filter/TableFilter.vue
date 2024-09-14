@@ -8,7 +8,7 @@
       </a-tooltip>
       <template #content>
         <div class="pop-content">
-          <ul class="w-100 grid grid-cols-2 gap-x-8">
+          <ul class="w-full grid grid-cols-2 gap-x-8">
             <li v-for="item in cols">
               <div>
                 {{ item.title }}

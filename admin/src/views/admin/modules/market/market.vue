@@ -12,7 +12,11 @@
           ></a-input-search>
         </a-form-item>
         <a-form-item label="选择尺寸">
-          <EslResolutions @change="search" :options="resolutionList" v-model="query.resolutionId" />
+          <EslResolutions
+            @change="search"
+            :options="resolutionList"
+            v-model:value="query.resolutionId"
+          />
         </a-form-item>
       </a-form>
       <a-pagination

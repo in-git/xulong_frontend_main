@@ -8,6 +8,11 @@ export default createRouter({
       redirect: '/login',
     },
     {
+      path: '/paint',
+      name: '/paint',
+      component: () => import('@/views/board/core-canvas/layout/ContainerVue.vue'),
+    },
+    {
       path: '/login',
       name: '/login',
       meta: { title: 'Login' },

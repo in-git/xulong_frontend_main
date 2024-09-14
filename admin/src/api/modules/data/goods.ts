@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { downloadFileTemplate } from '../utils/files';
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
+import type { Field } from './field';
 export interface TagStatistics {
   count: number;
   resolutionId: string;
@@ -79,7 +80,7 @@ export const updateGoods = (data: Goods) => axios.put<IResponse>(prefix, data);
 export const addGoods = (data: Goods) => axios.post(prefix, data);
 
 export const findGoodsExpandFields = (loadAll = true) =>
-  axios.get<IResponse>(`${prefix}/findGoodsExpandFields`, { params: { loadAll } });
+  axios.get<IResponse<Field[]>>(`${prefix}/findGoodsExpandFields`, { params: { loadAll } });
 
 export const goodsTemplate = () => axios.get(`${prefix}/downImportTemplate`);
 

@@ -20,7 +20,7 @@
             </div>
           </a-card>
           <ThemeEditor
-            v-model="currentComponent"
+            v-model:value="currentComponent"
             v-model:scale="currentTheme.scale"
             :data="currentTheme.image"
             :width="currentTheme.width!"

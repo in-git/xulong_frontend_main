@@ -18,7 +18,7 @@
       </div>
       <a-card class="mt-4">
         <div v-if="form.timeType === SCHEDULE_TYPE_ENUM.WEEKLY" class="mb-4">
-          <WeekSelector @change="setWeek" v-model="form.week"></WeekSelector>
+          <WeekSelector @change="setWeek" v-model:value="form.week"></WeekSelector>
         </div>
         <ul class="flex gap-4 flex-col">
           <li class="mb-4">

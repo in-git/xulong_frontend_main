@@ -3,7 +3,7 @@
     <div
       v-for="item in weeks"
       :key="item.value"
-      class="week flex justify-center items-center text-999"
+      class="week flex justify-center items-center"
       :class="{ active: selectedKeys.includes(item.value) }"
       @click="selectItem(item.value)"
     >
