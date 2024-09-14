@@ -41,9 +41,9 @@ export const getEslResolutionOptions = async () => {
 export const getProductClassifyOptions = async () => {
   const { data } = await queryCategory();
   return fetchOptions(productClassifyOptions, {
-    labelKey: 'storeName',
-    valueKey: 'id',
-    rows: data.rows,
+    labelKey: 'categoryName',
+    valueKey: 'categoryId',
+    rows: data.data,
   });
 };
 export const getLcdResolutionOptions = async () => {

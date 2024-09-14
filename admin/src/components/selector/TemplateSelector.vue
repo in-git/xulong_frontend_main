@@ -11,7 +11,7 @@
           <SwitchIcon
             :hidden-icon="TableOutlined"
             :visible-icon="UnorderedListOutlined"
-            v-model:modal-value="column"
+            v-model="column"
           ></SwitchIcon>
         </div>
       </div>

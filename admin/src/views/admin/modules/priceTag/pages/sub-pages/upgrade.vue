@@ -5,7 +5,7 @@
       <a-card>
         <a-form ref="formRef" layout="vertical" :model="form" @submit="submit" :disabled="loading">
           <a-form-item label="选择价签尺寸" name="resolution" required>
-            <EslResolutions @change="selectItem" v-model:value="form.resolution" />
+            <EslResolutions @change="selectItem" v-model="form.resolution" />
           </a-form-item>
           <a-form-item label="选择版本" name="version" required>
             <a-radio-group

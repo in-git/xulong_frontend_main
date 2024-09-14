@@ -15,7 +15,7 @@
         <SwitchIcon
           :hidden-icon="EyeInvisibleFilled"
           :visible-icon="EyeOutlined"
-          v-model:modal-value="pageStore.$state.showTabs"
+          v-model="pageStore.$state.showTabs"
         ></SwitchIcon>
       </div>
     </div>

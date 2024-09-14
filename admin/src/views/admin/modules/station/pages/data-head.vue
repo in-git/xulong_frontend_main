@@ -16,7 +16,7 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope @change="search" v-model:value="query.scope" />
+          <Scope @change="search" v-model="query.scope" />
         </a-form-item>
         <a-form-item label="操作">
           <div class="flex gap-4">

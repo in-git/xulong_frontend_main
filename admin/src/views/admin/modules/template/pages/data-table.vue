@@ -67,10 +67,19 @@ import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interfac
 import DataHead from './data-head.vue';
 import { EyeOutlined } from '@ant-design/icons-vue';
 import type { ITemplate } from '@/api/modules/esl/template';
+import router from '@/router';
 
 const imageVisible = ref(false);
 
-const draw = (record: ITemplate) => {};
+const draw = (record: ITemplate) => {
+  router.push({
+    path: '/paint',
+    query: {
+      id: record.templateId,
+    },
+  });
+};
+
 /* 行事件 */
 const customRow = (record: any) => {
   return {

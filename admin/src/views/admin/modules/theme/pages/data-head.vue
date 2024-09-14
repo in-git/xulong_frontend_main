@@ -16,10 +16,10 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model:value="query.scope" @change="search"></Scope>
+          <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
         <a-form-item label="类型">
-          <ThemeTypeOptions @change="search" v-model:value="query.category"></ThemeTypeOptions>
+          <ThemeTypeOptions @change="search" v-model="query.category"></ThemeTypeOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

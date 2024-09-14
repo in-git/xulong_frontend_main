@@ -11,11 +11,11 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model:value="query.scope" @change="search"></Scope>
+          <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
 
         <a-form-item label="商品分类">
-          <ClassifyOptions @change="search" v-model:value="query.category" />
+          <ClassifyOptions @change="search" v-model="query.category" />
         </a-form-item>
 
         <a-form-item label="操作">

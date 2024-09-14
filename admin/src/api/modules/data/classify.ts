@@ -18,7 +18,7 @@ export const listCategory = (query?: IQuery) => {
 };
 
 export const queryCategory = (query?: Partial<IQuery>) => {
-  return axios.get<TableResponse<GoodsCategory>>(`${prefix}/query`, { params: query });
+  return axios.get<IResponse<GoodsCategory[]>>(`${prefix}/query`, { params: query });
 };
 
 export const addCategory = (data: Partial<GoodsCategory>) => {

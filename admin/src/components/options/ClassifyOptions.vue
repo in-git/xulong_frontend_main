@@ -14,8 +14,9 @@
 import { productClassifyOptions, getProductClassifyOptions } from '@/api/modules/utils/data';
 
 const modelValue = defineModel('modelValue');
-onMounted(() => {
-  getProductClassifyOptions();
+onMounted(async () => {
+  await getProductClassifyOptions();
+  console.log(productClassifyOptions.value);
 });
 </script>
 

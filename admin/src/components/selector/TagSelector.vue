@@ -62,7 +62,7 @@ const table = useTable<ITag>();
 const props = defineProps<Partial<ITag>>();
 
 const tagCode = defineModel<string>('tagCode');
-const modalValue = defineModel<ITag>('modalValue');
+const modelValue = defineModel<ITag>(' modelValue');
 const emit = defineEmits(['select']);
 
 const getTags = async () => {
@@ -79,7 +79,7 @@ const onChange = (page: number, pageSize: number) => {
   getTags();
 };
 const selectItem = (tag: ITag) => {
-  modalValue.value = tag;
+  modelValue.value = tag;
   tagCode.value = tag.tagCode;
   emit('select', tag);
 };

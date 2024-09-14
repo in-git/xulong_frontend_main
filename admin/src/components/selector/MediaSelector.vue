@@ -62,7 +62,7 @@ const table = useTable<Media>();
 const props = defineProps<Partial<Media>>();
 
 const mediaId = defineModel<string>('mediaId');
-const modalValue = defineModel<Media>('modalValue');
+const modelValue = defineModel<Media>(' modelValue');
 const emit = defineEmits(['select']);
 
 const getTags = async () => {
@@ -79,7 +79,7 @@ const onChange = (page: number, pageSize: number) => {
   getTags();
 };
 const selectItem = (tag: Media) => {
-  modalValue.value = tag;
+  modelValue.value = tag;
   mediaId.value = tag.mediaId;
   emit('select', tag);
 };

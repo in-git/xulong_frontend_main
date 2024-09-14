@@ -16,7 +16,7 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model:value="query.scope" @change="search"></Scope>
+          <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

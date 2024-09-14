@@ -15,9 +15,11 @@
 import { eslResolutionOptions, getEslResolutionOptions } from '@/api/modules/utils/data';
 
 const modelValue = defineModel('modelValue');
+
 defineProps<{
   disabled?: boolean;
 }>();
+
 onMounted(() => {
   getEslResolutionOptions();
 });

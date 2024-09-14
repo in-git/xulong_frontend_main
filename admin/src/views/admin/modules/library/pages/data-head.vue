@@ -19,16 +19,20 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model:value="query.scope" @change="search" />
+          <Scope v-model="query.scope" @change="search" />
         </a-form-item>
         <a-form-item label="尺寸大小">
-          <LibrarySizeOptions v-model:value="query.sizeId" @change="search" />
+          <LibrarySizeOptions v-model="query.sizeId" @change="search" />
         </a-form-item>
         <a-form-item label="选择类型">
-          <MaterialCategory v-model:value="query.type" @change="search" />
+          <MaterialCategory v-model="query.word" @change="search" />
         </a-form-item>
         <a-form-item label="文件">
-          <DictOptions @change="search" :dict="DICT_ENUM.MATERIAL_TYPE"></DictOptions>
+          <DictOptions
+            @change="search"
+            v-model="query.type"
+            :dict="DICT_ENUM.MATERIAL_TYPE"
+          ></DictOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

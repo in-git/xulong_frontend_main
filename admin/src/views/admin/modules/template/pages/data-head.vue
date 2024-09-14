@@ -13,10 +13,10 @@
           ></a-input-search>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope @change="search" v-model:value="query.scope" />
+          <Scope @change="search" v-model="query.scope" />
         </a-form-item>
         <a-form-item label="选择尺寸">
-          <EslResolutions @change="search" v-model:value="query.resolutionId" />
+          <EslResolutions @change="search" v-model="query.resolutionId" />
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

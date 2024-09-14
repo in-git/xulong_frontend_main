@@ -16,7 +16,7 @@
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
           <a-form-item label="是否主模版">
-            <local-options option="major" v-model:modal-value="form.major"></local-options>
+            <local-options option="major" v-model="form.major"></local-options>
           </a-form-item>
           <a-form-item label="模版宽度" name="width">
             <a-input disabled allow-clear v-model:value="form.width" />

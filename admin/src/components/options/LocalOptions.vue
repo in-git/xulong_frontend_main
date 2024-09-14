@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-radio-group v-model:value="modalValue" :options="currentOptions"></a-radio-group>
+    <a-radio-group v-model:value="modelValue" :options="currentOptions"></a-radio-group>
   </div>
 </template>
 
@@ -8,7 +8,7 @@
 import { isOptions, majorList, scopeOptions, statusOptions } from '@/data/system.options';
 import type { LabeledValue } from 'ant-design-vue/es/select';
 const currentOptions = ref<LabeledValue[]>([]);
-const modalValue = defineModel<string>('modalValue');
+const modelValue = defineModel<string>(' modelValue');
 
 const props = defineProps<{
   option: 'is' | 'major' | 'status' | 'scoped';

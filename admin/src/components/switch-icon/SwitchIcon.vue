@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="system__icon" v-if="modalValue" @click="toggle">
+    <div class="system__icon" v-if="modelValue" @click="toggle">
       <component :is="visibleIcon"></component>
     </div>
     <div class="system__icon" v-else @click="toggle">
@@ -10,9 +10,9 @@
 </template>
 
 <script setup lang="ts">
-const modalValue = defineModel<boolean>('modalValue');
+const modelValue = defineModel<boolean>(' modelValue');
 const toggle = () => {
-  modalValue.value = !modalValue.value;
+  modelValue.value = !modelValue.value;
 };
 defineProps<{
   visibleIcon: any;

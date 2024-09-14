@@ -65,7 +65,7 @@ import type { IQuery } from '@/api/config/types';
 
 const query = useQuery<Goods>();
 const productId = defineModel<string>('productId');
-const modalValue = defineModel<Goods>('modalValue');
+const modelValue = defineModel<Goods>(' modelValue');
 const emit = defineEmits(['select']);
 const props = defineProps<{
   query?: IQuery<Goods>;
@@ -80,7 +80,7 @@ const getProduct = async () => {
   table.value.loading = false;
 };
 const selectItem = (item: Goods) => {
-  modalValue.value = item;
+  modelValue.value = item;
   productId.value = item.goodsId;
   emit('select', item);
 };

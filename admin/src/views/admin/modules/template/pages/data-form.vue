@@ -12,14 +12,14 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="模版名称">
+          <a-form-item label="模版名称" name="templateName">
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
-          <a-form-item label="是否共享">
-            <is-options v-model:value="form.share"></is-options>
+          <a-form-item label="是否共享" name="share">
+            <LocalOptions option="is" v-model:model-value="form.share"></LocalOptions>
           </a-form-item>
-          <a-form-item label="尺寸">
-            <esl-resolutions v-model:value="form.resolutionId" disabled />
+          <a-form-item label="尺寸" name="resolutionId">
+            <esl-resolutions v-model="form.resolutionId" disabled />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -38,6 +38,7 @@ import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { updateTemplate } from '@/api/modules/esl/template';
+import type LocalOptions from '@/components/options/LocalOptions.vue';
 
 const back = () => {
   allowEditMenu.value = false;
