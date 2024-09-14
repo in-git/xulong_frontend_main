@@ -2,7 +2,7 @@
   <div>
     <a-card class="mb-4">
       <div>
-        <a-form-item label="广告名称" :wrapper-col="{ span: 24 }">
+        <a-form-item label="广告名称" :wrapper-col="{ span: 24 }" name="name">
           <a-input class="w-fit" allow-clear v-model:value="form.name" />
         </a-form-item>
         <a-form-item label="素材尺寸" :wrapper-col="{ span: 24 }">
@@ -31,10 +31,6 @@
         <SelectMaterial></SelectMaterial>
       </div>
     </a-card>
-
-    <div class="flex gap-4">
-      <a-button type="primary" @click="nextStep">下一步</a-button>
-    </div>
   </div>
 </template>
 

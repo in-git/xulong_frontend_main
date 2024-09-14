@@ -30,7 +30,7 @@
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
               <a-form-item label="是否显示" name="hidden">
-                <IsOptions v-model="form.visible" />
+                <LocalOptions v-model="form.visible" :option="'is'"></LocalOptions>
               </a-form-item>
               <a-form-item label="排序" name="orderNum">
                 <a-input-number
@@ -40,7 +40,7 @@
                 ></a-input-number>
               </a-form-item>
               <a-form-item label="是否为链接" name="isFrame">
-                <IsOptions v-model="form.isFrame" />
+                <LocalOptions v-model="form.isFrame" :option="'is'"></LocalOptions>
               </a-form-item>
             </a-col>
           </a-row>

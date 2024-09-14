@@ -28,4 +28,16 @@ export const resetForm = () => {
     ...formObj,
   };
 };
-export const formRules: Record<string, Rule[]> = {};
+export const formRules: Record<keyof Publicize, Rule[]> = {
+  name: [{ required: true }],
+  publicizeSize: [],
+  materials: [],
+  type: [],
+  objects: [],
+  id: [],
+  publishTime: [],
+  timeZone: [],
+  publishStatus: [],
+  timeType: [],
+  week: [],
+};

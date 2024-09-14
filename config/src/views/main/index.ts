@@ -1,4 +1,4 @@
-import type { UserForm } from './user/data';
+import { resetForm, userList, type UserForm } from './user/data';
 
 export interface MainForm {
   clientTypeName: string;
@@ -7,7 +7,7 @@ export interface MainForm {
   excelColumn: any[];
 }
 let form: MainForm = {
-  clientTypeName: '',
+  clientTypeName: 'SiXun',
   users: [],
   refs: [],
   excelColumn: [],
@@ -15,6 +15,8 @@ let form: MainForm = {
 export const mainForm = ref<MainForm>({ ...form });
 export const historyList = ref<MainForm[]>([]);
 export const resetMainForm = () => {
+  resetForm();
+  userList.value = [];
   mainForm.value = {
     ...form,
   };

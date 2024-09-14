@@ -5,7 +5,7 @@
       <a-layout-content class="pt-12 px-12">
         <a-row :gutter="12">
           <a-col :span="8">
-            <History />
+            <History ref="historyRef" />
           </a-col>
           <a-col :span="16">
             <a-form :model="mainForm" @finish="submit" :disabled="loading">
@@ -14,14 +14,14 @@
                   <a-button type="primary" htmlType="submit">提交</a-button>
                 </template>
                 <a-form-item label="客户端" name="clientTypeName" required>
-                  <a-radio-group
+                  <a-select
                     @change="setOptions"
                     v-model:value="mainForm.clientTypeName"
                     :options="configList"
-                  ></a-radio-group>
+                  ></a-select>
                 </a-form-item>
                 <a-divider></a-divider>
-                <User></User>
+                <User :key="mainForm.clientTypeName"></User>
               </a-card>
             </a-form>
           </a-col>
@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import '../init';
-import { historyList, mainForm } from './index';
+import { mainForm, resetMainForm } from './index';
 import { getLocalConfig, configList } from '../init';
 import User from './user/User.vue';
 import { userList } from './user/data';
@@ -43,7 +43,8 @@ import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import History from './history/History.vue';
 import Preview from './preview/Preview.vue';
-
+import axios from 'axios';
+const historyRef = ref();
 const resultModal = ref(false);
 const loading = ref(false);
 
@@ -66,12 +67,11 @@ const submit = async () => {
       return;
     }
     loading.value = true;
-    // const { data } = await axios.post('/abutment', mainForm.value);
+    const { data } = await axios.post('/abutment', mainForm.value);
     resultModal.value = true;
     loading.value = false;
-    historyList.value.push({
-      ...mainForm.value,
-    });
+    historyRef.value?.getData();
+    resetMainForm();
   } catch (error) {
     loading.value = false;
   }

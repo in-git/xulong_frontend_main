@@ -1,6 +1,7 @@
 <template>
   <div>
     <a-modal title="提交详情" v-model:open="visible" width="70%" :footer="false">
+      <a-result status="success" title="成功提交任务"></a-result>
       <a-form>
         <a-form-item label="客户端">
           {{ data.clientTypeName }}
@@ -53,14 +54,6 @@ const stop = async () => {
     visible.value = false;
   } catch (error) {}
 };
-
-const onbeforeunload_handler = () => {
-  var warning = '确认退出?';
-  confirm('确定退出吗');
-  return warning;
-};
-
-window.onbeforeunload = onbeforeunload_handler;
 </script>
 
 <style lang="scss" scoped></style>

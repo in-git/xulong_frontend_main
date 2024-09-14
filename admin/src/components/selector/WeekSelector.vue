@@ -15,13 +15,16 @@
 <script setup lang="ts">
 const modelValue = defineModel<string[]>('modelValue');
 const selectedKeys = ref<string[]>([]);
-const emit = defineEmits(['update:modelValue']);
+
+const emit = defineEmits(['change']);
+
 const selectItem = (week: string) => {
   if (selectedKeys.value.includes(week)) {
     selectedKeys.value = selectedKeys.value.filter(item => item !== week);
     return;
   }
   selectedKeys.value.push(week);
+  emit('change', selectedKeys.value);
 };
 onMounted(() => {
   if (modelValue.value) selectedKeys.value = modelValue.value;

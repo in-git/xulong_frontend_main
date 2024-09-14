@@ -1,6 +1,10 @@
 <template>
   <div>
-    <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
+    <a-page-header class="pt-0" @back="back" title="编辑信息">
+      <template #extra>
+        <a-button type="primary" @click="submit">保存</a-button>
+      </template>
+    </a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]">
       <a-form
         layout="vertical"
@@ -44,15 +48,17 @@ const back = () => {
   reset();
 };
 const submit = async () => {
-  table.value.loading = true;
+  // table.value.loading = true;
   let result: IResponse | undefined = undefined;
+  console.log(form.value);
+
   if (!form.value.id) {
     /* 添加 */
   } else {
     /* 修改 */
   }
-  await list();
-  back();
+  // await list();
+  // back();
 };
 const reset = () => {
   resetForm();

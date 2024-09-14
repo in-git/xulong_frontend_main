@@ -110,5 +110,9 @@ defineExpose<{
 }
 .active {
   outline: 1px solid var(--primary);
+  background-color: var(--primary);
+  * {
+    color: white;
+  }
 }
 </style>

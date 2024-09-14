@@ -22,10 +22,13 @@
           <Scope v-model="query.scope" @change="search" />
         </a-form-item>
         <a-form-item label="尺寸大小">
-          <LibrarySizeOptions v-model="query.sizeId" />
+          <LibrarySizeOptions v-model="query.sizeId" @change="search" />
         </a-form-item>
         <a-form-item label="选择类型">
-          <MaterialCategory v-model="query.type" @change="list" />
+          <MaterialCategory v-model="query.type" @change="search" />
+        </a-form-item>
+        <a-form-item label="文件">
+          <DictOptions @change="search" :dict="DICT_ENUM.MATERIAL_TYPE"></DictOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -57,10 +60,10 @@
 </template>
 
 <script setup lang="ts">
+import { DICT_ENUM } from '@/enum/system';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
-
 const displayFilter = ref(true);
 </script>
 

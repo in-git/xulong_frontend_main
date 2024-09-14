@@ -1,5 +1,4 @@
 import type { StepProps } from 'ant-design-vue';
-import SelectMaterial from './SelectMaterial.vue';
 
 export const currentStep = ref(0);
 export const stepItems: StepProps[] = [
