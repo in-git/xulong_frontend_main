@@ -2,7 +2,7 @@
   <div class="canvas-config flex gap-4 flex-col">
     <h1 class="text-[1.5rem] font-bold">画布配置</h1>
     <a-form-item label="主题名字" name="themeName" required>
-      <a-input v-model:value="currentTheme.themeName"></a-input>
+      <a-input v-model:value="currentTheme.themeName" allowClear></a-input>
     </a-form-item>
     <a-form-item label="选择分类" name="category" required>
       <ThemeTypeOptions v-model="currentTheme.category" />

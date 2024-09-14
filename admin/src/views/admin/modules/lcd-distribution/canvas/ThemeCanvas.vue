@@ -1,5 +1,11 @@
 <template>
-  <div class="flex flex-1 h-full w-full justify-center items-center overflow-x-auto">
+  <div class="flex flex-1 h-full w-full justify-center items-center overflow-x-auto relative">
+    <a-card :bordered="false" :body-style="{ padding: 0 }" class="absolute top-4 w-[90%] head z-10">
+      <div class="w-full h-full px-8 flex justify-between items-center">
+        <div class="font-bold text-[1.5rem]">LCD下发</div>
+        <a-button type="primary" @click="send">下发</a-button>
+      </div>
+    </a-card>
     <ThemeEditor
       v-if="currentTheme"
       v-model="currentComponent"
@@ -18,21 +24,63 @@
 </template>
 
 <script setup lang="ts">
-import type { DragBox } from '@/types/theme';
-import { currentComponent, currentTheme, distributionTab } from '../data/data';
+import type { ThemeCanvas } from '@/types/theme';
+import { currentComponent, currentTheme, distributionTab, lcdDistribution } from '../data/data';
+import { boundMedia } from '@/api/modules/lcd/lcd-device';
+import { previewTheme } from '@/api/modules/lcd/theme';
 
-const onSelect = (item: DragBox) => {
+const send = async () => {
+  const config = {
+    // 当前选中的模板 ID
+    themeId: lcdDistribution.value.themeId,
+    // 表单中的媒体 ID
+    mediaId: lcdDistribution.value.mediaId,
+    // 组件列表
+    goodsList: [],
+  };
+  const { data } = await boundMedia(config);
+};
+const onSelect = (item: ThemeCanvas) => {
   currentComponent.value = item;
+  lcdDistribution.value.currentProductId = item.productIds[0];
   distributionTab.value = 'product';
 };
 
 const onStage = () => {
   distributionTab.value = 'theme';
 };
+const preview = async () => {
+  if (
+    lcdDistribution.value.themeId &&
+    lcdDistribution.value.currentProductId &&
+    currentComponent.value.id
+  ) {
+    const { data } = await previewTheme(
+      lcdDistribution.value.currentProductId,
+      currentComponent.value.templateId,
+    );
+    currentComponent.value.imageSrc = data.data;
+  }
+};
+watch(
+  lcdDistribution,
+  () => {
+    preview();
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped>
 .empty {
   background: var(--background-color);
+}
+.head {
+  line-height: 48px;
+  height: 48px;
+  border-radius: 24px !important;
 }
 </style>

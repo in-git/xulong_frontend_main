@@ -110,6 +110,6 @@ const onChange = (page: number, pageSize: number) => {
   }
 }
 .active {
-  border: 1px solid var(--primary);
+  outline: 1px solid var(--primary);
 }
 </style>

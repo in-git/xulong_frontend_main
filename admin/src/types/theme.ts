@@ -1,4 +1,4 @@
-export interface DragBox {
+export interface ThemeCanvas {
   x: number;
   y: number;
   w: number;

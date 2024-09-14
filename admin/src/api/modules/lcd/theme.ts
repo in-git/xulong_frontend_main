@@ -1,5 +1,5 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
-import type { DragBox } from '@/types/theme';
+import type { ThemeCanvas } from '@/types/theme';
 import axios from 'axios';
 
 export interface ThemeData {
@@ -9,7 +9,7 @@ export interface ThemeData {
   background: string;
   themeBoard: string;
   video?: any;
-  image: DragBox[];
+  image: ThemeCanvas[];
 }
 
 const baseURL = '/theme/template';
@@ -26,7 +26,7 @@ export interface LcdTheme {
   width?: number;
   height?: number;
   background: string;
-  image: DragBox[];
+  image: ThemeCanvas[];
   scale: number;
   imgSrc: string;
   category: string;
@@ -52,7 +52,9 @@ export const deleteTheme = (ids: string[]) => {
 };
 
 export const previewTheme = (goodsId: string, componentId: string) => {
-  return axios.get(`/theme/component/preview`, { params: { componentId, goodsId } });
+  return axios.get<IResponse<string>>(`/theme/component/preview`, {
+    params: { componentId, goodsId },
+  });
 };
 
 export const themeFunc = (id: string) => {

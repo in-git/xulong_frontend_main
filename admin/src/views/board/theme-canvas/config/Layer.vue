@@ -23,12 +23,12 @@
 </template>
 
 <script setup lang="ts">
-import type { DragBox } from '@/types/theme';
+import type { ThemeCanvas } from '@/types/theme';
 import { currentTheme, currentComponent } from '../data/data';
 import { deleteComponent } from '../data/canvas.actions';
 import { CloseOutlined } from '@ant-design/icons-vue';
 
-const setCurrentComponent = (item: DragBox) => {
+const setCurrentComponent = (item: ThemeCanvas) => {
   currentComponent.value = item;
 };
 </script>

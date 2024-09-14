@@ -1,5 +1,5 @@
 <template>
-  <div class="h-[42px] flex justify-between items-center">
+  <div class="h-[42px] flex justify-between items-center relative">
     <div class="text-[1.5rem]">编辑主题</div>
     <div>
       <div class="system__icon" @click="emit('close')">

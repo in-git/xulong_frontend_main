@@ -15,8 +15,9 @@
         :scale="props.scale"
         :draggable="edit"
         @click="selectItem(item)"
+        class="drag-item"
       >
-        <img :src="item.imageSrc" class="w-100 h-100" />
+        <XImage :preview="false" :src="item.imageSrc" class="w-100 h-100" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">
@@ -30,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DragBox } from '@/types/theme';
+import type { ThemeCanvas } from '@/types/theme';
 import DraggableResizableVue from 'draggable-resizable-vue3';
 import type { CSSProperties } from 'vue';
 
@@ -41,7 +42,7 @@ const stage = ref({
   y: 0,
 });
 
-const current = defineModel<DragBox>('modelValue');
+const current = defineModel<ThemeCanvas>('modelValue');
 onMounted(() => {
   if (!containerRef.value) return;
   const { width, height } = containerRef.value.getBoundingClientRect();
@@ -50,7 +51,7 @@ onMounted(() => {
 });
 const props = withDefaults(
   defineProps<{
-    data: DragBox[];
+    data: ThemeCanvas[];
     width: number;
     height: number;
     background: string;
@@ -83,7 +84,9 @@ const startDrag = (de: MouseEvent) => {
   document.addEventListener('mouseup', mouseup);
 };
 
-const selectItem = (item: DragBox) => {
+const selectItem = (item: ThemeCanvas) => {
+  console.log(item);
+
   emit('select', item);
 };
 const selectStage = () => {
@@ -152,5 +155,10 @@ const style = computed((): CSSProperties => {
   top: calc(100%);
   z-index: 10;
   text-align: center;
+}
+.drag-item {
+  &:hover {
+    filter: brightness(90%) !important;
+  }
 }
 </style>

@@ -10,7 +10,7 @@ import { useQuery } from '@/hooks/table';
 import { currentComponent, currentTheme } from '../data/data';
 import { getMaxIndex } from '../data/canvas.actions';
 import { message } from 'ant-design-vue';
-import type { DragBox } from '@/types/theme';
+import type { ThemeCanvas } from '@/types/theme';
 import { nanoid } from 'nanoid';
 
 const query = useQuery<ITemplate>();
@@ -23,7 +23,7 @@ const onSelect = async (item: ITemplate) => {
     message.warning('该组件过大');
     return;
   }
-  const newItem: DragBox = {
+  const newItem: ThemeCanvas = {
     x: 0,
     y: 0,
     w: jsonData.stage.w,
