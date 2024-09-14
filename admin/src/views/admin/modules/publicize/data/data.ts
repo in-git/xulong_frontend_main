@@ -7,3 +7,5 @@ export const table = useTable({
   rowKey: 'id',
   moduleName: 'publicize',
 });
+export const dateFormat = 'YYYY-MM-DD HH:mm:ss';
+export const timeFormat = 'HH:mm:ss';

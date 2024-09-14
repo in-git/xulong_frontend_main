@@ -9,9 +9,7 @@
       </a-tab-pane>
       <a-tab-pane key="1" tab="选择分组">
         <a-card title="选择设备分组">
-          <a-form-item label="选择分组">
-            <DeviceGroupSelector v-model="form.objects" />
-          </a-form-item>
+          <DeviceGroupSelector v-model="form.objects" />
         </a-card>
       </a-tab-pane>
       <a-tab-pane key="2" tab="选择全部">

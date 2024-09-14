@@ -27,14 +27,14 @@ export interface Publicize {
   publishTime: PublishTime[];
   timeZone: string;
   publishStatus: '1' | '0';
-  timeType: string;
+  timeType: SCHEDULE_TYPE_ENUM;
   week: any;
 }
 
 // 基本的请求配置
 const prefix = '/publicize/publicize';
 
-export const selectPublicizeById = (id: string) => {
+export const selectPublicizeById = (id: string | number) => {
   return axios.get<IResponse<Publicize>>(`${prefix}/${id}`);
 };
 
@@ -50,6 +50,6 @@ export const updatePublicize = (data: Publicize) => {
   return axios.put<IResponse>(prefix, data);
 };
 
-export const deletePublicize = (ids: string[]) => {
+export const deletePublicize = (ids: (string | number)[]) => {
   return axios.delete<IResponse>(`${prefix}/${ids.join(',')}`);
 };

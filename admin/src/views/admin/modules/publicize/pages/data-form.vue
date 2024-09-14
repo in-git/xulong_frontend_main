@@ -1,20 +1,20 @@
 <template>
   <div>
-    <a-page-header class="pt-0" @back="back" title="编辑信息">
-      <template #extra>
-        <a-button type="primary" @click="submit">保存</a-button>
-      </template>
-    </a-page-header>
-    <a-spin :spinning="table.loading" class="w-[100%]">
-      <a-form
-        layout="vertical"
-        @finish="submit"
-        :rules="formRules"
-        :model="form"
-        ref="formRef"
-        :label-col="{ span: 4 }"
-        :wrapper-col="{ span: 8 }"
-      >
+    <a-form
+      layout="vertical"
+      @finish="submit"
+      :rules="formRules"
+      :model="form"
+      ref="formRef"
+      :label-col="{ span: 4 }"
+      :wrapper-col="{ span: 8 }"
+    >
+      <a-page-header class="pt-0" @back="back" title="编辑信息">
+        <template #extra>
+          <a-button html-type="submit" type="primary" :disabled="currentStep !== 2">保存</a-button>
+        </template>
+      </a-page-header>
+      <a-spin :spinning="table.loading" class="w-[100%]">
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <Step></Step>
           <template v-if="currentStep === 0">
@@ -27,21 +27,24 @@
             <TimeSelector></TimeSelector>
           </template>
         </a-card>
-      </a-form>
-    </a-spin>
+      </a-spin>
+    </a-form>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
-import { allowEditMenu, table } from '../data/data';
+import { allowEditMenu, dateFormat, table } from '../data/data';
 import { formRef, resetForm, form, formRules } from '../data/form';
 import Step from './advertisement/Step.vue';
 import Base from './advertisement/Base.vue';
 import SelectDevice from './advertisement/SelectDevice.vue';
 import { currentStep } from './advertisement/data';
 import TimeSelector from './advertisement/TimeSelector.vue';
+import { createPublicize, updatePublicize } from '@/api/modules/lcd/publicize';
+import { notify } from '@/utils/common/common';
+import dayjs from 'dayjs';
 
 const back = () => {
   allowEditMenu.value = false;
@@ -50,15 +53,23 @@ const back = () => {
 const submit = async () => {
   // table.value.loading = true;
   let result: IResponse | undefined = undefined;
-  console.log(form.value);
+  let cloneForm = {
+    ...form.value,
+  };
+  cloneForm.week = form.value.week.join(',');
 
   if (!form.value.id) {
     /* 添加 */
+    const { data } = await createPublicize(cloneForm);
+    result = data;
   } else {
     /* 修改 */
+    const { data } = await updatePublicize(cloneForm);
+    result = data;
   }
-  // await list();
-  // back();
+  notify(result);
+  await list();
+  back();
 };
 const reset = () => {
   resetForm();

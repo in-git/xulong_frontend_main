@@ -2,6 +2,7 @@ import type { Publicize } from '@/api/modules/lcd/publicize';
 import { DEVICE_TYPE_ENUM, SCHEDULE_TYPE_ENUM } from '@/enum/system';
 import { getTimeZone } from '@/utils/common/format';
 import type { Rule } from 'ant-design-vue/es/form';
+import { currentStep } from '../pages/advertisement/data';
 
 const formObj: Publicize = {
   name: '',
@@ -22,8 +23,9 @@ export const form = ref({
 export const formRef = ref();
 
 export const resetForm = () => {
-  console.log(formObj);
-
+  currentStep.value = 0;
+  // @ts-ignore
+  form.value = undefined;
   form.value = {
     ...formObj,
   };

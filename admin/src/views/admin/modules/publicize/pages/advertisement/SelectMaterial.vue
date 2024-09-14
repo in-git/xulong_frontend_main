@@ -2,7 +2,7 @@
   <div class="flex-1">
     <div class="flex justify-between mb-4 items-center">
       <div>新增素材</div>
-      <a-button type="primary" @click="create">
+      <a-button type="ghost" class="text-blue-500 border border-blue-500" @click="create">
         <PlusOutlined />
       </a-button>
     </div>
