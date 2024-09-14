@@ -23,6 +23,7 @@
           <div class="flex gap-12">
             <div>素材名称</div>
             <a-input-search
+              allow-clear
               v-model:value="query.name"
               class="w-fit"
               @search="search"
@@ -135,6 +136,9 @@ onMounted(() => {
   left: 0;
   z-index: 10;
   background-color: var(--opacity-background);
+  .wrapper {
+    min-height: 80vh;
+  }
 }
 
 .selected {
