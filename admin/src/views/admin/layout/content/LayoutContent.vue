@@ -1,6 +1,6 @@
 <template>
   <a-layout class="flex gap-4">
-    <a-layout-sider theme="light" :class="[`sidebar-${store.$state.sidebarStyle}`]">
+    <a-layout-sider theme="light" :collapsed="store.$state.collapsed">
       <LayoutSidebar :image="logoSrc" />
     </a-layout-sider>
     <a-layout class="flex flex-col gap-4">

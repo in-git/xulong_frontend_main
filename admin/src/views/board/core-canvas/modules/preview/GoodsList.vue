@@ -50,12 +50,11 @@ const selectItem = async (item: any) => {
   active.value = item;
   const config = { ...stageConfig.value };
   config.goodsId = item.goodsId;
-  previewTpl({
+  const { data } = await previewTpl({
     stage: config,
     templateList: [],
-  }).then(res => {
-    previewImageSrc.value = res.data;
   });
+  previewImageSrc.value = data.data;
 };
 </script>
 

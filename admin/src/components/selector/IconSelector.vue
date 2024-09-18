@@ -1,5 +1,6 @@
 <template>
   <div>
+    <input type="hidden" :name="name" />
     <a-avatar shape="square" class="cursor-pointer" @click="visible = true">
       <template #icon>
         <component :is="(ICons as any)[selected]" v-if="selected" />
@@ -32,7 +33,9 @@ const visible = ref(false);
 
 const selected = defineModel<string>('selected');
 const emit = defineEmits(['confirm']);
-console.log(ICons);
+const props = defineProps<{
+  name?: string;
+}>();
 const computedIcons = computed(() => {
   let objects = Object.keys(ICons);
   return objects.slice(0, objects.length - 4);

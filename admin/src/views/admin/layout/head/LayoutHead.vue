@@ -3,30 +3,12 @@
     <a-card :bordered="false" :body-style="{ padding: 0 }">
       <div class="h-[100%] head px-4 py-2">
         <div class="flex gap-2 items-center justify-between w-[100%] text-[12px]">
-          <div class="flex items-center user-info" v-if="info">
+          <div class="flex gap-4 items-center">
             <div class="system__icon" @click="changeStyle">
               <CompressOutlined />
             </div>
-            <a-divider type="vertical"></a-divider>
-            账号信息：
-            <span class="text-gray-400">用户：</span>
-            <span>{{ info.userName }}</span>
-            <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">门店编码：</span>
-            <span>{{ info.storeNo }}</span>
-            <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">
-              <GlobalOutlined />
-              语言：
-            </span>
-            {{ info.lang }}
-            <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">平台：</span>
-            <span>
-              {{ info.platform }}
-            </span>
-          </div>
-          <div class="flex items-center">
+            <Lang />
+            <SysTheme></SysTheme>
             <a-tooltip title="页面组件大小">
               <a-switch
                 :checked-value="'middle'"
@@ -37,11 +19,27 @@
                 v-model:checked="pageStore.$state.componentSize"
               ></a-switch>
             </a-tooltip>
-            <a-divider type="vertical"></a-divider>
-            <Lang />
-            <a-divider type="vertical"></a-divider>
-            <SysTheme></SysTheme>
-            <a-divider type="vertical"></a-divider>
+          </div>
+          <div class="flex items-center">
+            <div class="flex items-center user-info" v-if="info">
+              账号信息：
+              <span class="text-gray-400">用户：</span>
+              <span>{{ info.userName }}</span>
+              <a-divider type="vertical"></a-divider>
+              <span class="text-gray-400">门店编码：</span>
+              <span>{{ info.storeNo }}</span>
+              <a-divider type="vertical"></a-divider>
+              <span class="text-gray-400">
+                <GlobalOutlined />
+                语言：
+              </span>
+              {{ info.lang }}
+              <a-divider type="vertical"></a-divider>
+              <span class="text-gray-400">平台：</span>
+              <span>
+                {{ info.platform }}
+              </span>
+            </div>
             <a-popover placement="bottomRight" trigger="click">
               <div class="system__icon">
                 <UserOutlined />
@@ -79,7 +77,7 @@ const setComponentSize = (value: any) => {
 };
 
 const changeStyle = () => {
-  pageStore.$state.sidebarStyle = 'float';
+  pageStore.$state.collapsed = !pageStore.$state.collapsed;
 };
 </script>
 

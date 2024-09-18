@@ -11,14 +11,11 @@
       </div>
       <div class="flex justify-between" fill>
         <div class="w-[32px]">背景颜色</div>
-        <color-picker
-          v-model:value="currentShape.bgcolor"
-          @change="setbackgroundColor"
-        ></color-picker>
+        <color-picker v-model="currentShape.bgcolor" @change="setbackgroundColor"></color-picker>
       </div>
       <div class="flex justify-between" fill>
         <div class="w-[32px]">线条颜色</div>
-        <color-picker v-model:value="currentShape.textColor" @change="setLineColor"></color-picker>
+        <color-picker v-model="currentShape.textColor" @change="setLineColor"></color-picker>
       </div>
     </div>
   </div>
@@ -39,6 +36,8 @@ const preview = async () => {
   });
 };
 const setbackgroundColor = async (color: any) => {
+  console.log('change');
+
   currentShape.value.bgcolor = color;
   const qrimage = await preview();
   currentShape.value.src = qrimage.data;
@@ -46,13 +45,13 @@ const setbackgroundColor = async (color: any) => {
 
 const setLineColor = async (color: any) => {
   currentShape.value.textColor = color;
-  const qrimage = await preview();
-  currentShape.value.src = qrimage.data;
+  const { data } = await preview();
+  currentShape.value.src = data.data;
 };
-async function changeText() {
-  const qrimage = await preview();
-  currentShape.value.src = qrimage.data;
-}
+const changeText = async () => {
+  const { data } = await preview();
+  currentShape.value.src = data.data;
+};
 
 watch(
   currentShape,

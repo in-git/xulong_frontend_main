@@ -5,7 +5,7 @@
         <a-space class="flex justify-between" fill>
           <div class=" ">背景颜色</div>
           <ColorPicker
-            v-model:value="stageConfig.backgroundColor"
+            v-model="stageConfig.backgroundColor"
             @change="(color: any) => (currentStage.backgroundColor = color)"
           ></ColorPicker>
         </a-space>

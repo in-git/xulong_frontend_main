@@ -42,7 +42,7 @@ const columns: any[] = [
   },
   { title: '绑定时间', dataIndex: 'bindingTime' },
   { title: '价签颜色', dataIndex: 'tagColor' },
-  { title: '绑定模式', dataIndex: 'bindMode' },
+  // { title: '绑定模式', dataIndex: 'bindMode' },
   { title: '区域', dataIndex: 'location' },
 
   { title: '基站名称', dataIndex: 'stationName', show: true },

@@ -409,7 +409,7 @@ const containerStyle = computed(() => {
 
 <style lang="scss" scoped>
 .layout-content {
-  background: white;
+  background: var(--background-color);
   overflow: hidden;
   width: 100%;
 }

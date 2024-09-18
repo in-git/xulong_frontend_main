@@ -34,6 +34,9 @@
             <EyeOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'major'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.MAJOR" :value="record.major" />
+        </template>
       </template>
     </a-table>
     <a-image
@@ -57,6 +60,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const visible = ref(false);
 /* 行事件 */

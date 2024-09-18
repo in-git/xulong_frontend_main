@@ -209,10 +209,13 @@ li:hover {
 }
 
 .component-item {
-  // text-center cursor-pointer h-[32px] flex justify-center items-center
   cursor: pointer;
   justify-content: center;
   align-items: center;
   display: flex;
+  height: 36px;
+  white-space: wrap;
+  word-wrap: break-word;
+  width: 100%;
 }
 </style>

@@ -29,8 +29,8 @@
               <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
-              <a-form-item label="选择图标" name="icon">
-                <IconSelector></IconSelector>
+              <a-form-item label="选择图标" name="icon" required>
+                <IconSelector v-model="form.icon" name="icon"></IconSelector>
               </a-form-item>
               <a-form-item label="是否显示" name="hidden">
                 <LocalOptions

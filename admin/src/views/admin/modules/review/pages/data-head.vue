@@ -5,7 +5,12 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
+              <a-input
+                v-model:value="query.name"
+                placeholder="请输入"
+                allow-clear
+                @keydown.enter="list"
+              ></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>

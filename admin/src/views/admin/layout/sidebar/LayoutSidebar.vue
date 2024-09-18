@@ -1,6 +1,6 @@
 <template>
   <div class="h-[100vh] overflow-auto">
-    <a-card class="sticky top-0 z-10">
+    <a-card class="sticky top-0 z-10" v-if="!pageStore.$state.collapsed">
       <template #cover>
         <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>
@@ -30,7 +30,9 @@ import TreeItem from './TreeItem.vue';
 import { gotoRouter } from '@/router/utils';
 import { parentRouters, currentRouter } from '../data/router';
 import { SyncOutlined } from '@ant-design/icons-vue';
+import usePageStore from '@/store/pages';
 
+const pageStore = usePageStore();
 const selectedKeys = ref();
 defineProps<{
   image?: string | undefined;

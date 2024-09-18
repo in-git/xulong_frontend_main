@@ -29,6 +29,15 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'toRotate'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.IS" :value="record.toRotate"></OptionLabel>
+        </template>
+        <template v-else-if="column.key === 'color'">
+          <OptionLabel
+            :option="SYSTEM_OPTION_TYPE.DEVICE_COLOR"
+            :value="record.color"
+          ></OptionLabel>
+        </template>
       </template>
     </a-table>
   </div>
@@ -44,6 +53,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

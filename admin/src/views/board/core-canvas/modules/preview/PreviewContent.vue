@@ -41,9 +41,9 @@
           </a-button>
         </div>
       </div>
-      <div class="flex-1">
-        <div class="w-full h-full flex justify-center items-center">
-          <img class="w-80 h-80" :src="previewImageSrc" />
+      <div class="flex-1 overflow-y-auto">
+        <div class="w-full h-full flex justify-center items-center p-8">
+          <a-image :src="previewImageSrc" />
         </div>
       </div>
     </div>

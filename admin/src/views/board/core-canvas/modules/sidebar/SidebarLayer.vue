@@ -73,7 +73,6 @@ const comList = computed(() => {
     }
   }
   li.active {
-    background: var(--color-primary-light-2);
     border: 1px solid transparent;
   }
 }

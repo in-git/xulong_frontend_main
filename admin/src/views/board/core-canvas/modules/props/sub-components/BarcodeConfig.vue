@@ -4,10 +4,10 @@
       <a-input v-model.lazy="currentShape.text" type="text" @change="onChange" />
     </a-form-item>
     <a-form-item label="背景颜色">
-      <color-picker v-model:value="currentShape.bgcolor" @change="onChange"></color-picker>
+      <color-picker v-model="currentShape.bgcolor" @change="onChange"></color-picker>
     </a-form-item>
     <a-form-item label="线条颜色">
-      <color-picker v-model:value="currentShape.textColor" @change="onChange"></color-picker>
+      <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
     </a-form-item>
     <a-form-item label="旋转">
       <a-switch

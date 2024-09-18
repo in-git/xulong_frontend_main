@@ -11,18 +11,17 @@
 		height: fit-content;
 		gap: 8px;
 		padding: 8px;
-		background-color: #f5f2f3;
+		background-color: var(--background-color);
 	}
 
 	.device-size {
-		background-color: white;
 		border-radius: 8px;
 		flex: 1;
 		li {
 			width: 96px;
 			overflow: hidden;
 			height: 96px;
-			border: 1px solid #eee;
+			border: 1px solid var(--border-color);
 			text-align: center;
 			color: #666;
 			cursor: pointer;
@@ -30,11 +29,9 @@
 		}
 	}
 	li.active {
-		background: #f5f2f3;
 		color: black;
 		border: 1px solid var(--primary);
 		.shape {
-			background-color: white;
 		}
 	}
 	li {
