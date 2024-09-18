@@ -12,6 +12,8 @@
           <a-form
             layout="vertical"
             :model="passwordForm"
+            @submit="submit"
+            :rules="rules"
             :wrapper-col="{
               span: 6,
             }"
@@ -20,9 +22,12 @@
               <a-input-password v-model:value="passwordForm.oldPassword" />
             </a-form-item>
             <a-form-item label="新密码" name="newPassword">
-              <a-input-password v-model:value="passwordForm.oldPassword" />
+              <a-input-password v-model:value="passwordForm.newPassword" />
             </a-form-item>
-            <a-button type="primary">保存</a-button>
+            <a-form-item label="确定密码" name="confirmPassword">
+              <a-input-password v-model:value="passwordForm.confirmPassword" />
+            </a-form-item>
+            <a-button type="primary" htmlType="submit">保存</a-button>
           </a-form>
         </a-card>
       </a-tab-pane>
@@ -31,13 +36,36 @@
 </template>
 
 <script setup lang="ts">
+import { updateUserPwd } from '@/api/modules/user/user';
 import UserInfo from './info/UserInfo.vue';
 import PageSetting from './page-setting/PageSetting.vue';
+import type { Rule } from 'ant-design-vue/es/form';
+import { notify } from '@/utils/common/common';
+import { logoff } from '@/api/modules/user/utils';
 
 const passwordForm = ref({
   oldPassword: '',
   newPassword: '',
+  confirmPassword: '',
 });
+const checked = () => {
+  if (passwordForm.value.newPassword !== passwordForm.value.confirmPassword) {
+    return Promise.reject('密码不一致');
+  }
+  return Promise.resolve();
+};
+const rules: Record<string, Rule[]> = {
+  confirmPassword: [{ validator: checked, trigger: 'change' }],
+};
+
+const submit = async () => {
+  const { data } = await updateUserPwd(
+    passwordForm.value.oldPassword,
+    passwordForm.value.newPassword,
+  );
+  notify(data);
+  logoff();
+};
 </script>
 
 <style lang="scss" scoped></style>

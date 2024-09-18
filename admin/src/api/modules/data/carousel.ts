@@ -9,8 +9,8 @@ export interface AppCarousel {
   linkTarget: string;
   beginTime: string;
   endTime: null;
-  enable: null;
-  sort: null;
+  enable: '0' | '1';
+  sort: number;
 }
 export const listCarousel = (query: IQuery) => {
   return axios.get<TableResponse<AppCarousel>>(`${prefix}/list`, { params: query });

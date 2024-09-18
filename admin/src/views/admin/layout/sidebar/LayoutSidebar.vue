@@ -1,11 +1,15 @@
 <template>
   <div class="h-[100vh] overflow-auto">
-    <a-card class="sticky top-0 z-10" v-if="!pageStore.$state.collapsed">
+    <a-card
+      class="sticky top-0 z-10"
+      :body-style="{ padding: '1rem' }"
+      v-if="!pageStore.$state.collapsed"
+    >
       <template #cover>
         <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>
-      <div class="flex justify-between">
-        <span>我的菜单</span>
+      <div class="flex justify-between items-center">
+        <span class="font-bold text-[1.5rem]">我的菜单</span>
         <span>
           <SyncOutlined @click="clearMenus" />
         </span>
