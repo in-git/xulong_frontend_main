@@ -12,7 +12,7 @@ import { getLabel } from '@/utils/common/utils';
 const currentOptions = ref();
 const props = defineProps<{
   option: SYSTEM_OPTION_TYPE;
-  value: string;
+  value: string | number;
 }>();
 
 watch(

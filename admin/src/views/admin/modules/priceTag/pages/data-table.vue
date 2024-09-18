@@ -34,6 +34,12 @@
         <template v-if="column.key === 'tagCode'">
           <OptionLabel :option="SYSTEM_OPTION_TYPE.ONLINE" :value="record.status"></OptionLabel>
         </template>
+        <template v-if="column.key === 'tagColor'">
+          <OptionLabel
+            :option="SYSTEM_OPTION_TYPE.DEVICE_COLOR"
+            :value="record.tagColor"
+          ></OptionLabel>
+        </template>
       </template>
     </a-table>
   </div>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="text-center text-blue-400">
-      <div class="system__icon text-[12px]" @click="displayMore = !displayMore">
+      <div class="system__icon text-[12px] animate-none" @click="displayMore = !displayMore">
         <span>
           更多操作
           <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
@@ -37,4 +37,10 @@ const upload = () => {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.animate-none {
+  * {
+    animation: none !important;
+  }
+}
+</style>

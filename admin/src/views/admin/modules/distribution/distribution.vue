@@ -55,6 +55,7 @@ const changeStep = (step: number) => {
 const selectTag = (data: ITag) => {
   distributionConfig.value.resolutionId = data.resolutionId;
   distributionConfig.value.tagCode = data.tagCode;
+  distributionConfig.value.tagId = data.tagId;
   nextTick(() => {
     templateRef.value?.loadData();
     setDistributionStep({

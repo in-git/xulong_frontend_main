@@ -8,6 +8,7 @@ type PageStore = {
   theme: 'dark' | 'light';
   showTabs: boolean;
   componentSize: SizeType;
+  sidebarStyle: 'default' | 'float';
 };
 
 const usePageStore = defineStore(LOCALSTORAGE_ENUM.PAGE, {
@@ -16,6 +17,7 @@ const usePageStore = defineStore(LOCALSTORAGE_ENUM.PAGE, {
     theme: 'light',
     showTabs: true,
     componentSize: 'middle',
+    sidebarStyle: 'default',
   }),
   persist: true,
 });

@@ -53,7 +53,7 @@ type Items = {
   value: string;
   title?: string;
 };
-export const getLabel = (items: Items[], value: string) => {
+export const getLabel = (items: Items[], value: string | number) => {
   return items?.find(e => {
     if (e.value == value) {
       return e;

@@ -1,6 +1,6 @@
 <template>
   <a-layout class="flex gap-4">
-    <a-layout-sider theme="light">
+    <a-layout-sider theme="light" :class="[`sidebar-${store.$state.sidebarStyle}`]">
       <LayoutSidebar :image="logoSrc" />
     </a-layout-sider>
     <a-layout class="flex flex-col gap-4">
@@ -20,6 +20,9 @@ import LayoutHead from '../head/LayoutHead.vue';
 import { getAccountInfo, getProfile } from '@/api/modules/user/utils';
 import LayoutSidebar from '../sidebar/LayoutSidebar.vue';
 import Tabs from '../tabs/Tabs.vue';
+import usePageStore from '@/store/pages';
+
+const store = usePageStore();
 const logoSrc = ref<string>('');
 getProfile();
 
@@ -35,5 +38,14 @@ onMounted(async () => {
 }
 :deep(.ant-tabs-tabpanel) {
   height: 100% !important;
+}
+.sidebar-default {
+  position: relative;
+}
+.sidebar-float {
+  left: 0;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
 }
 </style>

@@ -68,8 +68,8 @@ const previewImage = async () => {
 /* 下发 */
 const distribution = async () => {
   const { data } = await saveAndSend({
-    tagId: distributionConfig.value.tagCode,
-    templateId: distributionConfig.value.tagCode,
+    tagId: distributionConfig.value.tagId,
+    templateId: distributionConfig.value.templateId,
     goodsId: distributionConfig.value.productId,
     stationId: distributionConfig.value.stationId,
     goodsList: screenList.value,

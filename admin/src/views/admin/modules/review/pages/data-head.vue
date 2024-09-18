@@ -11,7 +11,11 @@
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
+          <LocalOptions
+            :option="SYSTEM_OPTION_TYPE.AUTH_STATUS"
+            v-model="query.status"
+            @change="search"
+          ></LocalOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
@@ -43,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';

@@ -46,7 +46,6 @@ const columns: any[] = [
   { title: '区域', dataIndex: 'location' },
 
   { title: '基站名称', dataIndex: 'stationName', show: true },
-
   { title: '商品', dataIndex: 'goodsName', width: 180, show: true },
   { title: '条形码', dataIndex: 'barcode', width: 180, show: true },
 

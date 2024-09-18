@@ -25,9 +25,16 @@
 
 <script setup lang="ts">
 import type { ThemeCanvas } from '@/types/theme';
-import { currentComponent, currentTheme, distributionTab, lcdDistribution } from '../data/data';
+import {
+  componentList,
+  currentComponent,
+  currentTheme,
+  distributionTab,
+  lcdDistribution,
+} from '../data/data';
 import { boundMedia } from '@/api/modules/lcd/lcd-device';
 import { previewTheme } from '@/api/modules/lcd/theme';
+import { notify } from '@/utils/common/common';
 
 const send = async () => {
   const config = {
@@ -36,9 +43,18 @@ const send = async () => {
     // 表单中的媒体 ID
     mediaId: lcdDistribution.value.mediaId,
     // 组件列表
-    goodsList: [],
+    goodsList: componentList.value
+      .map(e => {
+        let productId = e.productIds[0];
+        if (productId) {
+          return productId;
+        }
+        return '';
+      })
+      .filter(e => !!e),
   };
   const { data } = await boundMedia(config);
+  notify(data);
 };
 const onSelect = (item: ThemeCanvas) => {
   currentComponent.value = item;

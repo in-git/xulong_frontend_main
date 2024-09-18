@@ -29,8 +29,14 @@
               <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
+              <a-form-item label="选择图标" name="icon">
+                <IconSelector></IconSelector>
+              </a-form-item>
               <a-form-item label="是否显示" name="hidden">
-                <LocalOptions v-model:value="form.visible" :option="'is'"></LocalOptions>
+                <LocalOptions
+                  v-model:value="form.visible"
+                  :option="SYSTEM_OPTION_TYPE.IS"
+                ></LocalOptions>
               </a-form-item>
               <a-form-item label="排序" name="orderNum">
                 <a-input-number
@@ -40,7 +46,10 @@
                 ></a-input-number>
               </a-form-item>
               <a-form-item label="是否为链接" name="isFrame">
-                <LocalOptions v-model:value="form.isFrame" :option="'is'"></LocalOptions>
+                <LocalOptions
+                  v-model:value="form.isFrame"
+                  :option="SYSTEM_OPTION_TYPE.IS"
+                ></LocalOptions>
               </a-form-item>
             </a-col>
           </a-row>
@@ -63,6 +72,7 @@ import { menuTypeOptions } from '../data/options';
 import { addMenu, updateMenu } from '@/api/modules/auth/menu';
 import { notify } from '@/utils/common/common';
 import type { IResponse } from '@/api/config/types';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const treeData = ref();
 const back = () => {

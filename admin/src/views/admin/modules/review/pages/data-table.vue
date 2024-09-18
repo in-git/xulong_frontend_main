@@ -26,6 +26,9 @@
         <template v-if="column.key === 'operation'">
           <a-button type="link" @click="edit(record[table.rowKey])">通过</a-button>
         </template>
+        <template v-else-if="column.key === 'status'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.AUTH_STATUS" :value="record.status" />
+        </template>
       </template>
     </a-table>
   </div>
@@ -41,6 +44,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

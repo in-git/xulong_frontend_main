@@ -6,6 +6,7 @@ type DistributionConfig = {
   stationId: string;
   tagCode: string;
   resolutionId: string;
+  tagId: string;
 };
 export const distributionObj: DistributionConfig = {
   templateId: '',
@@ -13,6 +14,7 @@ export const distributionObj: DistributionConfig = {
   tagCode: '',
   stationId: '',
   resolutionId: '',
+  tagId: '',
 };
 export const distributionConfig = ref<DistributionConfig>({ ...distributionObj });
 

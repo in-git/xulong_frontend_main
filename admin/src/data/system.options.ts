@@ -113,8 +113,27 @@ export const colorList = [
     value: 'red',
   },
   {
+    label: '黄色',
+    value: 'yellow',
+  },
+  {
     label: '透明',
     value: 'transparent',
+  },
+];
+
+export const auditStatusOptions = [
+  {
+    label: '待审核',
+    value: '0',
+  },
+  {
+    label: '审核通过',
+    value: '1',
+  },
+  {
+    label: '审核不通过',
+    value: '2',
   },
 ];
 export const optionsList = [
@@ -137,5 +156,13 @@ export const optionsList = [
   {
     key: 'online',
     options: onlineOptions,
+  },
+  {
+    key: 'device_color',
+    options: deviceColorList,
+  },
+  {
+    key: 'audit_status',
+    options: auditStatusOptions,
   },
 ];
