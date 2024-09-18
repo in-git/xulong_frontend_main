@@ -1,5 +1,5 @@
 <template>
-  <a-card :body-style="{ padding: '1rem' }" class="layout-sidebar relative h-full px-4">
+  <a-card :body-style="{ padding: '0' }" class="layout-sidebar relative h-full px-4">
     <a-tabs default-active-key="1">
       <a-tab-pane key="1" tab="动态模板">
         <DynamicShapeContainer />

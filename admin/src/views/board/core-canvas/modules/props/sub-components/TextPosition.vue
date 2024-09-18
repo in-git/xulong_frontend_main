@@ -34,7 +34,7 @@ const positionMap = [
   },
   {
     title: '中',
-    value: 'justify-center items-center',
+    value: 'flex-s',
   },
   {
     title: '中右',

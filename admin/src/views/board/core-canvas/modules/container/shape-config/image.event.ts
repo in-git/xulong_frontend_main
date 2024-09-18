@@ -1,4 +1,3 @@
-import type { Library } from '@/api/modules/data/library';
 import { currentShape } from '../../../data/shapes';
 import { LIBRARY_ENUM } from '@/enum/system';
 
@@ -7,12 +6,15 @@ export const fileSelectorConfig = ref({
   show: false,
 });
 
-export const setMediaSrc = (library: Library[]) => {
-  const url = library[0].uri;
-  if (currentShape.value.type.includes('image')) {
-    currentShape.value.cacheSrc = url;
+export const setMediaSrc = (url: string) => {
+  if (url) {
+    console.log(currentShape.value);
+    if (currentShape.value.type === 'video') {
+      currentShape.value.src = url;
+    } else {
+      currentShape.value.cacheSrc = url;
+    }
   }
-  currentShape.value.src = url;
 };
 
 export const setImage = () => {

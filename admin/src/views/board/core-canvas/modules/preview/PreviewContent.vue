@@ -67,12 +67,14 @@ const number = ref(0);
 const previewImage = async () => {
   loading.value = true;
   stageConfig.value.components = [];
-  const result = await previewTpl({
+  const { data } = await previewTpl({
     stage: stageConfig.value,
     // templateList: currentStage.value.components,
     templateList: [],
   });
-  previewImageSrc.value = result.data;
+  console.log(data);
+
+  previewImageSrc.value = data.data;
   loading.value = false;
 };
 onMounted(async () => {

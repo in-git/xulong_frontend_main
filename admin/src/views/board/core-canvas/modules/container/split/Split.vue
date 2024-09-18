@@ -99,6 +99,6 @@ const paste = () => {
   line-height: 24px;
   cursor: pointer;
   opacity: 0;
-  z-index: 10;
+  z-index: 5;
 }
 </style>

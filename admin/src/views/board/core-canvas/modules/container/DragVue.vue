@@ -25,23 +25,18 @@
       :draggable="item.draggable && !stageConfig.draggable && !item.lock && !item.edit"
       :resizable="!item.lock && item.resizable"
       @activated="activated(item)"
-      @mouseup="mouseup(item)"
+      @mouseup="mouseup"
       @deactivated="deactivated"
       @on-contextmenu="createContextmenu(item)"
     >
       <div v-if="stageConfig.showOutline" class="auxiliary-line w-full h-full"></div>
       <!-- 矩形 -->
-      <div
-        v-if="item.type === 'rect'"
-        data-shape="rect"
-        data-contextmenu
-        :style="componentStyle(item)"
-      ></div>
+      <div v-if="item.type === 'rect'" data-shape="rect" :style="componentStyle(item)"></div>
       <!-- 视频类型 -->
       <div
         v-if="item.type === 'video'"
         data-shape
-        data-contextmenu
+        class="flex-center"
         :style="componentStyle(item)"
         @dblclick="setVideo"
       >
@@ -53,62 +48,51 @@
           :src="item.src"
           :controls="true"
           controlslist="nodownload"
+          class="data-shape"
         >
           <source :key="item.src" />
         </video>
-        <div v-else class="no-video w-full h-full flex justify-center items-center">上传</div>
+        <div v-else class="no-video flex justify-center items-center">
+          <PlusOutlined />
+        </div>
       </div>
       <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
-        data-shape="text"
         :class="[item.textPosition]"
-        data-contextmenu
+        class="h-full"
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
         <div
           v-if="!item.edit"
-          data-contextmenu
           :style="getTextStyle(item)"
           class="w-full h-full"
-          :class="[item.textPosition]"
           v-text="item.text"
         ></div>
         <textarea
           v-else
           v-model="item.text"
-          data-contextmenu
-          class="w-full h-full"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
+          class="w-full h-full"
         ></textarea>
       </div>
 
       <!-- 动态文字 -->
       <div
         v-if="item.type === 'd-text'"
-        data-shape="text"
         :class="[item.textPosition]"
-        data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
-        <div
-          v-if="!item.edit"
-          :style="getTextStyle(item)"
-          class="w-full h-full"
-          :class="[item.textPosition]"
-          data-contextmenu
-        >
+        <div v-if="!item.edit" :style="getTextStyle(item)" :class="[item.textPosition]">
           {{ item.text }}
         </div>
         <textarea
           v-else
           v-model="item.text"
-          data-contextmenu
-          class="w-full h-full"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
@@ -118,33 +102,23 @@
       <!-- 二维码 -->
       <div
         v-if="item.type === 'qrcode'"
-        data-shape="qrcode"
         :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
         class="w-full h-full bgimage"
-        data-contextmenu
       ></div>
       <!-- 动态二维码 -->
-      <div
-        v-if="item.type === 'd-qrcode'"
-        data-shape="qrcode"
-        class="d-qrcode w-full h-full flex justify-center items-center"
-        data-contextmenu
-        :style="componentStyle(item)"
-      >
-        <QrcodeOutlined class="w-full h-full" style="pointer-events: none; color: black" />
+      <div v-if="item.type === 'd-qrcode'" class="d-qrcode shape" :style="componentStyle(item)">
+        <QrcodeOutlined />
       </div>
       <!-- 条形码 -->
       <div
         v-if="item.type === 'barcode'"
-        data-shape="barcode"
-        data-contextmenu
         :style="
           (componentStyle(item),
           {
             backgroundImage: `url(${item.src})`,
           })
         "
-        class="w-full h-full bg-init"
+        class="shape"
       ></div>
       <!-- 动态条形码 -->
       <div
@@ -152,56 +126,28 @@
         data-shape="d-barcode"
         class="flex justify-center items-center d-barcode"
         :style="componentStyle(item)"
-        data-contextmenu
       ></div>
       <!-- 图片 -->
-      <div
-        v-if="item.type === 'image'"
-        :style="componentStyle(item)"
-        data-shape="image"
-        data-contextmenu
-      >
+      <div v-if="item.type === 'image'" :style="componentStyle(item)" class="flex-center">
         <!-- 没有图片 -->
-        <div
-          v-if="!item.cacheSrc"
-          class="flex justify-center items-center no-image"
-          data-contextmenu
-          @dblclick="setImage"
-        >
-          <div data-contextmenu>上传</div>
+        <div v-if="!item.cacheSrc" class="flex-center" @dblclick="setImage">
+          <PlusOutlined />
         </div>
         <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="setImage">
-          <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" />
+          <img :src="item.cacheSrc" class="w-full h-full" style="object-fit: cover" />
         </div>
       </div>
       <!-- 动态图片 -->
-      <div
-        v-if="item.type === 'd-image'"
-        data-shape="image"
-        class="flex justify-center items-center"
-        data-contextmenu
-        :style="componentStyle(item)"
-      >
-        <FileImageOutlined
-          style="pointer-events: none; color: black"
-          data-contextmenu
-          class="w-full h-full"
-          name="image-alt"
-        ></FileImageOutlined>
+      <div v-if="item.type === 'd-image'" :style="componentStyle(item)">
+        <FileImageOutlined></FileImageOutlined>
       </div>
       <!-- 动态视频 -->
       <div
         v-if="item.type === 'd-video'"
-        data-shape="video"
-        class="flex justify-center items-center"
-        data-contextmenu
+        class="flex w-full h-full justify-center items-center"
         :style="componentStyle(item)"
       >
-        <VideoCameraOutlined
-          style="pointer-events: none; color: black"
-          data-contextmenu
-          name="image-alt"
-        ></VideoCameraOutlined>
+        <VideoCameraOutlined></VideoCameraOutlined>
       </div>
     </VueDraggable>
     <!-- position -->
@@ -232,25 +178,12 @@ const activated = (item: IShapeProps) => {
   setComponentMode();
   stageConfig.value.showSize = true;
 };
-
-/**
- * 注释: 鼠标抬起触发
- *
- * */
-const mouseup = (item: any) => {
+const mouseup = () => {
   updateShape(currentShape.value);
 };
-/**
- * 注释: 失焦触发
- *
- * */
 const deactivated = () => {
   stageConfig.value.showSize = false;
 };
-/**
- * 注释:主要用于显示边框
- *
- * */
 const componentStyle = (item: IShapeProps): CSSProperties => {
   return {
     outlineColor: item.borderColor,
@@ -258,11 +191,6 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
     backgroundColor: item.bgcolor,
   };
 };
-
-/**
- * 注释: 创建组件的右键菜单
- *
- * */
 const createContextmenu = (shape: IShapeProps) => {
   currentShape.value = shape;
   setMenuData(shapeContextmenu.value);
@@ -274,6 +202,6 @@ const parentMousedown = (e: MouseEvent) => {
 };
 </script>
 
-<script lang="ts"></script>
-
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+@import './style';
+</style>

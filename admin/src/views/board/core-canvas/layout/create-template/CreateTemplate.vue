@@ -65,7 +65,7 @@
                 @click="selectResolution(item.resolutionId)"
               >
                 <div class="shape" :style="shapeStyle(item)"></div>
-                <div class="absolute b-0 l-0 px-12">
+                <div class="absolute">
                   {{ item.description }}
                 </div>
               </li>

@@ -45,7 +45,7 @@ export const listMarket = (query?: IQuery) => {
 };
 
 export const previewTpl = (data: any) => {
-  return axios.post(`${prefix}/previewTpl`, data);
+  return axios.post<IResponse<string>>(`${prefix}/previewTpl`, data);
 };
 
 export const addTpl = (data: { stage: any; templateList: string[] }) => {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-popover trigger="click" title="字段筛选" placement="bottomRight">
+    <a-popover trigger="click" title="字段筛选" placement="bottomRight" @open-change="change">
       <a-tooltip title="字段筛选">
         <a-button type="link">
           <FilterOutlined />
@@ -8,12 +8,15 @@
       </a-tooltip>
       <template #content>
         <div class="pop-content">
-          <ul class="w-full grid grid-cols-2 gap-x-8">
-            <li v-for="item in cols">
-              <div>
-                {{ item.title }}
+          <ul class="w-full grid grid-cols-3 gap-4" ref="el">
+            <li v-for="(item, key) in cols" :key="item.key" class="cursor-move">
+              <div class="flex items-center gap-2">
+                <a-badge :count="key + 1" color="#d6d6d6"></a-badge>
+                <span>
+                  {{ item.title }}
+                </span>
               </div>
-              <div>
+              <div class="ml-4">
                 <a-checkbox v-model:checked="item.show" @change="onChange"></a-checkbox>
               </div>
             </li>
@@ -36,12 +39,14 @@
 
 <script setup lang="ts">
 import useColumnsStore from '@/store/columns/index';
-import { useCloned } from '@vueuse/core';
 import { type TableColumnType } from 'ant-design-vue';
+import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable';
 
 interface ColumnProps extends TableColumnType {
   show?: boolean;
 }
+const el = ref();
+const firstLoad = ref(true);
 const emit = defineEmits(['update:columns']);
 const cols = ref<any[]>([]);
 
@@ -53,7 +58,6 @@ const props = defineProps<{
   moduleName: string;
   raw: ColumnProps[];
 }>();
-
 const onChange = () => {
   store.$state.data = store.$state.data.map(e => {
     if (e.moduleName === props.moduleName) {
@@ -74,6 +78,22 @@ const getRawColumns = () => {
     }
     return e;
   });
+};
+const change = () => {
+  if (firstLoad.value) {
+    nextTick(() => {
+      useSortable(el, cols, {
+        animation: 200,
+
+        onUpdate(e: any) {
+          console.log(cols.value);
+          moveArrayElement(cols.value, e.oldIndex, e.newIndex);
+          emit('update:columns', cols.value);
+        },
+      });
+    });
+    firstLoad.value = false;
+  }
 };
 /**
  * @description:
@@ -114,7 +134,6 @@ const init = () => {
   } else {
     cols.value = target.columns;
   }
-
   emit('update:columns', cols.value);
 };
 watch(
@@ -131,10 +150,12 @@ watch(
 
 <style lang="scss" scoped>
 .pop-content {
-  width: 240px;
+  width: fit-content;
 
   li {
+    white-space: nowrap;
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
   }

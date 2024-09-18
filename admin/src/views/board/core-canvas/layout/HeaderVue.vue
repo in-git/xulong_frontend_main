@@ -92,5 +92,6 @@ const exportJson = () => {
 .layout-header {
   line-height: 48px;
   height: 48px;
+  border-bottom: 1px solid var(--border-color);
 }
 </style>

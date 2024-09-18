@@ -35,8 +35,7 @@
     <FileSelector
       v-model:visible="fileSelectorConfig.show"
       :type="fileSelectorConfig.type"
-      :limit="1"
-      @change="setMediaSrc"
+      @select="setMediaSrc"
     />
   </div>
 </template>

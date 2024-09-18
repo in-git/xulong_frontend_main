@@ -8,7 +8,6 @@
         </div>
       </div>
       <a-card class="mb-4">
-        <!--  -->
         <div class="flex gap-6 flex-col mb-4">
           <div>
             <div class="flex justify-between items-center">
@@ -18,10 +17,7 @@
           </div>
           <div class="flex gap-12">
             <span>素材尺寸</span>
-            <LibrarySizeOptions
-              v-model:value="query.sizeId"
-              @change="listLibrary"
-            ></LibrarySizeOptions>
+            <LibrarySizeOptions v-model="query.sizeId" @change="listLibrary"></LibrarySizeOptions>
           </div>
           <div class="flex gap-12">
             <div>素材名称</div>
@@ -41,7 +37,7 @@
             :key="item.resId"
             @click="selectItem(item)"
             @dblclick="confirm"
-            class="cursor-pointer"
+            class="cursor-pointer w-full"
           >
             <File :item="item" :class="{ selected: item.resId === activeId }"></File>
           </li>
@@ -65,12 +61,10 @@
 
 <script setup lang="ts">
 import { libraryList, type Library } from '@/api/modules/data/library';
-import { librarySizeList, type LibrarySize } from '@/api/modules/data/library.size';
 import type { LIBRARY_ENUM } from '@/enum/system';
 import { useQuery, useTable } from '@/hooks/table';
 import { CloseOutlined } from '@ant-design/icons-vue';
 
-const librarySizeData = ref();
 const visible = defineModel<boolean>('visible');
 const selected = defineModel<string>('selected');
 const activeId = defineModel<string>('activeId');
@@ -84,23 +78,14 @@ const table = useTable<Library>();
 
 const listLibrary = async () => {
   table.value.loading = true;
+  console.log(query.value);
+
   const { data } = await libraryList(query.value);
   table.value.data = data.rows;
   table.value.loading = false;
   query.value.total = data.total;
 };
-const listLibrarySize = async () => {
-  const { data } = await librarySizeList({
-    pageNum: 1,
-    pageSize: 30,
-  });
-  librarySizeData.value = data.rows.map((e: LibrarySize) => {
-    return {
-      label: e.sizeDesc,
-      value: e.sizeId,
-    };
-  });
-};
+
 const search = () => {
   query.value.pageNum = 1;
   listLibrary();
@@ -111,6 +96,7 @@ const onChange = (page: number, pageSize: number) => {
   query.value.pageNum = page;
   listLibrary();
 };
+
 const selectItem = (item: Library) => {
   selected.value = item.uri;
   activeId.value = item.resId;
@@ -124,11 +110,14 @@ const props = defineProps<{
   type: LIBRARY_ENUM;
 }>();
 
-onMounted(() => {
-  query.value.type = props.type;
-  listLibrarySize();
+
+watch(props,()=>{
+query.value.type = props.type;
   listLibrary();
-});
+},{
+  deep:true,
+  immediate:true
+})
 </script>
 
 <style lang="scss" scoped>

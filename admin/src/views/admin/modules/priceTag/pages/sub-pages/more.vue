@@ -1,15 +1,15 @@
 <template>
   <div>
     <div class="text-center text-blue-400">
-      <div class="system__icon text-[12px]">
-        <span @click="displayMore = !displayMore">
+      <div class="system__icon text-[12px]" @click="displayMore = !displayMore">
+        <span>
           更多操作
           <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
         </span>
       </div>
     </div>
+    <a-divider class="mt-2 mb-6"></a-divider>
     <div v-if="displayMore">
-      <a-divider class="mt-2 mb-6"></a-divider>
       <a-form-item label="操作">
         <Operations></Operations>
       </a-form-item>

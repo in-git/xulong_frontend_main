@@ -28,7 +28,7 @@
             编辑
             <EditOutlined />
           </a-button>
-          <XConfirm danger type="link" @click="remove(record[table.rowKey])">
+          <XConfirm danger type="link" @confirm="remove(record[table.rowKey])">
             删除
             <DeleteOutlined />
           </XConfirm>

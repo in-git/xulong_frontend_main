@@ -125,7 +125,7 @@ export const createDynamicText = async (
   config.fieldType = fieldType;
   const rect = getTextDomRect(config);
   config.w = 80;
-  config.h = 60;
+  config.h = 24;
   config.lineHeight = rect.height;
   createShape(config);
 };

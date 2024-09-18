@@ -6,7 +6,7 @@
           <template v-for="item in allShapeNav" :key="item.title">
             <a-tooltip :title="item.title">
               <li
-                class="text-center cursor-pointer h-[32px] flex justify-center items-center"
+                class="component-item"
                 @click="selectNav(item)"
                 @mouseenter="item.showSubItems = true"
               >
@@ -21,7 +21,7 @@
           <li
             v-for="(item, key) in dynamicImageList"
             :key="key"
-            class="text-center cursor-pointer h-[32px] flex justify-center items-center"
+            class="component-item"
             @click="item.event"
           >
             <div class="item-desc">{{ item.text }}</div>
@@ -33,7 +33,7 @@
           <li
             v-for="(item, key) in filedList"
             :key="key"
-            class="text-center cursor-pointer h-[32px] flex justify-center items-center"
+            class="component-item"
             @click="createDText(item)"
           >
             <a-button type="ghost">
@@ -206,5 +206,13 @@ li:hover {
   line-height: 24px;
   border: 1px solid #eee;
   margin-top: 12px;
+}
+
+.component-item {
+  // text-center cursor-pointer h-[32px] flex justify-center items-center
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  display: flex;
 }
 </style>
