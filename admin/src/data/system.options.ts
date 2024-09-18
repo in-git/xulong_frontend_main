@@ -10,7 +10,16 @@ export const isOptions = [
     value: IS_ENUM.NOT,
   },
 ];
-
+export const onlineOptions = [
+  {
+    label: '在线',
+    value: '1',
+  },
+  {
+    label: '离线',
+    value: '0',
+  },
+];
 export const statusOptions = [
   {
     label: '正常',
@@ -106,5 +115,27 @@ export const colorList = [
   {
     label: '透明',
     value: 'transparent',
+  },
+];
+export const optionsList = [
+  {
+    key: 'is',
+    options: isOptions,
+  },
+  {
+    key: 'major',
+    options: majorList,
+  },
+  {
+    key: 'status',
+    options: statusOptions,
+  },
+  {
+    key: 'scoped',
+    options: scopeOptions,
+  },
+  {
+    key: 'online',
+    options: onlineOptions,
   },
 ];

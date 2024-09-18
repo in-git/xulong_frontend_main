@@ -15,6 +15,7 @@
         pageSize: query.pageSize,
         current: query.pageNum,
         total: query.total,
+        showTotal: e => `数量:${e}`,
       }"
       :scroll="{ x: '140%' }"
       :customRow="customRow"
@@ -29,6 +30,9 @@
             编辑
             <EditOutlined />
           </a-button>
+        </template>
+        <template v-if="column.key === 'tagCode'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.ONLINE" :value="record.status"></OptionLabel>
         </template>
       </template>
     </a-table>
@@ -47,6 +51,7 @@ import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interfac
 import DataHead from './data-head.vue';
 import type { ITag } from '@/api/modules/esl/priceTag';
 import router from '@/router';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

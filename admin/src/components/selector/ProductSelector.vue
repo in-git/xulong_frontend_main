@@ -65,7 +65,7 @@ import type { IQuery } from '@/api/config/types';
 
 const query = useQuery<Goods>();
 const productId = defineModel<string>('productId');
-const modelValue = defineModel<Goods>(' modelValue');
+const modelValue = defineModel<Goods>('modelValue');
 const emit = defineEmits(['select']);
 const props = defineProps<{
   query?: IQuery<Goods>;

@@ -34,7 +34,9 @@
             </a-button>
           </div>
         </template>
-        <template v-else-if="column.key === 'status'"></template>
+        <template v-else-if="column.key === 'status'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.ONLINE" :value="record.status"></OptionLabel>
+        </template>
       </template>
     </a-table>
     <Upgrade :id="form.stationId" v-model:visible="open"></Upgrade>
@@ -52,6 +54,7 @@ import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
 import Upgrade from './sub-page/Upgrade.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 const update = (record: any) => {
   form.value = record;
   open.value = true;
@@ -64,6 +67,7 @@ const customRow = (record: any) => {
       let rowKey = table.value.rowKey;
       const id = (record as any)[rowKey];
       form.value = record;
+
       if (!table.value.keys.includes(id)) {
         table.value.keys.push(id);
       } else {

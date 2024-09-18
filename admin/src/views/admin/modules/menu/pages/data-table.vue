@@ -39,11 +39,11 @@
             </a-button>
           </a-popconfirm>
         </template>
+        <template v-else-if="column.key === 'isFrame'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.IS" :value="record.isFrame"></OptionLabel>
+        </template>
         <template v-else-if="column.key === 'menuType'">
           {{ getLabel(menuTypeOptions, record.menuType) }}
-        </template>
-        <template v-else-if="column.key === 'isFrame'">
-          {{ getLabel(isOptions, record.isFrame) }}
         </template>
       </template>
     </a-table>
@@ -63,6 +63,7 @@ import DataHead from './data-head.vue';
 import { getLabel } from '@/utils/common/utils';
 import { menuTypeOptions } from '../data/options';
 import { isOptions } from '@/data/system.options';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

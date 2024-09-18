@@ -2,14 +2,14 @@
   <div>
     <a-card title="尺寸管理">
       <a-form :label-col="{ span: 2 }" label-align="left">
-        <a-form-item label="搜索">
+        <!-- <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
               <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>
-        </a-form-item>
+        </a-form-item> -->
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">

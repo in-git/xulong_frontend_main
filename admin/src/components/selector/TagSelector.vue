@@ -62,7 +62,7 @@ const table = useTable<ITag>();
 const props = defineProps<Partial<ITag>>();
 
 const tagCode = defineModel<string>('tagCode');
-const modelValue = defineModel<ITag>(' modelValue');
+const modelValue = defineModel<ITag>('modelValue');
 const emit = defineEmits(['select']);
 
 const getTags = async () => {

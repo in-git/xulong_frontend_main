@@ -5,33 +5,15 @@
 </template>
 
 <script setup lang="ts">
-import { isOptions, majorList, scopeOptions, statusOptions } from '@/data/system.options';
+import { optionsList } from '@/data/system.options';
+import type { SYSTEM_OPTION_TYPE } from '@/enum/system';
 import type { LabeledValue } from 'ant-design-vue/es/select';
 const currentOptions = ref<LabeledValue[]>([]);
-const modelValue = defineModel<string>(' modelValue');
+const modelValue = defineModel<string>('modelValue');
 
 const props = defineProps<{
-  option: 'is' | 'major' | 'status' | 'scoped';
+  option: SYSTEM_OPTION_TYPE;
 }>();
-
-const optionsList = [
-  {
-    key: 'is',
-    options: isOptions,
-  },
-  {
-    key: 'major',
-    options: majorList,
-  },
-  {
-    key: 'status',
-    options: statusOptions,
-  },
-  {
-    key: 'scoped',
-    options: scopeOptions,
-  },
-];
 
 optionsList.forEach(e => {
   if (e.key === props.option) {

@@ -23,7 +23,7 @@
               <MaterialCategory v-model:value="form.word" />
             </a-form-item>
             <a-form-item label="上传文件" :wrapper-col="{ span: 16 }">
-              <div class="flex ga-4">
+              <div class="flex gap-4 items-center h-full">
                 <a-upload-dragger
                   class="flex-1"
                   name="file"
@@ -47,6 +47,7 @@
                 </a-upload-dragger>
                 <File :item="form" v-if="form.uri" />
                 <div v-if="form.type === '1' && form.cover">
+                  <div class="mb-4">视频封面</div>
                   <XImage :src="form.cover" :width="100"></XImage>
                 </div>
               </div>

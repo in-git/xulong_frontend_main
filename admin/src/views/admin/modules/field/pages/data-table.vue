@@ -40,7 +40,7 @@
           </a-popconfirm>
         </template>
         <template v-else-if="column.key === 'status'">
-          <StatusLabel :status="record.status"></StatusLabel>
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.STATUS" :value="record.status"></OptionLabel>
         </template>
       </template>
     </a-table>
@@ -57,6 +57,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

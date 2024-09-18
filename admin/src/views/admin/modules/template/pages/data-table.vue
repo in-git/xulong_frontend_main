@@ -41,6 +41,9 @@
             <EyeOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'major'">
+          <OptionLabel :option="SYSTEM_OPTION_TYPE.MAJOR" :value="record.major"></OptionLabel>
+        </template>
       </template>
     </a-table>
 
@@ -68,6 +71,7 @@ import DataHead from './data-head.vue';
 import { EyeOutlined } from '@ant-design/icons-vue';
 import type { ITemplate } from '@/api/modules/esl/template';
 import router from '@/router';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const imageVisible = ref(false);
 

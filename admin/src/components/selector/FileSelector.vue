@@ -11,7 +11,7 @@
         <div class="flex gap-6 flex-col mb-4">
           <div>
             <div class="flex justify-between items-center">
-              <a-button @click="listLibrary">刷新</a-button>
+              <a-button @click="listLibrary" :loading="table.loading">刷新</a-button>
               <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
             </div>
           </div>
@@ -78,8 +78,6 @@ const table = useTable<Library>();
 
 const listLibrary = async () => {
   table.value.loading = true;
-  console.log(query.value);
-
   const { data } = await libraryList(query.value);
   table.value.data = data.rows;
   table.value.loading = false;
@@ -110,14 +108,17 @@ const props = defineProps<{
   type: LIBRARY_ENUM;
 }>();
 
-
-watch(props,()=>{
-query.value.type = props.type;
-  listLibrary();
-},{
-  deep:true,
-  immediate:true
-})
+watch(
+  props,
+  () => {
+    query.value.type = props.type;
+    listLibrary();
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped>

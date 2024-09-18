@@ -63,3 +63,11 @@ export enum DEVICE_TYPE_ENUM {
   GROUP = '1',
   CUSTOM = '0',
 }
+/* is' | 'major' | 'status' | 'scoped' */
+export enum SYSTEM_OPTION_TYPE {
+  IS = 'is',
+  MAJOR = 'major',
+  STATUS = 'status',
+  SCOPED = 'scoped',
+  ONLINE = 'online',
+}

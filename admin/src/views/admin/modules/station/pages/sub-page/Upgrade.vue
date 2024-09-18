@@ -46,9 +46,6 @@ const updateOptions = [
     value: 2,
   },
 ];
-onMounted(() => {
-  form.value.id = props.id;
-});
 const submit = async () => {
   const hasPassed = await formRef.value?.validate();
 
@@ -58,6 +55,16 @@ const submit = async () => {
     visible.value = false;
   }
 };
+watch(
+  props,
+  () => {
+    form.value.id = props.id;
+  },
+  {
+    deep: true,
+    immediate: true,
+  },
+);
 </script>
 
 <style lang="scss" scoped></style>

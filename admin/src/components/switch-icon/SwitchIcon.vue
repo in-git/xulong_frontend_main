@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-const modelValue = defineModel<boolean>(' modelValue');
+const modelValue = defineModel<boolean>('modelValue');
 const toggle = () => {
   modelValue.value = !modelValue.value;
 };

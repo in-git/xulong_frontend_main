@@ -7,7 +7,7 @@
         </a-button>
       </a-tooltip>
       <template #content>
-        <div class="pop-content">
+        <div class="pop-content w-full">
           <ul class="w-full grid grid-cols-3 gap-4" ref="el">
             <li v-for="(item, key) in cols" :key="item.key" class="cursor-move">
               <div class="flex items-center gap-2">
@@ -21,7 +21,7 @@
               </div>
             </li>
           </ul>
-          <div class="divider text-right">
+          <div class="divider text-right w-full">
             <a-tooltip title="更新本地数据">
               <a-button type="link" @click="reset">
                 还原
@@ -150,14 +150,17 @@ watch(
 
 <style lang="scss" scoped>
 .pop-content {
-  width: fit-content;
-
   li {
     white-space: nowrap;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
+    user-select: none;
+    padding: 0.5rem;
+    &:hover {
+      background-color: var(--background-color);
+    }
   }
 }
 
