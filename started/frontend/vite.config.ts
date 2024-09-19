@@ -1,25 +1,29 @@
-import { fileURLToPath, URL } from 'url';
-import autoprefixer from 'autoprefixer';
 import vue from '@vitejs/plugin-vue';
-import { visualizer } from 'rollup-plugin-visualizer';
+import autoprefixer from 'autoprefixer';
+import { codeInspectorPlugin } from 'code-inspector-plugin';
+import tailwindcss from 'tailwindcss';
 import AutoImport from 'unplugin-auto-import/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import Components from 'unplugin-vue-components/vite';
+import { fileURLToPath, URL } from 'url';
 import { defineConfig } from 'vite';
 import OptimizationPersist from 'vite-plugin-optimize-persist';
 import PkgConfig from 'vite-plugin-package-config';
-import tailwindcss from 'tailwindcss';
 
-// https://vitejs.dev/config/
+/* 配置信息 */
 export default defineConfig(() => {
-  const lifecycle = process.env.npm_lifecycle_event;
   return {
+    base: '/',
     plugins: [
+      PkgConfig(),
+      OptimizationPersist(),
       vue(),
+      codeInspectorPlugin({
+        bundler: 'vite',
+      }),
       AutoImport({
         dts: 'src/auto-imports.d.ts',
         imports: ['vue', 'vue-router'],
-
         eslintrc: {
           enabled: true,
           filepath: './.eslintrc-auto-import.json',
@@ -38,11 +42,6 @@ export default defineConfig(() => {
           }),
         ],
       }),
-      PkgConfig(),
-      OptimizationPersist(),
-      lifecycle === 'report'
-        ? visualizer({ open: true, brotliSize: true, filename: 'report.html' })
-        : null,
     ],
     resolve: {
       alias: {
@@ -52,12 +51,8 @@ export default defineConfig(() => {
     css: {
       preprocessorOptions: {
         less: {
-          // DO NOT REMOVE THIS LINE
           javascriptEnabled: true,
-          modifyVars: {
-            // hack: `true; @import 'ant-design-vue/dist/antd.variable.less'`,
-            // '@primary-color': '#eb2f96', // 全局主色
-          },
+          modifyVars: {},
         },
       },
       loaderOptions: {
@@ -73,14 +68,10 @@ export default defineConfig(() => {
       include: ['@ant-design/icons-vue', 'ant-design-vue', 'vue-use'],
     },
     server: {
-      port: 6789,
-      proxy: {
-        '/api': {
-          target: 'http://localhost:5173',
-          changeOrigin: true,
-          rewrite: path => path.replace(/^\/api/, ''),
-        },
-      },
+      /* 是否自动打开，在linux上运行请关闭，否则会报错 */
+      open: true,
+      port: 4567,
     },
+    build: {},
   };
 });

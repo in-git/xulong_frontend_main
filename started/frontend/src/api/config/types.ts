@@ -1,24 +1,26 @@
 /* 请求钩子函数方法 */
-export type ApiMethod = 'afterEdit' | 'beforeCreate' | 'beforeEdit' | 'init';
 
-export interface ApiHooks {
-  [key: string]: () => any;
-}
+import type { ItemType } from 'ant-design-vue';
 
 export type IOption = {
   label: string;
   value: string | number;
 };
 
+export type CreateTime = {
+  beginTime: string;
+  endTime: string;
+};
+
 /* 查询条件 */
-export type IQuery<T = Record<string, any> | undefined> = {
-  pageNum?: number;
-  pageSize?: number;
+export type IQuery<T = Record<string, any>> = {
+  pageNum: number;
+  pageSize: number;
   /* 创建时间 */
-  createTime?: string;
+  createTime?: string | CreateTime;
   isAsc?: 'asc' | 'desc';
   /* 筛选状态 */
-  status?: '0' | '1' | string;
+  status?: string | number;
   params?: {
     beginTime?: string;
     endTime?: string;
@@ -26,8 +28,9 @@ export type IQuery<T = Record<string, any> | undefined> = {
   orderByColumn?: string;
   total?: number;
 } & T;
+
 /* 带分页数据列表的返回 */
-export interface ITableResponse<T> {
+export interface TableResponse<T> {
   total: number;
   rows: T[];
   code: number;
@@ -35,27 +38,22 @@ export interface ITableResponse<T> {
 }
 
 /* 不分页的数据列表返回 */
-export interface IDataResponse<T> {
-  data: T[];
-  msg: string;
-  code: 200 | 500;
-}
-
-/* 统一反馈 */
-export interface Feedback<T = undefined> {
+export interface Response<T = undefined> {
   msg: string;
   code: number;
-  data?: T;
+  data: T;
 }
 
-export type FormEvent = {
-  values: Record<string, any>;
-  errors: Record<string, any> | undefined;
-};
-
-export type ConfigFilter = {
-  /* 是否允许用时间进行搜索 */
-  allowTimeQuery?: boolean;
-  /* 是否开启状态筛选 */
-  status?: boolean;
-};
+export interface TableConfig<T = {}, Q = IQuery> {
+  rowKey: string;
+  data: T[];
+  loading: boolean;
+  /* 模块名，用于存储表头，必须唯一 */
+  moduleName: string;
+  /* 浏览模式 */
+  viewMode?: 'card' | 'table';
+  keys: (string | number)[];
+  query: IQuery<Partial<Q>>;
+  contextmenu: ItemType[];
+  reset: () => any;
+}

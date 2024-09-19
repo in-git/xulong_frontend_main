@@ -1,22 +1,19 @@
+import 'animate.css';
 import Antd from 'ant-design-vue';
-import 'ant-design-vue/dist/reset.css';
-import 'in-less';
+import { MotionPlugin } from '@vueuse/motion';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
 import App from './App.vue';
-import './api/config/interceptor';
-import directive from './directive';
-import './mock/mock';
-import router from './router';
 import './style/index.scss';
-import './style/tailwind.scss';
-
+import router from './router';
+import 'unocss';
 const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
-app.use(router);
+
+app.use(MotionPlugin);
 app.use(Antd);
+app.use(router);
 app.use(pinia);
-app.use(directive);
 app.mount('#app');

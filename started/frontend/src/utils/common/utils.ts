@@ -1,38 +1,15 @@
+import { message } from 'ant-design-vue';
+
 export const copyText = (text: string) => {
-  // 添加一个input元素放置需要的文本内容
   const copyContent = document.createElement('input');
   copyContent.value = text;
   document.body.appendChild(copyContent);
-  // 选中并复制文本到剪切板
   copyContent.select();
   document.execCommand('copy');
-  // 移除input元素
   document.body.removeChild(copyContent);
+  message.success('成功复制');
 };
 
-/**
- * @description 复制
- * @param {*} id DOM ID
- */
-export const copyDomText = (node: HTMLElement) => {
-  const createRange = document.createRange();
-  createRange.selectNodeContents(node);
-  const selection = document.getSelection() as Selection;
-  selection.removeAllRanges();
-  selection.addRange(createRange);
-  document.execCommand('Copy');
-  selection.removeAllRanges();
-};
-
-export const createStyle = (code: string) => {
-  const style = document.createElement('style');
-  // for Chrome Firefox Opera Safari
-  style.appendChild(document.createTextNode(code));
-  // for IE
-  // style.styleSheet.cssText = code;
-  const head = document.getElementsByTagName('head')[0];
-  head.appendChild(style);
-};
 export const openLink = (href: string) => {
   const link = document.createElement('a') as HTMLAnchorElement;
   link.href = href;
@@ -42,15 +19,7 @@ export const openLink = (href: string) => {
   setTimeout(() => link.parentNode?.removeChild(link));
 };
 
-export const importImage = (src: string) => {
-  return new URL(src, import.meta.url).href;
-};
-
-export const importAssets = (src: string) => {
-  return importImage(`../assets/${src}`);
-};
-
-export function range(loc: number, min: number, max: number) {
+export const range = (loc: number, min: number, max: number) => {
   if (loc > max) {
     return max;
   }
@@ -58,26 +27,11 @@ export function range(loc: number, min: number, max: number) {
     return min;
   }
   return loc;
-}
+};
 
 /**
- * 描述:过滤布尔值
- *  */
-export const boolValue = (bool = true, truth = '', falsely = '') => {
-  return bool ? truth : falsely;
-};
-
-export const formatDate = (time?: Date) => {
-  const date = !time ? new Date() : new Date(time);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1; // 月份是从0开始的
-  const day = date.getDate();
-  const hour = date.getHours();
-  const min = date.getMinutes();
-  const sec = date.getSeconds();
-  const newTime = `${year}-${month}-${day} ${hour}:${min}:${sec}`;
-  return newTime;
-};
+ * @description: 检测两个矩形是否相交
+ */
 
 export function intersect(rectA: DOMRect, rectB: DOMRect) {
   return !(
@@ -87,35 +41,35 @@ export function intersect(rectA: DOMRect, rectB: DOMRect) {
     rectB.x + rectB.width < rectA.x
   );
 }
-export function getCurrentTime() {
-  const now = new Date();
-  const options: Intl.DateTimeFormatOptions = {
-    hour12: false,
-    hour: 'numeric',
-    minute: 'numeric',
-  };
-  return now.toLocaleTimeString('zh-CN', options);
-}
-export function getCurrentDateTime(): {
-  time: string;
-  date: string;
-  week: string;
-} {
-  const now = new Date();
-  const month = now.getMonth() + 1;
-  const date = now.getDate();
-  const day = now.getDay();
-
-  const time = getCurrentTime();
-  const weekString = `星期${'日一二三四五六'[day]}`;
-
-  return { time, date: `${month}月${date}日`, week: weekString };
-}
-
-export const getBooleanText = (bool: boolean) => {
-  return bool ? '是' : '否';
+/**
+ * @description:
+ * 在下拉列表中，根据值获取label
+ * 多处复用
+ * @param {any} items 下拉列表相关选项
+ * @param {string} value
+ */
+type Items = {
+  label?: string;
+  value: string;
+  title?: string;
+};
+export const getLabel = (items: Items[], value: string) => {
+  return items?.find(e => {
+    if (e.value === value) {
+      return e;
+    }
+  })?.label;
 };
 
-export const setProp = (variable: string, value: any) => {
-  document.documentElement.style.setProperty(variable, value);
+export const compareDateStrings = (dateString1: string, dateString2: string): number => {
+  const date1 = new Date(dateString1);
+  const date2 = new Date(dateString2);
+
+  if (date1.getTime() < date2.getTime()) {
+    return -1;
+  } else if (date1.getTime() > date2.getTime()) {
+    return 1;
+  } else {
+    return 0;
+  }
 };

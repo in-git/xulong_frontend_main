@@ -1,22 +1,14 @@
-import router from '@/router';
+import useUserStore from '@/store/user';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 
-if (import.meta.env.VITE_BASEURL) {
-  axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
-}
-
-export interface HttpResponse<T = unknown> {
-  status: number;
-  msg: string;
-  code: number;
-  data: T;
-}
-
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
-    // config.headers.Authorization = `Bearer ${your token}`;
+    if (config.headers) {
+      const userStore = useUserStore();
+      config.headers.Authorization = `Bearer ${userStore.$state.token}`;
+    }
     return config;
   },
   error => {
@@ -24,25 +16,27 @@ axios.interceptors.request.use(
   },
 );
 
-// add response interceptors
 axios.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
     if (res.code === 500) {
       message.warn(res.msg || 'System Error');
-      throw new Error(res.msg || 'System Error');
-    }
-    if (res.code === 401) {
-      router.push({
-        name: 'login',
-      });
-      message.warn(res.msg || 'Permission Denied');
+      throw new Error(res.msg || '系统内部错误');
+    } else if (res.code === 403) {
+      message.warn('没有权限');
+      throw new Error(res.msg || '没有权限');
+    } else if (res.code === 401) {
+    } else if (res.code === 404) {
+      message.warn(`当前版本不支持这个功能`);
     }
     return response;
   },
   error => {
-    if (error.toString().includes('Network Error')) {
-      message.warn('Network Error');
+    const errMsg: string = error.toString();
+    if (errMsg.includes('Network Error')) {
+      message.warn('网络错误');
+    } else if (errMsg.includes('canceled')) {
+      // 用户取消请求
     } else {
       message.error(error.message);
     }

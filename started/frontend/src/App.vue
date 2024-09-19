@@ -1,19 +1,13 @@
 <template>
-  <ConfigProvider>
-    <Layout />
+  <ConfigProvider :locale="zh_CN">
+    <Home />
   </ConfigProvider>
 </template>
 
 <script setup lang="ts">
 import { ConfigProvider } from 'ant-design-vue';
-import Layout from './views/layout/Layout.vue';
+import zh_CN from 'ant-design-vue/es/locale/zh_CN';
+import Home from './views/layout/home/Home.vue';
 </script>
 
-<style lang="scss" scoped>
-.windows {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-}
-</style>
+<style lang="scss" scoped></style>

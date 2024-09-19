@@ -1,16 +1,17 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
-import Home from '../views/Home.vue';
-// only githubpages preview site used, if use template please remove this check
-// and use `createWebHistory` is recommend
-
+/* 页面中没有挂载路由 */
 export default createRouter({
   history: createWebHashHistory(),
   routes: [
     {
+      redirect: '/main',
       path: '/',
-      name: 'index',
-      meta: { title: 'Home' },
-      component: Home,
+    },
+    {
+      path: '/main',
+      name: 'main',
+      meta: { title: '' },
+      component: () => import('@/views/modules/main/Main.vue'),
       children: [],
     },
   ],
