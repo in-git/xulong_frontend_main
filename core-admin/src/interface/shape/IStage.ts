@@ -93,4 +93,6 @@ export interface IStage {
   flipX: boolean;
   /* 垂直翻转 */
   swap: boolean;
+  /* 是否为视频占位 */
+  placeholders: "1" | "0";
 }

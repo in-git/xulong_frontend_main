@@ -43,16 +43,20 @@
             </div>
           </a-card>
 
-          <a-card v-auth :body-style="{ padding: '12px' }">
-            <a-divider></a-divider>
+          <a-card v-auth :body-style="{ padding: '12px' }" class="mt-4">
             <div class="flex justify-between align-center">
               <div>LCD模板</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
-            <!-- <div class="flex justify-between align-center">
-              <div>是否翻转</div>
-              <a-checkbox v-model="stageConfig.orientation"></a-checkbox>
-            </div> -->
+            <a-divider></a-divider>
+            <div class="flex justify-between align-center">
+              <div>是否占位</div>
+              <a-switch
+                v-model="stageConfig.placeholders"
+                :checked-value="'0'"
+                :unchecked-value="'1'"
+              ></a-switch>
+            </div>
           </a-card>
         </div>
         <div class="device-size flex-1">
