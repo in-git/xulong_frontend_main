@@ -1,19 +1,12 @@
 {
-  "include": [
-    "./src/**/*.ts",
-    "./express.d.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ],
+  "include": ["./src/**/*.ts", "./express.d.ts"],
+  "exclude": ["node_modules"],
   "compilerOptions": {
     "baseUrl": "./src",
     "paths": {
       "@/*": ["./*"]
     },
-    "types": [
-      "node",
-    ],
+    "types": ["node"],
     "target": "ESNext",
     "module": "commonjs",
     "allowArbitraryExtensions": true,
@@ -24,6 +17,6 @@
     "skipLibCheck": true,
     "allowJs": true,
     "outDir": "./dist",
-    "rootDir": "./src"
+    "rootDir": "./"
   }
 }

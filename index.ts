@@ -4,7 +4,7 @@ import { Server } from "socket.io"
 
 import { auth } from "./src/auth/verify"
 import { connectWs } from "./src/config/ws"
-import router from "./src/modules/router/router"
+import router from "./src/start"
 
 const app = express()
 const expressServer = app.listen(3000)

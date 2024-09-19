@@ -3,9 +3,8 @@ import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 import { logoff } from '../modules/user/utils';
-
-axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
-
+import { host } from '../../../program.config.json';
+axios.defaults.baseURL = host;
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
     const token = localStorage.getItem(LOCALSTORAGE_ENUM.TOKEN);
