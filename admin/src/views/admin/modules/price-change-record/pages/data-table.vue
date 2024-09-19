@@ -29,6 +29,10 @@
             <EditOutlined />
           </a-button>
         </template>
+        <template v-else-if="column.key === 'change'">
+          <!-- @vue-skip -->
+          <Change :data="record"></Change>
+        </template>
       </template>
     </a-table>
   </div>
@@ -44,6 +48,7 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import Change from './change.vue';
 /* 行事件 */
 const customRow = (record: any) => {
   return {

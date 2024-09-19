@@ -8,7 +8,7 @@ export const libraryCategoryOptions = ref();
 export const shareOptions = [
   {
     label: "云端公共素材",
-    value: "3"
+    value: "4"
   },
   {
     label: "私有专属模版",

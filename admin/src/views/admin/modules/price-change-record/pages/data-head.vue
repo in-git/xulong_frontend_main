@@ -10,13 +10,9 @@
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
-        <a-form-item label="选择范围">
-          <a-radio-group></a-radio-group>
-        </a-form-item>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
-          <a-button type="primary" @click="create">新建</a-button>
           <a-button @click="list" :loading="table.loading">刷新</a-button>
         </div>
         <div class="flex gap-4">

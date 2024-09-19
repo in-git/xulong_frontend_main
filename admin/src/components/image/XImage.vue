@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import failure from "@/assets/image/failure.png"
+import failure from '@/assets/image/failure.png';
 </script>
 
 <style lang="scss" scoped></style>

@@ -71,7 +71,7 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
 /* 硬件升级 */
 export function listFw(resolutionId: string) {
   return http.request({
-    url: `/firmware/firmware/listFw?resolutionId=${resolutionId}`,
+    url: `/firmware/firmware/listFw?modelId=${resolutionId}`,
     method: "get"
   });
 }

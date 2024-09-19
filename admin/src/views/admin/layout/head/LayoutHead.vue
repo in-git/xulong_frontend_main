@@ -12,7 +12,7 @@
             <span>{{ info.userName }}</span>
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">门店编码：</span>
-            <span>{{ info.storeNo }}</span>
+            <EmptyLabel :text="info.storeNo"></EmptyLabel>
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">
               <GlobalOutlined />
@@ -21,9 +21,7 @@
             {{ info.lang }}
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">平台：</span>
-            <span>
-              {{ info.platform }}
-            </span>
+            <EmptyLabel :text="info.platform"></EmptyLabel>
           </div>
           <div class="flex items-center">
             <div class="flex gap-4 items-center">

@@ -51,22 +51,32 @@
             <template #overlay>
               <a-card>
                 <div>
-                  显示二维码
-                  <a-switch
-                    v-model:checked="record.display"
-                    checked-value="1"
-                    unchecked-value="0"
-                    @change="changeDisplay(record as Media)"
-                  ></a-switch>
+                  <div class="text-gray-400 mb-4">【显示/隐藏】 二维码</div>
+                  <div>
+                    <a-switch
+                      v-model:checked="record.display"
+                      checked-value="1"
+                      unchecked-value="0"
+                      @change="changeDisplay(record as Media)"
+                    >
+                      <template #checkedChildren>显示</template>
+                      <template #unCheckedChildren>隐藏</template>
+                    </a-switch>
+                  </div>
                 </div>
-                <div>
-                  长链接控制
-                  <a-switch
-                    v-model:checked="record.conn"
-                    checked-value="1"
-                    unchecked-value="0"
-                    @change="changeConnect(record as Media)"
-                  ></a-switch>
+                <div class="mt-4">
+                  <div class="text-gray-400 mb-4">【长/短】链接控制</div>
+                  <div>
+                    <a-switch
+                      v-model:checked="record.conn"
+                      checked-value="0"
+                      unchecked-value="1"
+                      @change="changeConnect(record as Media)"
+                    >
+                      <template #checkedChildren>长链接</template>
+                      <template #unCheckedChildren>短连接</template>
+                    </a-switch>
+                  </div>
                 </div>
               </a-card>
             </template>

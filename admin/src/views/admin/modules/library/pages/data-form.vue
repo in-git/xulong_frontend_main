@@ -13,14 +13,14 @@
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-form-item :wrapper-col="{ span: 24 }" label="素材尺寸" help="必须先选尺寸">
-            <LibrarySizeOptions v-model:value="form.sizeId" />
+            <LibrarySizeOptions v-model="form.sizeId" />
           </a-form-item>
           <template v-if="form.sizeId">
             <a-form-item label="文件类型">
-              <MaterialFileType v-model:value="form.type" />
+              <MaterialFileType v-model="form.type" />
             </a-form-item>
             <a-form-item label="素材分类">
-              <MaterialCategory v-model:value="form.word" />
+              <MaterialCategory v-model="form.word" />
             </a-form-item>
             <a-form-item label="上传文件" :wrapper-col="{ span: 16 }">
               <div class="flex gap-4 items-center h-full">

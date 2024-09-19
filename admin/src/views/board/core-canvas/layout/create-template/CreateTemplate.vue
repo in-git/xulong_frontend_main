@@ -44,8 +44,7 @@
             </div>
           </a-card>
 
-          <a-card v-admin :body-style="{ padding: '12px' }">
-            <a-divider></a-divider>
+          <a-card v-admin :body-style="{ padding: '12px' }" class="mt-4">
             <div class="flex justify-between items-center">
               <div>LCD模板</div>
               <a-checkbox v-model:checked="stageConfig.lcd"></a-checkbox>

@@ -1,4 +1,4 @@
-import { libraryList } from '@/api/modules/data/library';
+import { libraryList, libraryThrough } from '@/api/modules/data/library';
 import { allowEditMenu, query, table } from '../data/data';
 import { form, resetForm } from './form';
 
@@ -32,4 +32,8 @@ export const detail = () => {
 export const search = () => {
   query.value.pageNum = 1;
   list();
+};
+export const pass = async (id?: string | number) => {
+  const ids = id ? [id] : table.value.keys;
+  const { data } = await libraryThrough(ids);
 };

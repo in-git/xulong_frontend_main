@@ -69,8 +69,8 @@
         </div>
         <a-switch
           v-model="record.conn"
-          checked-value="1"
-          unchecked-value="0"
+          checked-value="0"
+          unchecked-value="1"
           @change="changeConnect(record)"
         >
           <template #checked> 长链接 </template>

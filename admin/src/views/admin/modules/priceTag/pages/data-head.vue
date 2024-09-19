@@ -22,7 +22,12 @@
           <Scope @change="search" v-model="query.scope" />
         </a-form-item>
         <a-form-item label="门店">
-          <StoreOptions v-model="query.filterId" @change="search" />
+          <StoreOptions
+            component="select"
+            class="w-[300px]"
+            v-model="query.filterId"
+            @change="search"
+          />
         </a-form-item>
         <a-form-item label="选择尺寸">
           <EslResolutions @change="search" v-model="query.resolutionId" />

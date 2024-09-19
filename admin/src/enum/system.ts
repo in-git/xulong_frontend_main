@@ -24,6 +24,7 @@ export enum QUERY_SCOPE {
   SELF = '0',
   CHILD = '1',
   ALL_CHILD = '2',
+  COMMON = '4',
 }
 // eslint-disable-next-line import/prefer-default-export, no-shadow
 export enum DICT_ENUM {

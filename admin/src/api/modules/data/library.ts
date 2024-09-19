@@ -60,7 +60,7 @@ export const deleteLibrary = (ids: (number | string)[]) => {
 };
 
 // 图书馆通过
-export const libraryThrough = (ids: number[]) => {
+export const libraryThrough = (ids: (number | string)[]) => {
   return axios.get(`${prefix}/through/${ids.join(',')}`);
 };
 

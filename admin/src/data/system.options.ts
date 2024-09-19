@@ -48,6 +48,10 @@ export const scopeOptions = [
     label: '所有下级',
     value: QUERY_SCOPE.ALL_CHILD,
   },
+  {
+    label: '公共',
+    value: QUERY_SCOPE.COMMON,
+  },
 ];
 export const deviceColorList = [
   {
