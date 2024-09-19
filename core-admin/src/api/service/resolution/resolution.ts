@@ -3,6 +3,12 @@ import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 import { fileTemplate } from "../utils";
 import { IResolution } from "./types";
 
+export function queryResolution(): Promise<ITableResponse<IResolution>> {
+  return http.request({
+    url: "/resolution/resolution/query",
+    method: "get"
+  });
+}
 export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: "/resolution/resolution/list",
@@ -10,6 +16,7 @@ export function listResolution(query?: IQueryParams): Promise<ITableResponse<IRe
     params: query
   });
 }
+
 // 删除resolution
 export function delResolution(resolutionId: Array<string>) {
   return http.request({

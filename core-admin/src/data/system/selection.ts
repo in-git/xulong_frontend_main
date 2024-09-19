@@ -58,7 +58,7 @@ export const deviceColorList = [
     colorList: ["white", "black", "yellow", "transparent"]
   },
   {
-    label: tc.value["黑白红黄"],
+    label: "黑白红黄",
     value: "3",
     colorList: ["white", "black", "red", "yellow", "transparent"]
   }

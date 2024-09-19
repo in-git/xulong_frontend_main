@@ -37,6 +37,7 @@ const setCurrentComponent = (item: ThemeCanvas) => {
 li {
   border-radius: var(--radius);
   border: 1px solid transparent;
+  border-bottom: 1px solid var(--border-color);
 
   &:hover {
     background-color: var(--hover-background);

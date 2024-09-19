@@ -37,8 +37,8 @@ export const distributionSteps = ref<StepProps[]>([
 ]);
 export enum DISTRIBUTE_STEP {
   PRODUCT = 0,
-  TAG = 1,
-  TEMPLATE = 2,
+  TAG = 2,
+  TEMPLATE = 1,
 }
 interface DistributionStep {
   index: DISTRIBUTE_STEP;

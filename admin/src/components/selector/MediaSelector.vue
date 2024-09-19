@@ -41,9 +41,14 @@
           @click="selectItem(item)"
           :class="{ active: item.mediaId === mediaId }"
         >
-          <a-list-item-meta :title="item.mediaId">
+          <a-list-item-meta>
+            <template #title>
+              <span>{{ item.mediaId }}</span>
+            </template>
             <template #description>
-              {{ item.resolutionWidth }}x {{ item.resolutionHeight }}
+              <a-tag :bordered="false" v-for="(m, n) in item.label?.split(',')" :key="n">
+                {{ m }}
+              </a-tag>
             </template>
           </a-list-item-meta>
         </a-list-item>
@@ -58,7 +63,7 @@ import { useQuery, useTable } from '@/hooks/table';
 
 const query = useQuery<Media>();
 const table = useTable<Media>();
-
+query.value.label;
 const props = defineProps<Partial<Media>>();
 
 const mediaId = defineModel<string>('mediaId');

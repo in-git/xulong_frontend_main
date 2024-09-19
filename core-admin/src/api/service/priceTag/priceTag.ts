@@ -142,7 +142,7 @@ export function listResolution(query?: IQueryParams): Promise<ITableResponse<IRe
   });
 }
 
-export function queryResolution(): Promise<ITableResponse<IResolution>> {
+export function queryResolution(): Promise<IResponse<IResolution[]>> {
   return http.request({
     url: "/resolution/resolution/query",
     method: "get"

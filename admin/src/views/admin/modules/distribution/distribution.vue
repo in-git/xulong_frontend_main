@@ -76,7 +76,7 @@ const selectTemplate = (data: ITemplate) => {
 const selectProduct = (data: Goods) => {
   setDistributionStep({
     index: DISTRIBUTE_STEP.PRODUCT,
-    value: data.goodsId!,
+    value: data.goodsId,
     key: 'productId',
   });
   currentScreen.value.value = distributionConfig.value.productId;
