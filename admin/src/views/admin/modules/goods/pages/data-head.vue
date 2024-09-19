@@ -5,13 +5,18 @@
         <a-form-item label="搜索">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
+              <a-input
+                placeholder="请输入"
+                v-model:value="query.goodsName"
+                allow-clear
+                @keydown.enter="search"
+              ></a-input>
             </div>
             <a-button @click="search">搜索</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
-          <Scope v-model="query.scope" @change="search"></Scope>
+          <Scope v-model:model-value="query.scope" @change="search"></Scope>
         </a-form-item>
 
         <a-form-item label="商品分类">

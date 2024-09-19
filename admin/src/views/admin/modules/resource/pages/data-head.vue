@@ -18,6 +18,12 @@
         <a-form-item label="选择范围">
           <Scope v-model:model-value="query.scope" @change="search"></Scope>
         </a-form-item>
+        <a-form-item label="操作">
+          <a-button-group>
+            <a-button type="ghost" class="bg-yellow-500 text-white">同步门店素材</a-button>
+            <a-button @click="match">自动匹配</a-button>
+          </a-button-group>
+        </a-form-item>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
@@ -47,9 +53,18 @@
 </template>
 
 <script setup lang="ts">
+import { notify } from '@/utils/common/common';
 import { columns, columnsRef } from '../data/columns';
 import { create, list, remove, search } from '../data/curd';
 import { table, query } from '../data/data';
+import { goodsAutoMatch } from '@/api/modules/data/goods';
+
+const match = async () => {
+  const { data } = await goodsAutoMatch();
+  notify(data);
+};
+
+const asyncStore = () => {};
 </script>
 
 <style lang="scss" scoped></style>

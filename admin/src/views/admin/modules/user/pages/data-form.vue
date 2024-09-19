@@ -24,7 +24,7 @@
             <a-input :maxlength="11" class="w-[100%]" v-model:value="userInfo.user.telephone" />
           </a-form-item>
 
-          <a-form-item name="password" label="密码">
+          <a-form-item name="password" label="密码" v-if="!userInfo.user.userId">
             <a-input-password v-model:value="userInfo.user.password" />
           </a-form-item>
 

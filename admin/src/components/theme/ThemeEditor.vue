@@ -85,8 +85,6 @@ const startDrag = (de: MouseEvent) => {
 };
 
 const selectItem = (item: ThemeCanvas) => {
-  console.log(item);
-
   emit('select', item);
 };
 const selectStage = () => {

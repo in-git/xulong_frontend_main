@@ -36,19 +36,26 @@
               <a-tab-pane key="1" tab="其他字段">
                 <a-card>
                   <a-form-item v-for="item in fields" :label="item.label">
-                    <a-input v-model:value="(form as any)[item.key]"></a-input>
+                    <a-input v-model:value="(form as any)[item.key]" allow-clear></a-input>
                   </a-form-item>
                 </a-card>
               </a-tab-pane>
               <a-tab-pane key="2" tab="附加字段">
-                <a-form-item v-for="(item, key) in form.expands" :key="key" :label="item.fieldName">
-                  <a-input
-                    v-model:value="item.value"
-                    allow-clear
-                    :max-length="250"
-                    show-word-limit
-                  />
-                </a-form-item>
+                <template v-if="form.expands?.length > 0">
+                  <a-form-item
+                    v-for="(item, key) in form.expands"
+                    :key="key"
+                    :label="item.fieldName"
+                  >
+                    <a-input
+                      v-model:value="item.value"
+                      allow-clear
+                      :max-length="250"
+                      show-word-limit
+                    />
+                  </a-form-item>
+                </template>
+                <a-empty v-else />
               </a-tab-pane>
             </a-tabs>
           </a-col>

@@ -16,7 +16,6 @@ import { lcdDistribution } from './data/data';
 
 const route = useRoute();
 const selectDevice = (item: Media) => {
-  console.log(item);
   lcdDistribution.value.mediaId = item.mediaId;
 };
 onMounted(() => {
