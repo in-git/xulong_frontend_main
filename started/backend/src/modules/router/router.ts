@@ -1,18 +1,15 @@
-import { redis } from "@/config/redis";
-import { successHandler } from "@/config/response";
-import { Router } from "express";
+import { successHandler } from "@/config/response"
+import { Router } from "express"
 
-const router = Router();
-const CANVAS_DATA = "CANVAS_DATA";
+const router = Router()
 
 router.get("/getData", async (req, res) => {
-  const data = await redis.get(CANVAS_DATA);
-  successHandler(res, data);
-});
+  const data = {}
+  successHandler(res, data)
+})
 router.post("/setData", async (req, res) => {
-  const { data } = req.body;
-  await redis.set(CANVAS_DATA, data);
-  successHandler(res, data);
-});
+  const { data } = req.body
+  successHandler(res, data)
+})
 
-export default router;
+export default router

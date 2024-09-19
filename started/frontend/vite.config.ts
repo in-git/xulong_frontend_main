@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'url';
-
+import autoprefixer from 'autoprefixer';
 import vue from '@vitejs/plugin-vue';
 import { visualizer } from 'rollup-plugin-visualizer';
 import AutoImport from 'unplugin-auto-import/vite';
@@ -8,11 +8,11 @@ import Components from 'unplugin-vue-components/vite';
 import { defineConfig } from 'vite';
 import OptimizationPersist from 'vite-plugin-optimize-persist';
 import PkgConfig from 'vite-plugin-package-config';
+import tailwindcss from 'tailwindcss';
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
   const lifecycle = process.env.npm_lifecycle_event;
-
   return {
     plugins: [
       vue(),
@@ -65,11 +65,15 @@ export default defineConfig(() => {
           javascriptEnabled: true,
         },
       },
+      postcss: {
+        plugins: [tailwindcss, autoprefixer],
+      } as any,
     },
     optimizeDeps: {
       include: ['@ant-design/icons-vue', 'ant-design-vue', 'vue-use'],
     },
     server: {
+      port: 6789,
       proxy: {
         '/api': {
           target: 'http://localhost:5173',

@@ -34,5 +34,6 @@ declare module 'vue' {
     Icon: typeof import('./components/icon/Icon.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    UserOutlined: typeof import('@ant-design/icons-vue')['UserOutlined']
   }
 }

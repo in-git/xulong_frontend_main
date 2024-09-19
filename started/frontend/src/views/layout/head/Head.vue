@@ -1,8 +1,6 @@
 <template>
-  <a-flex :gap="4">
-    <Icon @click="openSetting">
-      <SettingOutlined />
-    </Icon>
+  <a-flex :gap="4" justify="space-between" :align="'center'" class="px-12">
+    <div class="text-[1.5rem] font-bold">项目</div>
     <Icon class="cursor-pointer">
       <UserOutlined />
     </Icon>
@@ -11,16 +9,7 @@
 
 <script setup lang="ts">
 import Icon from '@/components/icon/Icon.vue';
-import { openWindow } from '@/global/config/window';
-import PageSetting from '@/views/page/setting/PageSetting.vue';
-import { SettingOutlined, UserOutlined } from '@ant-design/icons-vue';
-
-const openSetting = () => {
-  openWindow({
-    title: '系统设置',
-    component: markRaw(PageSetting),
-  });
-};
+import { UserOutlined } from '@ant-design/icons-vue';
 </script>
 
 <style lang="scss" scoped></style>

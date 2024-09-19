@@ -10,6 +10,7 @@ import directive from './directive';
 import './mock/mock';
 import router from './router';
 import './style/index.scss';
+import './style/tailwind.scss';
 
 const app = createApp(App);
 const pinia = createPinia();
