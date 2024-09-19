@@ -37,24 +37,45 @@
     >
       <template #renderItem="{ item }">
         <div
-          class="flex justify-between cursor-pointer py-2"
+          class="flex justify-between cursor-pointer p-4 item"
           :class="{ active: item.mediaId === mediaId }"
+          @click="selectItem(item)"
         >
           <div>
             {{ item.mediaId }}
           </div>
-          <div>
+          <div class="actions">
             <a-popover trigger="click" placement="right">
               <InfoCircleOutlined />
               <template #content>
-                <template v-if="label">
-                  <template v-for="(m, n) in item.label?.split(',')" :key="n">
-                    <a-tag :bordered="false" v-if="m">
-                      {{ m }}
-                    </a-tag>
-                  </template>
-                </template>
-                <a-empty description="没有指定分组" v-else />
+                <div class="w-[300px]">
+                  <a-descriptions title="详细信息" :column="1">
+                    <a-descriptions-item label="标签码">
+                      <h1 class="text-[1.2rem] font-bold">
+                        {{ item.mediaId }}
+                      </h1>
+                    </a-descriptions-item>
+                    <a-descriptions-item label="商品">
+                      {{ item.goodsName?.split(',').join('') }}
+                    </a-descriptions-item>
+                    <a-descriptions-item label="条形码">
+                      <EmptyLabel :text="item.barCode"></EmptyLabel>
+                    </a-descriptions-item>
+                    <a-descriptions-item label="门店名称">
+                      <EmptyLabel :text="item.storeName"></EmptyLabel>
+                    </a-descriptions-item>
+                    <a-descriptions-item label="分组数据">
+                      <template v-if="label">
+                        <template v-for="(m, n) in item.label?.split(',')" :key="n">
+                          <a-tag :bordered="false" v-if="m">
+                            {{ m }}
+                          </a-tag>
+                        </template>
+                      </template>
+                      <EmptyLabel v-else />
+                    </a-descriptions-item>
+                  </a-descriptions>
+                </div>
               </template>
             </a-popover>
           </div>
@@ -67,7 +88,7 @@
 <script setup lang="ts">
 import { mediaDeviceList, type Media } from '@/api/modules/lcd/lcd-device';
 import { useQuery, useTable } from '@/hooks/table';
-import { InfoCircleFilled, InfoCircleOutlined } from '@ant-design/icons-vue';
+import { InfoCircleOutlined } from '@ant-design/icons-vue';
 
 const query = useQuery<Media>();
 const table = useTable<Media>();
@@ -125,6 +146,20 @@ defineExpose<{
   background-color: var(--primary);
   * {
     color: white;
+  }
+  .actions {
+    opacity: 1 !important;
+  }
+}
+.item {
+  border-radius: var(--radius);
+  .actions {
+    opacity: 0;
+  }
+  &:hover {
+    .actions {
+      opacity: 1;
+    }
   }
 }
 </style>

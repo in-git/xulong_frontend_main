@@ -29,6 +29,26 @@
             编辑
             <EditOutlined />
           </a-button>
+          <a-popover trigger="click" placement="left">
+            <a-button type="link">
+              改密
+              <LockOutlined />
+            </a-button>
+            <template #content>
+              <a-card title="修改密码">
+                <a-input placeholder="请输入密码" v-model:value="password"></a-input>
+                <a-button
+                  @click="changePassword(record.userId)"
+                  class="mt-4"
+                  type="primary"
+                  block
+                  :disabled="!password"
+                >
+                  保存
+                </a-button>
+              </a-card>
+            </template>
+          </a-popover>
         </template>
       </template>
     </a-table>
@@ -36,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from '@/utils/common/common';
+import { formatColumns, notify } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
 import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';
@@ -44,6 +64,13 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+import { resetPwd } from '@/api/modules/user/user';
+
+const password = ref<string>('');
+const changePassword = async (id: string | number) => {
+  const { data } = await resetPwd(password.value, id);
+  notify(data);
+};
 /* 行事件 */
 const customRow = (record: any) => {
   return {

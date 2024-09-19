@@ -3,7 +3,13 @@
     <a-card :bordered="false" :body-style="{ padding: 0 }" class="absolute top-4 w-[90%] head z-10">
       <div class="w-full h-full px-8 flex justify-between items-center">
         <div class="font-bold text-[1.5rem]">LCD下发</div>
-        <a-button type="primary" @click="send">下发</a-button>
+        <a-button
+          type="primary"
+          @click="send"
+          :disabled="!lcdDistribution.themeId || !lcdDistribution.mediaId"
+        >
+          下发
+        </a-button>
       </div>
     </a-card>
     <ThemeEditor

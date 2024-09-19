@@ -80,3 +80,6 @@ export const updateUserPwd = (oldPassword: string, newPassword: string) => {
 export const updateUserProfile = (data: UserProfile) => {
   return axios.put(`${prefix}/profile`, data);
 };
+export const resetPwd = (password: string, userId: number | string) => {
+  return axios.put<IResponse<string>>(`system/user/resetPwd`, { password, userId });
+};
