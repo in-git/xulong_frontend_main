@@ -1,5 +1,5 @@
 <template>
-  <div :body-style="{ padding: '1rem' }" class="layout-props relative">
+  <a-card :body-style="{ padding: '1rem' }" class="layout-props relative">
     <!-- 分隔线 -->
     <a-tabs :active-key="mode" @tab-click="change">
       <a-tab-pane key="1" tab="模板属性">
@@ -9,7 +9,7 @@
         <PropsConfig />
       </a-tab-pane>
     </a-tabs>
-  </div>
+  </a-card>
 </template>
 
 <script setup lang="ts">
