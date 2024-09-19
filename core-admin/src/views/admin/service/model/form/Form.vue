@@ -1,7 +1,11 @@
 <template>
   <div>
     <a-form :model="form" layout="vertical" @submit-success="save">
-      <a-form-item field="dpi" :rules="{ required: true, message: tc['校验失败'] }" label="DPI">
+      <a-form-item field="id" :rules="{ required: true, message: tc['校验失败'] }" label="id">
+        <a-input-number v-model="form.id" :min="50" />
+      </a-form-item>
+
+      <a-form-item field="dpi" label="DPI">
         <a-input-number v-model="form.dpi" :min="50" />
       </a-form-item>
 
@@ -25,7 +29,7 @@
         <a-input-number v-model="form.scale" :max="3" :min="0" :step="0.1" />
       </a-form-item>
 
-      <a-form-item field="resolutionId" label="尺寸" required>
+      <a-form-item field="resolutionId" label="价签尺寸" required>
         <a-select v-model="form.resolutionId" :options="resolutionList"></a-select>
       </a-form-item>
 
@@ -54,7 +58,6 @@ import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
-import { isOptions } from "../../menu/data";
 
 const t = translate("尺寸管理");
 const tc = translate("公共模块");
@@ -76,7 +79,7 @@ onMounted(() => {
 });
 const save = async () => {
   loading.value = true;
-  if (form.value.id) {
+  if (form.value.createTime) {
     await resp(updateModel, form.value);
   } else {
     await resp(createModal, form.value);

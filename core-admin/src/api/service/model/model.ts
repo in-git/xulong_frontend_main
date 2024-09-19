@@ -14,13 +14,18 @@ export interface ResolutionModal {
   createTime: string;
   updateTime: string;
 }
-export const createModel = () => {};
 
 export const modelList = (query: IQueryParams) => {
   return http.request({
     url: `/resolution/type/list`,
     method: "get",
     params: query
+  });
+};
+export const queryModel = () => {
+  return http.request({
+    url: `/resolution/type/query`,
+    method: "get"
   });
 };
 export const modelDetail = (id: number | string) => {

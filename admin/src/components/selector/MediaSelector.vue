@@ -33,25 +33,32 @@
       :loading="table.loading"
       :load-more="true"
       :pagination="false"
-      class="p-2"
+      class="p-1"
     >
       <template #renderItem="{ item }">
-        <a-list-item
-          class="cursor-pointer"
-          @click="selectItem(item)"
+        <div
+          class="flex justify-between cursor-pointer py-2"
           :class="{ active: item.mediaId === mediaId }"
         >
-          <a-list-item-meta>
-            <template #title>
-              <span>{{ item.mediaId }}</span>
-            </template>
-            <template #description>
-              <a-tag :bordered="false" v-for="(m, n) in item.label?.split(',')" :key="n">
-                {{ m }}
-              </a-tag>
-            </template>
-          </a-list-item-meta>
-        </a-list-item>
+          <div>
+            {{ item.mediaId }}
+          </div>
+          <div>
+            <a-popover trigger="click" placement="right">
+              <InfoCircleOutlined />
+              <template #content>
+                <template v-if="label">
+                  <template v-for="(m, n) in item.label?.split(',')" :key="n">
+                    <a-tag :bordered="false" v-if="m">
+                      {{ m }}
+                    </a-tag>
+                  </template>
+                </template>
+                <a-empty description="没有指定分组" v-else />
+              </template>
+            </a-popover>
+          </div>
+        </div>
       </template>
     </a-list>
   </div>
@@ -60,10 +67,10 @@
 <script setup lang="ts">
 import { mediaDeviceList, type Media } from '@/api/modules/lcd/lcd-device';
 import { useQuery, useTable } from '@/hooks/table';
+import { InfoCircleFilled, InfoCircleOutlined } from '@ant-design/icons-vue';
 
 const query = useQuery<Media>();
 const table = useTable<Media>();
-query.value.label;
 const props = defineProps<Partial<Media>>();
 
 const mediaId = defineModel<string>('mediaId');

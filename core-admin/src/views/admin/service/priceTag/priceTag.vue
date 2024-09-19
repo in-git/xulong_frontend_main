@@ -350,6 +350,7 @@ import { copyText, importAssets } from "@/utils/utils";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { queryModel } from "@/api/service/model/model";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
@@ -451,11 +452,11 @@ const exportRelationsFile = async () => {
  *
  * */
 const getResolutions = async () => {
-  const result = await queryResolution();
+  const result = await queryModel();
   ratioList.value = result.data.map((item: any) => {
     return {
       label: item.description,
-      value: item.resolutionId
+      value: item.id
     };
   });
 };
