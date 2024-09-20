@@ -61,11 +61,12 @@ import { serverOptions, langOptions, modeOptions } from './options';
 import { form } from './data';
 import Sidebar from './Sidebar.vue';
 import { runCmd } from '@/api/modules/cmd';
-import { message } from 'ant-design-vue';
 
 const start = () => {
-  message.info(`已经执行`);
-  runCmd(`pushd ${form.value.path} && npm run dev`);
+  runCmd({
+    cmd: `start npm run dev`,
+    cwd: form.value.path,
+  });
 };
 </script>
 

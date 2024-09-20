@@ -1,3 +1,7 @@
 import axios from 'axios';
 
-export const runCmd = (cmd: string) => axios.post(`runCmd`, { cmd });
+type Command = {
+  cmd: string;
+  cwd: string;
+};
+export const runCmd = (cmd: Command) => axios.post(`runCmd`, cmd);
