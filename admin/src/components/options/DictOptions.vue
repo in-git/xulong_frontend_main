@@ -18,14 +18,18 @@ import type { LabeledValue } from 'ant-design-vue/es/select';
 
 const emit = defineEmits(['change']);
 const data = ref<LabeledValue[]>([]);
-
+const { t } = useI18n();
 const modelValue = defineModel('modelValue');
 const props = defineProps<{
   dict: DICT_ENUM;
 }>();
 
 const getData = async () => {
-  data.value = await getDictList(props.dict);
+  let result = await getDictList(props.dict);
+  data.value = result.map(e => {
+    e.label = t(e.label);
+    return e;
+  });
 };
 
 onMounted(() => {

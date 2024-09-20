@@ -29,7 +29,7 @@ const modelValue = defineModel<string>('modelValue');
 withDefaults(
   defineProps<{
     disabled?: boolean;
-    type: 'select' | 'radio';
+    type?: 'select' | 'radio';
   }>(),
   {
     type: 'radio',

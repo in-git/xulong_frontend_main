@@ -1,17 +1,20 @@
 <template>
   <div class="light">
     <a-popover trigger="click" v-model:open="visible">
-      <a-button type="primary" class="bg-yellow-500 light">闪灯</a-button>
+      <a-button type="ghost" class="bg-yellow-500 light">{{ t('闪灯') }}</a-button>
       <template #content>
         <a-card title="闪灯配置" class="w-[300px]">
           <a-form layout="vertical" :model="form" @submit="submit" :disabled="loading">
-            <a-form-item label="闪灯次数" name="times">
+            <a-form-item :label="t('闪灯次数')" name="times">
               <a-input-number :min="1" v-model:value="form.times" class="w-[100%]"></a-input-number>
             </a-form-item>
-            <a-form-item label="颜色" name="color">
-              <a-select :options="lightColor" v-model:value="form.color"></a-select>
+            <a-form-item :label="t('颜色')" name="color">
+              <local-options
+                :option="SYSTEM_OPTION_TYPE.COLOR"
+                v-model="form.color"
+              ></local-options>
             </a-form-item>
-            <a-button block type="primary" class="mt-4" htmlType="submit">确定</a-button>
+            <a-button block type="primary" class="mt-4" htmlType="submit">{{ t('确定') }}</a-button>
           </a-form>
         </a-card>
       </template>
@@ -24,12 +27,13 @@ import { light } from '@/api/modules/esl/priceTag';
 import { lightColor } from '../../data/options';
 import { table } from '../../data/data';
 import { notify } from '@/utils/common/common';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 const visible = ref();
 interface Light {
   times: number;
   color: string;
 }
-
+const { t } = useI18n();
 const loading = ref(false);
 const form = ref<Light>({
   times: 3,

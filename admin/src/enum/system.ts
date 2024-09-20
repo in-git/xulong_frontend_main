@@ -73,4 +73,5 @@ export enum SYSTEM_OPTION_TYPE {
   ONLINE = 'online',
   DEVICE_COLOR = 'device_color',
   AUTH_STATUS = 'audit_status',
+  COLOR = 'color',
 }

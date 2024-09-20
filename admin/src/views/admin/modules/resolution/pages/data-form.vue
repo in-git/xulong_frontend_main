@@ -30,7 +30,7 @@
           <a-form-item label="颜色" name="color">
             <a-input allow-clear v-model:value="form.color" />
           </a-form-item>
-          <a-form-item label="描述" name="description">
+          <a-form-item :label="t('描述')" name="description">
             <a-textarea allow-clear v-model:value="form.description" />
           </a-form-item>
 

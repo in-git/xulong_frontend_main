@@ -1,10 +1,10 @@
 <template>
   <div class="flex gap-4">
-    <a-button @click="group">自动分组</a-button>
+    <a-button @click="group">{{ t('自动分组') }}</a-button>
     <a-form :disabled="table.keys.length === 0" class="flex gap-4">
       <a-button-group>
         <a-button @click="batchDisplay('1')">
-          批量显示
+          {{ t('批量显示') }}
           <template #icon>
             <EyeOutlined />
           </template>
@@ -13,7 +13,7 @@
           <template #icon>
             <EyeInvisibleOutlined />
           </template>
-          批量隐藏
+          {{ t('批量隐藏') }}
         </a-button>
       </a-button-group>
       <a-button-group>
@@ -21,12 +21,12 @@
           <template #icon>
             <LinkOutlined />
           </template>
-          长链接
+          {{ t('长链接') }}
         </a-button>
-        <a-button @click="batchConn('0')">短链接</a-button>
+        <a-button @click="batchConn('0')">{{ t('短链接') }}</a-button>
       </a-button-group>
     </a-form>
-    <a-button @click="upgrade" type="ghost" class="text-green-400">升级</a-button>
+    <a-button @click="upgrade" type="ghost" class="text-green-400">{{ t('升级') }}</a-button>
     <a-modal v-model:open="visible" centered title="升级" @ok="submit">
       <a-form layout="vertical" :model="upgradeForm">
         <a-form-item label="选择尺寸">
@@ -47,6 +47,7 @@ import { listFw } from '@/api/modules/esl/priceTag';
 import type { LinkOutlined } from '@ant-design/icons-vue';
 
 const visible = ref(false);
+const { t } = useI18n();
 const versionList = ref();
 const upgradeForm = ref({
   resolutionId: '',

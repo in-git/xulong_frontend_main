@@ -6,7 +6,7 @@
           <div class="flex gap-4">
             <div>
               <a-input
-                placeholder="请输入"
+                placeholder=""
                 v-model:value="query.categoryName"
                 allow-clear
                 @keydown.enter="list"
@@ -23,7 +23,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

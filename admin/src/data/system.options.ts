@@ -75,6 +75,7 @@ export const deviceColorList = [
     colorList: ['white', 'black', 'red', 'yellow', 'transparent'],
   },
 ];
+
 export const majorList = [
   {
     label: '主模板',
@@ -128,15 +129,15 @@ export const colorList = [
 
 export const auditStatusOptions = [
   {
-    label: '待审核',
+    label: '正在审核',
     value: '0',
   },
   {
-    label: '审核通过',
+    label: '素材可用',
     value: '1',
   },
   {
-    label: '审核不通过',
+    label: '驳回',
     value: '2',
   },
 ];
@@ -168,5 +169,9 @@ export const optionsList = [
   {
     key: 'audit_status',
     options: auditStatusOptions,
+  },
+  {
+    key: 'color',
+    options: colorList,
   },
 ];

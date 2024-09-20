@@ -1,7 +1,6 @@
 <template>
   <div>
     <DataTable v-if="!allowEditMenu"></DataTable>
-    <DataForm v-else></DataForm>
   </div>
 </template>
 
@@ -9,7 +8,6 @@
 import { list } from './data/curd';
 import { allowEditMenu } from './data/data';
 import { resetForm } from './data/form';
-import DataForm from './pages/data-form.vue';
 import DataTable from './pages/data-table.vue';
 
 onMounted(() => {

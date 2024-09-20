@@ -1,8 +1,8 @@
 <template>
   <div>
-    <a-card title="模版市场">
+    <a-card :title="t('模板市场')">
       <a-form>
-        <a-form-item label="模版名称">
+        <a-form-item :label="t('模板名称')">
           <a-input-search
             @search="search"
             allow-clear
@@ -37,7 +37,7 @@
           </div>
           <div class="text-gray-400">{{ item.resolutionWidth }}x{{ item.resolutionHeight }}</div>
           <div class="copy pos-absolute bottom-2 right-2">
-            <a-button @click="copy(item.templateId!)" type="primary">复制</a-button>
+            <a-button @click="copy(item.templateId!)" type="primary">{{ t('复制') }}</a-button>
           </div>
         </li>
       </ul>
@@ -70,7 +70,7 @@ interface Template {
   copyList: string[];
   rename: string;
 }
-
+const { t } = useI18n();
 const query = useQuery<ITemplate>({
   resolutionId: '',
 });

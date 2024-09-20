@@ -12,17 +12,17 @@
         :wrapper-col="{ span: 12 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item :wrapper-col="{ span: 24 }" label="素材尺寸" help="必须先选尺寸">
+          <a-form-item :wrapper-col="{ span: 24 }" :label="t('素材尺寸')" help="必须先选尺寸">
             <LibrarySizeOptions v-model="form.sizeId" />
           </a-form-item>
           <template v-if="form.sizeId">
-            <a-form-item label="文件类型">
+            <a-form-item :label="t('文件类型')">
               <MaterialFileType v-model="form.type" />
             </a-form-item>
-            <a-form-item label="素材分类">
+            <a-form-item :label="t('素材分类')">
               <MaterialCategory v-model="form.word" />
             </a-form-item>
-            <a-form-item label="上传文件" :wrapper-col="{ span: 16 }">
+            <a-form-item :label="t('上传文件')" :wrapper-col="{ span: 16 }">
               <div class="flex gap-4 items-center h-full">
                 <a-upload-dragger
                   class="flex-1"
@@ -52,12 +52,12 @@
                 </div>
               </div>
             </a-form-item>
-            <a-form-item label="素材名称" name="name">
+            <a-form-item :label="t('素材名称')" name="name">
               <a-input v-model:value="form.name" class="w-fit" allow-clear></a-input>
             </a-form-item>
 
-            <a-form-item label="是否共享">
-              <a-radio-group v-model:value="form.share" :options="isOptions"></a-radio-group>
+            <a-form-item :label="t('是否共享')">
+              <LocalOptions v-model="form.share" :option="SYSTEM_OPTION_TYPE.IS"></LocalOptions>
             </a-form-item>
             <div class="flex gap-4">
               <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
@@ -87,6 +87,7 @@ import { getToken } from '@/store/user/utils';
 import { createLibrary, updateLibrary } from '@/api/modules/data/library';
 import { listLibrarySizeOptions } from '@/api/modules/utils/data';
 import type { IResolution } from '@/api/modules/data/resolution';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const fileList = ref<any[]>([]);

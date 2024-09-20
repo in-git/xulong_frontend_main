@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="素材库">
+    <a-card :title="t('素材库')">
       <template #extra>
         <XVisible v-model:value="displayFilter" />
       </template>
@@ -10,7 +10,7 @@
             <div>
               <a-input
                 v-model:value="query.name"
-                placeholder="请输入"
+                placeholder=""
                 allow-clear
                 @keydown.enter="list"
               ></a-input>
@@ -42,7 +42,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

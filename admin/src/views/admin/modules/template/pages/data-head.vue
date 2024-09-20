@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="模版管理">
+    <a-card :title="t('模板管理')">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <a-input-search
@@ -26,7 +26,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

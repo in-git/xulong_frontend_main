@@ -1,16 +1,16 @@
 <template>
-  <div class="flex gap-4">
+  <div class="flex gap-4 flex-wrap">
     <UploadGroup v-bind="batchUpdate"></UploadGroup>
     <UploadGroup v-bind="batchMigration"></UploadGroup>
     <UploadGroup v-bind="batchStorage"></UploadGroup>
-    <Download url="/media/device/manifest?scope=0">设备清单</Download>
-    <Download url="/media/device/relations?scope=0">绑定关系</Download>
+    <Download url="/media/device/manifest?scope=0">{{ t('设备清单') }}</Download>
+    <Download url="/media/device/relations?scope=0">{{ t('绑定关系') }}</Download>
   </div>
 </template>
 
 <script setup lang="ts">
 import { type UploadGroupParams } from '@/api/modules/utils/files';
-
+const { t } = useI18n();
 const batchUpdate: UploadGroupParams = {
   uploadType: '0',
   downloadType: '0',

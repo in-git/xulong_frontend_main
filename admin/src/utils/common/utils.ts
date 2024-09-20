@@ -1,4 +1,5 @@
 import { message } from 'ant-design-vue';
+import type { LabeledValue } from 'ant-design-vue/es/select';
 
 export const copyText = (text: string) => {
   const copyContent = document.createElement('input');
@@ -48,12 +49,8 @@ export function intersect(rectA: DOMRect, rectB: DOMRect) {
  * @param {any} items 下拉列表相关选项
  * @param {string} value
  */
-type Items = {
-  label?: string;
-  value: string;
-  title?: string;
-};
-export const getLabel = (items: Items[], value: string | number) => {
+
+export const getLabel = (items: LabeledValue[], value: string | number) => {
   return items?.find(e => {
     if (e.value == value) {
       return e;

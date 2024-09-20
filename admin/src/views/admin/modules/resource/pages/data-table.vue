@@ -24,7 +24,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <XConfirm @confirm="remove(record[column.key])">
-            <a-button danger type="text">删除素材</a-button>
+            <a-button danger type="text">{{ t('删除') }}</a-button>
           </XConfirm>
         </template>
         <template v-else-if="column.key === 'goodsPhoto'">

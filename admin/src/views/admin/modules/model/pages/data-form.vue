@@ -26,7 +26,7 @@
             <esl-resolutions v-model:model-value="form.resolutionId" />
           </a-form-item>
 
-          <a-form-item name="description" label="描述" required>
+          <a-form-item name="description" :label="t('描述')" required>
             <a-textarea v-model="form.description" :max-length="40"></a-textarea>
           </a-form-item>
 

@@ -30,6 +30,7 @@ export const formatColumns = (columns: ColumnProps[]) => {
 export const translateOptions = (options: LabeledValue[]) => {
   const { t } = useI18n();
   return options.map(e => {
-    return t(e.label);
+    e.label = t(e.label);
+    return e;
   });
 };

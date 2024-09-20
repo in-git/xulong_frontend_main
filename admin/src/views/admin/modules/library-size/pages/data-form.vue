@@ -12,15 +12,15 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="宽度" name="width">
+          <a-form-item :label="t('宽度')" name="width">
             <a-input-number class="w-[100%]" allow-clear v-model:value="form.width" />
           </a-form-item>
 
-          <a-form-item label="高度" name="height">
+          <a-form-item :label="t('高度')" name="height">
             <a-input-number class="w-[100%]" allow-clear v-model:value="form.height" />
           </a-form-item>
 
-          <a-form-item label="描述" name="sizeDesc">
+          <a-form-item :label="t('描述')" name="sizeDesc">
             <a-textarea allow-clear v-model:value="form.sizeDesc" />
           </a-form-item>
 

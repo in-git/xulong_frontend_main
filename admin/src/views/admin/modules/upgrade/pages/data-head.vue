@@ -1,13 +1,13 @@
 <template>
   <div>
-    <a-card title="升级记录">
+    <a-card :title="t('升级记录')">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
-              <a-input placeholder="请输入"></a-input>
+              <a-input placeholder=""></a-input>
             </div>
-            <a-button @click="list">搜索</a-button>
+            <a-button @click="list">{{ t('搜索') }}</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
@@ -20,7 +20,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

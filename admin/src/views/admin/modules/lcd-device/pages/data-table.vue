@@ -25,7 +25,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <a-button type="ghost" class="bg-yellow-300" @click="distribution(record as any)">
-            下发
+            {{ t('下发') }}
           </a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
             {{ t('编辑') }}

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="设备管理">
+    <a-card :title="t('设备')">
       <template #extra>
         <XVisible v-model:value="displayFilter" />
       </template>
@@ -9,7 +9,7 @@
           <div class="flex gap-4">
             <div>
               <a-input
-                placeholder="请输入"
+                placeholder=""
                 v-model:value="query.keyword"
                 allow-clear
                 @keydown.enter="list"
@@ -39,7 +39,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

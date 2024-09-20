@@ -5,9 +5,11 @@
         <template #icon>
           <UploadOutlined />
         </template>
-        {{ uploadText }}
+        {{ t(uploadText) }}
       </a-button>
-      <Download :url="downloadLink">下载模板</Download>
+      <Download :url="downloadLink">
+        {{ t('下载模板') }}
+      </Download>
     </a-button-group>
     <UploadCallback
       v-if="result"
@@ -28,7 +30,7 @@ import {
 } from '@/api/modules/utils/files';
 import { message } from 'ant-design-vue';
 const open = ref(false);
-
+const { t } = useI18n();
 const props = defineProps<UploadGroupParams>();
 
 const result = ref<UploadResult>();

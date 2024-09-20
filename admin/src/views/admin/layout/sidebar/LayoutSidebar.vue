@@ -9,7 +9,7 @@
         <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
       </template>
       <div class="flex justify-between items-center">
-        <span class="font-bold text-[1.5rem]">我的菜单</span>
+        <span class="font-bold text-[1.5rem]">{{ t('菜单') }}</span>
         <span>
           <SyncOutlined @click="clearMenus" />
         </span>
@@ -38,6 +38,8 @@ import usePageStore from '@/store/pages';
 
 const pageStore = usePageStore();
 const selectedKeys = ref();
+
+const { t } = useI18n();
 defineProps<{
   image?: string | undefined;
 }>();

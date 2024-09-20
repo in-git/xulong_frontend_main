@@ -6,7 +6,7 @@
     <UploadGroup v-bind="migrationConfig"></UploadGroup>
     <a-button-group>
       <a-button @click="downloadFileTemplate(item.url)" v-for="item in exportList">
-        {{ item.title }}
+        {{ t(item.title) }}
         <DownloadOutlined />
       </a-button>
     </a-button-group>
@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { downloadFileTemplate, type UploadGroupParams } from '@/api/modules/utils/files';
 import LightVue from './light.vue';
-
+const { t } = useI18n();
 let exportList = [
   {
     url: '/priceTag/priceTag/export',

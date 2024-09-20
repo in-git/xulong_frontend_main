@@ -2,7 +2,7 @@
   <div>
     <a-card :title="t('价签管理')">
       <template #extra>
-        <XVisible v-model:value="displayFilter" />
+        <XVisible v-model="displayFilter" />
       </template>
       <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item :label="t('搜索')">
@@ -41,7 +41,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

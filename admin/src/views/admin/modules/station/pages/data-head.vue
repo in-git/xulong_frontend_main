@@ -1,12 +1,12 @@
 <template>
   <div>
-    <a-card title="基站管理">
+    <a-card :title="t('基站管理')">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
               <a-input
-                placeholder="请输入"
+                placeholder=""
                 v-model:value="query.stationName"
                 allow-clear
                 @keydown.enter="list"
@@ -32,7 +32,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

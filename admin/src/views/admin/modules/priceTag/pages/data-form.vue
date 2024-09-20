@@ -13,22 +13,22 @@
         :disabled="isAdmin()"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="价签编码">
+          <a-form-item :label="t('价签编码')">
             <a-input allow-clear v-model:value="form.tagCode" />
           </a-form-item>
 
-          <a-form-item label="区域">
+          <a-form-item :label="t('区域')">
             <a-input allow-clear v-model:value="form.location" />
           </a-form-item>
 
-          <a-form-item label="尺寸" :wrapper-col="{ span: 18 }">
-            <esl-resolutions disabled v-model:value="form.resolutionId" />
+          <a-form-item :label="t('尺寸')" :wrapper-col="{ span: 18 }">
+            <esl-resolutions disabled v-model="form.resolutionId" />
           </a-form-item>
-          <a-form-item label="颜色">
-            <device-color-options disabled v-model:value="form.tagColor" />
+          <a-form-item :label="t('颜色')">
+            <device-color-options disabled v-model="form.tagColor" />
           </a-form-item>
-          <a-form-item label="基站" :wrapper-col="{ span: 18 }">
-            <StationOptions disabled v-model:value="form.stationId" />
+          <a-form-item :label="t('基站')" :wrapper-col="{ span: 18 }">
+            <StationOptions disabled v-model="form.stationId" />
           </a-form-item>
 
           <div class="flex gap-4">

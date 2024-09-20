@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="商品素材">
+    <a-card :title="t('商品素材')">
       <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
@@ -20,8 +20,10 @@
         </a-form-item>
         <a-form-item :label="t('操作')">
           <a-button-group>
-            <a-button type="ghost" class="bg-yellow-500 text-white">同步门店素材</a-button>
-            <a-button @click="match">自动匹配</a-button>
+            <a-button type="ghost" class="bg-yellow-500 text-white">
+              {{ t('同步门店素材') }}
+            </a-button>
+            <a-button @click="match">{{ t('自动匹配') }}</a-button>
           </a-button-group>
         </a-form-item>
       </a-form>
@@ -31,7 +33,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

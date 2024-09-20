@@ -3,7 +3,7 @@
     <div class="text-center text-blue-400">
       <div class="system__icon text-[12px] animate-none" @click="displayMore = !displayMore">
         <span>
-          更多操作
+          {{ t('更多') }}
           <DoubleLeftOutlined :rotate="!displayMore ? -90 : 90" />
         </span>
       </div>
@@ -17,7 +17,7 @@
         <a-form-item label="管理员">
           <div class="flex gap-4">
             <Upgrade />
-            <a-button @click="upload">上传固件</a-button>
+            <a-button @click="upload">{{ t('上传固件') }}</a-button>
           </div>
         </a-form-item>
       </div>

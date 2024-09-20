@@ -1,16 +1,6 @@
 <template>
   <div>
-    <a-card title="素材尺寸">
-      <!-- <a-form :label-col="{ span: 2 }" label-align="left">
-        <a-form-item :label="t('搜索')">
-          <div class="flex gap-4">
-            <div>
-              <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
-            </div>
-           <a-button @click="search">{{t('搜索')}}</a-button>
-          </div>
-        </a-form-item>
-      </a-form> -->
+    <a-card :title="t('素材尺寸')">
       <div class="flex justify-between">
         <div class="flex gap-4">
           <a-button type="primary" @click="create">{{ t('新建') }}</a-button>
@@ -18,7 +8,7 @@
         </div>
         <div class="flex gap-4">
           <a-popconfirm
-            title="将会删除多个数据"
+            :title="t('是否执行操作')"
             @confirm="remove()"
             :disabled="table.keys.length === 0"
             placement="bottom"

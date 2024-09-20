@@ -31,9 +31,9 @@
         <a-result status="success" title="上传成功">
           <template #subTitle>
             <div class="flex gap-4 justify-center">
-              <div>成功:{{ suc }}</div>
-              <div>失败:{{ unknown }}</div>
-              <div>总数:{{ sum }}</div>
+              <div>{{ t('成功') }}:{{ suc }}</div>
+              <div>{{ t('失败') }}:{{ unknown }}</div>
+              <div>{{ t('总数') }}:{{ sum }}</div>
             </div>
           </template>
         </a-result>
@@ -57,7 +57,7 @@ interface Params {
 }
 defineProps<Params>();
 const visible = defineModel<boolean>('visible');
-
+const { t } = useI18n();
 const errorColumns = [
   { title: '门店名称', dataIndex: 'name' },
   { title: '错误原因', dataIndex: 'msg' },

@@ -6,22 +6,22 @@
         <a-row>
           <a-col :span="12">
             <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-              <a-form-item label="商品名称" name="goodsName">
+              <a-form-item :label="t('商品名称')" name="goodsName">
                 <a-input allow-clear v-model:value="form.goodsName" />
               </a-form-item>
-              <a-form-item label="条形码" name="barCode">
+              <a-form-item :label="t('条形码')" name="barCode">
                 <a-input allow-clear v-model:value="form.barCode" />
               </a-form-item>
 
-              <a-form-item label="会员价" name="memberPrice">
+              <a-form-item :label="t('会员价')" name="memberPrice">
                 <a-input-number class="w-[100%]" allow-clear v-model:value="form.memberPrice" />
               </a-form-item>
 
-              <a-form-item label="零售价" name="memberPrice">
+              <a-form-item :label="t('零售价')" name="memberPrice">
                 <a-input-number class="w-[100%]" allow-clear v-model:value="form.retailPrice" />
               </a-form-item>
 
-              <a-form-item label="促销价" name="memberPrice">
+              <a-form-item :label="t('促销价')" name="memberPrice">
                 <a-input-number class="w-[100%]" allow-clear v-model:value="form.salePrice" />
               </a-form-item>
 
@@ -35,7 +35,7 @@
             <a-tabs>
               <a-tab-pane key="1" tab="其他字段">
                 <a-card>
-                  <a-form-item v-for="item in fields" :label="item.label">
+                  <a-form-item v-for="item in fields" :label="t(item.label)">
                     <a-input v-model:value="(form as any)[item.key]" allow-clear></a-input>
                   </a-form-item>
                 </a-card>
