@@ -14,7 +14,7 @@
             placement="bottom"
           >
             <a-button shape="circle" danger type="link" :disabled="table.keys.length === 0">
-              批量删除
+              {{ t('批量删除') }}
             </a-button>
           </a-popconfirm>
 

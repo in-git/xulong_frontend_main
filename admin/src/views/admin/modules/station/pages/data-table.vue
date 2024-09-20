@@ -26,10 +26,10 @@
         <template v-if="column.key === 'operation'">
           <div class="flex">
             <div v-admin>
-              <a-button type="link" @click="update(record)">更新</a-button>
+              <a-button type="link" @click="update(record)">{{ t('更新') }}</a-button>
             </div>
             <a-button type="link" @click="edit(record[table.rowKey])">
-              编辑
+              {{ t('编辑') }}
               <EditOutlined />
             </a-button>
           </div>

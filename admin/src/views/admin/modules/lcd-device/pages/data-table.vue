@@ -28,7 +28,7 @@
             下发
           </a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
+            {{ t('编辑') }}
             <EditOutlined />
           </a-button>
         </template>
@@ -102,6 +102,8 @@ import { gotoRouter } from '@/router/utils';
 import { labelOptions } from '../data/options';
 import { labelGroup } from '@/api/modules/lcd/lcd-device';
 import type { SettingOutlined } from '@ant-design/icons-vue';
+
+const { t } = useI18n();
 /* 行事件 */
 const customRow = (record: any) => {
   return {

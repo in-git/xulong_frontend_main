@@ -87,7 +87,7 @@
               <div class="flex gap-4">
                 <a-button type="primary" htmlType="submit" v-if="form.themeId">保存</a-button>
                 <a-button type="primary" htmlType="submit" v-else>绘制</a-button>
-                <a-button @click="reset">重置</a-button>
+                <a-button @click="reset">{{ t('重置') }}</a-button>
               </div>
             </a-card>
           </a-col>
@@ -108,6 +108,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, displayCanvas, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+const { t } = useI18n();
 import { themeTypeOptions, eslResolutionOptions } from '../data/options';
 import type { IResolution } from '@/api/modules/data/resolution';
 import { isOptions } from '@/data/system.options';

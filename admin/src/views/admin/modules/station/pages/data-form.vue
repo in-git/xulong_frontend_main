@@ -48,8 +48,8 @@
         </a-form-item>
 
         <div class="flex gap-4">
-          <a-button type="primary" htmlType="submit">保存</a-button>
-          <a-button @click="reset">重置</a-button>
+          <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
+          <<a-button @click="reset">{{ t('重置') }}</a-button>
         </div>
       </a-form>
     </a-spin>

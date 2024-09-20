@@ -27,7 +27,7 @@
             <a-form-item label="确定密码" name="confirmPassword">
               <a-input-password v-model:value="passwordForm.confirmPassword" />
             </a-form-item>
-            <a-button type="primary" htmlType="submit">保存</a-button>
+            <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
           </a-form>
         </a-card>
       </a-tab-pane>

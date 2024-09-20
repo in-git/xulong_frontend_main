@@ -60,8 +60,8 @@
               <a-radio-group v-model:value="form.share" :options="isOptions"></a-radio-group>
             </a-form-item>
             <div class="flex gap-4">
-              <a-button type="primary" htmlType="submit">保存</a-button>
-              <a-button @click="reset">重置</a-button>
+              <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
+              <a-button @click="reset">{{ t('重置') }}</a-button>
             </div>
           </template>
         </a-card>
@@ -76,6 +76,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+const { t } = useI18n();
 import { isOptions } from '@/data/system.options';
 import { nanoid } from 'nanoid';
 import { message } from 'ant-design-vue';

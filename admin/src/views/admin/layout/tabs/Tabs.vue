@@ -3,7 +3,7 @@
     <div class="flex justify-between items-center mt-4 flex-1 px-4">
       <a-breadcrumb>
         <a-breadcrumb-item v-for="item in parentRouters" :key="item.path">
-          {{ item.meta?.title }}
+          {{ t(item.meta.title) }}
         </a-breadcrumb-item>
       </a-breadcrumb>
       <div class="flex gap-2">

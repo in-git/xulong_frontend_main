@@ -28,8 +28,8 @@
           </a-form-item>
 
           <div class="flex gap-4">
-            <a-button type="primary" htmlType="submit">保存</a-button>
-            <a-button @click="reset">重置</a-button>
+            <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
+            <a-button @click="reset">{{ t('重置') }}</a-button>
           </div>
         </a-card>
       </a-form>
@@ -42,6 +42,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
+const { t } = useI18n();
 import { addDictData, updateDictData } from '@/api/modules/auth/dict.data';
 
 const back = () => {

@@ -3,7 +3,7 @@
     <a-radio-group
       v-bind="$attrs"
       v-model:value="scope"
-      :options="scopeOptions"
+      :options="translateOptions(scopeOptions)"
       @change="onChange"
     />
   </div>
@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import { scopeOptions } from '@/data/system.options';
+import { translateOptions } from '@/utils/common/common';
 const scope = defineModel('modelValue');
 
 const emit = defineEmits(['change']);

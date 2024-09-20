@@ -2,12 +2,12 @@
   <div>
     <a-card title="字典类型">
       <a-form :label-col="{ span: 2 }" label-align="left">
-        <a-form-item label="搜索">
+        <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
               <a-input placeholder="请输入" allow-clear @keydown.enter="list"></a-input>
             </div>
-            <a-button @click="search">搜索</a-button>
+            <a-button @click="search">{{ t('搜索') }}</a-button>
           </div>
         </a-form-item>
         <a-form-item label="选择范围">
@@ -27,7 +27,7 @@
             placement="bottom"
           >
             <a-button shape="circle" danger type="link" :disabled="table.keys.length === 0">
-              批量删除
+              {{ t('批量删除') }}
             </a-button>
           </a-popconfirm>
 

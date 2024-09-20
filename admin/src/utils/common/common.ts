@@ -1,5 +1,6 @@
 import type { IResponse } from '@/api/config/types';
 import { message, type TableColumnType } from 'ant-design-vue';
+import type { LabeledValue } from 'ant-design-vue/es/select';
 
 export interface ColumnProps extends TableColumnType {
   show?: boolean;
@@ -24,5 +25,11 @@ export const formatColumns = (columns: ColumnProps[]) => {
     if (e.show) {
       return e;
     }
+  });
+};
+export const translateOptions = (options: LabeledValue[]) => {
+  const { t } = useI18n();
+  return options.map(e => {
+    return t(e.label);
   });
 };

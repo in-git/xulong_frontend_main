@@ -25,7 +25,7 @@
           </a-upload-dragger>
           <a-image v-else :src="pageForm.logo" width="200"></a-image>
         </a-form-item>
-        <a-button type="primary" htmlType="submit">保存</a-button>
+        <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
       </a-form>
     </a-card>
   </div>

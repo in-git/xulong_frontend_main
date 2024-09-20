@@ -10,7 +10,7 @@
     </div>
     <a-divider class="mt-2 mb-6"></a-divider>
     <div v-if="displayMore">
-      <a-form-item label="操作">
+      <a-form-item :label="t('操作')">
         <Operations></Operations>
       </a-form-item>
       <div v-admin>

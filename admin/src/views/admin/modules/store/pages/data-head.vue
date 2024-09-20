@@ -2,7 +2,7 @@
   <div>
     <a-card title="门店管理">
       <a-form :label-col="{ span: 2 }" label-align="left">
-        <a-form-item label="搜索">
+        <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
               <a-input placeholder="请输入"></a-input>
@@ -24,7 +24,7 @@
             placement="bottom"
           >
             <a-button shape="circle" danger type="link" :disabled="table.keys.length === 0">
-              批量删除
+              {{ t('批量删除') }}
             </a-button>
           </a-popconfirm>
 
