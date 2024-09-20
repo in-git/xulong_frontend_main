@@ -19,7 +19,10 @@
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
           <a-form-item label="是否共享" name="share">
-            <LocalOptions option="is" v-model:model-value="form.share"></LocalOptions>
+            <LocalOptions
+              :option="SYSTEM_OPTION_TYPE.IS"
+              v-model:model-value="form.share"
+            ></LocalOptions>
           </a-form-item>
           <a-form-item label="尺寸" name="resolutionId">
             <esl-resolutions v-model="form.resolutionId" disabled />
@@ -42,6 +45,7 @@ import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 import { updateTemplate } from '@/api/modules/esl/template';
 import type LocalOptions from '@/components/options/LocalOptions.vue';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const back = () => {
   allowEditMenu.value = false;

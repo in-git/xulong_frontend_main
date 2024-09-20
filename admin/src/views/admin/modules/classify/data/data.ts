@@ -1,4 +1,4 @@
-import type { GoodsCategory } from '@/api/modules/data/goods';
+import type { GoodsCategory } from '@/api/modules/data/classify';
 import { useQuery, useTable } from '@/hooks/table';
 
 export const allowEditMenu = ref(false);

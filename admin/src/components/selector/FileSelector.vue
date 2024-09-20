@@ -11,7 +11,7 @@
         <div class="flex gap-6 flex-col mb-4">
           <div>
             <div class="flex justify-between items-center">
-              <a-button @click="listLibrary" :loading="table.loading">刷新</a-button>
+              <a-button @click="listLibrary" :loading="table.loading">{{ t('刷新') }}</a-button>
               <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
             </div>
           </div>
@@ -65,6 +65,7 @@ import type { LIBRARY_ENUM } from '@/enum/system';
 import { useQuery, useTable } from '@/hooks/table';
 import { CloseOutlined } from '@ant-design/icons-vue';
 
+const { t } = useI18n();
 const visible = defineModel<boolean>('visible');
 const selected = defineModel<string>('selected');
 const activeId = defineModel<string>('activeId');

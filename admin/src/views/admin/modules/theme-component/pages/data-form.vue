@@ -16,7 +16,7 @@
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
           <a-form-item label="是否主模版">
-            <local-options option="major" v-model="form.major"></local-options>
+            <local-options :option="SYSTEM_OPTION_TYPE.MAJOR" v-model="form.major"></local-options>
           </a-form-item>
           <a-form-item label="模版宽度" name="width">
             <a-input disabled allow-clear v-model:value="form.width" />
@@ -43,6 +43,7 @@ import { formRef, form, formRules } from '../data/form';
 import { createThemeComponent } from '@/api/modules/lcd/theme.components';
 import { updateThemeComponent } from '@/api/modules/lcd/theme.components';
 import { notify } from '@/utils/common/common';
+import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const back = () => {
   allowEditMenu.value = false;

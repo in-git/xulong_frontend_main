@@ -14,7 +14,9 @@
         <a-form-item>
           <div class="flex justify-between mb-4 px-8">
             <div>基站列表</div>
-            <a-button @click="getStations" :loading="stationTable.loading">刷新</a-button>
+            <a-button @click="getStations" :loading="stationTable.loading">
+              {{ t('刷新') }}
+            </a-button>
           </div>
           <a-table
             :columns="stationColumns"
@@ -62,6 +64,8 @@ import { formRef, form, formRules } from '../data/form';
 import { stationColumns } from '../data/columns';
 import { getStationNews } from '@/api/modules/esl/station';
 import { useTable } from '@/hooks/table';
+
+const { t } = useI18n();
 const stationTable = useTable();
 const back = () => {
   allowEditMenu.value = false;

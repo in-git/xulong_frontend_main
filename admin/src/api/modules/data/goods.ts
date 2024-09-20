@@ -42,17 +42,6 @@ export interface Goods {
   disable: boolean;
 }
 
-export interface GoodsCategory {
-  categoryId: string;
-  categoryName: string;
-  status?: string;
-  deptId?: string;
-  createBy?: string;
-  createTime?: string;
-  updateBy?: string | null;
-  updateTime?: string | null;
-}
-
 export interface GoodsRecord {
   recordId: string;
   goodsName: string;

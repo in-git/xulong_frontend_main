@@ -1,5 +1,6 @@
 import type { IQuery, IResponse, TableResponse } from '@/api/config/types';
-import axios from 'axios'; // 确保你导入了正确的 axios 实例或配置
+import axios from 'axios';
+
 export interface GoodsCategory {
   categoryId?: string;
   categoryName: string;

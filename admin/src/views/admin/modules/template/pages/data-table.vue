@@ -74,7 +74,7 @@ import router from '@/router';
 import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const imageVisible = ref(false);
-
+const { t } = useI18n();
 const draw = (record: ITemplate) => {
   router.push({
     path: '/paint',
@@ -121,7 +121,12 @@ const pageChange = (
   list();
 };
 
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

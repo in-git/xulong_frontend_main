@@ -21,11 +21,11 @@
         <a-card class="flex-1 status" :loading="loading" title="状态">
           <div class="grid grid-cols-3 gap-4" v-if="state">
             <a-card :body-style="{ padding: 0 }">
-              <h1>{{ t('系统主页.标签状态') }}</h1>
+              <h1>{{ t('标签状态') }}</h1>
               <div class="tag-items">
                 <a-statistic
                   :value-style="{ color: 'green' }"
-                  title="在线设备"
+                  :title="t('在线设备')"
                   :value="state.tag.online"
                 />
                 <a-statistic
