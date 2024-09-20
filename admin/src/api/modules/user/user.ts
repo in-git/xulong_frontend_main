@@ -83,3 +83,4 @@ export const updateUserProfile = (data: UserProfile) => {
 export const resetPwd = (password: string, userId: number | string) => {
   return axios.put<IResponse<string>>(`system/user/resetPwd`, { password, userId });
 };
+export const updateLang = (lang: string) => axios.get(`v2/sys/api/lang/${lang}`);

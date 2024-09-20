@@ -54,6 +54,9 @@ import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
 import { SYSTEM_OPTION_TYPE } from '@/enum/system';
+
+const { t } = useI18n();
+
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -91,7 +94,12 @@ const pageChange = (
   list();
 };
 
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

@@ -65,14 +65,14 @@ import Lang from './lang/Lang.vue';
 import useUserStore from '@/store/user';
 import SysTheme from './SysTheme.vue';
 import usePageStore from '@/store/pages';
-import { pageTheme } from '@/initial';
+import { pageConfig } from '@/initial';
 
 const userStore = useUserStore();
 const pageStore = usePageStore();
 const info = computed(() => userStore.$state.userInfo);
 
 const setComponentSize = (value: any) => {
-  pageTheme.value.componentSize = value;
+  pageConfig.value.componentSize = value;
 };
 
 const changeStyle = () => {

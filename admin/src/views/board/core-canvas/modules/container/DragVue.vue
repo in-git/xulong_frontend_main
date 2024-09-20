@@ -59,17 +59,11 @@
       <!-- 文字 -->
       <div
         v-if="item.type === 'text'"
-        :class="[item.textPosition]"
-        class="h-full"
+        :class="[item.textPosition, 'h-full', 'w-full']"
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
-        <div
-          v-if="!item.edit"
-          :style="getTextStyle(item)"
-          class="w-full h-full"
-          v-text="item.text"
-        ></div>
+        <div v-if="!item.edit" :style="getTextStyle(item)" v-text="item.text"></div>
         <textarea
           v-else
           v-model="item.text"
@@ -83,11 +77,11 @@
       <!-- 动态文字 -->
       <div
         v-if="item.type === 'd-text'"
-        :class="[item.textPosition]"
+        :class="[item.textPosition, 'h-full', 'w-full']"
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
-        <div v-if="!item.edit" :style="getTextStyle(item)" :class="[item.textPosition]">
+        <div v-if="!item.edit" class="w-fit h-fit">
           {{ item.text }}
         </div>
         <textarea

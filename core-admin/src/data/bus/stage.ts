@@ -136,6 +136,7 @@ export const setChildCenter = () => {
 export const setStageSize = (w: number, h: number, scale: number) => {
   stageConfig.value.w = w;
   stageConfig.value.h = h;
+  console.log(scale || 1);
 
   stageConfig.value.scale = scale;
   setChildCenter();

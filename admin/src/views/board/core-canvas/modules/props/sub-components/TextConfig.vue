@@ -9,86 +9,82 @@
           谨慎修改
         </a-typography-text>
       </div>
-
-      <div class="flex justify-between format items-center mt-4">
-        <div v-if="currentShape.type === 'd-text'" class="flex gap-x-4 items-center text-12">
-          <span>分隔符</span>
-          <a-checkbox v-model:checked="currentShape.format" style="width: 64px"></a-checkbox>
-        </div>
-        <div class="flex items-center">
-          <span class="text-12">阿拉伯</span>
-          <a-checkbox
-            v-model:checked="currentShape.arabic"
-            style="width: 64px"
-            @change="toArabic"
-          ></a-checkbox>
-        </div>
-      </div>
     </div>
-    <a-divider />
-    <a-space fill direction="vertical">
-      <a-row>
-        <a-col :span="8">
-          <div class=" ">字体大小</div>
-        </a-col>
-        <a-col :span="16">
-          <a-input-number v-model:value="currentShape.fontSize"></a-input-number>
-        </a-col>
-      </a-row>
-      <a-row :gutter="12" justify="end">
-        <a-col :span="8">
-          <div class=" ">字体</div>
-        </a-col>
-        <a-col :span="16">
-          <a-select
-            v-model:value="currentShape.fontFamily"
-            :options="fontFamilyList"
-            :field-names="{ label: 'title' }"
-            @change="setFontFamily"
-          ></a-select>
-        </a-col>
+    <a-card class="mb-4">
+      <div class="flex flex-col gap-4">
+        <div></div>
+        <a-row>
+          <a-col :span="8">
+            <div>字体大小</div>
+          </a-col>
+          <a-col :span="16">
+            <a-input-number v-model:value="currentShape.fontSize"></a-input-number>
+          </a-col>
+        </a-row>
+        <a-row :gutter="12" justify="end">
+          <a-col :span="8">
+            <div>字体</div>
+          </a-col>
+          <a-col :span="16">
+            <a-select
+              v-model:value="currentShape.fontFamily"
+              :options="fontFamilyList"
+              :field-names="{ label: 'title' }"
+              @change="setFontFamily"
+            ></a-select>
+          </a-col>
+          <!--  -->
+        </a-row>
+        <a-row>
+          <a-col :span="8">
+            <div>背景颜色</div>
+          </a-col>
+          <a-col :span="16"><ColorPicker v-model="currentShape.bgcolor"></ColorPicker></a-col>
+        </a-row>
         <!--  -->
-      </a-row>
-      <a-row>
-        <a-col :span="8">
-          <div class=" ">背景颜色</div>
-        </a-col>
-        <a-col :span="16"><ColorPicker v-model="currentShape.bgcolor"></ColorPicker></a-col>
-      </a-row>
-      <!--  -->
-      <a-row>
-        <a-col :span="8">
-          <div class=" ">字体颜色</div>
-        </a-col>
-        <a-col :span="16"><ColorPicker v-model="currentShape.textColor"></ColorPicker></a-col>
-      </a-row>
-      <!--  -->
-      <a-row>
-        <a-col :span="8">
-          <div class=" ">换行</div>
-        </a-col>
-        <a-col :span="16">
-          <a-radio-group v-model:value="currentShape.wrap" :options="wrapOptions"></a-radio-group>
-        </a-col>
-      </a-row>
-    </a-space>
-    <a-divider></a-divider>
+        <a-row>
+          <a-col :span="8">
+            <div>字体颜色</div>
+          </a-col>
+          <a-col :span="16"><ColorPicker v-model="currentShape.textColor"></ColorPicker></a-col>
+        </a-row>
+        <!--  -->
+        <a-row>
+          <a-col :span="8">
+            <div>换行</div>
+          </a-col>
+          <a-col :span="16">
+            <a-radio-group v-model:value="currentShape.wrap" :options="wrapOptions"></a-radio-group>
+          </a-col>
+        </a-row>
+        <a-row>
+          <a-col :span="8">
+            <div>对齐</div>
+          </a-col>
+          <a-col :span="16">
+            <TextPosition v-model:value="currentShape.textPosition" />
+          </a-col>
+        </a-row>
+      </div>
+    </a-card>
     <a-card>
       <div class="flex flex-wrap justify-between">
+        <a-checkbox v-model:checked="currentShape.arabic" @change="toArabic">阿拉伯</a-checkbox>
+        <a-checkbox v-model:checked="currentShape.format">分隔符</a-checkbox>
         <a-checkbox v-model:checked="currentShape.overflow">
-          <span class=" ">超出隐藏</span>
+          <span>超出隐藏</span>
         </a-checkbox>
         <a-checkbox v-model:checked="currentShape.bold">
-          <span class=" ">加粗</span>
+          <span>加粗</span>
         </a-checkbox>
         <a-checkbox v-model:checked="underline" @change="setUnderline">
-          <span class=" ">下划线</span>
+          <span>下划线</span>
         </a-checkbox>
         <a-checkbox v-model:checked="lineThrough" @change="setLineThrough">
-          <span class=" ">删除线</span>
+          <span>删除线</span>
         </a-checkbox>
         <a-checkbox v-model:checked="currentShape.wordWrap">
-          <span class=" ">单词换行</span>
+          <span>单词换行</span>
         </a-checkbox>
       </div>
       <div class="flex gap-4 items-center">
@@ -100,22 +96,15 @@
       </div>
     </a-card>
 
-    <div>
-      <div>
-        <DynamicConfig
-          v-if="
-            currentShape.type === 'd-text' &&
-            Number(currentShape.fieldType) === 1 &&
-            currentShape.decimal.hasDecimal
-          "
-        ></DynamicConfig>
-      </div>
-    </div>
+    <DynamicConfig
+      class="mt-4"
+      v-if="
+        currentShape.type === 'd-text' &&
+        Number(currentShape.fieldType) === 1 &&
+        currentShape.decimal.hasDecimal
+      "
+    ></DynamicConfig>
   </div>
-
-  <x-collapse expand title="字体位置">
-    <TextPosition v-model:value="currentShape.textPosition" />
-  </x-collapse>
 </template>
 
 <script setup lang="ts">

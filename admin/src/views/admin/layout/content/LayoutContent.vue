@@ -24,6 +24,7 @@ import usePageStore from '@/store/pages';
 
 const store = usePageStore();
 const logoSrc = ref<string>('');
+
 getProfile();
 
 onMounted(async () => {

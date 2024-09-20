@@ -30,7 +30,7 @@
       @edit="onEdit"
       destroy-inactive-tab-pane
     >
-      <a-tab-pane :tab="item.meta?.title" v-for="item in computedTab" :key="item.path">
+      <a-tab-pane :tab="t(item.meta.title)" v-for="item in computedTab" :key="item.path">
         <slot></slot>
       </a-tab-pane>
     </a-tabs>
@@ -46,6 +46,7 @@ import usePageStore from '@/store/pages';
 import { currentRouter, parentRouters, listenedRouters, defaultRouter } from '../data/router';
 import { EyeInvisibleFilled, EyeOutlined } from '@ant-design/icons-vue';
 
+const { t } = useI18n();
 const pageStore = usePageStore();
 
 const onEdit = (path: any) => {

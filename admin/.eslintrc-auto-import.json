@@ -67,6 +67,7 @@
     "toValue": true,
     "useLink": true,
     "watchPostEffect": true,
-    "watchSyncEffect": true
+    "watchSyncEffect": true,
+    "useI18n": true
   }
 }

@@ -31,6 +31,8 @@ import { componentList, currentComponent } from "../../data/data";
 import { DragBox } from "../../data/types";
 
 const selectItem = (item: DragBox) => {
+  console.log(item);
+
   currentComponent.value = item;
 };
 const ulRef = ref();

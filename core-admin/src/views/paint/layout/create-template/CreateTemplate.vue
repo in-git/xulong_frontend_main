@@ -53,8 +53,8 @@
               <div>是否占位</div>
               <a-switch
                 v-model="stageConfig.placeholders"
-                :checked-value="'0'"
-                :unchecked-value="'1'"
+                :checked-value="'1'"
+                :unchecked-value="'0'"
               ></a-switch>
             </div>
           </a-card>

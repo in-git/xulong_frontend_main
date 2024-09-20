@@ -1,14 +1,14 @@
 <template>
   <div>
     <a-popover trigger="click">
-      <div class="system__icon ">
+      <div class="system__icon">
         <GlobalOutlined />
         <DownOutlined class="text-[10px] ml-2" />
       </div>
       <template #content>
         <div class="drop-down w-[120px]">
           <a-menu>
-            <a-menu-item v-for="item in langList" :key="item.key">
+            <a-menu-item v-for="item in langList" :key="item.key" @click="setLanguage(item.key)">
               {{ item.value }}
             </a-menu-item>
           </a-menu>
@@ -19,7 +19,17 @@
 </template>
 
 <script setup lang="ts">
-import { langList } from '@/i18n'
+import { updateLang } from '@/api/modules/user/user';
+import { LOCALSTORAGE_ENUM } from '@/enum/system';
+import { initI18n, langList } from '@/i18n';
+import localforage from 'localforage';
+
+const setLanguage = async (lang: string) => {
+  await localforage.setItem(LOCALSTORAGE_ENUM.LANG, lang);
+  await updateLang(lang);
+  await initI18n();
+  location.reload();
+};
 </script>
 
 <style lang="scss" scoped>

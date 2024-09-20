@@ -21,7 +21,7 @@
         <a-card class="flex-1 status" :loading="loading" title="状态">
           <div class="grid grid-cols-3 gap-4" v-if="state">
             <a-card :body-style="{ padding: 0 }">
-              <h1>标签状态</h1>
+              <h1>{{ t('系统主页.标签状态') }}</h1>
               <div class="tag-items">
                 <a-statistic
                   :value-style="{ color: 'green' }"
@@ -96,6 +96,7 @@ import { onMounted } from 'vue';
 import { deviceData } from './data';
 import { getHomePageState, type HomeState } from '@/api/modules/esl/home';
 import { gotoRouter } from '@/router/utils';
+import { useI18n } from 'vue-i18n';
 
 echarts.use([
   TitleComponent,
@@ -109,6 +110,7 @@ echarts.use([
   GridComponent,
 ]);
 
+const { t } = useI18n();
 const update = ref(0);
 const loading = ref();
 const state = ref<HomeState>();

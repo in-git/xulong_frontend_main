@@ -83,7 +83,9 @@ const bound = async () => {
 };
 
 const selectItem = (item: DragBox) => {
-  selectedProductIds.value = item.productIds;
+  if (item.placeholders === "1") {
+    selectedProductIds.value = item.productIds;
+  }
   currentComponent.value = item;
 };
 

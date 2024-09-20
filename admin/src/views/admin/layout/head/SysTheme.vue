@@ -22,13 +22,13 @@ import { updateDetails } from '@/api/modules/auth/store';
 import { notify } from '@/utils/common/common';
 import { SYS_THEME } from '@/enum/system';
 import { useDark } from '@vueuse/core';
-import { pageTheme } from '@/initial';
+import { pageConfig } from '@/initial';
 
 const pageStore = usePageStore();
 
 const setTheme = async (theme: SYS_THEME) => {
   pageStore.$state.theme = theme;
-  pageTheme.value.algorithm = theme;
+  pageConfig.value.algorithm = theme;
   pageForm.value.theme = theme;
   const isDark = useDark();
   isDark.value = theme === SYS_THEME.DARK;

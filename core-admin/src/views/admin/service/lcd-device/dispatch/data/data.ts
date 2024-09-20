@@ -23,7 +23,8 @@ export const componentObj: DragBox = {
   name: "",
   z: 0,
   version: 0,
-  scale: 1
+  scale: 1,
+  placeholders: "0"
 };
 export const themeData: LcdTheme = {
   width: 0,

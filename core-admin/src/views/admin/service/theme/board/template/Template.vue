@@ -78,6 +78,7 @@ const selectItem = (item: ThemeComponents) => {
     Message.warning("该组件过大");
     return;
   }
+  const { stage } = JSON.parse(item.templateData);
   const newItem: DragBox = {
     x: 0,
     y: 0,
@@ -92,7 +93,8 @@ const selectItem = (item: ThemeComponents) => {
     name: item.templateName,
     z: getMaxIndex() || 0 + 1,
     version: 1.0,
-    scale: 1
+    scale: 1,
+    placeholders: stage?.placeholders
   };
   componentList.value.push(newItem);
   currentComponent.value = newItem;
