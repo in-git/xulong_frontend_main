@@ -32,6 +32,8 @@ import { DoubleLeftOutlined } from '@ant-design/icons-vue';
 import Upgrade from './upgrade.vue';
 
 const displayMore = ref(false);
+
+const { t } = useI18n();
 const upload = () => {
   uploadTemplate({ link: '/firmware/firmware/upload', fileType: 'bin' });
 };

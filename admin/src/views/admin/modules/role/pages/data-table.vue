@@ -25,7 +25,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
+            {{ t('编辑') }}
             <EditOutlined />
           </a-button>
         </template>
@@ -51,6 +51,8 @@ import DataHead from './data-head.vue';
 import type { EditOutlined } from '@ant-design/icons-vue';
 import { statusOptions } from '@/data/system.options';
 import { getLabel } from '@/utils/common/utils';
+
+const { t } = useI18n();
 /* 行事件 */
 const customRow = (record: any) => {
   return {
@@ -87,7 +89,12 @@ const pageChange = (
   }
   list();
 };
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

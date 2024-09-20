@@ -25,7 +25,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
+            {{ t('编辑') }}
             <EditOutlined />
           </a-button>
         </template>
@@ -60,6 +60,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+
+const { t } = useI18n();
 import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 
 const visible = ref(false);
@@ -100,7 +102,12 @@ const pageChange = (
   list();
 };
 
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

@@ -37,6 +37,8 @@ import { query, table } from '../data/data';
 import { edit, list, remove } from '../data/curd';
 import DataHead from './data-head.vue';
 
+const { t } = useI18n();
+
 /* 分页事件触发 */
 const onChange = (page: number, pageSize: number) => {
   query.value.pageNum = page;

@@ -160,7 +160,12 @@ const changeGroup = async (record: Media) => {
     list();
   }
 };
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

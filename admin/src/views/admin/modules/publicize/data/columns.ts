@@ -22,7 +22,7 @@ const materialColumns: TableColumnType[] = [
     align: 'center',
   },
 ];
-const columns: TableColumnType[] = [
+const columns: any[] = [
   {
     title: '广告名称',
     dataIndex: 'name',

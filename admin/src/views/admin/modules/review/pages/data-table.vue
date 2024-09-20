@@ -44,6 +44,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+
+const { t } = useI18n();
 import { SYSTEM_OPTION_TYPE } from '@/enum/system';
 import { type Library } from '@/api/modules/data/library';
 /* 行事件 */
@@ -83,7 +85,12 @@ const pageChange = (
   list();
 };
 
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>

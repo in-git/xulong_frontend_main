@@ -77,6 +77,8 @@ import { useArrayFilter } from '@vueuse/core';
 import type { TablePaginationConfig } from 'ant-design-vue';
 import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interface';
 import DataHead from './data-head.vue';
+
+const { t } = useI18n();
 import { updateGoods, type Goods } from '@/api/modules/data/goods';
 import { LIBRARY_ENUM } from '@/enum/system';
 
@@ -132,7 +134,12 @@ const save = async () => {
   const { data } = await updateGoods(form.value);
   notify(data);
 };
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped>

@@ -1,5 +1,3 @@
-import type { TableColumnType } from 'ant-design-vue';
-
 const columns: any[] = [
   {
     title: '价签图片',

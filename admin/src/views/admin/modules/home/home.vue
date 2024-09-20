@@ -18,33 +18,33 @@
           </div>
         </a-card>
 
-        <a-card class="flex-1 status" :loading="loading" title="状态">
+        <a-card class="flex-1 status" :loading="loading" :title="t('状态')">
           <div class="grid grid-cols-3 gap-4" v-if="state">
             <a-card :body-style="{ padding: 0 }">
               <h1>{{ t('标签状态') }}</h1>
               <div class="tag-items">
                 <a-statistic
                   :value-style="{ color: 'green' }"
-                  :title="t('在线设备')"
+                  :title="t('在线')"
                   :value="state.tag.online"
                 />
                 <a-statistic
-                  title="离线设备"
+                  :title="t('离线')"
                   :value-style="{ color: 'red' }"
                   :value="state.tag.offline"
                 />
               </div>
             </a-card>
             <a-card :body-style="{ padding: 0 }">
-              <h1>基站状态</h1>
+              <h1>{{ t('基站状态') }}</h1>
               <div class="tag-items">
                 <a-statistic
-                  title="在线设备"
+                  :title="t('在线')"
                   :value-style="{ color: 'green' }"
                   :value="state.station.online"
                 />
                 <a-statistic
-                  title="离线设备"
+                  :title="t('离线')"
                   :value-style="{ color: 'red' }"
                   :value="state.station.offline"
                 />
@@ -52,20 +52,20 @@
             </a-card>
 
             <a-card :body-style="{ padding: 0 }">
-              <h1>下发日志</h1>
+              <h1>{{ t('下发') }}</h1>
               <div class="tag-items">
                 <a-statistic
-                  title="已完成"
+                  :title="t('已完成')"
                   :value-style="{ color: 'green' }"
                   :value="state.queue.updated"
                 />
                 <a-statistic
-                  title="已过期"
+                  :title="t('已过期')"
                   :value-style="{ color: 'red' }"
                   :value="state.queue.timeout"
                 />
                 <a-statistic
-                  title="更新中"
+                  :title="t('更新中')"
                   :value-style="{ color: 'orange' }"
                   :value="state.queue.updating"
                 />
@@ -74,7 +74,7 @@
           </div>
         </a-card>
       </div>
-      <a-card title="设备变动">
+      <a-card :title="t('设备变动频次')">
         <div id="device" :key="update"></div>
       </a-card>
     </div>

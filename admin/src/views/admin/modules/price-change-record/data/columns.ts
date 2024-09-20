@@ -1,6 +1,6 @@
 import type { TableColumnType } from 'ant-design-vue';
 
-const columns: TableColumnType[] = [
+const columns: any[] = [
   { dataIndex: 'recordId', title: '记录ID' },
   { dataIndex: 'goodsName', title: '商品名称' },
   { dataIndex: 'change', title: '查看变动' },

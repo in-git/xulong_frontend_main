@@ -1,6 +1,6 @@
 import type { TableColumnType } from 'ant-design-vue';
 
-const columns: TableColumnType[] = [
+const columns: any[] = [
   { title: 'UID', dataIndex: 'uid' },
   { title: 'Platform', dataIndex: 'platform' },
   { title: 'Extend Params', dataIndex: 'extendParams' },

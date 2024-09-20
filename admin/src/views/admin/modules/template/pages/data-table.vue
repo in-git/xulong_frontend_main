@@ -26,7 +26,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
+            {{ t('编辑') }}
             <EditOutlined />
           </a-button>
           <a-button type="link" @click="draw(record as any)">绘制</a-button>

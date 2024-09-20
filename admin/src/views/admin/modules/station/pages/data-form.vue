@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-page-header class="pt-0" @back="back" title="编辑信息"></a-page-header>
+    <a-page-header class="pt-0" @back="back" title="填写表单"></a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]">
       <a-form
         layout="vertical"
@@ -49,7 +49,8 @@
 
         <div class="flex gap-4">
           <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
-          <<a-button @click="reset">{{ t('重置') }}</a-button>
+          <
+          <a-button @click="reset">{{ t('重置') }}</a-button>
         </div>
       </a-form>
     </a-spin>

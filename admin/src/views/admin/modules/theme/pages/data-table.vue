@@ -41,6 +41,8 @@ import { form } from '../data/form';
 import { useArrayFilter } from '@vueuse/core';
 
 import DataHead from './data-head.vue';
+
+const { t } = useI18n();
 import type { LcdTheme } from '@/api/modules/lcd/theme';
 /* 行事件 */
 

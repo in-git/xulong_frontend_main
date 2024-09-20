@@ -26,7 +26,7 @@
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
           <a-button type="link" @click="edit(record[table.rowKey])">
-            编辑
+            {{ t('编辑') }}
             <EditOutlined />
           </a-button>
           <a-popover trigger="click" placement="left">
@@ -44,7 +44,7 @@
                   block
                   :disabled="!password"
                 >
-                  保存
+                  {{ t('保存') }}
                 </a-button>
               </a-card>
             </template>
@@ -66,6 +66,7 @@ import type { FilterValue, SorterResult } from 'ant-design-vue/es/table/interfac
 import DataHead from './data-head.vue';
 import { resetPwd } from '@/api/modules/user/user';
 
+const { t } = useI18n();
 const password = ref<string>('');
 const changePassword = async (id: string | number) => {
   const { data } = await resetPwd(password.value, id);
@@ -106,7 +107,12 @@ const pageChange = (
   }
   list();
 };
-const computedColumns = computed(() => columnsRef.value);
+const computedColumns = computed(() =>
+  columnsRef.value.map(e => {
+    e.title = t(e.title);
+    return e;
+  }),
+);
 </script>
 
 <style lang="scss" scoped></style>
