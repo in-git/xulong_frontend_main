@@ -3,6 +3,8 @@ import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 
+axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
+axios.defaults.timeout = 0;
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
     if (config.headers) {

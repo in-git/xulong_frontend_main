@@ -7,6 +7,7 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import './style/index.scss';
 import router from './router';
+import './api/config/interceptor';
 import 'unocss';
 const app = createApp(App);
 const pinia = createPinia();

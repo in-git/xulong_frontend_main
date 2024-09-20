@@ -1,8 +1,8 @@
 export interface FrontendConfig {
-  host: string;
   port: string;
-  server: string;
+  host: string;
   lang: string;
-  filePosition: string;
+  path: string;
   mode: 'production' | 'development';
+  name: string;
 }
