@@ -46,9 +46,9 @@
               <template #content>
                 <a-menu>
                   <a-menu-item key="user-center">
-                    <RouterLink to="/index/user-center">个人中心</RouterLink>
+                    <RouterLink to="/index/user-center">{{ t('个人中心') }}</RouterLink>
                   </a-menu-item>
-                  <a-menu-item key="logout" danger @click="logoff">退出登录</a-menu-item>
+                  <a-menu-item key="logout" danger @click="logoff">{{ t('退出登录') }}</a-menu-item>
                 </a-menu>
               </template>
             </a-popover>
@@ -69,6 +69,8 @@ import { pageConfig } from '@/initial';
 
 const userStore = useUserStore();
 const pageStore = usePageStore();
+
+const { t } = useI18n();
 const info = computed(() => userStore.$state.userInfo);
 
 const setComponentSize = (value: any) => {

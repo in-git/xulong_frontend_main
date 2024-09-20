@@ -6,18 +6,18 @@
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-row :gutter="24">
             <a-col :span="12">
-              <a-form-item name="roleName" label="角色名称">
+              <a-form-item name="roleName" :label="t('角色名称')">
                 <a-input v-model:value="form.roleName"></a-input>
               </a-form-item>
-              <a-form-item name="roleSort" label="排序">
+              <a-form-item name="roleSort" :label="t('排序')">
                 <a-input-number class="w-[100%]" v-model:value="form.roleSort"></a-input-number>
               </a-form-item>
               <div v-admin>
-                <a-form-item name="roleKey" label="标志">
+                <a-form-item name="roleKey" :label="t('标志')">
                   <a-input-number class="w-[100%]" v-model:value="form.roleKey"></a-input-number>
                 </a-form-item>
               </div>
-              <a-form-item name="remark" label="备注">
+              <a-form-item name="remark" :label="t('备注')">
                 <a-textarea v-model:value="form.remark"></a-textarea>
               </a-form-item>
             </a-col>
@@ -57,7 +57,6 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, roleSelectedKeys, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
-const { t } = useI18n();
 import { getUserProfile } from '@/api/modules/user/user';
 import { addRole } from '@/api/modules/auth/roles';
 import { updateRole } from '@/api/modules/auth/roles';
@@ -66,6 +65,8 @@ import { nanoid } from 'nanoid';
 
 const treeData = ref();
 const treeRef = ref();
+
+const { t } = useI18n();
 const back = () => {
   allowEditMenu.value = false;
   reset();

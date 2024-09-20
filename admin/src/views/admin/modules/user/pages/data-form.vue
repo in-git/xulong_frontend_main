@@ -12,23 +12,23 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item :rules="{ required: true }" name="nickName" label="昵称">
+          <a-form-item :rules="{ required: true }" name="nickName" :label="t('昵称')">
             <a-input v-model:value="userInfo.user.nickName" />
           </a-form-item>
 
-          <a-form-item :rules="{ required: true }" name="userName" label="用户名">
+          <a-form-item :rules="{ required: true }" name="userName" :label="t('用户名')">
             <a-input v-model:value="userInfo.user.userName" />
           </a-form-item>
 
-          <a-form-item name="telephone" label="手机号">
+          <a-form-item name="telephone" :label="t('手机号')">
             <a-input :maxlength="11" class="w-[100%]" v-model:value="userInfo.user.telephone" />
           </a-form-item>
 
-          <a-form-item name="password" label="密码" v-if="!userInfo.user.userId">
+          <a-form-item name="password" :label="t('密码')" v-if="!userInfo.user.userId">
             <a-input-password v-model:value="userInfo.user.password" />
           </a-form-item>
 
-          <a-form-item label="角色">
+          <a-form-item :label="t('角色')">
             <a-select
               allow-clear
               :field-names="{ label: 'roleName', value: 'roleId' }"
