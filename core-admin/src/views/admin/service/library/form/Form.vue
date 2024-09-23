@@ -7,7 +7,7 @@
       <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
-      <a-form-item label="素材分类" field="word">
+      <a-form-item :label="t['素材分类']" field="word">
         <a-select v-model="libraryForm.word" :options="libraryCategoryOptions"></a-select>
       </a-form-item>
       <a-form-item :label="t['素材上传']" field="uri">
