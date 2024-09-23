@@ -46,6 +46,7 @@ import { createPublicize, updatePublicize } from '@/api/modules/lcd/publicize';
 import { notify } from '@/utils/common/common';
 import dayjs from 'dayjs';
 
+const { t } = useI18n();
 const back = () => {
   allowEditMenu.value = false;
   reset();

@@ -12,10 +12,10 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="模版ID" name="templateId">
+          <a-form-item label="模板ID" name="templateId">
             <a-input allow-clear disabled v-model:value="form.templateId" />
           </a-form-item>
-          <a-form-item label="模版名称" name="templateName">
+          <a-form-item label="模板名称" name="templateName">
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
           <a-form-item label="是否共享" name="share">

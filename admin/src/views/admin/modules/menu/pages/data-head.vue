@@ -8,7 +8,7 @@
               <a-input
                 v-model:value="query.menuName"
                 @keydown.enter="search"
-                placeholder="请输入菜单名称"
+                :placeholder="t('请输入菜单名称')"
                 allow-clear
               ></a-input>
             </div>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="字典类型">
+    <a-card :title="t('字典类型')">
       <a-form :label-col="{ span: 3 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
@@ -9,9 +9,6 @@
             </div>
             <a-button @click="search">{{ t('搜索') }}</a-button>
           </div>
-        </a-form-item>
-        <a-form-item :label="t('数据范围')">
-          <a-radio-group></a-radio-group>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">

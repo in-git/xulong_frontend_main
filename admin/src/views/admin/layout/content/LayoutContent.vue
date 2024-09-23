@@ -21,15 +21,21 @@ import { getAccountInfo, getProfile } from '@/api/modules/user/utils';
 import LayoutSidebar from '../sidebar/LayoutSidebar.vue';
 import Tabs from '../tabs/Tabs.vue';
 import usePageStore from '@/store/pages';
+import { useDark } from '@vueuse/core';
+import { SYS_THEME } from '@/enum/system';
 
 const store = usePageStore();
 const logoSrc = ref<string>('');
 
 getProfile();
-
+const setAccountInfo = async () => {
+  const { logo, theme } = await getAccountInfo();
+  logoSrc.value = logo;
+  const isDark = useDark();
+  isDark.value = theme === SYS_THEME.DARK;
+};
 onMounted(async () => {
-  const data = await getAccountInfo();
-  logoSrc.value = data?.logo;
+  setAccountInfo();
 });
 </script>
 <style lang="scss" scoped>

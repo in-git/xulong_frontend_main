@@ -7,8 +7,7 @@
             <CompressOutlined />
           </div>
           <div class="flex items-center user-info" v-if="info">
-            {{ t('账号') }}：
-            <span class="text-gray-400">用户：</span>
+            <span class="text-gray-400">{{ t('账号') }}：</span>
             <span>{{ info.userName }}</span>
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">{{ t('门店编码') }}：</span>

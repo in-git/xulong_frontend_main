@@ -4,7 +4,7 @@
       <a-form :label-col="{ span: 3 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <a-input-search
-            placeholder="请输入模版名称"
+            placeholder="请输入模板名称"
             v-model:value="query.templateName"
             allow-clear
             @keydown.enter="search"

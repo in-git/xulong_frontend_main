@@ -1,6 +1,6 @@
 export const distributionSelectorOptions = [
   {
-    label: '选择模版',
+    label: '选择模板',
     value: 'template',
   },
   {

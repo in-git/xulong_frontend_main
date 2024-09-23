@@ -127,9 +127,9 @@ const routerList = [
     desc: '管理所有的标签',
   },
   {
-    name: '我的模版',
+    name: '我的模板',
     router: 'template',
-    desc: '管理绘制的模版',
+    desc: '管理绘制的模板',
   },
 ];
 const selectItem = (routerName: string) => {

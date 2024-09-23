@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-modal v-model:visible="upgradeModal" title="固件升级" :footer="false">
+    <a-modal v-model:visible="upgradeModal" :title="tc['固件升级']" :footer="false">
       <a-select
         v-model="upgrade.resolution"
         :options="resolutionList"

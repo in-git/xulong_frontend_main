@@ -9,7 +9,7 @@
           <div class="flex gap-4">
             <div>
               <a-input
-                placeholder="请输入商品名称，模版名称，基站名称，标签名称，区域"
+                placeholder="请输入商品名称，模板名称，基站名称，标签名称，区域"
                 v-model:value="query.keyword"
                 allow-clear
                 @keydown.enter="search"

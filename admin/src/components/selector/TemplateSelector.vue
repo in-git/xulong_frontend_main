@@ -6,7 +6,7 @@
       :body-style="{ padding: '1rem', paddingTop: '0' }"
     >
       <div class="font-bold text-[1.5rem] flex justify-between items-center">
-        <div>选择模版</div>
+        <div>选择模板</div>
         <div>
           <SwitchIcon
             :hidden-icon="TableOutlined"
@@ -18,7 +18,7 @@
       <div class="mt-4">
         <a-input-search
           allow-clear
-          placeholder="请输入模版名称"
+          placeholder="请输入模板名称"
           v-model:value="templateQuery.templateName"
           @search="search"
         ></a-input-search>

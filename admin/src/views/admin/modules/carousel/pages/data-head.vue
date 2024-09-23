@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="轮播配置">
+    <a-card title="轮播管理">
       <a-form :label-col="{ span: 3 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">

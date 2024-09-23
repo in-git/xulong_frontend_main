@@ -6,7 +6,7 @@
           <a-input-search
             @search="search"
             allow-clear
-            placeholder="模版名称"
+            :placeholder="t('请输模板名称')"
             v-model:value="query.templateName"
             class="w-fit"
           ></a-input-search>

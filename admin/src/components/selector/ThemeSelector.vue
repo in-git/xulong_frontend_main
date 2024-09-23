@@ -18,7 +18,7 @@
       <div class="mt-4">
         <a-input-search
           allow-clear
-          placeholder="请输入模版名称"
+          placeholder="请输入模板名称"
           v-model:value="templateQuery.themeName"
           @search="search"
         ></a-input-search>

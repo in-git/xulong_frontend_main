@@ -24,7 +24,7 @@
       @click-stage="onStage"
     />
     <div v-else class="empty w-full h-full p-4 flex justify-center items-center">
-      <a-empty description="请选择模版" />
+      <a-empty description="请选择模板" />
     </div>
   </div>
 </template>
