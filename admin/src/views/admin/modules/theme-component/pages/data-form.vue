@@ -12,16 +12,16 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="模板名称">
+          <a-form-item :label="t('模板名称')">
             <a-input allow-clear v-model:value="form.templateName" />
           </a-form-item>
-          <a-form-item label="是否主模板">
+          <a-form-item :label="t('是否主模板')">
             <local-options :option="SYSTEM_OPTION_TYPE.MAJOR" v-model="form.major"></local-options>
           </a-form-item>
-          <a-form-item label="模板宽度" name="width">
+          <a-form-item :label="t('宽度')" name="width">
             <a-input disabled allow-clear v-model:value="form.width" />
           </a-form-item>
-          <a-form-item label="模板高度" name="height">
+          <a-form-item :label="t('高度')" name="height">
             <a-input disabled allow-clear v-model:value="form.height" />
           </a-form-item>
 

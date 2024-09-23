@@ -11,7 +11,7 @@ export const shareOptions = [
     value: "4"
   },
   {
-    label: "私有专属模版",
+    label: "私有专属素材",
     value: "0"
   }
 ];

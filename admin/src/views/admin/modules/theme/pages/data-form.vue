@@ -1,13 +1,12 @@
 <template>
   <div>
     <a-page-header class="pt-0" @back="back" :title="t('填写表单')"></a-page-header>
-
     <a-spin :spinning="table.loading" class="w-[100%]">
       <a-form layout="vertical" @finish="submit" :rules="formRules" :model="form" ref="formRef">
         <a-row>
           <a-col :span="24" class="mb-4">
             <a-card>
-              <a-form-item :label="t('主题背景')">
+              <a-form-item :label="t('背景')">
                 <div class="flex gap-4">
                   <a-card class="flex-1">
                     <div class="w-full text-center flex gap-12 relative">
@@ -51,10 +50,10 @@
           </a-col>
           <a-col :span="24">
             <a-card>
-              <a-form-item :label="t('主题名称')" name="themeName">
+              <a-form-item :label="t('名称')" name="themeName">
                 <a-input allow-clear class="w-fit" v-model:value="form.themeName" />
               </a-form-item>
-              <a-form-item :label="t('选择尺寸')" v-if="!form.themeId" name="sizeId">
+              <a-form-item :label="t('尺寸')" v-if="!form.themeId" name="sizeId">
                 <a-radio-group v-model:value="form.sizeId">
                   <a-radio
                     v-for="item in eslResolutionOptions"
@@ -65,7 +64,7 @@
                   </a-radio>
                 </a-radio-group>
               </a-form-item>
-              <a-form-item :label="t('主题分类')" name="category">
+              <a-form-item :label="t('分类')" name="category">
                 <a-radio-group
                   :options="themeTypeOptions"
                   v-model:value="form.category"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="广告投放">
+    <a-card :title="t('广告投放')">
       <a-form :label-col="{ span: 3 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">

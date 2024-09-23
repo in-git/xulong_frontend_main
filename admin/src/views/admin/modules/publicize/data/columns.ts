@@ -24,7 +24,7 @@ const materialColumns: TableColumnType[] = [
 ];
 const columns: any[] = [
   {
-    title: '广告名称',
+    title: '名称',
     dataIndex: 'name',
   },
   {

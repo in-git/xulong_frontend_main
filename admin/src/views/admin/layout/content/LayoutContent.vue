@@ -29,10 +29,10 @@ const logoSrc = ref<string>('');
 
 getProfile();
 const setAccountInfo = async () => {
-  const { logo, theme } = await getAccountInfo();
-  logoSrc.value = logo;
+  const data = await getAccountInfo();
+  logoSrc.value = data?.logo;
   const isDark = useDark();
-  isDark.value = theme === SYS_THEME.DARK;
+  isDark.value = data.theme === SYS_THEME.DARK;
 };
 onMounted(async () => {
   setAccountInfo();

@@ -49,22 +49,22 @@
               <InfoCircleOutlined />
               <template #content>
                 <div class="w-[300px]">
-                  <a-descriptions title="详细信息" :column="1">
+                  <a-descriptions :title="t('详细信息')" :column="1">
                     <a-descriptions-item label="标签码">
                       <h1 class="text-[1.2rem] font-bold">
                         {{ item.mediaId }}
                       </h1>
                     </a-descriptions-item>
-                    <a-descriptions-item label="商品">
+                    <a-descriptions-item :label="t('商品')">
                       {{ item.goodsName?.split(',').join('') }}
                     </a-descriptions-item>
-                    <a-descriptions-item label="条形码">
+                    <a-descriptions-item :label="t('条形码')">
                       <EmptyLabel :text="item.barCode"></EmptyLabel>
                     </a-descriptions-item>
-                    <a-descriptions-item label="门店名称">
+                    <a-descriptions-item :label="t('门店')">
                       <EmptyLabel :text="item.storeName"></EmptyLabel>
                     </a-descriptions-item>
-                    <a-descriptions-item label="分组数据">
+                    <a-descriptions-item :label="t('分组')">
                       <template v-if="label">
                         <template v-for="(m, n) in item.label?.split(',')" :key="n">
                           <a-tag :bordered="false" v-if="m">
@@ -90,6 +90,7 @@ import { mediaDeviceList, type Media } from '@/api/modules/lcd/lcd-device';
 import { useQuery, useTable } from '@/hooks/table';
 import { InfoCircleOutlined } from '@ant-design/icons-vue';
 
+const { t } = useI18n();
 const query = useQuery<Media>();
 const table = useTable<Media>();
 const props = defineProps<Partial<Media>>();

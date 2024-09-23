@@ -103,6 +103,6 @@ watch(
 .head {
   line-height: 48px;
   height: 48px;
-  border-radius: 24px !important;
+  border-radius: 12px !important;
 }
 </style>

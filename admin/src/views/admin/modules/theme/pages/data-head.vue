@@ -18,7 +18,7 @@
         <a-form-item :label="t('数据范围')">
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
-        <a-form-item label="类型">
+        <a-form-item :label="t('主题类型')">
           <ThemeTypeOptions @change="search" v-model="query.category"></ThemeTypeOptions>
         </a-form-item>
       </a-form>

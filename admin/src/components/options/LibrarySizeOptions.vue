@@ -2,7 +2,7 @@
   <div>
     <a-radio-group
       v-if="listLibrarySizeOptions.length > 0"
-      :options="listLibrarySizeOptions"
+      :options="translateOptions(listLibrarySizeOptions)"
       v-model:value="modelValue"
       v-bind="$attrs"
       :disabled="disabled"
@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { listLibrarySizeOptions, getLibrarySizeOptions } from '@/api/modules/utils/data';
+import { translateOptions } from '@/utils/common/common';
 
 const modelValue = defineModel('modelValue');
 

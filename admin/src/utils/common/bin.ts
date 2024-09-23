@@ -29,10 +29,6 @@ export const fetchOptions = <T>(options: Ref<LabeledValue[]>, data: RowOptionsPa
       data.rows = [];
     }
     options.value = rowsToOptions(data);
-    options.value.unshift({
-      label: '所有',
-      value: undefined as any,
-    });
   }
   return options.value;
 };
