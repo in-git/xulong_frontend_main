@@ -30,6 +30,7 @@ const logoSrc = ref<string>('');
 getProfile();
 const setAccountInfo = async () => {
   const data = await getAccountInfo();
+  if (!data) return;
   logoSrc.value = data?.logo;
   const isDark = useDark();
   isDark.value = data.theme === SYS_THEME.DARK;

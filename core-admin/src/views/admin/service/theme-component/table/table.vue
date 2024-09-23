@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '公共模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -22,7 +22,7 @@
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
-          <a-button size="mini" @click="draw(record[table.rowKey])">绘制</a-button>
+          <a-button size="mini" @click="draw(record[table.rowKey])">{{ tc["绘制"] }}</a-button>
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
 

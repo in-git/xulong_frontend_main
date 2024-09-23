@@ -8,7 +8,7 @@
           @click="send"
           :disabled="!lcdDistribution.themeId || !lcdDistribution.mediaId"
         >
-          下发
+          {{ t('下发') }}
         </a-button>
       </div>
     </a-card>
@@ -24,7 +24,7 @@
       @click-stage="onStage"
     />
     <div v-else class="empty w-full h-full p-4 flex justify-center items-center">
-      <a-empty description="请选择模板" />
+      <a-empty />
     </div>
   </div>
 </template>
@@ -42,6 +42,7 @@ import { boundMedia } from '@/api/modules/lcd/lcd-device';
 import { previewTheme } from '@/api/modules/lcd/theme';
 import { notify } from '@/utils/common/common';
 
+const { t } = useI18n();
 const send = async () => {
   const config = {
     // 当前选中的模板 ID
