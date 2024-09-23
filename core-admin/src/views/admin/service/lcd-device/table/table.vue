@@ -63,8 +63,8 @@
             unchecked-value="0"
             @change="changeDisplay(record)"
           >
-            <template #checked> 显示 </template>
-            <template #unchecked> 不显示 </template>
+            <template #checked> {{ t["显示"] }} </template>
+            <template #unchecked> {{ t["隐藏"] }} </template>
           </a-switch>
         </div>
         <a-switch
@@ -73,15 +73,15 @@
           unchecked-value="1"
           @change="changeConnect(record)"
         >
-          <template #checked> 长链接 </template>
-          <template #unchecked> 短连接 </template>
+          <template #checked> {{ t["长链接"] }} </template>
+          <template #unchecked> {{ t["短链接"] }} </template>
         </a-switch>
       </template>
       <template #label="{ record }">
         <a-select v-model="record.label" multiple :options="labelOptions">
           <template #footer>
             <div class="text-right py-4 px-4">
-              <a-button type="primary" @click="changeGroup(record)">确定</a-button>
+              <a-button type="primary" @click="changeGroup(record)">{{ t["确定"] }}</a-button>
             </div>
           </template>
         </a-select>
@@ -104,6 +104,7 @@ import { keys, query, table, labelOptions } from "../data/table";
 import Group from "./Group.vue";
 
 const t = translate("LCD设备");
+const tc = translate("公共模块");
 
 onMounted(async () => {
   await list();

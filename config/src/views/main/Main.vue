@@ -20,6 +20,21 @@
                     :options="configList"
                   ></a-select>
                 </a-form-item>
+                <a-form-item label="上传文件" v-if="mainForm.clientTypeName === 'Thailand'">
+                  <a-upload
+                    name="avatar"
+                    list-type="picture-card"
+                    :show-upload-list="false"
+                    :action="baseUrl"
+                    accept=".xlsx,.xls"
+                  >
+                    <div>
+                      <loading-outlined v-if="loading"></loading-outlined>
+                      <plus-outlined v-else></plus-outlined>
+                      <div class="ant-upload-text">Upload</div>
+                    </div>
+                  </a-upload>
+                </a-form-item>
                 <a-divider></a-divider>
                 <User :key="mainForm.clientTypeName"></User>
               </a-card>
@@ -48,6 +63,7 @@ const historyRef = ref();
 const resultModal = ref(false);
 const loading = ref(false);
 
+const baseUrl = ref(import.meta.env.VITE_BASEURL);
 onMounted(async () => {
   await getLocalConfig();
 });

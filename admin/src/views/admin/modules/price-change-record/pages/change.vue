@@ -5,7 +5,7 @@
         <EyeOutlined />
       </a-button>
       <template #content>
-        <a-card class="w-[600px]" :bodyStyle="{ padding: '1rem' }">
+        <a-card class="w-[60vw]" :bodyStyle="{ padding: '1rem' }">
           <div>
             <a-descriptions title="基本信息">
               <a-descriptions-item label="商品名">{{ data.goodsName }}</a-descriptions-item>
@@ -15,8 +15,11 @@
           </div>
           <div class="flex">
             <a-descriptions title="变价前" :column="1" class="flex-1">
-              <a-descriptions-item :label="item.label" v-for="item in columns">
-                <ul v-if="item.key === 'expands'" class="w-full grid gap-2">
+              <a-descriptions-item :label="t(item.label)" v-for="item in columns">
+                <ul
+                  v-if="item.key === 'expands'"
+                  class="w-full grid gap-2 max-h-[200px] overflow-y-auto"
+                >
                   <li v-for="(m, key) in getData(rawData, item.key)" :key="key">
                     <div class="flex justify-between items-center">
                       <span>字段名</span>
@@ -41,8 +44,11 @@
               </a-descriptions-item>
             </a-descriptions>
             <a-descriptions title="变价后" :column="1" class="flex-1">
-              <a-descriptions-item :label="item.label" v-for="item in columns">
-                <ul v-if="item.key === 'expands'" class="w-full grid gap-2">
+              <a-descriptions-item :label="t(item.label)" v-for="item in columns">
+                <ul
+                  v-if="item.key === 'expands'"
+                  class="w-full grid gap-2 max-h-[200px] overflow-y-auto"
+                >
                   <li v-for="(m, key) in getData(postData, item.key)" :key="key">
                     <div class="flex justify-between items-center">
                       <span>字段名</span>
@@ -106,7 +112,7 @@ interface Expand {
 const props = defineProps<{
   data: GoodsRecord;
 }>();
-
+const { t } = useI18n();
 const getData = (data: any, key: any) => {
   return data[key];
 };

@@ -51,7 +51,9 @@
             <template #overlay>
               <a-card>
                 <div>
-                  <div class="text-gray-400 mb-4">【显示/隐藏】 二维码</div>
+                  <div class="text-gray-400 mb-4">
+                    【{{ t('显示') }}/{{ t('隐藏') }} 】 {{ t('二维码') }}
+                  </div>
                   <div>
                     <a-switch
                       v-model:checked="record.display"
@@ -59,13 +61,13 @@
                       unchecked-value="0"
                       @change="changeDisplay(record as Media)"
                     >
-                      <template #checkedChildren>显示</template>
-                      <template #unCheckedChildren>隐藏</template>
+                      <template #checkedChildren>{{ t('显示') }}</template>
+                      <template #unCheckedChildren>{{ t('隐藏') }}</template>
                     </a-switch>
                   </div>
                 </div>
                 <div class="mt-4">
-                  <div class="text-gray-400 mb-4">【长/短】链接控制</div>
+                  <div class="text-gray-400 mb-4">【 {{ t('长链接') }}/{{ t('短链接') }} 】</div>
                   <div>
                     <a-switch
                       v-model:checked="record.conn"
@@ -73,8 +75,8 @@
                       unchecked-value="1"
                       @change="changeConnect(record as Media)"
                     >
-                      <template #checkedChildren>长链接</template>
-                      <template #unCheckedChildren>短连接</template>
+                      <template #checkedChildren>{{ t('长链接') }}</template>
+                      <template #unCheckedChildren>{{ t('短链接') }}</template>
                     </a-switch>
                   </div>
                 </div>

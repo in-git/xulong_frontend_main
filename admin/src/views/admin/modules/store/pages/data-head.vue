@@ -7,7 +7,7 @@
             <div>
               <a-input placeholder=""></a-input>
             </div>
-            <a-button @click="list">搜索</a-button>
+            <a-button @click="list">{{ t('搜索') }}</a-button>
           </div>
         </a-form-item>
       </a-form>

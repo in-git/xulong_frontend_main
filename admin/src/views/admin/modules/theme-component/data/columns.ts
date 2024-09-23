@@ -7,7 +7,7 @@ const columns: any[] = [
     dataIndex: 'major',
   },
   { title: '图片', dataIndex: 'imgSrc' },
-  { title: '比例', dataIndex: 'scale' },
+  { title: '缩放', dataIndex: 'scale' },
   { title: '操作', dataIndex: 'operation' },
 ];
 const columnsRef = ref(columns);

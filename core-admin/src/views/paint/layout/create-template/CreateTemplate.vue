@@ -4,7 +4,7 @@
       <a-card :body-style="{ padding: '12px' }">
         <div class="flex justify-between align-center">
           <div class="flex justify-between align-center gc-12">
-            <div class="text-nowrap">模板名称</div>
+            <div class="text-nowrap">{{ t["模板名称"] }}</div>
             <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
           </div>
           <div>
@@ -23,7 +23,7 @@
                 :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
                 @click="selectColor(item.value)"
               >
-                {{ item.label }}
+                {{ t[item.label] }}
               </a-list-item>
             </a-list>
           </a-card>
@@ -45,7 +45,7 @@
 
           <a-card v-auth :body-style="{ padding: '12px' }" class="mt-4">
             <div class="flex justify-between align-center">
-              <div>LCD模板</div>
+              <div>LCD</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
             <a-divider></a-divider>

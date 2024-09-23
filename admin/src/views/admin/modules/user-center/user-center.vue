@@ -1,13 +1,13 @@
 <template>
   <div>
     <a-tabs>
-      <a-tab-pane key="info" :tab="t('用户信息')">
+      <a-tab-pane key="info" :tab="t('基本信息')">
         <UserInfo />
       </a-tab-pane>
       <a-tab-pane key="base" :tab="t('基础配置')">
         <PageSetting />
       </a-tab-pane>
-      <a-tab-pane key="password" tab="密码">
+      <a-tab-pane key="password" :tab="t('修改密码')">
         <a-card>
           <a-form
             layout="vertical"

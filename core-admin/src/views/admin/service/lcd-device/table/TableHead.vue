@@ -63,11 +63,11 @@
         </div>
         <div>
           <a-button-group>
-            <a-button @click="batchDisplay('1')">批量显示</a-button>
-            <a-button @click="batchDisplay('0')">批量隐藏</a-button>
+            <a-button @click="batchDisplay('1')">{{ t["批量显示"] }}</a-button>
+            <a-button @click="batchDisplay('0')">{{ t["批量隐藏"] }}</a-button>
           </a-button-group>
 
-          <a-button type="text" @click="group">自动分组</a-button>
+          <a-button type="text" @click="group">{{ t["自动分组"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -103,7 +103,6 @@ const updateConfig = {
 };
 const tc = translate("公共模块");
 const t = translate("LCD设备");
-
 const group = async () => {
   await resp(automaticGrouping);
   list();

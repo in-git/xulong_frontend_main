@@ -29,14 +29,11 @@
               <a-form-item :label="t('路由')" name="path" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
-              <a-form-item :label="t('选择图标')" name="icon" required>
+              <a-form-item :label="t('选择图标')" name="icon">
                 <IconSelector v-model="form.icon" name="icon"></IconSelector>
               </a-form-item>
               <a-form-item :label="t('是否显示')" name="hidden">
-                <LocalOptions
-                  v-model:value="form.visible"
-                  :option="SYSTEM_OPTION_TYPE.IS"
-                ></LocalOptions>
+                <LocalOptions v-model="form.visible" :option="SYSTEM_OPTION_TYPE.IS"></LocalOptions>
               </a-form-item>
               <a-form-item :label="t('排序')" name="orderNum">
                 <a-input-number
@@ -46,10 +43,7 @@
                 ></a-input-number>
               </a-form-item>
               <a-form-item :label="t('是否为链接')" name="isFrame">
-                <LocalOptions
-                  v-model:value="form.isFrame"
-                  :option="SYSTEM_OPTION_TYPE.IS"
-                ></LocalOptions>
+                <LocalOptions v-model="form.isFrame" :option="SYSTEM_OPTION_TYPE.IS"></LocalOptions>
               </a-form-item>
             </a-col>
           </a-row>

@@ -31,7 +31,7 @@
         </template>
 
         <template v-else-if="column.key === 'status'">
-          {{ getLabel(statusOptions, record.status) }}
+          {{ getLabel(translateOptions(statusOptions), record.status) }}
         </template>
       </template>
     </a-table>
@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from '@/utils/common/common';
+import { formatColumns, translateOptions } from '@/utils/common/common';
 import { columnsRef } from '../data/columns';
 import { list, edit, remove } from '../data/curd';
 import { query, table } from '../data/data';

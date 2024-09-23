@@ -1,5 +1,5 @@
 <template>
-  <a-card class="mt-4" title="翻转" :body-style="{ padding: '12px' }">
+  <a-card class="mt-4" :title="t['翻转']" :body-style="{ padding: '12px' }">
     <div class="flex gc-4 justify-between">
       <div
         v-for="(item, key) in data"
@@ -16,8 +16,10 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 
+const t = translate("模板模块");
 const emit = defineEmits(["change"]);
 const active = ref(0);
 

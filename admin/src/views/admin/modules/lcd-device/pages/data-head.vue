@@ -2,7 +2,7 @@
   <div>
     <a-card :title="t('设备')">
       <template #extra>
-        <XVisible v-model:value="displayFilter" />
+        <XVisible v-model="displayFilter" />
       </template>
       <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
         <a-form-item :label="t('搜索')">

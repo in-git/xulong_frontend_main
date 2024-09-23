@@ -1,12 +1,12 @@
 <template>
   <div>
     <a-sub-menu
-      :title="t(item.meta.title)"
+      :title="getTitle(item)"
       :key="item.id"
       v-if="item.children && item.children?.length > 0 && !item.hidden"
     >
       <template #icon>
-        <Icon :title="t(item.meta.title).slice(0, 1)"></Icon>
+        <Icon :title="getTitle(item).slice(0, 1)"></Icon>
       </template>
       <template v-if="!item.hidden">
         <template v-for="m in item.children">
@@ -16,9 +16,9 @@
             </template>
             <a-menu-item v-else :key="m.id">
               <template #icon>
-                <Icon :title="t(m.meta?.title).slice(0, 1)"></Icon>
+                <Icon :title="getTitle(m).slice(0, 1)"></Icon>
               </template>
-              {{ t(m.meta.title) }}
+              {{ getTitle(m) }}
             </a-menu-item>
           </template>
         </template>
@@ -26,9 +26,9 @@
     </a-sub-menu>
     <a-menu-item v-else-if="!item.hidden" :key="`${item.id}`">
       <template #icon>
-        <Icon :title="item.meta?.title.slice(0, 1)"></Icon>
+        <Icon :title="getTitle(item).slice(0, 1)"></Icon>
       </template>
-      {{ t(item.meta.title) }}
+      {{ getTitle(item) }}
     </a-menu-item>
   </div>
 </template>
@@ -40,6 +40,13 @@ import Icon from './Icon.vue';
 const { t } = useI18n();
 
 defineProps<{ item: UserRouter }>();
+
+const getTitle = (item: UserRouter) => {
+  if (item.meta?.title) {
+    return t(item.meta.title);
+  }
+  return item.meta?.title;
+};
 </script>
 
 <style lang="scss" scoped>
