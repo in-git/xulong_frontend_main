@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t('模板管理')">
-      <a-form :label-col="{ span: 2 }" label-align="left">
+      <a-form :label-col="{ span: 3 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <a-input-search
             placeholder="请输入模版名称"
@@ -12,7 +12,7 @@
             @search="search"
           ></a-input-search>
         </a-form-item>
-        <a-form-item label="选择范围">
+        <a-form-item :label="t('数据范围')">
           <Scope @change="search" v-model="query.scope" />
         </a-form-item>
         <a-form-item :label="t('价签尺寸')">

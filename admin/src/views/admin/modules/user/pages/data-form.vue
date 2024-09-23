@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-page-header class="pt-0" @back="back" title="填写表单"></a-page-header>
+    <a-page-header class="pt-0" @back="back" :title="t('填写表单')"></a-page-header>
     <a-spin :spinning="table.loading" class="w-[100%]" v-if="userInfo">
       <a-form
         layout="vertical"

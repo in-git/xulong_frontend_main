@@ -9,7 +9,7 @@
       :label-col="{ span: 4 }"
       :wrapper-col="{ span: 8 }"
     >
-      <a-page-header class="pt-0" @back="back" title="填写表单">
+      <a-page-header class="pt-0" @back="back" :title="t('填写表单')">
         <template #extra>
           <a-button html-type="submit" type="primary" :disabled="currentStep !== 2">保存</a-button>
         </template>

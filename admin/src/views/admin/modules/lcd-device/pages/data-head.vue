@@ -4,7 +4,7 @@
       <template #extra>
         <XVisible v-model="displayFilter" />
       </template>
-      <a-form :label-col="{ span: 2 }" label-align="left" v-if="displayFilter">
+      <a-form :label-col="{ span: 3 }" label-align="left" v-if="displayFilter">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
@@ -19,7 +19,7 @@
           </div>
         </a-form-item>
 
-        <a-form-item label="选择范围">
+        <a-form-item :label="t('数据范围')">
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
         <a-form-item :label="t('设备尺寸')">
