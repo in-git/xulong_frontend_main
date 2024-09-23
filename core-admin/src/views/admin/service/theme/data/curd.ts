@@ -9,6 +9,8 @@ export const list = async () => {
   table.value.loading = true;
   const data = await listTheme(query.value);
   table.value.data = data.rows;
+  console.log(table.value.data);
+
   query.value.total = data.total;
   table.value.loading = false;
 };

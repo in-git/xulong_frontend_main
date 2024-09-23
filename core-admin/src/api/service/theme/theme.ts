@@ -5,7 +5,7 @@ import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
-export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme>> {
+export function listTheme(query?: IQueryParams) {
   return http.request({
     url: "/theme/template/list",
     method: "get",

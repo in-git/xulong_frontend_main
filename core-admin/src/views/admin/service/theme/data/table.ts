@@ -1,9 +1,10 @@
+import { LcdThemeResponse } from "@/api/service/theme/theme";
 import { LcdTheme } from "@/api/service/theme/types";
 import { useQuery, useTable } from "@/hook/useTableConfig";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
-export const table = useTable<LcdTheme>();
+export const table = useTable<LcdThemeResponse>();
 
 // 查询参数
 export const query = ref<IQueryParams>({

@@ -8,7 +8,6 @@ import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import Components from 'unplugin-vue-components/vite';
 import { fileURLToPath, URL } from 'url';
 import { defineConfig } from 'vite';
-import OptimizationPersist from 'vite-plugin-optimize-persist';
 import PkgConfig from 'vite-plugin-package-config';
 
 /* 配置信息 */
@@ -18,7 +17,6 @@ export default defineConfig(() => {
     base: '/',
     plugins: [
       PkgConfig(),
-      OptimizationPersist(),
       vue(),
       codeInspectorPlugin({
         bundler: 'vite',

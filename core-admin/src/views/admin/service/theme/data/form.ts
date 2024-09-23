@@ -6,17 +6,23 @@ export const showForm = ref(false);
 const formObj: LcdTheme = {
   themeId: "",
   themeName: "",
-  themeBoard: "",
-  deptId: null,
-  width: undefined,
-  height: undefined,
-  background: "",
-  scale: 1,
-  image: [],
-  imgSrc: "",
+  groupsId: "",
+  groupsIndex: 0,
   category: "",
-  share: "1",
-  major: "0"
+  scale: 0,
+  width: 0,
+  height: 0,
+  background: "",
+  texture: "",
+  imgSrc: "",
+  videoArea: 0,
+  share: "",
+  func: "",
+  priority: 0,
+  image: null,
+  deptId: "",
+  createTime: "",
+  updateTime: null
 };
 
 export const themForm = ref<LcdTheme>({

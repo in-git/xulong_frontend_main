@@ -3,15 +3,27 @@ import { DragBox } from "@/views/admin/service/theme/board/data/types";
 export interface LcdTheme {
   themeId: string;
   themeName: string;
-  themeBoard: string;
-  deptId: null;
-  width?: number;
-  height?: number;
-  background: string;
-  image: DragBox[];
-  scale: number;
-  imgSrc: string;
+  groupsId: string;
+  groupsIndex: number;
   category: string;
-  share: "0" | "1";
-  major: "0" | "1";
+  scale: number;
+  width: number;
+  height: number;
+  background: string;
+  texture: string;
+  imgSrc: string;
+  videoArea: number;
+  share: string;
+  func: string;
+  priority: number;
+  image: null;
+  deptId: string;
+  createTime: string;
+  updateTime: null | string;
+}
+export interface LcdThemeResponse {
+  groupId: string;
+  name: string;
+  count: number;
+  items: LcdTheme[];
 }
