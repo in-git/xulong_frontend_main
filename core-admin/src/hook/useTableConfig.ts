@@ -53,8 +53,8 @@ export const useQuery = (query?: IQueryParams) => {
     ...Object.assign(obj, query)
   });
 };
-export const useTable = (config: Partial<TableConfig>) => {
-  const data: TableConfig = {
+export const useTable = <T>(config?: Partial<TableConfig<T>>) => {
+  const data: TableConfig<T> = {
     data: [],
     loading: false,
     rowKey: ""

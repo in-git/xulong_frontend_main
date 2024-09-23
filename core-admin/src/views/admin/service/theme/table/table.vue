@@ -1,48 +1,17 @@
 <template>
   <div>
     <TableHead />
-    <a-table
-      v-model:selected-keys="keys"
-      :row-key="table.rowKey"
-      :row-selection="{
-        selectedRowKeys: keys
-      }"
-      :loading="table.loading"
-      :data="table.data"
-      :bordered="false"
-      class="table-container"
-      :columns="formatColumns(columns.columns, '公共模块')"
-      :pagination="{
-        current: query.pageNum,
-        total: query.total,
-        pageSize: query.pageSize
-      }"
-      @page-size-change="pageSizeChange"
-      @page-change="pageChange"
-    >
-      <template #imgSrc="{ record }">
-        <a-image :src="record.imgSrc" height="120px"></a-image>
-      </template>
-      <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-dropdown-button
-            size="mini"
-            :disabled="isSelf(record.deptId)"
-            @click="edit(record[table.rowKey])"
-          >
-            <IconEdit />
-            <template #content>
-              <a-doption @click="del(record[table.rowKey])">
-                <template #icon>
-                  <IconDelete />
-                </template>
-                {{ tc["删除"] }}
-              </a-doption>
+    <div>
+      <ul class="flex g-4">
+        <li v-for="(item, key) in table.data" :key="key">
+          <a-card>
+            <template #cover>
+              <img :src="item.background" />
             </template>
-          </a-dropdown-button>
-        </div>
-      </template>
-    </a-table>
+          </a-card>
+        </li>
+      </ul>
+    </div>
   </div>
 </template>
 
