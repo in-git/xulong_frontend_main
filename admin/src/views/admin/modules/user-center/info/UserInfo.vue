@@ -1,15 +1,15 @@
 <template>
   <a-card>
     <a-descriptions title="基础信息" v-if="profile">
-      <a-descriptions-item label="用户名">
+      <a-descriptions-item :label="t('用户名')">
         {{ profile.user.nickName }}
       </a-descriptions-item>
-      <a-descriptions-item label="电话">{{ profile.user.telephone }}</a-descriptions-item>
-      <a-descriptions-item label="平台">{{ profile.user.platform }}</a-descriptions-item>
-      <a-descriptions-item label="语言">{{ profile.user.lang }}</a-descriptions-item>
-      <a-descriptions-item label="门店编号">{{ profile.user.storeNo }}</a-descriptions-item>
-      <a-descriptions-item label="身份">{{ profile.roleGroup }}</a-descriptions-item>
-      <a-descriptions-item label="邮箱">{{ profile.user.email }}</a-descriptions-item>
+      <a-descriptions-item :label="t('电话')">{{ profile.user.telephone }}</a-descriptions-item>
+      <a-descriptions-item :label="t('平台')">{{ profile.user.platform }}</a-descriptions-item>
+      <a-descriptions-item :label="t('语言')">{{ profile.user.lang }}</a-descriptions-item>
+      <a-descriptions-item :label="t('门店编号')">{{ profile.user.storeNo }}</a-descriptions-item>
+      <a-descriptions-item :label="t('身份')">{{ profile.roleGroup }}</a-descriptions-item>
+      <a-descriptions-item :label="t('邮箱')">{{ profile.user.email }}</a-descriptions-item>
       <a-descriptions-item label="oss">{{ profile.oss }}</a-descriptions-item>
     </a-descriptions>
     <a-empty v-else></a-empty>
@@ -25,23 +25,23 @@
         span: 6,
       }"
     >
-      <a-form-item label="头像" name="email">
+      <a-form-item :label="t('头像')" name="email">
         <a-avatar :size="42" v-model:value="profile.user.avatar"></a-avatar>
       </a-form-item>
 
-      <a-form-item label="昵称" name="nickName">
+      <a-form-item :label="t('昵称')" name="nickName">
         <a-input v-model:value="profile.user.nickName"></a-input>
       </a-form-item>
 
-      <a-form-item label="邮箱" name="email">
+      <a-form-item :label="t('邮箱')" name="email">
         <a-input v-model:value="profile.user.email"></a-input>
       </a-form-item>
 
-      <a-form-item label="手机号码" name="telephone">
+      <a-form-item :label="t('手机号码')" name="telephone">
         <a-input v-model:value="profile.user.telephone"></a-input>
       </a-form-item>
 
-      <a-button htmlType="submit" type="primary">保存</a-button>
+      <a-button htmlType="submit" type="primary">{{ t('保存') }}</a-button>
     </a-form>
   </a-card>
 </template>
@@ -51,6 +51,7 @@ import type { AccountInfo } from '@/api/modules/user/types';
 import { getUserProfile, updateUserProfile } from '@/api/modules/user/user';
 import { notify } from '@/utils/common/common';
 
+const { t } = useI18n();
 const profile = ref<AccountInfo>();
 const getData = async () => {
   const { data } = await getUserProfile();

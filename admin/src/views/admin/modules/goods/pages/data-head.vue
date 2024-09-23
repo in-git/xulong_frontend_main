@@ -38,7 +38,7 @@
         <div class="flex gap-4">
           <a-dropdown>
             <a-button type="text">
-              共享
+              {{ t('共享') }}
               <DownOutlined class="text-[10px]" />
             </a-button>
             <template #overlay>
@@ -78,7 +78,7 @@ import { productShareOptions } from '../data/options';
 const createConfig: UploadGroupParams = {
   downloadLink: `/goods/goods/xlsx`,
   uploadLink: `/goods/goods/xlsx`,
-  uploadText: '商品批量添加',
+  uploadText: t('商品批量添加'),
   uploadType: '0',
   downloadType: '0',
   showResult: false,
@@ -86,7 +86,7 @@ const createConfig: UploadGroupParams = {
 const updateConfig: UploadGroupParams = {
   downloadLink: `/goods/goods/xlsx`,
   uploadLink: `/goods/goods/xlsx`,
-  uploadText: '商品批量改价',
+  uploadText: t('商品批量改价'),
   uploadType: '1',
   downloadType: '1',
   showResult: false,

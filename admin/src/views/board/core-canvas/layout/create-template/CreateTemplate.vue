@@ -4,18 +4,18 @@
       <a-card>
         <div class="flex justify-between items-center">
           <div class="flex justify-between items-center gap-x-12">
-            <div class="text-nowrap">模板名称</div>
-            <a-input v-model:value="stageConfig.name" placeholder="请输入模板名称"></a-input>
+            <div class="text-nowrap">{{ t('模板名称') }}</div>
+            <a-input v-model:value="stageConfig.name" :placeholder="t('请输入模板名称')"></a-input>
           </div>
           <div>
-            <a-button type="primary" @click="confirm">确定</a-button>
+            <a-button type="primary" @click="confirm">{{ t('确定') }}</a-button>
           </div>
         </div>
       </a-card>
 
       <div class="flex-1 flex gap-x-8">
         <div class="sidebar w-[300px]">
-          <a-card title="价签颜色" :bordered="false">
+          <a-card :title="t('价签颜色')" :bordered="false">
             <a-list :bordered="false">
               <a-list-item
                 v-for="(item, key) in deviceColorList"
@@ -23,14 +23,14 @@
                 :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
                 @click="selectColor(item.value)"
               >
-                {{ item.label }}
+                {{ t(item.label) }}
               </a-list-item>
             </a-list>
           </a-card>
 
           <Flip @change="onChange"></Flip>
 
-          <a-card :bordered="false" title="分屏">
+          <a-card :bordered="false" :title="t('分屏')">
             <div class="flex gap-8">
               <a-card
                 :body-style="{ padding: '1rem' }"
@@ -46,13 +46,13 @@
 
           <a-card v-admin :body-style="{ padding: '12px' }" class="mt-4">
             <div class="flex justify-between items-center">
-              <div>LCD模板</div>
+              <div>LCD</div>
               <a-checkbox v-model:checked="stageConfig.lcd"></a-checkbox>
             </div>
           </a-card>
         </div>
         <div class="device-size flex-1">
-          <a-card title="价签尺寸" :bordered="false" :body-style="{ padding: '12px' }">
+          <a-card :title="t('价签尺寸')" :bordered="false" :body-style="{ padding: '12px' }">
             <ul class="grid grid-cols-4 gap-4">
               <li
                 v-for="(item, key) in resolutionList"
@@ -93,7 +93,7 @@ import { type IDirection, splitScreen, directions } from './create-template';
 import type { IResolution } from '@/api/modules/data/resolution';
 
 const deviceColorList = ref();
-
+const { t } = useI18n();
 const emit = defineEmits(['update:show']);
 
 const selectDirection = (item: IDirection) => {

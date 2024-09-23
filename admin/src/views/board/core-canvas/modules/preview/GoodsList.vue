@@ -2,7 +2,7 @@
   <div class="goods-list flex flex-col">
     <div class="py-4 border-bottom sticky-top header flex justify-between px-4">
       <div class="flex items-center">
-        <span>商品列表 [{{ goods.total }}]</span>
+        <span>{{ t('商品列表') }} [{{ goods.total }}]</span>
       </div>
     </div>
     <a-card :bordered="false" :body-style="{ padding: '0' }">
@@ -31,17 +31,19 @@ const goods = ref({
   list: [] as any,
   total: 0,
 });
-onMounted(() => {
-  listGoods({
+
+const { t } = useI18n();
+const active = ref(-1);
+onMounted(async () => {
+  const { data } = await listGoods({
     pageSize: 20,
     pageNum: 1,
     total: 0,
-  }).then(({ data }) => {
-    goods.value.list = data.rows;
-    goods.value.total = data.total;
   });
+  goods.value.list = data.rows;
+  goods.value.total = data.total;
 });
-const active = ref(-1);
+
 /**
  * 注释: 选择商品触发
  *

@@ -12,10 +12,10 @@
       <div class="text-12">抖动</div>
       <a-radio-group v-model:value="isDithered" @change="setImageisDithered">
         <a-radio :value="false">
-          <span class=" ">原图</span>
+          <span>原图</span>
         </a-radio>
         <a-radio :value="true">
-          <span class=" ">抖动</span>
+          <span>抖动</span>
         </a-radio>
       </a-radio-group>
     </div>

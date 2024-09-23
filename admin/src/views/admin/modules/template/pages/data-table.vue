@@ -29,7 +29,7 @@
             {{ t('编辑') }}
             <EditOutlined />
           </a-button>
-          <a-button type="link" @click="draw(record as any)">绘制</a-button>
+          <a-button type="link" @click="draw(record as any)">{{ t('绘制') }}</a-button>
           <XConfirm @confirm="remove(record[table.rowKey])">
             <a-button danger type="link">
               <DeleteOutlined />

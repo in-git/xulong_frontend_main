@@ -3,16 +3,16 @@
     <div class="flex justify-between items-center px-4">
       <div class="flex flex-1">
         <div class="mr-4 flex gap-x-4 x-button px-4 items-center">
-          <a-popover trigger="click" placement="rightTop" title="警告">
+          <a-popover trigger="click" placement="rightTop" :title="t('警告')">
             <a-button type="ghost">
               <HomeOutlined />
             </a-button>
             <template #content>
-              请保存内容后再退出
+              {{ t('请保存内容后再退出') }}
               <a-divider class="my-4" />
               <div class="flex gap-x-4">
-                <a-button @click="clear">确定</a-button>
-                <a-button>取消</a-button>
+                <a-button @click="clear">{{ t('确定') }}</a-button>
+                <a-button>{{ t('取消') }}</a-button>
               </div>
             </template>
           </a-popover>
@@ -27,8 +27,8 @@
           <a-input v-model:value="stageConfig.name" type="text" />
         </span>
         <div class="flex items-center gap-x-4">
-          <a-button @click="save">保存</a-button>
-          <a-button type="primary" @click="preview">预览</a-button>
+          <a-button @click="save">{{ t('保存') }}</a-button>
+          <a-button type="primary" @click="preview">{{ t('预览') }}</a-button>
         </div>
       </div>
       <div class="flex-1">
@@ -52,6 +52,7 @@ import { downloadText } from '../utils/dom.utils';
 import { HomeOutlined, type ExportOutlined } from '@ant-design/icons-vue';
 
 const router = useRouter();
+const { t } = useI18n();
 const clear = () => {
   router.back();
 };

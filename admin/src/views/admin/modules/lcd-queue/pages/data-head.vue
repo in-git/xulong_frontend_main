@@ -13,7 +13,6 @@
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">
-          <a-button type="primary" @click="create">{{ t('新建') }}</a-button>
           <a-button @click="list" :loading="table.loading">{{ t('刷新') }}</a-button>
         </div>
         <div class="flex gap-4">

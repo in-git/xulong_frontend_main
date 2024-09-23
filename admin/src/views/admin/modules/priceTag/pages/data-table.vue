@@ -25,7 +25,7 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'operation'">
-          <a-button type="link" @click="distribution(record as ITag)">下发</a-button>
+          <a-button type="link" @click="distribution(record as ITag)">{{ t('下发') }}</a-button>
           <a-button type="link" @click="edit(record[table.rowKey])">
             {{ t('编辑') }}
             <EditOutlined />

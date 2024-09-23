@@ -1,10 +1,10 @@
 <template>
   <div>
     <a-tabs>
-      <a-tab-pane key="info" tab="用户信息">
+      <a-tab-pane key="info" :tab="t('用户信息')">
         <UserInfo />
       </a-tab-pane>
-      <a-tab-pane key="base" tab="基础配置">
+      <a-tab-pane key="base" :tab="t('基础配置')">
         <PageSetting />
       </a-tab-pane>
       <a-tab-pane key="password" tab="密码">
@@ -18,13 +18,13 @@
               span: 6,
             }"
           >
-            <a-form-item label="旧密码" name="oldPassword">
+            <a-form-item :label="t('旧密码')" name="oldPassword">
               <a-input-password v-model:value="passwordForm.oldPassword" />
             </a-form-item>
-            <a-form-item label="新密码" name="newPassword">
+            <a-form-item :label="t('新密码')" name="newPassword">
               <a-input-password v-model:value="passwordForm.newPassword" />
             </a-form-item>
-            <a-form-item label="确定密码" name="confirmPassword">
+            <a-form-item :label="t('确定密码')" name="confirmPassword">
               <a-input-password v-model:value="passwordForm.confirmPassword" />
             </a-form-item>
             <a-button type="primary" htmlType="submit">{{ t('保存') }}</a-button>
@@ -43,6 +43,7 @@ import type { Rule } from 'ant-design-vue/es/form';
 import { notify } from '@/utils/common/common';
 import { logoff } from '@/api/modules/user/utils';
 
+const { t } = useI18n();
 const passwordForm = ref({
   oldPassword: '',
   newPassword: '',

@@ -15,7 +15,7 @@
         <a-form-item label="选择范围">
           <Scope @change="search" v-model="query.scope" />
         </a-form-item>
-        <a-form-item label="选择尺寸">
+        <a-form-item :label="t('价签尺寸')">
           <EslResolutions @change="search" v-model="query.resolutionId" />
         </a-form-item>
       </a-form>

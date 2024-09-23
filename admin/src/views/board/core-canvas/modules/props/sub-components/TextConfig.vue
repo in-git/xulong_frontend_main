@@ -6,7 +6,7 @@
       <div v-if="currentShape.type === 'd-text'" class="text-12">
         <a-typography-text type="warning">
           <InfoCircleFilled />
-          谨慎修改
+          {{ t('谨慎修改') }}
         </a-typography-text>
       </div>
     </div>
@@ -15,7 +15,7 @@
         <div></div>
         <a-row>
           <a-col :span="8">
-            <div>字体大小</div>
+            <div>{{ t('字体大小') }}</div>
           </a-col>
           <a-col :span="16">
             <a-input-number v-model:value="currentShape.fontSize"></a-input-number>
@@ -23,7 +23,7 @@
         </a-row>
         <a-row :gutter="12" justify="end">
           <a-col :span="8">
-            <div>字体</div>
+            <div>{{ t('字体') }}</div>
           </a-col>
           <a-col :span="16">
             <a-select
@@ -37,21 +37,21 @@
         </a-row>
         <a-row>
           <a-col :span="8">
-            <div>背景颜色</div>
+            <div>{{ t('背景颜色') }}</div>
           </a-col>
           <a-col :span="16"><ColorPicker v-model="currentShape.bgcolor"></ColorPicker></a-col>
         </a-row>
         <!--  -->
         <a-row>
           <a-col :span="8">
-            <div>字体颜色</div>
+            <div>{{ t('字体颜色') }}</div>
           </a-col>
           <a-col :span="16"><ColorPicker v-model="currentShape.textColor"></ColorPicker></a-col>
         </a-row>
         <!--  -->
         <a-row>
           <a-col :span="8">
-            <div>换行</div>
+            <div>{{ t('换行') }}</div>
           </a-col>
           <a-col :span="16">
             <a-radio-group v-model:value="currentShape.wrap" :options="wrapOptions"></a-radio-group>
@@ -59,7 +59,7 @@
         </a-row>
         <a-row>
           <a-col :span="8">
-            <div>对齐</div>
+            <div>{{ t('对齐') }}</div>
           </a-col>
           <a-col :span="16">
             <TextPosition v-model:value="currentShape.textPosition" />
@@ -69,30 +69,32 @@
     </a-card>
     <a-card>
       <div class="flex flex-wrap justify-between">
-        <a-checkbox v-model:checked="currentShape.arabic" @change="toArabic">阿拉伯</a-checkbox>
-        <a-checkbox v-model:checked="currentShape.format">分隔符</a-checkbox>
+        <a-checkbox v-model:checked="currentShape.arabic" @change="toArabic">
+          {{ t('阿拉伯') }}
+        </a-checkbox>
+        <a-checkbox v-model:checked="currentShape.format">{{ t('分隔符') }}</a-checkbox>
         <a-checkbox v-model:checked="currentShape.overflow">
-          <span>超出隐藏</span>
+          <span>{{ t('超出隐藏') }}</span>
         </a-checkbox>
         <a-checkbox v-model:checked="currentShape.bold">
-          <span>加粗</span>
+          <span>{{ t('加粗') }}</span>
         </a-checkbox>
         <a-checkbox v-model:checked="underline" @change="setUnderline">
-          <span>下划线</span>
+          <span>{{ t('下划线') }}</span>
         </a-checkbox>
         <a-checkbox v-model:checked="lineThrough" @change="setLineThrough">
-          <span>删除线</span>
+          <span>{{ t('删除线') }}</span>
         </a-checkbox>
         <a-checkbox v-model:checked="currentShape.wordWrap">
-          <span>单词换行</span>
+          <span>{{ t('单词换行') }}</span>
         </a-checkbox>
       </div>
       <div class="flex gap-4 items-center">
         <div v-if="currentShape.type === 'd-text'" class="flex justify-between items-center gap-2">
-          <div>显示小数</div>
+          <div>{{ t('显示小数') }}</div>
           <a-switch size="small" v-model:checked="currentShape.decimal.hasDecimal"></a-switch>
         </div>
-        <a-button @click="textCheckout">自动宽高</a-button>
+        <a-button @click="textCheckout">{{ t('自动宽高') }}</a-button>
       </div>
     </a-card>
 
@@ -115,6 +117,7 @@ import TextPosition from './TextPosition.vue';
 import DynamicConfig from './components/DynamicConfig.vue';
 import { InfoCircleFilled } from '@ant-design/icons-vue';
 
+const { t } = useI18n();
 /**
  * 注释: 打开文本高级配置
  *

@@ -1,22 +1,22 @@
 <template>
   <div>
     <a-collapse v-model:active-key="activeKeys">
-      <a-collapse-panel key="1" header="静态模板">
+      <a-collapse-panel key="1" :header="t('静态模板')">
         <ul class="grid grid-cols-3">
           <template v-for="item in allShapeNav" :key="item.title">
-            <a-tooltip :title="item.title">
+            <a-tooltip :title="t(item.title)">
               <li
                 class="component-item"
                 @click="selectNav(item)"
                 @mouseenter="item.showSubItems = true"
               >
-                <div class="item-desc">{{ item.title }}</div>
+                <div class="item-desc">{{ t(item.title) }}</div>
               </li>
             </a-tooltip>
           </template>
         </ul>
       </a-collapse-panel>
-      <a-collapse-panel key="2" header="动态模板">
+      <a-collapse-panel key="2" :header="t('动态模板')">
         <ul class="grid grid-cols-3">
           <li
             v-for="(item, key) in dynamicImageList"
@@ -24,11 +24,11 @@
             class="component-item"
             @click="item.event"
           >
-            <div class="item-desc">{{ item.text }}</div>
+            <div class="item-desc">{{ t(item.text) }}</div>
           </li>
         </ul>
       </a-collapse-panel>
-      <a-collapse-panel key="3" header="动态文本">
+      <a-collapse-panel key="3" :header="t('动态文本')">
         <ul class="grid grid-cols-3">
           <li
             v-for="(item, key) in filedList"
@@ -46,7 +46,7 @@
           class="load-more text-center cursor-pointer"
           @click="loadMore"
         >
-          加载全部
+          {{ t('加载全部') }}
         </div>
       </a-collapse-panel>
     </a-collapse>
@@ -70,6 +70,7 @@ import {
 } from '../../event/shape.create';
 import { IType } from '../../types/IShape';
 
+const { t } = useI18n();
 const activeKeys = ref(['1', '2', '3']);
 const query = ref({
   total: 0,

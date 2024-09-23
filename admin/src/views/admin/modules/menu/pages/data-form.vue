@@ -6,7 +6,7 @@
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
           <a-row :gutter="24">
             <a-col :span="12">
-              <a-form-item label="父级菜单" name="parentId">
+              <a-form-item :label="t('父级菜单')" name="parentId">
                 <a-tree-select
                   :field-names="{
                     label: 'menuName',
@@ -17,35 +17,35 @@
                   :treeData="treeData"
                 ></a-tree-select>
               </a-form-item>
-              <a-form-item label="菜单名称" name="menuName">
+              <a-form-item :label="t('菜单名称')" name="menuName">
                 <a-input allow-clear v-model:value="form.menuName" />
               </a-form-item>
-              <a-form-item label="菜单类型" name="menuType">
+              <a-form-item :label="t('菜单类型')" name="menuType">
                 <a-radio-group :options="menuTypeOptions" v-model:value="form.menuType" />
               </a-form-item>
-              <a-form-item label="组件路径" name="component" v-if="form.menuType === 'C'">
+              <a-form-item :label="t('组件路径')" name="component" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.component" />
               </a-form-item>
-              <a-form-item label="路由" name="path" v-if="form.menuType === 'C'">
+              <a-form-item :label="t('路由')" name="path" v-if="form.menuType === 'C'">
                 <a-input allow-clear v-model:value="form.path" />
               </a-form-item>
-              <a-form-item label="选择图标" name="icon" required>
+              <a-form-item :label="t('选择图标')" name="icon" required>
                 <IconSelector v-model="form.icon" name="icon"></IconSelector>
               </a-form-item>
-              <a-form-item label="是否显示" name="hidden">
+              <a-form-item :label="t('是否显示')" name="hidden">
                 <LocalOptions
                   v-model:value="form.visible"
                   :option="SYSTEM_OPTION_TYPE.IS"
                 ></LocalOptions>
               </a-form-item>
-              <a-form-item label="排序" name="orderNum">
+              <a-form-item :label="t('排序')" name="orderNum">
                 <a-input-number
                   :min="0"
                   v-model:value="form.orderNum"
                   class="w-[100%]"
                 ></a-input-number>
               </a-form-item>
-              <a-form-item label="是否为链接" name="isFrame">
+              <a-form-item :label="t('是否为链接')" name="isFrame">
                 <LocalOptions
                   v-model:value="form.isFrame"
                   :option="SYSTEM_OPTION_TYPE.IS"

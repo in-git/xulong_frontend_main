@@ -6,7 +6,7 @@
       v-if="!pageStore.$state.collapsed"
     >
       <template #cover>
-        <XImage style="object-fit: contain" :height="84" :src="image" v-if="!!image" />
+        <XImage style="object-fit: cover" :height="84" :src="image" v-if="!!image" />
       </template>
       <div class="flex justify-between items-center">
         <span class="font-bold text-[1.5rem]">{{ t('菜单') }}</span>

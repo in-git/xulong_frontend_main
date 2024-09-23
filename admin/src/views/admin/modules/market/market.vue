@@ -11,7 +11,7 @@
             class="w-fit"
           ></a-input-search>
         </a-form-item>
-        <a-form-item label="选择尺寸">
+        <a-form-item :label="t('选择尺寸')">
           <EslResolutions @change="search" :options="resolutionList" v-model="query.resolutionId" />
         </a-form-item>
       </a-form>
@@ -44,13 +44,13 @@
       <a-empty v-else />
     </a-card>
 
-    <a-modal :footer="false" centered v-model:open="visible" title="复制并使用">
+    <a-modal :footer="false" centered v-model:open="visible" :title="t('复制并使用')">
       <a-card>
         <a-form @finish="submit" layout="vertical" :model="newTemplate">
-          <a-form-item name="rename" label="新的模版名" required>
+          <a-form-item name="rename" :label="t('模板名称')" required>
             <a-input v-model:value="newTemplate.rename"></a-input>
           </a-form-item>
-          <a-button type="primary" htmlType="submit">确定</a-button>
+          <a-button type="primary" htmlType="submit">{{ t('确定') }}</a-button>
         </a-form>
       </a-card>
     </a-modal>

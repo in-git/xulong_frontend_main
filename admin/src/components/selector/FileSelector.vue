@@ -2,7 +2,7 @@
   <div class="file-selector fixed flex justify-center items-center flex-col" v-if="visible">
     <a-card class="wrapper w-[80vw] overflow-y-auto">
       <div class="flex justify-between items-center mb-4">
-        <div class="text-[1.5rem] font-bold">选择文件</div>
+        <div class="text-[1.5rem] font-bold">{{ t('选择素材') }}</div>
         <div class="system__icon" @click="visible = !visible">
           <CloseOutlined />
         </div>
@@ -12,15 +12,17 @@
           <div>
             <div class="flex justify-between items-center">
               <a-button @click="listLibrary" :loading="table.loading">{{ t('刷新') }}</a-button>
-              <a-button type="primary" @click="confirm" :disabled="!selected">确定</a-button>
+              <a-button type="primary" @click="confirm" :disabled="!selected">
+                {{ t('确定') }}
+              </a-button>
             </div>
           </div>
           <div class="flex gap-12">
-            <span>素材尺寸</span>
+            <span>{{ t('素材尺寸') }}</span>
             <LibrarySizeOptions v-model="query.sizeId" @change="listLibrary"></LibrarySizeOptions>
           </div>
           <div class="flex gap-12">
-            <div>素材名称</div>
+            <div>{{ t('素材名称') }}</div>
             <a-input-search
               allow-clear
               v-model:value="query.name"

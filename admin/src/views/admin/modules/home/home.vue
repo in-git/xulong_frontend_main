@@ -11,7 +11,7 @@
               @click="selectItem(item.router)"
             >
               <div class="text-[1.3rem] font-bold">
-                {{ item.name }}
+                {{ t(item.name) }}
               </div>
               <div class="text-gray-400 mt-6">{{ item.desc }}</div>
             </a-card>

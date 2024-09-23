@@ -12,22 +12,22 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="门店名称" name="storeName">
+          <a-form-item :label="t('门店名称')" name="storeName">
             <a-input allow-clear v-model:value="form.storeName" />
           </a-form-item>
 
-          <a-form-item label="门店管理者" name="storeManager">
+          <a-form-item :label="t('门店管理者')" name="storeManager">
             <a-input allow-clear v-model:value="form.storeManager" />
           </a-form-item>
 
-          <a-form-item label="联系电话" name="telephone">
+          <a-form-item :label="t('联系电话')" name="telephone">
             <a-input allow-clear v-model:value="form.telephone" />
           </a-form-item>
 
-          <a-form-item label="账号" name="storeNo">
+          <a-form-item :label="t('账号')" name="storeNo">
             <a-input allow-clear v-model:value="form.storeName" />
           </a-form-item>
-          <a-form-item label="密码" name="password">
+          <a-form-item :label="t('密码')" name="password">
             <a-input-password allow-clear />
           </a-form-item>
 

@@ -7,7 +7,7 @@
         <a-row>
           <a-col :span="24" class="mb-4">
             <a-card>
-              <a-form-item label="主题背景">
+              <a-form-item :label="t('主题背景')">
                 <div class="flex gap-4">
                   <a-card class="flex-1">
                     <div class="w-full text-center flex gap-12 relative">
@@ -41,7 +41,7 @@
                         type="button"
                         class="border create w-[120px] flex justify-center items-center"
                       >
-                        <span class="text-[2rem]">绘制</span>
+                        <span class="text-[2rem]">{{ t('绘制') }}</span>
                       </button>
                     </div>
                   </a-card>
@@ -51,10 +51,10 @@
           </a-col>
           <a-col :span="24">
             <a-card>
-              <a-form-item label="主题名称" name="themeName">
+              <a-form-item :label="t('主题名称')" name="themeName">
                 <a-input allow-clear class="w-fit" v-model:value="form.themeName" />
               </a-form-item>
-              <a-form-item label="选择尺寸" v-if="!form.themeId" name="sizeId">
+              <a-form-item :label="t('选择尺寸')" v-if="!form.themeId" name="sizeId">
                 <a-radio-group v-model:value="form.sizeId">
                   <a-radio
                     v-for="item in eslResolutionOptions"
@@ -65,28 +65,30 @@
                   </a-radio>
                 </a-radio-group>
               </a-form-item>
-              <a-form-item label="主题分类" name="category">
+              <a-form-item :label="t('主题分类')" name="category">
                 <a-radio-group
                   :options="themeTypeOptions"
                   v-model:value="form.category"
                 ></a-radio-group>
               </a-form-item>
               <div class="flex gap-4">
-                <a-form-item label="宽度" name="width">
+                <a-form-item :label="t('宽度')" name="width">
                   <a-input-number allow-clear disabled class="w-fit" v-model:value="form.width" />
                 </a-form-item>
-                <a-form-item label="高度" name="height">
+                <a-form-item :label="t('高度')" name="height">
                   <a-input-number allow-clear disabled class="w-fit" v-model:value="form.height" />
                 </a-form-item>
               </div>
 
-              <a-form-item label="是否共享">
+              <a-form-item :label="t('是否共享')">
                 <a-radio-group :options="isOptions" v-model:value="form.share"></a-radio-group>
               </a-form-item>
 
               <div class="flex gap-4">
-                <a-button type="primary" htmlType="submit" v-if="form.themeId">保存</a-button>
-                <a-button type="primary" htmlType="submit" v-else>绘制</a-button>
+                <a-button type="primary" htmlType="submit" v-if="form.themeId">
+                  {{ t('保存') }}
+                </a-button>
+                <a-button type="primary" htmlType="submit" v-else>{{ t('绘制') }}</a-button>
                 <a-button @click="reset">{{ t('重置') }}</a-button>
               </div>
             </a-card>
@@ -108,7 +110,7 @@ import type { IResponse } from '@/api/config/types';
 import { list } from '../data/curd';
 import { allowEditMenu, displayCanvas, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
-const { t } = useI18n();
+
 import { themeTypeOptions, eslResolutionOptions } from '../data/options';
 import type { IResolution } from '@/api/modules/data/resolution';
 import { isOptions } from '@/data/system.options';
@@ -116,6 +118,7 @@ import { updateTheme } from '@/api/modules/lcd/theme';
 import { notify } from '@/utils/common/common';
 import { LIBRARY_ENUM } from '@/enum/system';
 
+const { t } = useI18n();
 const visible = ref(false);
 const back = () => {
   allowEditMenu.value = false;

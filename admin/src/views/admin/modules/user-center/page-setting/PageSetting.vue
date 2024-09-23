@@ -3,7 +3,7 @@
     <a-card>
       <a-form :model="pageForm" layout="vertical" @finish="submit">
         <a-form-item
-          label="页面设置"
+          :label="t('页面设置')"
           name="title"
           required
           :wrapper-col="{
@@ -35,7 +35,7 @@
 import { updateDetails } from '@/api/modules/auth/store';
 import { pageForm } from '../data';
 import { notify } from '@/utils/common/common';
-
+const { t } = useI18n();
 const submit = async () => {
   const { data } = await updateDetails(pageForm.value);
   notify(data);

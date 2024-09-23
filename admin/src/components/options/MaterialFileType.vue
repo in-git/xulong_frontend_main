@@ -2,7 +2,7 @@
   <div>
     <a-radio-group
       v-if="materialFileTypeOptions.length > 0"
-      :options="materialFileTypeOptions"
+      :options="translateOptions(materialFileTypeOptions)"
       v-model:value="modelValue"
       v-bind="$attrs"
     ></a-radio-group>
@@ -12,6 +12,7 @@
 
 <script setup lang="ts">
 import { getMaterialFileTypeOptions, materialFileTypeOptions } from '@/api/modules/utils/dict.data';
+import { translateOptions } from '@/utils/common/common';
 
 const modelValue = defineModel('modelValue');
 

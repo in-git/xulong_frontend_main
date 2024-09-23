@@ -6,14 +6,14 @@
         layout="vertical"
         @finish="submit"
         :rules="formRules"
-        :label-col="{ span: 4 }"
+        ::label-col="{ span: 4 }"
         :wrapper-col="{ span: 8 }"
         :model="form"
         ref="formRef"
       >
         <a-form-item>
           <div class="flex justify-between mb-4 px-8">
-            <div>基站列表</div>
+            <div>{{ t('基站列表') }}</div>
             <a-button @click="getStations" :loading="stationTable.loading">
               {{ t('刷新') }}
             </a-button>
@@ -31,19 +31,19 @@
           </a-table>
         </a-form-item>
 
-        <a-form-item label="基站名称" name="stationName">
+        <a-form-item :label="t('基站名称')" name="stationName">
           <a-input allow-clear v-model:value="form.stationName" />
         </a-form-item>
 
-        <a-form-item label="基站编码" name="stationNum">
+        <a-form-item :label="t('基站编码')" name="stationNum">
           <a-input allow-clear v-model:value="form.stationNum" />
         </a-form-item>
 
-        <a-form-item label="基站IP" name="stationIp">
+        <a-form-item :label="t('基站IP')" name="stationIp">
           <a-input allow-clear disabled v-model:value="form.stationIp" />
         </a-form-item>
 
-        <a-form-item label="Mac地址" name="stationIp">
+        <a-form-item label="Mac" name="mac">
           <a-input allow-clear disabled v-model:value="form.mac" />
         </a-form-item>
 

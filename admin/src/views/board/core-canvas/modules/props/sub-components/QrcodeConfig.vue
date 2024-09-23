@@ -2,19 +2,19 @@
   <div>
     <div class="flex flex-col gap-4 text-nowrap">
       <div v-if="currentShape.type !== 'd-qrcode'" class="flex justify-between" fill>
-        <div class="w-[32px]">文字</div>
+        <div class="w-[32px]">{{ t('文字') }}</div>
         <a-input v-model:value="currentShape.text" @change="changeText" class="w-fit"></a-input>
       </div>
       <div class="flex justify-between" fill>
-        <div class="w-[32px]">大小</div>
+        <div class="w-[32px]">{{ t('大小') }}</div>
         <a-input-number v-model:value="currentShape.size" style="width: 120px"></a-input-number>
       </div>
       <div class="flex justify-between" fill>
-        <div class="w-[32px]">背景颜色</div>
+        <div class="w-[32px]">{{ t('背景颜色') }}</div>
         <color-picker v-model="currentShape.bgcolor" @change="setbackgroundColor"></color-picker>
       </div>
       <div class="flex justify-between" fill>
-        <div class="w-[32px]">线条颜色</div>
+        <div class="w-[32px]">{{ t('线条颜色') }}</div>
         <color-picker v-model="currentShape.textColor" @change="setLineColor"></color-picker>
       </div>
     </div>
@@ -25,6 +25,7 @@
 import { previewQrCode } from '@/api/modules/utils/utils';
 import { currentShape } from '../../../data/shapes';
 
+const { t } = useI18n();
 const preview = async () => {
   return previewQrCode({
     text: currentShape.value.text,
@@ -36,8 +37,6 @@ const preview = async () => {
   });
 };
 const setbackgroundColor = async (color: any) => {
-  console.log('change');
-
   currentShape.value.bgcolor = color;
   const qrimage = await preview();
   currentShape.value.src = qrimage.data;

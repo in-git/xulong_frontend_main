@@ -7,20 +7,20 @@
             <CompressOutlined />
           </div>
           <div class="flex items-center user-info" v-if="info">
-            账号信息：
+            {{ t('账号') }}：
             <span class="text-gray-400">用户：</span>
             <span>{{ info.userName }}</span>
             <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">门店编码：</span>
+            <span class="text-gray-400">{{ t('门店编码') }}：</span>
             <EmptyLabel :text="info.storeNo"></EmptyLabel>
             <a-divider type="vertical"></a-divider>
             <span class="text-gray-400">
               <GlobalOutlined />
-              语言：
+              {{ t('语言') }}：
             </span>
             {{ info.lang }}
             <a-divider type="vertical"></a-divider>
-            <span class="text-gray-400">平台：</span>
+            <span class="text-gray-400">{{ t('平台') }}：</span>
             <EmptyLabel :text="info.platform"></EmptyLabel>
           </div>
           <div class="flex items-center">

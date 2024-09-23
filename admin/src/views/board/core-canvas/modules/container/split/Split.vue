@@ -12,13 +12,13 @@
         <div class="dropdown">
           <a-dropdown>
             <div>
-              操作
+              {{ t('操作') }}
               <DownOutlined />
             </div>
             <template #overlay>
               <div style="width: 84px">
-                <a-button @click="copy(item)">复制</a-button>
-                <a-button v-if="copyScreen" @click="paste">粘贴</a-button>
+                <a-button @click="copy(item)">{{ t('复制') }}</a-button>
+                <a-button v-if="copyScreen" @click="paste">{{ t('粘贴') }}</a-button>
               </div>
             </template>
           </a-dropdown>
@@ -35,6 +35,7 @@ import { copyScreen } from '../../../layout/bus';
 import type { IStage } from '../../../types/IStage';
 import { message } from 'ant-design-vue';
 
+const { t } = useI18n();
 const selectItem = (item: IStage) => {
   currentStage.value.subs = [];
   currentStage.value = item;

@@ -22,15 +22,17 @@
         <a-form-item label="选择范围">
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
-        <a-form-item label="设备尺寸">
+        <a-form-item :label="t('设备尺寸')">
           <LibrarySizeOptions v-model="query.resolutionId" @change="search"></LibrarySizeOptions>
         </a-form-item>
-        <a-form-item label="用Excel操作">
+        <a-form-item :label="t('操作')">
           <ExcelVue></ExcelVue>
         </a-form-item>
-        <a-form-item :label="t('操作')">
-          <ActionVue></ActionVue>
-        </a-form-item>
+        <div v-admin>
+          <a-form-item label="管理员">
+            <ActionVue></ActionVue>
+          </a-form-item>
+        </div>
       </a-form>
       <div class="flex justify-between">
         <div class="flex gap-4">

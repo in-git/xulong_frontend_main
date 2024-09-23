@@ -7,29 +7,29 @@
         @finish="submit"
         :rules="formRules"
         :model="form"
-        :label-col="{ span: 4 }"
+        ::label-col="{ span: 4 }"
         :wrapper-col="{ span: 12 }"
         ref="formRef"
       >
         <a-form-item>
           <a-card>
             <a-descriptions title="价签详情">
-              <a-descriptions-item label="MAC地址">
+              <a-descriptions-item label="MAC">
                 {{ form.mac }}
               </a-descriptions-item>
-              <a-descriptions-item label="固件版本">
+              <a-descriptions-item :label="t('固件版本')">
                 {{ form.fwVersion }}
               </a-descriptions-item>
-              <a-descriptions-item label="尺寸信息">
+              <a-descriptions-item :label="t('尺寸信息')">
                 {{ form.resolutionDesc }}
               </a-descriptions-item>
-              <a-descriptions-item label="刷新次数">
+              <a-descriptions-item :label="t('刷新次数')">
                 {{ form.refreshTimes }}
               </a-descriptions-item>
-              <a-descriptions-item label="商品名称">
+              <a-descriptions-item :label="t('商品名称')">
                 {{ form.goodsName }}
               </a-descriptions-item>
-              <a-descriptions-item label="最后更新时间">
+              <a-descriptions-item :label="t('最后更新时间')">
                 {{ form.lastUpdateTime }}
               </a-descriptions-item>
             </a-descriptions>
@@ -37,13 +37,13 @@
         </a-form-item>
 
         <a-card :bordered="false">
-          <a-form-item label="设备ID" name="mediaId">
+          <a-form-item :label="t('设备ID')" name="mediaId">
             <a-input allow-clear v-model:value="form.mediaId" />
           </a-form-item>
-          <a-form-item label="区域" name="location">
+          <a-form-item :label="t('区域')" name="location">
             <a-input allow-clear v-model:value="form.location" />
           </a-form-item>
-          <a-form-item label="尺寸" name="mac">
+          <a-form-item :label="t('尺寸')" name="mac">
             <LibrarySizeOptions
               v-model:model-value="form.resolutionId"
               disabled

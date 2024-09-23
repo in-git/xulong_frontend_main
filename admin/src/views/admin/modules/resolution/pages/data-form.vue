@@ -8,29 +8,29 @@
         :rules="formRules"
         :model="form"
         ref="formRef"
-        :label-col="{ span: 4 }"
+        ::label-col="{ span: 4 }"
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="宽度" name="width">
+          <a-form-item :label="t('宽度')" name="width">
             <a-input allow-clear v-model:value="form.width" />
           </a-form-item>
-          <a-form-item label="高度" name="height">
+          <a-form-item :label="t('高度')" name="height">
             <a-input allow-clear v-model:value="form.width" />
           </a-form-item>
-          <a-form-item label="缩放" name="scale">
+          <a-form-item :label="t('缩放')" name="scale">
             <a-input-number allow-clear v-model:value="form.scale" />
           </a-form-item>
-          <a-form-item label="模式" name="mode">
+          <a-form-item :label="t('模式')" name="mode">
             <a-input allow-clear v-model:value="form.mode" />
           </a-form-item>
-          <a-form-item label="旋转" name="toRotate">
+          <a-form-item :label="t('旋转')" name="toRotate">
             <a-input allow-clear v-model:value="form.toRotate" />
           </a-form-item>
-          <a-form-item label="颜色" name="color">
+          <a-form-item :label="t('颜色')" name="color">
             <a-input allow-clear v-model:value="form.color" />
           </a-form-item>
-          <a-form-item :label="t('描述')" name="description">
+          <a-form-item ::label="t('描述')" name="description">
             <a-textarea allow-clear v-model:value="form.description" />
           </a-form-item>
 

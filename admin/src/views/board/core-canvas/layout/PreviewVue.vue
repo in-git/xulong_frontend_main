@@ -2,7 +2,7 @@
   <div class="preview-container flex justify-center items-center">
     <div class="preview flex flex-col">
       <div data-drag class="flex justify-between items-center header px-4">
-        <div class="text-bold">预览</div>
+        <div class="text-bold">{{ t('预览') }}</div>
         <a-button @click="showPreview = false">
           <CloseOutlined />
         </a-button>
@@ -22,6 +22,8 @@ import { showPreview } from './bus';
 import GoodsList from '../modules/preview/GoodsList.vue';
 import PreviewContent from '../modules/preview/PreviewContent.vue';
 import { CloseOutlined } from '@ant-design/icons-vue';
+
+const { t } = useI18n();
 </script>
 
 <style lang="scss" scoped>

@@ -12,12 +12,16 @@
         :wrapper-col="{ span: 8 }"
       >
         <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
-          <a-form-item label="字段名" name="fieldName">
+          <a-form-item :label="t('字段名')" name="fieldName">
             <a-input autofocus allow-clear v-model:value="form.fieldName" />
           </a-form-item>
 
-          <a-form-item label="字段类型" name="fieldType">
-            <a-radio-group :options="filedOptions" allow-clear v-model:value="form.fieldType" />
+          <a-form-item :label="t('字段类型')" name="fieldType">
+            <a-radio-group
+              :options="translateOptions(filedOptions)"
+              allow-clear
+              v-model:value="form.fieldType"
+            />
           </a-form-item>
 
           <div class="flex gap-4">
@@ -37,7 +41,7 @@ import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 const { t } = useI18n();
 import { filedOptions } from '../data/options';
-import { notify } from '@/utils/common/common';
+import { notify, translateOptions } from '@/utils/common/common';
 
 const back = () => {
   allowEditMenu.value = false;

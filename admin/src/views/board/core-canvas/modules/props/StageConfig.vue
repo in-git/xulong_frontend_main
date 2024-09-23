@@ -1,9 +1,9 @@
 <template>
   <div>
     <a-collapse defaultActiveKey="1">
-      <a-collapse-panel key="1" header="画布配置">
+      <a-collapse-panel key="1" :header="t('画布配置')">
         <a-space class="flex justify-between" fill>
-          <div class=" ">背景颜色</div>
+          <div>{{ t('背景颜色') }}</div>
           <ColorPicker
             v-model="stageConfig.backgroundColor"
             @change="(color: any) => (currentStage.backgroundColor = color)"
@@ -46,6 +46,7 @@ import {
   setPerfectScale,
 } from '../../data/stage';
 
+const { t } = useI18n();
 watch(stageConfig.value, () => {
   setGhostHandle(stageConfig.value.ghostHandle);
 });

@@ -19,7 +19,7 @@
             <a-form-item :label="t('文件类型')">
               <MaterialFileType v-model="form.type" />
             </a-form-item>
-            <a-form-item :label="t('素材分类')">
+            <a-form-item :label="t('素材类型')">
               <MaterialCategory v-model="form.word" />
             </a-form-item>
             <a-form-item :label="t('上传文件')" :wrapper-col="{ span: 16 }">
@@ -47,7 +47,7 @@
                 </a-upload-dragger>
                 <File :item="form" v-if="form.uri" />
                 <div v-if="form.type === '1' && form.cover">
-                  <div class="mb-4">视频封面</div>
+                  <div class="mb-4">{{ t('视频封面') }}</div>
                   <XImage :src="form.cover" :width="100"></XImage>
                 </div>
               </div>
@@ -77,7 +77,6 @@ import { list } from '../data/curd';
 import { allowEditMenu, table } from '../data/data';
 import { formRef, form, formRules } from '../data/form';
 const { t } = useI18n();
-import { isOptions } from '@/data/system.options';
 import { nanoid } from 'nanoid';
 import { message } from 'ant-design-vue';
 import useUserStore from '@/store/user';
