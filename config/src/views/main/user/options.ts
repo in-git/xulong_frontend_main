@@ -1,10 +1,10 @@
 export const syncList = [
   {
-    label: '关闭',
+    label: 'OFF',
     value: 'OFF',
   },
   {
-    label: '打开',
+    label: 'ON',
     value: 'ON',
   },
 ];

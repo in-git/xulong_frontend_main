@@ -1,38 +1,42 @@
 <template>
   <div>
-    <a-form-item title="配置用户">
+    <a-form-item :title="t('User')">
       <div class="flex justify-between mb-4">
-        <div>用户列表</div>
-        <a-button type="link" @click="open">添加</a-button>
+        <div>{{ t('User list') }}</div>
+        <a-button type="link" @click="open">{{ t('Create') }}</a-button>
       </div>
       <div class="flex flex-col">
-        <a-table :columns="columns" :data-source="userList">
+        <a-table :columns="comColumns" :data-source="userList">
           <template #bodyCell="{ record, column }">
             <template v-if="column.dataIndex === 'edit'">
               <div class="flex gap-4">
-                <a-button @click="edit(record as any)">编辑</a-button>
-                <a-button @click="remove(record.id)">删除</a-button>
+                <a-button @click="edit(record as any)">{{ t('Edit') }}</a-button>
+                <a-button @click="remove(record.id)">{{ t('Delete') }}</a-button>
               </div>
             </template>
           </template>
         </a-table>
       </div>
     </a-form-item>
-    <a-modal v-model:open="visible" title="添加用户" centered :footer="false">
+    <a-modal v-model:open="visible" :title="t('Create user')" centered :footer="false">
       <a-form layout="vertical" @finish="addUser" :model="userForm" ref="formRef">
-        <a-form-item label="用户名" name="username" required>
+        <a-form-item :label="t('User name')" name="username" required>
           <a-input v-model:value="userForm.username" />
         </a-form-item>
-        <a-form-item label="密码" name="password" required>
+        <a-form-item :label="t('Password')" name="password" required>
           <a-input v-model:value="userForm.password" />
         </a-form-item>
-        <a-form-item label="店铺ID" name="shopid" required>
+        <a-form-item :label="t('Shop id')" name="shopid" required>
           <a-input v-model:value="userForm.shopid" />
         </a-form-item>
-        <a-form-item label="同步" name="sync">
-          <a-radio-group v-model:value="userForm.sync" disabled :options="syncList" />
+        <a-form-item :label="'Sync'" name="sync">
+          <a-radio-group
+            v-model:value="userForm.sync"
+            disabled
+            :options="translateOptions(syncList)"
+          />
         </a-form-item>
-        <a-button type="primary" html-type="submit">确定</a-button>
+        <a-button type="primary" html-type="submit">{{ t('Confirm') }}</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -43,7 +47,9 @@ import { columns, userForm, formRef, userList, visible, resetForm } from './data
 import { syncList } from './options';
 import { remove, edit } from './curd';
 import { nanoid } from 'nanoid';
+import { translateOptions } from '@/utils/common/bin';
 
+const { t } = useI18n();
 const open = () => {
   resetForm();
   visible.value = true;
@@ -68,6 +74,15 @@ const addUser = () => {
 
   visible.value = false;
 };
+
+const comColumns = computed(() => {
+  return columns.map(e => {
+    return {
+      ...e,
+      title: t(e.title as any),
+    };
+  });
+});
 </script>
 
 <style lang="scss" scoped></style>

@@ -19,16 +19,23 @@
 import usePageStore from '@/store/page/index';
 const pageStore = usePageStore();
 
-const { t } = useI18n();
-const changeLang = () => {};
+const { t, locale } = useI18n();
+const changeLang = () => {
+  localStorage.setItem('lang', pageStore.$state.lang);
+  locale.value = pageStore.$state.lang;
+};
 const langOptions = [
-  {
-    label: '中文',
-    value: 'zh',
-  },
   {
     label: 'English',
     value: 'en',
+  },
+  {
+    label: 'ภาษาไทย',
+    value: 'th',
+  },
+  {
+    label: '中文',
+    value: 'zh',
   },
 ];
 </script>

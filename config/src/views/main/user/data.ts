@@ -2,23 +2,23 @@ import type { TableColumnType } from 'ant-design-vue';
 
 export const columns: TableColumnType[] = [
   {
-    title: '用户名',
+    title: 'User name',
     dataIndex: 'username',
   },
   {
-    title: '密码',
+    title: 'Password',
     dataIndex: 'password',
   },
   {
-    title: '店铺ID',
+    title: 'Shop id',
     dataIndex: 'shopid',
   },
   {
-    title: '同步',
+    title: 'Sync',
     dataIndex: 'sync',
   },
   {
-    title: '操作',
+    title: 'Edit',
     dataIndex: 'edit',
   },
 ];

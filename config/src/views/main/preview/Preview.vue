@@ -1,16 +1,16 @@
 <template>
   <div>
-    <a-modal title="提交详情" v-model:open="visible" width="70%" :footer="false">
-      <a-result status="success" title="成功提交任务"></a-result>
+    <a-modal :title="t('Detail')" v-model:open="visible" width="70%" :footer="false">
+      <a-result status="success" title="Success"></a-result>
       <a-form>
-        <a-form-item label="客户端">
+        <a-form-item :label="t('Client')">
           {{ data.clientTypeName }}
         </a-form-item>
-        <a-form-item label="用户数">
+        <a-form-item :label="t('Number of users')">
           {{ data.users.length }}
         </a-form-item>
         <div class="flex gap-4">
-          <a-form-item label="关联" class="flex-1">
+          <a-form-item :label="t('Relation')" class="flex-1">
             <a-table size="small" :data-source="data.refs" :columns="refColumns"></a-table>
           </a-form-item>
           <a-form-item label="EXCEL" class="flex-1">
@@ -25,7 +25,7 @@
         <a-form-item class="sticky bottom-0 right-0">
           <div class="text-right">
             <a-button type="primary" danger @click="stop">
-              停止
+              {{ t('Stop') }}
               <template #icon>
                 <StopOutlined />
               </template>
@@ -42,6 +42,7 @@ import axios from 'axios';
 import type { MainForm } from '..';
 import { refColumns } from './data';
 
+const { t } = useI18n();
 const visible = defineModel<boolean>('visible');
 const props = defineProps<{
   data: MainForm;
@@ -50,7 +51,6 @@ const props = defineProps<{
 const stop = async () => {
   try {
     const { data } = await axios.get(`/stop/${props.data.clientTypeName}`);
-    console.log(data);
     visible.value = false;
   } catch (error) {}
 };

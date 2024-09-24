@@ -1,3 +1,4 @@
+import type { LabeledValue } from 'ant-design-vue/es/select';
 import * as Vue from 'vue';
 import { loadModule } from 'vue3-sfc-loader';
 type RowOptionsParams<T = any> = {
@@ -52,4 +53,14 @@ export const loadVueSfc = async (url: string): Promise<Vue.Component> => {
 
   const component = (await loadModule(url, options)) as Vue.Component;
   return h(component);
+};
+
+export const translateOptions = (options: LabeledValue[]) => {
+  const { t } = useI18n();
+  return options.map(e => {
+    return {
+      label: t(e.label),
+      value: e.value,
+    };
+  });
 };

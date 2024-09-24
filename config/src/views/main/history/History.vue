@@ -1,13 +1,13 @@
 <template>
-  <a-card title="正在运行的项目" class="h-full" :body-style="{ height: '100%' }">
+  <a-card :title="t('Running')" class="h-full" :body-style="{ height: '100%' }">
     <div class="flex justify-between py-2 px-4 items-center border-b border-gray-100">
-      <div>任务列表</div>
+      <div>{{ t('Mission list') }}</div>
       <div>
-        <a-button @click="getList" :loading="loading">刷新</a-button>
+        <a-button @click="getList" :loading="loading">{{ t('Refresh') }}</a-button>
       </div>
     </div>
     <a-spin v-if="historyList.length > 0" :spinning="loading">
-      <ul>
+      <ul class="py-4">
         <li
           v-for="(item, key) in historyList"
           :key="key"
@@ -17,8 +17,8 @@
             {{ item.clientTypeName }}
           </div>
           <div>
-            <a-popconfirm title="是否结束任务" @confirm="stop(item.clientTypeName)">
-              <a-button type="text" danger>
+            <a-popconfirm :title="t('Stop')" @confirm="stop(item.clientTypeName)">
+              <a-button shape="circle" type="text" danger>
                 <stop-outlined />
               </a-button>
             </a-popconfirm>
@@ -35,6 +35,7 @@ import { getList, stopShop } from '@/api/modules';
 import { historyList } from '..';
 
 const loading = ref();
+const { t } = useI18n();
 const getData = async () => {
   loading.value = false;
   const { data } = await getList();

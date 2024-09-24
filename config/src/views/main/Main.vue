@@ -9,18 +9,22 @@
           </a-col>
           <a-col :span="16">
             <a-form :model="mainForm" @finish="submit" :disabled="loading">
-              <a-card title="表单填写">
+              <a-card :title="t('Form')">
                 <template #extra>
-                  <a-button type="primary" htmlType="submit">提交</a-button>
+                  <a-button type="primary" htmlType="submit">{{ t('Submit') }}</a-button>
                 </template>
-                <a-form-item label="客户端" name="clientTypeName" required>
+                <a-form-item :label="t('Client')" name="clientTypeName" required>
                   <a-select
                     @change="setOptions"
                     v-model:value="mainForm.clientTypeName"
                     :options="configList"
                   ></a-select>
                 </a-form-item>
-                <a-form-item label="上传文件" v-if="mainForm.clientTypeName === 'Thailand'">
+                <a-form-item
+                  :label="t('Upload file')"
+                  v-if="mainForm.clientTypeName === 'Thailand'"
+                  name="file"
+                >
                   <a-upload
                     name="file"
                     list-type="picture-card"
@@ -32,7 +36,7 @@
                     <div>
                       <loading-outlined v-if="loading"></loading-outlined>
                       <plus-outlined v-else></plus-outlined>
-                      <div class="ant-upload-text">Upload</div>
+                      <div class="ant-upload-text">{{ t('Upload') }}</div>
                     </div>
                   </a-upload>
                 </a-form-item>
@@ -62,6 +66,7 @@ import Preview from './preview/Preview.vue';
 import axios from 'axios';
 import Header from './header/Header.vue';
 
+const { t } = useI18n();
 const historyRef = ref();
 const resultModal = ref(false);
 const loading = ref(false);
@@ -71,10 +76,13 @@ onMounted(async () => {
   await getLocalConfig();
 });
 const finish = (data: any) => {
-  console.log(data.file);
   if (data?.file?.response) {
-    message.success('上传成功');
-    mainForm.value.file = data.file.response;
+    const { data: path, code } = data.file.response;
+
+    if (code == 200) {
+      mainForm.value.file = path;
+      message.success('Success');
+    }
   }
 };
 const setOptions = () => {
@@ -89,7 +97,7 @@ const submit = async () => {
   try {
     mainForm.value.users = useCloned(userList.value).cloned.value;
     if (mainForm.value.users.length === 0) {
-      message.warn('必须填写用户');
+      message.warn(t('Required user'));
       return;
     }
     loading.value = true;
