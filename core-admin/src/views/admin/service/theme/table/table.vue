@@ -27,8 +27,8 @@
         </li>
       </ul>
     </a-card>
+    <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
   </div>
-  <Group v-model:visible="visible" :data="currentTheme"></Group>
 </template>
 
 <script setup lang="ts">

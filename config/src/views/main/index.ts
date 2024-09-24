@@ -5,12 +5,14 @@ export interface MainForm {
   users: UserForm[];
   refs: any[];
   excelColumn: any[];
+  file: string;
 }
 let form: MainForm = {
   clientTypeName: 'SiXun',
   users: [],
   refs: [],
   excelColumn: [],
+  file: '',
 };
 export const mainForm = ref<MainForm>({ ...form });
 export const historyList = ref<MainForm[]>([]);

@@ -44,7 +44,7 @@ export function addPriceTag(data: Tag) {
 }
 
 type Firmware = {
-  modalId: string;
+  modelId: string;
   version: string;
 };
 

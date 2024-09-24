@@ -1,10 +1,10 @@
 <template>
-  <div class="h-[100vh]">
-    <a-layout>
-      <a-layout-header>获价工具</a-layout-header>
-      <a-layout-content class="pt-12 px-12">
-        <a-row :gutter="12">
-          <a-col :span="8">
+  <div>
+    <a-layout class="h-screen">
+      <Header></Header>
+      <a-layout-content class="p-8 h-full">
+        <a-row :gutter="12" class="h-full">
+          <a-col :span="8" class="h-full">
             <History ref="historyRef" />
           </a-col>
           <a-col :span="16">
@@ -22,10 +22,11 @@
                 </a-form-item>
                 <a-form-item label="上传文件" v-if="mainForm.clientTypeName === 'Thailand'">
                   <a-upload
-                    name="avatar"
+                    name="file"
                     list-type="picture-card"
                     :show-upload-list="false"
                     :action="baseUrl"
+                    @change="finish"
                     accept=".xlsx,.xls"
                   >
                     <div>
@@ -59,14 +60,23 @@ import { message } from 'ant-design-vue';
 import History from './history/History.vue';
 import Preview from './preview/Preview.vue';
 import axios from 'axios';
+import Header from './header/Header.vue';
+
 const historyRef = ref();
 const resultModal = ref(false);
 const loading = ref(false);
 
-const baseUrl = ref(import.meta.env.VITE_BASEURL);
+const baseUrl = ref(import.meta.env.VITE_BASEURL + '/uploadFile');
 onMounted(async () => {
   await getLocalConfig();
 });
+const finish = (data: any) => {
+  console.log(data.file);
+  if (data?.file?.response) {
+    message.success('上传成功');
+    mainForm.value.file = data.file.response;
+  }
+};
 const setOptions = () => {
   configList.value.forEach(e => {
     if (e.value === mainForm.value.clientTypeName) {
@@ -94,8 +104,4 @@ const submit = async () => {
 };
 </script>
 
-<style lang="scss" scoped>
-.ant-layout-header {
-  color: white;
-}
-</style>
+<style lang="scss" scoped></style>

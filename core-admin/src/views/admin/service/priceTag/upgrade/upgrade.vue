@@ -128,7 +128,7 @@ const getVersionList = async () => {
 const oneKeyUpgrade = () => {
   upgradeVersion({
     firmware: {
-      modalId: upgrade.value.resolution,
+      modelId: upgrade.value.resolution,
       version: upgrade.value.version
     },
     tags: props.selectedKeys

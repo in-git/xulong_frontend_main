@@ -25,12 +25,12 @@
 </template>
 
 <script setup lang="ts">
-import { LcdThemeResponse, ThemeItem } from "@/api/service/theme/theme";
+import { LcdThemeResponse, LcdTheme } from "@/api/service/theme/types";
 import { ref } from "vue";
 
 const visible = defineModel("visible");
 
-const current = ref<ThemeItem>();
+const current = ref<LcdTheme>();
 const props = defineProps<{
   data: LcdThemeResponse;
 }>();
