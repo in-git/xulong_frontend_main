@@ -38,6 +38,10 @@
         <a-form-item required :label="t['高度']" field="height" disabled>
           <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
+
+        <a-form-item disabled label="组ID">
+          <a-input v-model="themForm.groupsId"></a-input>
+        </a-form-item>
         <a-row>
           <a-button :loading="loading" type="primary" html-type="submit">
             {{ t["确定"] }}

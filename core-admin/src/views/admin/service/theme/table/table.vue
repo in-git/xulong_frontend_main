@@ -7,7 +7,7 @@
           v-for="(item, key) in table.data"
           :key="key"
           class="h-100 card"
-          @click="selectTheme(item)"
+          @click.self="selectTheme(item)"
         >
           <a-card>
             <template #cover>
@@ -21,7 +21,7 @@
             </template>
             <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
             <template #actions>
-              <a-button @click="create(item)">创建</a-button>
+              <a-button @click="create(item)">{{ tc["新建"] }}</a-button>
             </template>
           </a-card>
         </li>
@@ -37,7 +37,7 @@ import { onMounted, ref } from "vue";
 import { LcdThemeResponse } from "@/api/service/theme/types";
 import { list } from "../data/curd";
 import { query, table } from "../data/table";
-import { themForm } from "../data/form";
+import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";
 
@@ -47,17 +47,10 @@ const visible = ref(false);
 onMounted(async () => {
   await list();
 });
-const pageChange = (page: number) => {
-  query.value.pageNum = page;
-  list();
-};
-const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
-  list();
-};
 
 const create = (item: LcdThemeResponse) => {
   themForm.value.groupsId = item.groupId;
+  showForm.value = true;
 };
 const selectTheme = (item: LcdThemeResponse) => {
   visible.value = true;

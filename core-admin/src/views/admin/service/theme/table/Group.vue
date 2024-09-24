@@ -8,11 +8,13 @@
         <a-button @click="visible = false"> <IconClose /> </a-button>
       </template>
       <div class="flex list g-8">
-        <div style="width: 120px">
+        <div style="width: 160px">
           <ul class="overflow">
-            <li v-for="item in data.items" :key="item.themeId">
+            <li v-for="item in data.items" :key="item.themeId" class="relative">
               <img :src="item.imgSrc" alt="" />
-              {{ item.themeName }}
+              <div class="absolute">
+                {{ item.themeName }}
+              </div>
             </li>
           </ul>
         </div>

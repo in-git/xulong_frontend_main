@@ -42,7 +42,7 @@
         </a-form>
       </div>
     </div>
-    <div v-if="mode === 'en'" class="beian">
+    <div v-if="mode !== 'en'" class="beian">
       <a href="http://beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备17118117号-3</a>
     </div>
   </div>
