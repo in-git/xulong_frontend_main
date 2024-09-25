@@ -10,7 +10,9 @@ const queryObject: IQueryParams = {
   pageNum: 1,
   total: 0,
   pageSize: 10,
-  scope: "3"
+  scope: "3",
+  isAsc: "desc",
+  orderByColumn: "station_id"
 };
 
 export const stationQuery = ref<IQueryParams>({
@@ -28,14 +30,7 @@ export const newStationColumns = [
 export const getStationList = async () => {
   stationLoading.value = true;
   try {
-    const { rows, total } = await listStation({
-      pageNum: stationQuery.value.pageNum,
-      pageSize: stationQuery.value.pageSize,
-      orderByColumn: "station_id",
-      isAsc: "desc",
-      scope: stationQuery.value.scope,
-      total: 0
-    });
+    const { rows, total } = await listStation(stationQuery.value);
     stationData.value = rows;
     stationQuery.value.total = total;
     stationLoading.value = false;

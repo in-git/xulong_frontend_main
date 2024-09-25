@@ -7,7 +7,7 @@
           v-for="(item, key) in table.data"
           :key="key"
           class="h-100 card"
-          @click.self="selectTheme(item)"
+          @click="selectTheme(item)"
         >
           <a-card>
             <template #cover>
@@ -21,7 +21,7 @@
             </template>
             <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
             <template #actions>
-              <a-button @click="create(item)">{{ tc["新建"] }}</a-button>
+              <a-button @click.stop="create(item)">{{ tc["新建"] }}</a-button>
             </template>
           </a-card>
         </li>

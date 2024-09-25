@@ -1,5 +1,14 @@
 <template>
   <div class="table-container">
+    <a-form auto-label-width>
+      <a-form-item :label="t['基站名称']">
+        <a-input
+          v-model="stationQuery.stationName"
+          style="width: fit-content"
+          @keydown.enter="getStationList"
+        ></a-input>
+      </a-form-item>
+    </a-form>
     <a-card :bordered="false" class="mb-12">
       <div class="flex justify-between">
         <div class="flex gc-4">

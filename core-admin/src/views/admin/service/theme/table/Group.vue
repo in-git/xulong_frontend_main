@@ -11,10 +11,12 @@
         <div style="width: 160px">
           <ul class="overflow">
             <li v-for="item in data.items" :key="item.themeId" class="relative">
-              <img :src="item.imgSrc" alt="" />
-              <div class="absolute">
-                {{ item.themeName }}
-              </div>
+              <a-card>
+                <template #cover>
+                  <img :src="item.imgSrc" alt="" class="w-100" />
+                </template>
+                <a-card-meta :title="item.themeName"> </a-card-meta>
+              </a-card>
             </li>
           </ul>
         </div>

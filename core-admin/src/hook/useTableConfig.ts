@@ -43,7 +43,7 @@ export default (columns: Array<any>) => {
   };
 };
 
-export const useQuery = (query?: IQueryParams) => {
+export const useQuery = (query?: Partial<IQueryParams>) => {
   const obj: IQueryParams = {
     pageSize: 20,
     pageNum: 1
