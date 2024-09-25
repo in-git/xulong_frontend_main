@@ -1,10 +1,10 @@
 import { createI18n } from 'vue-i18n';
 import zh from './messages/zh';
 import en from './messages/en';
+import th from './messages/th';
 import zhCn from 'ant-design-vue/es/locale/zh_CN';
 import en_US from 'ant-design-vue/es/locale/en_US';
 import th_TH from 'ant-design-vue/es/locale/th_TH';
-import th from './messages/th';
 
 export const langMap: any = {
   zh: zhCn,
