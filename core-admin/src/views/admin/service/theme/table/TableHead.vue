@@ -5,7 +5,7 @@
 
       <a-form :model="{}" label-align="left" auto-label-width :wrapper-col-props="{ span: 8 }">
         <a-row>
-          <a-col :span="8">
+          <a-col :span="16">
             <a-form-item :label="tc['名称']">
               <a-input
                 v-model="query.themeName"
@@ -19,12 +19,22 @@
                 v-model="query.category"
                 allow-clear
                 :options="themeCategoryList"
+                class="w-fit"
                 @clear="search"
                 @change="search"
               />
             </a-form-item>
             <a-form-item :label="tc['数据范围']">
               <Scope v-model="query.scope" @change="search"></Scope>
+            </a-form-item>
+            <a-form-item>
+              <a-pagination
+                v-model="query.pageNum"
+                :page-size="query.pageSize"
+                :total="query.total"
+                @page-size-change="pageSizeChange"
+                @change="onChange"
+              ></a-pagination>
             </a-form-item>
             <div class="flex gc-12">
               <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
@@ -50,6 +60,15 @@ const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
 });
+
+const onChange = (page: number) => {
+  query.value.pageNum = page;
+  search();
+};
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  search();
+};
 </script>
 
 <style lang="scss" scoped>

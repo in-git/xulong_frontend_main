@@ -7,21 +7,27 @@
       <template #extra>
         <a-button @click="visible = false"> <IconClose /> </a-button>
       </template>
-      <div class="flex list g-8">
-        <div style="width: 160px">
-          <ul class="overflow">
-            <li v-for="item in data.items" :key="item.themeId" class="relative">
+      <div class="flex list g-8 flex-col">
+        <div>
+          <ul class="flex gap-4 justify-between">
+            <li
+              v-for="item in data.items"
+              :key="item.themeId"
+              class="relative"
+              :class="{ active: current?.themeId === item.themeId }"
+              @click="selectItem(item)"
+            >
               <a-card>
                 <template #cover>
-                  <img :src="item.imgSrc" alt="" class="w-100" />
+                  <img :src="item.imgSrc" height="120" />
                 </template>
                 <a-card-meta :title="item.themeName"> </a-card-meta>
               </a-card>
             </li>
           </ul>
         </div>
-        <div class="flex-1 flex flex-s content">
-          <img :src="current?.imgSrc" style="width: 300px" />
+        <div class="flex-1 flex flex-s bg-gray-100 p-12">
+          <img :src="current?.imgSrc" style="width: 300px" class="image" />
         </div>
       </div>
     </a-card>
@@ -40,6 +46,10 @@ const props = defineProps<{
 }>();
 // eslint-disable-next-line prefer-destructuring
 current.value = props.data.items[0];
+
+const selectItem = (item: LcdTheme) => {
+  current.value = item;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -55,16 +65,21 @@ current.value = props.data.items[0];
     width: 60vw;
     min-width: 600px;
     height: 800px;
-    img {
+    .image {
       width: 100%;
+      border: 6px solid rgb(197, 197, 197);
     }
     .list {
       overflow: auto;
       height: calc(100% - 40px);
     }
+    li {
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
   }
-  .content {
-    background-color: #f8f8f8;
-  }
+}
+.active {
+  border: 1px solid var(--primary) !important;
 }
 </style>

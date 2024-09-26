@@ -14,7 +14,7 @@ export interface LcdTheme {
   share: string;
   func: string;
   priority: number;
-  image: any[];
+  image?: any[];
   deptId: string;
   createTime: string;
   updateTime: null | string;

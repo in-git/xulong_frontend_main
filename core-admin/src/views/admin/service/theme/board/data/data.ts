@@ -17,7 +17,8 @@ export const componentObj: DragBox = {
   name: "",
   z: 0,
   version: 0,
-  scale: 0
+  scale: 0,
+  placeholders: "0"
 };
 
 export const currentComponent = ref<DragBox>({

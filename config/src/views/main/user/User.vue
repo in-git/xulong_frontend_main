@@ -24,7 +24,7 @@
           <a-input v-model:value="userForm.username" />
         </a-form-item>
         <a-form-item :label="t('Password')" name="password" required>
-          <a-input v-model:value="userForm.password" />
+          <a-input-password v-model:value="userForm.password" />
         </a-form-item>
         <a-form-item :label="t('Shop id')" name="shopid" required>
           <a-input v-model:value="userForm.shopid" />
@@ -36,7 +36,7 @@
             :options="translateOptions(syncList)"
           />
         </a-form-item>
-        <a-button type="primary" html-type="submit">{{ t('Confirm') }}</a-button>
+        <a-button :loading="loading" type="primary" html-type="submit">{{ t('Confirm') }}</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -46,33 +46,49 @@
 import { columns, userForm, formRef, userList, visible, resetForm } from './data';
 import { syncList } from './options';
 import { remove, edit } from './curd';
-import { nanoid } from 'nanoid';
 import { translateOptions } from '@/utils/common/bin';
+import { verify } from '@/api/modules';
+import { message } from 'ant-design-vue';
+import { nanoid } from 'nanoid';
+const loading = ref(false);
 
 const { t } = useI18n();
 const open = () => {
   resetForm();
   visible.value = true;
 };
-const addUser = () => {
-  if (!userForm.value.id) {
-    userForm.value.id = nanoid();
-    userList.value.push({
-      ...userForm.value,
-    });
-  } else {
-    userList.value = userList.value.map(item => {
-      if (item.id === userForm.value.id) {
-        item = {
-          ...userForm.value,
-        };
-      }
-      return item;
-    });
-  }
-  resetForm();
 
-  visible.value = false;
+const addUser = async () => {
+  try {
+    loading.value = true;
+    const {
+      data: { code, data },
+    } = await verify(userForm.value);
+    if (code === 'error') {
+      message.warn(data);
+      loading.value = false;
+      return;
+    }
+    if (!userForm.value.id) {
+      userForm.value.id = nanoid();
+      userList.value.push({
+        ...userForm.value,
+      });
+    } else {
+      userList.value = userList.value.map(item => {
+        if (item.id === userForm.value.id) {
+          item = {
+            ...userForm.value,
+          };
+        }
+        return item;
+      });
+    }
+    loading.value = false;
+    visible.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
 };
 
 const comColumns = computed(() => {

@@ -2,7 +2,7 @@
   <div>
     <TableHead />
     <a-card class="mt-8">
-      <ul class="flex g-4 w-100 grid list">
+      <ul class="g-4 w-100 grid list grid-cols-6">
         <li
           v-for="(item, key) in table.data"
           :key="key"

@@ -25,4 +25,5 @@ export default {
   OFF: 'OFF',
   'Required user': 'Required user',
   'Number of users': 'Number of users',
+  Relation: 'Relation',
 };

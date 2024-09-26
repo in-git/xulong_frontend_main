@@ -10,11 +10,13 @@
           </a-button>
         </div>
       </div>
+      <div class="w-full top-0 z-10">
+        <div v-for="(item, key) in themeList" :key="key" @click="selectTheme(item)">
+          <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
+        </div>
+      </div>
     </div>
     <div class="preview-container flex-1">
-      <div v-for="(item, key) in themeList" :key="key">
-        <a-image :height="120" :src="item.imgSrc"></a-image>
-      </div>
       <CanvasContainer
         v-if="componentList.length >= 0 && canvasConfig.themeId"
         v-model="currentComponent"
@@ -52,6 +54,7 @@ import {
   themeList
 } from "../data/data";
 import { list } from "../../data/curd";
+import { DragBox } from "../../../theme/board/data/types";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
@@ -85,39 +88,43 @@ const bound = async () => {
   dispatchModal.value = false;
   clearData();
 };
+const selectTheme = async (item: LcdTheme) => {
+  canvasConfig.value.themeId = item.themeId;
+  canvasConfig.value.width = item.width!;
+  canvasConfig.value.height = item.height!;
+  canvasConfig.value.scale = item.scale!;
+  canvasConfig.value.background = item.background;
+  currentComponent.value = undefined;
+  const ids = componentList.value
+    .map((e) => {
+      const id = e.productIds[0];
+      if (id) {
+        return id;
+      }
+      return null;
+    })
+    .filter((e) => e !== "null" || !e);
+  console.log(item);
 
-const selectItem = async (item: LcdTheme) => {
-  // canvasConfig.value.themeId = item.themeId;
-  // canvasConfig.value.width = item.width!;
-  // canvasConfig.value.height = item.height!;
-  // canvasConfig.value.scale = item.scale!;
-  // canvasConfig.value.background = item.background;
-  // currentComponent.value = undefined;
-  // const ids = componentList.value
-  //   .map((e) => {
-  //     const id = e.productIds[0];
-  //     if (id) {
-  //       return id;
-  //     }
-  //     return null;
-  //   })
-  //   .filter((e) => e !== "null" || !e);
-  // const promiseArr = item.image.map(async (e: any, i) => {
-  //   const goodsId = ids[i];
-  //   if (goodsId) {
-  //     e.productIds = [goodsId];
-  //     const data = await previewTheme(goodsId, e.templateId);
-  //     e.imageSrc = `${data.data}`;
-  //   }
-  //   return e;
-  // });
-  // const data = await Promise.all(promiseArr);
-  // componentList.value = data;
-  // currentTemplate.value = item.themeId;
+  const promiseArr = item.image?.map(async (e: any, i) => {
+    const goodsId = ids[i];
+    if (goodsId) {
+      e.productIds = [goodsId];
+      const data = await previewTheme(goodsId, e.templateId);
+      e.imageSrc = `${data.data}`;
+    }
+    return e;
+  });
+  if (!promiseArr || promiseArr.length === 0) return;
+  const data = await Promise.all(promiseArr);
+  componentList.value = data;
+  currentTemplate.value = item.themeId;
   // if (item.placeholders === "1") {
   //   selectedProductIds.value = item.productIds;
   // }
-  // currentComponent.value = item;
+};
+const selectItem = async (item: DragBox) => {
+  currentComponent.value = item;
 };
 
 const preview = async () => {

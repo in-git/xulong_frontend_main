@@ -104,6 +104,8 @@ onMounted(async () => {
 });
 
 const selectItem = async (item: LcdThemeResponse) => {
+  console.log(item);
+
   themeList.value = item.items;
 };
 
