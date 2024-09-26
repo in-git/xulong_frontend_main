@@ -1,11 +1,11 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
-export function listTheme(query?: IQueryParams) {
+export function listTheme(query?: IQuery) {
   return http.request({
     url: "/theme/template/list",
     method: "get",

@@ -61,7 +61,7 @@ import { preview } from "@/api/service/priceTag/priceTag";
 import { getTemplate, listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
@@ -70,7 +70,7 @@ import { deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
 const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
 const loading = ref(true);
-const query = ref<Required<IQueryParams>>({
+const query = ref<Required<IQuery>>({
   pageSize: 10,
   templateId: "",
   pageNum: 1,

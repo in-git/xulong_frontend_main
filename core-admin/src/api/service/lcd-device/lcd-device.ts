@@ -1,11 +1,11 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";
 
-export function fetchMediaList(query: IQueryParams) {
+export function fetchMediaList(query: IQuery) {
   const q = useCloned(query).cloned.value;
   if (q.mType) {
     q.mType = q.mType.join(",");

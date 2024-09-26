@@ -1,12 +1,14 @@
-export interface IQueryParams {
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+
+export type IQuery<T = Record<string, any>> = {
   pageNum: number;
   pageSize: number;
   isAsc?: "desc" | "asc" | string;
   orderByColumn?: string;
   total?: number;
-  scope?: string;
+  scope?: ENUM_DATA_SCOPE;
   [key: string]: any;
-}
+} & T;
 /*  */
 export interface ITableResponse<T> {
   [x: string]: any;

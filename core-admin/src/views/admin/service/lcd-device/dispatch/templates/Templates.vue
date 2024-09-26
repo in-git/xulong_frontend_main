@@ -64,9 +64,8 @@
 import { listTheme, previewTheme } from "@/api/service/theme/theme";
 import { LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch, onMounted } from "vue";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { useQuery } from "@/hook/useTableConfig";
 import { dispatchModal, form } from "../../data/form";
 import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
@@ -75,13 +74,10 @@ const themeCategoryList = ref();
 const t = translate("LCD设备");
 const templateList = ref<LcdTheme[]>();
 const loading = ref(false);
-const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc",
-  themeName: "",
-  scope: ENUM_DATA_SCOPE.ALL
+
+const query = useQuery({
+  queryType: "0",
+  themeName: ""
 });
 
 const getList = async () => {

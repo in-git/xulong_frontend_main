@@ -1,11 +1,11 @@
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
 import http from "../../config/http";
 import { ITemplate, TemplateStatistics } from "./types";
 
 // 查询模板管理列表
-export function listTemplate(query?: IQueryParams): Promise<ITableResponse<ITemplate>> {
+export function listTemplate(query?: IQuery): Promise<ITableResponse<ITemplate>> {
   return http.request({
     url: "/template/template/list",
     method: "get",
@@ -14,7 +14,7 @@ export function listTemplate(query?: IQueryParams): Promise<ITableResponse<ITemp
 }
 
 // 查询模板管理列表
-export function listMarket(query?: IQueryParams) {
+export function listMarket(query?: IQuery) {
   return http.request({
     url: "/template/template/market",
     method: "get",

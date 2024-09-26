@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 
 interface LightQueue {
   queueId: string;
@@ -13,7 +13,7 @@ interface LightQueue {
   deptId: string;
 }
 // eslint-disable-next-line import/prefer-default-export
-export function lightQueueList(query?: IQueryParams): Promise<ITableResponse<LightQueue>> {
+export function lightQueueList(query?: IQuery): Promise<ITableResponse<LightQueue>> {
   return http.request({
     url: `/queue/light/list`,
     method: "get",

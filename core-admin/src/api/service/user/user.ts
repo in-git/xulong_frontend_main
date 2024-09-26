@@ -1,9 +1,9 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { IUser } from "./types";
 
 // 查询用户列表
-export function listUser(query: IQueryParams): Promise<ITableResponse<IUser>> {
+export function listUser(query: IQuery): Promise<ITableResponse<IUser>> {
   return http.request({
     url: "/system/user/list",
     method: "get",

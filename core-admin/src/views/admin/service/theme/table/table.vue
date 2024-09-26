@@ -36,7 +36,7 @@ import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
 import { LcdThemeResponse } from "@/api/service/theme/types";
 import { list } from "../data/curd";
-import { query, table } from "../data/table";
+import { table } from "../data/table";
 import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";

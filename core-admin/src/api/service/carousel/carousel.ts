@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
 export interface AppCarousel {
   id: null;
@@ -11,7 +11,7 @@ export interface AppCarousel {
   enable: null;
   sort: null;
 }
-export const listCarousel = (query: IQueryParams) => {
+export const listCarousel = (query: IQuery) => {
   return http.request({
     url: `/app/carousel/list`,
     method: "get",

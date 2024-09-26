@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { fileTemplate } from "../utils";
 import { IResolution } from "./types";
 
@@ -9,7 +9,7 @@ export function queryResolution(): Promise<ITableResponse<IResolution>> {
     method: "get"
   });
 }
-export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
+export function listResolution(query?: IQuery): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: "/resolution/resolution/list",
     method: "get",

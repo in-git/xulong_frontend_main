@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { onMounted, ref } from "vue";
 import { formatColumns } from "@/utils/form";
 import { form } from "../data/form";
@@ -40,7 +40,7 @@ const table = ref<TableConfig<LibrarySize>>({
 });
 
 // 查询参数
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

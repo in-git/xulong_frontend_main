@@ -1,4 +1,5 @@
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { getTableConfig } from "@/store/modules/system/system.utils";
 import { computed, ref } from "vue";
 
@@ -43,12 +44,15 @@ export default (columns: Array<any>) => {
   };
 };
 
-export const useQuery = (query?: Partial<IQueryParams>) => {
-  const obj: IQueryParams = {
+export const useQuery = <T>(query?: Partial<IQuery>): Ref<IQuery<T>> => {
+  const obj: IQuery = {
     pageSize: 20,
-    pageNum: 1
+    pageNum: 1,
+    total: 0,
+    isAsc: "desc",
+    scope: ENUM_DATA_SCOPE.THIS_SHOP
   };
-
+  // @ts-ignore
   return ref({
     ...Object.assign(obj, query)
   });

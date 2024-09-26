@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
 export interface ResolutionModal {
   id?: number;
@@ -15,7 +15,7 @@ export interface ResolutionModal {
   updateTime: string;
 }
 
-export const modelList = (query: IQueryParams) => {
+export const modelList = (query: IQuery) => {
   return http.request({
     url: `/resolution/type/list`,
     method: "get",

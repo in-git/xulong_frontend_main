@@ -13,7 +13,6 @@ const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
 
-// @ts-ignore
 app.use(i18n);
 app.use(Antd);
 app.use(router);

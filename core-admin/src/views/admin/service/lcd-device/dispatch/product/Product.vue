@@ -9,7 +9,10 @@
           @keydown.enter="search"
         />
       </template>
-      <div v-if="!!currentComponent && currentComponent.id" :key="updateKey">
+      <div
+        v-if="!!currentComponent && currentComponent.id && currentComponent.placeholders === '1'"
+        :key="updateKey"
+      >
         <a-table
           v-model:selectedKeys="selectedProductIds"
           class="mt-8"
@@ -32,7 +35,7 @@
         >
         </a-table>
       </div>
-      <a-empty v-else> 请选择商品 </a-empty>
+      <a-empty v-else> {{ t["请选择商品"] }} </a-empty>
     </a-card>
   </div>
 </template>
@@ -41,7 +44,7 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
 import { dispatchModal } from "../../data/form";
@@ -52,7 +55,7 @@ const t = translate("LCD设备");
 const productList = ref<Goods[]>();
 const updateKey = ref(0);
 const loading = ref(false);
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

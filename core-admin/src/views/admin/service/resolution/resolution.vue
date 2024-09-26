@@ -174,7 +174,7 @@ import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
@@ -192,7 +192,7 @@ const tc = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
 const watchColumn = useTranslateTable("尺寸管理", columns);
 const loading = ref(true);
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageSize: 10,
   pageNum: 1,
   total: 0,

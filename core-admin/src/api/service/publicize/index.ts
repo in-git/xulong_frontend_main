@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { Publicize } from "./types";
 
 export const selectPublicizeById = (id: string) => {
@@ -9,7 +9,7 @@ export const selectPublicizeById = (id: string) => {
   });
 };
 
-export function listPublicize(query?: IQueryParams): Promise<ITableResponse<Publicize>> {
+export function listPublicize(query?: IQuery): Promise<ITableResponse<Publicize>> {
   return http.request({
     url: "/publicize/publicize/list",
     method: "get",

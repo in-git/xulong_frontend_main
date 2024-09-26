@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { fileTemplate } from "../utils";
 import { Tag } from "./types";
 
@@ -7,7 +7,7 @@ import { Tag } from "./types";
 import { IResolution } from "../resolution/types";
 
 // 查询价签管理列表
-export function listPriceTag(query?: IQueryParams): Promise<ITableResponse<Tag>> {
+export function listPriceTag(query?: IQuery): Promise<ITableResponse<Tag>> {
   query = JSON.parse(JSON.stringify(query));
 
   if (query) {
@@ -134,7 +134,7 @@ export const relations = () => {
 
 // 查询商品信息列表
 
-export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
+export function listResolution(query?: IQuery): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: "/resolution/resolution/list",
     method: "get",

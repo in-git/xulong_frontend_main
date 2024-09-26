@@ -1,9 +1,9 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { IStore } from "./types";
 
 // 查询门店列表
-export function listStore(query: IQueryParams): Promise<ITableResponse<IStore>> {
+export function listStore(query: IQuery): Promise<ITableResponse<IStore>> {
   return http.request({
     url: "/store/store/list",
     method: "get",

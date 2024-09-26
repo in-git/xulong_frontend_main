@@ -1,9 +1,9 @@
 // system/dict/data/list
 
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
-export const listDictType = (query: IQueryParams) => {
+export const listDictType = (query: IQuery) => {
   return http.request({
     url: `/system/dict/type/list`,
     method: "get",

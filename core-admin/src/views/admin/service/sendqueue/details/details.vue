@@ -85,7 +85,7 @@ import { errOptions, getQueueStatus } from "@/data/system/status";
 import { triggerOptions } from "@/data/system/options";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel, getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
@@ -103,7 +103,7 @@ const props = defineProps<{
   tagCode?: string;
   batchName?: string;
 }>();
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   keyword: "",
   pageNum: 1,
   pageSize: 20,
@@ -111,7 +111,7 @@ const queryObject: IQueryParams = {
   batchName: ""
 };
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   ...queryObject
 });
 function getList() {

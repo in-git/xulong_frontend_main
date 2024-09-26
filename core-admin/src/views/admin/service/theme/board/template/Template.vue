@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
@@ -54,7 +54,7 @@ import { DragBox } from "../data/types";
 const templateList = ref<ThemeComponents[]>([]);
 
 const loading = ref(false);
-const templateQuery = ref<IQueryParams>({
+const templateQuery = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

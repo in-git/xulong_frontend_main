@@ -1,5 +1,5 @@
 import { LibrarySize } from "@/api/service/library/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const sizeTable = ref<TableConfig<LibrarySize>>({
@@ -11,7 +11,7 @@ export const sizeTable = ref<TableConfig<LibrarySize>>({
 });
 
 // 查询参数
-export const sizeQuery = ref<IQueryParams>({
+export const sizeQuery = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

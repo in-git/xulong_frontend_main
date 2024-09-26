@@ -1,6 +1,6 @@
 import { getGoods, listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { ref } from "vue";
 import { goodsForm, productDraw } from "./form";
 
@@ -17,7 +17,7 @@ export const goodsData = ref<GoodsData>({
   current: undefined
 });
 
-export const goodsQuery = ref<IQueryParams>({
+export const goodsQuery = ref<IQuery>({
   total: 0,
   pageNum: 1,
   pageSize: 10,

@@ -1,12 +1,12 @@
 import { listStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const stationLoading = ref(true);
 export const showStation = ref(false);
 
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageNum: 1,
   total: 0,
   pageSize: 10,
@@ -15,7 +15,7 @@ const queryObject: IQueryParams = {
   orderByColumn: "station_id"
 };
 
-export const stationQuery = ref<IQueryParams>({
+export const stationQuery = ref<IQuery>({
   ...queryObject
 });
 

@@ -105,7 +105,7 @@ import { IResolution } from "@/api/service/resolution/types";
 import { copyTemplate, listMarket } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 
@@ -120,7 +120,7 @@ const newTemplate = ref({
   copyList: [""],
   rename: ""
 });
-const query = ref<Required<IQueryParams>>({
+const query = ref<Required<IQuery>>({
   pageSize: 30,
   pageNum: 1,
   templateName: "",
