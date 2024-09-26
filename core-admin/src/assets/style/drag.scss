@@ -1,6 +1,6 @@
 $wh: 12px;
 
-[data-drag]{
+[data-drag] {
     cursor: move;
 }
 
@@ -24,7 +24,7 @@ $wh: 12px;
 }
 
 // .active {
-//     border: 1px solid $primary;
+//     border: 1px solid var(--primary);
 // }
 
 /* 激活后的组件 */
@@ -38,8 +38,8 @@ $wh: 12px;
     height: $wh;
     min-height: 1px;
     min-width: 1px;
-    border: 1px solid $primary;
-    background-color: $primary;
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
     z-index: 100;
     // border-radius: 50%;
     margin: 0;
@@ -102,7 +102,6 @@ $wh: 12px;
     background-color: transparent;
     border: none;
     cursor: s-resize;
-
 }
 /* 下右 */
 .handle-br {

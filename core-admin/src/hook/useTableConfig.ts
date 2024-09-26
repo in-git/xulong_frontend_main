@@ -44,7 +44,7 @@ export default (columns: Array<any>) => {
   };
 };
 
-export const useQuery = <T>(query?: Partial<IQuery>): Ref<IQuery<T>> => {
+export const useQuery = <T>(query?: Partial<IQuery> | T): Ref<IQuery<T>> => {
   const obj: IQuery = {
     pageSize: 20,
     pageNum: 1,
@@ -57,12 +57,12 @@ export const useQuery = <T>(query?: Partial<IQuery>): Ref<IQuery<T>> => {
     ...Object.assign(obj, query)
   });
 };
-export const useTable = <T>(config?: Partial<TableConfig<T>>) => {
+export const useTable = <T>(config?: Partial<TableConfig<T>>): Ref<TableConfig<T>> => {
   const data: TableConfig<T> = {
     data: [],
     loading: false,
     rowKey: ""
   };
-
+  // @ts-ignore
   return ref(Object.assign(data, config));
 };

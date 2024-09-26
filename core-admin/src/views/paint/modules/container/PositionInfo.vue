@@ -33,7 +33,7 @@ const style = computed(() => {
     width: fit-content;
     transform: translateX(-50%) translateY(5px);
     zoom: 0.5;
-    background-color: $primary;
+    background-color: var(--primary);
     border-radius: 2px;
   }
 }

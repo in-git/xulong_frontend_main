@@ -57,13 +57,13 @@ defineProps({
     background-color: #ddd;
   }
   .active {
-    background-color: $primary;
+    background-color: var(--primary);
     width: 12px;
     height: 12px;
-    border: 1px solid $primary;
+    border: 1px solid var(--primary);
     border-radius: 50%;
     .pointer {
-      background-color: $primary;
+      background-color: var(--primary);
     }
   }
 }

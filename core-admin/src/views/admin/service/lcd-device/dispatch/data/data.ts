@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import { LcdTheme } from "@/api/service/theme/types";
+import { LcdTheme, LcdThemeResponse } from "@/api/service/theme/types";
 import { useCloned } from "@vueuse/core";
 import { DragBox } from "../../../theme/board/data/types";
 
@@ -33,15 +33,23 @@ export const themeData: LcdTheme = {
   scale: 1,
   themeId: "",
   themeName: "",
-  themeBoard: "",
-  deptId: null,
+  deptId: "",
   image: [],
   imgSrc: "",
   category: "",
   share: "0",
-  major: "0"
+  groupsId: "",
+  groupsIndex: 0,
+  texture: "",
+  videoArea: 0,
+  func: "",
+  priority: 0,
+  createTime: "",
+  updateTime: null,
+  placeholders: "0"
 };
 export const currentComponent = ref<DragBox>();
 export const canvasConfig = ref<LcdTheme>(useCloned(themeData).cloned.value);
 
 export const componentList = ref<DragBox[]>([]);
+export const themeList = ref<LcdTheme[]>([]);

@@ -34,7 +34,7 @@
         <a-row :gutter="8">
           <a-col
             v-for="item in templateList"
-            :key="item.themeId"
+            :key="item.groupId"
             :xs="{ span: 12 }"
             :lg="{ span: 12 }"
             :sm="{ span: 24 }"
@@ -44,14 +44,14 @@
               hoverable
               class="image-card w-100"
               :body-style="{ padding: '0 8px' }"
-              :class="{ active: currentTemplate === item.themeId }"
+              :class="{ active: currentTemplate === item.groupId }"
             >
               <template #cover>
                 <div class="text-center image">
-                  <a-image class="w-100" alt="dessert" height="100px" :src="item.imgSrc" />
+                  <a-image class="w-100" alt="dessert" height="100px" :src="item.items[0].imgSrc" />
                 </div>
               </template>
-              <a-card-meta :title="item.themeName"> </a-card-meta>
+              <a-card-meta :title="item.name"> </a-card-meta>
             </a-card>
           </a-col>
         </a-row>
@@ -61,18 +61,18 @@
 </template>
 
 <script setup lang="ts">
-import { listTheme, previewTheme } from "@/api/service/theme/theme";
-import { LcdTheme } from "@/api/service/theme/types";
+import { listTheme } from "@/api/service/theme/theme";
+import { LcdThemeResponse } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { dispatchModal, form } from "../../data/form";
-import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
+import { currentTemplate, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
 const t = translate("LCD设备");
-const templateList = ref<LcdTheme[]>();
+const templateList = ref<LcdThemeResponse[]>();
 const loading = ref(false);
 
 const query = useQuery({
@@ -98,39 +98,13 @@ watch(dispatchModal, () => {
   currentTemplate.value = form.value.templateId!;
   getList();
 });
+
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
 });
-const selectItem = async (item: LcdTheme) => {
-  canvasConfig.value.themeId = item.themeId;
-  canvasConfig.value.width = item.width!;
-  canvasConfig.value.height = item.height!;
-  canvasConfig.value.scale = item.scale!;
-  canvasConfig.value.background = item.background;
-  currentComponent.value = undefined;
 
-  const ids = componentList.value
-    .map((e) => {
-      const id = e.productIds[0];
-      if (id) {
-        return id;
-      }
-      return null;
-    })
-    .filter((e) => e !== "null" || !e);
-
-  const promiseArr = item.image.map(async (e: any, i) => {
-    const goodsId = ids[i];
-    if (goodsId) {
-      e.productIds = [goodsId];
-      const data = await previewTheme(goodsId, e.templateId);
-      e.imageSrc = `${data.data}`;
-    }
-    return e;
-  });
-  const data = await Promise.all(promiseArr);
-  componentList.value = data;
-  currentTemplate.value = item.themeId;
+const selectItem = async (item: LcdThemeResponse) => {
+  themeList.value = item.items;
 };
 
 const onPageChange = (num: number) => {

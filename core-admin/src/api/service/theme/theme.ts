@@ -1,7 +1,7 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 

@@ -12,6 +12,9 @@
       </div>
     </div>
     <div class="preview-container flex-1">
+      <div v-for="(item, key) in themeList" :key="key">
+        <a-image :height="120" :src="item.imgSrc"></a-image>
+      </div>
       <CanvasContainer
         v-if="componentList.length >= 0 && canvasConfig.themeId"
         v-model="currentComponent"
@@ -36,8 +39,8 @@ import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
 import router from "@/router";
+import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
-import { DragBox } from "../../../theme/board/data/types";
 import { dispatchModal, form } from "../../data/form";
 import {
   canvasConfig,
@@ -45,7 +48,8 @@ import {
   currentComponent,
   currentTemplate,
   previewToggle,
-  selectedProductIds
+  selectedProductIds,
+  themeList
 } from "../data/data";
 import { list } from "../../data/curd";
 /* 给下面代码生成注释 */
@@ -82,11 +86,38 @@ const bound = async () => {
   clearData();
 };
 
-const selectItem = (item: DragBox) => {
-  if (item.placeholders === "1") {
-    selectedProductIds.value = item.productIds;
-  }
-  currentComponent.value = item;
+const selectItem = async (item: LcdTheme) => {
+  // canvasConfig.value.themeId = item.themeId;
+  // canvasConfig.value.width = item.width!;
+  // canvasConfig.value.height = item.height!;
+  // canvasConfig.value.scale = item.scale!;
+  // canvasConfig.value.background = item.background;
+  // currentComponent.value = undefined;
+  // const ids = componentList.value
+  //   .map((e) => {
+  //     const id = e.productIds[0];
+  //     if (id) {
+  //       return id;
+  //     }
+  //     return null;
+  //   })
+  //   .filter((e) => e !== "null" || !e);
+  // const promiseArr = item.image.map(async (e: any, i) => {
+  //   const goodsId = ids[i];
+  //   if (goodsId) {
+  //     e.productIds = [goodsId];
+  //     const data = await previewTheme(goodsId, e.templateId);
+  //     e.imageSrc = `${data.data}`;
+  //   }
+  //   return e;
+  // });
+  // const data = await Promise.all(promiseArr);
+  // componentList.value = data;
+  // currentTemplate.value = item.themeId;
+  // if (item.placeholders === "1") {
+  //   selectedProductIds.value = item.productIds;
+  // }
+  // currentComponent.value = item;
 };
 
 const preview = async () => {

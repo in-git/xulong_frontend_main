@@ -68,7 +68,7 @@ const selectItem = async (item: any) => {
   background-color: white;
   overflow-y: auto;
   .active {
-    background-color: $primary;
+    background-color: var(--primary);
     color: white;
   }
 }

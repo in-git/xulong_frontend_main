@@ -1,20 +1,14 @@
 import { LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { useQuery, useTable } from "@/hook/useTableConfig";
 import { ref } from "vue";
 
-export const table = ref<TableConfig<LibrarySize>>({
-  rowKey: "",
-  data: [],
-  loading: false
-});
+export const table = useTable<LibrarySize>();
 
 // 查询参数
-export const query = ref<IQuery>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
+export const query = useQuery<Partial<LibrarySize>>({
   orderByColumn: "send_time",
-  isAsc: "desc"
+  isAsc: "desc",
+  mediaId: ""
 });
 
 // 已选中的元素数组

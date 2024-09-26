@@ -1,6 +1,6 @@
 <template>
-  <a-layout class="main-layout" :class="pageForm.theme">
-    <a-layout-header class="px-16 layout-header">
+  <a-layout class="main-layout">
+    <a-layout-header class="px-16 layout-header" :class="pageForm.theme">
       <div class="flex justify-between align-center h-100">
         <div class="text-center">
           <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
@@ -77,7 +77,6 @@ onMounted(async () => {
 }
 .main-layout :deep(.arco-layout-content) {
   font-size: 14px;
-  background: var(--color-neutral-2);
   padding: 8px;
   padding-top: 0;
   height: calc(100vh - 64px);
@@ -87,11 +86,12 @@ onMounted(async () => {
   border-right: 1px solid #ddd;
   height: calc(100vh - 64px);
 }
-.dark {
-  background-color: var(--color-neutral-10);
-}
+
 .light {
   background-color: white;
+}
+.dark {
+  background-color: #222;
 }
 .nav-top {
   position: sticky;
@@ -101,4 +101,3 @@ onMounted(async () => {
   background-color: white;
 }
 </style>
-../service/user-setting/bus

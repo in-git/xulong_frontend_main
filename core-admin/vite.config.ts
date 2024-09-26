@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
+import autoprefixer from "autoprefixer";
 import { resolve } from "path";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import vue from "@vitejs/plugin-vue";
+import tailwindcss from "tailwindcss";
 
 export default defineConfig({
   plugins: [
@@ -27,11 +29,11 @@ export default defineConfig({
     alias: [
       {
         find: "@",
-        replacement: resolve(__dirname, "../src")
+        replacement: resolve(__dirname, "./src")
       },
       {
         find: "assets",
-        replacement: resolve(__dirname, "../src/assets")
+        replacement: resolve(__dirname, "./src/assets")
       },
       {
         find: "vue-i18n",
@@ -49,10 +51,14 @@ export default defineConfig({
   },
   css: {
     preprocessorOptions: {
-      scss: {
-        additionalData: '@use "@/assets/style/variable.scss" as *;'
+      less: {
+        javascriptEnabled: true,
+        modifyVars: {}
       }
-    }
+    },
+    postcss: {
+      plugins: [tailwindcss, autoprefixer]
+    } as any
   },
   build: {
     rollupOptions: {
