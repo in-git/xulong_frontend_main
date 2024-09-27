@@ -86,6 +86,6 @@ textarea {
   resize: none;
   height: 100px;
   border: 1px solid #eee;
-  border-radius: $radius-small;
+  border-radius: 6px;
 }
 </style>

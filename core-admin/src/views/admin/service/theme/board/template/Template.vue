@@ -1,6 +1,6 @@
 <template>
   <div class="template">
-    <a-card class="container" title="选择模板">
+    <a-card class="container" :title="t['选择模板']">
       <template #extra>
         <a-button size="mini" @click="getTemplateList"> <icon-refresh /></a-button>
       </template>
@@ -46,6 +46,7 @@ import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
 import { ENUM_MAJOR } from "@/enum/system.enum";
+import translate from "@/hook/useTranslate";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
@@ -53,6 +54,7 @@ import { DragBox } from "../data/types";
 
 const templateList = ref<ThemeComponents[]>([]);
 
+const t = translate("模板模块");
 const loading = ref(false);
 const templateQuery = ref<IQuery>({
   pageNum: 1,

@@ -27,8 +27,8 @@ const close = () => {
 <style lang="scss" scoped>
 .x-drag-header {
   background-color: #333;
-  border-top-left-radius: $radius-small;
-  border-top-right-radius: $radius-small;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
   color: white;
 }
 </style>

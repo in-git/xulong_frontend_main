@@ -6,7 +6,7 @@
       :footer="false"
       fullscreen
       unmount-on-close
-      title="画板"
+      :title="t['画板']"
       hide-title
     >
       <div class="flex gc-12 h-100 flex-col">
@@ -22,12 +22,15 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { showBoard } from "../data/form";
 import Attr from "./attr/Attr.vue";
 import CanvasVue from "./canvas/Canvas.vue";
 import "./data/event";
 import BoardHead from "./head/BoardHead.vue";
 import TemplateVue from "./template/Template.vue";
+
+const t = translate("模板模块");
 </script>
 
 <style lang="scss" scoped>

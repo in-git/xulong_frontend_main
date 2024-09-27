@@ -26,7 +26,12 @@
             </li>
           </ul>
         </div>
-        <div class="flex-1 flex flex-s bg-gray-100 p-12">
+        <div class="flex-1 flex flex-s bg-gray-100 p-12 relative">
+          <div class="absolute bottom-4 right-4" @click="editItem">
+            <a-button type="primary">
+              {{ tc["编辑"] }}
+            </a-button>
+          </div>
           <img :src="current?.imgSrc" style="width: 300px" class="image" />
         </div>
       </div>
@@ -36,14 +41,24 @@
 
 <script setup lang="ts">
 import { LcdThemeResponse, LcdTheme } from "@/api/service/theme/types";
+import translate from "@/hook/useTranslate";
 import { ref } from "vue";
+import { edit } from "../data/curd";
 
+const tc = translate("公共模块");
 const visible = defineModel("visible");
 
 const current = ref<LcdTheme>();
 const props = defineProps<{
   data: LcdThemeResponse;
 }>();
+
+const editItem = () => {
+  if (current.value) {
+    edit(current.value.themeId);
+  }
+};
+
 // eslint-disable-next-line prefer-destructuring
 current.value = props.data.items[0];
 
