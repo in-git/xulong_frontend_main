@@ -30,5 +30,7 @@ export enum ENUM_DATA_SCOPE {
   THIS_SHOP = "0",
   SUB_SHOP = "1",
   THIS_AND_SUB_SHOP = "2",
-  ALL = "3"
+  ALL = "3",
+  /* 公共素材 */
+  COMMON = "4"
 }

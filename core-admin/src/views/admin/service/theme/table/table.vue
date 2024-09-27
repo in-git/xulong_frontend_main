@@ -1,7 +1,7 @@
 <template>
   <div>
     <TableHead />
-    <a-card class="mt-8">
+    <a-card class="mt-8" :loading="table.loading">
       <ul class="g-4 w-100 grid list grid-cols-6">
         <li
           v-for="(item, key) in table.data"
@@ -22,6 +22,7 @@
             <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
             <template #actions>
               <a-button @click.stop="create(item)">{{ tc["新建"] }}</a-button>
+              <a-button @click.stop="create(item)">{{ t["收藏"] }}</a-button>
             </template>
           </a-card>
         </li>
@@ -43,6 +44,7 @@ import Group from "./Group.vue";
 
 const currentTheme = ref();
 const tc = translate("公共模块");
+const t = translate("模板模块");
 const visible = ref(false);
 onMounted(async () => {
   await list();

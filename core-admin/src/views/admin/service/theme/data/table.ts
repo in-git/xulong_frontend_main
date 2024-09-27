@@ -1,6 +1,6 @@
-import { LcdTheme, LcdThemeResponse } from "@/api/service/theme/types";
+import { LcdThemeResponse } from "@/api/service/theme/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { IQuery } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const table = useTable<LcdThemeResponse>();
@@ -13,7 +13,8 @@ type Query = {
 export const query = useQuery<Query>({
   themeName: "",
   orderByColumn: "create_time",
-  queryType: "0"
+  queryType: "0",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 useQuery();
 // 已选中的元素数组

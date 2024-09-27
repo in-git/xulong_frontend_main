@@ -25,13 +25,20 @@
               />
             </a-form-item>
             <a-form-item :label="tc['数据范围']">
-              <Scope v-model="query.scope" @change="search"></Scope>
+              <a-radio-group
+                v-model="query.scope"
+                :options="options"
+                @change="search"
+              ></a-radio-group>
             </a-form-item>
             <a-form-item>
               <a-pagination
                 v-model="query.pageNum"
                 :page-size="query.pageSize"
                 :total="query.total!"
+                show-total
+                show-more
+                show-page-size
                 @page-size-change="pageSizeChange"
                 @change="onChange"
               ></a-pagination>
@@ -51,11 +58,22 @@
 import translate from "@/hook/useTranslate";
 import { ref, onMounted } from "vue";
 
-import { create, getCategoryList, search } from "../data/curd";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { create, getCategoryList, search, list } from "../data/curd";
 import { query } from "../data/table";
 
 const tc = translate("公共模块");
 
+const options = [
+  {
+    label: tc.value["本门店"],
+    value: ENUM_DATA_SCOPE.THIS_SHOP
+  },
+  {
+    label: tc.value["公共"],
+    value: ENUM_DATA_SCOPE.ALL
+  }
+];
 const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
@@ -63,11 +81,11 @@ onMounted(async () => {
 
 const onChange = (page: number) => {
   query.value.pageNum = page;
-  search();
+  list();
 };
 const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
-  search();
+  list();
 };
 </script>
 

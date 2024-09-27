@@ -24,13 +24,13 @@
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
-            {{ t["下发"] }}
+            {{ t["编辑"] }}
             <template #content>
               <a-doption @click="edit(record.mediaId)">
                 <template #icon>
                   <IconSend />
                 </template>
-                {{ t["编辑"] }}
+                设置
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
