@@ -30,10 +30,11 @@
             search-button
             allow-clear
             @search="search"
+            @keydown.enter="search"
           ></a-input-search>
 
           <div class="flex text-nowrap align-center gc-12">
-            分类
+            {{ tc["分类"] }}
             <a-select
               v-model="query.category"
               style="width: 120px"
@@ -44,8 +45,7 @@
             </a-select>
           </div>
           <div style="width: 320px">
-            <a-select v-model="query.scope" allow-clear :options="scopeOptions" @change="getList">
-            </a-select>
+            <Scope v-model="query.scope" @change="getList" />
           </div>
         </div>
       </a-col>
@@ -162,11 +162,11 @@
 
 <script setup lang="ts">
 import { manifestFile } from "@/api/service/goods/goods";
-import { scopeOptions } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
+import { toCamelCase } from "@/utils/format";
 import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
@@ -193,8 +193,8 @@ const tc = translate("公共模块");
 const showColumnConfig = ref(false);
 
 onMounted(async () => {
-  getCateGoryList();
   await getList();
+  getCateGoryList();
 });
 
 const submit = () => {
@@ -210,9 +210,6 @@ const comTableConfig = computed(() => {
   return getGoodsTableConfig().tableConfig;
 });
 const columnsData = computed(() => {
-  function toCamelCase(str: string): string {
-    return str.replace(/[-_](\w)/g, (_, c) => c.toUpperCase());
-  }
   const result = columns.value.filter((item) => {
     item.title = t.value[item.title as string] || item.title;
     item.align = "center";

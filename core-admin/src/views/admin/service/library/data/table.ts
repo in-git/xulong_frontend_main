@@ -9,6 +9,7 @@ export const libraryTable = ref<TableConfig<Library>>({
   loading: false,
   rowKey: ""
 });
+
 export const libraryQuery = ref<IQueryParams>({
   pageNum: 1,
   pageSize: 20,
@@ -19,6 +20,7 @@ export const libraryQuery = ref<IQueryParams>({
   type: "",
   share: "0",
   orderByColumn: "res_id",
-  isAsc: "desc"
+  isAsc: "desc",
+  word: ""
 });
 export const librarySizeData = ref<LibrarySize[]>([]);

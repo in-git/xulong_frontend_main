@@ -1,4 +1,6 @@
-const columns: any[] = [
+import { TableColumnData } from "@arco-design/web-vue";
+
+const columns: TableColumnData[] = [
   {
     dataIndex: "mediaId",
     title: "设备ID"
@@ -19,14 +21,14 @@ const columns: any[] = [
     dataIndex: "templateName",
     title: "模板名称"
   },
-
   {
     dataIndex: "resolutionDesc",
     title: "分辨率"
   },
+
   {
-    title: "固件版本",
-    dataIndex: "fwVersion"
+    title: "控制",
+    dataIndex: "display"
   },
   {
     dataIndex: "label",
@@ -34,8 +36,13 @@ const columns: any[] = [
     width: 200
   },
   {
+    title: "固件版本",
+    dataIndex: "fwVersion"
+  },
+  {
     dataIndex: "operation",
-    title: "操作"
+    title: "操作",
+    fixed: "right"
   }
 ];
 

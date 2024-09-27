@@ -15,11 +15,7 @@
           @submit-success="onFinish"
         >
           <a-space direction="vertical" fill :size="16">
-            <a-form-item
-              field="username"
-              :label="lang.username"
-              :rules="[{ required: true, message: 'required', maxLength: 16 }]"
-            >
+            <a-form-item field="username" :label="lang.username" :rules="[{ required: true }]">
               <a-input v-model="formState.username" />
             </a-form-item>
 
@@ -46,17 +42,20 @@
         </a-form>
       </div>
     </div>
+    <div v-if="mode !== 'en'" class="beian">
+      <a href="http://beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备17118117号-3</a>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { login } from "@/api/service/user";
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-// eslint-disable-next-line import/no-cycle
 import { setProfile } from "@/api/service/user/utils";
-import { gotoHome } from "./routers";
+import { login } from "@/api/service/user";
+// eslint-disable-next-line import/no-cycle
+import { goHome } from "./routers";
 
 interface FormState {
   username: string;
@@ -98,7 +97,7 @@ const loading = ref(false);
 
 onMounted(async () => {
   if (getToken()) {
-    gotoHome();
+    goHome();
   }
 });
 watch(
@@ -106,11 +105,10 @@ watch(
   async () => {
     const { hash } = window.location; // 获取 URL 中的 hash 值
     const token = hash.split("=")[1]; // 假设 hash 的格式是 id=1，这里做了简单的拆分来获取 id 的值
-    if (!token) return;
-    if (token.length > 0) {
-      setToken(token);
-      await setProfile();
-    }
+    if (!token || token.length === 0) return;
+    setToken(token);
+    await setProfile();
+    goHome();
   },
   {
     deep: true,
@@ -142,11 +140,10 @@ const onFinish = async () => {
   loading.value = true;
   try {
     const result = await login(formState.value.username, formState.value.password);
-
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      gotoHome();
+      goHome();
     }
     loading.value = false;
   } catch (error) {
@@ -172,6 +169,10 @@ const onFinish = async () => {
   width: 100vw;
   height: 100vh;
   position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
   .login-form {
     background-color: white;
     backdrop-filter: blur(2px);
@@ -183,6 +184,18 @@ const onFinish = async () => {
   }
   .form {
     width: 400px;
+  }
+  .beian {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background: black;
+
+    text-align: center;
+    width: 100%;
+    a {
+      color: white;
+    }
   }
 }
 </style>

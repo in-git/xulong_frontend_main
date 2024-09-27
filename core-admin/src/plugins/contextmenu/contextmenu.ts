@@ -1,4 +1,4 @@
-import { reactive } from 'vue';
+import { reactive } from "vue";
 
 /*
 描述:
@@ -20,7 +20,7 @@ export const contextmenu = reactive({
   /* 右键菜单的临时数据 */
   tempdata: null as any,
   /* 显示菜单 */
-  show: false,
+  show: false
 });
 
 /**

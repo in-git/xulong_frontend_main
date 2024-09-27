@@ -13,7 +13,7 @@
       </a-input-number>
     </a-space>
 
-    <a-space size="large" fill class="my-8">
+    <a-space fill class="my-8">
       <a-input-number v-model="currentShape.w" :min="0" size="mini">
         <template #prepend>
           <span class="text-12 text-999">W</span>
@@ -24,6 +24,13 @@
           <span class="text-12 text-999">H</span>
         </template>
       </a-input-number>
+      <div>
+        <a-input-number v-model="currentShape.z">
+          <template #prepend>
+            <span class="text-12 text-999">Z</span>
+          </template>
+        </a-input-number>
+      </div>
     </a-space>
 
     <div>
@@ -42,9 +49,9 @@
       <a-checkbox v-model="currentShape.hasBorder">
         <span class="text-12 text-999">{{ t["边框"] }}</span>
       </a-checkbox>
-      <a-checkbox v-model="currentShape.parent">
+      <!-- <a-checkbox v-model="currentShape.parent">
         <span class="text-12 text-999">{{ t["出界"] }}</span>
-      </a-checkbox>
+      </a-checkbox> -->
     </div>
   </div>
 

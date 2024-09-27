@@ -1,13 +1,6 @@
 /* 文本 */
 
 [data-shape="text"] {
-  &:focus,
-  &:active {
-    outline: none;
-  }
-  &::after {
-    display: none;
-  }
   outline: none !important;
   caret-color: $primary;
   border: none !important;
@@ -31,6 +24,13 @@
       border: none;
       outline: none;
     }
+  }
+  &:focus,
+  &:active {
+    outline: none;
+  }
+  &::after {
+    display: none;
   }
 }
 [data-shape="canvas"] {
@@ -65,9 +65,9 @@
     display: none;
   }
 }
-[data-shape="rect"]{
-    border: none;
-    outline: none;
+[data-shape="rect"] {
+  border: none;
+  outline: none;
 }
 [data-shape="qrcode"] {
   background-size: cover;

@@ -2,12 +2,12 @@
   <div>
     <a-form :model="themForm" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item label="主题名称" field="themeName" required>
+        <a-form-item :label="t['名称']" field="themeName" required>
           <a-input v-model="themForm.themeName"></a-input>
         </a-form-item>
 
-        <a-form-item v-if="!themForm.themeId" label="选择分辨率">
-          <a-select>
+        <a-form-item v-if="!themForm.themeId" :label="t['尺寸']">
+          <a-select :key="themForm.themeId" v-model="resolutionId">
             <a-option
               v-for="(item, key) in resolutionList"
               :key="key"
@@ -19,19 +19,33 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item required label="缩放" field="scale" disabled>
+        <a-form-item required :label="t['缩放']" field="scale" disabled>
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
 
-        <a-form-item required label="宽度" field="width" disabled>
+        <a-form-item required :label="t['是否共享']" field="share">
+          <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
+        </a-form-item>
+
+        <a-form-item required :label="t['分类']" field="category">
+          <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
+        </a-form-item>
+
+        <a-form-item required :label="t['宽度']" field="width" disabled>
           <a-input-number v-model="themForm.width"></a-input-number>
         </a-form-item>
 
-        <a-form-item required label="高度" field="height" disabled>
+        <a-form-item required :label="t['高度']" field="height" disabled>
           <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
+
+        <a-form-item disabled label="组ID">
+          <a-input v-model="themForm.groupsId"></a-input>
+        </a-form-item>
         <a-row>
-          <a-button :loading="loading" type="primary" html-type="submit"> 确定 </a-button>
+          <a-button :loading="loading" type="primary" html-type="submit">
+            {{ t["确定"] }}
+          </a-button>
         </a-row>
       </a-card>
     </a-form>
@@ -42,11 +56,18 @@
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 import { onMounted, ref, watch } from "vue";
+
+import { isList } from "@/data/system/selection";
+import translate from "@/hook/useTranslate";
 import { showBoard, showForm, themForm } from "../data/form";
+import { getCategoryList } from "../data/curd";
 
+const t = translate("公共模块");
+const themeCategoryList = ref();
 const loading = ref(false);
-
+const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
+
 const submit = async () => {
   showForm.value = false;
   showBoard.value = true;
@@ -58,6 +79,7 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
   const data = await listResolution({
     pageNum: 1,
     pageSize: 30,
@@ -67,6 +89,7 @@ onMounted(async () => {
 });
 
 watch(showForm, (v) => {
+  resolutionId.value = "";
   if (v && themForm.value.themeId) {
     submit();
   }

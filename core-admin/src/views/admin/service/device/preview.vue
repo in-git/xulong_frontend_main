@@ -33,6 +33,7 @@ import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
 import { form, stationList } from "../priceTag/data/form";
 import { deviceMode, goodsList, showDispatch } from "./form";
+import { list } from "../lcd-device/data/curd";
 
 const loading = ref(false);
 const t = translate("绑定下发");
@@ -75,6 +76,7 @@ const save = async () => {
         mediaId: tagId,
         goodsList: goodsList.value
       });
+      list();
     }
   } catch (error) {
     loading.value = false;

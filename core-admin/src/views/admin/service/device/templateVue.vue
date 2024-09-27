@@ -22,8 +22,8 @@
         v-model="query.templateName"
         :placeholder="t['请输入模板名称']"
         class="mb-8"
-        @keydown.enter="getList"
-        @search="getList"
+        @keydown.enter="search"
+        @search="search"
       ></a-input-search>
       <a-spin :loading="loading" class="w-100 h-100">
         <a-row>
@@ -58,13 +58,14 @@
 
 <script setup lang="ts">
 import { preview } from "@/api/service/priceTag/priceTag";
-import { listTemplate } from "@/api/service/template/template";
-import { E_MAJOR, ITemplate } from "@/api/service/template/types";
+import { getTemplate, listTemplate } from "@/api/service/template/template";
+import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQueryParams } from "@/interface/http/IAxios";
 import { onMounted, ref, watch } from "vue";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
-import { goodsList, showDispatch } from "./form";
+import { deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
 
 const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
@@ -76,11 +77,10 @@ const query = ref<Required<IQueryParams>>({
   total: 0,
   resolutionId: "",
   templateName: "",
-  major: E_MAJOR.MAIN,
+  major: ENUM_MAJOR.MAIN,
   orderByColumn: "create_time",
   isAsc: "desc",
-  scoped: "0",
-  scope: ""
+  scope: ENUM_DATA_SCOPE.ALL
 });
 const getList = async () => {
   try {
@@ -105,34 +105,41 @@ const pageChange = (num: number) => {
 
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
-
-  goodsList.value = item.goodsList!;
-
-  const params = item.goodsList!.map((e) => {
-    form.value.goodsList.forEach((v) => {
-      if (v.label === e.label) {
-        e.value = v.value;
+  if (!goodsList.value) {
+    goodsList.value = [
+      {
+        label: "a",
+        value: ""
       }
-    });
-    return e;
-  });
-
+    ];
+  }
   const { data } = await preview({
     templateId: form.value.templateId,
-    goodsList: params,
+    goodsList: goodsList.value,
     tagCode: form.value.tagCode
   });
+
   form.value.imgSrc = data;
 };
 
-onMounted(() => {
+onMounted(async () => {
   query.value.resolutionId = form.value.resolutionId ?? "";
   query.value.templateName = "";
 });
 
-watch(showDispatch, () => {
+const search = () => {
   query.value.pageNum = 1;
   getList();
+};
+watch(showDispatch, async () => {
+  if (deviceMode.value === "lcd") {
+    form.value.imgSrc = "";
+    if (form.value.templateId) {
+      const data = await getTemplate(form.value.templateId);
+      selectItem(data.data);
+    }
+  }
+  search();
 });
 </script>
 
@@ -147,4 +154,3 @@ watch(showDispatch, () => {
   height: 100%;
 }
 </style>
-../priceTag/data/form

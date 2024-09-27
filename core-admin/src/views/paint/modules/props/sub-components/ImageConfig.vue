@@ -12,14 +12,20 @@
         ></a-textarea>
         <div class="justify-between flex">
           <div class="text-999 text-12">{{ t["抖动"] }}</div>
-          <a-radio-group v-model="isDithered" @change="setImageisDithered">
+          <a-switch
+            v-model="currentShape.keep"
+            :checked-text="t['原图']"
+            :unchecked-text="t['抖动']"
+            @change="setImageIsDithered"
+          ></a-switch>
+          <!-- <a-radio-group v-model="isDithered" @change="setImageIsDithered">
             <a-radio :value="false">
               <span class="text-12 text-999">{{ t["原图"] }}</span>
             </a-radio>
             <a-radio :value="true">
               <span class="text-12 text-999">{{ t["抖动"] }}</span>
             </a-radio>
-          </a-radio-group>
+          </a-radio-group> -->
         </div>
         <div class="justify-between flex align-center">
           <div class="text-999 text-12">{{ t["删除图片"] }}</div>
@@ -38,9 +44,8 @@ import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
+import { ref } from "vue";
 
-const isDithered = ref(false);
 const src = ref();
 const t = translate("模板模块");
 /**
@@ -55,8 +60,8 @@ const setSrc = () => {
  * 注释: 设置黑白抖动
  *
  * */
-const setImageisDithered = async () => {
-  if (isDithered.value) {
+const setImageIsDithered = async () => {
+  if (currentShape.value.keep) {
     const image = await dithered({
       color: stageConfig.value.deviceColor,
       height: currentShape.value.h,
@@ -67,23 +72,12 @@ const setImageisDithered = async () => {
   } else {
     currentShape.value.cacheSrc = currentShape.value.src;
   }
-  currentShape.value.keep = isDithered.value;
 };
 
 const deleteImage = () => {
   currentShape.value.cacheSrc = "";
   currentShape.value.rotate = 0;
 };
-watch(
-  currentShape,
-  () => {
-    isDithered.value = currentShape.value.keep;
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
 </script>
 
 <style lang="scss" scoped>

@@ -1,4 +1,3 @@
-import { E_MAJOR } from "@/api/service/template/types";
 import { LcdTheme } from "@/api/service/theme/types";
 import { ref } from "vue";
 
@@ -7,13 +6,23 @@ export const showForm = ref(false);
 const formObj: LcdTheme = {
   themeId: "",
   themeName: "",
-  themeBoard: "",
-  deptId: null,
-  width: undefined,
-  height: undefined,
+  groupsId: "",
+  groupsIndex: 0,
+  category: "",
+  scale: 0,
+  width: 0,
+  height: 0,
   background: "",
-  scale: 1,
-  image: []
+  texture: "",
+  imgSrc: "",
+  videoArea: 0,
+  share: "",
+  func: "",
+  priority: 0,
+  image: null,
+  deptId: "",
+  createTime: "",
+  updateTime: null
 };
 
 export const themForm = ref<LcdTheme>({

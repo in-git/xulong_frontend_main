@@ -8,7 +8,7 @@
         <a-form-item label="字典类型" field="dictType" required>
           <a-input v-model="form.dictType"></a-input>
         </a-form-item>
-        <a-form-item label="字典值" field="dictType" required>
+        <a-form-item label="字典值" field="dictValue" required>
           <a-input v-model="form.dictValue"></a-input>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>

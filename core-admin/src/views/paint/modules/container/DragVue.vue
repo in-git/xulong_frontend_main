@@ -1,31 +1,22 @@
 <template>
   <div id="drag-parent" class="drag-parent relative w-100 h-100" @mousedown="parentMousedown">
-    <!-- <PositionInfo
-      v-show="
-        stageConfig.showSize &&
-        !dragBoxConfig.show &&
-      "
-    /> -->
-    <DynoItem
+    <VueDraggable
       v-for="item in currentStage.components"
       v-show="item.show"
       :id="item.id"
       :key="item.id"
-      :w="item.w"
-      :h="item.h"
+      v-model:w="item.w"
+      v-model:h="item.h"
+      v-model:x="item.x"
+      v-model:y="item.y"
       :scale="currentStage.scale"
-      :x="item.x"
-      :y="item.y"
       :parent="item.parent"
       :z="item.z"
       :axis="item.axis"
       :min-height="item.minHeight"
       :min-width="item.minHeight"
       :disable-user-select="item.disableUserSelect"
-      :active="selectSet.has(item.id)"
-      :prevent-deactivation="item.preventDeactivation"
       :lock-aspect-ratio="item.lockAspectRatio"
-      :grid="item.grid"
       :class="['drag-item']"
       class-name-active="drag-active"
       :handles="item.handles"
@@ -35,8 +26,6 @@
       :resizable="!item.lock && item.resizable"
       @activated="activated(item)"
       @mouseup="mouseup(item)"
-      @dragging="dragging"
-      @resizing="onResize"
       @deactivated="deactivated"
       @resize-stop="resizeStop"
       @on-contextmenu="createContextmenu(item)"
@@ -221,18 +210,15 @@
           name="image-alt"
         ></IconVideoCamera>
       </div>
-    </DynoItem>
+    </VueDraggable>
     <!-- position -->
-
-    <!-- auxiliaryLine -->
-    <AuxiliaryLine v-show="currentStage.showSubline && currentShape.id && !dragBoxConfig.show" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { DynoItem } from "@/components/drag-vue/index";
+import VueDraggable from "draggable-resizable-vue3";
 
-import { addIdInSet, currentShape, dragBoxConfig, selectSet } from "@/data/bus/shapes";
+import { addIdInSet, currentShape, selectSet } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import translate from "@/hook/useTranslate";
@@ -240,7 +226,6 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties } from "vue";
-import AuxiliaryLine from "./AuxiliaryLine.vue";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 
@@ -336,13 +321,6 @@ const parentMousedown = (e: MouseEvent) => {
 };
 </script>
 
-<script lang="ts">
-export default {
-  components: {
-    DynoItem,
-    AuxiliaryLine
-  }
-};
-</script>
+<script lang="ts"></script>
 
 <style lang="scss" scoped></style>

@@ -40,4 +40,3 @@ const t = translate("价签管理");
 <style lang="scss" scoped>
 @import "./style.scss";
 </style>
-../data/form

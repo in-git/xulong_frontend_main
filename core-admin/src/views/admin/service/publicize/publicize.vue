@@ -3,7 +3,6 @@
     <TableVue></TableVue>
     <a-modal
       v-model:visible="showForm"
-      title="Edit"
       :footer="false"
       title-align="start"
       width="1000px"

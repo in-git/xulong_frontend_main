@@ -28,10 +28,7 @@ export function getParentSize(el: any, hasParent: any) {
 }
 
 export function isFunction(func: any) {
-  return (
-    typeof func === 'function' ||
-    Object.prototype.toString.call(func) === '[object Function]'
-  );
+  return typeof func === "function" || Object.prototype.toString.call(func) === "[object Function]";
 }
 export function computeWidth(parentWidth: any, left: any, right: any) {
   return parentWidth - left - right;
@@ -40,18 +37,14 @@ export function computeWidth(parentWidth: any, left: any, right: any) {
 export function computeHeight(parentHeight: any, top: any, bottom: any) {
   return parentHeight - top - bottom;
 }
-export function matchesSelectorToParentElements(
-  el: any,
-  selector: any,
-  baseNode: any
-) {
+export function matchesSelectorToParentElements(el: any, selector: any, baseNode: any) {
   let node = el;
   const matchesSelectorFunc: any = [
-    'matches',
-    'webkitMatchesSelector',
-    'mozMatchesSelector',
-    'msMatchesSelector',
-    'oMatchesSelector',
+    "matches",
+    "webkitMatchesSelector",
+    "mozMatchesSelector",
+    "msMatchesSelector",
+    "oMatchesSelector"
   ].find((func) => isFunction(node[func]));
 
   if (!isFunction(node[matchesSelectorFunc])) return false;
@@ -89,7 +82,7 @@ export const getBoundSize = (children: any) => {
 export const getComputedSize = ($el: any) => {
   const style = window.getComputedStyle($el);
   return [
-    parseFloat(style.getPropertyValue('width')),
-    parseFloat(style.getPropertyValue('height')),
+    parseFloat(style.getPropertyValue("width")),
+    parseFloat(style.getPropertyValue("height"))
   ];
 };

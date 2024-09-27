@@ -28,7 +28,6 @@
     <a-drawer
       v-model:visible="showForm"
       popup-container=".drawer"
-      title="Edit"
       width="500px"
       :footer="false"
       :mask-closable="false"
@@ -41,6 +40,7 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
+import { watch } from "vue";
 import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
@@ -49,8 +49,15 @@ import Upgrade from "./table/Upgrade.vue";
 import TableVue from "./table/table.vue";
 import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
+import { clearCanvasData } from "./dispatch/data/curd";
 
 const t = translate("公共模块");
+
+watch(dispatchModal, (v) => {
+  if (!v) {
+    clearCanvasData();
+  }
+});
 </script>
 
 <style lang="scss" scoped></style>

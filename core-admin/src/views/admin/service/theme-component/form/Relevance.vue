@@ -8,7 +8,7 @@
       </a-radio-group>
     </a-form-item>
 
-    <a-form-item v-if="form.major === E_MAJOR.MAIN" label="关联模板">
+    <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" label="关联模板">
       <a-card class="w-100">
         <div class="flex gr-8 flex-col">
           <div
@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { E_MAJOR } from "@/api/service/template/types";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { getFiledList, majorList } from "../../template/form";
 import { form } from "../data/form";

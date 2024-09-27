@@ -13,7 +13,7 @@ import { resp } from "@/utils/form";
 import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
-import { deviceMode, showDispatch } from "../../device/form";
+import { deviceMode, goodsList, selectedGoods, showDispatch } from "../../device/form";
 import { form as tagFrom } from "../../priceTag/data/form";
 
 export const list = async () => {
@@ -64,18 +64,38 @@ export const getTagSize = async () => {
 export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
-
-  if (!record.fwVersion) {
-    deviceMode.value = "lcd";
+  const setOldVersion = () => {
     showDispatch.value = true;
+    deviceMode.value = "lcd";
     tagFrom.value.tagId = record.mediaId;
     tagFrom.value.resolutionId = record.resolutionId;
+    tagFrom.value.goodsList = record.goodsList;
+    tagFrom.value.templateId = record.templateId!;
+    goodsList.value = record.goodsList;
+    if (!goodsList.value) {
+      selectedGoods.value = [];
+      goodsList.value = [
+        {
+          label: "a",
+          value: ""
+        }
+      ];
+    } else {
+      const productItem = goodsList.value[0];
+      if (!productItem) return;
+      selectedGoods.value = [productItem.value];
+    }
+  };
+
+  if (!record.fwVersion) {
+    setOldVersion();
     return;
   }
+
   const version = Number(record.fwVersion.split(".").join(""));
+
   if (version < 130) {
-    showDispatch.value = true;
-    deviceMode.value = "lcd";
+    setOldVersion();
     return;
   }
 
@@ -87,9 +107,8 @@ export const dispatch = async (record: Media) => {
         const { data } = await getTheme(templateId);
         if (data) {
           componentList.value = data.image;
-          mediaData.ref.forEach(async (e: any, i: number) => {
+          mediaData.ref?.forEach(async (e: any, i: number) => {
             const component = componentList.value[i];
-
             if (component) {
               component.productIds = [e.value];
               if (e.value && component.templateId) {
@@ -98,7 +117,6 @@ export const dispatch = async (record: Media) => {
               }
             }
           });
-
           currentTemplate.value = templateId;
           canvasConfig.value = data;
         }
@@ -106,7 +124,7 @@ export const dispatch = async (record: Media) => {
     }
     dispatchModal.value = true;
   } catch (error) {
-    console.log(error);
+    // error
   }
 };
 

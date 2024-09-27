@@ -72,7 +72,7 @@ export const columns: Array<TableColumnData> = [
   }
 ];
 
-export const initColums = (): Array<any> => {
+export const initColumns = (): Array<any> => {
   return columns.map((item) => {
     return {
       fixed: true,

@@ -12,7 +12,10 @@ export const resolutionList = ref([] as Array<IResolution>);
 export const loadResolution = async () => {
   const token = getToken();
   if (!token) return;
-  const list = await listResolution();
+  const list = await listResolution({
+    pageSize: 100,
+    pageNum: 1
+  });
 
   if (list.code === 200) {
     resolutionList.value = [];

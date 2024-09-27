@@ -64,20 +64,22 @@
 </template>
 
 <script setup lang="ts">
+import { queryModel } from "@/api/service/model/model";
 import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
-import { SelectOption } from "@arco-design/web-vue";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const t = translate("价签管理");
 const lightConfig = ref({
   times: 1,
   color: "1"
 });
+
+const ratioList = ref([]);
 const hardwareModel = ref(false);
 const flashModal = ref(false);
 const upgrade = ref({
@@ -85,11 +87,25 @@ const upgrade = ref({
   resolution: "",
   version: ""
 });
+
+const getModelList = async () => {
+  if (ratioList.value.length === 0) {
+    const res = await queryModel();
+    ratioList.value = res.data.map((e: any) => {
+      return {
+        label: e.description,
+        value: e.id
+      };
+    });
+  }
+};
 const props = defineProps<{
   selectedKeys: string[];
-  ratioList: Array<SelectOption>;
 }>();
 
+onMounted(() => {
+  getModelList();
+});
 /**
  * 注释: 升级固件
  *
@@ -104,20 +120,15 @@ const upgradeHardware = async () => {
  * 注释: 获取版本列表
  *
  * */
-const getVersionList = () => {
-  listFw(upgrade.value.resolution)
-    .then((res) => {
-      upgrade.value.versionList = res.data;
-    })
-    .catch((err) => {
-      // err
-    });
+const getVersionList = async () => {
+  const res = await listFw(upgrade.value.resolution);
+  upgrade.value.versionList = res.data;
 };
 
 const oneKeyUpgrade = () => {
   upgradeVersion({
     firmware: {
-      resolutionId: upgrade.value.resolution,
+      modelId: upgrade.value.resolution,
       version: upgrade.value.version
     },
     tags: props.selectedKeys

@@ -1,0 +1,6 @@
+{
+  "port": 9999,
+  "host": "http://192.168.0.213:9020/epts-api",
+  "lang": "en",
+  "mode": "production"
+}

@@ -3,7 +3,7 @@ import { TableColumnData } from "@arco-design/web-vue";
 const columns: TableColumnData[] = [
   { title: "id", dataIndex: "themeId" },
   {
-    title: "主题名称",
+    title: "名称",
     dataIndex: "themeName"
   },
 

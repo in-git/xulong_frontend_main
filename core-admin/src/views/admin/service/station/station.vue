@@ -10,14 +10,7 @@
             {{ tc["刷新"] }}
           </a-button>
           <div class="flex align-center">
-            <a-select
-              v-model="stationQuery.scope"
-              placeholder="请选择"
-              style="width: 120px"
-              :options="scopeOptions"
-              @change="getStationList"
-            >
-            </a-select>
+            <Scope v-model="stationQuery.scope" @change="getStationList" />
           </div>
         </div>
         <div>
@@ -40,7 +33,7 @@
     >
       <StationForm />
     </a-modal>
-    <a-modal v-model:visible="showAllocatedModal" :title="t['入库']">
+    <a-modal v-model:visible="showAllocatedModal" :title="t['入库']" :footer="false">
       <StorageTranslate v-bind="translateProps" />
     </a-modal>
   </div>
@@ -48,7 +41,6 @@
 
 <script setup lang="ts">
 import { delStation } from "@/api/service/station/station";
-import { scopeOptions } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";

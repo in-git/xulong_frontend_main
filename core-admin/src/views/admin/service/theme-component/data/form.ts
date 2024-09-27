@@ -1,4 +1,4 @@
-import { E_MAJOR } from "@/api/service/template/types";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
 import { ref } from "vue";
 
@@ -7,7 +7,7 @@ const formObj: ThemeComponents = {
   scale: 0,
   imgSrc: "",
   deptId: "",
-  major: E_MAJOR.MAIN,
+  major: ENUM_MAJOR.MAIN,
   width: 0,
   height: 0,
   templateList: [],

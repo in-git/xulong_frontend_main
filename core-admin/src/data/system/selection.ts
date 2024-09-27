@@ -44,15 +44,23 @@ export const lightColor = computed(() => {
 export const deviceColorList = [
   {
     label: tc.value["黑白"],
-    value: "0"
+    value: "0",
+    colorList: ["white", "black", "transparent"]
   },
   {
     label: tc.value["黑白红"],
-    value: "1"
+    value: "1",
+    colorList: ["white", "black", "red", "transparent"]
   },
   {
     label: tc.value["黑白黄"],
-    value: "2"
+    value: "2",
+    colorList: ["white", "black", "yellow", "transparent"]
+  },
+  {
+    label: "黑白红黄",
+    value: "3",
+    colorList: ["white", "black", "red", "yellow", "transparent"]
   }
 ];
 

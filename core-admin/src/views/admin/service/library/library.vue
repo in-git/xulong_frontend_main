@@ -22,10 +22,11 @@ import CardVue from "./card/Card.vue";
 import CardHead from "./card/CardHead.vue";
 import { showLibraryForm } from "./data/form";
 import FormVue from "./form/Form.vue";
-import { typeOptions } from "./data/options";
+import { getMaterialCategory, typeOptions } from "./data/options";
 
 onMounted(async () => {
   typeOptions.value = await getOptions(DICT_ENUM.MATERIAL_TYPE, "素材库");
+  getMaterialCategory();
 });
 </script>
 

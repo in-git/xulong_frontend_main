@@ -16,12 +16,12 @@ export interface ITableResponse<T> {
   total: number;
 }
 /* 普通接口 */
-export interface IResponse<T> {
+export interface IResponse<T = undefined> {
   code: number;
   msg: string;
   data: T;
 }
-export interface TableConfig<T> {
+export interface TableConfig<T = undefined> {
   data: T[];
   loading: boolean;
   rowKey: string;

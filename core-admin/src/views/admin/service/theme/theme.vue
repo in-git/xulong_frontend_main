@@ -1,10 +1,9 @@
 <template>
-  <div class="template-container">
+  <div class="template-container" style="z-index: 100">
     <TableVue></TableVue>
     <a-modal
       v-model:visible="showForm"
       popup-container=".draw"
-      title="Edit"
       title-align="start"
       :footer="false"
       :mask-closable="false"
@@ -23,13 +22,14 @@ import { componentList } from "./board/data/data";
 import { showBoard, showForm } from "./data/form";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
-import { edit } from "./data/curd";
+import { edit, getCategoryList } from "./data/curd";
 
 const route = useRoute();
 const { id } = route.query;
 if (id) {
   edit(`${id}`);
 }
+getCategoryList();
 onUnmounted(() => {
   showBoard.value = false;
   componentList.value = [];

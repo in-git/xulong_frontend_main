@@ -31,31 +31,17 @@
 
 <script lang="ts" setup>
 import { getDetails } from "@/api/service/store/store";
-import { setProfile } from "@/api/service/user/utils";
 import translate from "@/hook/useTranslate";
-import { setLang } from "@/i18n";
-import { systemStore } from "@/store/modules/system/system";
 import { onMounted } from "vue";
+import { getToken } from "@/store/modules/user/utils";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
-import { pageForm } from "./head/user-setting/bus";
 import SidebarVue from "./sidebar/SidebarVue.vue";
 import { breadcrumbItems } from "./sidebar/data";
+import { pageForm } from "../service/user-setting/bus";
 
 const tc = translate("菜单");
 
-const sysStore = systemStore();
-const initLang = async () => {
-  if (sysStore.$state.language.local) {
-    setLang(sysStore.$state.language.local);
-  } else {
-    setProfile();
-  }
-};
-/**
- * 注释:初始化页面设置
- *
- * */
 const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
@@ -67,8 +53,7 @@ const getPageSetting = async () => {
 };
 
 onMounted(async () => {
-  await initLang();
-  getPageSetting();
+  if (getToken()) getPageSetting();
 });
 </script>
 
@@ -116,3 +101,4 @@ onMounted(async () => {
   background-color: white;
 }
 </style>
+../service/user-setting/bus

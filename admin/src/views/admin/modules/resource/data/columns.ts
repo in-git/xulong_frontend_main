@@ -1,0 +1,19 @@
+import type { TableColumnType } from 'ant-design-vue';
+
+const columns: any[] = [
+  { title: '商品名称', dataIndex: 'goodsName' },
+  { title: '店名', dataIndex: 'storeName' },
+  { title: '部门', dataIndex: 'department' },
+  { title: '视频', dataIndex: 'video', width: 300 },
+  { title: '图片', dataIndex: 'goodsPhoto', width: 300 },
+  { title: 'SKU', dataIndex: 'sku' },
+  {
+    title: '操作',
+    dataIndex: 'operation',
+    fixed: 'right',
+    width: 160,
+  },
+];
+const columnsRef = ref(columns);
+
+export { columns, columnsRef };

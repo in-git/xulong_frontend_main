@@ -5,7 +5,7 @@ import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
-export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme>> {
+export function listTheme(query?: IQueryParams) {
   return http.request({
     url: "/theme/template/list",
     method: "get",
@@ -59,5 +59,11 @@ export const previewTheme = (goodsId: string, componentId: string) => {
       componentId,
       goodsId
     }
+  });
+};
+export const themeFunc = (id: string) => {
+  return http.request({
+    url: `/theme/template/func/${id}`,
+    method: "get"
   });
 };

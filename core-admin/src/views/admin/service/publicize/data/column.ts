@@ -9,18 +9,15 @@ const columns: TableColumnData[] = [
     title: "尺寸",
     dataIndex: "publicizeSize"
   },
-  {
-    title: "素材大小",
-    dataIndex: "materialsBytes"
-  },
+  // {
+  //   title: "素材大小",
+  //   dataIndex: "materialsBytes"
+  // },
   {
     title: "类型",
     dataIndex: "type"
   },
-  {
-    title: "发布状态",
-    dataIndex: "publishStatus"
-  },
+
   {
     title: "操作",
     dataIndex: "operation"

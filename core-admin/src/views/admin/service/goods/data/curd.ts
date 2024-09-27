@@ -2,6 +2,8 @@ import { delGoods, getGoods, listGoods } from "@/api/service/goods/goods";
 import { queryField } from "@/api/service/field/field";
 import { resp } from "@/utils/form";
 import { queryCategory } from "@/api/service/classify/classify";
+import { toCamelCase } from "@/utils/format";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { categoryList, query, selectedKeys, table } from "./table";
 import { extendsFields, fileList, form, resetForm, showGoods } from "./form";
 
@@ -26,8 +28,7 @@ export const getList = async () => {
           return null;
         });
         if (!target) return;
-        //    @ts-ignore
-        e[target.fieldCode] = v.value;
+        e[toCamelCase(target.fieldCode)] = v.value;
       });
     }
     return e;
@@ -76,7 +77,9 @@ export const create = () => {
   showGoods.value = true;
 };
 export const getCateGoryList = async () => {
-  const data = await queryCategory();
+  const data = await queryCategory({
+    scope: ENUM_DATA_SCOPE.ALL
+  });
   categoryList.value = data.data.map((e: any) => {
     return {
       label: e.categoryName,

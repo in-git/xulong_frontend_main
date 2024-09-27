@@ -43,3 +43,7 @@ export const editProduct = async (id: string) => {
 export const cellClick = (data: any) => {
   goodsData.value.current = data;
 };
+export const search = () => {
+  goodsQuery.value.pageNum = 1;
+  loadGoods();
+};

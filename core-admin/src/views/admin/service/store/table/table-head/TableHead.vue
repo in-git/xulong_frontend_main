@@ -23,7 +23,7 @@
           </a-col>
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button type="primary" @click="list">{{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -46,16 +46,11 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { create, list } from "../../data/curd";
+import { create, list, search } from "../../data/curd";
 import { query } from "../../data/table";
 
 const t = translate("门店管理");
 const tc = translate("公共模块");
-
-const search = () => {
-  query.value.pageNum = 1;
-  list();
-};
 </script>
 
 <style lang="scss" scoped>

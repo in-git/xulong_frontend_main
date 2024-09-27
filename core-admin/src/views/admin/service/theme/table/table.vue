@@ -1,69 +1,70 @@
 <template>
   <div>
     <TableHead />
-    <a-table
-      v-model:selected-keys="keys"
-      :row-key="table.rowKey"
-      :row-selection="{
-        selectedRowKeys: keys
-      }"
-      :loading="table.loading"
-      :data="table.data"
-      :bordered="false"
-      class="table-container"
-      :columns="formatColumns(columns.columns)"
-      :pagination="{
-        current: query.pageNum,
-        total: query.total,
-        pageSize: query.pageSize
-      }"
-      @page-size-change="pageSizeChange"
-      @page-change="pageChange"
-    >
-      <template #imgSrc="{ record }">
-        <a-image :src="record.imgSrc" height="120px"></a-image>
-      </template>
-      <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
-          <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
-            <IconEdit />
-            <template #content>
-              <a-doption @click="del(record[table.rowKey])">
-                <template #icon>
-                  <IconDelete />
-                </template>
-                {{ tc["删除"] }}
-              </a-doption>
+    <a-card class="mt-8">
+      <ul class="flex g-4 w-100 grid list">
+        <li
+          v-for="(item, key) in table.data"
+          :key="key"
+          class="h-100 card"
+          @click.self="selectTheme(item)"
+        >
+          <a-card>
+            <template #cover>
+              <img
+                v-if="item.items[0].background"
+                style="object-fit: contain"
+                :height="120"
+                :src="item.items[0].background"
+              />
+              <a-empty v-else style="height: 120px" />
             </template>
-          </a-dropdown-button>
-        </div>
-      </template>
-    </a-table>
+            <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
+            <template #actions>
+              <a-button @click="create(item)">{{ tc["新建"] }}</a-button>
+            </template>
+          </a-card>
+        </li>
+      </ul>
+    </a-card>
+    <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
   </div>
 </template>
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
-import columns from "../data/column";
-import { del, edit, list } from "../data/curd";
-import { keys, query, table } from "../data/table";
+import { onMounted, ref } from "vue";
+import { LcdThemeResponse } from "@/api/service/theme/types";
+import { list } from "../data/curd";
+import { query, table } from "../data/table";
+import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
+import Group from "./Group.vue";
 
+const currentTheme = ref();
 const tc = translate("公共模块");
+const visible = ref(false);
 onMounted(async () => {
   await list();
 });
 
-const pageChange = (page: number) => {
-  query.value.pageNum = page;
-  list();
+const create = (item: LcdThemeResponse) => {
+  themForm.value.groupsId = item.groupId;
+  showForm.value = true;
 };
-const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
-  list();
+const selectTheme = (item: LcdThemeResponse) => {
+  visible.value = true;
+  currentTheme.value = item;
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.card {
+  height: fit-content;
+}
+.list {
+  grid-template-columns: repeat(auto-fill, 15%);
+  place-content: center;
+  gap: 12px;
+}
+</style>

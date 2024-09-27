@@ -49,7 +49,7 @@ import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
-import { currentDictType, form } from "../data/form";
+import { currentDictType } from "../data/form";
 
 const tc = translate("公共模块");
 const route = useRoute();

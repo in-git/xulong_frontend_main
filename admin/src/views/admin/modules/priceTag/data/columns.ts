@@ -1,0 +1,71 @@
+const columns: any[] = [
+  {
+    title: '价签图片',
+    dataIndex: 'imgSrc',
+    width: 120,
+    show: true,
+  },
+  {
+    title: '价签编码',
+    dataIndex: 'tagCode',
+    show: true,
+  },
+
+  { title: '店名', dataIndex: 'storeName', show: true },
+  {
+    title: '价签状态',
+    dataIndex: 'status',
+  },
+  {
+    title: '价签尺寸',
+    dataIndex: 'resolutionDesc',
+    show: true,
+  },
+  {
+    title: '信号',
+    dataIndex: 'rssi',
+  },
+  {
+    title: '刷新次数',
+    dataIndex: 'refreshTimes',
+  },
+  {
+    title: '剩余电量',
+    dataIndex: 'soc',
+    width: 120,
+    // sortable: {
+    //   sortDirections: ["ascend", "descend"],
+    //   sorter: true,
+    // },
+  },
+  { title: '绑定时间', dataIndex: 'bindingTime' },
+  { title: '价签颜色', dataIndex: 'tagColor' },
+  // { title: '绑定模式', dataIndex: 'bindMode' },
+  { title: '区域', dataIndex: 'location' },
+
+  { title: '基站名称', dataIndex: 'stationName', show: true },
+  { title: '商品', dataIndex: 'goodsName', width: 180, show: true },
+  { title: '条形码', dataIndex: 'barcode', width: 180, show: true },
+
+  { title: '模板名称', dataIndex: 'templateName' },
+
+  {
+    title: '摄氏温度',
+    dataIndex: 'centigrade',
+  },
+  {
+    title: '升级状态',
+    dataIndex: 'upgraded',
+  },
+  { title: '固件版本', dataIndex: 'fwVersion' },
+  {
+    title: '操作',
+    dataIndex: 'operation',
+    fixed: 'right',
+    width: 180,
+    show: true,
+  },
+];
+const columnsRef = ref(columns);
+
+export { columns, columnsRef };

@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 组件列表 </template>
+      <template #title> {{ tc["列表"] }} </template>
 
       <a-form
         :model="{}"
@@ -12,7 +12,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="名称">
+            <a-form-item :label="tc['名称']">
               <a-input
                 v-model="query.templateName"
                 allow-clear
@@ -24,7 +24,7 @@
           <a-col :span="6">
             <div class="flex gc-12">
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-              <a-button type="primary" @click="list"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>

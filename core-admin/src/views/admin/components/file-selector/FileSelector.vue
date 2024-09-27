@@ -22,7 +22,8 @@ withDefaults(
   defineProps<{
     visible: boolean | undefined;
     limit?: number;
-    type?: "0" | "1";
+    // "0" | "1"
+    type?: any;
   }>(),
   {
     limit: 1

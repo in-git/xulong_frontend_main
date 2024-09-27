@@ -143,3 +143,15 @@ export const automaticGrouping = () => {
     method: "get"
   });
 };
+
+type DeviceConfig = {
+  display: "0" | "1";
+  mediaIds: string[];
+};
+export const deviceConfig = (config: DeviceConfig) => {
+  return http.request({
+    url: `media/device/config`,
+    method: "post",
+    data: config
+  });
+};

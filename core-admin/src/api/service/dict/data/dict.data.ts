@@ -1,4 +1,5 @@
 import http from "@/api/config/http";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
 
 export const listDictData = (query: IQueryParams) => {

@@ -96,6 +96,8 @@ export const getOptionLabel = (config: OptionParams) => {
     }
     return undefined;
   });
-
+  if (!t.value) {
+    return result.label;
+  }
   return result ? t.value[result.label] : "";
 };

@@ -1,10 +1,10 @@
 <template>
   <div>
-    <a-modal v-model:visible="upgradeModal" title="固件升级" :footer="false">
+    <a-modal v-model:visible="upgradeModal" :title="tc['固件升级']" :footer="false">
       <a-select
         v-model="upgrade.resolution"
         :options="resolutionList"
-        placeholder="固件尺寸"
+        :placeholder="tc['固件尺寸']"
         @change="getVersionList"
       >
       </a-select>
@@ -12,11 +12,13 @@
         v-model="upgrade.version"
         class="my-12"
         :options="versionList"
-        placeholder="固件版本"
+        :placeholder="tc['固件版本']"
       >
       </a-select>
 
-      <a-button :disabled="!upgrade.resolution || !upgrade.version" @click="save"> 保存</a-button>
+      <a-button :disabled="!upgrade.resolution || !upgrade.version" @click="save">
+        {{ tc["保存"] }}</a-button
+      >
     </a-modal>
   </div>
 </template>
@@ -27,10 +29,12 @@ import { onMounted, ref } from "vue";
 
 import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
+import translate from "@/hook/useTranslate";
 import { getResolution } from "../data/curd";
 import { upgradeModal } from "../data/form";
 import { keys, resolutionList } from "../data/table";
 
+const tc = translate("公共模块");
 const versionList = ref();
 const upgrade = ref({
   resolution: "",

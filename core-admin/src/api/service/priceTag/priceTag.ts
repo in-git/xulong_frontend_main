@@ -44,7 +44,7 @@ export function addPriceTag(data: Tag) {
 }
 
 type Firmware = {
-  resolutionId: string;
+  modelId: string;
   version: string;
 };
 
@@ -71,7 +71,7 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
 /* 硬件升级 */
 export function listFw(resolutionId: string) {
   return http.request({
-    url: `/firmware/firmware/listFw?resolutionId=${resolutionId}`,
+    url: `/firmware/firmware/listFw?modelId=${resolutionId}`,
     method: "get"
   });
 }
@@ -142,7 +142,7 @@ export function listResolution(query?: IQueryParams): Promise<ITableResponse<IRe
   });
 }
 
-export function queryResolution(): Promise<ITableResponse<IResolution>> {
+export function queryResolution(): Promise<IResponse<IResolution[]>> {
   return http.request({
     url: "/resolution/resolution/query",
     method: "get"

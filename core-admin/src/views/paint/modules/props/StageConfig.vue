@@ -17,6 +17,14 @@
             <template #prefix> H </template>
           </a-input-number>
         </div>
+        <div class="flex justify-between my-8">
+          <div>是否占位</div>
+          <a-switch
+            v-model="stageConfig.placeholders"
+            :checked-value="'1'"
+            :unchecked-value="'0'"
+          ></a-switch>
+        </div>
       </a-card>
 
       <a-space class="mt-8" size="medium">
@@ -45,7 +53,6 @@ import {
 } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
 import { watch } from "vue";
-import ColorPicker from "../components/color-picker/ColorPicker.vue";
 
 const t = translate("模板模块");
 
