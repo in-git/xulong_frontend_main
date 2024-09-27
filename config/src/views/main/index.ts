@@ -8,7 +8,7 @@ export interface MainForm {
   file: string;
 }
 let form: MainForm = {
-  clientTypeName: 'SiXun',
+  clientTypeName: 'Quadel',
   users: [],
   refs: [],
   excelColumn: [],

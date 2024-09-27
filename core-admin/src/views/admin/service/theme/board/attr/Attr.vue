@@ -31,7 +31,7 @@
       </a-card>
     </div>
 
-    <a-card v-else title="请选择组件">
+    <a-card v-else>
       <a-empty />
     </a-card>
     <Layer></Layer>
@@ -39,13 +39,13 @@
 </template>
 
 <script setup lang="ts">
-import router from "@/router";
-import translate from "@/hook/useTranslate";
-import { deleteComponent, moveDown, moveUp } from "../data/actions";
-import { currentComponent } from "../data/data";
-import Layer from "./layer/Layer.vue";
+import router from "@/router"
+import translate from "@/hook/useTranslate"
+import { deleteComponent, moveDown, moveUp } from "../data/actions"
+import { currentComponent } from "../data/data"
+import Layer from "./layer/Layer.vue"
 
-const t = translate("模板模块");
+const t = translate("模板模块")
 
 const edit = () => {
   router.push({
@@ -54,8 +54,8 @@ const edit = () => {
       id: currentComponent.value?.templateId,
       lcd: "1"
     }
-  });
-};
+  })
+}
 </script>
 
 <style lang="scss" scoped>

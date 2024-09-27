@@ -31,7 +31,7 @@
               <a-pagination
                 v-model="query.pageNum"
                 :page-size="query.pageSize"
-                :total="query.total"
+                :total="query.total!"
                 @page-size-change="pageSizeChange"
                 @change="onChange"
               ></a-pagination>

@@ -19,7 +19,7 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item required :label="t['缩放']" field="scale" disabled>
+        <a-form-item required :label="t['缩放']" field="scale" >
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
 
@@ -88,12 +88,12 @@ onMounted(async () => {
   resolutionList.value = data.rows;
 });
 
-watch(showForm, (v) => {
-  resolutionId.value = "";
-  if (v && themForm.value.themeId) {
-    submit();
-  }
-});
+// watch(showForm, (v) => {
+//   resolutionId.value = "";
+//   if (v && themForm.value.themeId) {
+//     submit();
+//   }
+// });
 </script>
 
 <style lang="scss" scoped></style>

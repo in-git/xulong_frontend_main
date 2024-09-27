@@ -26,12 +26,15 @@
             </li>
           </ul>
         </div>
-        <div class="flex-1 flex flex-s bg-gray-100 p-12 relative">
-          <div class="absolute bottom-4 right-4" @click="editItem">
-            <a-button type="primary">
+        <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
+          <a-button-group class="absolute bottom-4 right-4" >
+            <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
-          </div>
+            <a-button type="primary" @click="drawItem">
+              {{ tc["绘制"] }}
+            </a-button>
+          </a-button-group>
           <img :src="current?.imgSrc" style="width: 300px" class="image" />
         </div>
       </div>
@@ -44,6 +47,7 @@ import { LcdThemeResponse, LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
 import { edit } from "../data/curd";
+import { themForm,showForm } from "../data/form"
 
 const tc = translate("公共模块");
 const visible = defineModel("visible");
@@ -53,13 +57,17 @@ const props = defineProps<{
   data: LcdThemeResponse;
 }>();
 
-const editItem = () => {
+const drawItem = () => {
   if (current.value) {
     edit(current.value.themeId);
   }
 };
-
-// eslint-disable-next-line prefer-destructuring
+const editItem = ()=>{
+  if(current.value){
+  themForm.value=current.value
+  showForm.value=true
+  }
+}
 current.value = props.data.items[0];
 
 const selectItem = (item: LcdTheme) => {

@@ -19,10 +19,10 @@ const formObj: LcdTheme = {
   share: "",
   func: "",
   priority: 0,
-  image: null,
   deptId: "",
   createTime: "",
-  updateTime: null
+  updateTime: null,
+  placeholders: "0"
 };
 
 export const themForm = ref<LcdTheme>({
