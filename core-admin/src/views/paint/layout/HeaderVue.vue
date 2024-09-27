@@ -85,7 +85,9 @@ const save = async () => {
         content: t.value["立即下发"],
         onOk() {
           send(true);
-        }
+        },
+        okText: "Ok",
+        cancelText: "Cancel"
       });
     }
   }

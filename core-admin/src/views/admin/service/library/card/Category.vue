@@ -16,8 +16,9 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { listLibrary } from "../data/curd";
-import { libraryCategoryOptions } from "../data/options";
+
 import { libraryQuery } from "../data/table";
+import { libraryCategoryOptions } from "../data/options";
 
 const tc = translate("公共模块");
 const onSelect = (category: string) => {
