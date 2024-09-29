@@ -113,7 +113,6 @@ const selectItem = async (item: DragBox) => {
 };
 const preview = async () => {
   const index = matchTheme();
-  console.log(index);
 
   if (index < 0) return;
   const promiseArr = currentGroup.value.items[index].image?.map(async (v, i) => {

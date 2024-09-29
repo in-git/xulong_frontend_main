@@ -18,19 +18,16 @@
           :columns="formatColumns(columns, '商品信息')"
           row-key="goodsId"
           :row-selection="{
-            type: 'checkbox',
-            selectedRowKeys: selectedProductIds
+            type: 'checkbox'
           }"
           :pagination="{
             total: query.total,
             current: query.pageNum,
             pageSize: query.pageSize
           }"
-          @selection-change="selectionChange"
           @page-change="pageChange"
           @page-size-change="pageSizeChange"
-          @select="onSelect"
-          @cell-click="cellClick"
+          @row-click="cellClick"
         >
         </a-table>
       </div>
@@ -64,29 +61,19 @@ const query = ref<IQuery>({
   isAsc: "desc"
 });
 
-const selectionChange = (keys: any[]) => {
-  if (selectedProductIds.value.length >= currentGroup.value.count - 1) {
-    keys.shift();
-    selectedProductIds.value = keys;
-  }
-  previewToggle.value += 1;
-};
 const cellClick = (item: any) => {
-  if (selectedProductIds.value.length >= currentGroup.value.count - 1) {
-    selectedProductIds.value.shift();
-  }
-
   if (selectedProductIds.value.includes(item.goodsId)) {
     selectedProductIds.value = selectedProductIds.value.filter((e) => e !== item.goodsId);
   } else {
     selectedProductIds.value.push(item.goodsId);
   }
+
+  if (selectedProductIds.value.length >= currentGroup.value.count) {
+    selectedProductIds.value.shift();
+  }
   previewToggle.value += 1;
 };
 
-const onSelect = (__: any, _: any, item: any) => {
-  cellClick(item);
-};
 const getList = async () => {
   try {
     loading.value = true;
