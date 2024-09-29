@@ -74,10 +74,6 @@ const selectTheme = (item: LcdGroup) => {
   currentTheme.value = item;
 };
 
-const favorite = () => {
-  modalVisible.value = true;
-};
-
 const submit = () => {
   copyTheme({
     rename: form.value.name,

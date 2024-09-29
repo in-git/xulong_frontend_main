@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
+import { ref, onUnmounted, watch } from "vue";
 import { themForm, showForm, showBoard } from "../data/form";
 
 const tc = translate("公共模块");
@@ -68,12 +68,18 @@ const editItem = () => {
     showForm.value = true;
   }
 };
-// eslint-disable-next-line prefer-destructuring
-current.value = props.data.items[0];
 
 const selectItem = (item: LcdTheme) => {
   current.value = item;
 };
+
+watch(visible, (v) => {
+  if (!v) current.value = undefined;
+  else {
+    // eslint-disable-next-line prefer-destructuring
+    current.value = props.data.items[0];
+  }
+});
 </script>
 
 <style lang="scss" scoped>

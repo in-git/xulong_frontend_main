@@ -66,9 +66,10 @@ const cellClick = (item: any) => {
   } else {
     selectedProductIds.value.push(item.goodsId);
   }
-  console.log(currentGroup.value.count);
 
-  if (selectedProductIds.value.length >= currentGroup.value.count) {
+  const max = Math.max(...currentGroup.value.items.map((e) => e.groupsIndex));
+
+  if (selectedProductIds.value.length > max) {
     selectedProductIds.value.shift();
   }
   groupIndex.value = selectedProductIds.value.length;

@@ -72,8 +72,6 @@ const matchTheme = (): LcdTheme | undefined => {
   const index = groupIndex.value;
 
   const target = currentGroup.value.items.find((e) => {
-    console.log(e.groupsIndex, index);
-
     if (e.groupsIndex === index) {
       return e;
     }
@@ -121,7 +119,6 @@ const selectItem = async (item: DragBox) => {
 };
 const preview = async () => {
   const target = matchTheme();
-  console.log(target);
 
   if (!target) return;
   const promiseArr = target.image?.map(async (v, i) => {
