@@ -18,13 +18,14 @@
           :columns="formatColumns(columns, '商品信息')"
           row-key="goodsId"
           :row-selection="{
-            type: 'radio'
+            type: 'checkbox'
           }"
           :pagination="{
             total: query.total,
             current: query.pageNum,
             pageSize: query.pageSize
           }"
+          @selection-change="selectionChange"
           @page-change="pageChange"
           @page-size-change="pageSizeChange"
           @select="onSelect"
@@ -43,9 +44,10 @@ import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
+import { Message } from "@arco-design/web-vue";
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
-import { currentComponent, previewToggle, selectedProductIds } from "../data/data";
+import { canvasConfig, currentGroup, previewToggle, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
@@ -60,14 +62,33 @@ const query = ref<IQuery>({
   orderByColumn: "goods_id",
   isAsc: "desc"
 });
-
-const cellClick = (item: any) => {
-  if (!currentComponent.value) return;
-  currentComponent.value.edit = true;
-  currentComponent.value.productIds = [item.goodsId];
-  selectedProductIds.value = [item.goodsId];
-  previewToggle.value += 1;
+const matchTheme = () => {
+  const index = selectedProductIds.value.length;
+  canvasConfig.value = currentGroup.value.items[index];
 };
+const selectionChange = (keys: any[]) => {
+  if (selectedProductIds.value.length >= currentGroup.value.items.length) {
+    keys.shift();
+    selectedProductIds.value = keys;
+  }
+  previewToggle.value += 1;
+  matchTheme();
+};
+const cellClick = (item: any) => {
+  if (selectedProductIds.value.length >= currentGroup.value.items.length) {
+    Message.warning(`超出最大数量`);
+    return;
+  }
+
+  if (selectedProductIds.value.includes(item.goodsId)) {
+    selectedProductIds.value = selectedProductIds.value.filter((e) => e !== item.goodsId);
+  } else {
+    selectedProductIds.value.push(item.goodsId);
+  }
+  previewToggle.value += 1;
+  matchTheme();
+};
+
 const onSelect = (__: any, _: any, item: any) => {
   cellClick(item);
 };

@@ -43,10 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import { LcdThemeResponse, LcdTheme } from "@/api/service/theme/types";
+import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref } from "vue";
-import { edit } from "../data/curd";
 import { themForm, showForm, showBoard } from "../data/form";
 
 const tc = translate("公共模块");
@@ -54,7 +53,7 @@ const visible = defineModel("visible");
 
 const current = ref<LcdTheme>();
 const props = defineProps<{
-  data: LcdThemeResponse;
+  data: LcdGroup;
 }>();
 
 const drawItem = () => {

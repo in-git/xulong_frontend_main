@@ -4,7 +4,7 @@
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4">
-          <a-button type="primary" :disabled="!currentTemplate" @click="bound">
+          <a-button type="primary" :disabled="!currentGroup.groupId" @click="bound">
             {{ t["下发"] }}
           </a-button>
         </div>
@@ -12,13 +12,18 @@
     </div>
     <div class="preview-container flex-1 flex gap-2">
       <div class="top-0 z-10 flex flex-col gap-4">
-        <div v-for="(item, key) in themeList" :key="key" @click="selectTheme(item)">
+        <div
+          v-for="(item, key) in themeList"
+          :key="key"
+          :class="{ active: canvasConfig.themeId === item.themeId }"
+          class="cursor-pointer p-4"
+        >
           <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
+          <div>商品数量: {{ item.image?.length }}</div>
         </div>
       </div>
       <CanvasContainer
-        v-if="componentList.length >= 0 && canvasConfig.themeId"
-        v-model="currentComponent"
+        v-if="canvasConfig.themeId"
         v-model:scale="canvasConfig.scale"
         :data="componentList"
         :width="canvasConfig.width!"
@@ -40,7 +45,6 @@ import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
-import router from "@/router";
 import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { dispatchModal, form } from "../../data/form";
@@ -48,6 +52,7 @@ import {
   canvasConfig,
   componentList,
   currentComponent,
+  currentGroup,
   currentTemplate,
   previewToggle,
   selectedProductIds,
@@ -70,14 +75,14 @@ const bound = async () => {
   // 构建请求数据
   const data = {
     // 当前选中的模板 ID
-    themeId: currentTemplate.value,
+    themeId: currentGroup.value.groupId,
     // 表单中的媒体 ID
     mediaId: form.value.mediaId,
     // 组件列表
-    goodsList: componentList.value.map((e, i) => {
+    goodsList: selectedProductIds.value.map((e, i) => {
       return {
         label: String.fromCharCode(97 + i),
-        value: e.productIds[0] || null
+        value: e
       };
     })
   };
@@ -123,15 +128,38 @@ const selectTheme = async (item: LcdTheme) => {
   // }
 };
 const selectItem = async (item: DragBox) => {
-  console.log(item);
-
   if (!item.placeholders && item.placeholders === "0") {
     currentComponent.value = item;
-    console.log(item);
   }
 };
-
 const preview = async () => {
+  const index = selectedProductIds.value.length;
+  // if (selectedProductIds.value.length === currentGroup.value.items.length) {
+  //   currentGroup.value.items.forEach((e) => {
+  //     console.log(e);
+
+  //     if (!e.image) return;
+  //     e.image?.forEach(async (v) => {
+  //       // e.productIds = [selectedProductIds.value[i]];
+  //       const data = await previewTheme(selectedProductIds.value[0], v.templateId);
+  //       v.imageSrc = data.data;
+  //     });
+  //   });
+  // }
+  console.log(currentGroup.value.items[index].image);
+
+  const promiseArr = currentGroup.value.items[index].image?.map(async (v) => {
+    // e.productIds = [selectedProductIds.value[i]];
+    const data = await previewTheme(selectedProductIds.value[0], v.templateId);
+    v.imageSrc = data.data;
+    return v;
+  });
+  if (promiseArr) {
+    const data = await Promise.all(promiseArr);
+
+    componentList.value = data;
+  }
+
   if (!currentComponent.value) return;
   const { data } = await previewTheme(
     selectedProductIds.value[0],
@@ -139,15 +167,6 @@ const preview = async () => {
   );
   currentComponent.value.imageSrc = data;
 };
-// const edit = () => {
-//   router.push({
-//     name: "theme",
-//     query: {
-//       id: `${currentTemplate.value}`
-//     }
-//   })
-//   dispatchModal.value = false
-// }
 watch(previewToggle, () => {
   preview();
 });
@@ -167,5 +186,8 @@ onUnmounted(() => {
   height: calc(100% - 52px);
   margin-top: 12px;
   border-bottom: 1px solid #ddd;
+}
+.active {
+  outline: 2px solid #f030e6;
 }
 </style>

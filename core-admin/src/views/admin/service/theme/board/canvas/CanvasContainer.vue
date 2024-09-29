@@ -16,17 +16,7 @@
         :draggable="edit"
         @click="selectItem(item)"
       >
-        <img v-if="edit" :src="item.imageSrc" class="w-100 h-100" />
-        <template v-else>
-          <div
-            v-if="!item.edit"
-            class="w-full h-full flex flex-s preview-image text-[3rem]"
-            :class="[{ active: item.id === modelValue?.id }]"
-          >
-            <icon-plus />
-          </div>
-          <img v-else :src="item.imageSrc" class="w-100 h-100" />
-        </template>
+        <img :src="item.imageSrc" class="w-100 h-100" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">

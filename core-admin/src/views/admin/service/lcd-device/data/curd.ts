@@ -8,9 +8,17 @@ import {
 import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { getTheme, previewTheme } from "@/api/service/theme/theme";
+import { getTheme, listTheme, previewTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
-import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
+import { LcdGroup } from "@/api/service/theme/types";
+import {
+  canvasConfig,
+  componentList,
+  currentGroup,
+  currentTemplate,
+  previewToggle,
+  selectedProductIds
+} from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
 import { deviceMode, goodsList, selectedGoods, showDispatch } from "../../device/form";
@@ -103,22 +111,23 @@ export const dispatch = async (record: Media) => {
   try {
     if (templateId) {
       const { data: mediaData } = await getMediaById(record.mediaId);
+
       if (templateId) {
-        const { data } = await getTheme(templateId);
-        if (data) {
-          componentList.value = data.image;
-          mediaData.ref?.forEach(async (e: any, i: number) => {
-            const component = componentList.value[i];
-            if (component) {
-              component.productIds = [e.value];
-              if (e.value && component.templateId) {
-                const { data: imageData } = await previewTheme(e.value, component.templateId);
-                component.imageSrc = imageData;
-              }
-            }
+        const data = await listTheme({
+          groupsId: templateId,
+          queryType: "0"
+        });
+        const target: LcdGroup = data.rows[0];
+
+        if (target) {
+          const index = mediaData.ref?.length || 0;
+          currentGroup.value = target;
+          canvasConfig.value = currentGroup.value.items[index];
+          mediaData.ref?.forEach(async (e: any) => {
+            const goodsId = e.value;
+            selectedProductIds.value.push(goodsId);
           });
-          currentTemplate.value = templateId;
-          canvasConfig.value = data;
+          previewToggle.value += 1;
         }
       }
     }

@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
-import { LcdThemeResponse } from "@/api/service/theme/types";
+import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme } from "@/api/service/theme/theme";
 import { list } from "../data/curd";
 import { table } from "../data/table";
@@ -65,11 +65,11 @@ onMounted(async () => {
   await list();
 });
 
-const create = (item: LcdThemeResponse) => {
+const create = (item: LcdGroup) => {
   themForm.value.groupsId = item.groupId;
   showForm.value = true;
 };
-const selectTheme = (item: LcdThemeResponse) => {
+const selectTheme = (item: LcdGroup) => {
   visible.value = true;
   currentTheme.value = item;
 };

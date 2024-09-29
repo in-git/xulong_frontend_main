@@ -31,36 +31,30 @@
         </a-select>
       </div>
       <a-spin :loading="loading" class="w-100">
-        <a-row :gutter="8">
-          <a-col
+        <div class="grid grid-cols-2 gap-4">
+          <a-card
             v-for="item in templateList"
             :key="item.groupId"
-            :xs="{ span: 12 }"
-            :lg="{ span: 12 }"
-            :sm="{ span: 24 }"
+            hoverable
+            class="image-card w-100"
+            :body-style="{ padding: '0 8px' }"
+            :class="{ active: currentGroup?.groupId === item.groupId }"
             @click="selectItem(item)"
           >
-            <a-card
-              hoverable
-              class="image-card w-100"
-              :body-style="{ padding: '0 8px' }"
-              :class="{ active: currentTemplate === item.groupId }"
-            >
-              <template #cover>
-                <div class="text-center image">
-                  <a-image
-                    :preview="false"
-                    class="w-100"
-                    alt="dessert"
-                    height="100px"
-                    :src="item.items[0].imgSrc"
-                  />
-                </div>
-              </template>
-              <a-card-meta :title="item.name"> </a-card-meta>
-            </a-card>
-          </a-col>
-        </a-row>
+            <template #cover>
+              <div class="text-center image">
+                <a-image
+                  :preview="false"
+                  class="w-100"
+                  alt="dessert"
+                  height="100px"
+                  :src="item.items[0].imgSrc"
+                />
+              </div>
+            </template>
+            <a-card-meta :title="item.name"> </a-card-meta>
+          </a-card>
+        </div>
       </a-spin>
     </a-card>
   </div>
@@ -68,17 +62,17 @@
 
 <script setup lang="ts">
 import { listTheme } from "@/api/service/theme/theme";
-import { LcdThemeResponse } from "@/api/service/theme/types";
+import { LcdGroup } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { dispatchModal, form } from "../../data/form";
-import { currentTemplate, themeList } from "../data/data";
+import { currentGroup, currentTemplate, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
 const t = translate("LCD设备");
-const templateList = ref<LcdThemeResponse[]>();
+const templateList = ref<LcdGroup[]>();
 const loading = ref(false);
 
 const query = useQuery({
@@ -101,24 +95,30 @@ const getList = async () => {
 watch(dispatchModal, () => {
   if (!dispatchModal.value) return;
   query.value.resolutionId = form.value.resolutionId;
-  currentTemplate.value = form.value.templateId!;
+  // currentTemplate.value = form.value.templateId!;
+  console.log(currentGroup.value.groupId);
+
+  if (currentGroup.value.groupId) {
+    themeList.value = currentGroup.value.items;
+  }
+  // console.log(currentTemplate.value);
+
   getList();
 });
 
-onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-});
-
-const selectItem = async (item: LcdThemeResponse) => {
-  console.log(item);
-
+const selectItem = async (item: LcdGroup) => {
   themeList.value = item.items;
+  currentGroup.value = item;
 };
 
 const onPageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
 };
+
+onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -145,6 +145,6 @@ const onPageChange = (num: number) => {
 }
 
 .active {
-  border: 1px solid var(--primary);
+  outline: 1px solid var(--primary);
 }
 </style>
