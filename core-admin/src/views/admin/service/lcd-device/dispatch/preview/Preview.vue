@@ -19,7 +19,7 @@
           class="cursor-pointer p-4"
         >
           <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
-          <div>商品数量: {{ item.image?.length }}</div>
+          <div>商品数量: {{ item.groupsIndex }}</div>
         </div>
       </div>
       <CanvasContainer
@@ -52,7 +52,6 @@ import {
   componentList,
   currentComponent,
   currentGroup,
-  currentTemplate,
   previewToggle,
   selectedProductIds,
   themeList
@@ -67,9 +66,19 @@ const clearData = () => {
   selectedProductIds.value = [];
   componentList.value = [];
 };
-const matchTheme = () => {
+const matchTheme = (): number => {
   const index = selectedProductIds.value.length;
-  canvasConfig.value = currentGroup.value.items[index];
+  const target = currentGroup.value.items[index];
+
+  if (index >= currentGroup.value.items.length) {
+    return -1;
+  }
+  if (target) {
+    canvasConfig.value = target;
+  } else {
+    canvasConfig.value = currentGroup.value?.items[0];
+  }
+  return index;
 };
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
@@ -103,8 +112,10 @@ const selectItem = async (item: DragBox) => {
   }
 };
 const preview = async () => {
-  const index = selectedProductIds.value.length;
-  matchTheme();
+  const index = matchTheme();
+  console.log(index);
+
+  if (index < 0) return;
   const promiseArr = currentGroup.value.items[index].image?.map(async (v, i) => {
     // e.productIds = [selectedProductIds.value[i]];
     const data = await previewTheme(selectedProductIds.value[i], v.templateId);

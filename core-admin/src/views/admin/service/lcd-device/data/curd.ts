@@ -128,9 +128,12 @@ export const dispatch = async (record: Media) => {
     const targetGroup = data.rows[0];
 
     if (targetGroup) {
-      const index = mediaData.ref?.length || 0;
+      // eslint-disable-next-line no-unsafe-optional-chaining
+      const index = mediaData.ref?.length - 1 || 0;
       currentGroup.value = targetGroup;
       canvasConfig.value = targetGroup.items[index];
+      console.log(canvasConfig.value);
+
       mediaData.ref?.forEach(async (e: any) => {
         const goodsId = e.value;
         selectedProductIds.value.push(goodsId);

@@ -18,7 +18,8 @@
           :columns="formatColumns(columns, '商品信息')"
           row-key="goodsId"
           :row-selection="{
-            type: 'checkbox'
+            type: 'checkbox',
+            selectedRowKeys: selectedProductIds
           }"
           :pagination="{
             total: query.total,
@@ -64,14 +65,14 @@ const query = ref<IQuery>({
 });
 
 const selectionChange = (keys: any[]) => {
-  if (selectedProductIds.value.length >= currentGroup.value.items.length) {
+  if (selectedProductIds.value.length >= currentGroup.value.count - 1) {
     keys.shift();
     selectedProductIds.value = keys;
   }
   previewToggle.value += 1;
 };
 const cellClick = (item: any) => {
-  if (selectedProductIds.value.length >= currentGroup.value.items.length) {
+  if (selectedProductIds.value.length >= currentGroup.value.count - 1) {
     selectedProductIds.value.shift();
   }
 
