@@ -17,9 +17,6 @@
           :data="productList"
           :columns="formatColumns(columns, '商品信息')"
           row-key="goodsId"
-          :row-selection="{
-            type: 'checkbox'
-          }"
           :pagination="{
             total: query.total,
             current: query.pageNum,
@@ -29,6 +26,9 @@
           @page-size-change="pageSizeChange"
           @row-click="cellClick"
         >
+          <template #operational="{ record }">
+            <a-badge v-if="selectedProductIds.includes(record.goodsId)" color="green"> </a-badge>
+          </template>
         </a-table>
       </div>
     </a-card>
