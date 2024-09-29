@@ -8,14 +8,13 @@ import {
 import { Media } from "@/api/service/lcd-device/types";
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { getTheme, listTheme, previewTheme } from "@/api/service/theme/theme";
+import { getTheme, listTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { LcdGroup } from "@/api/service/theme/types";
+import { getUserProfile } from "@/api/service/user";
 import {
   canvasConfig,
-  componentList,
   currentGroup,
-  currentTemplate,
   previewToggle,
   selectedProductIds
 } from "../dispatch/data/data";
@@ -109,27 +108,34 @@ export const dispatch = async (record: Media) => {
 
   const { templateId } = form.value;
   try {
+    const { data: mediaData } = await getMediaById(record.mediaId);
+
+    let targetGroupId = "";
     if (templateId) {
-      const { data: mediaData } = await getMediaById(record.mediaId);
+      targetGroupId = templateId;
+    } else {
+      /* 处理未绑定模版的逻辑 */
+      const { data } = await getUserProfile();
+      const { groupId } = data;
+      targetGroupId = groupId;
+    }
+    /* 处理已绑定模版的逻辑 */
+    const data = await listTheme({
+      groupsId: targetGroupId,
+      queryType: "0"
+    });
+    // eslint-disable-next-line prefer-destructuring
+    const targetGroup = data.rows[0];
 
-      if (templateId) {
-        const data = await listTheme({
-          groupsId: templateId,
-          queryType: "0"
-        });
-        const target: LcdGroup = data.rows[0];
-
-        if (target) {
-          const index = mediaData.ref?.length || 0;
-          currentGroup.value = target;
-          canvasConfig.value = currentGroup.value.items[index];
-          mediaData.ref?.forEach(async (e: any) => {
-            const goodsId = e.value;
-            selectedProductIds.value.push(goodsId);
-          });
-          previewToggle.value += 1;
-        }
-      }
+    if (targetGroup) {
+      const index = mediaData.ref?.length || 0;
+      currentGroup.value = targetGroup;
+      canvasConfig.value = targetGroup.items[index];
+      mediaData.ref?.forEach(async (e: any) => {
+        const goodsId = e.value;
+        selectedProductIds.value.push(goodsId);
+      });
+      previewToggle.value += 1;
     }
     dispatchModal.value = true;
   } catch (error) {
