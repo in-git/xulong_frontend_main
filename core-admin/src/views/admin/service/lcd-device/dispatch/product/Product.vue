@@ -72,8 +72,7 @@ const selectionChange = (keys: any[]) => {
 };
 const cellClick = (item: any) => {
   if (selectedProductIds.value.length >= currentGroup.value.items.length) {
-    Message.warning(`超出最大数量`);
-    return;
+    selectedProductIds.value.shift();
   }
 
   if (selectedProductIds.value.includes(item.goodsId)) {
