@@ -134,29 +134,17 @@ const selectItem = async (item: DragBox) => {
 };
 const preview = async () => {
   const index = selectedProductIds.value.length;
-  // if (selectedProductIds.value.length === currentGroup.value.items.length) {
-  //   currentGroup.value.items.forEach((e) => {
-  //     console.log(e);
 
-  //     if (!e.image) return;
-  //     e.image?.forEach(async (v) => {
-  //       // e.productIds = [selectedProductIds.value[i]];
-  //       const data = await previewTheme(selectedProductIds.value[0], v.templateId);
-  //       v.imageSrc = data.data;
-  //     });
-  //   });
-  // }
   console.log(currentGroup.value.items[index].image);
 
-  const promiseArr = currentGroup.value.items[index].image?.map(async (v) => {
+  const promiseArr = currentGroup.value.items[index].image?.map(async (v, i) => {
     // e.productIds = [selectedProductIds.value[i]];
-    const data = await previewTheme(selectedProductIds.value[0], v.templateId);
+    const data = await previewTheme(selectedProductIds.value[i], v.templateId);
     v.imageSrc = data.data;
     return v;
   });
   if (promiseArr) {
     const data = await Promise.all(promiseArr);
-
     componentList.value = data;
   }
 
