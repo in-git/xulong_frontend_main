@@ -62,17 +62,13 @@ const query = ref<IQuery>({
   orderByColumn: "goods_id",
   isAsc: "desc"
 });
-const matchTheme = () => {
-  const index = selectedProductIds.value.length;
-  canvasConfig.value = currentGroup.value.items[index];
-};
+
 const selectionChange = (keys: any[]) => {
   if (selectedProductIds.value.length >= currentGroup.value.items.length) {
     keys.shift();
     selectedProductIds.value = keys;
   }
   previewToggle.value += 1;
-  matchTheme();
 };
 const cellClick = (item: any) => {
   if (selectedProductIds.value.length >= currentGroup.value.items.length) {
@@ -86,7 +82,6 @@ const cellClick = (item: any) => {
     selectedProductIds.value.push(item.goodsId);
   }
   previewToggle.value += 1;
-  matchTheme();
 };
 
 const onSelect = (__: any, _: any, item: any) => {

@@ -33,7 +33,7 @@
       >
       </CanvasContainer>
       <a-card v-else class="w-full">
-        <a-empty> </a-empty>
+        <a-empty description="请选择商品"> </a-empty>
       </a-card>
     </div>
   </div>
@@ -45,7 +45,6 @@ import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
-import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { dispatchModal, form } from "../../data/form";
 import {
@@ -67,6 +66,10 @@ const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
   componentList.value = [];
+};
+const matchTheme = () => {
+  const index = selectedProductIds.value.length;
+  canvasConfig.value = currentGroup.value.items[index];
 };
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
@@ -93,40 +96,7 @@ const bound = async () => {
   dispatchModal.value = false;
   clearData();
 };
-const selectTheme = async (item: LcdTheme) => {
-  canvasConfig.value.themeId = item.themeId;
-  canvasConfig.value.width = item.width!;
-  canvasConfig.value.height = item.height!;
-  canvasConfig.value.scale = item.scale!;
-  canvasConfig.value.background = item.background;
-  currentComponent.value = undefined;
-  const ids = componentList.value
-    .map((e) => {
-      const id = e.productIds[0];
-      if (id) {
-        return id;
-      }
-      return null;
-    })
-    .filter((e) => e !== "null" || !e);
 
-  const promiseArr = item.image?.map(async (e: any, i) => {
-    const goodsId = ids[i];
-    if (goodsId) {
-      e.productIds = [goodsId];
-      const data = await previewTheme(goodsId, e.templateId);
-      e.imageSrc = `${data.data}`;
-    }
-    return e;
-  });
-  if (!promiseArr || promiseArr.length === 0) return;
-  const data = await Promise.all(promiseArr);
-  componentList.value = data;
-  currentTemplate.value = item.themeId;
-  // if (item.placeholders === "1") {
-  //   selectedProductIds.value = item.productIds;
-  // }
-};
 const selectItem = async (item: DragBox) => {
   if (!item.placeholders && item.placeholders === "0") {
     currentComponent.value = item;
@@ -134,9 +104,7 @@ const selectItem = async (item: DragBox) => {
 };
 const preview = async () => {
   const index = selectedProductIds.value.length;
-
-  console.log(currentGroup.value.items[index].image);
-
+  matchTheme();
   const promiseArr = currentGroup.value.items[index].image?.map(async (v, i) => {
     // e.productIds = [selectedProductIds.value[i]];
     const data = await previewTheme(selectedProductIds.value[i], v.templateId);

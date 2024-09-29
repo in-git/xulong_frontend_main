@@ -67,7 +67,7 @@ import translate from "@/hook/useTranslate";
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { dispatchModal, form } from "../../data/form";
-import { currentGroup, currentTemplate, themeList } from "../data/data";
+import { currentGroup, currentTemplate, previewToggle, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
@@ -95,20 +95,17 @@ const getList = async () => {
 watch(dispatchModal, () => {
   if (!dispatchModal.value) return;
   query.value.resolutionId = form.value.resolutionId;
-  // currentTemplate.value = form.value.templateId!;
-  console.log(currentGroup.value.groupId);
-
   if (currentGroup.value.groupId) {
     themeList.value = currentGroup.value.items;
   }
-  // console.log(currentTemplate.value);
-
   getList();
 });
 
 const selectItem = async (item: LcdGroup) => {
   themeList.value = item.items;
   currentGroup.value = item;
+  // eslint-disable-next-line no-plusplus
+  previewToggle.value++;
 };
 
 const onPageChange = (num: number) => {
