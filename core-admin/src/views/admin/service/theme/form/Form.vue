@@ -61,7 +61,7 @@ import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
-import { showForm, themForm } from "../data/form";
+import { showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
 
 const t = translate("公共模块");
@@ -71,7 +71,9 @@ const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
 
 const submit = async () => {
-  if (themForm.value.themeId) {
+  if (!themForm.value.themeId) {
+    showBoard.value = true;
+  } else {
     await resp(updateTheme, themForm.value);
   }
   showForm.value = false;
