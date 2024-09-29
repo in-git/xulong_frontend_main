@@ -66,6 +66,7 @@ const cellClick = (item: any) => {
   } else {
     selectedProductIds.value.push(item.goodsId);
   }
+  console.log(currentGroup.value.count);
 
   if (selectedProductIds.value.length >= currentGroup.value.count) {
     selectedProductIds.value.shift();

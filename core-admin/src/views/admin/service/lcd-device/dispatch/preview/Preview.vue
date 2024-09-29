@@ -45,6 +45,7 @@ import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
+import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { dispatchModal, form } from "../../data/form";
 import {
@@ -67,23 +68,25 @@ const clearData = () => {
   selectedProductIds.value = [];
   componentList.value = [];
 };
-const matchTheme = (): number => {
+const matchTheme = (): LcdTheme | undefined => {
   const index = groupIndex.value;
-  const target = currentGroup.value.items[index];
-  if (target.image) {
+
+  const target = currentGroup.value.items.find((e) => {
+    console.log(e.groupsIndex, index);
+
+    if (e.groupsIndex === index) {
+      return e;
+    }
+    return null;
+  });
+  if (target && target.image) {
+    canvasConfig.value = target;
     componentList.value = target.image;
   }
-  console.log(target.image);
-
-  if (index >= currentGroup.value.items.length) {
-    return -1;
-  }
   if (target) {
-    canvasConfig.value = target;
-  } else {
-    canvasConfig.value = currentGroup.value?.items[0];
+    return target;
   }
-  return index;
+  return undefined;
 };
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
@@ -117,11 +120,11 @@ const selectItem = async (item: DragBox) => {
   }
 };
 const preview = async () => {
-  const index = matchTheme();
+  const target = matchTheme();
+  console.log(target);
 
-  if (index < 0) return;
-  const promiseArr = currentGroup.value.items[index].image?.map(async (v, i) => {
-    // e.productIds = [selectedProductIds.value[i]];
+  if (!target) return;
+  const promiseArr = target.image?.map(async (v, i) => {
     const data = await previewTheme(selectedProductIds.value[i], v.templateId);
     v.imageSrc = data.data;
     return v;
@@ -130,13 +133,6 @@ const preview = async () => {
     const data = await Promise.all(promiseArr);
     componentList.value = data;
   }
-
-  if (!currentComponent.value) return;
-  const { data } = await previewTheme(
-    selectedProductIds.value[0],
-    currentComponent.value.templateId
-  );
-  currentComponent.value.imageSrc = data;
 };
 watch(previewToggle, () => {
   preview();
