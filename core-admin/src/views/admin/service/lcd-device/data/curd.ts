@@ -15,6 +15,7 @@ import { getUserProfile } from "@/api/service/user";
 import {
   canvasConfig,
   currentGroup,
+  groupIndex,
   previewToggle,
   selectedProductIds
 } from "../dispatch/data/data";
@@ -128,12 +129,13 @@ export const dispatch = async (record: Media) => {
     const targetGroup = data.rows[0];
 
     if (targetGroup) {
+      console.log(mediaData);
+
       // eslint-disable-next-line no-unsafe-optional-chaining
-      const index = mediaData.ref?.length - 1 || 0;
+      const index = mediaData.ref?.length || 0;
       currentGroup.value = targetGroup;
       canvasConfig.value = targetGroup.items[index];
-      console.log(canvasConfig.value);
-
+      groupIndex.value = index;
       mediaData.ref?.forEach(async (e: any) => {
         const goodsId = e.value;
         selectedProductIds.value.push(goodsId);

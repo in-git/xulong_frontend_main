@@ -70,6 +70,10 @@ const clearData = () => {
 const matchTheme = (): number => {
   const index = groupIndex.value;
   const target = currentGroup.value.items[index];
+  if (target.image) {
+    componentList.value = target.image;
+  }
+  console.log(target.image);
 
   if (index >= currentGroup.value.items.length) {
     return -1;
