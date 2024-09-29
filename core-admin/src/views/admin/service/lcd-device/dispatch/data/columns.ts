@@ -6,7 +6,7 @@ const columns: Array<TableColumnData> = [
     dataIndex: "goodsName"
   },
   {
-    title: "操作",
+    title: "",
     dataIndex: "operational"
   }
 ];

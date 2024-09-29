@@ -42,10 +42,9 @@ import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";
-import { Message } from "@arco-design/web-vue";
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
-import { canvasConfig, currentGroup, previewToggle, selectedProductIds } from "../data/data";
+import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
@@ -71,6 +70,7 @@ const cellClick = (item: any) => {
   if (selectedProductIds.value.length >= currentGroup.value.count) {
     selectedProductIds.value.shift();
   }
+  groupIndex.value = selectedProductIds.value.length;
   previewToggle.value += 1;
 };
 

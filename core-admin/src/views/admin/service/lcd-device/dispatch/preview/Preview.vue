@@ -15,7 +15,7 @@
         <div
           v-for="(item, key) in themeList"
           :key="key"
-          :class="{ active: canvasConfig.themeId === item.themeId }"
+          :class="{ active: groupIndex === item.groupsIndex }"
           class="cursor-pointer p-4"
         >
           <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
@@ -52,6 +52,7 @@ import {
   componentList,
   currentComponent,
   currentGroup,
+  groupIndex,
   previewToggle,
   selectedProductIds,
   themeList
@@ -67,7 +68,7 @@ const clearData = () => {
   componentList.value = [];
 };
 const matchTheme = (): number => {
-  const index = selectedProductIds.value.length;
+  const index = groupIndex.value;
   const target = currentGroup.value.items[index];
 
   if (index >= currentGroup.value.items.length) {

@@ -102,6 +102,8 @@ watch(dispatchModal, () => {
 });
 
 const selectItem = async (item: LcdGroup) => {
+  console.log(item);
+
   themeList.value = item.items;
   currentGroup.value = item;
   // eslint-disable-next-line no-plusplus
