@@ -19,7 +19,7 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item required :label="t['缩放']" field="scale" >
+        <a-form-item required :label="t['缩放']" field="scale">
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
 
@@ -55,11 +55,13 @@
 <script setup lang="ts">
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref } from "vue";
 
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
-import { showBoard, showForm, themForm } from "../data/form";
+import { updateTheme } from "@/api/service/theme/theme";
+import { resp } from "@/utils/form";
+import { showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
 
 const t = translate("公共模块");
@@ -69,8 +71,10 @@ const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
 
 const submit = async () => {
+  if (themForm.value.themeId) {
+    await resp(updateTheme, themForm.value);
+  }
   showForm.value = false;
-  showBoard.value = true;
 };
 const selectResolution = (item: IResolution) => {
   themForm.value.width = item.width;

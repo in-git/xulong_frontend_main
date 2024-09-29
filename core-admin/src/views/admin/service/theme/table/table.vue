@@ -22,13 +22,21 @@
             <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
             <template #actions>
               <a-button @click.stop="create(item)">{{ tc["新建"] }}</a-button>
-              <a-button @click.stop="create(item)">{{ t["收藏"] }}</a-button>
+              <!-- <a-button @click.stop="favorite">收藏</a-button> -->
             </template>
           </a-card>
         </li>
       </ul>
     </a-card>
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
+    <a-modal v-model:visible="modalVisible" :footer="false">
+      <a-form layout="vertical" :model="form" @submit-success="submit">
+        <a-form-item field="name" required label="重命名">
+          <a-input v-model="form.name"></a-input>
+        </a-form-item>
+        <a-button type="primary" html-type="submit">确定</a-button>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -36,16 +44,23 @@
 import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
 import { LcdThemeResponse } from "@/api/service/theme/types";
+import { copyTheme } from "@/api/service/theme/theme";
 import { list } from "../data/curd";
 import { table } from "../data/table";
 import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";
 
+const form = ref({
+  name: "",
+  id: []
+});
+
+const modalVisible = ref(false);
 const currentTheme = ref();
 const tc = translate("公共模块");
-const t = translate("模板模块");
 const visible = ref(false);
+
 onMounted(async () => {
   await list();
 });
@@ -57,6 +72,17 @@ const create = (item: LcdThemeResponse) => {
 const selectTheme = (item: LcdThemeResponse) => {
   visible.value = true;
   currentTheme.value = item;
+};
+
+const favorite = () => {
+  modalVisible.value = true;
+};
+
+const submit = () => {
+  copyTheme({
+    rename: form.value.name,
+    copyList: []
+  });
 };
 </script>
 

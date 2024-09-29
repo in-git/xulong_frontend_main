@@ -67,3 +67,15 @@ export const themeFunc = (id: string) => {
     method: "get"
   });
 };
+
+interface CopyData {
+  rename: string;
+  copyList: number[];
+}
+export const copyTheme = (data: CopyData) => {
+  return http.request({
+    url: `/theme/template/copy`,
+    method: "post",
+    data
+  });
+};

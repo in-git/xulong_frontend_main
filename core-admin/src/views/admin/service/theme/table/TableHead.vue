@@ -67,11 +67,11 @@ const tc = translate("公共模块");
 const options = [
   {
     label: tc.value["本门店"],
-    value: ENUM_DATA_SCOPE.THIS_SHOP
+    value: ENUM_DATA_SCOPE.SELF
   },
   {
     label: tc.value["公共"],
-    value: ENUM_DATA_SCOPE.ALL
+    value: ENUM_DATA_SCOPE.COMMON
   }
 ];
 const themeCategoryList = ref();

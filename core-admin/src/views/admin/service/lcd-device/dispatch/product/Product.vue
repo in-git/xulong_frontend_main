@@ -63,6 +63,7 @@ const query = ref<IQuery>({
 
 const cellClick = (item: any) => {
   if (!currentComponent.value) return;
+  currentComponent.value.edit = true;
   currentComponent.value.productIds = [item.goodsId];
   selectedProductIds.value = [item.goodsId];
   previewToggle.value += 1;

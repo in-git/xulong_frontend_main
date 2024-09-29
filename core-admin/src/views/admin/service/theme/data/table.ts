@@ -16,6 +16,5 @@ export const query = useQuery<Query>({
   queryType: "0",
   scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
-useQuery();
 // 已选中的元素数组
 export const keys = ref<string[]>([]);

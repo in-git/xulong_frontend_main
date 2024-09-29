@@ -48,7 +48,13 @@
             >
               <template #cover>
                 <div class="text-center image">
-                  <a-image class="w-100" alt="dessert" height="100px" :src="item.items[0].imgSrc" />
+                  <a-image
+                    :preview="false"
+                    class="w-100"
+                    alt="dessert"
+                    height="100px"
+                    :src="item.items[0].imgSrc"
+                  />
                 </div>
               </template>
               <a-card-meta :title="item.name"> </a-card-meta>
