@@ -19,9 +19,11 @@
               />
               <a-empty v-else style="height: 120px" />
             </template>
-            <a-card-meta :title="item.name" :description="item.groupId"></a-card-meta>
+            <a-card-meta :title="item.name"></a-card-meta>
             <template #actions>
-              <a-button @click.stop="create(item)">{{ tc["新建"] }}</a-button>
+              <a-button v-if="query.scope !== ENUM_DATA_SCOPE.COMMON" @click.stop="create(item)">
+                {{ tc["新建"] }}
+              </a-button>
               <!-- <a-button @click.stop="favorite">收藏</a-button> -->
             </template>
           </a-card>
@@ -45,8 +47,9 @@ import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
 import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme } from "@/api/service/theme/theme";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { list } from "../data/curd";
-import { table } from "../data/table";
+import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";

@@ -14,7 +14,7 @@ export const query = useQuery<Query>({
   themeName: "",
   orderByColumn: "create_time",
   queryType: "0",
-  scope: ENUM_DATA_SCOPE.THIS_SHOP
+  scope: ENUM_DATA_SCOPE.COMMON
 });
 // 已选中的元素数组
 export const keys = ref<string[]>([]);

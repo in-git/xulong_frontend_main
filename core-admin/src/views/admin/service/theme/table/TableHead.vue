@@ -77,6 +77,10 @@ const options = [
 const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
+  themeCategoryList.value.unshift({
+    label: "全部",
+    value: ""
+  });
 });
 
 const onChange = (page: number) => {

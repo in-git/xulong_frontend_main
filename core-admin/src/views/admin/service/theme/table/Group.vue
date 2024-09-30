@@ -27,7 +27,10 @@
           </ul>
         </div>
         <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
-          <a-button-group class="absolute bottom-4 right-4">
+          <a-button-group
+            v-if="query.scope !== ENUM_DATA_SCOPE.COMMON"
+            class="absolute bottom-4 right-4"
+          >
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
@@ -45,8 +48,11 @@
 <script setup lang="ts">
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
-import { ref, onUnmounted, watch } from "vue";
+import { ref, watch } from "vue";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { themForm, showForm, showBoard } from "../data/form";
+import { query } from "../data/table";
+import { componentList } from "../board/data/data";
 
 const tc = translate("公共模块");
 const visible = defineModel("visible");
@@ -60,6 +66,9 @@ const drawItem = () => {
   if (current.value) {
     themForm.value = current.value;
     showBoard.value = true;
+    if (current.value.image) {
+      componentList.value = current.value.image;
+    }
   }
 };
 const editItem = () => {
@@ -73,13 +82,19 @@ const selectItem = (item: LcdTheme) => {
   current.value = item;
 };
 
-watch(visible, (v) => {
-  if (!v) current.value = undefined;
-  else {
-    // eslint-disable-next-line prefer-destructuring
-    current.value = props.data.items[0];
+watch(
+  visible,
+  (v) => {
+    if (!v) current.value = undefined;
+    else {
+      // eslint-disable-next-line prefer-destructuring
+      current.value = props.data.items[0];
+    }
+  },
+  {
+    immediate: true
   }
-});
+);
 </script>
 
 <style lang="scss" scoped>
