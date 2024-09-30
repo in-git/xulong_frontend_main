@@ -29,17 +29,17 @@
         <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
           <a-button-group
             v-if="query.scope !== ENUM_DATA_SCOPE.COMMON"
-            class="absolute bottom-4 right-4"
+            class="absolute bottom-4 right-4 flex gap-8"
           >
-            <a-button @click="del">
-              {{ tc["删除"] }}
-            </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
-
             <a-button type="primary" @click="drawItem">
               {{ tc["绘制"] }}
+            </a-button>
+
+            <a-button status="danger" @click.stop="del">
+              {{ tc["删除"] }}
             </a-button>
           </a-button-group>
           <img :src="current?.imgSrc" style="width: 300px" class="image" />

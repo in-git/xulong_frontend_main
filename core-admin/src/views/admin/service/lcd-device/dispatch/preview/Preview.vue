@@ -3,7 +3,8 @@
     <div class="pb-12">
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
-        <div class="flex g-4">
+        <div class="flex g-4 items-center gap-4">
+          <span v-if="selectedProductIds.length === 0"> 请选择商品</span>
           <a-button type="primary" :disabled="!currentGroup.groupId" @click="bound">
             {{ t["下发"] }}
           </a-button>

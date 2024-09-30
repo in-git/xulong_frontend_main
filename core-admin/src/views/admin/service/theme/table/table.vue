@@ -25,7 +25,7 @@
                 <a-button @click.stop="create(item)">
                   {{ tc["新建"] }}
                 </a-button>
-                <a-button @click="del(item)">
+                <a-button @click.stop="del(item)">
                   {{ tc["删除"] }}
                 </a-button>
               </template>
@@ -42,7 +42,7 @@
         <a-form-item field="name" required label="重命名">
           <a-input v-model="form.name"></a-input>
         </a-form-item>
-        <a-button type="primary" html-type="submit">确定</a-button>
+        <a-button type="primary" html-type="submit">{{ tc["确定"] }}</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -86,7 +86,7 @@ const del = (item: LcdGroup) => {
     onOk() {
       resp(delThemeGroup, item.groupId);
     },
-    content: "是否执行操作"
+    content: tc.value["是否执行操作"]
   });
 };
 const selectTheme = (item: LcdGroup) => {

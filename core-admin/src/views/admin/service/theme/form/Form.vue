@@ -93,13 +93,6 @@ onMounted(async () => {
   });
   resolutionList.value = data.rows;
 });
-
-// watch(showForm, (v) => {
-//   resolutionId.value = "";
-//   if (v && themForm.value.themeId) {
-//     submit();
-//   }
-// });
 </script>
 
 <style lang="scss" scoped></style>

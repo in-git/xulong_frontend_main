@@ -69,7 +69,7 @@ import translate from "@/hook/useTranslate";
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { dispatchModal, form } from "../../data/form";
-import { currentGroup, currentTemplate, previewToggle, themeList } from "../data/data";
+import { currentGroup, previewToggle, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
