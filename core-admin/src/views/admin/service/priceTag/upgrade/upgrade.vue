@@ -64,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import { queryModel } from "@/api/service/model/model";
+import { ResolutionModal, queryModel } from "@/api/service/model/model";
 import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
@@ -79,7 +79,7 @@ const lightConfig = ref({
   color: "1"
 });
 
-const ratioList = ref([]);
+const ratioList = ref<any[]>([]);
 const hardwareModel = ref(false);
 const flashModal = ref(false);
 const upgrade = ref({
@@ -99,6 +99,7 @@ const getModelList = async () => {
     });
   }
 };
+
 const props = defineProps<{
   selectedKeys: string[];
 }>();

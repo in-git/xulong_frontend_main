@@ -71,8 +71,11 @@ export function upgradeFirmware(data: { tags: Array<string> }) {
 /* 硬件升级 */
 export function listFw(modelId: string) {
   return http.request({
-    url: `/firmware/firmware/listFw?modelId=${modelId}`,
-    method: "get"
+    url: `/firmware/firmware/listFw`,
+    method: "get",
+    params: {
+      modelId
+    }
   });
 }
 

@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 
 export interface ResolutionModal {
   id?: number;
@@ -22,7 +22,7 @@ export const modelList = (query: IQuery) => {
     params: query
   });
 };
-export const queryModel = () => {
+export const queryModel = (): Promise<IResponse<ResolutionModal[]>> => {
   return http.request({
     url: `/resolution/type/query`,
     method: "get"

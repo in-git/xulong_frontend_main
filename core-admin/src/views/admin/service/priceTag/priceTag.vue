@@ -106,7 +106,7 @@
     <a-card>
       <a-table
         v-bind="tagTableConfig.tableConfig"
-        v-model:selectedKeys="selectedKeys"
+        v-model:selected-keys="selectedKeys"
         :loading="loading"
         :size="tagTableConfig.tableConfig.size"
         :columns="columnsData"
@@ -331,7 +331,6 @@ import {
   downloadFile,
   listPriceTag,
   manifestFile,
-  queryResolution,
   relations,
   updatePriceTag
 } from "@/api/service/priceTag/priceTag";
@@ -351,6 +350,8 @@ import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { queryModel } from "@/api/service/model/model";
+import { useQuery } from "@/hook/useTableConfig";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import GlobalSearch from "../../components/GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
@@ -371,19 +372,7 @@ import {
 import { conditionOptions } from "./data/options";
 import Upgrade from "./upgrade/upgrade.vue";
 
-const queryObject = {
-  pageNum: 1,
-  pageSize: 20,
-  total: 0,
-  isAsc: "asc",
-  // 4 represents location.
-  mType: [0, 1, 2, 3, 4, 5],
-  orderByColumn: "tag_code",
-  keyword: "",
-  scope: "3",
-  store: "",
-  filterId: ""
-};
+const queryObject = {};
 
 const createConfig = {
   uploadType: "",
@@ -434,8 +423,15 @@ const loading = ref(false);
 
 const ratioList = ref<Array<SelectOption>>([]);
 
-const query = ref<IQuery>({
-  ...queryObject
+const query = useQuery<Tag>({
+  pageSize: 20,
+  isAsc: "asc",
+  mType: [0, 1, 2, 3, 4, 5],
+  orderByColumn: "tag_code",
+  keyword: "",
+  scope: ENUM_DATA_SCOPE.ALL,
+  store: "",
+  filterId: ""
 });
 const exportFile = async () => {
   await downloadFile();
@@ -628,9 +624,6 @@ const updateTag = async () => {
  * */
 const resetQuery = () => {
   selectedKeys.value = [];
-  query.value = {
-    ...queryObject
-  };
   keyword.value = "";
   getList();
 };

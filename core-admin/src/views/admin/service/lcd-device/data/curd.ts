@@ -12,6 +12,7 @@ import { getTheme, listTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { LcdGroup } from "@/api/service/theme/types";
 import { getUserProfile } from "@/api/service/user";
+import { queryModel } from "@/api/service/model/model";
 import {
   canvasConfig,
   currentGroup,
@@ -55,15 +56,12 @@ export const del = async (id?: string) => {
 };
 
 export const getTagSize = async () => {
-  if (!librarySizeOptions.value) {
-    const data = await listResolution({
-      pageSize: 20,
-      pageNum: 1
-    });
-    librarySizeOptions.value = data.rows.map((e) => {
+  if (librarySizeOptions.value.length === 0) {
+    const data = await queryModel();
+    librarySizeOptions.value = data.data.map((e) => {
       return {
         label: e.description,
-        value: e.resolutionId
+        value: e.id
       };
     });
   }
@@ -129,8 +127,6 @@ export const dispatch = async (record: Media) => {
     const targetGroup = data.rows[0];
 
     if (targetGroup) {
-      console.log(mediaData);
-
       // eslint-disable-next-line no-unsafe-optional-chaining
       const index = mediaData.ref?.length || 0;
       currentGroup.value = targetGroup;
@@ -153,15 +149,15 @@ export const unbound = async (id: string) => {
   list();
 };
 
-export const getResolution = async () => {
-  const res = await listResolution();
-  resolutionList.value = res.rows.map((item: IResolution) => {
-    return {
-      value: item.resolutionId,
-      label: item.description
-    };
-  });
-};
+// export const getResolution = async () => {
+//   const res = await listResolution();
+//   resolutionList.value = res.rows.map((item: IResolution) => {
+//     return {
+//       value: item.resolutionId,
+//       label: item.description
+//     };
+//   });
+// };
 
 export const getLabelOptions = async () => {
   const data = await fetchLabelOptions(true);

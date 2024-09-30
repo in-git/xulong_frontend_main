@@ -5,7 +5,7 @@
         <a-form-item :label="tc['固件尺寸']" name="modelId">
           <a-select
             v-model="upgrade.modelId"
-            :options="resolutionList"
+            :options="librarySizeOptions"
             :placeholder="tc['固件尺寸']"
             @change="getVersionList"
           >
@@ -37,9 +37,8 @@ import { onMounted, ref } from "vue";
 import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
 import translate from "@/hook/useTranslate";
-import { getResolution } from "../data/curd";
 import { upgradeModal } from "../data/form";
-import { keys, resolutionList } from "../data/table";
+import { keys, librarySizeOptions } from "../data/table";
 
 const tc = translate("公共模块");
 const versionList = ref();
@@ -51,10 +50,6 @@ const getVersionList = async () => {
   const data = await listFw(upgrade.value.modelId);
   versionList.value = data.data;
 };
-
-onMounted(async () => {
-  await getResolution();
-});
 
 const save = async () => {
   await resp(firmwareUpgrade, {
