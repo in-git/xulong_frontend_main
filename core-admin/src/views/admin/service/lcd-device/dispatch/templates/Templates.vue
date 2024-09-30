@@ -14,7 +14,9 @@
           :current="query.pageNum"
           :total="query.total!"
           size="mini"
+          :page-size="query.pageSize"
           @change="onPageChange"
+          @page-size-change="pageSizeChange"
         />
         <a-button @click="getList">
           <IconRefresh />
@@ -77,7 +79,8 @@ const loading = ref(false);
 
 const query = useQuery({
   queryType: "0",
-  themeName: ""
+  themeName: "",
+  pageSize: 10
 });
 
 const getList = async () => {
@@ -112,7 +115,10 @@ const onPageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
 };
-
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
 });
