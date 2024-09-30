@@ -21,9 +21,15 @@
             </template>
             <a-card-meta :title="item.name"></a-card-meta>
             <template #actions>
-              <a-button v-if="query.scope !== ENUM_DATA_SCOPE.COMMON" @click.stop="create(item)">
-                {{ tc["新建"] }}
-              </a-button>
+              <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
+                <a-button @click.stop="create(item)">
+                  {{ tc["新建"] }}
+                </a-button>
+                <a-button @click="del(item)">
+                  {{ tc["删除"] }}
+                </a-button>
+              </template>
+
               <!-- <a-button @click.stop="favorite">收藏</a-button> -->
             </template>
           </a-card>
@@ -46,8 +52,10 @@
 import translate from "@/hook/useTranslate";
 import { onMounted, ref } from "vue";
 import { LcdGroup } from "@/api/service/theme/types";
-import { copyTheme } from "@/api/service/theme/theme";
+import { copyTheme, delThemeGroup } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { Modal } from "@arco-design/web-vue";
+import { resp } from "@/utils/form";
 import { list } from "../data/curd";
 import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
@@ -71,6 +79,15 @@ onMounted(async () => {
 const create = (item: LcdGroup) => {
   themForm.value.groupsId = item.groupId;
   showForm.value = true;
+};
+const del = (item: LcdGroup) => {
+  Modal.confirm({
+    title: "警告",
+    onOk() {
+      resp(delThemeGroup, item.groupId);
+    },
+    content: "是否执行操作"
+  });
 };
 const selectTheme = (item: LcdGroup) => {
   visible.value = true;

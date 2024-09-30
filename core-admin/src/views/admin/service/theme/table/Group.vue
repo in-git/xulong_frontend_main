@@ -31,9 +31,13 @@
             v-if="query.scope !== ENUM_DATA_SCOPE.COMMON"
             class="absolute bottom-4 right-4"
           >
+            <a-button @click="del">
+              {{ tc["删除"] }}
+            </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
+
             <a-button type="primary" @click="drawItem">
               {{ tc["绘制"] }}
             </a-button>
@@ -50,6 +54,9 @@ import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref, watch } from "vue";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { deleteTheme } from "@/api/service/theme/theme";
+import { resp } from "@/utils/form";
+import { Modal } from "@arco-design/web-vue";
 import { themForm, showForm, showBoard } from "../data/form";
 import { query } from "../data/table";
 import { componentList } from "../board/data/data";
@@ -77,7 +84,16 @@ const editItem = () => {
     showForm.value = true;
   }
 };
-
+const del = () => {
+  Modal.confirm({
+    content: "是否执行操作",
+    onOk() {
+      if (current.value) {
+        resp(deleteTheme, [current.value.themeId]);
+      }
+    }
+  });
+};
 const selectItem = (item: LcdTheme) => {
   current.value = item;
 };
@@ -112,7 +128,7 @@ watch(
     height: 800px;
     .image {
       width: 100%;
-      border: 6px solid rgb(197, 197, 197);
+      outline: 6px solid rgb(197, 197, 197);
     }
     .list {
       overflow: auto;

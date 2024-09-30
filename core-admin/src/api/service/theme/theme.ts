@@ -79,3 +79,9 @@ export const copyTheme = (data: CopyData) => {
     data
   });
 };
+export const delThemeGroup = (id: string) => {
+  return http.request({
+    url: `/theme/template/groups/${id}`,
+    method: "delete"
+  });
+};
