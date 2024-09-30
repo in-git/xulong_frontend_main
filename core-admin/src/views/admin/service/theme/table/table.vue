@@ -20,7 +20,7 @@
               <a-empty v-else style="height: 120px" />
             </template>
             <a-card-meta :title="item.name"></a-card-meta>
-            <template #actions>
+            <template v-if="false" #actions>
               <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
                 <a-button @click.stop="create(item)">
                   {{ tc["新建"] }}

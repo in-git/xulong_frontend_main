@@ -266,11 +266,11 @@ watch(
   line-height: 1.5;
 }
 .warning-text {
-  color: $warning;
   font-size: 12px;
   position: absolute;
   bottom: calc(0% + 10px);
   left: 5px;
+  color: orange;
 }
 textarea {
   width: 100%;

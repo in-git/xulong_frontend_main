@@ -68,8 +68,9 @@ import { LcdGroup } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
+import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
-import { currentGroup, previewToggle, themeList } from "../data/data";
+import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
@@ -105,6 +106,16 @@ watch(dispatchModal, () => {
 });
 
 const selectItem = async (item: LcdGroup) => {
+  const target = item.items.find((e) => {
+    if (e.groupsIndex === selectedProductIds.value.length) {
+      return e;
+    }
+    return null;
+  });
+  if (!target) {
+    Message.warning("不能这么做");
+    return;
+  }
   themeList.value = item.items;
   currentGroup.value = item;
   // eslint-disable-next-line no-plusplus

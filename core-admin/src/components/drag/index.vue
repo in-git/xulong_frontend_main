@@ -35,7 +35,7 @@ defineProps({
   .drag-content {
     border-bottom-left-radius: 6px;
     border-bottom-right-radius: 6px;
-    height: calc(100% - $header-height);
+    height: calc(100% - 64px);
   }
 }
 .active {
