@@ -22,17 +22,16 @@
             <a-card-meta :title="item.name"></a-card-meta>
 
             <template #actions>
-              <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
-                <a-button shape="circle" @click.stop="use(item)"> <IconSwap /></a-button>
-                <a-button shape="circle" @click.stop="create(item)">
+              <a-button @click.stop="use(item)"> 使用</a-button>
+              <template v-if="query.scope === ENUM_DATA_SCOPE.COMMON">
+                <!-- <a-button shape="circle" @click.stop="create(item)">
                   <IconPlus />
-                </a-button>
-                <a-button shape="circle" @click.stop="del(item)">
+                </a-button> -->
+                <!-- <a-button shape="circle" @click.stop="del(item)">
                   <IconDelete />
-                </a-button>
+                </a-button> -->
+                <a-button @click.stop="favorite(item)"> 收藏</a-button>
               </template>
-
-              <!-- <a-button @click.stop="favorite">收藏</a-button> -->
             </template>
           </a-card>
         </li>
@@ -104,7 +103,10 @@ const selectTheme = (item: LcdGroup) => {
   visible.value = true;
   currentTheme.value = item;
 };
-
+const favorite = (item: LcdGroup) => {
+  modalVisible.value = true;
+  currentTheme.value = item;
+};
 const submit = () => {
   copyTheme({
     rename: form.value.name,

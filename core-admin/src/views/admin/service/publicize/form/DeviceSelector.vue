@@ -31,6 +31,7 @@ import { LibrarySize } from "@/api/service/library/types";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { onMounted, ref } from "vue";
 import { formatColumns } from "@/utils/form";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { form } from "../data/form";
 
 const table = ref<TableConfig<LibrarySize>>({
@@ -46,7 +47,7 @@ const query = ref<IQuery>({
   total: 0,
   mType: ["0", "1", "2", "3"],
   keyword: "",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.ALL
 });
 
 const list = async () => {

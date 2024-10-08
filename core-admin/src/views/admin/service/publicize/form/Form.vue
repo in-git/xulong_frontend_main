@@ -131,7 +131,7 @@ import { planOptions } from "../../scheduled";
 const step = ref(1);
 const visible = ref();
 const index = ref();
-const bodyStyle = { height: "400px", "overflow-y": "auto" };
+const bodyStyle: any = { height: "400px", "overflow-y": "auto" };
 const upload = (key: number) => {
   visible.value = true;
   index.value = key;

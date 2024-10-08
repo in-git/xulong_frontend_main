@@ -1,9 +1,17 @@
 <template>
   <div>
-    <a-modal v-model:visible="modelValue" @ok="ok">
-      <a-card title="请选择分类">
-        <device-group v-model="selectedItems"></device-group>
-      </a-card>
+    <a-modal v-model:visible="modelValue" align-center unmount-on-close @ok="ok">
+      <a-tabs v-model:active-key="active" @tab-click="clear">
+        <a-tab-pane key="1" title="请选择分组">
+          <device-group v-model="groups"></device-group>
+        </a-tab-pane>
+        <a-tab-pane key="2" title="请选择设备">
+          <device-selector v-model="mediaIds"></device-selector>
+        </a-tab-pane>
+        <a-tab-pane key="3" title="全部设备">
+          <div class="text-center">已选择全部设备</div>
+        </a-tab-pane>
+      </a-tabs>
     </a-modal>
   </div>
 </template>
@@ -11,21 +19,37 @@
 <script setup lang="ts">
 import { changeTheme } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+import { ref, onUnmounted } from "vue";
+
+const active = ref("1");
 
 const props = defineProps<{
   themeId: string;
 }>();
 const modelValue = defineModel<boolean>("modelValue");
 
-const selectedItems = ref<string[]>([]);
-
-const ok = () => {
-  resp(changeTheme, {
-    labels: selectedItems.value,
-    themeId: props.themeId
-  });
+const groups = ref<string[]>([]);
+const mediaIds = ref<string[]>([]);
+const clear = () => {
+  mediaIds.value = [];
+  groups.value = [];
 };
+const ok = () => {
+  if (
+    (active.value === "3" && groups.value.length === 0 && mediaIds.value.length === 0) ||
+    active.value === "1" ||
+    active.value === "2"
+  )
+    resp(changeTheme, {
+      labels: groups.value,
+      themeId: props.themeId,
+      mediaIds: mediaIds.value
+    });
+};
+
+onUnmounted(() => {
+  clear();
+});
 </script>
 
 <style lang="scss" scoped></style>
