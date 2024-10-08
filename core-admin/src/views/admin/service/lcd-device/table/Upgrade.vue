@@ -55,7 +55,7 @@ const save = async () => {
   await resp(firmwareUpgrade, {
     tags: keys.value,
     firmware: {
-      resolutionId: upgrade.value.modelId,
+      modelId: upgrade.value.modelId,
       version: upgrade.value.version
     }
   });
