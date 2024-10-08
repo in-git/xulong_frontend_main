@@ -110,7 +110,7 @@ const favorite = (item: LcdGroup) => {
 const submit = () => {
   copyTheme({
     rename: form.value.name,
-    copyList: []
+    copyList: form.value.id
   });
 };
 </script>

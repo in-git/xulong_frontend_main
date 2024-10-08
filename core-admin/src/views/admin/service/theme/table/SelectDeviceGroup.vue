@@ -37,8 +37,8 @@ const clear = () => {
 const ok = () => {
   if (
     (active.value === "3" && groups.value.length === 0 && mediaIds.value.length === 0) ||
-    active.value === "1" ||
-    active.value === "2"
+    (active.value === "1" && groups.value.length > 0) ||
+    (active.value === "2" && mediaIds.value.length > 0)
   )
     resp(changeTheme, {
       labels: groups.value,
