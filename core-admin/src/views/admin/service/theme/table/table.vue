@@ -20,13 +20,15 @@
               <a-empty v-else style="height: 120px" />
             </template>
             <a-card-meta :title="item.name"></a-card-meta>
-            <template v-if="false" #actions>
+
+            <template #actions>
               <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
-                <a-button @click.stop="create(item)">
-                  {{ tc["新建"] }}
+                <a-button shape="circle" @click.stop="use(item)"> <IconSwap /></a-button>
+                <a-button shape="circle" @click.stop="create(item)">
+                  <IconPlus />
                 </a-button>
-                <a-button @click.stop="del(item)">
-                  {{ tc["删除"] }}
+                <a-button shape="circle" @click.stop="del(item)">
+                  <IconDelete />
                 </a-button>
               </template>
 
@@ -37,6 +39,11 @@
       </ul>
     </a-card>
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
+    <SelectDeviceGroup
+      v-if="currentTheme"
+      v-model="deviceModal"
+      :theme-id="currentTheme?.groupId"
+    ></SelectDeviceGroup>
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
         <a-form-item field="name" required label="重命名">
@@ -50,32 +57,36 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { onMounted, ref } from "vue";
 import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme, delThemeGroup } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Modal } from "@arco-design/web-vue";
 import { resp } from "@/utils/form";
+import { ref, onMounted } from "vue";
 import { list } from "../data/curd";
 import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";
+import SelectDeviceGroup from "./SelectDeviceGroup.vue";
 
+const deviceModal = ref(false);
 const form = ref({
   name: "",
   id: []
 });
-
 const modalVisible = ref(false);
-const currentTheme = ref();
+const currentTheme = ref<LcdGroup>();
 const tc = translate("公共模块");
 const visible = ref(false);
 
 onMounted(async () => {
   await list();
 });
-
+const use = (item: LcdGroup) => {
+  deviceModal.value = true;
+  currentTheme.value = item;
+};
 const create = (item: LcdGroup) => {
   themForm.value.groupsId = item.groupId;
   showForm.value = true;

@@ -155,3 +155,15 @@ export const deviceConfig = (config: DeviceConfig) => {
     data: config
   });
 };
+type ChangeTheme = {
+  mediaIds?: string[];
+  labels: string[];
+  themeId: string;
+};
+export const changeTheme = (data: ChangeTheme) => {
+  return http.request({
+    url: `media/device/change/theme/${data.themeId}`,
+    method: "post",
+    data
+  });
+};

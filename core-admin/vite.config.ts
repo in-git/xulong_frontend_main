@@ -5,13 +5,21 @@ import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import vue from "@vitejs/plugin-vue";
 import tailwindcss from "tailwindcss";
+import PkgConfig from "vite-plugin-package-config";
+import OptimizationPersist from "vite-plugin-optimize-persist";
+import { codeInspectorPlugin } from "code-inspector-plugin";
 
 export default defineConfig({
   plugins: [
+    PkgConfig(),
+    OptimizationPersist(),
     vue(),
+    codeInspectorPlugin({
+      bundler: "vite"
+    }),
     AutoImport({
       dts: "src/auto-imports.d.ts",
-      imports: ["vue", "vue-router", "@vueuse/core"],
+      imports: ["vue", "vue-router", "vue-i18n", "pinia"],
       eslintrc: {
         enabled: true,
         filepath: "./.eslintrc-auto-import.json",
