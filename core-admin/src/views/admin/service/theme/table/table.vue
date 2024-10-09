@@ -27,7 +27,8 @@
 
             <template #actions>
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
-              <template v-if="query.scope === ENUM_DATA_SCOPE.COMMON">
+
+              <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
                 <!-- <a-button shape="circle" @click.stop="create(item)">
                   <IconPlus />
                 </a-button> -->
@@ -104,8 +105,9 @@ const create = (item: LcdGroup) => {
 const del = (item: LcdGroup) => {
   Modal.confirm({
     title: tc.value["警告"],
-    onOk() {
-      resp(delThemeGroup, item.groupId);
+    async onOk() {
+      await resp(delThemeGroup, item.groupId);
+      list();
     },
     content: tc.value["是否执行操作"]
   });
