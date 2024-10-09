@@ -1,7 +1,7 @@
 <template>
   <div>
     <TableHead />
-    <a-card class="mt-8" :loading="table.loading">
+    <a-card v-if="table.data.length > 0" class="mt-8" :loading="table.loading">
       <ul class="g-4 w-100 grid list grid-cols-6">
         <li
           v-for="(item, key) in table.data"
@@ -37,6 +37,7 @@
         </li>
       </ul>
     </a-card>
+    <a-empty v-else />
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
     <SelectDeviceGroup
       v-if="currentTheme"
@@ -107,11 +108,13 @@ const favorite = (item: LcdGroup) => {
   modalVisible.value = true;
   currentTheme.value = item;
 };
-const submit = () => {
-  copyTheme({
+const submit = async () => {
+  await resp(copyTheme, {
     rename: form.value.name,
-    copyList: form.value.id
+    copyList: [currentTheme.value?.groupId]
   });
+  form.value.name = "";
+  modalVisible.value = false;
 };
 </script>
 
