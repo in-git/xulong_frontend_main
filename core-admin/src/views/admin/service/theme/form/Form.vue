@@ -39,7 +39,7 @@
           <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
 
-        <a-form-item disabled label="组ID">
+        <a-form-item disabled :label="t['组ID']">
           <a-input v-model="themForm.groupsId"></a-input>
         </a-form-item>
         <a-row>

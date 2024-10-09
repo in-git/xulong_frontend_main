@@ -18,7 +18,7 @@
           </a-input-number>
         </div>
         <div class="flex justify-between my-8">
-          <div>是否占位</div>
+          <div>{{ t["是否占位"] }}</div>
           <a-switch
             v-model="stageConfig.placeholders"
             :checked-value="'1'"

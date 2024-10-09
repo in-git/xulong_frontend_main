@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 终端型号 </template>
+      <template #title> {{ tc["终端型号"] }} </template>
       <div>
         <div class="flex gc-12">
           <a-button type="primary" @click="create">

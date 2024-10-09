@@ -26,11 +26,8 @@
             </li>
           </ul>
         </div>
-        <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
-          <a-button-group
-            v-if="query.scope !== ENUM_DATA_SCOPE.COMMON"
-            class="absolute bottom-4 right-4 flex gap-8"
-          >
+        <div v-auth class="flex-1 flex flex-s bg-gray-50 p-12 relative">
+          <a-button-group class="absolute bottom-4 right-4 flex gap-8">
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
@@ -86,7 +83,7 @@ const editItem = () => {
 };
 const del = () => {
   Modal.confirm({
-    content: "是否执行操作",
+    content: tc.value["是否执行操作"],
     onOk() {
       if (current.value) {
         resp(deleteTheme, [current.value.themeId]);

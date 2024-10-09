@@ -4,7 +4,7 @@
       v-model:selected-keys="modelValue"
       :data="table.data"
       :loading="table.loading"
-      :columns="formatColumns(columns)"
+      :columns="formatColumns(columns, 'LCD设备')"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: modelValue,

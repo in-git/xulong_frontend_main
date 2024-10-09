@@ -22,7 +22,7 @@
             <a-card-meta :title="item.name"></a-card-meta>
 
             <template #actions>
-              <a-button @click.stop="use(item)"> 使用</a-button>
+              <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
               <template v-if="query.scope === ENUM_DATA_SCOPE.COMMON">
                 <!-- <a-button shape="circle" @click.stop="create(item)">
                   <IconPlus />
@@ -30,7 +30,7 @@
                 <!-- <a-button shape="circle" @click.stop="del(item)">
                   <IconDelete />
                 </a-button> -->
-                <a-button @click.stop="favorite(item)"> 收藏</a-button>
+                <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
             </template>
           </a-card>
@@ -45,7 +45,7 @@
     ></SelectDeviceGroup>
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
-        <a-form-item field="name" required label="重命名">
+        <a-form-item field="name" required :label="tc['重命名']">
           <a-input v-model="form.name"></a-input>
         </a-form-item>
         <a-button type="primary" html-type="submit">{{ tc["确定"] }}</a-button>
@@ -92,7 +92,7 @@ const create = (item: LcdGroup) => {
 };
 const del = (item: LcdGroup) => {
   Modal.confirm({
-    title: "警告",
+    title: tc.value["警告"],
     onOk() {
       resp(delThemeGroup, item.groupId);
     },

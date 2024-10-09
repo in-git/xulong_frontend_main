@@ -2,7 +2,7 @@ import { TableColumnData } from "@arco-design/web-vue";
 
 export default [
   {
-    title: "名称",
+    title: "素材名称",
     dataIndex: "name"
   },
   {
