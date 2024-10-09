@@ -19,11 +19,7 @@
         </div>
         <div class="flex justify-between my-8">
           <div>{{ t["是否占位"] }}</div>
-          <a-switch
-            v-model="stageConfig.placeholders"
-            :checked-value="'1'"
-            :unchecked-value="'0'"
-          ></a-switch>
+          <a-switch v-model="stageConfig.placeholders"></a-switch>
         </div>
       </a-card>
 

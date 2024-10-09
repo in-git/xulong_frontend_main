@@ -26,7 +26,7 @@
             </li>
           </ul>
         </div>
-        <div v-auth class="flex-1 flex flex-s bg-gray-50 p-12 relative">
+        <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
           <a-button-group class="absolute bottom-4 right-4 flex gap-8">
             <a-button @click="editItem">
               {{ tc["编辑"] }}

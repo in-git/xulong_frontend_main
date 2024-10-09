@@ -20,7 +20,6 @@ export interface LcdTheme {
   deptId: string;
   createTime: string;
   updateTime: null | string;
-  placeholders: "0" | "1";
 }
 export interface LcdGroup {
   groupId: string;

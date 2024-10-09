@@ -30,7 +30,6 @@ export const componentObj: DragBox = {
   z: 0,
   version: 0,
   scale: 1,
-  placeholders: "0"
 };
 export const themeData: LcdTheme = {
   width: 800,
@@ -51,8 +50,7 @@ export const themeData: LcdTheme = {
   func: "",
   priority: 0,
   createTime: "",
-  updateTime: null,
-  placeholders: "0"
+  updateTime: null
 };
 export const currentComponent = ref<DragBox>();
 export const canvasConfig = ref<LcdTheme>(useCloned(themeData).cloned.value);

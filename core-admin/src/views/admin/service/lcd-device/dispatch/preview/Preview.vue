@@ -113,11 +113,7 @@ const bound = async () => {
   clearData();
 };
 
-const selectItem = async (item: DragBox) => {
-  if (!item.placeholders && item.placeholders === "0") {
-    currentComponent.value = item;
-  }
-};
+const selectItem = async (item: DragBox) => {};
 const preview = async () => {
   const target = matchTheme();
 

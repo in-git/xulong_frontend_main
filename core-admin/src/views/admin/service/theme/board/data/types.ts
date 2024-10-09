@@ -23,5 +23,4 @@ export interface DragBox {
   version: number;
   scale: number;
   edit?: boolean;
-  placeholders: "1" | "0";
 }

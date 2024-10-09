@@ -95,8 +95,7 @@ const selectItem = (item: ThemeComponents) => {
     name: item.templateName,
     z: getMaxIndex() || 0 + 1,
     version: 1.0,
-    scale: 1,
-    placeholders: stage?.placeholders
+    scale: 1
   };
   componentList.value.push(newItem);
   currentComponent.value = newItem;

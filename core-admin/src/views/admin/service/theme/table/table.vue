@@ -1,12 +1,12 @@
 <template>
   <div>
     <TableHead />
-    <a-card v-if="table.data.length > 0" class="mt-8" :loading="table.loading">
-      <ul class="g-4 w-100 grid list grid-cols-6">
+    <a-card v-if="table.data.length > 0" :bordered="false" class="mt-8" :loading="table.loading">
+      <ul class="g-4 w-full grid sm:grid-cols-4 lg:grid-cols-6 gap-[12px]">
         <li
           v-for="(item, key) in table.data"
           :key="key"
-          class="h-100 card"
+          class="h-full card w-full"
           @click="selectTheme(item)"
         >
           <a-card>
@@ -19,7 +19,11 @@
               />
               <a-empty v-else style="height: 120px" />
             </template>
-            <a-card-meta :title="item.name"></a-card-meta>
+            <a-card-meta :title="item.name">
+              <template #description>
+                <div @click.stop="copy(item.groupId)"><IconCopy />{{ item.groupId }}</div>
+              </template>
+            </a-card-meta>
 
             <template #actions>
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
@@ -27,9 +31,9 @@
                 <!-- <a-button shape="circle" @click.stop="create(item)">
                   <IconPlus />
                 </a-button> -->
-                <!-- <a-button shape="circle" @click.stop="del(item)">
+                <a-button @click.stop="del(item)">
                   <IconDelete />
-                </a-button> -->
+                </a-button>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
             </template>
@@ -60,9 +64,10 @@ import translate from "@/hook/useTranslate";
 import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme, delThemeGroup } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { Modal } from "@arco-design/web-vue";
+import { Message, Modal } from "@arco-design/web-vue";
 import { resp } from "@/utils/form";
 import { ref, onMounted } from "vue";
+import { copyText } from "@/utils/utils";
 import { list } from "../data/curd";
 import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
@@ -83,6 +88,11 @@ const visible = ref(false);
 onMounted(async () => {
   await list();
 });
+
+const copy = (id: string) => {
+  copyText(id);
+  Message.success(`Success`);
+};
 const use = (item: LcdGroup) => {
   deviceModal.value = true;
   currentTheme.value = item;
@@ -121,10 +131,5 @@ const submit = async () => {
 <style lang="scss" scoped>
 .card {
   height: fit-content;
-}
-.list {
-  grid-template-columns: repeat(auto-fill, 15%);
-  place-content: center;
-  gap: 12px;
 }
 </style>

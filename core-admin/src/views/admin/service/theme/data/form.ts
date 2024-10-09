@@ -21,8 +21,7 @@ const formObj: LcdTheme = {
   priority: 0,
   deptId: "",
   createTime: "",
-  updateTime: null,
-  placeholders: "0"
+  updateTime: null
 };
 
 export const themForm = ref<LcdTheme>({
