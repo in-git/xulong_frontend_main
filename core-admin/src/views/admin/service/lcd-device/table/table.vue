@@ -30,7 +30,7 @@
                 <template #icon>
                   <IconSend />
                 </template>
-                设置
+                {{ tc["设置"] }}
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>

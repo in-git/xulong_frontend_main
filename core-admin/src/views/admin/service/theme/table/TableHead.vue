@@ -78,7 +78,7 @@ const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
   themeCategoryList.value.unshift({
-    label: "全部",
+    label: tc.value["全部"],
     value: ""
   });
 });

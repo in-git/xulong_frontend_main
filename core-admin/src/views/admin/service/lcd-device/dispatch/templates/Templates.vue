@@ -23,7 +23,7 @@
         </a-button>
       </div>
       <div class="flex text-nowrap gc-8 align-center my-12">
-        <div>分类</div>
+        <div>{{ tc["分类"] }}</div>
         <a-select
           v-model="query.category"
           allow-clear
@@ -75,6 +75,7 @@ import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
 const t = translate("LCD设备");
+const tc = translate("公共模块");
 const templateList = ref<LcdGroup[]>();
 const loading = ref(false);
 
