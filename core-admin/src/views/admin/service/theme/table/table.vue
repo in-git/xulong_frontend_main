@@ -35,6 +35,8 @@
                 <a-button @click.stop="del(item)">
                   <IconDelete />
                 </a-button>
+              </template>
+              <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
             </template>
