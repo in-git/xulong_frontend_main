@@ -105,7 +105,7 @@ const create = (item: LcdGroup) => {
   showForm.value = true;
 };
 const del = (item: LcdGroup) => {
-  Modal.confirm({
+  Modal.info({
     title: tc.value["警告"],
     async onOk() {
       await resp(delThemeGroup, item.groupId);
