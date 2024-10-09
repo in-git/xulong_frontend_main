@@ -48,15 +48,6 @@
               <div>LCD</div>
               <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
-            <a-divider></a-divider>
-            <div class="flex justify-between align-center">
-              <div>是否占位</div>
-              <a-switch
-                v-model="stageConfig.placeholders"
-                :checked-value="'1'"
-                :unchecked-value="'0'"
-              ></a-switch>
-            </div>
           </a-card>
         </div>
         <div class="device-size flex-1">

@@ -12,7 +12,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item field="value1" label="设备ID">
+            <a-form-item field="value1" label="ID">
               <a-input v-model="query.mediaId" @keydown.enter="search" />
             </a-form-item>
           </a-col>
@@ -20,7 +20,7 @@
           <a-col :span="6">
             <div class="flex gc-12">
               <a-button>{{ tc["刷新"] }}</a-button>
-              <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search()">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>

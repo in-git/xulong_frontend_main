@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '公共模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -41,7 +41,7 @@
           getOptionLabel({
             options: publishTypeOption,
             value: record.timeType,
-            moduleName: "广告模块"
+            moduleName: "公共模块"
           })
         }}
       </template>
