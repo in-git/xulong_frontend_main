@@ -27,7 +27,7 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item required :label="t['分类']" field="category">
+        <a-form-item v-if="!themForm.groupsId" required :label="t['分类']" field="category">
           <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 

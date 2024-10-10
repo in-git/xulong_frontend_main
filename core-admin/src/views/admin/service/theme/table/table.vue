@@ -29,9 +29,6 @@
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
 
               <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
-                <!-- <a-button shape="circle" @click.stop="create(item)">
-                  <IconPlus />
-                </a-button> -->
                 <a-button @click.stop="del(item)">
                   <IconDelete />
                 </a-button>
@@ -39,6 +36,9 @@
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
+              <div v-auth>
+                <a-button @click.stop="create(item)"> {{ tc["新增"] }} </a-button>
+              </div>
             </template>
           </a-card>
         </li>
