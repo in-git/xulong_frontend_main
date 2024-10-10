@@ -37,14 +37,15 @@
                 :page-size="query.pageSize"
                 :total="query.total!"
                 show-total
-                show-more
                 show-page-size
                 @page-size-change="pageSizeChange"
                 @change="onChange"
               ></a-pagination>
             </a-form-item>
             <div class="flex gc-12">
-              <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
+              <div v-auth>
+                <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
+              </div>
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>
             </div>
           </a-col>
@@ -78,7 +79,7 @@ const themeCategoryList = ref();
 onMounted(async () => {
   themeCategoryList.value = await getCategoryList();
   themeCategoryList.value.unshift({
-    label: tc.value["全部"],
+    label: tc.value["所有"],
     value: ""
   });
 });

@@ -6,7 +6,7 @@
           <a-input v-model="themForm.themeName"></a-input>
         </a-form-item>
 
-        <a-form-item v-if="!themForm.themeId" :label="t['尺寸']">
+        <a-form-item v-if="!themForm.groupsId" :label="t['尺寸']">
           <a-select :key="themForm.themeId" v-model="resolutionId">
             <a-option
               v-for="(item, key) in resolutionList"
@@ -27,7 +27,7 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item v-if="!themForm.groupsId" required :label="t['分类']" field="category">
+        <a-form-item :disabled="!!themForm.groupsId" required :label="t['分类']" field="category">
           <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 
@@ -39,7 +39,7 @@
           <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
 
-        <a-form-item disabled :label="t['组ID']">
+        <a-form-item disabled label="id">
           <a-input v-model="themForm.groupsId"></a-input>
         </a-form-item>
         <a-row>
@@ -85,13 +85,15 @@ const selectResolution = (item: IResolution) => {
 };
 
 onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-  const data = await listResolution({
-    pageNum: 1,
-    pageSize: 30,
-    mode: 1
-  });
-  resolutionList.value = data.rows;
+  if (!themForm.value.groupsId) {
+    themeCategoryList.value = await getCategoryList();
+    const data = await listResolution({
+      pageNum: 1,
+      pageSize: 30,
+      mode: 1
+    });
+    resolutionList.value = data.rows;
+  }
 });
 </script>
 

@@ -102,7 +102,15 @@ const use = (item: LcdGroup) => {
 };
 const create = (item: LcdGroup) => {
   themForm.value.groupsId = item.groupId;
+  const { width, height, category, scale, share } = item.items[0];
+  themForm.value.width = width;
+  themForm.value.height = height;
+  themForm.value.share = share;
+  themForm.value.category = category;
+  themForm.value.scale = scale;
   showForm.value = true;
+  console.log(item.items[0]);
+  console.log(themForm.value);
 };
 const del = (item: LcdGroup) => {
   Modal.info({
