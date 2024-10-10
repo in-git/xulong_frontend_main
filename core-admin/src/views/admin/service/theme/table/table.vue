@@ -109,8 +109,6 @@ const create = (item: LcdGroup) => {
   themForm.value.category = category;
   themForm.value.scale = scale;
   showForm.value = true;
-  console.log(item.items[0]);
-  console.log(themForm.value);
 };
 const del = (item: LcdGroup) => {
   Modal.info({
