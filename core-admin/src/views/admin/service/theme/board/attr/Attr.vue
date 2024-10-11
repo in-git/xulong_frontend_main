@@ -22,7 +22,7 @@
         </div>
       </a-card>
       <a-card :title="t['基本操作']" class="mt-12">
-        <div class="flex g-8 flex-wrap">
+        <div class="flex g-8 flex-wrap items-center">
           <a-button status="danger" @click="deleteComponent"> {{ t["删除"] }}</a-button>
           <a-button v-auth @click="edit"> {{ t["编辑"] }} </a-button>
           <a-button @click="moveUp"> {{ t["上移一层"] }} </a-button>
@@ -39,13 +39,13 @@
 </template>
 
 <script setup lang="ts">
-import router from "@/router"
-import translate from "@/hook/useTranslate"
-import { deleteComponent, moveDown, moveUp } from "../data/actions"
-import { currentComponent } from "../data/data"
-import Layer from "./layer/Layer.vue"
+import router from "@/router";
+import translate from "@/hook/useTranslate";
+import { deleteComponent, moveDown, moveUp } from "../data/actions";
+import { currentComponent } from "../data/data";
+import Layer from "./layer/Layer.vue";
 
-const t = translate("模板模块")
+const t = translate("模板模块");
 
 const edit = () => {
   router.push({
@@ -54,8 +54,8 @@ const edit = () => {
       id: currentComponent.value?.templateId,
       lcd: "1"
     }
-  })
-}
+  });
+};
 </script>
 
 <style lang="scss" scoped>

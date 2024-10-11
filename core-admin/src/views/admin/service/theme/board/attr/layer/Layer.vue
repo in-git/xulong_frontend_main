@@ -2,6 +2,10 @@
   <div class="mt-12">
     <a-card :title="t['列表']" :body-style="{ padding: 0 }">
       <ul ref="ulRef">
+        <li class="flex justify-between">
+          <div>{{ t["名称"] }}</div>
+          <div>{{ t["是否占位"] }}</div>
+        </li>
         <li
           v-for="item in componentList"
           :key="item.id"
@@ -9,10 +13,13 @@
           @click="selectItem(item)"
         >
           <div class="flex justify-between align-center">
-            <span> {{ item.name }}-{{ item.z }} </span>
-            <div class="delete" @click="deleteComponent">
-              <IconClose />
+            <div class="flex">
+              <span> {{ item.name }}-{{ item.z }} </span>
+              <div class="delete" @click="deleteComponent">
+                <IconClose />
+              </div>
             </div>
+            <a-checkbox v-model="item.placeholders"></a-checkbox>
           </div>
         </li>
       </ul>

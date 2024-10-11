@@ -47,6 +47,7 @@ import { nanoid } from "nanoid";
 import { onMounted, ref } from "vue";
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import translate from "@/hook/useTranslate";
+import { IStage } from "@/interface/shape/IStage";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
@@ -80,7 +81,17 @@ const selectItem = (item: ThemeComponents) => {
     Message.warning("该组件过大");
     return;
   }
-  const { stage } = JSON.parse(item.templateData);
+
+  const target = componentList.value.find((e) => {
+    if (e.placeholders) {
+      return e.placeholders;
+    }
+    return false;
+  });
+  if (target) {
+    Message.warning(`已存在视频组件，无法添加`);
+    return;
+  }
   const newItem: DragBox = {
     x: 0,
     y: 0,
@@ -95,8 +106,10 @@ const selectItem = (item: ThemeComponents) => {
     name: item.templateName,
     z: getMaxIndex() || 0 + 1,
     version: 1.0,
-    scale: 1
+    scale: 1,
+    placeholders: false
   };
+  newItem.placeholders = data.stage.placeholders;
   componentList.value.push(newItem);
   currentComponent.value = newItem;
 };
