@@ -30,8 +30,8 @@ watch(
   async () => {
     const { token } = route.query;
 
-    if (token as any) {
-      setToken(token);
+    if (token) {
+      setToken(token as any);
       await setProfile();
       goHome();
     }
