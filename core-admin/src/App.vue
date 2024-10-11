@@ -28,12 +28,13 @@ const comLang = computed(() => {
 watch(
   route,
   async () => {
-    const { hash } = window.location; // 获取 URL 中的 hash 值
-    const token = hash.split("=")[1]; // 假设 hash 的格式是 id=1，这里做了简单的拆分来获取 id 的值
-    if (!token || token.length === 0) return;
-    setToken(token);
-    await setProfile();
-    goHome();
+    const { token } = route.query;
+
+    if (token as any) {
+      setToken(token);
+      await setProfile();
+      goHome();
+    }
   },
   {
     deep: true,
