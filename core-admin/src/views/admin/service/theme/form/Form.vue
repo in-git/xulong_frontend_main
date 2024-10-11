@@ -63,6 +63,7 @@ import { updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { showBoard, showForm, themForm } from "../data/form";
 import { getCategoryList } from "../data/curd";
+import { componentList } from "../board/data/data";
 
 const t = translate("公共模块");
 const themeCategoryList = ref();
@@ -76,6 +77,7 @@ const submit = async () => {
   } else {
     await resp(updateTheme, themForm.value);
   }
+  componentList.value = [];
   showForm.value = false;
 };
 const selectResolution = (item: IResolution) => {
