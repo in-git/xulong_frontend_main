@@ -37,8 +37,10 @@
                     <IconDown></IconDown>
                   </a-button>
                   <template #content>
-                    <a-doption @click="priorityTheme(item)"> Default </a-doption>
-                    <a-doption @click="defaultTheme(item)"> Unlock theme <IconUnlock /> </a-doption>
+                    <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
+                    <a-doption @click="defaultTheme(item)">
+                      {{ tc["解绑主题"] }} <IconUnlock />
+                    </a-doption>
                   </template>
                 </a-dropdown>
               </template>
