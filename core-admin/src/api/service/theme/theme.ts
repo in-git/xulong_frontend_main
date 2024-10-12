@@ -67,6 +67,12 @@ export const themeFunc = (id: string) => {
     method: "get"
   });
 };
+export const priority = (id: string) => {
+  return http.request({
+    url: `/theme/template/priority/${id}`,
+    method: "get"
+  });
+};
 
 interface CopyData {
   rename: string;

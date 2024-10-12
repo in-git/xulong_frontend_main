@@ -32,6 +32,15 @@
                 <a-button @click.stop="del(item)">
                   <IconDelete />
                 </a-button>
+                <a-dropdown @click.stop>
+                  <a-button>
+                    <IconDown></IconDown>
+                  </a-button>
+                  <template #content>
+                    <a-doption @click="priorityTheme(item)"> Default </a-doption>
+                    <a-doption @click="defaultTheme(item)"> Unlock theme <IconUnlock /> </a-doption>
+                  </template>
+                </a-dropdown>
               </template>
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
@@ -65,7 +74,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { LcdGroup } from "@/api/service/theme/types";
-import { copyTheme, delThemeGroup } from "@/api/service/theme/theme";
+import { copyTheme, delThemeGroup, priority, themeFunc } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Message, Modal } from "@arco-design/web-vue";
 import { resp } from "@/utils/form";
@@ -91,7 +100,12 @@ const visible = ref(false);
 onMounted(async () => {
   await list();
 });
-
+const defaultTheme = (item: LcdGroup) => {
+  resp(themeFunc, item.groupId);
+};
+const priorityTheme = (item: LcdGroup) => {
+  resp(priority, item.groupId);
+};
 const copy = (id: string) => {
   copyText(id);
   Message.success(`Success`);
