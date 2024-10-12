@@ -2,7 +2,6 @@ import axios from "axios";
 import { ref } from "vue";
 import { updateLang } from "./api/service/user";
 import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
-import { systemStore } from "./store/modules/system/system";
 
 export const langList = ref([] as Array<any>);
 const host = import.meta.env.VITE_BASEURL;
