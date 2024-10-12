@@ -64,7 +64,7 @@ import { DragBox } from "../../../theme/board/data/types";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
-const tc = translate("商品信息");
+const tc = translate("公共模块");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
