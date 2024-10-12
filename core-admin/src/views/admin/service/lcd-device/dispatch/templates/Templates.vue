@@ -114,7 +114,6 @@ const selectItem = async (item: LcdGroup) => {
     return null;
   });
   if (!target) {
-    Message.warning("不能这么做");
     return;
   }
   themeList.value = item.items;

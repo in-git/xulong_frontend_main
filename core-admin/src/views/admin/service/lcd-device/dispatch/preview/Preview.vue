@@ -4,7 +4,7 @@
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
-          <span v-if="selectedProductIds.length === 0"> 请选择商品</span>
+          <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>
           <a-button type="primary" :disabled="!currentGroup.groupId" @click="bound">
             {{ t["下发"] }}
           </a-button>
@@ -34,7 +34,7 @@
       >
       </CanvasContainer>
       <a-card v-else class="w-full">
-        <a-empty description="请选择商品"> </a-empty>
+        <a-empty :description="tc['请选择商品']"> </a-empty>
       </a-card>
     </div>
   </div>
@@ -64,6 +64,7 @@ import { DragBox } from "../../../theme/board/data/types";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
+const tc = translate("商品信息");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
