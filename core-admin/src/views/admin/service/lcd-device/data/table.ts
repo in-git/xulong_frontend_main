@@ -14,7 +14,7 @@ export const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  mType: ["0", "1", "2", "3"],
+  mType: ["0", "1", "2", "3", "4", "5"],
   keyword: "",
   scope: ENUM_DATA_SCOPE.ALL
 });
