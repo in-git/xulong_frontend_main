@@ -20,7 +20,7 @@
           class="cursor-pointer p-4"
         >
           <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
-          <div>商品数量: {{ item.groupsIndex }}</div>
+          <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
         </div>
       </div>
       <CanvasContainer
