@@ -22,20 +22,9 @@ export const updateUserLang = async (lang: string) => {
 };
 /* 获取语言列表 */
 export const getLangList = async () => {
-  const systemData = localStorage.getItem("system");
   const mapUrl = `${host}/profile/language/language.json`;
   const langConfig = await axios.get<any>(mapUrl);
-  let localVersion = "";
-  if (systemData) {
-    const systemJson = JSON.parse(systemData);
-    localVersion = systemJson.language.version;
-  }
-
-  const { data, version } = langConfig.data;
-  if (localVersion === version) {
-    setLang("zh");
-    return null;
-  }
+  const { data } = langConfig.data;
   langList.value = data;
   return data;
 };

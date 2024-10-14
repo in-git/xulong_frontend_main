@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-form auto-label-width>
+    <a-form auto-label-width :model="{}">
       <a-form-item :label="t['基站名称']">
         <a-input
           v-model="stationQuery.stationName"
@@ -53,7 +53,7 @@ import { delStation } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, onUnmounted } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { getStationList, showStation, stationQuery } from "./data";
 import StationForm from "./form/Form.vue";
@@ -99,6 +99,10 @@ const delByIds = async (id: string) => {
 
 onMounted(() => {
   getStationList();
+});
+
+onUnmounted(() => {
+  resetForm();
 });
 </script>
 
