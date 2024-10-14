@@ -28,6 +28,8 @@ const comLang = computed(() => {
 watch(
   route,
   async () => {
+    console.log("App");
+
     const { token } = route.query;
 
     if (token) {

@@ -77,10 +77,6 @@ onMounted(async () => {
   if (token) {
     const data = await getRouters();
     menuList.value = data.data;
-  } else {
-    router.push({
-      name: "login"
-    });
   }
 });
 
