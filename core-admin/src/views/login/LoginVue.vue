@@ -128,7 +128,7 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      window.location.href = "/";
+      router.push("/home");
     }
     loading.value = false;
   } catch (error) {

@@ -66,7 +66,6 @@ function convertToCamelCase(input: string): string {
     .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
     .replace(/^[a-z]/, (match) => match.toUpperCase());
 }
-const token = getToken();
 const userInfo = userStore();
 const route = useRoute();
 const openKeys = ref([]);
@@ -120,6 +119,7 @@ const onClickMenuItem = async (item: string) => {
 watch(
   route,
   async () => {
+    const localToken = getToken();
     const { token } = route.query;
     if (token) {
       setToken(token as any);
@@ -127,11 +127,12 @@ watch(
       router.push({
         name: "home"
       });
-      console.log(token);
+    }
+    if (localToken) {
+      const data = await getRouters();
+      menuList.value = data.data;
     }
 
-    const data = await getRouters();
-    menuList.value = data.data;
     const path = route.path as any;
     const currentPath = path.replaceAll("/", "");
     selectedMenus.value = [currentPath];
