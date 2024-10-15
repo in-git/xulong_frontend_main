@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ref } from "vue";
 import { updateLang } from "./api/service/user";
-import { getLanguage, setLanguage } from "./store/modules/system/system.utils";
+import { setLanguage } from "./store/modules/system/system.utils";
 
 export const langList = ref([] as Array<any>);
 const host = import.meta.env.VITE_BASEURL;
@@ -10,8 +10,6 @@ export const setLang = async (lang: string) => {
   const url = `${host}/profile/language/${lang}.json`;
   const getLang = await axios.get(url);
   const { data } = getLang;
-  const oldLang = getLanguage().value;
-  if (oldLang.local === lang && !!oldLang.message) return;
   setLanguage(lang, data);
 };
 
