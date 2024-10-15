@@ -1,46 +1,48 @@
 <template>
-  <a-menu
-    v-model:open-keys="openKeys"
-    v-model:selected-keys="selectedMenus"
-    @menu-item-click="onClickMenuItem"
-  >
-    <template v-for="item in menuList">
-      <template v-if="!item.meta">
-        <div v-show="!item.hidden" :key="item.id">
-          <a-menu-item :key="`${item.children[0].path}`">
-            <template #icon>
-              <component
-                :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
-              ></component>
-            </template>
-            {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
-          </a-menu-item>
-        </div>
-      </template>
-
-      <a-sub-menu
-        v-else-if="!item.hidden"
-        :key="item.id"
-        :title="t[item.meta?.title] || item.meta.title"
-      >
-        <template #icon>
-          <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
+  <div>
+    <a-menu
+      v-model:open-keys="openKeys"
+      v-model:selected-keys="selectedMenus"
+      @menu-item-click="onClickMenuItem"
+    >
+      <template v-for="item in menuList">
+        <template v-if="!item.meta">
+          <div v-show="!item.hidden" :key="item.id">
+            <a-menu-item :key="`${item.children[0].path}`">
+              <template #icon>
+                <component
+                  :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
+                ></component>
+              </template>
+              {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
+            </a-menu-item>
+          </div>
         </template>
-        <a-menu-item v-for="v in item.children" v-show="!v.hidden" :key="`${v.component}`">
+
+        <a-sub-menu
+          v-else-if="!item.hidden"
+          :key="item.id"
+          :title="t[item.meta?.title] || item.meta.title"
+        >
           <template #icon>
-            <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
+            <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
           </template>
-          {{ t[v.meta.title] || v.meta.title }}
-        </a-menu-item>
-      </a-sub-menu>
-    </template>
-    <a-menu-item v-if="userInfo.$state.user.platform === 'YI_JIE_TONG'">
-      <template #icon>
-        <icon-link />
+          <a-menu-item v-for="v in item.children" v-show="!v.hidden" :key="`${v.component}`">
+            <template #icon>
+              <component :is="(ArcoVueIcon as any)[convertToCamelCase(v.meta.icon)]"></component>
+            </template>
+            {{ t[v.meta.title] || v.meta.title }}
+          </a-menu-item>
+        </a-sub-menu>
       </template>
-      <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
-    </a-menu-item>
-  </a-menu>
+      <a-menu-item v-if="userInfo.$state.user.platform === 'YI_JIE_TONG'">
+        <template #icon>
+          <icon-link />
+        </template>
+        <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
+      </a-menu-item>
+    </a-menu>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -48,12 +50,13 @@ import { getRouters } from "@/api/service/system/menu";
 import translate from "@/hook/useTranslate";
 import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
-import { getToken } from "@/store/modules/user/utils";
+import { getToken, setToken } from "@/store/modules/user/utils";
 import { openLink } from "@/utils/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
-import { onMounted, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { setProfile } from "@/api/service/user/utils";
 import { currentRouter, routerList } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 
@@ -63,7 +66,7 @@ function convertToCamelCase(input: string): string {
     .replace(/-([a-z])/g, (_, match) => match.toUpperCase())
     .replace(/^[a-z]/, (match) => match.toUpperCase());
 }
-
+const token = getToken();
 const userInfo = userStore();
 const route = useRoute();
 const openKeys = ref([]);
@@ -71,14 +74,6 @@ const t = translate("菜单");
 const router = useRouter();
 
 const menuList = ref<Routers[]>([]);
-
-onMounted(async () => {
-  const token = getToken();
-  if (token) {
-    const data = await getRouters();
-    menuList.value = data.data;
-  }
-});
 
 const findInfo = (data: any[], path: string) => {
   data.forEach((e) => {
@@ -122,15 +117,25 @@ const onClickMenuItem = async (item: string) => {
   });
   findInfo(menuList.value, item);
 };
-
 watch(
   route,
-  () => {
+  async () => {
+    const { token } = route.query;
+    if (token) {
+      setToken(token as any);
+      await setProfile();
+      router.push({
+        name: "home"
+      });
+      console.log(token);
+    }
+
+    const data = await getRouters();
+    menuList.value = data.data;
     const path = route.path as any;
     const currentPath = path.replaceAll("/", "");
     selectedMenus.value = [currentPath];
     breadcrumbItems.value = findRouterByPath(currentPath, menuList.value) || [];
-
     findInfo(menuList.value, currentPath);
   },
   {

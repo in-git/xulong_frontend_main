@@ -52,10 +52,10 @@
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+// eslint-disable-next-line import/no-cycle
 import { setProfile } from "@/api/service/user/utils";
 import { login } from "@/api/service/user";
-// eslint-disable-next-line import/no-cycle
-import { goHome } from "./routers";
+import router from "@/router";
 
 interface FormState {
   username: string;
@@ -96,7 +96,7 @@ const loading = ref(false);
 
 onMounted(async () => {
   if (getToken()) {
-    goHome();
+    router.push("/home");
   }
 });
 
@@ -128,7 +128,7 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      goHome();
+      window.location.href = "/";
     }
     loading.value = false;
   } catch (error) {

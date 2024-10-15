@@ -1,11 +1,9 @@
-import { setProfile } from "@/api/service/user/utils";
-import { getToken, setToken } from "@/store/modules/user/utils";
 import { ref } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 export const routes: Array<RouteRecordRaw> = [
   {
-    redirect: "/home",
+    redirect: "/login",
     path: "/"
   },
   {

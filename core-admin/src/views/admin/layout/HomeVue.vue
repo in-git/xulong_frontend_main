@@ -34,6 +34,7 @@ import { getDetails } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getToken } from "@/store/modules/user/utils";
+import router from "@/router";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
 import SidebarVue from "./sidebar/SidebarVue.vue";
