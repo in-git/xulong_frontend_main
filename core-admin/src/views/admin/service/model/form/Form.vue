@@ -2,7 +2,7 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="save">
       <a-form-item field="id" :rules="{ required: true, message: tc['校验失败'] }" label="id">
-        <a-input-number v-model="form.id" :min="50" />
+        <a-input-number v-model="form.id" />
       </a-form-item>
 
       <a-form-item field="dpi" label="DPI">

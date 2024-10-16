@@ -340,7 +340,6 @@ import { listStore } from "@/api/service/store/store";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
-import { IQuery } from "@/interface/http/IAxios";
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
@@ -372,7 +371,6 @@ import {
 import { conditionOptions } from "./data/options";
 import Upgrade from "./upgrade/upgrade.vue";
 
-const queryObject = {};
 
 const createConfig = {
   uploadType: "",

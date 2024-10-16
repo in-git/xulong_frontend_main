@@ -11,13 +11,14 @@
         <a-form-item :label="t['MAC地址']" :disabled="disabled">
           <a-input v-model="form.mac" allow-clear></a-input>
         </a-form-item>
-        <a-form-item :label="t['尺寸选择']" :disabled="disabled">
+        <!-- <a-form-item :label="t['尺寸选择']" :disabled="disabled">
           <a-select
             v-model="form.resolutionId"
             allow-clear
             :options="librarySizeOptions"
           ></a-select>
-        </a-form-item>
+          {{ form.resolutionId }}
+        </a-form-item> -->
         <a-button :loading="loading" long type="primary" html-type="submit">
           {{ t["确定"] }}
         </a-button>

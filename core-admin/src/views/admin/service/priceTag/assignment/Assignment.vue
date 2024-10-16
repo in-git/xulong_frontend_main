@@ -21,6 +21,9 @@
           <a-tab-pane key="3" :title="t['整店迁移']">
             <Overall></Overall>
           </a-tab-pane>
+          <a-tab-pane key="4" title="回收">
+            <Recycle></Recycle>
+          </a-tab-pane>
         </a-tabs>
       </section>
     </div>
@@ -32,6 +35,7 @@ import translate from "@/hook/useTranslate";
 import { showAssignment } from "../data/form";
 import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";
+import Recycle from "./Recycle.vue";
 import Part from "./Part.vue";
 
 const t = translate("价签管理");
