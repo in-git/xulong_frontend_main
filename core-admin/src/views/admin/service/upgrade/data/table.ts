@@ -1,6 +1,5 @@
 import { QueueUpgrade } from "@/api/service/upgrade/upgrade";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
 
 export const table = ref<TableConfig<QueueUpgrade>>({
   rowKey: "",

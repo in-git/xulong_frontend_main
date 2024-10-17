@@ -44,7 +44,6 @@ import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 
 const src = ref();
 const t = translate("模板模块");

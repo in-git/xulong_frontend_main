@@ -1,5 +1,4 @@
 import { Media } from "@/api/service/lcd-device/types";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 const formObj: Media = {

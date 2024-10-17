@@ -20,7 +20,7 @@
 <script setup lang="ts">
 import { createLibrarySize, updateLibrarySize } from "@/api/service/library/size";
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { sizeList } from "../data/curd";
 import { sizeForm, sizeShowForm } from "../data/form";
 

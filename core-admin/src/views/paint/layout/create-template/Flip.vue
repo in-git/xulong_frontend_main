@@ -17,7 +17,6 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 
 const t = translate("模板模块");
 const emit = defineEmits(["change"]);

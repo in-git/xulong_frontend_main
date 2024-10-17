@@ -1,7 +1,7 @@
 import { getGoods, listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { IQuery } from "@/interface/http/IAxios";
-import { ref } from "vue";
+
 import { goodsForm, productDraw } from "./form";
 
 interface GoodsData {

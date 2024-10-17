@@ -1,5 +1,4 @@
 import { Routers } from "@/api/service/system/types";
-import { ref } from "vue";
 
 export const menuList = ref<Routers[]>([]);
 

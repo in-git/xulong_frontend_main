@@ -1,5 +1,3 @@
-import axios from "axios";
-import { ref } from "vue";
 import { updateLang } from "./api/service/user";
 import { setLanguage } from "./store/modules/system/system.utils";
 

@@ -57,7 +57,7 @@ import { goodsAutoMatch } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
-import { ref } from "vue";
+
 import { goodsQuery, search } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
 

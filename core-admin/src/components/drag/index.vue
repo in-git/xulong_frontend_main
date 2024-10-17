@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+
 import { dragActive } from ".";
 import DragHeader from "./header.vue";
 

@@ -1,6 +1,6 @@
 import { Goods } from "@/api/service/goods/types";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
+
 import { setStep } from "./step";
 import { Statistics } from "./types";
 

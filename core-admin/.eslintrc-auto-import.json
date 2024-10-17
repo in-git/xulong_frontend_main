@@ -305,6 +305,7 @@
     "setActivePinia": true,
     "setMapStoreSuffix": true,
     "storeToRefs": true,
-    "useI18n": true
+    "useI18n": true,
+    "axios": true
   }
 }

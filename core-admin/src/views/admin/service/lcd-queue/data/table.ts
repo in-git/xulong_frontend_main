@@ -1,6 +1,5 @@
 import { LibrarySize } from "@/api/service/library/types";
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { ref } from "vue";
 
 export const table = useTable<LibrarySize>();
 

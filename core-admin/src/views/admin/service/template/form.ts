@@ -1,6 +1,5 @@
 import { ITemplate } from "@/api/service/template/types";
 import { ENUM_MAJOR } from "@/enum/system.enum";
-import { ref } from "vue";
 
 /* 字段列表 */
 export const getFiledList = () => {

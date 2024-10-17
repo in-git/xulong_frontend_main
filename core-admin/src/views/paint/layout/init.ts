@@ -1,5 +1,5 @@
 import { getToken } from "@/store/modules/user/utils";
-import { ref } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { listResolution } from "@/api/service/priceTag/priceTag";
 import { IResolution } from "@/api/service/resolution/types";

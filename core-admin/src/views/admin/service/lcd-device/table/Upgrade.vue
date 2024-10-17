@@ -32,7 +32,6 @@
 
 <script setup lang="ts">
 import { listFw } from "@/api/service/priceTag/priceTag";
-import { ref } from "vue";
 
 import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";

@@ -1,5 +1,5 @@
 import { TemplateStatistics } from "@/api/service/template/types";
-import { ref } from "vue";
+
 import { StatisticsList } from "../types";
 
 export const templateColumns = [

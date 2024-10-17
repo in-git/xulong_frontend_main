@@ -1,5 +1,4 @@
 import { Field } from "@/api/service/field/type";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 const formObj: Field = {

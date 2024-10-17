@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { updateThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import translate from "@/hook/useTranslate";
 import { list } from "../data/curd";

@@ -1,6 +1,5 @@
 import { Publicize } from "@/api/service/publicize/types";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
 
 export const table = ref<TableConfig<Publicize>>({
   rowKey: "id",

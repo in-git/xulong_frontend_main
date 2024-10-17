@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { showGroupModal } from "../data/form";
 import { keys } from "../data/table";
 

@@ -1,7 +1,6 @@
 import { LcdGroup } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { ref } from "vue";
 
 export const table = useTable<LcdGroup>();
 

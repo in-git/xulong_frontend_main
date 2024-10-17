@@ -1,5 +1,4 @@
 import router from "@/router";
-import { ref } from "vue";
 
 interface Tabs {
   key: string;

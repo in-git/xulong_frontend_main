@@ -42,7 +42,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { showBatchUpdate } from "./bus";
 
 const resultModel = ref(false);

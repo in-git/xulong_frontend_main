@@ -1,5 +1,4 @@
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { ref } from "vue";
 
 export const table = useTable({
   rowKey: "id"

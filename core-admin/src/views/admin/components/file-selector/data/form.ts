@@ -1,5 +1,4 @@
 import { Library } from "@/api/service/library/types";
-import { ref } from "vue";
 
 export const libraryForm = ref<Library>({
   resId: "",

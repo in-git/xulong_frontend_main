@@ -1,4 +1,3 @@
-import { ref } from "vue";
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import { useCloned } from "@vueuse/core";
 import { DragBox } from "../../../theme/board/data/types";
@@ -29,7 +28,7 @@ export const componentObj: DragBox = {
   name: "",
   z: 0,
   version: 0,
-  scale: 1,
+  scale: 1
 };
 export const themeData: LcdTheme = {
   width: 800,

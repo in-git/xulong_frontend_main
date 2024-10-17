@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { addCategory, updateCategory } from "@/api/service/classify/classify";
 import translate from "@/hook/useTranslate";
 import { list } from "../data/curd";

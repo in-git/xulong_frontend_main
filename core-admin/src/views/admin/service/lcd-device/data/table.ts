@@ -1,7 +1,6 @@
 import { LibrarySize } from "@/api/service/library/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
 
 export const table = ref<TableConfig<LibrarySize>>({
   rowKey: "mediaId",

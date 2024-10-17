@@ -25,7 +25,6 @@ import translate from "@/hook/useTranslate";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
 
 const t = translate("价签管理");
 const visible = ref(false);

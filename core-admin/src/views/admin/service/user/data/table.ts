@@ -1,6 +1,5 @@
 import { IUser } from "@/api/service/user/types";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
 
 export const tableData = ref<TableConfig<IUser>>({
   rowKey: "userId",

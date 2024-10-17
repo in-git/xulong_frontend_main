@@ -75,7 +75,7 @@ import { updateTemplate } from "@/api/service/template/template";
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { resolutionList } from "./data";
 import { form, majorList, paramOptions, resetForm } from "./form";

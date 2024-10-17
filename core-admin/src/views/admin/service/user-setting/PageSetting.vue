@@ -67,7 +67,7 @@ import translate from "@/hook/useTranslate";
 import { translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { pageForm, showUserModal, themeOptions } from "./bus";
 
 const showFileSelector = ref();

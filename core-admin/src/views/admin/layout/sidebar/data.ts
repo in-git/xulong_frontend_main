@@ -1,5 +1,3 @@
-import { ref } from "vue";
-
 interface Meta {
   title: string;
   icon: string;

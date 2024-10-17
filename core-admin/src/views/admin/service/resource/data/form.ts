@@ -1,5 +1,4 @@
 import { Goods } from "@/api/service/goods/types";
-import { ref } from "vue";
 
 // eslint-disable-next-line import/prefer-default-export
 export const productDraw = ref(false);

@@ -17,20 +17,25 @@ export default defineConfig({
     codeInspectorPlugin({
       bundler: "vite"
     }),
-    AutoImport({
-      dts: "src/auto-imports.d.ts",
-      imports: ["vue", "vue-router"],
-      eslintrc: {
-        enabled: true,
-        filepath: "./.eslintrc-auto-import.json",
-        globalsPropValue: true
-      }
-    }),
     Components({
-      dts: "src/components.d.ts",
-      deep: true,
+      // 自动加载的组件目录，默认值为 ['src/components']
       dirs: ["src/components"],
-      extensions: ["vue", "tsx"]
+      // 组件名称包含目录，防止同名组件冲突
+      directoryAsNamespace: true,
+      // 指定类型声明文件，为true时在项目根目录创建
+      dts: "./components.d.ts"
+    }),
+    AutoImport({
+      imports: [
+        "vue",
+        "vue-router",
+        "@vueuse/core",
+        {
+          axios: [["default", "axios"]]
+        }
+      ],
+      dts: "./auto-imports.d.ts",
+      vueTemplate: true
     })
   ],
   resolve: {

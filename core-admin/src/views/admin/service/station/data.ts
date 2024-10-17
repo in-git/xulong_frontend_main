@@ -1,7 +1,6 @@
 import { listStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
 import { IQuery } from "@/interface/http/IAxios";
-import { ref } from "vue";
 
 export const stationLoading = ref(true);
 export const showStation = ref(false);

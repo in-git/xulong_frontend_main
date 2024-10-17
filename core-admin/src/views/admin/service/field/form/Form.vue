@@ -20,7 +20,7 @@
 import { addField, updateField } from "@/api/service/field/field";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import { filedOptions } from "../data/options";

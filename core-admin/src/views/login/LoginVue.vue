@@ -50,7 +50,6 @@
 
 <script setup lang="ts">
 import { getToken, setToken } from "@/store/modules/user/utils";
-import { onMounted, ref, watch } from "vue";
 // eslint-disable-next-line import/no-cycle
 import { login } from "@/api/service/user";
 import router from "@/router";

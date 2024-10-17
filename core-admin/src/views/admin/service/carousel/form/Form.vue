@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { addCarousel } from "@/api/service/carousel/carousel";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";

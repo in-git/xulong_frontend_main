@@ -7,7 +7,6 @@ import {
   moveToTop,
   moveUp
 } from "@/store/events/shape.actions";
-import { ref } from "vue";
 
 const t = translate("模板模块");
 /* 组件的菜单 */

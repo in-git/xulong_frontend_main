@@ -42,7 +42,7 @@
 import { updateUserPwd } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { ref } from "vue";
+
 import { showUserModal } from "./bus";
 
 const t = translate("用户管理");

@@ -1,4 +1,3 @@
-import { ref } from "vue";
 import { AppCarousel } from "@/api/service/carousel/carousel";
 
 export const showForm = ref(false);

@@ -48,7 +48,7 @@ import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";

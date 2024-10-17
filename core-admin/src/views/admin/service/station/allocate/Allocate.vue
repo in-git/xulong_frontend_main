@@ -46,7 +46,7 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 //
 const transferTemplateDownload = async () => {
   await fileTemplate("/station/station/shift/xlsx");

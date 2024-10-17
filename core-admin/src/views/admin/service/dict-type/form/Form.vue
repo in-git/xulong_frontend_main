@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { addDictType, updateDictType } from "@/api/service/dict/type/dict.type";
 import translate from "@/hook/useTranslate";
 import { list } from "../data/curd";

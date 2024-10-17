@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 

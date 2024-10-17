@@ -1,6 +1,5 @@
 import { IResolution } from "@/api/service/resolution/types";
 import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 
 const t = translate("尺寸管理");
 export const showModal = ref(false);

@@ -116,7 +116,7 @@ import { createPublicize, updatePublicize } from "@/api/service/publicize";
 import { resp, translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+
 import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 import WeekPicker from "@/components/WeekPicker.vue";
 import translate from "@/hook/useTranslate";
