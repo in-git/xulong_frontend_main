@@ -8,6 +8,7 @@ import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
 import router from "@/router";
+import { Message } from "@arco-design/web-vue";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
 import { LibraryType } from "./library/types";
@@ -196,8 +197,10 @@ export const ossUpload = async (config: OssUploadParams) => {
   return data;
 };
 export const logoff = () => {
-  localStorage.setItem("user", "");
-  localStorage.setItem("lang", "");
+  localStorage.removeItem("user");
+
+  localStorage.removeItem("lang");
+  Message.success("Success");
   clearToken();
   router.push("/login");
 };

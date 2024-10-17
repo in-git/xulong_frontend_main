@@ -51,11 +51,10 @@
 <script setup lang="ts">
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref, watch } from "vue";
-import { useRoute } from "vue-router";
 // eslint-disable-next-line import/no-cycle
-import { setProfile } from "@/api/service/user/utils";
 import { login } from "@/api/service/user";
 import router from "@/router";
+import { setProfile } from "@/api/service/user/utils";
 
 interface FormState {
   username: string;
@@ -128,7 +127,8 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      router.push("/home");
+      window.location.href = "/#/home";
+      window.location.reload();
     }
     loading.value = false;
   } catch (error) {

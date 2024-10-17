@@ -1,32 +1,34 @@
 <template>
-  <a-layout class="main-layout">
-    <a-layout-header class="px-16 layout-header" :class="pageForm.theme">
-      <div class="flex justify-between align-center h-100">
-        <div class="text-center">
-          <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
+  <div>
+    <a-layout class="main-layout">
+      <a-layout-header class="px-16 layout-header" :class="pageForm.theme">
+        <div class="flex justify-between align-center h-100">
+          <div class="text-center">
+            <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
+          </div>
+          <HeadRight />
         </div>
-        <HeadRight />
-      </div>
-    </a-layout-header>
+      </a-layout-header>
 
-    <a-layout>
-      <a-layout-sider :width="240" :theme="pageForm.theme">
-        <SidebarVue />
-      </a-layout-sider>
-      <a-layout-content class="drawer relative">
-        <div class="nav-top">
-          <a-breadcrumb>
-            <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
-            <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-              {{ tc[item.meta?.title] || item.meta?.title }}
-            </a-breadcrumb-item>
-          </a-breadcrumb>
-          <NavBar class="py-12" />
-        </div>
-        <router-view></router-view>
-      </a-layout-content>
+      <a-layout>
+        <a-layout-sider :width="240" :theme="pageForm.theme">
+          <SidebarVue />
+        </a-layout-sider>
+        <a-layout-content class="drawer relative">
+          <div class="nav-top">
+            <a-breadcrumb>
+              <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
+              <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
+                {{ tc[item.meta?.title] || item.meta?.title }}
+              </a-breadcrumb-item>
+            </a-breadcrumb>
+            <NavBar class="py-12" />
+          </div>
+          <router-view></router-view>
+        </a-layout-content>
+      </a-layout>
     </a-layout>
-  </a-layout>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -34,7 +36,6 @@ import { getDetails } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { onMounted } from "vue";
 import { getToken } from "@/store/modules/user/utils";
-import router from "@/router";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
 import SidebarVue from "./sidebar/SidebarVue.vue";
@@ -49,6 +50,7 @@ const getPageSetting = async () => {
   const { logo, title, theme } = JSON.parse(result.data);
   pageForm.value.logo = logo;
   pageForm.value.theme = theme || "dark";
+
   pageForm.value.title = title ?? "ESL";
   document.title = title || "ESL";
 };

@@ -30,6 +30,10 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/home",
     name: "home",
     component: () => import("@/views/admin/service/home/home.vue")
+  },
+  {
+    path: "/:pathMatch(.*)",
+    redirect: "/login"
   }
 ];
 

@@ -123,12 +123,11 @@ watch(
     const { token } = route.query;
     if (token) {
       setToken(token as any);
-      await setProfile();
       router.push({
         name: "home"
       });
     }
-    if (localToken) {
+    if (localToken && menuList.value.length === 0) {
       const data = await getRouters();
       menuList.value = data.data;
     }
