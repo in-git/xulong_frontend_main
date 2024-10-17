@@ -36,6 +36,15 @@
       <a-form-item field="description" :label="t['描述']" required>
         <a-textarea v-model="form.description" :max-length="40"></a-textarea>
       </a-form-item>
+      <a-form-item field="description" :label="t['旋转']" required>
+        <a-switch
+          v-model="form.flip"
+          checked-value="1"
+          :checked-text="t['旋转']"
+          :unchecked-text="t['正常']"
+          unchecked-value="0"
+        ></a-switch>
+      </a-form-item>
 
       <a-divider />
       <a-form-item>

@@ -4,7 +4,7 @@
     "module": "ES2020",
     "moduleResolution": "node",
     "strict": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "sourceMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
@@ -15,8 +15,9 @@
       "asset": ["src/asset/*"]
     },
     "lib": ["es2020", "dom"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["@types/node"]
   },
-  "include": ["src/**/*", "src/**/*.vue"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/**/*", "src/**/*.vue", "./auto-imports.d.ts"],
+  "exclude": ["node_modules", "dist", "@vue/tsconfig/tsconfig.json"]
 }

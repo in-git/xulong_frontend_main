@@ -2,11 +2,6 @@
   <div>
     <TableHead />
     <a-table
-      v-model:selected-keys="keys"
-      row-key="sizeId"
-      :row-selection="{
-        selectedRowKeys: keys
-      }"
       :loading="table.loading"
       :data="table.data"
       :bordered="false"
@@ -56,7 +51,7 @@ import columns from "../data/column";
 import { list } from "../data/curd";
 import { triggerTypeOptions } from "../data/options";
 import { keys, query, table } from "../data/table";
-import TableHead from "./table-head/TableHead.vue";
+import TableHead from "./TableHead.vue";
 
 onMounted(async () => {
   await list();

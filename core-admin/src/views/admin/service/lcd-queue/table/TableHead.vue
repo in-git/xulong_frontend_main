@@ -43,8 +43,8 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { list, search } from "../../data/curd";
-import { query } from "../../data/table";
+import { list, search } from "../data/curd";
+import { query } from "../data/table";
 
 const tc = translate("公共模块");
 const t = translate("下发记录");

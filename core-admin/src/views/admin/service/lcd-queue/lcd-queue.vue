@@ -1,11 +1,11 @@
 <template>
   <div class="template-container">
-    <TableVue></TableVue>
+    <Group></Group>
   </div>
 </template>
 
 <script setup lang="ts">
-import TableVue from "./table/table.vue";
+import Group from "./group/Group.vue";
 </script>
 
 <style lang="scss" scoped></style>

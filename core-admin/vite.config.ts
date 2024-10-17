@@ -19,7 +19,7 @@ export default defineConfig({
     }),
     AutoImport({
       dts: "src/auto-imports.d.ts",
-      imports: ["vue", "vue-router", "vue-i18n", "pinia"],
+      imports: ["vue", "vue-router"],
       eslintrc: {
         enabled: true,
         filepath: "./.eslintrc-auto-import.json",

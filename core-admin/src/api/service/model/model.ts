@@ -6,7 +6,7 @@ export interface ResolutionModal {
   color: string;
   scale: number;
   dpi: number;
-  flip: number;
+  flip: "0" | "1";
   description: string;
   resolutionId: string;
   width: number;

@@ -19,6 +19,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scope: typeof import('./components/scope/Scope.vue')['default']
+    SysOptions: typeof import('./components/options/SysOptions.vue')['default']
     WeekPicker: typeof import('./components/WeekPicker.vue')['default']
   }
 }

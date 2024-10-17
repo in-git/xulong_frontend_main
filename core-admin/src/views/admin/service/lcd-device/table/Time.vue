@@ -1,0 +1,30 @@
+<template>
+  <div>
+    <a-modal v-model:visible="visible" :footer="false" title="">
+      <a-form-item>
+        <a-date-picker v-model="time" show-time> </a-date-picker>
+        <a-button type="primary" :disabled="!time" @click="confirm">确定</a-button>
+      </a-form-item>
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { mediaLink } from "@/api/service/lcd-device/lcd-device";
+import { ref } from "vue";
+import { resp } from "@/utils/form";
+import { keys } from "../data/table";
+
+const visible = defineModel<boolean>();
+const time = ref();
+const confirm = async () => {
+  await resp(mediaLink, {
+    datetime: time.value,
+    mediaIds: keys.value
+  });
+  time.value = "";
+  visible.value = false;
+};
+</script>
+
+<style lang="scss" scoped></style>

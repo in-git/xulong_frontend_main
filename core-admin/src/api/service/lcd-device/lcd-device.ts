@@ -167,3 +167,22 @@ export const changeTheme = (data: ChangeTheme) => {
     data
   });
 };
+export const mediaRecover = (data: string[]) => {
+  return http.request({
+    url: `media/device/recover`,
+    method: "post",
+    data
+  });
+};
+
+type MediaLink = {
+  date: string;
+  mediaIds: string[];
+};
+export const mediaLink = (data: MediaLink) => {
+  return http.request({
+    url: `media/device/link`,
+    method: "post",
+    data
+  });
+};

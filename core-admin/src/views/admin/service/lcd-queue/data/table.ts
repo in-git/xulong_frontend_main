@@ -13,3 +13,7 @@ export const query = useQuery<Partial<LibrarySize>>({
 
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
+
+export const queueGroup = useTable();
+
+export const queueQuery = useQuery();

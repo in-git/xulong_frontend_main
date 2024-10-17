@@ -63,6 +63,7 @@
         </div>
         <div>
           <a-button-group>
+            <a-button @click="combinedScreen">联屏</a-button>
             <a-button @click="batchDisplay('1')">{{ t["批量显示"] }}</a-button>
             <a-button @click="batchDisplay('0')">{{ t["批量隐藏"] }}</a-button>
           </a-button-group>
@@ -75,6 +76,7 @@
     <a-modal v-model:visible="translateModal" :title="t['转移入库']">
       <StorageTranslate v-bind="translateProps" />
     </a-modal>
+    <Time v-model="displayLink"></Time>
   </div>
 </template>
 
@@ -83,7 +85,8 @@ import {
   automaticGrouping,
   deviceConfig,
   lcdManifest,
-  lcdRelations
+  lcdRelations,
+  mediaLink
 } from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
@@ -93,7 +96,9 @@ import { resp } from "@/utils/form";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
 import { keys, query } from "../data/table";
+import Time from "./Time.vue";
 
+const displayLink = ref();
 const updateConfig = {
   uploadType: "0",
   downloadType: "",
@@ -109,6 +114,10 @@ const group = async () => {
 };
 const manifest = () => {
   lcdManifest();
+};
+
+const combinedScreen = () => {
+  displayLink.value = true;
 };
 const relations = () => {
   lcdRelations();

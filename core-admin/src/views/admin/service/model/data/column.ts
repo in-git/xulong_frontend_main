@@ -7,10 +7,10 @@ const columns: TableColumnData[] = [
   { title: "DPI", dataIndex: "dpi" },
   { title: "缩放", dataIndex: "scale" },
   { title: "颜色", dataIndex: "color" },
-  { title: "模式", dataIndex: "mode" },
+  // { title: "模式", dataIndex: "mode" },
   { title: "Code", dataIndex: "code" },
-  { title: "旋转", dataIndex: "toRotate" },
-  { title: "ID", dataIndex: "resolutionId" },
+  // { title: "旋转", dataIndex: "flip" },
+  { title: "ID", dataIndex: "id" },
   {
     title: "操作",
     dataIndex: "operation"

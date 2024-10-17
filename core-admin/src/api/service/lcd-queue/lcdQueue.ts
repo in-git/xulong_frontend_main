@@ -9,3 +9,10 @@ export function mediaQueue(query?: IQuery) {
     params: query
   });
 }
+export const mediaGroupQueue = (query: IQuery) => {
+  return http.request({
+    url: `/media/queue/groupsList`,
+    method: "get",
+    params: query
+  });
+};
