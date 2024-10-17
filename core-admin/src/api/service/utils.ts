@@ -2,11 +2,12 @@
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
 import { IColor } from "@/interface/shape/IStage";
-import { getToken } from "@/store/modules/user/utils";
+import { clearToken, getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
 import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
+import router from "@/router";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
 import { LibraryType } from "./library/types";
@@ -197,5 +198,6 @@ export const ossUpload = async (config: OssUploadParams) => {
 export const logoff = () => {
   localStorage.setItem("user", "");
   localStorage.setItem("lang", "");
-  window.location.href = "/";
+  clearToken();
+  router.push("/login");
 };

@@ -1,10 +1,5 @@
-export const snapToGrid = (
-  grid: any,
-  pendingX: any,
-  pendingY: any,
-  scale = 1
-) => {
-  const [scaleX, scaleY] = typeof scale === 'number' ? [scale, scale] : scale;
+export const snapToGrid = (grid: any, pendingX: any, pendingY: any, scale = 1) => {
+  const [scaleX, scaleY] = typeof scale === "number" ? [scale, scale] : scale;
   const x = Math.round(pendingX / scaleX / grid[0]) * grid[0];
   const y = Math.round(pendingY / scaleY / grid[1]) * grid[1];
   return [x, y];
@@ -22,33 +17,21 @@ export function restrictToBounds(value: any, min: any, max: any) {
   return value;
 }
 
-export const calcDragLimits = (
-  domRect: any,
-  parentHeight: any,
-  parentWidth: any,
-  grid: any
-) => ({
+export const calcDragLimits = (domRect: any, parentHeight: any, parentWidth: any, grid: any) => ({
   minLeft: domRect.left % grid[0],
   maxLeft:
-    Math.floor((parentWidth - domRect.width - domRect.left) / grid[0]) *
-      grid[0] +
-    domRect.left,
+    Math.floor((parentWidth - domRect.width - domRect.left) / grid[0]) * grid[0] + domRect.left,
   minRight: domRect.right % grid[0],
   maxRight:
-    Math.floor((parentWidth - domRect.width - domRect.right) / grid[0]) *
-      grid[0] +
-    domRect.right,
+    Math.floor((parentWidth - domRect.width - domRect.right) / grid[0]) * grid[0] + domRect.right,
   minTop: domRect.top % grid[1],
   maxTop:
-    Math.floor((parentHeight - domRect.height - domRect.top) / grid[1]) *
-      grid[1] +
-    domRect.top,
+    Math.floor((parentHeight - domRect.height - domRect.top) / grid[1]) * grid[1] + domRect.top,
   minBottom: domRect.bottom % grid[1],
   // eslint-disable-next-line max-len
   maxBottom:
-    Math.floor((parentHeight - domRect.height - domRect.bottom) / grid[1]) *
-      grid[1] +
-    domRect.bottom,
+    Math.floor((parentHeight - domRect.height - domRect.bottom) / grid[1]) * grid[1] +
+    domRect.bottom
 });
 // @ts-ignore
 export function calcResizeLimits(
@@ -104,7 +87,7 @@ export function calcResizeLimits(
     minRight: null,
     maxRight: null,
     minBottom: null,
-    maxBottom: null,
+    maxBottom: null
   };
   if (parent) {
     limits.minLeft = left % gridX;
@@ -126,14 +109,8 @@ export function calcResizeLimits(
     if (lockAspectRatio) {
       limits.minLeft = Math.max(limits.minLeft, left - top * aspectFactor);
       limits.minTop = Math.max(limits.minTop, top - left / aspectFactor);
-      limits.minRight = Math.max(
-        limits.minRight,
-        right - bottom * aspectFactor
-      );
-      limits.minBottom = Math.max(
-        limits.minBottom,
-        bottom - right / aspectFactor
-      );
+      limits.minRight = Math.max(limits.minRight, right - bottom * aspectFactor);
+      limits.minBottom = Math.max(limits.minBottom, bottom - right / aspectFactor);
     }
   } else {
     limits.minLeft = null;

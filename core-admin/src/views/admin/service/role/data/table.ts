@@ -1,4 +1,4 @@
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export interface Tree {
@@ -14,7 +14,7 @@ export const table = ref<TableConfig<any>>({
 });
 
 // 查询参数
-export const query = ref<IQueryParams>({
+export const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

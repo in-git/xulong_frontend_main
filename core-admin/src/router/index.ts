@@ -3,13 +3,23 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 export const routes: Array<RouteRecordRaw> = [
   {
-    redirect: "/home",
+    redirect: "/login",
     path: "/"
   },
   {
     path: "/paint",
     name: "paint",
     component: () => import("../views/paint/layout/ContainerVue.vue")
+  },
+  {
+    path: "/user-settings",
+    name: "user-settings",
+    component: () => import("../views/admin/service/user-setting/UserSetting.vue")
+  },
+  {
+    path: "/font",
+    name: "font",
+    component: () => import("../views/admin/service/font/Font.vue")
   },
   {
     path: "/login",
@@ -50,5 +60,4 @@ export const loadServiceComponents = () => {
     });
   });
 };
-
 export default router;

@@ -14,14 +14,16 @@
           :current="query.pageNum"
           :total="query.total!"
           size="mini"
+          :page-size="query.pageSize"
           @change="onPageChange"
+          @page-size-change="pageSizeChange"
         />
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
       </div>
       <div class="flex text-nowrap gc-8 align-center my-12">
-        <div>分类</div>
+        <div>{{ tc["分类"] }}</div>
         <a-select
           v-model="query.category"
           allow-clear
@@ -31,57 +33,56 @@
         </a-select>
       </div>
       <a-spin :loading="loading" class="w-100">
-        <a-row :gutter="8">
-          <a-col
+        <div class="grid grid-cols-2 gap-4">
+          <a-card
             v-for="item in templateList"
-            :key="item.themeId"
-            :xs="{ span: 12 }"
-            :lg="{ span: 12 }"
-            :sm="{ span: 24 }"
+            :key="item.groupId"
+            hoverable
+            class="image-card w-100"
+            :body-style="{ padding: '0 8px' }"
+            :class="{ active: currentGroup?.groupId === item.groupId }"
             @click="selectItem(item)"
           >
-            <a-card
-              hoverable
-              class="image-card w-100"
-              :body-style="{ padding: '0 8px' }"
-              :class="{ active: currentTemplate === item.themeId }"
-            >
-              <template #cover>
-                <div class="text-center image">
-                  <a-image class="w-100" alt="dessert" height="100px" :src="item.imgSrc" />
-                </div>
-              </template>
-              <a-card-meta :title="item.themeName"> </a-card-meta>
-            </a-card>
-          </a-col>
-        </a-row>
+            <template #cover>
+              <div class="text-center image">
+                <a-image
+                  :preview="false"
+                  class="w-100"
+                  alt="dessert"
+                  height="100px"
+                  :src="item.items[0].imgSrc"
+                />
+              </div>
+            </template>
+            <a-card-meta :title="item.name"> </a-card-meta>
+          </a-card>
+        </div>
       </a-spin>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { listTheme, previewTheme } from "@/api/service/theme/theme";
-import { LcdTheme } from "@/api/service/theme/types";
+import { listTheme } from "@/api/service/theme/theme";
+import { LcdGroup } from "@/api/service/theme/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
 import { ref, watch, onMounted } from "vue";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { useQuery } from "@/hook/useTableConfig";
+import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
-import { canvasConfig, componentList, currentComponent, currentTemplate } from "../data/data";
+import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
 import { getCategoryList } from "../../../theme/data/curd";
 
 const themeCategoryList = ref();
 const t = translate("LCD设备");
-const templateList = ref<LcdTheme[]>();
+const tc = translate("公共模块");
+const templateList = ref<LcdGroup[]>();
 const loading = ref(false);
-const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc",
+
+const query = useQuery({
+  queryType: "0",
   themeName: "",
-  scope: ENUM_DATA_SCOPE.ALL
+  pageSize: 10
 });
 
 const getList = async () => {
@@ -99,48 +100,40 @@ const getList = async () => {
 watch(dispatchModal, () => {
   if (!dispatchModal.value) return;
   query.value.resolutionId = form.value.resolutionId;
-  currentTemplate.value = form.value.templateId!;
+  if (currentGroup.value.groupId) {
+    themeList.value = currentGroup.value.items;
+  }
   getList();
 });
-onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-});
-const selectItem = async (item: LcdTheme) => {
-  canvasConfig.value.themeId = item.themeId;
-  canvasConfig.value.width = item.width!;
-  canvasConfig.value.height = item.height!;
-  canvasConfig.value.scale = item.scale!;
-  canvasConfig.value.background = item.background;
-  currentComponent.value = undefined;
 
-  const ids = componentList.value
-    .map((e) => {
-      const id = e.productIds[0];
-      if (id) {
-        return id;
-      }
-      return null;
-    })
-    .filter((e) => e !== "null" || !e);
-
-  const promiseArr = item.image.map(async (e: any, i) => {
-    const goodsId = ids[i];
-    if (goodsId) {
-      e.productIds = [goodsId];
-      const data = await previewTheme(goodsId, e.templateId);
-      e.imageSrc = `${data.data}`;
+const selectItem = async (item: LcdGroup) => {
+  const target = item.items.find((e) => {
+    if (e.groupsIndex === selectedProductIds.value.length) {
+      return e;
     }
-    return e;
+    return null;
   });
-  const data = await Promise.all(promiseArr);
-  componentList.value = data;
-  currentTemplate.value = item.themeId;
+  if (!target) {
+    Message.warning(tc.value["不能匹配"]);
+    return;
+  }
+  themeList.value = item.items;
+  currentGroup.value = item;
+  // eslint-disable-next-line no-plusplus
+  previewToggle.value++;
 };
 
 const onPageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
 };
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+  getList();
+};
+onMounted(async () => {
+  themeCategoryList.value = await getCategoryList();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -167,6 +160,6 @@ const onPageChange = (num: number) => {
 }
 
 .active {
-  border: 1px solid var(--primary);
+  outline: 1px solid var(--primary);
 }
 </style>

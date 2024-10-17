@@ -9,7 +9,7 @@
         <a-time-picker v-model="time" type="time-range" @clear="setDate" @change="setDate" />
       </div>
 
-      <a-button @click="del"> 删除 </a-button>
+      <a-button @click="del"> {{ tc["删除"] }} </a-button>
     </div>
   </a-card>
 </template>
@@ -17,12 +17,15 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
+import translate from "@/hook/useTranslate";
 
 interface PublishTime {
   start: string;
   end: string;
   work: string[];
 }
+
+const tc = translate("公共模块");
 
 const time = ref();
 const emit = defineEmits(["update:value", "del", "update:week"]);

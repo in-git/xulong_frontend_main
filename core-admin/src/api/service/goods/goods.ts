@@ -1,11 +1,11 @@
-import { IQueryParams, IResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 import http from "../../config/http";
 import { fileTemplate } from "../utils";
 import { Goods } from "./types";
 
 // 查询商品信息列表
 
-export function listGoods(query?: IQueryParams) {
+export function listGoods(query?: IQuery) {
   return http.request({
     url: "/goods/goods/list",
     method: "get",
@@ -13,7 +13,7 @@ export function listGoods(query?: IQueryParams) {
   });
 }
 // 导出商品信息
-export function exportGoods(query?: IQueryParams) {
+export function exportGoods(query?: IQuery) {
   return http.request({
     url: "/goods/goods/export",
     method: "get",
@@ -109,7 +109,7 @@ export function removeUrl(id: string) {
 }
 
 /* 将所有商品设为私有或者共享 */
-export function goodsRecordList(query: IQueryParams) {
+export function goodsRecordList(query: IQuery) {
   return http.request({
     url: `/goods/record/list`,
     method: "get",

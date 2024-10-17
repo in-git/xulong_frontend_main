@@ -1,11 +1,11 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";
 
-export function fetchMediaList(query: IQueryParams) {
+export function fetchMediaList(query: IQuery) {
   const q = useCloned(query).cloned.value;
   if (q.mType) {
     q.mType = q.mType.join(",");
@@ -141,5 +141,29 @@ export const automaticGrouping = () => {
   return http.request({
     url: `media/device/groups`,
     method: "get"
+  });
+};
+
+type DeviceConfig = {
+  display: "0" | "1";
+  mediaIds: string[];
+};
+export const deviceConfig = (config: DeviceConfig) => {
+  return http.request({
+    url: `media/device/config`,
+    method: "post",
+    data: config
+  });
+};
+type ChangeTheme = {
+  mediaIds?: string[];
+  labels: string[];
+  themeId: string;
+};
+export const changeTheme = (data: ChangeTheme) => {
+  return http.request({
+    url: `media/device/change/theme/${data.themeId}`,
+    method: "post",
+    data
   });
 };

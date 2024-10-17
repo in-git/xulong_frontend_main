@@ -59,7 +59,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { preview } from "@/api/service/priceTag/priceTag";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { TableColumnData } from "@arco-design/web-vue";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
@@ -74,7 +74,7 @@ const loading = ref(true);
 
 const t = translate("价签管理");
 
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageNum: 1,
   pageSize: 20,
   total: 0,

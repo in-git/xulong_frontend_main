@@ -40,4 +40,6 @@ export interface Media {
   nlast: string;
   label: any;
   goodsList: any[];
+  display: "0" | "1";
+  conn: "0" | "1";
 }

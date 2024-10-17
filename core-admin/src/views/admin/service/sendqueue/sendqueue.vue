@@ -72,7 +72,7 @@
 import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 import { computed, onMounted, ref } from "vue";
@@ -93,7 +93,7 @@ const batchName = ref("");
 
 const modelVisible = ref(false);
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   total: 0,
   pageSize: 20

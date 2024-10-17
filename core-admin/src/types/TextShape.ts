@@ -91,7 +91,7 @@ export class TextShape extends BaseShape {
   constructor() {
     super(IType.TEXT);
     this.text = "TEXT";
-    this.bgcolor = IColor.TRASNPARENT;
+    this.bgcolor = IColor.TRANSPARENT;
     this.fontSize = 12;
     this.textColor = IColor.BLACK;
     this.edit = false;

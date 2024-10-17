@@ -1,11 +1,11 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme } from "./types";
 
-export function listTheme(query?: IQueryParams): Promise<ITableResponse<LcdTheme>> {
+export function listTheme(query?: Partial<IQuery>) {
   return http.request({
     url: "/theme/template/list",
     method: "get",
@@ -51,7 +51,7 @@ export const deleteTheme = (ids: string[]) => {
     method: "delete"
   });
 };
-export const previewTheme = (goodsId: string, componentId: string) => {
+export const previewTheme = (goodsId: string, componentId: string): Promise<IResponse<string>> => {
   return http.request({
     url: `/theme/component/preview`,
     method: "get",
@@ -59,5 +59,35 @@ export const previewTheme = (goodsId: string, componentId: string) => {
       componentId,
       goodsId
     }
+  });
+};
+export const themeFunc = (id: string) => {
+  return http.request({
+    url: `/theme/template/func/${id}`,
+    method: "get"
+  });
+};
+export const priority = (id: string) => {
+  return http.request({
+    url: `/theme/template/priority/${id}`,
+    method: "get"
+  });
+};
+
+interface CopyData {
+  rename: string;
+  copyList: number[];
+}
+export const copyTheme = (data: CopyData) => {
+  return http.request({
+    url: `/theme/template/copy`,
+    method: "post",
+    data
+  });
+};
+export const delThemeGroup = (id: string) => {
+  return http.request({
+    url: `/theme/template/groups/${id}`,
+    method: "delete"
   });
 };

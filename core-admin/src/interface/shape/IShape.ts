@@ -71,8 +71,6 @@ export interface IShapeProps {
   lock: boolean;
   /* 是否具有外边框 */
   hasBorder: boolean;
-  /* 每个形状对应的图标，显示在图层中 */
-  icon: string;
 }
 
 export interface IShapeEvent {

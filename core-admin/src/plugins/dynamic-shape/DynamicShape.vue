@@ -40,7 +40,7 @@ onMounted(async () => {
     grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
     li {
       text-align: center;
-      line-height: $item-height;
+      line-height: 24px;
       white-space: nowrap;
     }
   }

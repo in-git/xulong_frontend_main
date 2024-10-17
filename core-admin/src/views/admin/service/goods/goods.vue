@@ -34,7 +34,7 @@
           ></a-input-search>
 
           <div class="flex text-nowrap align-center gc-12">
-            分类
+            {{ tc["分类"] }}
             <a-select
               v-model="query.category"
               style="width: 120px"

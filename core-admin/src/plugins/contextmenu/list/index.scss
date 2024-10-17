@@ -3,12 +3,12 @@
   min-width: 120px;
   user-select: none;
   .list-item {
-    line-height: $item-height;
+    line-height: 16px;
     color: white;
     border: 1px solid #ddd;
     background-color: #333;
     &:hover {
-      background-color: $primary;
+      background-color: var(--primary);
     }
   }
   .title {
@@ -18,15 +18,15 @@
     text-overflow: ellipsis;
   }
   .active {
-    border: 1px solid $primary;
-    background-color: $primary !important;
+    border: 1px solid var(--primary);
+    background-color: var(--primary) !important;
     span {
       color: white;
     }
   }
   /* 拖拽进来的样式 */
   .dragstate {
-    background-color: $primary;
+    background-color: var(--primary);
     span {
       color: white;
     }

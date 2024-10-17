@@ -36,7 +36,7 @@ const options = [
   },
   {
     label: "局域网-96",
-    value: "http://192.168.0.166:96/epts-api"
+    value: "http://192.168.0.96:9020/epts-api"
   },
   {
     label: "sunlux.site",

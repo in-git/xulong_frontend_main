@@ -1,7 +1,10 @@
 <template>
   <div class="mt-12">
-    <a-card title="图层列表" :body-style="{ padding: 0 }">
+    <a-card :title="t['列表']" :body-style="{ padding: 0 }">
       <ul ref="ulRef">
+        <li class="flex justify-between">
+          <div>{{ t["模板名称"] }}</div>
+        </li>
         <li
           v-for="item in componentList"
           :key="item.id"
@@ -26,10 +29,12 @@
 import { IconClose } from "@arco-design/web-vue/es/icon";
 import { useSortable } from "@vueuse/integrations/useSortable";
 import { nextTick, onMounted, ref } from "vue";
+import translate from "@/hook/useTranslate";
 import { deleteComponent, moveDown, moveUp } from "../../data/actions";
 import { componentList, currentComponent } from "../../data/data";
 import { DragBox } from "../../data/types";
 
+const t = translate("模板模块");
 const selectItem = (item: DragBox) => {
   currentComponent.value = item;
 };

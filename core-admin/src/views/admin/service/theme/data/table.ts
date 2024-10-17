@@ -1,22 +1,20 @@
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { LcdGroup } from "@/api/service/theme/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { useQuery, useTable } from "@/hook/useTableConfig";
 import { ref } from "vue";
 
-export const table = ref<TableConfig<any>>({
-  rowKey: "themeId",
-  data: [],
-  loading: false
-});
+export const table = useTable<LcdGroup>();
 
+type Query = {
+  themeName: string;
+  queryType: "0" | "1";
+};
 // 查询参数
-export const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc",
+export const query = useQuery<Query>({
   themeName: "",
   orderByColumn: "create_time",
-  scope: "3"
+  queryType: "0",
+  scope: ENUM_DATA_SCOPE.COMMON
 });
-
 // 已选中的元素数组
 export const keys = ref<string[]>([]);

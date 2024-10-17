@@ -99,11 +99,6 @@
               <a-input-number v-model="formModal.height" :max="2000" :min="50" />
             </a-form-item>
           </a-col>
-          <a-col :span="12">
-            <a-form-item field="code" :label="t['Code']">
-              <a-input v-model="formModal.code" :max-length="2" :max="2000" :min="50" />
-            </a-form-item>
-          </a-col>
 
           <a-col :span="12">
             <a-form-item
@@ -114,19 +109,7 @@
               <a-input-number v-model="formModal.dpi" :min="50" />
             </a-form-item>
           </a-col>
-          <a-col :span="12">
-            <a-form-item
-              field="color"
-              :rules="{ required: true, message: tc['校验失败'] }"
-              :label="t['颜色']"
-            >
-              <a-radio-group v-model="formModal.color" :min="50">
-                <a-radio v-for="(item, key) in deviceColorList" :key="key" :value="item.value">
-                  {{ item.label }}
-                </a-radio>
-              </a-radio-group>
-            </a-form-item>
-          </a-col>
+
           <a-col :span="12">
             <a-form-item
               field="color"
@@ -191,7 +174,7 @@ import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
@@ -209,7 +192,7 @@ const tc = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
 const watchColumn = useTranslateTable("尺寸管理", columns);
 const loading = ref(true);
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageSize: 10,
   pageNum: 1,
   total: 0,

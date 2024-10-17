@@ -1,8 +1,8 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
 // 查询角色列表
-export function listRole(query?: IQueryParams): Promise<any> {
+export function listRole(query?: IQuery): Promise<any> {
   return http.request({
     url: "/system/role/list",
     method: "get",

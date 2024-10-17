@@ -42,7 +42,7 @@
         </a-form>
       </div>
     </div>
-    <div class="beian">
+    <div v-if="mode !== 'en'" class="beian">
       <a href="http://beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备17118117号-3</a>
     </div>
   </div>
@@ -52,10 +52,10 @@
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+// eslint-disable-next-line import/no-cycle
 import { setProfile } from "@/api/service/user/utils";
 import { login } from "@/api/service/user";
-// eslint-disable-next-line import/no-cycle
-import { gotoHome } from "./routers";
+import router from "@/router";
 
 interface FormState {
   username: string;
@@ -92,29 +92,14 @@ if (mode === "zh") {
   lang.value = en;
 }
 
-const route = useRoute();
 const loading = ref(false);
 
 onMounted(async () => {
   if (getToken()) {
-    gotoHome();
+    router.push("/home");
   }
 });
-watch(
-  route,
-  async () => {
-    const { hash } = window.location; // 获取 URL 中的 hash 值
-    const token = hash.split("=")[1]; // 假设 hash 的格式是 id=1，这里做了简单的拆分来获取 id 的值
-    if (!token || token.length === 0) return;
-    setToken(token);
-    await setProfile();
-    gotoHome();
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
+
 const formState = ref<FormState>({
   username: "",
   password: "",
@@ -143,7 +128,7 @@ const onFinish = async () => {
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
-      gotoHome();
+      router.push("/home");
     }
     loading.value = false;
   } catch (error) {
@@ -184,6 +169,18 @@ const onFinish = async () => {
   }
   .form {
     width: 400px;
+  }
+  .beian {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background: black;
+
+    text-align: center;
+    width: 100%;
+    a {
+      color: white;
+    }
   }
 }
 .beian {

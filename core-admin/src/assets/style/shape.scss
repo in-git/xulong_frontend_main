@@ -1,15 +1,8 @@
 /* 文本 */
 
 [data-shape="text"] {
-  &:focus,
-  &:active {
-    outline: none;
-  }
-  &::after {
-    display: none;
-  }
   outline: none !important;
-  caret-color: $primary;
+  caret-color: var(--primary);
   border: none !important;
   overflow: visible;
   textarea {
@@ -31,6 +24,13 @@
       border: none;
       outline: none;
     }
+  }
+  &:focus,
+  &:active {
+    outline: none;
+  }
+  &::after {
+    display: none;
   }
 }
 [data-shape="canvas"] {
@@ -65,9 +65,9 @@
     display: none;
   }
 }
-[data-shape="rect"]{
-    border: none;
-    outline: none;
+[data-shape="rect"] {
+  border: none;
+  outline: none;
 }
 [data-shape="qrcode"] {
   background-size: cover;
@@ -88,7 +88,7 @@
     display: none;
   }
   &:hover {
-    outline: 1px solid $primary !important;
+    outline: 1px solid var(--primary) !important;
   }
   /* 包含边距总共一起的宽度 */
   [data-shape] {

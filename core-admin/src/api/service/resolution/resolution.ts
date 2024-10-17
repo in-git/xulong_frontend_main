@@ -1,15 +1,22 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { fileTemplate } from "../utils";
 import { IResolution } from "./types";
 
-export function listResolution(query?: IQueryParams): Promise<ITableResponse<IResolution>> {
+export function queryResolution(): Promise<ITableResponse<IResolution>> {
+  return http.request({
+    url: "/resolution/resolution/query",
+    method: "get"
+  });
+}
+export function listResolution(query?: IQuery): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: "/resolution/resolution/list",
     method: "get",
     params: query
   });
 }
+
 // 删除resolution
 export function delResolution(resolutionId: Array<string>) {
   return http.request({

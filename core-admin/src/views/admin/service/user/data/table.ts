@@ -1,5 +1,5 @@
 import { IUser } from "@/api/service/user/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const tableData = ref<TableConfig<IUser>>({
@@ -9,7 +9,7 @@ export const tableData = ref<TableConfig<IUser>>({
 });
 
 // 查询参数
-export const userQuery = ref<IQueryParams>({
+export const userQuery = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

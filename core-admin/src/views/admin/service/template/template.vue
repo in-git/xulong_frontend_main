@@ -228,7 +228,7 @@ import {
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
 import { deviceColorList, isList } from "@/data/system/selection";
@@ -250,7 +250,7 @@ const t = translate("模板模块");
 const tc = translate("公共模块");
 const ts = translate("商品信息");
 const loading = ref(true);
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageSize: 20,
   pageNum: 1,
   templateName: "",
@@ -260,7 +260,7 @@ const queryObject: IQueryParams = {
   isAsc: "desc",
   scope: "3"
 };
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   ...queryObject
 });
 

@@ -1,14 +1,14 @@
 <template>
   <div>
-    <a-form-item field="major" :label="'模式'">
+    <a-form-item field="major" :label="t['模式']">
       <a-radio-group v-model="form.major">
         <a-radio v-for="(item, key) in majorList" :key="key" :value="item.value">
-          {{ item.label }}
+          {{ t[item.label] }}
         </a-radio>
       </a-radio-group>
     </a-form-item>
 
-    <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" label="关联模板">
+    <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" :label="t['关联模板']">
       <a-card class="w-100">
         <div class="flex gr-8 flex-col">
           <div
@@ -17,12 +17,12 @@
             class="flex gc-8 justify-between w-100"
           >
             <div style="width: 120px">
-              {{ item.title }}
+              {{ tg[item.title] }}
             </div>
 
             <a-select
               v-model="form.templateList![key].template"
-              :placeholder="'选择模板'"
+              :placeholder="t['选择模板']"
               style="width: 160px"
               :options="refTemplateOptions"
               allow-clear
@@ -38,9 +38,12 @@
 import { ref, onMounted } from "vue";
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
+import translate from "@/hook/useTranslate";
 import { getFiledList, majorList } from "../../template/form";
 import { form } from "../data/form";
 
+const t = translate("模板模块");
+const tg = translate("商品信息");
 const refTemplateOptions = ref();
 
 const getThemeList = async () => {

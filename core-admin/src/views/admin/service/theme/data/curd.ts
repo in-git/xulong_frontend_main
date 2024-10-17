@@ -17,7 +17,7 @@ export const edit = async (id?: string) => {
   const targetId = id || keys.value[0];
   const data = await getTheme(`${targetId}`);
   themForm.value = data.data;
-  componentList.value = data.data.image;
+  componentList.value = data.data.image!;
   showForm.value = true;
 };
 export const create = async () => {

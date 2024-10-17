@@ -3,27 +3,38 @@
     <div class="pb-12">
       <div class="flex justify-between align-center">
         <h3>{{ t["预览"] }}</h3>
-        <div class="flex g-4">
-          <a-button @click="edit"> 编辑模板 </a-button>
-          <a-button type="primary" :disabled="!currentTemplate" @click="bound">
+        <div class="flex g-4 items-center gap-4">
+          <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>
+          <a-button type="primary" :disabled="!currentGroup.groupId" @click="bound">
             {{ t["下发"] }}
           </a-button>
         </div>
       </div>
     </div>
-    <div class="preview-container flex-1">
+    <div class="preview-container flex-1 flex gap-2">
+      <div class="top-0 z-10 flex flex-col gap-4">
+        <div
+          v-for="(item, key) in themeList"
+          :key="key"
+          :class="{ active: groupIndex === item.groupsIndex }"
+          class="cursor-pointer p-4"
+        >
+          <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
+          <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
+        </div>
+      </div>
       <CanvasContainer
-        v-if="componentList.length >= 0 && canvasConfig.themeId"
-        v-model="currentComponent"
+        v-if="canvasConfig.themeId"
         v-model:scale="canvasConfig.scale"
         :data="componentList"
         :width="canvasConfig.width!"
         :height="canvasConfig.height!"
         :background="canvasConfig.background"
         @update:model-value="selectItem"
-      ></CanvasContainer>
-      <a-card v-else>
-        <a-empty> </a-empty>
+      >
+      </CanvasContainer>
+      <a-card v-else class="w-full">
+        <a-empty :description="tc['请选择商品']"> </a-empty>
       </a-card>
     </div>
   </div>
@@ -35,26 +46,47 @@ import { previewTheme } from "@/api/service/theme/theme";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
-import router from "@/router";
+import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
-import { DragBox } from "../../../theme/board/data/types";
 import { dispatchModal, form } from "../../data/form";
 import {
   canvasConfig,
   componentList,
   currentComponent,
-  currentTemplate,
+  currentGroup,
+  groupIndex,
   previewToggle,
-  selectedProductIds
+  selectedProductIds,
+  themeList
 } from "../data/data";
 import { list } from "../../data/curd";
+import { DragBox } from "../../../theme/board/data/types";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
+const tc = translate("公共模块");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
   componentList.value = [];
+};
+const matchTheme = (): LcdTheme | undefined => {
+  const index = groupIndex.value;
+
+  const target = currentGroup.value.items.find((e) => {
+    if (e.groupsIndex === index) {
+      return e;
+    }
+    return null;
+  });
+  if (target && target.image) {
+    canvasConfig.value = target;
+    componentList.value = target.image;
+  }
+  if (target) {
+    return target;
+  }
+  return undefined;
 };
 /*
  * bound 函数，用于将媒体与当前选中的模板进行绑定
@@ -63,14 +95,14 @@ const bound = async () => {
   // 构建请求数据
   const data = {
     // 当前选中的模板 ID
-    themeId: currentTemplate.value,
+    themeId: currentGroup.value.groupId,
     // 表单中的媒体 ID
     mediaId: form.value.mediaId,
     // 组件列表
-    goodsList: componentList.value.map((e, i) => {
+    goodsList: selectedProductIds.value.map((e, i) => {
       return {
         label: String.fromCharCode(97 + i),
-        value: e.productIds[0] || null
+        value: e
       };
     })
   };
@@ -82,27 +114,20 @@ const bound = async () => {
   clearData();
 };
 
-const selectItem = (item: DragBox) => {
-  selectedProductIds.value = item.productIds;
-  currentComponent.value = item;
-};
-
+const selectItem = async (item: DragBox) => {};
 const preview = async () => {
-  if (!currentComponent.value) return;
-  const { data } = await previewTheme(
-    selectedProductIds.value[0],
-    currentComponent.value.templateId
-  );
-  currentComponent.value.imageSrc = data;
-};
-const edit = () => {
-  router.push({
-    name: "theme",
-    query: {
-      id: `${currentTemplate.value}`
-    }
+  const target = matchTheme();
+
+  if (!target) return;
+  const promiseArr = target.image?.map(async (v, i) => {
+    const data = await previewTheme(selectedProductIds.value[i], v.templateId);
+    v.imageSrc = data.data;
+    return v;
   });
-  dispatchModal.value = false;
+  if (promiseArr) {
+    const data = await Promise.all(promiseArr);
+    componentList.value = data;
+  }
 };
 watch(previewToggle, () => {
   preview();
@@ -118,9 +143,13 @@ onUnmounted(() => {
   border: 1px solid #ddd;
   padding: 12px;
 }
+
 .preview-container {
   height: calc(100% - 52px);
   margin-top: 12px;
   border-bottom: 1px solid #ddd;
+}
+.active {
+  outline: 2px solid #f030e6;
 }
 </style>

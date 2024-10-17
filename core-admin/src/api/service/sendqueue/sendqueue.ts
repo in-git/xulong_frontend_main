@@ -1,9 +1,9 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { QueueGroup, QueueItem } from "./types";
 
 // 查询下发队列列表
-export function listSendqueue(query?: IQueryParams): Promise<ITableResponse<QueueItem>> {
+export function listSendqueue(query?: IQuery): Promise<ITableResponse<QueueItem>> {
   return http.request({
     url: "/sendqueue/sendqueue/list",
     method: "get",
@@ -52,7 +52,7 @@ export function batchReissue(batch: string) {
     }
   });
 }
-export function groupsList(query?: IQueryParams): Promise<ITableResponse<QueueGroup>> {
+export function groupsList(query?: IQuery): Promise<ITableResponse<QueueGroup>> {
   return http.request({
     url: `/sendqueue/sendqueue/groupsList`,
     method: "get",

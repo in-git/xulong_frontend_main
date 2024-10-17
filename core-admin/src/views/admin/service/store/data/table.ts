@@ -1,4 +1,5 @@
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { useQuery } from "@/hook/useTableConfig"
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const table = ref<TableConfig<any>>({
@@ -7,11 +8,9 @@ export const table = ref<TableConfig<any>>({
   loading: false
 });
 
+
 // 查询参数
-export const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
+export const query = useQuery({
   isAsc: "desc",
   orderByColumn: "create_time",
   storeName: "",
@@ -20,3 +19,8 @@ export const query = ref<IQueryParams>({
 
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
+
+
+export const resetQuery = ()=>{
+
+}

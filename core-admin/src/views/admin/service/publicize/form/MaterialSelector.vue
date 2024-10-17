@@ -4,10 +4,10 @@
       <a-col :span="6">
         <a-form-item class="relative">
           <template #label>
-            <div class="text-nowrap mr-8">资源</div>
+            <div class="text-nowrap mr-8">{{ tc["资源"] }}</div>
           </template>
           <input v-model="data.url" />
-          <a-button v-if="!data.url" @click="upload">上传</a-button>
+          <a-button v-if="!data.url" @click="upload">{{ tc["上传"] }}</a-button>
           <template v-else>
             <div class="resource relative">
               <img :src="`${data.url}?r=${Math.random()}`" height="60px" />
@@ -22,7 +22,7 @@
       <a-col :span="7">
         <a-form-item>
           <template #label>
-            <div class="text-nowrap mr-8">名称</div>
+            <div class="text-nowrap mr-8">{{ tc["名称"] }}</div>
           </template>
           <a-input v-model="data.name" allow-clear />
         </a-form-item>
@@ -30,7 +30,7 @@
       <a-col :span="7">
         <a-form-item>
           <template #label>
-            <div class="text-nowrap">时间</div>
+            <div class="text-nowrap">{{ tc["时间"] }}</div>
           </template>
           <a-input-number v-model="data.second" allow-clear />
         </a-form-item>
@@ -45,8 +45,10 @@
 </template>
 
 <script setup lang="ts">
+import translate from "@/hook/useTranslate";
 import { ref, watch } from "vue";
 
+const tc = translate("公共模块");
 const emit = defineEmits(["upload", "del"]);
 
 type Data = {

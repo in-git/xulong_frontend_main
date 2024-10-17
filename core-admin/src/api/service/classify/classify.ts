@@ -1,17 +1,15 @@
 import http from "@/api/config/http";
-import { IQueryParams, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { GoodsCategory } from "./types";
 
-export function listCategory(query?: IQueryParams): Promise<ITableResponse<GoodsCategory>> {
+export function listCategory(query?: IQuery): Promise<ITableResponse<GoodsCategory>> {
   return http.request({
     url: "/goods/category/list",
     method: "get",
     params: query
   });
 }
-export function queryCategory(
-  query?: Partial<IQueryParams>
-): Promise<ITableResponse<GoodsCategory>> {
+export function queryCategory(query?: Partial<IQuery>): Promise<ITableResponse<GoodsCategory>> {
   return http.request({
     url: "/goods/category/query",
     method: "get",

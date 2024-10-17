@@ -99,7 +99,7 @@ onMounted(async () => {
     line-height: 24px;
   }
   .dispatch {
-    background-color: $primary;
+    background-color: var(--primary);
     border-radius: 4px;
     text-align: center;
     color: white;

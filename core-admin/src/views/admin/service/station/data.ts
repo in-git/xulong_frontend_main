@@ -1,19 +1,21 @@
 import { listStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { ref } from "vue";
 
 export const stationLoading = ref(true);
 export const showStation = ref(false);
 
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageNum: 1,
   total: 0,
   pageSize: 10,
-  scope: "3"
+  scope: "3",
+  isAsc: "desc",
+  orderByColumn: "station_id"
 };
 
-export const stationQuery = ref<IQueryParams>({
+export const stationQuery = ref<IQuery>({
   ...queryObject
 });
 
@@ -28,14 +30,7 @@ export const newStationColumns = [
 export const getStationList = async () => {
   stationLoading.value = true;
   try {
-    const { rows, total } = await listStation({
-      pageNum: stationQuery.value.pageNum,
-      pageSize: stationQuery.value.pageSize,
-      orderByColumn: "station_id",
-      isAsc: "desc",
-      scope: stationQuery.value.scope,
-      total: 0
-    });
+    const { rows, total } = await listStation(stationQuery.value);
     stationData.value = rows;
     stationQuery.value.total = total;
     stationLoading.value = false;

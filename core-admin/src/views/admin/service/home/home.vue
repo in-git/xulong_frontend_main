@@ -33,6 +33,7 @@
 
 <script setup lang="ts">
 import { getHomePageState } from "@/api/service/home";
+// eslint-disable-next-line import/no-cycle
 import translate from "@/hook/useTranslate";
 import { LineChart, PieChart } from "echarts/charts";
 import {

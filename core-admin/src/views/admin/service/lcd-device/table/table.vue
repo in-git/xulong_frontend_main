@@ -17,19 +17,20 @@
         total: query.total,
         pageSize: query.pageSize
       }"
+      :scroll="{ x: '120%' }"
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
       <template #operation="{ record }">
         <div class="flex gc-4 justify-center">
           <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
-            {{ t["下发"] }}
+            {{ t["编辑"] }}
             <template #content>
               <a-doption @click="edit(record.mediaId)">
                 <template #icon>
                   <IconSend />
                 </template>
-                {{ t["编辑"] }}
+                {{ tc["设置"] }}
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
@@ -54,11 +55,33 @@
           </a-tag>
         </div>
       </template>
+      <template #display="{ record }">
+        <div>
+          <a-switch
+            v-model="record.display"
+            checked-value="1"
+            unchecked-value="0"
+            @change="changeDisplay(record)"
+          >
+            <template #checked> {{ t["显示"] }} </template>
+            <template #unchecked> {{ t["隐藏"] }} </template>
+          </a-switch>
+        </div>
+        <a-switch
+          v-model="record.conn"
+          checked-value="0"
+          unchecked-value="1"
+          @change="changeConnect(record)"
+        >
+          <template #checked> {{ t["长链接"] }} </template>
+          <template #unchecked> {{ t["短链接"] }} </template>
+        </a-switch>
+      </template>
       <template #label="{ record }">
         <a-select v-model="record.label" multiple :options="labelOptions">
           <template #footer>
             <div class="text-right py-4 px-4">
-              <a-button type="primary" @click="changeGroup(record)">确定</a-button>
+              <a-button type="primary" @click="changeGroup(record)">{{ t["确定"] }}</a-button>
             </div>
           </template>
         </a-select>
@@ -73,7 +96,7 @@ import { isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { formatColumns, resp } from "@/utils/form";
 import { onMounted } from "vue";
-import { labelGroup } from "@/api/service/lcd-device/lcd-device";
+import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";
 import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
@@ -81,6 +104,7 @@ import { keys, query, table, labelOptions } from "../data/table";
 import Group from "./Group.vue";
 
 const t = translate("LCD设备");
+const tc = translate("公共模块");
 
 onMounted(async () => {
   await list();
@@ -96,7 +120,23 @@ const pageSizeChange = (pageSize: number) => {
   query.value.pageNum = pageSize;
   list();
 };
+const changeDisplay = async (record: Media) => {
+  await resp(deviceConfig, {
+    display: record.display,
+    conn: record.conn,
+    mediaIds: [record.mediaId]
+  });
+  list();
+};
 
+const changeConnect = async (record: Media) => {
+  await resp(deviceConfig, {
+    display: record.display,
+    conn: record.conn,
+    mediaIds: [record.mediaId]
+  });
+  list();
+};
 const changeGroup = async (record: Media) => {
   let label: string = record.label.join(",");
   if (label.startsWith(",")) {

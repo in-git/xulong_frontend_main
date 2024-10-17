@@ -34,7 +34,7 @@ defineProps({
   height: 100px;
   min-width: 100px;
   border: 1px solid #eee;
-  border-radius: $radius-small;
+  border-radius: 6px;
   .text-grid {
     height: 100%;
     display: grid;
@@ -57,13 +57,13 @@ defineProps({
     background-color: #ddd;
   }
   .active {
-    background-color: $primary;
+    background-color: var(--primary);
     width: 12px;
     height: 12px;
-    border: 1px solid $primary;
+    border: 1px solid var(--primary);
     border-radius: 50%;
     .pointer {
-      background-color: $primary;
+      background-color: var(--primary);
     }
   }
 }

@@ -25,10 +25,13 @@ export enum ENUM_MAJOR {
 /**
  * @description:数据范围
  */
-
+// 查询范围 (0:本门店 1:直属子门店 2:本门店及直属下级门店 3:本门店及所有下级门店 4:仅本门店 5:仅共享)
 export enum ENUM_DATA_SCOPE {
   THIS_SHOP = "0",
   SUB_SHOP = "1",
   THIS_AND_SUB_SHOP = "2",
-  ALL = "3"
+  ALL = "3",
+  /* 公共素材 */
+  SELF = "4",
+  COMMON = "5"
 }

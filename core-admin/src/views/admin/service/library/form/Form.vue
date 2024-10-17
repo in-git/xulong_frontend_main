@@ -7,6 +7,9 @@
       <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
+      <a-form-item :label="t['素材分类']" field="word">
+        <a-select v-model="libraryForm.word" :options="libraryCategoryOptions"></a-select>
+      </a-form-item>
       <a-form-item :label="t['素材上传']" field="uri">
         <a-upload
           v-model:file-list="fileList"
@@ -48,7 +51,7 @@ import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { sizeOptions, typeOptions } from "../data/options";
+import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;

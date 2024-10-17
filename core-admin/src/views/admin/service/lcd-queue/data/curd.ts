@@ -18,8 +18,7 @@ export const create = async () => {
   resetForm();
   showForm.value = true;
 };
-export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+export const search = async (id?: string) => {
+  query.value.pageNum = 1;
   await list();
-  keys.value = [];
 };

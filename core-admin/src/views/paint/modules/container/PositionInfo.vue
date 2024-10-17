@@ -1,5 +1,5 @@
 <template>
-  <div class="shpae-position" :style="style">
+  <div class="shape-position" :style="style">
     <div class="shape-info px-16">
       {{ Math.ceil(currentShape.w) }}x{{ Math.ceil(currentShape.h) }}
     </div>
@@ -19,7 +19,7 @@ const style = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-.shpae-position {
+.shape-position {
   position: absolute;
   left: 0;
   width: 100%;
@@ -33,7 +33,7 @@ const style = computed(() => {
     width: fit-content;
     transform: translateX(-50%) translateY(5px);
     zoom: 0.5;
-    background-color: $primary;
+    background-color: var(--primary);
     border-radius: 2px;
   }
 }

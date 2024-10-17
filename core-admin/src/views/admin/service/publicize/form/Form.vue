@@ -3,7 +3,7 @@
     <a-form :model="form" @submit-success="submit">
       <a-card class="mb-8">
         <div class="flex justify-between">
-          <div>基础信息</div>
+          <div>{{ tc["基础信息"] }}</div>
           <div>
             <a-button @click="showForm = false">
               <IconClose />
@@ -14,32 +14,32 @@
 
       <a-card class="mb-8">
         <a-steps changeable :current="step" @change="setCurrent">
-          <a-step>基础信息</a-step>
-          <a-step>设备选择</a-step>
-          <a-step>时间选择</a-step>
+          <a-step>{{ tc["基础信息"] }}</a-step>
+          <a-step>{{ tc["选择设备"] }}</a-step>
+          <a-step>{{ tc["选择时间"] }}</a-step>
         </a-steps>
       </a-card>
 
       <a-card v-if="step === 1">
-        <a-form-item label="广告名称" field="name" required>
+        <a-form-item :label="tc['广告名称']" field="name" required>
           <a-input v-model="form.name" style="width: 200px"></a-input>
         </a-form-item>
-        <a-form-item label="广告区域">
+        <a-form-item :label="tc['广告区域']">
           <a-card>
             <div class="flex">
-              <div class="text-nowrap">竖屏</div>
+              <div class="text-nowrap">{{ tc["竖屏"] }}</div>
               <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
               </a-radio-group>
             </div>
             <div class="flex">
-              <div class="text-nowrap">横屏</div>
+              <div class="text-nowrap">{{ tc["横屏"] }}</div>
               <a-radio-group v-model="form.publicizeSize" disabled :options="landscapeOptions">
               </a-radio-group>
             </div>
           </a-card>
         </a-form-item>
-        <a-form-item label="广告素材">
-          <a-card title="动态新增" class="w-100" :body-style="bodyStyle">
+        <a-form-item :label="tc['广告素材']">
+          <a-card :title="tc['动态新增']" class="w-100" :body-style="bodyStyle">
             <MaterialSelector
               v-for="(item, key) in form.materials"
               :key="item.id"
@@ -48,20 +48,20 @@
               @del="delMaterial(item.id)"
             />
             <template #extra>
-              <a-button @click="addMaterial">新增</a-button>
+              <a-button @click="addMaterial">{{ tc["新增"] }}</a-button>
             </template>
             <a-empty v-if="form.materials.length === 0" />
           </a-card>
         </a-form-item>
       </a-card>
 
-      <a-card v-else-if="step === 2" title="素材">
+      <a-card v-else-if="step === 2" :title="tc['素材']">
         <div>
           <a-radio-group
             v-model="form.type"
             type="button"
             class="mb-4"
-            :options="objectsOptions"
+            :options="translateOptions(objectsOptions, '公共模块')"
           ></a-radio-group>
           <div>
             <a-card :body-style="bodyStyle">
@@ -72,14 +72,14 @@
                 <Group />
               </template>
               <template v-else>
-                <div class="text-center pt-32 text-999">已选择全部设备</div>
+                <div class="text-center pt-32 text-999">{{ tc["已选择全部设备"] }}</div>
               </template>
             </a-card>
           </div>
         </div>
       </a-card>
 
-      <a-card v-else-if="step === 3" title="时间" :body-style="bodyStyle">
+      <a-card v-else-if="step === 3" :title="tc['选择时间']" :body-style="bodyStyle">
         <template #title>
           <div>
             <a-radio-group v-model="form.timeType" :options="planOptions"></a-radio-group>
@@ -99,7 +99,9 @@
             @update:week="updateWeek"
           ></TimeSelector>
         </div>
-        <template #extra> <a-button @click="addTime">新增</a-button></template>
+        <template #extra>
+          <a-button @click="addTime">{{ tc["新增"] }}</a-button></template
+        >
         <a-empty v-if="form.publishTime.length === 0" />
       </a-card>
       <NextStep v-model:step="step" :loading="table.loading" />
@@ -111,12 +113,13 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { createPublicize, updatePublicize } from "@/api/service/publicize";
-import { resp } from "@/utils/form";
+import { resp, translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
 import { ref } from "vue";
 import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 import WeekPicker from "@/components/WeekPicker.vue";
+import translate from "@/hook/useTranslate";
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";
@@ -128,10 +131,11 @@ import TimeSelector from "./TimeSelector.vue";
 import NextStep from "./NextStep.vue";
 import { planOptions } from "../../scheduled";
 
+const tc = translate("公共模块");
 const step = ref(1);
 const visible = ref();
 const index = ref();
-const bodyStyle = { height: "400px", "overflow-y": "auto" };
+const bodyStyle: any = { height: "400px", "overflow-y": "auto" };
 const upload = (key: number) => {
   visible.value = true;
   index.value = key;

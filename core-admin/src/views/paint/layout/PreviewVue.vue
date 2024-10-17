@@ -55,7 +55,7 @@ const t = translate("模板模块");
   border: 1px solid #eee;
   background-color: #f8f8f8;
   z-index: 60;
-  border-radius: $radius-small;
+  border-radius: 6px;
   box-shadow: 0 0 25px #8080801a;
 }
 </style>

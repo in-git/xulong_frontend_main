@@ -1,7 +1,7 @@
 <template>
   <div class="group">
     <a-list>
-      <template #header> 分组列表 </template>
+      <template #header> {{ tc["分组列表"] }} </template>
       <a-list-item
         v-for="(item, key) in options"
         :key="key"
@@ -19,8 +19,10 @@
 import { fetchLabelOptions } from "@/api/service/lcd-device/lcd-device";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref } from "vue";
+import translate from "@/hook/useTranslate";
 import { form } from "../data/form";
 
+const tc = translate("公共模块");
 const options = ref<SelectOptionData[]>();
 
 onMounted(async () => {

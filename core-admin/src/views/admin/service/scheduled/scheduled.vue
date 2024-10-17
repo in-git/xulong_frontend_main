@@ -80,7 +80,7 @@ import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
@@ -98,7 +98,7 @@ const tc = translate("公共模块");
 const selectedKeys = ref<string[]>([]);
 const loading = ref(true);
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   name: "",
   pageNum: 1,
   pageSize: 30,

@@ -1,8 +1,8 @@
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { NewStation, Station } from "./types";
 // 查询基站管理列表
-export function listStation(query?: IQueryParams): Promise<ITableResponse<Station>> {
+export function listStation(query?: IQuery): Promise<ITableResponse<Station>> {
   return http.request({
     url: "/station/station/list",
     method: "get",
@@ -59,7 +59,7 @@ export function upgradeStation(data: any) {
   });
 }
 /* 查询基站下的所有列表 */
-export function manageList(query: IQueryParams) {
+export function manageList(query: IQuery) {
   return http.request({
     url: "/v2/station/manage/list",
     method: "get",

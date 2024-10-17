@@ -89,9 +89,9 @@ const weeks = ref([
     cursor: pointer;
   }
   .active {
-    background-color: $primary;
+    background-color: var(--primary);
     color: white;
-    border: 1px solid $primary;
+    border: 1px solid var(--primary);
   }
 }
 </style>

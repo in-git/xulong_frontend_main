@@ -17,6 +17,10 @@
             <template #prefix> H </template>
           </a-input-number>
         </div>
+        <div class="flex justify-between my-8">
+          <div>{{ t["是否占位"] }}</div>
+          <a-switch v-model="stageConfig.placeholders"></a-switch>
+        </div>
       </a-card>
 
       <a-space class="mt-8" size="medium">
