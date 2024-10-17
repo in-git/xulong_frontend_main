@@ -57,7 +57,6 @@ import { fetchStoreOptions } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
 
 const storeList = ref<SelectOptionData[]>([]);
 

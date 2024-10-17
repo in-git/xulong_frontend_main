@@ -51,7 +51,7 @@
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { nanoid } from "nanoid";
-import { onMounted } from "vue";
+
 import router from "@/router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

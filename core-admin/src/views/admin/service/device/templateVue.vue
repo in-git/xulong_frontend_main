@@ -62,7 +62,6 @@ import { getTemplate, listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
-import { onMounted, ref, watch } from "vue";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
 import { deviceMode, goodsList, selectedGoods, showDispatch } from "./form";

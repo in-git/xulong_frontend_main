@@ -177,7 +177,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { formModal, resetForm, rotateOptions, showModal } from "./form";

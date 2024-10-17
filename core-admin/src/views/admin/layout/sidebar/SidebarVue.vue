@@ -54,9 +54,7 @@ import { getToken, setToken } from "@/store/modules/user/utils";
 import { openLink } from "@/utils/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
-import { ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { setProfile } from "@/api/service/user/utils";
 import { currentRouter, routerList } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 

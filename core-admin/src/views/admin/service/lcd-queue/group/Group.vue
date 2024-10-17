@@ -16,7 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
 import { keys } from "../data/table";
 import columns from "../data/column";
 import { groupQueue } from "../data/curd";

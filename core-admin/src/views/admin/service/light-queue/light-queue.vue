@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { getOptions } from "@/data/system/options.actions";
-import { onMounted } from "vue";
+
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { showForm } from "./data/form";
 import FormVue from "./form/Form.vue";

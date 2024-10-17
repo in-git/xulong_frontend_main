@@ -1,6 +1,6 @@
 import { IColor, IDeviceColor, IStage } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
-import { nextTick, ref } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { resolutionList } from "@/views/paint/layout/init";
 import { Message } from "@arco-design/web-vue";

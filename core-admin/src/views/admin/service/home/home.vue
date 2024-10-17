@@ -45,7 +45,6 @@ import {
 import * as echarts from "echarts/core";
 import { LabelLayout, UniversalTransition } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
-import { onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { deviceData, queueData, stationData, tagData } from "./data";
 import { deviceOptions, queueOptions, stationOptions, tagOptions } from "./options";

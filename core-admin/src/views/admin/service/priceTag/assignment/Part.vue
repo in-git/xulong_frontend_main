@@ -44,7 +44,7 @@ import { fetchStoreOptions } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { computed, onMounted, ref } from "vue";
+
 import { selectedKeys, tableData } from "../data/form";
 
 const selectKeys = ref<string[]>([]);

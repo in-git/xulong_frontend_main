@@ -40,7 +40,6 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { watch } from "vue";
 import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";

@@ -1,7 +1,6 @@
 import { setLang } from "@/i18n";
 import { getLanguage } from "@/store/modules/system/system.utils";
 import { TableColumnData } from "@arco-design/web-vue";
-import { computed, ref, Ref, watch } from "vue";
 
 const mode = import.meta.env.VITE_LANG;
 export default function translate(module: string): Ref<any> {

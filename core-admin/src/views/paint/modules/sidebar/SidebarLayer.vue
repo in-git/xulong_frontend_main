@@ -34,7 +34,7 @@ import {
   moveUp,
   toggleById
 } from "@/store/events/shape.actions";
-import { computed } from "vue";
+
 /* 从外部引入  */
 
 /**

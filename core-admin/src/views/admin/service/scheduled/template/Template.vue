@@ -36,7 +36,7 @@ import translate from "@/hook/useTranslate";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { onMounted } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { form, productKeys, resetForm } from "..";
 // eslint-disable-next-line import/no-cycle

@@ -1,4 +1,3 @@
-import { watch } from "vue";
 import { calcDragLimits, calcResizeLimits, restrictToBounds, snapToGrid } from "../utils/bounds";
 import { computeHeight, computeWidth, getBoundSize } from "../utils/dom";
 

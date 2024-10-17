@@ -64,7 +64,7 @@
 import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
 import InDelete from "@/views/admin/components/InDelete.vue";
-import { onMounted } from "vue";
+
 import { reviewStatusList } from "../../review/data/options";
 import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
 import { libraryTable } from "../data/table";

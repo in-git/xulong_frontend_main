@@ -8,7 +8,6 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
-import { computed } from "vue";
 
 const style = computed(() => {
   return {

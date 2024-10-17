@@ -61,7 +61,6 @@ import { preview } from "@/api/service/priceTag/priceTag";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { TableColumnData } from "@arco-design/web-vue";
-import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { form } from "../priceTag/data/form";
 import { goodsList, selectedGoods, showDispatch } from "./form";

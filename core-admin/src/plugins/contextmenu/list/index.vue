@@ -22,7 +22,6 @@
 
 <script setup lang="ts">
 import { filterBoolean } from "@/utils/utils";
-import { computed } from "vue";
 
 import "./index.scss";
 // eslint-disable-next-line vue/no-export-in-script-setup

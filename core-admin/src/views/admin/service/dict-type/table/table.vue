@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { del, edit, list, editDictType } from "../data/curd";
 import { keys, query, table } from "../data/table";

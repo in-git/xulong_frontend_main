@@ -118,7 +118,7 @@ import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";

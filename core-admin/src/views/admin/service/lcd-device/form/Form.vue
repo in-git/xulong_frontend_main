@@ -32,7 +32,7 @@ import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
 import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
 import { resp } from "@/utils/form";
-import { computed, onMounted, ref } from "vue";
+
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
 import { librarySizeOptions } from "../data/table";

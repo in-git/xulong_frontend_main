@@ -25,7 +25,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import { previewTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 import translate from "@/hook/useTranslate";
-import { onMounted, ref } from "vue";
+
 import { previewImageSrc } from "./bus";
 
 const t = translate("模板模块");

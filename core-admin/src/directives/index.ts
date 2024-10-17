@@ -1,4 +1,4 @@
-import { App } from "vue";
+import { type App } from "vue";
 import { auth } from "./auth";
 import { copy } from "./copy";
 import { draggable } from "./draggable";

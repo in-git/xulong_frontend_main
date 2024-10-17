@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import { fetchLabelOptions } from "@/api/service/lcd-device/lcd-device";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 import translate from "@/hook/useTranslate";
 import { form } from "../data/form";
 

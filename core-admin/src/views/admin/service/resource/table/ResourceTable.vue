@@ -75,7 +75,7 @@ import { formatColumns, resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { onMounted, ref } from "vue";
+
 import columns from "../data/columns";
 import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "../data/data";
 import TableHead from "./head/ResourceHead.vue";

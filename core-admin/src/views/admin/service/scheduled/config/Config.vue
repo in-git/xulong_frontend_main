@@ -98,7 +98,7 @@ import translate from "@/hook/useTranslate";
 
 import WeekPicker from "@/components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { form, planOptions, typeOptions } from "../index";
 

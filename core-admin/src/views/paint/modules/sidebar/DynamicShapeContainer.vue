@@ -80,7 +80,6 @@ import {
   IconQrcode,
   IconScan
 } from "@arco-design/web-vue/es/icon";
-import { markRaw, onMounted, reactive, ref } from "vue";
 
 const t = translate("模板模块");
 const query = ref({

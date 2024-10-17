@@ -15,8 +15,6 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from "vue";
-// eslint-disable-next-line vars-on-top
 const props = defineProps({
   title: String,
   icon: String,

@@ -230,7 +230,7 @@ import { ITemplate } from "@/api/service/template/types";
 import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";

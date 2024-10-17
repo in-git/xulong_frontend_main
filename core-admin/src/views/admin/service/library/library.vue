@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { DICT_ENUM } from "@/enum/dict.enum";
-import { onMounted } from "vue";
+
 import { getOptions } from "@/data/system/options.actions";
 import CardVue from "./card/Card.vue";
 import CardHead from "./card/CardHead.vue";

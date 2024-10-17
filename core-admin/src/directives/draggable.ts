@@ -1,4 +1,4 @@
-import { App } from "vue";
+import { type App } from "vue";
 
 /* 使用:
     需要在元素上添加 data-drag就能拖动

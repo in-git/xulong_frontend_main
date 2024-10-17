@@ -28,7 +28,7 @@
 import { saveAndSend } from "@/api/service/priceTag/priceTag";
 import translate from "@/hook/useTranslate";
 import { Message } from "@arco-design/web-vue";
-import { computed, ref } from "vue";
+
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
 import { form, stationList } from "../priceTag/data/form";

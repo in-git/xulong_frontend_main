@@ -32,7 +32,7 @@
 import { getUserProfile, updateUserProfile } from "@/api/service/user";
 import translate from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
-import { onMounted, ref } from "vue";
+
 import { getToken } from "@/store/modules/user/utils";
 import { showUserModal } from "./bus";
 

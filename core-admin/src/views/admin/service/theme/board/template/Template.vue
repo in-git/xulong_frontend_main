@@ -44,7 +44,7 @@ import { ThemeComponents } from "@/api/service/theme-coms/types";
 import { IQuery } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
-import { onMounted, ref } from "vue";
+
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import translate from "@/hook/useTranslate";
 import { IStage } from "@/interface/shape/IStage";

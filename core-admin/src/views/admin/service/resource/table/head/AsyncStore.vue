@@ -24,7 +24,6 @@ import { librarySync } from "@/api/service/library/library";
 import { fetchStoreOptions } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
 import { resp } from "@/utils/form";
-import { onMounted, ref } from "vue";
 
 const tc = translate("公共模块");
 const t = translate("商品信息");

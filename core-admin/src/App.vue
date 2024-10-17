@@ -10,7 +10,6 @@
 import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
-import { computed } from "vue";
 import HomeVue from "./views/admin/layout/HomeVue.vue";
 
 const comLang = computed(() => {

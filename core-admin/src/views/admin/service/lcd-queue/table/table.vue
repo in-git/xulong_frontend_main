@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { formatColumns, getOptionLabel } from "@/utils/form";
-import { onMounted } from "vue";
+
 import router from "@/router";
 import { lightQueueStatus } from "../../light-queue/data/options";
 import columns from "../data/column";

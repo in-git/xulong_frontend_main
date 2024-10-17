@@ -2,7 +2,6 @@ import ArcoVue from "@arco-design/web-vue/es/arco-vue";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
-import { createApp } from "vue";
 import App from "./App.vue";
 import directives from "./directives/index";
 import plugins from "./plugins";

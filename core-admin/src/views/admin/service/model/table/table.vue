@@ -54,7 +54,7 @@
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import { deviceColorList } from "@/data/system/selection";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

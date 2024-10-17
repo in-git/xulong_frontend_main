@@ -55,7 +55,6 @@
 <script setup lang="ts">
 import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { onMounted, ref } from "vue";
 
 import { isList } from "@/data/system/selection";
 import translate from "@/hook/useTranslate";

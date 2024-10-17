@@ -4,7 +4,6 @@
 
 <script setup lang="ts">
 import { scopeOptions } from "@/data/system/selection";
-import { ref, watch } from "vue";
 
 const model = ref();
 

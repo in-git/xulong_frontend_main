@@ -24,7 +24,6 @@
 
 <script setup lang="ts">
 import { filterBoolean } from "@/utils/utils";
-import { computed, onMounted, onUnmounted, ref } from "vue";
 import "./index.scss";
 import inList from "./list/index.vue";
 

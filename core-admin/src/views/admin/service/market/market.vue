@@ -107,7 +107,6 @@ import { ITemplate } from "@/api/service/template/types";
 import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
 
 const t = translate("模板市场");
 const tc = translate("公共模块");

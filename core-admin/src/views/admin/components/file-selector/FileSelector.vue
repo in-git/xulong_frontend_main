@@ -10,7 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted } from "vue";
 import CardVue from "./card/Card.vue";
 import { selectedLibrary } from "./card/data";
 import { resetQuery } from "./data/table";

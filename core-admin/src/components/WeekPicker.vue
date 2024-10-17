@@ -14,7 +14,6 @@
 
 <script setup lang="ts">
 import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
 
 const props = defineProps<{
   modelValue: any[];

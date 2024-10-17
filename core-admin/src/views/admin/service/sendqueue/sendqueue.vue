@@ -75,7 +75,7 @@ import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
-import { computed, onMounted, ref } from "vue";
+
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";

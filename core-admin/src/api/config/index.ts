@@ -1,4 +1,4 @@
-import { App } from "vue";
+import { type App } from "vue";
 import http from "./http";
 
 export const axiosPlugin = {

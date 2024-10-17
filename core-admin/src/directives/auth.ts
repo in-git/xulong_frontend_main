@@ -1,5 +1,5 @@
 import { getUserInfo } from "@/store/modules/user/utils";
-import { App } from "vue";
+import { type App } from "vue";
 
 // eslint-disable-next-line import/prefer-default-export
 export const auth = (app: App) => {

@@ -1,5 +1,4 @@
 import translate from "@/hook/useTranslate";
-import { computed, ref } from "vue";
 
 const tc = translate("公共模块");
 const t = translate("模板模块");

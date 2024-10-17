@@ -29,7 +29,7 @@
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { onMounted, ref } from "vue";
+
 import { formatColumns } from "@/utils/form";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { form } from "../data/form";

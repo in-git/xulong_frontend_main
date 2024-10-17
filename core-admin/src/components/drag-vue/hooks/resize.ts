@@ -1,4 +1,3 @@
-import { computed, onBeforeUnmount, ref } from "vue";
 import { calcResizeLimits, restrictToBounds, snapToGrid } from "../utils/bounds";
 import { addEvent, computeHeight, computeWidth, removeEvent } from "../utils/dom";
 import events from "../utils/events";

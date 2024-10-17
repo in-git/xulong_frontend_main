@@ -1,4 +1,4 @@
-import { App, defineAsyncComponent } from "vue";
+import { type App } from "vue";
 import { getFileName } from "../utils/reg";
 
 const components = import.meta.glob("../plugins/*/**.vue");

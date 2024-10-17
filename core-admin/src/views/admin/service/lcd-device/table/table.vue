@@ -95,7 +95,7 @@
 import { isOnline } from "@/data/system/status";
 import translate from "@/hook/useTranslate";
 import { formatColumns, resp } from "@/utils/form";
-import { onMounted } from "vue";
+
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";

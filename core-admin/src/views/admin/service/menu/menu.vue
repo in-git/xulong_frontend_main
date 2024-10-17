@@ -133,7 +133,7 @@ import translate, { useTranslateTable } from "@/hook/useTranslate";
 import { getResult } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";

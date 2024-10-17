@@ -40,7 +40,7 @@
 import { listMenu } from "@/api/service/system/menu";
 import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table, treeData } from "../data/table";

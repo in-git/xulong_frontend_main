@@ -35,7 +35,6 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import useDrag from "../hooks/drag";
 import useResize from "../hooks/resize";
 import useTransform from "../hooks/transform";

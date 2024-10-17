@@ -83,7 +83,7 @@ import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
-import { computed, onMounted, ref } from "vue";
+
 import { form, getType, productKeys, resetForm } from ".";
 import InDelete from "../../components/InDelete.vue";
 import { getColumns } from "../../utils/form";

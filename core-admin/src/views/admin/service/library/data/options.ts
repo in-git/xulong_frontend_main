@@ -1,4 +1,3 @@
-import { computed } from "vue";
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { librarySizeData } from "./table";

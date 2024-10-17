@@ -57,7 +57,7 @@
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
-import { computed, onMounted, ref } from "vue";
+
 import { toCamelCase } from "@/utils/format";
 import columns, { fixedFields, transferColumns } from "../data/columns";
 import { extendsFields, form } from "../data/form";

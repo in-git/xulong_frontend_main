@@ -89,7 +89,6 @@ import { useUploadFile } from "@/utils/file";
 import { resp } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 
-import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/data";
 import { stationForm } from "./data";

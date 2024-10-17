@@ -34,7 +34,6 @@
 <script lang="ts" setup>
 import { getDetails } from "@/api/service/store/store";
 import translate from "@/hook/useTranslate";
-import { onMounted } from "vue";
 import { getToken } from "@/store/modules/user/utils";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";

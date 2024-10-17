@@ -165,7 +165,7 @@ import { manifestFile } from "@/api/service/goods/goods";
 import translate from "@/hook/useTranslate";
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
-import { computed, onMounted, ref } from "vue";
+
 import { toCamelCase } from "@/utils/format";
 import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
