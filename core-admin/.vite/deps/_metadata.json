@@ -1,0 +1,85 @@
+{
+  "hash": "273513fa",
+  "configHash": "9d81c379",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "e2278620",
+  "optimized": {
+    "@arco-design/web-vue/es/arco-vue": {
+      "src": "../../node_modules/.pnpm/@arco-design+web-vue@2.56.2_vue@3.5.9_typescript@5.6.2_/node_modules/@arco-design/web-vue/es/arco-vue.js",
+      "file": "@arco-design_web-vue_es_arco-vue.js",
+      "fileHash": "8a83187b",
+      "needsInterop": false
+    },
+    "@arco-design/web-vue/es/icon": {
+      "src": "../../node_modules/.pnpm/@arco-design+web-vue@2.56.2_vue@3.5.9_typescript@5.6.2_/node_modules/@arco-design/web-vue/es/icon/index.js",
+      "file": "@arco-design_web-vue_es_icon.js",
+      "fileHash": "560b4a4f",
+      "needsInterop": false
+    },
+    "pinia": {
+      "src": "../../node_modules/.pnpm/pinia@2.2.2_typescript@5.6.2_vue@3.5.9_typescript@5.6.2_/node_modules/pinia/dist/pinia.mjs",
+      "file": "pinia.js",
+      "fileHash": "4302befa",
+      "needsInterop": false
+    },
+    "pinia-plugin-persistedstate": {
+      "src": "../../node_modules/.pnpm/pinia-plugin-persistedstate@3.2.3_pinia@2.2.2_typescript@5.6.2_vue@3.5.9_typescript@5.6.2__/node_modules/pinia-plugin-persistedstate/dist/index.js",
+      "file": "pinia-plugin-persistedstate.js",
+      "fileHash": "e22439ec",
+      "needsInterop": false
+    },
+    "vue": {
+      "src": "../../node_modules/.pnpm/vue@3.5.9_typescript@5.6.2/node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "c0976584",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/.pnpm/axios@1.7.7/node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "24bd2021",
+      "needsInterop": false
+    },
+    "vue-router": {
+      "src": "../../node_modules/.pnpm/vue-router@4.4.5_vue@3.5.9_typescript@5.6.2_/node_modules/vue-router/dist/vue-router.mjs",
+      "file": "vue-router.js",
+      "fileHash": "f9ab8423",
+      "needsInterop": false
+    },
+    "ali-oss": {
+      "src": "../../node_modules/.pnpm/ali-oss@6.21.0/node_modules/ali-oss/dist/aliyun-oss-sdk.js",
+      "file": "ali-oss.js",
+      "fileHash": "958a07a4",
+      "needsInterop": true
+    },
+    "nanoid": {
+      "src": "../../node_modules/.pnpm/nanoid@5.0.7/node_modules/nanoid/index.browser.js",
+      "file": "nanoid.js",
+      "fileHash": "522bce38",
+      "needsInterop": false
+    },
+    "@arco-design/web-vue": {
+      "src": "../../node_modules/.pnpm/@arco-design+web-vue@2.56.2_vue@3.5.9_typescript@5.6.2_/node_modules/@arco-design/web-vue/es/index.js",
+      "file": "@arco-design_web-vue.js",
+      "fileHash": "70c9151b",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-XP6XFXSS": {
+      "file": "chunk-XP6XFXSS.js"
+    },
+    "chunk-SFAO2JYR": {
+      "file": "chunk-SFAO2JYR.js"
+    },
+    "chunk-BPR5FKHA": {
+      "file": "chunk-BPR5FKHA.js"
+    },
+    "chunk-I3SRXV6L": {
+      "file": "chunk-I3SRXV6L.js"
+    },
+    "chunk-PR4QN5HX": {
+      "file": "chunk-PR4QN5HX.js"
+    }
+  }
+}
