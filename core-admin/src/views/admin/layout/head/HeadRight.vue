@@ -61,9 +61,12 @@
         </a-card>
       </template>
     </a-dropdown>
-    <a-modal v-model:visible="visible" width="800px" title="操作">
-      <AuditVue v-if="userInfo?.admin" />
-    </a-modal>
+    <div v-if="visible">
+      <a-modal v-model:visible="visible" width="800px" title="操作">
+        <AuditVue v-if="userInfo?.admin" />
+      </a-modal>
+    </div>
+
     <BatchUpdate></BatchUpdate>
   </div>
 </template>
