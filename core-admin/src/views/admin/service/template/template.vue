@@ -234,7 +234,7 @@ import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
-import { ENUM_MAJOR } from "@/enum/system.enum";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
@@ -258,7 +258,7 @@ const queryObject: IQuery = {
   total: 0,
   orderByColumn: "template_id",
   isAsc: "desc",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.ALL
 };
 const query = ref<IQuery>({
   ...queryObject
@@ -327,10 +327,10 @@ const editTemplate = async (record: ITemplate) => {
   }
   /* 补充的列表 */
 
-  form.value.templateList = form.value.templateList.concat(
+  form.value.templateList = form.value.templateList?.concat(
     JSON.parse(
       JSON.stringify(
-        new Array(3 - record.templateList.length).fill({
+        new Array(Math.abs(3 - record.templateList.length)).fill({
           param: "",
           template: ""
         })

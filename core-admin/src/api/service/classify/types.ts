@@ -1,4 +1,4 @@
-export interface GoodsCategory {
+interface GoodsCategory {
   categoryId?: string;
   categoryName: string;
   status?: string;

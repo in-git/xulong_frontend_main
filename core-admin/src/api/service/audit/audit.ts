@@ -1,6 +1,5 @@
 import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import http from "../../config/http";
-import { IAudit } from "./types";
 
 // 查询商品信息列表
 

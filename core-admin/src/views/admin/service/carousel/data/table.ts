@@ -1,6 +1,7 @@
+import { AppCarousel } from "@/api/service/carousel/carousel";
 import { useQuery, useTable } from "@/hook/useTableConfig";
 
-export const table = useTable({
+export const table = useTable<AppCarousel>({
   rowKey: "id"
 });
 // 查询参数

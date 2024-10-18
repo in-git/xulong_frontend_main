@@ -12,7 +12,8 @@
     "allowJs": true,
     "paths": {
       "@/*": ["src/*"],
-      "asset": ["src/asset/*"]
+      "asset": ["src/asset/*"],
+      "*": ["types/*"] // 将 types 目录包含进来
     },
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,

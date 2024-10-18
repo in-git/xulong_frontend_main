@@ -1,6 +1,5 @@
 import http from "@/api/config/http";
 import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
-import { Field } from "./type";
 
 // 查询商品字段列表
 export function listField(query?: IQuery): Promise<ITableResponse<Field>> {

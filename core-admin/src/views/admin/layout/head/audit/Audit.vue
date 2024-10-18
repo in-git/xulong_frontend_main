@@ -13,7 +13,6 @@
 
 <script setup lang="ts">
 import { auditActive, saasMapList } from "@/api/service/audit/audit";
-import { IAudit } from "@/api/service/audit/types";
 import { Message } from "@arco-design/web-vue";
 
 const tableData = ref<IAudit[]>([]);

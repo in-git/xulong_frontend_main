@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import DraggableResizableVue from "draggable-resizable-vue3";
 import { DragBox } from "../data/types";
+import { CSSProperties } from "vue";
 
 const stage = ref({
   x: 0,

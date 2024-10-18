@@ -104,6 +104,7 @@ import { queryResolution } from "@/api/service/priceTag/priceTag";
 import { IResolution } from "@/api/service/resolution/types";
 import { copyTemplate, listMarket } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import translate from "@/hook/useTranslate";
 import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
@@ -128,7 +129,7 @@ const query = ref<Required<IQuery>>({
   isAsc: "desc",
   orderByColumn: "create_time",
   scoped: "0",
-  scope: ""
+  scope: ENUM_DATA_SCOPE.ALL
 });
 
 const cardList = ref<ITemplate[]>([]);

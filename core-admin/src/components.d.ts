@@ -5,21 +5,20 @@
 // Read more: https://github.com/vuejs/core/pull/3399
 export {}
 
-declare module 'vue' {
+declare module "vue" {
   export interface GlobalComponents {
-    Collapse: typeof import('./components/collapse/index.vue')['default']
-    ColorPicker: typeof import('./components/color-picker/ColorPicker.vue')['default']
-    DeviceGroup: typeof import('./components/selector/DeviceGroup.vue')['default']
-    DeviceSelector: typeof import('./components/selector/DeviceSelector.vue')['default']
-    Drag: typeof import('./components/drag/index.vue')['default']
-    DynoItem: typeof import('./components/drag-vue/components/DynoItem.vue')['default']
-    Header: typeof import('./components/drag/header.vue')['default']
-    Major: typeof import('./components/major/Major.vue')['default']
-    ProductTag: typeof import('./components/product-tag/ProductTag.vue')['default']
-    RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
-    Scope: typeof import('./components/scope/Scope.vue')['default']
-    SysOptions: typeof import('./components/options/SysOptions.vue')['default']
-    WeekPicker: typeof import('./components/WeekPicker.vue')['default']
+    Collapse: (typeof import("./components/collapse/index.vue"))["default"];
+    ColorPicker: (typeof import("./components/color-picker/ColorPicker.vue"))["default"];
+    DeviceGroup: (typeof import("./components/selector/DeviceGroup.vue"))["default"];
+    DeviceSelector: (typeof import("./components/selector/DeviceSelector.vue"))["default"];
+    Drag: (typeof import("./components/drag/index.vue"))["default"];
+    Header: (typeof import("./components/drag/header.vue"))["default"];
+    Major: (typeof import("./components/major/Major.vue"))["default"];
+    ProductTag: (typeof import("./components/product-tag/ProductTag.vue"))["default"];
+    RouterLink: (typeof import("vue-router"))["RouterLink"];
+    RouterView: (typeof import("vue-router"))["RouterView"];
+    Scope: (typeof import("./components/scope/Scope.vue"))["default"];
+    SysOptions: (typeof import("./components/options/SysOptions.vue"))["default"];
+    WeekPicker: (typeof import("./components/WeekPicker.vue"))["default"];
   }
 }
