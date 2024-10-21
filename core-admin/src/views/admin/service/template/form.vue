@@ -73,7 +73,7 @@
 <script setup lang="ts">
 import { updateTemplate } from "@/api/service/template/template";
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { SelectOptionData } from "@arco-design/web-vue";
 
 import { ENUM_MAJOR } from "@/enum/system.enum";

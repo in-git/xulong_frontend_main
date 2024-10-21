@@ -1,4 +1,3 @@
-import translate from "@/hook/useTranslate";
 import { IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 

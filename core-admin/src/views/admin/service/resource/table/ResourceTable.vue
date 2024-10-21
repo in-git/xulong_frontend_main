@@ -70,7 +70,7 @@
 import { removeUrl, updateGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
-import translate from "@/hook/useTranslate";
+
 import { formatColumns, resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";

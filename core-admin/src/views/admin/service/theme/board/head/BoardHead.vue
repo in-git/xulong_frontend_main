@@ -27,7 +27,7 @@ import { createTheme, updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { ref, onMounted } from "vue";
-import translate from "@/hook/useTranslate";
+
 import { getCategoryList, list } from "../../data/curd";
 import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList } from "../data/data";

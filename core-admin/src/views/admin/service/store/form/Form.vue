@@ -54,7 +54,7 @@
 
 <script setup lang="ts">
 import { addStore, updateStore } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 
 import { list } from "../data/curd";

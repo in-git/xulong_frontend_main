@@ -58,7 +58,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { getOptions } from "@/data/system/options.actions";
 import { libraryQuery, librarySizeData } from "../data/table";

@@ -35,7 +35,7 @@ import { listFw } from "@/api/service/priceTag/priceTag";
 
 import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
 import { resp } from "@/utils/form";
-import translate from "@/hook/useTranslate";
+
 import { upgradeModal } from "../data/form";
 import { keys, librarySizeOptions } from "../data/table";
 

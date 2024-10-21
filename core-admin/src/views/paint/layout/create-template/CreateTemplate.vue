@@ -86,7 +86,7 @@ import {
   stageConfig
 } from "@/data/bus/stage";
 import { ref, onMounted, CSSProperties } from "vue";
-import translate from "@/hook/useTranslate";
+
 import { resolutionList } from "@/views/paint/layout/init";
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";

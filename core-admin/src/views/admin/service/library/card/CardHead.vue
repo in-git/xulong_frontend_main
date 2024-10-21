@@ -84,7 +84,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { translateOptions } from "@/utils/form";
 import { createLibrary, listLibrary } from "../data/curd";
 import { shareOptions, sizeOptions, typeOptions } from "../data/options";

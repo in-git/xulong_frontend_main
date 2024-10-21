@@ -3,7 +3,7 @@ import { getLanguage } from "@/store/modules/system/system.utils";
 import { TableColumnData } from "@arco-design/web-vue";
 
 const mode = import.meta.env.VITE_LANG;
-export default function translate(module: string): Ref<any> {
+export const translate = (module: string): Ref<any> => {
   return computed(() => {
     const lang = getLanguage();
     if (!lang.value.message) {
@@ -19,7 +19,7 @@ export default function translate(module: string): Ref<any> {
     }
     return lang.value.message[module];
   });
-}
+};
 export function useTranslateTable(module: string, columns: Array<any>) {
   const t = translate(module);
   const columnsRef = ref();

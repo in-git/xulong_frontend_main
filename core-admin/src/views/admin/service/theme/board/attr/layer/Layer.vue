@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { IconClose } from "@arco-design/web-vue/es/icon";
 import { useSortable } from "@vueuse/integrations/useSortable";
-import translate from "@/hook/useTranslate";
+
 import { deleteComponent, moveDown, moveUp } from "../../data/actions";
 import { componentList, currentComponent } from "../../data/data";
 import { DragBox } from "../../data/types";

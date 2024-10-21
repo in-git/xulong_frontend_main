@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { getUserProfile, updateUserProfile } from "@/api/service/user";
-import translate from "@/hook/useTranslate";
+
 import { getResult } from "@/utils/form";
 
 import { getToken } from "@/store/modules/user/utils";

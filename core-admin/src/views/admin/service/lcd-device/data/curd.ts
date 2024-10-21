@@ -46,7 +46,7 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const ids = [id!] || keys.value;
+  const ids = id ? [id] : keys.value;
   await resp(deleteMedia, ids);
   await list();
   keys.value = [];

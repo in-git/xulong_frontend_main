@@ -47,7 +47,7 @@ import {
   setPerfectScale,
   stageConfig
 } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
+
 import { watch } from "vue";
 
 const t = translate("模板模块");

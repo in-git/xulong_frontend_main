@@ -129,7 +129,7 @@
 import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
 import { IMenu } from "@/api/service/menu/types";
 import { listMenu } from "@/api/service/system/menu";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { getResult } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";

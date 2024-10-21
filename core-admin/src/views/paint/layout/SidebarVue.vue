@@ -10,7 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import DynamicShapeContainer from "@/views/paint/modules/sidebar/DynamicShapeContainer.vue";
 import SidebarLayer from "@/views/paint/modules/sidebar/SidebarLayer.vue";
 

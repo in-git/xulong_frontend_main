@@ -55,7 +55,6 @@
 import { getBoundCount, previewTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 import { deviceColorList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
 
 import { previewImageSrc } from "./bus";
 

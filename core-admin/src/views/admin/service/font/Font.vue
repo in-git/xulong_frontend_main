@@ -18,7 +18,7 @@
 import { deleteFont, font, queryFont } from "@/api/service/font/font";
 import { Font } from "@/api/service/font/types";
 import { updateFile } from "@/api/service/utils";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";

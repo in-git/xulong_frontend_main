@@ -7,7 +7,6 @@
 
 <script setup lang="ts">
 import { ENUM_MAJOR } from "@/enum/system.enum";
-import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
 

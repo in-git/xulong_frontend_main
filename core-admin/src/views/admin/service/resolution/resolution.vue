@@ -173,7 +173,7 @@ import {
 import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";

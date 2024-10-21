@@ -28,7 +28,6 @@
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { colorList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
 </script>

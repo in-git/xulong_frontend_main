@@ -48,7 +48,7 @@
 
 <script setup lang="ts">
 import { addUser, updateUser } from "@/api/service/user/user";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 
 import { fetchListUser } from "../data/curd";

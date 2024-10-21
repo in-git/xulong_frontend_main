@@ -162,7 +162,7 @@
 
 <script setup lang="ts">
 import { manifestFile } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
+
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
 

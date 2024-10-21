@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, list } from "../../data/curd";
 
 const t = translate("角色管理");

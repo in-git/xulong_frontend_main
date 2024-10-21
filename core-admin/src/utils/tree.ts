@@ -1,5 +1,3 @@
-import translate from "@/hook/useTranslate";
-
 const td = translate("菜单");
 // eslint-disable-next-line import/prefer-default-export
 export function buildTree(data: Array<any>, parentId = "0") {

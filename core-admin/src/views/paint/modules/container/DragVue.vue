@@ -221,7 +221,7 @@ import VueDraggable from "draggable-resizable-vue3";
 import { addIdInSet, currentShape, selectSet } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
-import translate from "@/hook/useTranslate";
+
 import { IShapeProps } from "@/interface/shape/IShape";
 import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";

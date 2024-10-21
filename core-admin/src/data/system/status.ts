@@ -1,5 +1,3 @@
-import translate from "@/hook/useTranslate";
-
 const t = translate("公共模块");
 
 export const getBindMode = (flag: string) => {

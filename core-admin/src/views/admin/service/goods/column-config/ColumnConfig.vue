@@ -55,7 +55,7 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
+
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 
 import { toCamelCase } from "@/utils/format";

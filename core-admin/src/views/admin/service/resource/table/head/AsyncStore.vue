@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { librarySync } from "@/api/service/library/library";
 import { fetchStoreOptions } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 
 const tc = translate("公共模块");

@@ -40,7 +40,7 @@ import { previewQrCode } from "@/api/service/utils";
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { colorList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { watch } from "vue";
 
 import { getColorList } from "../../data/common";

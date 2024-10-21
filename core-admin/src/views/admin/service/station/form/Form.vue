@@ -84,7 +84,7 @@ import {
 import { NewStation } from "@/api/service/station/types";
 import { updateFile } from "@/api/service/utils";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
 import { resp } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";

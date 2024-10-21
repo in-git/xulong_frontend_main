@@ -61,7 +61,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { userStore } from "@/store/modules/user/user";
 import InDelete from "@/views/admin/components/InDelete.vue";
 

@@ -57,7 +57,7 @@
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
 import XCollapse from "@/components/collapse/index.vue";
-import translate from "@/hook/useTranslate";
+
 import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import {
   createBarcode,
@@ -118,7 +118,7 @@ const dynamicImageList = ref([
     }
   }
 ]);
-const allShapeNav = reactive([
+const allShapeNav = ref([
   {
     icon: markRaw(IconScan),
     title: t.value["条形码"],

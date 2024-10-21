@@ -74,7 +74,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme, delThemeGroup, priority, themeFunc } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";

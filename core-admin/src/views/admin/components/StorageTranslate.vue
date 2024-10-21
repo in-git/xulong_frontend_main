@@ -37,7 +37,7 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
+
 import { userStore } from "@/store/modules/user/user";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";

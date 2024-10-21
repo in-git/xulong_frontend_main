@@ -16,8 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-
 const t = translate("模板模块");
 const emit = defineEmits(["change"]);
 const active = ref(0);

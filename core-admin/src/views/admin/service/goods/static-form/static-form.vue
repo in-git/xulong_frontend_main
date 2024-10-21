@@ -61,8 +61,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-
 import { addGoods, updateGoods } from "@/api/service/goods/goods";
 import { isList } from "@/data/system/selection";
 import { Message } from "@arco-design/web-vue";

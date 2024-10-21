@@ -119,7 +119,7 @@ import { nanoid } from "nanoid";
 
 import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 import WeekPicker from "@/components/WeekPicker.vue";
-import translate from "@/hook/useTranslate";
+
 import { list } from "../data/curd";
 import { form, showForm, resetForm } from "../data/form";
 import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";

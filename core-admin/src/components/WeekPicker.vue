@@ -13,8 +13,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-
 const props = defineProps<{
   modelValue: any[];
 }>();

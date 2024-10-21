@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { currentStep } from "./step";
 
 const t = translate("定时任务");

@@ -132,7 +132,7 @@
 import { getFonts } from "@/api/service/home";
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
+
 import { getTextDomRect } from "@/utils/dom.utils";
 import { onMounted, ref, watch } from "vue";
 

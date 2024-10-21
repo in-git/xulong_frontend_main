@@ -54,7 +54,7 @@
 
 <script setup lang="ts">
 import { goodsAutoMatch } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
 

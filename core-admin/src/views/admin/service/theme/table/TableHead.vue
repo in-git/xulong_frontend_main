@@ -56,7 +56,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { ref, onMounted } from "vue";
 
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";

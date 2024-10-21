@@ -38,7 +38,7 @@
 import { ref, onMounted } from "vue";
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
-import translate from "@/hook/useTranslate";
+
 import { getFiledList, majorList } from "../../template/form";
 import { form } from "../data/form";
 

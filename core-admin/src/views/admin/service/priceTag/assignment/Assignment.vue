@@ -31,7 +31,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { showAssignment } from "../data/form";
 import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";

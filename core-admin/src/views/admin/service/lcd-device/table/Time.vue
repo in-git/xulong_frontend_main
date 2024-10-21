@@ -13,7 +13,7 @@
 import { mediaLink } from "@/api/service/lcd-device/lcd-device";
 
 import { resp } from "@/utils/form";
-import translate from "@/hook/useTranslate";
+
 import { keys } from "../data/table";
 
 const tc = translate("公共模块");

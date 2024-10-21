@@ -1,21 +1,15 @@
 import { listStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
-import { IQuery } from "@/interface/http/IAxios";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { useQuery } from "@/hook/useTableConfig";
 
 export const stationLoading = ref(true);
 export const showStation = ref(false);
 
-const queryObject: IQuery = {
-  pageNum: 1,
-  total: 0,
-  pageSize: 10,
-  scope: "3",
+export const stationQuery = useQuery({
+  scope: ENUM_DATA_SCOPE.ALL,
   isAsc: "desc",
   orderByColumn: "station_id"
-};
-
-export const stationQuery = ref<IQuery>({
-  ...queryObject
 });
 
 export const stationData = ref<Station[]>([]);
@@ -36,4 +30,7 @@ export const getStationList = async () => {
   } catch (error) {
     stationLoading.value = false;
   }
+};
+export const resetQuery = () => {
+  stationQuery.value.stationName = "";
 };

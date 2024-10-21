@@ -1,5 +1,5 @@
 import { currentShape } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
+
 import {
   deleteShapeById,
   moveDown,

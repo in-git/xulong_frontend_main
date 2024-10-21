@@ -88,7 +88,7 @@ import {
   lcdRelations,
   mediaLink
 } from "@/api/service/lcd-device/lcd-device";
-import translate from "@/hook/useTranslate";
+
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 

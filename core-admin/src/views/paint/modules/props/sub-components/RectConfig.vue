@@ -16,7 +16,6 @@
 <script setup lang="ts">
 import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
 </script>

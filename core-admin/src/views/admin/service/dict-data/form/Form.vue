@@ -26,7 +26,7 @@
 import { resp } from "@/utils/form";
 
 import { addDictData, updateDictData } from "@/api/service/dict/data/dict.data";
-import translate from "@/hook/useTranslate";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 

@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
 import { getRouters } from "@/api/service/system/menu";
-import translate from "@/hook/useTranslate";
+
 import { routes } from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { getToken, setToken } from "@/store/modules/user/utils";

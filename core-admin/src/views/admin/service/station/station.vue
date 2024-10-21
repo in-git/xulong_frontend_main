@@ -51,11 +51,11 @@
 <script setup lang="ts">
 import { delStation } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
-import translate from "@/hook/useTranslate";
+
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { onMounted, ref, onUnmounted } from "vue";
 import InDelete from "../../components/InDelete.vue";
-import { getStationList, showStation, stationQuery } from "./data";
+import { getStationList, resetQuery, showStation, stationQuery } from "./data";
 import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";
 import StationTable from "./table/Table.vue";
@@ -103,6 +103,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   resetForm();
+  resetQuery();
+  console.log("基站");
 });
 </script>
 

@@ -1,5 +1,5 @@
 import { setGoodsIsPrivate, setGoodsIsPrivateBatch } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
+
 import { IResponse } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { selectedKeys } from "./table";

@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { updateUserPwd } from "@/api/service/user";
-import translate from "@/hook/useTranslate";
+
 import { getResult } from "@/utils/form";
 
 import { showUserModal } from "./bus";

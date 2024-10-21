@@ -46,7 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
 const t = translate("价签管理");

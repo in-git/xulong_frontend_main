@@ -84,7 +84,7 @@ import { errOptions, getQueueStatus } from "@/data/system/status";
 
 import { triggerOptions } from "@/data/system/options";
 import useTableConfig from "@/hook/useTableConfig";
-import translate from "@/hook/useTranslate";
+
 import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel, getResult } from "@/utils/form";

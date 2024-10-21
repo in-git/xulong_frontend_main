@@ -39,7 +39,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { dispatchModal, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
@@ -49,6 +48,7 @@ import TableVue from "./table/table.vue";
 import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
+import { resetQuery } from "./data/table";
 
 const t = translate("公共模块");
 
@@ -56,6 +56,10 @@ watch(dispatchModal, (v) => {
   if (!v) {
     clearCanvasData();
   }
+});
+
+onUnmounted(() => {
+  resetQuery();
 });
 </script>
 

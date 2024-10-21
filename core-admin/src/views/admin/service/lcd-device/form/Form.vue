@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
-import translate from "@/hook/useTranslate";
+
 import { userStore } from "@/store/modules/user/user";
 import { resp } from "@/utils/form";
 

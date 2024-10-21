@@ -51,7 +51,7 @@
 
 <script setup lang="ts">
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
-import translate from "@/hook/useTranslate";
+
 import { ref, watch } from "vue";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { deleteTheme } from "@/api/service/theme/theme";

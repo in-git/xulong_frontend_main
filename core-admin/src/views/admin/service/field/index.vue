@@ -116,7 +116,7 @@ import { addField, delField, listField, updateField } from "@/api/service/field/
 import { Field } from "@/api/service/field/type";
 import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { getResult } from "@/utils/form";
 
 import InDelete from "../../components/InDelete.vue";

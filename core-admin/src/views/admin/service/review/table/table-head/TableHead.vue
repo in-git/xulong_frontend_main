@@ -58,7 +58,6 @@
 import { getOptions } from "@/data/system/options.actions";
 import { DICT_ENUM } from "@/enum/dict.enum";
 
-import translate from "@/hook/useTranslate";
 import { translateOptions } from "@/utils/form";
 import { allow, getLibraryList } from "../../data/curd";
 import { reviewKeys, reviewQuery } from "../../data/data";

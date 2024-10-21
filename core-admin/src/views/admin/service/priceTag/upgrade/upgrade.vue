@@ -68,7 +68,7 @@ import { ResolutionModal, queryModel } from "@/api/service/model/model";
 import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import { ref, onMounted } from "vue";

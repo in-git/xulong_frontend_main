@@ -18,8 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-
 const emit = defineEmits(["ok", "cancel"]);
 const tc = translate("公共模块");
 defineProps({

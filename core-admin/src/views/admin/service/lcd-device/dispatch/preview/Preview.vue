@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 import { watch, onUnmounted } from "vue";
 import { LcdTheme } from "@/api/service/theme/types";

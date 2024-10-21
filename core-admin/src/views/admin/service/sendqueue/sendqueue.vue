@@ -71,7 +71,7 @@
 <script setup lang="ts">
 import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
-import translate from "@/hook/useTranslate";
+
 import { IQuery } from "@/interface/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";

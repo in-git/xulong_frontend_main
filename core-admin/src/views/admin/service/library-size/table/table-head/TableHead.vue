@@ -47,7 +47,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { sizeCreate, sizeList } from "../../data/curd";
 import { sizeQuery } from "../../data/table";
 

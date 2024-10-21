@@ -20,7 +20,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { useCloned } from "@vueuse/core";
 import { changeRouter, currentRouter, routerList } from "./data";
 

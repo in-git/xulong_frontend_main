@@ -1,4 +1,3 @@
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 

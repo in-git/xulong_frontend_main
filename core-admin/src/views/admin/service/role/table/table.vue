@@ -38,7 +38,7 @@
 
 <script setup lang="ts">
 import { listMenu } from "@/api/service/system/menu";
-import translate from "@/hook/useTranslate";
+
 import { formatColumns } from "@/utils/form";
 
 import columns from "../data/column";

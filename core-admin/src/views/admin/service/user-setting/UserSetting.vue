@@ -16,7 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import BaseSetting from "./BaseSetting.vue";
 import PageSetting from "./PageSetting.vue";
 import Password from "./Password.vue";

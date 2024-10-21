@@ -17,3 +17,7 @@ export const query = useQuery<Query>({
 });
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
+
+export const resetQuery = () => {
+  query.value.themeName = "";
+};

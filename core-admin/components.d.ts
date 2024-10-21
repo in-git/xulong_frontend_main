@@ -17,6 +17,7 @@ declare module 'vue' {
     Header: typeof import('./src/components/drag/header.vue')['default']
     Major: typeof import('./src/components/major/Major.vue')['default']
     MajorMajor: (typeof import("./src/components/major/Major.vue"))["default"]
+    ModelOptions: typeof import('./src/components/options/ModelOptions.vue')['default']
     OptionsSysOptions: (typeof import("./src/components/options/SysOptions.vue"))["default"]
     ProductTag: typeof import('./src/components/product-tag/ProductTag.vue')['default']
     ProductTagProductTag: (typeof import("./src/components/product-tag/ProductTag.vue"))["default"]

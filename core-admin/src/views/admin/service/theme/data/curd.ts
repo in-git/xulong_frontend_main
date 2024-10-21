@@ -29,7 +29,7 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const ids: string[] = [`${id}`] || keys.value;
+  const ids: string[] = id ? [id] : keys.value;
   await deleteTheme(ids);
   await list();
   keys.value = [];

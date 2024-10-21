@@ -79,7 +79,7 @@ import { delJobs, jobsList } from "@/api/service/scheduled/scheduled";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import translate from "@/hook/useTranslate";
+
 import { IQuery } from "@/interface/http/IAxios";
 import { getResult } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";

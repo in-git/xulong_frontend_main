@@ -18,7 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import GoodsList from "@/views/paint/modules/preview/GoodsList.vue";
 import PreviewContent from "@/views/paint/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";

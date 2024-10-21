@@ -23,6 +23,7 @@ import { showBoard, showForm } from "./data/form";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
 import { edit, getCategoryList } from "./data/curd";
+import { resetQuery } from "./data/table";
 
 const route = useRoute();
 const { id } = route.query;
@@ -33,6 +34,7 @@ getCategoryList();
 onUnmounted(() => {
   showBoard.value = false;
   componentList.value = [];
+  resetQuery();
 });
 </script>
 

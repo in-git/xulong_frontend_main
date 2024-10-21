@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import router from "@/router";
-import translate from "@/hook/useTranslate";
+
 import { deleteComponent, moveDown, moveUp } from "../data/actions";
 import { currentComponent } from "../data/data";
 import Layer from "./layer/Layer.vue";

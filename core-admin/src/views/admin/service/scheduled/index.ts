@@ -1,5 +1,4 @@
 import { Goods } from "@/api/service/goods/types";
-import translate from "@/hook/useTranslate";
 
 import { setStep } from "./step";
 import { Statistics } from "./types";

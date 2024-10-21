@@ -32,11 +32,14 @@ export default defineConfig({
         "@vueuse/core",
         {
           axios: [["default", "axios"]]
+        },
+        {
+          nanoid: ["nanoid"]
         }
       ],
-
       dts: "./auto-imports.d.ts",
-      vueTemplate: true
+      vueTemplate: true,
+      dirs: ["src/hook"]
     })
   ],
   resolve: {

@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { addJobs, updateJobs } from "@/api/service/scheduled/scheduled";
-import translate from "@/hook/useTranslate";
+
 import { getUserInfo } from "@/store/modules/user/utils";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";

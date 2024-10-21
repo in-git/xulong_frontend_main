@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { transportPart } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
+
 import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
 

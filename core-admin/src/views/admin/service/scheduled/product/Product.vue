@@ -55,7 +55,7 @@
 import { listCategory } from "@/api/service/goods/category";
 import { listGoods } from "@/api/service/goods/goods";
 import { templateQuery } from "@/api/service/template/template";
-import translate from "@/hook/useTranslate";
+
 import { SelectOptionData } from "@arco-design/web-vue";
 import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";

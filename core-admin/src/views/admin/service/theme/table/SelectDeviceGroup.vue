@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { changeTheme } from "@/api/service/lcd-device/lcd-device";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 import { ref, watch } from "vue";
 

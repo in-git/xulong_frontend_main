@@ -46,7 +46,7 @@ import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 
 import { ENUM_MAJOR } from "@/enum/system.enum";
-import translate from "@/hook/useTranslate";
+
 import { IStage } from "@/interface/shape/IStage";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";

@@ -50,7 +50,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns, getOptionLabel } from "@/utils/form";
 
 import columns from "../data/column";

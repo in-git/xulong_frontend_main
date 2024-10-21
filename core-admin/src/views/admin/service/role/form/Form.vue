@@ -42,7 +42,7 @@
 
 <script setup lang="ts">
 import { addRole, updateRole } from "@/api/service/user/roles";
-import translate from "@/hook/useTranslate";
+
 import { resp } from "@/utils/form";
 
 import { nanoid } from "nanoid";

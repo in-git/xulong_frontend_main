@@ -57,7 +57,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
 
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { showBoard, showForm, themForm } from "../data/form";

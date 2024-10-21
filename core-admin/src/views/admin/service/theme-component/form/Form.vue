@@ -18,7 +18,7 @@
 import { resp } from "@/utils/form";
 
 import { updateThemeComponent } from "@/api/service/theme-coms/theme.coms";
-import translate from "@/hook/useTranslate";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import Relevance from "./Relevance.vue";

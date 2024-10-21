@@ -43,7 +43,7 @@
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";
 import { FileItem, Message } from "@arco-design/web-vue";

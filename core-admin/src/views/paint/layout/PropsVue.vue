@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import { propMode } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
+
 import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
 import { ref, watch } from "vue";

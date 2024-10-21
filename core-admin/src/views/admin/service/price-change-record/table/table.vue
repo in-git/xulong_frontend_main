@@ -48,7 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 
 import { useRoute } from "vue-router";

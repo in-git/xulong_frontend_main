@@ -94,7 +94,6 @@
 
 <script setup lang="ts">
 import { queryField } from "@/api/service/field/field";
-import translate from "@/hook/useTranslate";
 
 import WeekPicker from "@/components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";

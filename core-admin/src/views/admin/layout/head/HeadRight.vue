@@ -73,7 +73,7 @@
 
 <script setup lang="ts">
 import { logoff, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
+
 import { langList, updateUserLang } from "@/i18n";
 import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";

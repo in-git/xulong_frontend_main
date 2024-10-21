@@ -17,7 +17,6 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
-import translate from "@/hook/useTranslate";
 
 interface PublishTime {
   start: string;

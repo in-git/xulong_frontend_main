@@ -12,7 +12,7 @@
 */
 
 /* 全局只需要引用一次即可 */
-export const contextmenu = reactive({
+export const contextmenu = ref({
   /* 对应的菜单数据 */
   data: [] as Array<any>,
   /* 右键菜单的临时数据 */
@@ -25,22 +25,22 @@ export const contextmenu = reactive({
  * 描述:方法描述
  *  */
 export const showContextmenu = () => {
-  contextmenu.show = true;
+  contextmenu.value.show = true;
 };
 
 /**
  * 描述:设置右键菜单的数据
  *  */
 export const setMenuData = (data: Array<any>) => {
-  contextmenu.data = data;
-  contextmenu.show = true;
+  contextmenu.value.data = data;
+  contextmenu.value.show = true;
 };
 
 /**
  * 描述:设置右键菜单产生的临时值
  */
 export const setTempData = (data: any) => {
-  contextmenu.tempdata = data;
+  contextmenu.value.tempdata = data;
 };
 
 /**
@@ -48,5 +48,5 @@ export const setTempData = (data: any) => {
  *
  */
 export const getTempData = (): any => {
-  return contextmenu.tempdata;
+  return contextmenu.value.tempdata;
 };

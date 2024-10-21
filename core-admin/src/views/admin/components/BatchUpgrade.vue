@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 

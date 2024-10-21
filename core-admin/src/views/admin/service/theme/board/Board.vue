@@ -22,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { showBoard } from "../data/form";
 import Attr from "./attr/Attr.vue";
 import CanvasVue from "./canvas/Canvas.vue";

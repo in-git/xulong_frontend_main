@@ -17,7 +17,7 @@
 import { resp } from "@/utils/form";
 
 import { addCategory, updateCategory } from "@/api/service/classify/classify";
-import translate from "@/hook/useTranslate";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 

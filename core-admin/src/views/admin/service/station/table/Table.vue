@@ -49,7 +49,7 @@ import { delStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { getStationList, showStation, stationData, stationLoading, stationQuery } from "../data";
 import { stationForm } from "../form/data";

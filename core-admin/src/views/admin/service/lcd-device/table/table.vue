@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 import { isOnline } from "@/data/system/status";
-import translate from "@/hook/useTranslate";
+
 import { formatColumns, resp } from "@/utils/form";
 
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";

@@ -65,7 +65,7 @@
 <script setup lang="ts">
 import { listTheme } from "@/api/service/theme/theme";
 import { LcdGroup } from "@/api/service/theme/types";
-import translate from "@/hook/useTranslate";
+
 import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";

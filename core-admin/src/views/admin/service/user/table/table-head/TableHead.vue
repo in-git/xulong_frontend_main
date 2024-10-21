@@ -40,7 +40,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, fetchListUser } from "../../data/curd";
 import { userQuery } from "../../data/table";
 

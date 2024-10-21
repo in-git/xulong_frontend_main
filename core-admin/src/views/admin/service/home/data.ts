@@ -1,5 +1,3 @@
-import translate from "@/hook/useTranslate";
-
 const t = translate("系统主页");
 // powerState();
 export const tagData = ref({

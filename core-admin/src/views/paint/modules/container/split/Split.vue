@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 import { currentStage, stageConfig, updateStage } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
+
 import { IStage } from "@/interface/shape/IStage";
 import { copyScreen } from "@/views/paint/layout/bus";
 import { Message } from "@arco-design/web-vue";

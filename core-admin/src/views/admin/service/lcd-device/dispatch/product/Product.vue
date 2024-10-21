@@ -38,7 +38,7 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import translate from "@/hook/useTranslate";
+
 import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
 import { ref, watch } from "vue";

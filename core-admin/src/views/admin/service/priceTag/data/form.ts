@@ -1,5 +1,5 @@
 import { Tag } from "@/api/service/priceTag/types";
-import translate from "@/hook/useTranslate";
+
 import { SelectOption } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 

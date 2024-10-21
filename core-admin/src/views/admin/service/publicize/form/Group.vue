@@ -19,7 +19,6 @@
 import { fetchLabelOptions } from "@/api/service/lcd-device/lcd-device";
 import { SelectOptionData } from "@arco-design/web-vue";
 
-import translate from "@/hook/useTranslate";
 import { form } from "../data/form";
 
 const tc = translate("公共模块");

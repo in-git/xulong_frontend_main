@@ -63,7 +63,7 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
+
 import { translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";

@@ -23,7 +23,7 @@
 import { resp } from "@/utils/form";
 
 import { addDictType, updateDictType } from "@/api/service/dict/type/dict.type";
-import translate from "@/hook/useTranslate";
+
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 

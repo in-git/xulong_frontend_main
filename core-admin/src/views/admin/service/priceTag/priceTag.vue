@@ -9,7 +9,10 @@
           <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
           <a-popover trigger="click" position="bl" :title="t['导出']">
-            <a-button> {{ tc["导出"] }}<IconDown /> </a-button>
+            <a-button>
+              {{ tc["导出"] }}
+              <IconDown />
+            </a-button>
             <template #content>
               <div class="flex flex-col gr-4" style="width: 140px">
                 <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
@@ -58,6 +61,11 @@
         </div>
       </div>
     </a-card>
+    <div>
+      <a-form-item label="选择尺寸">
+        <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
+      </a-form-item>
+    </div>
     <div class="flex flex-s my-24">
       <div class="relative">
         <GlobalSearch
@@ -339,7 +347,7 @@ import { queryStation } from "@/api/service/station/station";
 import { listStore } from "@/api/service/store/store";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
-import translate from "@/hook/useTranslate";
+
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getUserInfo } from "@/store/modules/user/utils";
 import { getResult } from "@/utils/form";
@@ -370,7 +378,6 @@ import {
 } from "./data/form";
 import { conditionOptions } from "./data/options";
 import Upgrade from "./upgrade/upgrade.vue";
-
 
 const createConfig = {
   uploadType: "",
@@ -429,8 +436,10 @@ const query = useQuery<Tag>({
   keyword: "",
   scope: ENUM_DATA_SCOPE.ALL,
   store: "",
-  filterId: ""
+  filterId: "",
+  tagModel: ""
 });
+
 const exportFile = async () => {
   await downloadFile();
 };
@@ -478,7 +487,7 @@ async function getList() {
   clearInterval(flag);
   /* calculate time */
 
-  tableData.value = result.rows.map((e) => {
+  tableData.value = result.rows?.map((e) => {
     if (e.imgSrc) {
       e.imgSrc += `?cache=${Math.random()}`;
     }

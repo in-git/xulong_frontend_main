@@ -52,7 +52,7 @@
 <script setup lang="ts">
 import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
+
 import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { useRouter } from "vue-router";

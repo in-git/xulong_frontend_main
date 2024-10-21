@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import translate from "@/hook/useTranslate";
+
 import { reviewStatusList } from "@/views/admin/service/review/data/options";
 import { Message } from "@arco-design/web-vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
