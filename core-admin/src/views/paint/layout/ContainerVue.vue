@@ -22,7 +22,7 @@
       </a-split>
       <PreviewVue v-if="showPreview" />
       <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
-      <ContextmenuPlugin v-model:show="contextmenu.show" :data="contextmenu.data" />
+      <Contextmenu :menus="shapeContextmenu" :x="contextmenuData.x" :y="contextmenuData.y" />
     </div>
   </div>
 </template>
@@ -41,8 +41,6 @@ import {
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
-import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 import { DynamicText } from "@/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
@@ -52,10 +50,11 @@ import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import PropsVue from "./PropsVue.vue";
 import SidebarVue from "./SidebarVue.vue";
-import { cancelEvent, onDrop, showPreview } from "./bus";
+import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
 import { loadResolution, resolutionList } from "./init";
+import { shapeContextmenu } from "@/data/shapes/contextmenu";
 
 const left = ref(0.2);
 const right = ref(0.7);

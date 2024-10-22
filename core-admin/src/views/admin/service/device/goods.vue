@@ -58,7 +58,6 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { preview } from "@/api/service/priceTag/priceTag";
-
 import { IQuery } from "@/interface/http/IAxios";
 import { TableColumnData } from "@arco-design/web-vue";
 import { useRouter } from "vue-router";

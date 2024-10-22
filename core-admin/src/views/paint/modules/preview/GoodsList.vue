@@ -32,15 +32,16 @@ const goods = ref({
   list: [] as any,
   total: 0
 });
-onMounted(() => {
-  listGoods({
+onMounted(async () => {
+  const res = await listGoods({
     pageSize: 20,
     pageNum: 1,
     total: 0
-  }).then((res) => {
-    goods.value.list = res.rows;
-    goods.value.total = res.total;
   });
+  console.log(res);
+
+  goods.value.list = res.rows;
+  goods.value.total = res.total;
 });
 const active = ref(-1);
 /**

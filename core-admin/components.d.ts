@@ -10,6 +10,7 @@ declare module 'vue' {
     Collapse: typeof import('./src/components/collapse/index.vue')['default']
     ColorPicker: typeof import('./src/components/color-picker/ColorPicker.vue')['default']
     ColorPickerColorPicker: (typeof import("./src/components/color-picker/ColorPicker.vue"))["default"]
+    Contextmenu: typeof import('./src/components/contextmenu/Contextmenu.vue')['default']
     DeviceGroup: typeof import('./src/components/selector/DeviceGroup.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']

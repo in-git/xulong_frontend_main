@@ -28,7 +28,7 @@
       @mouseup="mouseup(item)"
       @deactivated="deactivated"
       @resize-stop="resizeStop"
-      @on-contextmenu="createContextmenu(item)"
+      @contextmenu="createContextmenu(item)"
     >
       <div v-if="stageConfig.showOutline" class="auxiliary-line w-100 h-100"></div>
       <!-- 矩形 -->
@@ -223,11 +223,11 @@ import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bu
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 
 import { IShapeProps } from "@/interface/shape/IShape";
-import { setMenuData } from "@/plugins/contextmenu/contextmenu";
 import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties } from "vue";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
+import { contextmenuData } from "../../layout/bus";
 
 const t = translate("模板模块");
 /**
@@ -311,8 +311,12 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
  *
  * */
 const createContextmenu = (shape: IShapeProps) => {
+  const e = window.event as MouseEvent;
   currentShape.value = shape;
-  setMenuData(shapeContextmenu.value);
+  console.log(e.x, e.y);
+
+  contextmenuData.value.x = e.x;
+  contextmenuData.value.y = e.y;
 };
 
 const parentMousedown = (e: MouseEvent) => {
