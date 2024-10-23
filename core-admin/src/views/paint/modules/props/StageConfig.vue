@@ -1,6 +1,6 @@
 <template>
   <div>
-    <x-collapse expand :title="t['画布配置']" class="px-16">
+    <x-collapse expand :title="t['画布配置']" class="px-[16px]">
       <a-space class="flex justify-between" fill>
         <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
         <ColorPicker

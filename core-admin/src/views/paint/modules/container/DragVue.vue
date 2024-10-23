@@ -29,20 +29,15 @@
       @deactivated="deactivated"
       @resize-stop="resizeStop"
       @contextmenu="createContextmenu(item)"
+      data-contextmenu
     >
       <div v-if="stageConfig.showOutline" class="auxiliary-line w-100 h-100"></div>
       <!-- 矩形 -->
-      <div
-        v-if="item.type === 'rect'"
-        data-shape="rect"
-        data-contextmenu
-        :style="componentStyle(item)"
-      ></div>
+      <div v-if="item.type === 'rect'" data-shape="rect" :style="componentStyle(item)"></div>
       <!-- 视频类型 -->
       <div
         v-if="item.type === 'video'"
         data-shape
-        data-contextmenu
         :style="componentStyle(item)"
         @dblclick="setVideo"
       >
@@ -66,13 +61,11 @@
         v-if="item.type === 'text'"
         data-shape="text"
         :class="[item.textPosition]"
-        data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
         <div
           v-if="!item.edit"
-          data-contextmenu
           :style="getTextStyle(item)"
           class="w-100 h-100"
           :class="[item.textPosition]"
@@ -83,7 +76,6 @@
           v-model="item.text"
           v-focus
           v-noPaste
-          data-contextmenu
           class="w-100 h-100"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
@@ -96,7 +88,6 @@
         v-if="item.type === 'd-text'"
         data-shape="text"
         :class="[item.textPosition]"
-        data-contextmenu
         :style="getTextStyle(item)"
         @dblclick="onDblClick(item)"
       >
@@ -105,7 +96,6 @@
           :style="getTextStyle(item)"
           class="w-100 h-100"
           :class="[item.textPosition]"
-          data-contextmenu
         >
           {{ item.text }}
         </div>
@@ -114,7 +104,6 @@
           v-model="item.text"
           v-focus
           v-noPaste
-          data-contextmenu
           class="w-100 h-100"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
@@ -128,14 +117,12 @@
         data-shape="qrcode"
         :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
         class="w-100 h-100 bgimage"
-        data-contextmenu
       ></div>
       <!-- 动态二维码 -->
       <div
         v-if="item.type === 'd-qrcode'"
         data-shape="qrcode"
         class="d-qrcode w-100 h-100 flex flex-s"
-        data-contextmenu
         :style="componentStyle(item)"
       >
         <IconQrcode class="w-100 h-100" style="pointer-events: none; color: black" />
@@ -144,7 +131,6 @@
       <div
         v-if="item.type === 'barcode'"
         data-shape="barcode"
-        data-contextmenu
         :style="
           (componentStyle(item),
           {
@@ -159,26 +145,15 @@
         data-shape="d-barcode"
         class="flex flex-s d-barcode"
         :style="componentStyle(item)"
-        data-contextmenu
       ></div>
       <!-- 图片 -->
-      <div
-        v-if="item.type === 'image'"
-        :style="componentStyle(item)"
-        data-shape="image"
-        data-contextmenu
-      >
+      <div v-if="item.type === 'image'" :style="componentStyle(item)" data-shape="image">
         <!-- 没有图片 -->
-        <div
-          v-if="!item.cacheSrc"
-          class="text-12 flex flex-s no-image"
-          data-contextmenu
-          @dblclick="setImage"
-        >
-          <div data-contextmenu>{{ t["上传"] }}</div>
+        <div v-if="!item.cacheSrc" class="text-12 flex flex-s no-image" @dblclick="setImage">
+          <div>{{ t["上传"] }}</div>
         </div>
         <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="setImage">
-          <img :src="item.cacheSrc" data-contextmenu :width="item.w" :height="item.h" />
+          <img :src="item.cacheSrc" :width="item.w" :height="item.h" />
         </div>
       </div>
       <!-- 动态图片 -->
@@ -186,29 +161,18 @@
         v-if="item.type === 'd-image'"
         data-shape="image"
         class="flex flex-s"
-        data-contextmenu
         :style="componentStyle(item)"
       >
-        <IconImage
-          style="pointer-events: none; color: black"
-          data-contextmenu
-          class="w-100 h-100"
-          name="image-alt"
-        ></IconImage>
+        <IconImage class="text-[1.5rem]" />
       </div>
       <!-- 动态视频 -->
       <div
         v-if="item.type === 'd-video'"
         data-shape="video"
         class="flex flex-s"
-        data-contextmenu
         :style="componentStyle(item)"
       >
-        <IconVideoCamera
-          style="pointer-events: none; color: black"
-          data-contextmenu
-          name="image-alt"
-        ></IconVideoCamera>
+        <IconVideoCamera></IconVideoCamera>
       </div>
     </VueDraggable>
     <!-- position -->
@@ -218,9 +182,8 @@
 <script setup lang="ts">
 import VueDraggable from "draggable-resizable-vue3";
 
-import { addIdInSet, currentShape, selectSet } from "@/data/bus/shapes";
+import { addIdInSet, currentShape } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
-import { shapeContextmenu } from "@/data/shapes/contextmenu";
 
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";

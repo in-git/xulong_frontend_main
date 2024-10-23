@@ -4,7 +4,6 @@ import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import App from "./App.vue";
 import directives from "./directives/index";
-import plugins from "./plugins";
 import router, { loadServiceComponents } from "./router/index";
 
 import "@/assets/style/index.scss";
@@ -18,10 +17,8 @@ const bootstrap = async () => {
   await getLangList();
   const pinia = createPinia();
   loadServiceComponents();
-
   pinia.use(piniaPluginPersistedstate);
   app.use(router);
-  app.use(plugins);
   app.use(directives);
   app.use(ArcoVue);
   app.use(ArcoVueIcon);
