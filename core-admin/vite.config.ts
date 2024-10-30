@@ -68,14 +68,14 @@ export default defineConfig({
   },
   css: {
     preprocessorOptions: {
-      less: {
-        javascriptEnabled: true,
-        modifyVars: {}
+      scss: {
+        api: "modern-compiler", // or 'modern'
+        silenceDeprecations: ["legacy-js-api"]
       }
     },
     postcss: {
-      plugins: [tailwindcss, autoprefixer]
-    } as any
+      plugins: [tailwindcss, autoprefixer()]
+    }
   },
   build: {
     rollupOptions: {

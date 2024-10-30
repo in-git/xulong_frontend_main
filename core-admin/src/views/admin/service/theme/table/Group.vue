@@ -7,21 +7,23 @@
       <template #extra>
         <a-button @click="visible = false"> <IconClose /> </a-button>
       </template>
-      <div class="flex list g-8 flex-col">
+      <div class="flex list g-8 h-full">
         <div>
-          <ul class="flex gap-4 justify-between">
+          <ul class="flex gap-4 flex-col overflow-auto h-full">
             <li
               v-for="item in data.items"
               :key="item.themeId"
-              class="relative"
+              class="relative w-[120px]"
               :class="{ active: current?.themeId === item.themeId }"
               @click="selectItem(item)"
             >
               <a-card>
                 <template #cover>
-                  <img :src="item.imgSrc" height="120" />
+                  <img :src="item.imgSrc" class="w-full" />
                 </template>
-                <a-card-meta :title="item.themeName"> </a-card-meta>
+                <div>
+                  {{ item.themeName }}
+                </div>
               </a-card>
             </li>
           </ul>

@@ -4,7 +4,7 @@ import { keys, query, queueQuery, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await mediaQueue(query.value);
+  const data = await mediaGroupQueue(queueQuery.value);
   query.value.total = data.total;
   table.value.data = data.rows;
   table.value.loading = false;
@@ -21,7 +21,4 @@ export const create = async () => {
 export const search = async (id?: string) => {
   query.value.pageNum = 1;
   await list();
-};
-export const groupQueue = () => {
-  mediaGroupQueue(queueQuery.value);
 };

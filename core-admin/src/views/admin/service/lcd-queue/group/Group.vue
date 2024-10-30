@@ -5,6 +5,7 @@
       v-model:selected-keys="keys"
       :columns="columns.columns"
       row-key="sizeId"
+      :data="table.data"
       :row-selection="{
         selectedRowKeys: keys
       }"
@@ -16,12 +17,12 @@
 </template>
 
 <script setup lang="ts">
-import { keys } from "../data/table";
+import { keys, table } from "../data/table";
 import columns from "../data/column";
-import { groupQueue } from "../data/curd";
+import { list } from "../data/curd";
 
 onMounted(() => {
-  groupQueue();
+  list();
 });
 </script>
 

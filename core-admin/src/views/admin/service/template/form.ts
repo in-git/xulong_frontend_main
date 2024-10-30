@@ -7,7 +7,7 @@ export const getFiledList = () => {
     {
       param: "salePrice",
       template: "",
-      title: "零售价"
+      title: "促销价"
     },
     {
       param: "memberPrice",

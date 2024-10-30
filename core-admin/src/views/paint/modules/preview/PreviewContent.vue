@@ -42,8 +42,8 @@
           </a-button>
         </div>
       </div>
-      <div class="flex-1">
-        <div class="w-100 h-100 flex flex-s">
+      <div class="flex-1 h-full overflow-auto">
+        <div class="w-100 h-full flex flex-s">
           <img class="w-80 h-80" :src="previewImageSrc" />
         </div>
       </div>
