@@ -22,7 +22,8 @@
             <Scope v-model="stationQuery.scope" @change="getStationList" />
           </div>
         </div>
-        <div>
+        <div class="flex gap-2">
+          <Translate />
           <a-button @click="allocate">{{ t["分配"] }}</a-button>
           <span v-auth>
             <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
@@ -49,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { delStation } from "@/api/service/station/station";
+import { delStation, recoverStation } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
@@ -60,6 +61,8 @@ import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";
 import StationTable from "./table/Table.vue";
 import { stationColumns } from "./table/data";
+import { resp } from "@/utils/form";
+import Translate from "./allocate/Translate.vue";
 
 const t = translate("基站管理");
 const tc = translate("公共模块");

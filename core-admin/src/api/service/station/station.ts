@@ -66,3 +66,33 @@ export function manageList(query: IQuery) {
     params: query
   });
 }
+
+export const recoverStation = (data: string[]) => {
+  return http.request({
+    url: "/station/station/recover",
+    method: "post",
+    data
+  });
+};
+
+interface Translate {
+  list: string[];
+  to: string;
+}
+export const shiftStation = (data: Translate) => {
+  return http.request({
+    url: "/station/station/shift",
+    method: "post",
+    data
+  });
+};
+
+export const shiftStationByStore = (from: string, to: string) =>
+  http.request({
+    url: `/station/station/shift`,
+    method: "post",
+    params: {
+      from,
+      to
+    }
+  });

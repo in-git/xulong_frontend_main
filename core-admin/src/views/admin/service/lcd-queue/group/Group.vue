@@ -1,29 +1,43 @@
 <template>
   <div>
-    <a-button type="primary" class="mb-[1rem]">刷新</a-button>
+    <a-button type="primary" class="mb-[1rem]" @click="list">刷新</a-button>
     <a-table
       v-model:selected-keys="keys"
       :columns="columns.columns"
-      row-key="sizeId"
+      row-key="batchName"
+      @row-click="getDetail"
       :data="table.data"
       :row-selection="{
         selectedRowKeys: keys
       }"
+      @page-size-change="pageSizeChange"
+      @page-change="pageChange"
       :scroll="{
         x: '110%'
       }"
-    ></a-table>
+    >
+    </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { keys, table } from "../data/table";
+import { keys, query, table } from "./table";
 import columns from "../data/column";
-import { list } from "../data/curd";
+import { getDetail, list } from "./curd";
 
 onMounted(() => {
   list();
 });
+
+const pageChange = (page: number) => {
+  query.value.pageNum = page;
+  list();
+};
+
+const pageSizeChange = (pageSize: number) => {
+  query.value.pageNum = pageSize;
+  list();
+};
 </script>
 
 <style lang="scss" scoped></style>

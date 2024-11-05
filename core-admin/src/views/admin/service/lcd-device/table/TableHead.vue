@@ -63,7 +63,10 @@
         </div>
         <div>
           <a-button-group>
+            <TranslateByStore />
+            <Translate />
             <a-button @click="combinedScreen">联屏</a-button>
+            <a-button :disabled="keys.length === 0" @click="recoverDevice">回收</a-button>
             <a-button @click="batchDisplay('1')">{{ t["批量显示"] }}</a-button>
             <a-button @click="batchDisplay('0')">{{ t["批量隐藏"] }}</a-button>
           </a-button-group>
@@ -86,7 +89,7 @@ import {
   deviceConfig,
   lcdManifest,
   lcdRelations,
-  mediaLink
+  recover
 } from "@/api/service/lcd-device/lcd-device";
 
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
@@ -97,6 +100,8 @@ import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
 import { keys, query } from "../data/table";
 import Time from "./Time.vue";
+import Translate from "./Translate.vue";
+import TranslateByStore from "./TranslateByStore.vue";
 
 const displayLink = ref();
 const updateConfig = {
@@ -143,7 +148,9 @@ const changeScope = () => {
   query.value.pageNum = 1;
   list();
 };
-
+const recoverDevice = () => {
+  resp(recover, keys.value);
+};
 const batchDisplay = async (display: "1" | "0") => {
   await resp(deviceConfig, {
     display,

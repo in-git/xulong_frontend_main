@@ -155,6 +155,13 @@ export const deviceConfig = (config: DeviceConfig) => {
     data: config
   });
 };
+
+export const recover = (data: string[]) =>
+  http.request({
+    url: `media/device/recover`,
+    method: "post",
+    data
+  });
 type ChangeTheme = {
   mediaIds?: string[];
   labels: string[];
@@ -186,3 +193,23 @@ export const mediaLink = (data: MediaLink) => {
     data
   });
 };
+
+interface MediaShift {
+  list: string[];
+  to: string;
+}
+export const mediaShift = (data: MediaShift) =>
+  http.request({
+    url: `media/device/shift`,
+    method: "post",
+    data
+  });
+export const shiftByStore = (from: string, to: string) =>
+  http.request({
+    url: `media/device/shift`,
+    method: "get",
+    params: {
+      from,
+      to
+    }
+  });

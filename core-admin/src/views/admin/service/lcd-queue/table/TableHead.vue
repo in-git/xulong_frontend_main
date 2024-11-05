@@ -19,31 +19,18 @@
 
           <a-col :span="6">
             <div class="flex gc-12">
-              <a-button>{{ tc["刷新"] }}</a-button>
               <a-button type="primary" @click="search()">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
       </a-form>
-
-      <div>
-        <div class="flex gc-12">
-          <!-- <a-button type="primary" @click="showForm = true">
-            新建
-            <template #icon>
-              <IconPlus />
-            </template>
-          </a-button> -->
-          <a-button type="primary" @click="list">{{ tc["刷新"] }}</a-button>
-        </div>
-      </div>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { list, search } from "../data/curd";
-import { query } from "../data/table";
+import { list, search } from "../group/curd";
+import { query } from "../group/table";
 
 const tc = translate("公共模块");
 const t = translate("下发记录");

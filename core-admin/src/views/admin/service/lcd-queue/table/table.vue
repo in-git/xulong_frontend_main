@@ -2,15 +2,15 @@
   <div>
     <TableHead />
     <a-table
-      :loading="table.loading"
-      :data="table.data"
+      :loading="detailData.loading"
+      :data="detailData.data"
       :bordered="false"
       class="table-container"
       :columns="formatColumns(columns.columns, '下发记录')"
       :pagination="{
-        total: query.total,
-        pageSize: query.pageSize,
-        current: query.pageNum
+        total: detailQuery.total,
+        pageSize: detailQuery.pageSize,
+        current: detailQuery.pageNum
       }"
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
@@ -48,17 +48,14 @@ import { formatColumns, getOptionLabel } from "@/utils/form";
 import router from "@/router";
 import { lightQueueStatus } from "../../light-queue/data/options";
 import columns from "../data/column";
-import { list } from "../data/curd";
+import { list } from "../group/curd";
 import { triggerTypeOptions } from "../data/options";
-import { keys, query, table } from "../data/table";
-import TableHead from "./TableHead.vue";
 
-onMounted(async () => {
-  await list();
-});
+import TableHead from "./TableHead.vue";
+import { detailData, detailQuery } from "./data";
 
 const pageChange = (page: number) => {
-  query.value.pageNum = page;
+  detailQuery.value.pageNum = page;
   list();
 };
 const detail = (name: string) => {
@@ -70,7 +67,7 @@ const detail = (name: string) => {
   });
 };
 const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
+  detailQuery.value.pageNum = pageSize;
   list();
 };
 </script>

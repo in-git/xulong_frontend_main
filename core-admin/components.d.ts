@@ -28,6 +28,9 @@ declare module 'vue' {
     ScopeScope: (typeof import("./src/components/scope/Scope.vue"))["default"]
     SelectorDeviceGroup: (typeof import("./src/components/selector/DeviceGroup.vue"))["default"]
     SelectorDeviceSelector: (typeof import("./src/components/selector/DeviceSelector.vue"))["default"]
+    Store: (typeof import("./src/components/selector/StoreSelector.vue"))["default"]
+    StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
+    StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
     SysOptions: typeof import('./src/components/options/SysOptions.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
   }
