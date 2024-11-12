@@ -1,6 +1,6 @@
 /* eslint-disable import/prefer-default-export */
 import { allowPaste } from "@/data/bus/stage";
-import { App, nextTick } from "vue";
+import { App } from "vue";
 
 export const noPaste = (app: App) => {
   app.directive("noPaste", {

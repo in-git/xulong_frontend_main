@@ -54,7 +54,6 @@ import { delStation, recoverStation } from "@/api/service/station/station";
 import useTableConfig from "@/hook/useTableConfig";
 
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
-import { onMounted, ref, onUnmounted } from "vue";
 import InDelete from "../../components/InDelete.vue";
 import { getStationList, resetQuery, showStation, stationQuery } from "./data";
 import StationForm from "./form/Form.vue";

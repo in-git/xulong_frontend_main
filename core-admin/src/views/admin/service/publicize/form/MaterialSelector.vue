@@ -45,8 +45,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
-
 const tc = translate("公共模块");
 const emit = defineEmits(["upload", "del"]);
 

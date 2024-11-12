@@ -15,7 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
 
 interface PublishTime {

@@ -28,6 +28,7 @@
         </a-form-item>
 
         <a-form-item :disabled="!!themForm.groupsId" required :label="t['分类']" field="category">
+          <lcd-theme-selector v-model="themForm.category"></lcd-theme-selector>
           <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 
@@ -61,11 +62,10 @@ import { isList } from "@/data/system/selection";
 import { updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { showBoard, showForm, themForm } from "../data/form";
-import { getCategoryList } from "../data/curd";
 import { componentList } from "../board/data/data";
 
 const t = translate("公共模块");
-const themeCategoryList = ref();
+const themeCategoryList = ref<any[]>([]);
 const loading = ref(false);
 const resolutionId = ref();
 const resolutionList = ref<IResolution[]>([]);
@@ -87,7 +87,6 @@ const selectResolution = (item: IResolution) => {
 
 onMounted(async () => {
   if (!themForm.value.groupsId) {
-    themeCategoryList.value = await getCategoryList();
     const data = await listResolution({
       pageNum: 1,
       pageSize: 30,

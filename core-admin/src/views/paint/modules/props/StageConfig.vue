@@ -48,8 +48,6 @@ import {
   stageConfig
 } from "@/data/bus/stage";
 
-import { watch } from "vue";
-
 const t = translate("模板模块");
 
 watch(stageConfig.value, () => {

@@ -134,7 +134,6 @@ import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
-import { onMounted, ref, watch } from "vue";
 
 import TextPosition from "./TextPosition.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";

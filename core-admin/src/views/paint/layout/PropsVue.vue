@@ -15,7 +15,6 @@ import { propMode } from "@/data/bus/stage";
 
 import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
-import { ref, watch } from "vue";
 
 const t = translate("模板模块");
 const mode = ref("1");

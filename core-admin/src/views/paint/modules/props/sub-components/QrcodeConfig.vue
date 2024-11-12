@@ -41,8 +41,6 @@ import XCollapse from "@/components/collapse/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { colorList } from "@/data/system/selection";
 
-import { watch } from "vue";
-
 import { getColorList } from "../../data/common";
 
 const t = translate("模板模块");

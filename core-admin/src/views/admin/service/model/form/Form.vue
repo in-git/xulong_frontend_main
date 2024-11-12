@@ -60,8 +60,6 @@
 
 <script setup lang="ts">
 import { resp } from "@/utils/form";
-import { ref, onMounted } from "vue";
-
 import { deviceColorList } from "@/data/system/selection";
 import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";

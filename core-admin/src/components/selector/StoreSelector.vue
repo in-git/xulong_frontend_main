@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { fetchStoreData, storeList } from "@/api/selector/store";
+import { fetchStoreData, storeList } from "@/api/selector/selector";
 
 const selectedKeys = defineModel<string[]>();
 

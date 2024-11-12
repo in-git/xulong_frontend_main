@@ -20,7 +20,6 @@
 import { changeTheme } from "@/api/service/lcd-device/lcd-device";
 
 import { resp } from "@/utils/form";
-import { ref, watch } from "vue";
 
 const active = ref("1");
 const tc = translate("公共模块");

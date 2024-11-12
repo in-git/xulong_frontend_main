@@ -35,7 +35,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 

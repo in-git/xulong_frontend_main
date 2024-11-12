@@ -1,7 +1,7 @@
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
 export const table = ref<TableConfig<any>>({
-  rowKey: "",
+  rowKey: "id",
   data: [],
   loading: false
 });

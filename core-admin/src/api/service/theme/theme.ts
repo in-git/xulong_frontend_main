@@ -3,7 +3,7 @@
 import http from "@/api/config/http";
 import { IQuery, IResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
-import { LcdTheme } from "./types";
+import { LcdTheme, ThemeCategory } from "./types";
 
 export function listTheme(query?: Partial<IQuery>) {
   return http.request({
@@ -88,6 +88,40 @@ export const copyTheme = (data: CopyData) => {
 export const delThemeGroup = (id: string) => {
   return http.request({
     url: `/theme/template/groups/${id}`,
+    method: "delete"
+  });
+};
+
+export const themeCategory = (query?: IQuery) =>
+  http.request({
+    url: `theme/category/tree`,
+    params: query
+  });
+
+export const addThemeCategory = (data: ThemeCategory) =>
+  http.request({
+    url: `theme/category`,
+    method: "post",
+    data
+  });
+
+export const updateCategory = (data: ThemeCategory) =>
+  http.request({
+    url: `theme/category`,
+    method: "put",
+    data
+  });
+
+export const themeCategoryDetail = (id: string) => {
+  return http.request({
+    url: `theme/category/${id}`,
+    method: "get"
+  });
+};
+
+export const delThemeCategory = (id: string) => {
+  return http.request({
+    url: `theme/category/${id}`,
     method: "delete"
   });
 };

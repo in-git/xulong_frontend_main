@@ -41,7 +41,7 @@ import { Goods } from "@/api/service/goods/types";
 
 import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
-import { ref, watch } from "vue";
+
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
 import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";

@@ -85,7 +85,7 @@ import {
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
-import { ref, onMounted, CSSProperties } from "vue";
+import { CSSProperties } from "vue";
 
 import { resolutionList } from "@/views/paint/layout/init";
 import { getDictList } from "@/api/service/dict/utils";

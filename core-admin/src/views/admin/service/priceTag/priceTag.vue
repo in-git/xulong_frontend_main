@@ -355,7 +355,7 @@ import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+
 import { queryModel } from "@/api/service/model/model";
 import { useQuery } from "@/hook/useTableConfig";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";

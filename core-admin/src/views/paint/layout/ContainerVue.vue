@@ -44,7 +44,6 @@ import { IStage } from "@/interface/shape/IStage";
 import { DynamicText } from "@/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
-import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";

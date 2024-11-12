@@ -39,7 +39,3 @@ export const search = () => {
   query.value.pageNum = 1;
   list();
 };
-export const getCategoryList = async () => {
-  const data = await getDictList(DICT_ENUM.THEME_CATEGORY);
-  return data;
-};

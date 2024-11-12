@@ -24,13 +24,7 @@
       </div>
       <div class="flex text-nowrap gc-8 align-center my-12">
         <div>{{ tc["分类"] }}</div>
-        <a-select
-          v-model="query.category"
-          allow-clear
-          :options="themeCategoryList"
-          @change="getList"
-        >
-        </a-select>
+        <LcdThemeSelector v-model="query.category"></LcdThemeSelector>
       </div>
       <a-spin :loading="loading" class="w-100">
         <div class="grid grid-cols-2 gap-4">
@@ -65,15 +59,11 @@
 <script setup lang="ts">
 import { listTheme } from "@/api/service/theme/theme";
 import { LcdGroup } from "@/api/service/theme/types";
-
-import { ref, watch, onMounted } from "vue";
 import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
-import { getCategoryList } from "../../../theme/data/curd";
 
-const themeCategoryList = ref();
 const t = translate("LCD设备");
 const tc = translate("公共模块");
 const templateList = ref<LcdGroup[]>();
@@ -131,9 +121,6 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
-onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-});
 </script>
 
 <style lang="scss" scoped>

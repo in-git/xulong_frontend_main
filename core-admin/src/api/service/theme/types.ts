@@ -27,3 +27,15 @@ export interface LcdGroup {
   count: number;
   items: LcdTheme[];
 }
+
+export interface ThemeCategory {
+  categoryId: string;
+  categoryName: string;
+  status: string;
+  parentId: string;
+  deptId: string;
+  createBy: string;
+  createTime: string;
+  updateBy: null;
+  updateTime: null;
+}

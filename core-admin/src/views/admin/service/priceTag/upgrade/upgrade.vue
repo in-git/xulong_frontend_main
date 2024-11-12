@@ -71,7 +71,6 @@ import { lightColor } from "@/data/system/selection";
 
 import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
-import { ref, onMounted } from "vue";
 
 const t = translate("价签管理");
 const lightConfig = ref({

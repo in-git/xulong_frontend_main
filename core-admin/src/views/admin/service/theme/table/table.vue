@@ -79,7 +79,7 @@ import { copyTheme, delThemeGroup, priority, themeFunc } from "@/api/service/the
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Message, Modal } from "@arco-design/web-vue";
 import { resp } from "@/utils/form";
-import { ref, onMounted } from "vue";
+
 import { copyText } from "@/utils/utils";
 import { list } from "../data/curd";
 import { query, table } from "../data/table";

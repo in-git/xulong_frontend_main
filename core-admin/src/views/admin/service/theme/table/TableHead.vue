@@ -15,14 +15,7 @@
               />
             </a-form-item>
             <a-form-item :label="tc['分类']">
-              <a-radio-group
-                v-model="query.category"
-                allow-clear
-                :options="themeCategoryList"
-                class="w-fit"
-                @clear="search"
-                @change="search"
-              />
+              <lcd-theme-selector @change="search" v-model="query.category" />
             </a-form-item>
             <a-form-item :label="tc['数据范围']">
               <a-radio-group
@@ -56,10 +49,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { create, getCategoryList, search, list } from "../data/curd";
+import { create, search, list } from "../data/curd";
 import { query } from "../data/table";
 
 const tc = translate("公共模块");
@@ -74,14 +65,6 @@ const options = [
     value: ENUM_DATA_SCOPE.SELF
   }
 ];
-const themeCategoryList = ref();
-onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-  themeCategoryList.value.unshift({
-    label: tc.value["所有"],
-    value: ""
-  });
-});
 
 const onChange = (page: number) => {
   query.value.pageNum = page;

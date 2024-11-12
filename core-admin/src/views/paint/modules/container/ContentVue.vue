@@ -51,7 +51,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
 import { collide, range } from "@/utils/utils";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";

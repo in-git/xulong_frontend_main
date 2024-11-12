@@ -45,7 +45,6 @@ import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
 
 import { resp } from "@/utils/form";
-import { watch, onUnmounted } from "vue";
 import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { dispatchModal, form } from "../../data/form";

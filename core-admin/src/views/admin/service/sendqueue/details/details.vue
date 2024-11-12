@@ -90,7 +90,7 @@ import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel, getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { getColumns } from "@/views/admin/utils/form";
-import { computed, onMounted, ref, watch } from "vue";
+
 import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);

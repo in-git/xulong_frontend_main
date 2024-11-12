@@ -16,6 +16,7 @@ declare module 'vue' {
     Drag: typeof import('./src/components/drag/index.vue')['default']
     DragHeader: (typeof import("./src/components/drag/header.vue"))["default"]
     Header: typeof import('./src/components/drag/header.vue')['default']
+    LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
     Major: typeof import('./src/components/major/Major.vue')['default']
     MajorMajor: (typeof import("./src/components/major/Major.vue"))["default"]
     ModelOptions: typeof import('./src/components/options/ModelOptions.vue')['default']

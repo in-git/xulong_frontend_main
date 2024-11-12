@@ -57,7 +57,6 @@ import { listGoods } from "@/api/service/goods/goods";
 import { templateQuery } from "@/api/service/template/template";
 
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref, watch } from "vue";
 import { goodColumns } from "../columns";
 // eslint-disable-next-line import/no-cycle
 import { form, goodsList, productKeys } from "../index";

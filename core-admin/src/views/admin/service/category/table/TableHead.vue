@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> List </template>
+      <template #title> 主题分类 </template>
 
       <a-form
         :model="{}"
@@ -12,7 +12,7 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="Value 1">
+            <a-form-item label="分类名称">
               <a-input v-model="query.value" allow-clear @clear="search" @keydown.enter="search" />
             </a-form-item>
           </a-col>
