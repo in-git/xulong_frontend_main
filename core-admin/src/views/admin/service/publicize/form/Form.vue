@@ -97,6 +97,7 @@
             :type="form.timeType"
             @del="delTime(item.id)"
             @update:week="updateWeek"
+            v-model="item.raw"
           ></TimeSelector>
         </div>
         <template #extra>
@@ -180,7 +181,8 @@ const addTime = () => {
     start: "",
     end: "",
     work: [],
-    id: nanoid()
+    id: nanoid(),
+    raw: undefined
   });
 };
 

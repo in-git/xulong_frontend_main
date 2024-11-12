@@ -26,7 +26,7 @@ interface PublishTime {
 
 const tc = translate("公共模块");
 
-const time = ref();
+const time = defineModel<any>();
 const emit = defineEmits(["update:value", "del", "update:week"]);
 const props = defineProps<{ value: PublishTime; type: ScheduleTypeEnum }>();
 const data = ref<PublishTime>({
@@ -64,27 +64,6 @@ const setDate = () => {
   data.value.end = end;
   emit("update:value", data.value);
 };
-
-watch(
-  props,
-  () => {
-    /* 回显日期 */
-    if ([ScheduleTypeEnum.ONE_TIME, ScheduleTypeEnum.CUSTOM_DATE].includes(props.type)) {
-      if (props.value.start && props.value.end) {
-        time.value = [
-          `${props.value.start} ${props.value.work[0]}`,
-          `${props.value.end} ${props.value.work[1]}`
-        ];
-      }
-    } else if (props.type === ScheduleTypeEnum.DAILY) {
-      time.value = [`${props.value.start}`, `${props.value.end}`];
-    } else if (props.type === ScheduleTypeEnum.WEEKLY) {
-      time.value = [`${props.value.start}`, `${props.value.end}`];
-    }
-    data.value = props.value;
-  },
-  { deep: true, immediate: true }
-);
 </script>
 
 <style lang="scss" scoped></style>

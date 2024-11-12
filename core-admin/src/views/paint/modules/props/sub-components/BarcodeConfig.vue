@@ -25,6 +25,10 @@
           @change="rotate"
         ></a-switch>
       </a-form-item>
+
+      <a-form-item label="类型">
+        <a-select :options="typeOptions" v-model="currentShape.encoding"> </a-select>
+      </a-form-item>
     </a-form>
   </x-collapse>
 </template>
@@ -50,6 +54,16 @@ const onChange = async () => {
   currentShape.value.src = barcode.data;
 };
 
+const typeOptions = [
+  {
+    label: "CODE128",
+    value: "CODE128"
+  },
+  {
+    label: "EAN13",
+    value: "EAN13"
+  }
+];
 const rotate = () => {
   if (currentShape.value.rotate === "0") {
     const temp = JSON.stringify(currentShape.value.w);

@@ -5,6 +5,7 @@ interface PublishTime {
   end: string;
   work: string[];
   id: string;
+  raw: any;
 }
 
 interface Material {

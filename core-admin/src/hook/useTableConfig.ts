@@ -28,6 +28,7 @@ export default (columns: Array<any>) => {
     type: "checkbox",
     onlyCurrent: false
   } as any);
+
   const tableConfig = ref({
     pageSize: 10,
     total: 0,
