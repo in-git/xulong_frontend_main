@@ -15,6 +15,7 @@
               />
             </a-form-item>
             <a-form-item :label="tc['分类']">
+              <a-button @click="getAll" class="mr-4"> {{ tc["所有"] }} </a-button>
               <ThemeCategory @change="search" v-model="query.category" />
               <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
@@ -67,7 +68,10 @@ const options = [
     value: ENUM_DATA_SCOPE.SELF
   }
 ];
-
+const getAll = () => {
+  query.value.category = "";
+  search();
+};
 const onChange = (page: number) => {
   query.value.pageNum = page;
   list();

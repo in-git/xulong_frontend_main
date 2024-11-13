@@ -9,17 +9,20 @@ import { themeCategoryList } from "@/api/selector/selector";
 
 const emit = defineEmits(["change"]);
 const modalValue = defineModel<string>();
-console.log(themeCategoryList.value);
+
 const onChange = () => {
-  emit("change", modalValue.value);
+  emit("change");
 };
+
 const data = computed(() => {
-  return themeCategoryList.value.map((v) => {
+  let result = themeCategoryList.value.map((v) => {
     return {
       label: v.label,
       value: v.id
     };
   });
+
+  return result;
 });
 </script>
 
