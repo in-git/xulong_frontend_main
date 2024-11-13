@@ -23,6 +23,7 @@
                 {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") }}
               </div>
             </a-menu-item>
+            <a-divider />
             <a-menu-item v-auth>
               <a :href="langFile" download="file.xlsx" target="_blank">
                 {{ t["翻译文件"] }}<icon-download />

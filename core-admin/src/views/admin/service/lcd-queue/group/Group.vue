@@ -3,7 +3,7 @@
     <a-button type="primary" class="mb-[1rem]" @click="list">刷新</a-button>
     <a-table
       v-model:selected-keys="keys"
-      :columns="columns.columns"
+      :columns="formatColumns(columns.columns, '下发记录')"
       row-key="batchName"
       @row-click="getDetail"
       :data="table.data"
@@ -24,6 +24,7 @@
 import { keys, query, table } from "./table";
 import columns from "../data/column";
 import { getDetail, list } from "./curd";
+import { formatColumns } from "@/utils/form";
 
 onMounted(() => {
   list();

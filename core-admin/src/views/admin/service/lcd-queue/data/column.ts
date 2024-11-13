@@ -20,11 +20,10 @@ const columns: any[] = [
     key: "wait"
   },
   {
-    title: "创建时间",
+    title: "发送时间",
     dataIndex: "createTime",
     key: "createTime"
   },
-
   {
     title: "批次名称",
     dataIndex: "batchName",

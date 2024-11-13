@@ -6,7 +6,7 @@ import {
   unboundMedia
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
-import { getTheme, listTheme } from "@/api/service/theme/theme";
+import { listTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { getUserProfile } from "@/api/service/user";
 import { queryModel } from "@/api/service/model/model";

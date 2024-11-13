@@ -2,7 +2,7 @@ import { TableColumnData } from "@arco-design/web-vue";
 
 const columns: TableColumnData[] = [
   {
-    title: "主题名称",
+    title: "分类名称",
     dataIndex: "label",
     align: "center"
   },

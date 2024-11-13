@@ -1,14 +1,16 @@
 import { updateLang } from "./api/service/user";
-import { setLanguage } from "./store/modules/system/system.utils";
 
 export const langList = ref([] as Array<any>);
 const host = import.meta.env.VITE_BASEURL;
+const lang = import.meta.env.VITE_LANG;
 
+export const msgData = ref();
 export const setLang = async (lang: string) => {
   const url = `${host}/profile/language/${lang}.json`;
+  localStorage.setItem("lang", lang);
   const getLang = await axios.get(url);
   const { data } = getLang;
-  setLanguage(lang, data);
+  msgData.value = data;
 };
 
 export const updateUserLang = async (lang: string) => {
@@ -22,5 +24,8 @@ export const getLangList = async () => {
   const langConfig = await axios.get<any>(mapUrl);
   const { data } = langConfig.data;
   langList.value = data;
+  const language = localStorage.getItem("lang") || lang;
+  await setLang(language);
+
   return data;
 };

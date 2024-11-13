@@ -1,23 +1,15 @@
-import { setLang } from "@/i18n";
-import { getLanguage } from "@/store/modules/system/system.utils";
+import { msgData, setLang } from "@/i18n";
+import { useLanguageStore } from "@/store/modules/lang/lang";
+
 import { TableColumnData } from "@arco-design/web-vue";
 
 const mode = import.meta.env.VITE_LANG;
-export const translate = (module: string): Ref<any> => {
+export const translate = (moduleName: string): Ref<any> => {
   return computed(() => {
-    const lang = getLanguage();
-    if (!lang.value.message) {
-      const { message, local } = lang.value;
-      if (message) {
-        setLang(local);
-      } else {
-        setLang(mode);
-      }
+    if (!msgData.value) {
+      return null;
     }
-    if (!lang.value.message) {
-      return {};
-    }
-    return lang.value.message[module];
+    return msgData.value[moduleName];
   });
 };
 export function useTranslateTable(module: string, columns: Array<any>) {
