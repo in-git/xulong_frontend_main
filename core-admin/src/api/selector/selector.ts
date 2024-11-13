@@ -14,7 +14,5 @@ export const fetchStoreData = async () => {
 
 export const fetchThemeCategory = async () => {
   const data = await themeCategory();
-  console.log(data.data);
-
   themeCategoryList.value = data.data;
 };

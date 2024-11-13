@@ -29,7 +29,6 @@
 
         <a-form-item :disabled="!!themForm.groupsId" required :label="t['分类']" field="category">
           <lcd-theme-selector v-model="themForm.category"></lcd-theme-selector>
-          <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>

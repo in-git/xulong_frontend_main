@@ -15,7 +15,8 @@
               />
             </a-form-item>
             <a-form-item :label="tc['分类']">
-              <lcd-theme-selector @change="search" v-model="query.category" />
+              <ThemeCategory @change="search" v-model="query.category" />
+              <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
             <a-form-item :label="tc['数据范围']">
               <a-radio-group
@@ -52,6 +53,7 @@
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { create, search, list } from "../data/curd";
 import { query } from "../data/table";
+import ThemeCategory from "./ThemeCategory.vue";
 
 const tc = translate("公共模块");
 
