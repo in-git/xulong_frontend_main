@@ -1,17 +1,12 @@
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { ThemeCategory } from "@/api/service/theme/types";
 
-export const table = ref<TableConfig<any>>({
-  rowKey: "id",
-  data: [],
-  loading: false
+export const queryObj = {};
+export const table = useTable<ThemeCategory>({
+  rowKey: "categoryId"
 });
-
 // 查询参数
-export const query = ref<IQuery>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc"
+export const query = useQuery({
+  ...queryObj
 });
 
 // 已选中的元素数组

@@ -16,15 +16,15 @@ export const goodsData = ref<GoodsData>({
   selectedKeys: [],
   current: undefined
 });
-
-export const goodsQuery = ref<IQuery>({
-  total: 0,
-  pageNum: 1,
-  pageSize: 10,
+let queryObj = {
   keyword: "",
   orderByColumn: "goods_id",
   isAsc: "desc",
   barCode: ""
+};
+
+export const goodsQuery = useQuery({
+  ...queryObj
 });
 export const goodsKeys = ref<string[]>([]);
 
@@ -46,4 +46,10 @@ export const cellClick = (data: any) => {
 export const search = () => {
   goodsQuery.value.pageNum = 1;
   loadGoods();
+};
+
+export const resetQuery = () => {
+  goodsQuery.value = useQuery({
+    ...queryObj
+  }).value;
 };

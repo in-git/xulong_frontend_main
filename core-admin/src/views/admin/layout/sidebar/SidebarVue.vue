@@ -55,9 +55,11 @@ import { openLink } from "@/utils/utils";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { useCloned } from "@vueuse/core";
 import { useRoute, useRouter } from "vue-router";
-import { currentRouter, routerList } from "../data";
+import { currentRouter } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
+import { systemStore } from "@/store/modules/system/system";
 
+const store = systemStore();
 const selectedMenus = ref<string[]>([]);
 function convertToCamelCase(input: string): string {
   return input
@@ -75,7 +77,7 @@ const menuList = ref<Routers[]>([]);
 const findInfo = (data: any[], path: string) => {
   data.forEach((e) => {
     if (e.path === path) {
-      const isExist = routerList.value.find((v) => {
+      const isExist = store.$state.routerList.find((v: any) => {
         if (v.key === `/${e.path}/`) {
           return v;
         }
@@ -87,7 +89,7 @@ const findInfo = (data: any[], path: string) => {
       };
 
       if (!isExist) {
-        routerList.value.push(item);
+        store.$state.routerList.push(item);
       }
 
       currentRouter.value = useCloned(item).cloned.value;
@@ -113,6 +115,9 @@ const onClickMenuItem = async (item: string) => {
     }
   });
   findInfo(menuList.value, item);
+  setTimeout(() => {
+    window.location.reload(); // 使用 true 强制从服务器重新加载，而不是从缓存
+  }, 100);
 };
 watch(
   route,

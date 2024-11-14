@@ -14,9 +14,14 @@
 </template>
 
 <script setup lang="ts">
+import { resetQuery } from "./data/curd";
 import { showForm } from "./data/form";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
+
+onUnmounted(() => {
+  resetQuery();
+});
 </script>
 
 <style lang="scss" scoped></style>

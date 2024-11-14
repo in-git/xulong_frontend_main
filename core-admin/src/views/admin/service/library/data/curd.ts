@@ -2,7 +2,7 @@ import { deleteLibrary, getLibrary, libraryList } from "@/api/service/library/li
 import { librarySizeList } from "@/api/service/library/size";
 import { resp } from "@/utils/form";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "./form";
-import { libraryQuery, librarySizeData, libraryTable } from "./table";
+import { libraryQuery, librarySizeData, libraryTable, queryObj } from "./table";
 
 export const listLibrary = async () => {
   libraryTable.value.loading = true;
@@ -36,4 +36,10 @@ export const editLibrary = async (id: string) => {
 export const delLibrary = async (id: string) => {
   await resp(deleteLibrary, [id]);
   listLibrary();
+};
+
+export const resetQuery = () => {
+  libraryQuery.value = useQuery({
+    ...queryObj
+  }).value;
 };

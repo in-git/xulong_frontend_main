@@ -38,7 +38,7 @@
               ></a-pagination>
             </a-form-item>
             <div class="flex gc-12">
-              <div v-auth>
+              <div>
                 <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
               </div>
               <a-button @click="search"> {{ tc["刷新"] }}</a-button>

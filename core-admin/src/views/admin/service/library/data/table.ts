@@ -1,6 +1,14 @@
 import { Library, LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { TableConfig } from "@/interface/http/IAxios";
 
+export const queryObj = {
+  name: "",
+  type: "",
+  share: "0",
+  orderByColumn: "res_id",
+  word: "",
+  sizeId: ""
+};
 export const libraryKeys = ref();
 
 export const libraryTable = ref<TableConfig<Library>>({
@@ -8,18 +16,7 @@ export const libraryTable = ref<TableConfig<Library>>({
   loading: false,
   rowKey: ""
 });
-
-export const libraryQuery = ref<IQuery>({
-  pageNum: 1,
-  pageSize: 20,
-  total: 0,
-  sizeId: "",
-  scope: "3",
-  name: "",
-  type: "",
-  share: "0",
-  orderByColumn: "res_id",
-  isAsc: "desc",
-  word: ""
+export const libraryQuery = useQuery({
+  ...queryObj
 });
 export const librarySizeData = ref<LibrarySize[]>([]);

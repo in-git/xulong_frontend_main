@@ -65,7 +65,7 @@ import { userStore } from "@/store/modules/user/user";
 import InDelete from "@/views/admin/components/InDelete.vue";
 
 import { reviewStatusList } from "../../review/data/options";
-import { delLibrary, editLibrary, listLibrary, listLibrarySize } from "../data/curd";
+import { delLibrary, editLibrary, listLibrary, listLibrarySize, resetQuery } from "../data/curd";
 import { libraryTable } from "../data/table";
 import Category from "./Category.vue";
 
@@ -74,6 +74,10 @@ const store = userStore();
 onMounted(async () => {
   await listLibrary();
   await listLibrarySize();
+});
+
+onUnmounted(() => {
+  resetQuery();
 });
 </script>
 

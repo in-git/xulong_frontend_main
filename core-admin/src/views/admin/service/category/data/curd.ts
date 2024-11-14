@@ -1,13 +1,20 @@
-import { delThemeCategory, themeCategory, themeCategoryDetail } from "@/api/service/theme/theme";
+import {
+  delThemeCategory,
+  themeCategoryDetail,
+  themeCategoryList
+} from "@/api/service/theme/theme";
 import { form, resetForm, showForm } from "./form";
-import { keys, query, table } from "./table";
+import { keys, query, queryObj, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await themeCategory(query.value);
-  console.log(data);
-  table.value.data = data.data;
+  const data = await themeCategoryList(query.value);
+  table.value.data = data.rows.map((v: any) => {
+    delete v.children;
+    return v;
+  });
   table.value.loading = false;
+  query.value.total = data.total;
 };
 
 export const edit = async (id?: string) => {
@@ -31,4 +38,10 @@ export const del = async (id?: string) => {
 export const search = () => {
   query.value.pageNum = 1;
   list();
+};
+
+export const resetQuery = () => {
+  query.value = useQuery({
+    ...queryObj
+  }).value;
 };

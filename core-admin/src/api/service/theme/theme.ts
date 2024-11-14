@@ -91,11 +91,14 @@ export const delThemeGroup = (id: string) => {
     method: "delete"
   });
 };
-
-export const themeCategory = (query?: IQuery) =>
+export const themeCategoryList = (query?: IQuery) =>
   http.request({
-    url: `theme/category/tree`,
+    url: `theme/category/list`,
     params: query
+  });
+export const themeCategory = () =>
+  http.request({
+    url: `theme/category/tree`
   });
 
 export const addThemeCategory = (data: ThemeCategory) =>
