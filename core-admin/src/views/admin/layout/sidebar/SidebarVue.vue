@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-menu
-      v-model:open-keys="openKeys"
+      v-model:open-keys="expandKeys"
       v-model:selected-keys="selectedMenus"
       @menu-item-click="onClickMenuItem"
     >
@@ -58,6 +58,8 @@ import { useRoute, useRouter } from "vue-router";
 import { currentRouter } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
 import { systemStore } from "@/store/modules/system/system";
+import { findParentNodes } from "@/utils/tree";
+const expandKeys = ref<string[]>([]);
 
 const store = systemStore();
 const selectedMenus = ref<string[]>([]);
@@ -68,7 +70,6 @@ function convertToCamelCase(input: string): string {
 }
 const userInfo = userStore();
 const route = useRoute();
-const openKeys = ref([]);
 const t = translate("菜单");
 const router = useRouter();
 
@@ -106,6 +107,7 @@ const onClickMenuItem = async (item: string) => {
     openLink(item);
     return;
   }
+  expandKeys.value.push(item);
   router.push({
     path: `/${item}/`
   });
@@ -114,10 +116,9 @@ const onClickMenuItem = async (item: string) => {
       breadcrumbItems.value = findRouterByPath(item, menuList.value) || [];
     }
   });
+
   findInfo(menuList.value, item);
-  setTimeout(() => {
-    window.location.reload(); // 使用 true 强制从服务器重新加载，而不是从缓存
-  }, 100);
+  router.go(1);
 };
 watch(
   route,
