@@ -8,7 +8,7 @@ let queryObj = {
   themeName: "",
   orderByColumn: "create_time",
   queryType: "0",
-  scope: ENUM_DATA_SCOPE.COMMON,
+  scope: ENUM_DATA_SCOPE.ALL,
   category: ""
 };
 // 查询参数

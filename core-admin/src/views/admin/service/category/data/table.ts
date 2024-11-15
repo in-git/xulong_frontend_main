@@ -1,7 +1,9 @@
 import { ThemeCategory } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
-export const queryObj = {};
+export const queryObj: any = {
+  categoryName: ""
+};
 export const table = useTable<ThemeCategory>({
   rowKey: "categoryId"
 });

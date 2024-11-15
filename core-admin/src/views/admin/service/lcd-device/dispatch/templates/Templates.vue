@@ -24,7 +24,10 @@
       </div>
       <div class="flex text-nowrap gc-8 align-center my-12">
         <div>{{ tc["分类"] }}</div>
-        <LcdThemeSelector v-model="query.category"></LcdThemeSelector>
+        <LcdThemeSelector
+          :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
+          v-model="query.category"
+        ></LcdThemeSelector>
       </div>
       <a-spin :loading="loading" class="w-100">
         <div class="grid grid-cols-2 gap-4">
@@ -63,6 +66,7 @@ import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");

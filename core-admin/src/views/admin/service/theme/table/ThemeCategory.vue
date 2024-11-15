@@ -1,28 +1,34 @@
 <template>
-  <div v-if="themeCategoryList.length > 0">
-    <a-radio-group v-model="modalValue" :options="data" @change="onChange"></a-radio-group>
+  <div>
+    <a-radio-group v-model="modalValue" :options="list" @change="onChange"></a-radio-group>
   </div>
 </template>
 
 <script setup lang="ts">
-import { themeCategoryList } from "@/api/selector/selector";
+import { themeCategoryTree } from "@/api/service/theme/theme";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { RadioOption } from "@arco-design/web-vue/es/radio/interface";
 
 const emit = defineEmits(["change"]);
 const modalValue = defineModel<string>();
-
+const list = ref<RadioOption[]>([]);
 const onChange = () => {
   emit("change");
 };
+const getData = async () => {
+  if (list.value.length > 0) return;
+  const data = await themeCategoryTree(ENUM_DATA_SCOPE.ALL);
+  console.log(data.data);
 
-const data = computed(() => {
-  let result = themeCategoryList.value.map((v) => {
+  list.value = data.data.map((v: any) => {
     return {
       label: v.label,
       value: v.label
     };
   });
-
-  return result;
+};
+onMounted(() => {
+  getData();
 });
 </script>
 

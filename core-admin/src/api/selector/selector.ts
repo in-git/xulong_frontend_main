@@ -13,7 +13,7 @@ export const fetchStoreData = async () => {
   }
 };
 
-export const fetchThemeCategory = async () => {
-  const data = await themeCategoryTree(ENUM_DATA_SCOPE.ALL);
+export const fetchThemeCategory = async (scoped: ENUM_DATA_SCOPE) => {
+  const data = await themeCategoryTree(scoped);
   themeCategoryList.value = data.data;
 };

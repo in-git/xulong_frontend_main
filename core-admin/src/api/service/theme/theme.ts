@@ -100,6 +100,7 @@ export const themeCategoryList = (query?: IQuery) =>
 export const themeCategoryTree = (scope: ENUM_DATA_SCOPE) =>
   http.request({
     url: `theme/category/tree`,
+    method: "get",
     params: {
       scope
     }

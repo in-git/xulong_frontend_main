@@ -28,7 +28,10 @@
         </a-form-item>
 
         <a-form-item :disabled="!!themForm.groupsId" required :label="t['分类']" field="category">
-          <lcd-theme-selector v-model="themForm.category"></lcd-theme-selector>
+          <lcd-theme-selector
+            :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
+            v-model="themForm.category"
+          ></lcd-theme-selector>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>
@@ -62,6 +65,7 @@ import { updateTheme } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { showBoard, showForm, themForm } from "../data/form";
 import { componentList } from "../board/data/data";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("公共模块");
 const themeCategoryList = ref<any[]>([]);

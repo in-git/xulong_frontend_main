@@ -16,7 +16,10 @@
 
 <script setup lang="ts">
 import { fetchThemeCategory, themeCategoryList } from "@/api/selector/selector";
-
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+const props = defineProps<{
+  scoped: ENUM_DATA_SCOPE;
+}>();
 const emit = defineEmits(["change"]);
 const selectedKeys = defineModel<string>();
 const onChange = () => {
@@ -24,7 +27,7 @@ const onChange = () => {
 };
 onMounted(async () => {
   if (themeCategoryList.value.length === 0) {
-    await fetchThemeCategory();
+    await fetchThemeCategory(props.scoped);
   }
 });
 </script>
