@@ -1,4 +1,5 @@
 import { ThemeCategory } from "@/api/service/theme/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 export const queryObj = {};
 export const table = useTable<ThemeCategory>({
@@ -6,7 +7,8 @@ export const table = useTable<ThemeCategory>({
 });
 // 查询参数
 export const query = useQuery({
-  ...queryObj
+  ...queryObj,
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 
 // 已选中的元素数组

@@ -65,8 +65,10 @@
           <a-button-group>
             <TranslateByStore />
             <Translate />
-            <a-button @click="combinedScreen">联屏</a-button>
-            <a-button :disabled="keys.length === 0" @click="recoverDevice">回收</a-button>
+            <a-button @click="combinedScreen" v-if="false">联屏</a-button>
+            <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
+              回收
+            </a-button>
             <a-button @click="batchDisplay('1')">{{ t["批量显示"] }}</a-button>
             <a-button @click="batchDisplay('0')">{{ t["批量隐藏"] }}</a-button>
           </a-button-group>

@@ -18,7 +18,7 @@ const data = computed(() => {
   let result = themeCategoryList.value.map((v) => {
     return {
       label: v.label,
-      value: v.id
+      value: v.label
     };
   });
 

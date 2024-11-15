@@ -15,8 +15,10 @@
               />
             </a-form-item>
             <a-form-item :label="tc['分类']">
-              <a-button @click="getAll" class="mr-4"> {{ tc["所有"] }} </a-button>
-              <ThemeCategory @change="search" v-model="query.category" />
+              <div class="flex items-start">
+                <a-button @click="getAll" class="mr-4" type="outline"> {{ tc["所有"] }} </a-button>
+                <ThemeCategory @change="search" v-model="query.category" />
+              </div>
               <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
             <a-form-item :label="tc['数据范围']">

@@ -4,6 +4,7 @@ import http from "@/api/config/http";
 import { IQuery, IResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdTheme, ThemeCategory } from "./types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 export function listTheme(query?: Partial<IQuery>) {
   return http.request({
@@ -96,9 +97,12 @@ export const themeCategoryList = (query?: IQuery) =>
     url: `theme/category/list`,
     params: query
   });
-export const themeCategory = () =>
+export const themeCategoryTree = (scope: ENUM_DATA_SCOPE) =>
   http.request({
-    url: `theme/category/tree`
+    url: `theme/category/tree`,
+    params: {
+      scope
+    }
   });
 
 export const addThemeCategory = (data: ThemeCategory) =>
