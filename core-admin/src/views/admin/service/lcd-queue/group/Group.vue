@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { keys, query, table } from "./table";
-import columns from "../data/column";
+import columns from "../data/group.column";
 import { getDetail, list } from "./curd";
 import { formatColumns } from "@/utils/form";
 

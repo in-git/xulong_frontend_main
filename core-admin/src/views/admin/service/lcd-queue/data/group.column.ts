@@ -29,11 +29,11 @@ const columns: any[] = [
     dataIndex: "batchName",
     key: "batchName"
   },
-  {
-    title: "触发类型",
-    dataIndex: "triggerType",
-    key: "triggerType"
-  },
+  // {
+  //   title: "触发类型",
+  //   dataIndex: "triggerType",
+  //   key: "triggerType"
+  // },
   {
     title: "触发描述",
     dataIndex: "triggerDesc",

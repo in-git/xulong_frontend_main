@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-auth>
     <a-button-group>
       <a-button @click="recycleDevice"> 回收 </a-button>
       <a-popover title="选择门店" trigger="click">

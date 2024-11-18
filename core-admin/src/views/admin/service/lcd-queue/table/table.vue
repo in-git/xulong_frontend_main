@@ -1,6 +1,7 @@
 <template>
   <div>
     <TableHead />
+
     <a-table
       :loading="detailData.loading"
       :data="detailData.data"
@@ -47,7 +48,7 @@ import { formatColumns, getOptionLabel } from "@/utils/form";
 
 import router from "@/router";
 import { lightQueueStatus } from "../../light-queue/data/options";
-import columns from "../data/column";
+import columns from "../data/detail.column";
 import { list } from "../group/curd";
 import { triggerTypeOptions } from "../data/options";
 
