@@ -37,13 +37,10 @@
         <a-textarea v-model="form.description" :max-length="40"></a-textarea>
       </a-form-item>
       <a-form-item field="description" :label="t['旋转']" required>
-        <a-switch
+        <a-radio-group
           v-model="form.flip"
-          checked-value="1"
-          :checked-text="t['旋转']"
-          :unchecked-text="t['正常']"
-          unchecked-value="0"
-        ></a-switch>
+          :options="translateOptions(isOptions, '公共模块')"
+        ></a-radio-group>
       </a-form-item>
 
       <a-divider />
@@ -59,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
+import { resp, translateOptions } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";
@@ -84,6 +81,18 @@ const loadResolution = async () => {
 onMounted(() => {
   loadResolution();
 });
+
+const isOptions = [
+  {
+    label: "是",
+    value: 1
+  },
+  {
+    label: "否",
+    value: 0
+  }
+];
+
 const save = async () => {
   loading.value = true;
   if (form.value.createTime) {
