@@ -9,16 +9,16 @@ const columns = [
     dataIndex: "mediaId",
     key: "mediaId"
   },
-  {
-    title: "分辨率ID",
-    dataIndex: "resolutionId",
-    key: "resolutionId"
-  },
-  {
-    title: "商品ID",
-    dataIndex: "goodsId",
-    key: "goodsId"
-  },
+  // {
+  //   title: "分辨率ID",
+  //   dataIndex: "resolutionId",
+  //   key: "resolutionId"
+  // },
+  // {
+  //   title: "商品ID",
+  //   dataIndex: "goodsId",
+  //   key: "goodsId"
+  // },
   {
     title: "商品名称",
     dataIndex: "goodsName",
@@ -44,11 +44,11 @@ const columns = [
     dataIndex: "salePrice",
     key: "salePrice"
   },
-  {
-    title: "批次名称",
-    dataIndex: "batchName",
-    key: "batchName"
-  },
+  // {
+  //   title: "批次名称",
+  //   dataIndex: "batchName",
+  //   key: "batchName"
+  // },
   {
     title: "发送时间",
     dataIndex: "sendTime",
@@ -59,11 +59,11 @@ const columns = [
     dataIndex: "doneTime",
     key: "doneTime"
   },
-  {
-    title: "重试次数",
-    dataIndex: "retryTimes",
-    key: "retryTimes"
-  },
+  // {
+  //   title: "重试次数",
+  //   dataIndex: "retryTimes",
+  //   key: "retryTimes"
+  // },
   {
     title: "状态",
     dataIndex: "status",
@@ -73,17 +73,12 @@ const columns = [
     title: "触发类型",
     dataIndex: "triggerType",
     key: "triggerType"
-  },
-  {
-    title: "部门ID",
-    dataIndex: "deptId",
-    key: "deptId"
-  },
-  {
-    title: "nlast",
-    dataIndex: "nlast",
-    key: "nlast"
   }
+  // {
+  //   title: "nlast",
+  //   dataIndex: "nlast",
+  //   key: "nlast"
+  // }
 ];
 
 export default { columns };

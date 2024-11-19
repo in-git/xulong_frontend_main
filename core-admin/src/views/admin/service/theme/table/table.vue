@@ -47,8 +47,10 @@
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
-              <div v-auth>
-                <a-button @click.stop="create(item)"> {{ tc["新增"] }} </a-button>
+              <div>
+                <a-button @click.stop="create(item)">
+                  <IconPlus />
+                </a-button>
               </div>
             </template>
           </a-card>

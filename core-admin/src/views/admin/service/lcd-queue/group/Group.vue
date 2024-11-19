@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-button type="primary" class="mb-[1rem]" @click="list">刷新</a-button>
+    <a-button type="primary" class="mb-[1rem]" @click="list">{{ tc["刷新"] }}</a-button>
     <a-table
       v-model:selected-keys="keys"
       :columns="formatColumns(columns.columns, '下发记录')"
@@ -12,10 +12,24 @@
       }"
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
-      :scroll="{
-        x: '110%'
-      }"
     >
+      <template #data="{ record }">
+        <div class="flex gap-4 justify-center">
+          {{ record.timeout }} | {{ record.suc }} | {{ record.wait }}
+        </div>
+      </template>
+      <template #operation>
+        <a-button>详情</a-button>
+      </template>
+      <template #triggerDesc="{ record }">
+        {{
+          getOptionLabel({
+            options: triggerTypeOptions,
+            value: record.triggerType,
+            moduleName: "下发记录"
+          })
+        }}</template
+      >
     </a-table>
   </div>
 </template>
@@ -24,8 +38,10 @@
 import { keys, query, table } from "./table";
 import columns from "../data/group.column";
 import { getDetail, list } from "./curd";
-import { formatColumns } from "@/utils/form";
+import { formatColumns, getOptionLabel } from "@/utils/form";
+import { triggerTypeOptions } from "../data/options";
 
+const tc = translate("公共模块");
 onMounted(() => {
   list();
 });

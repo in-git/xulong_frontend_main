@@ -1,7 +1,7 @@
 <template>
   <div class="template-container">
     <Group></Group>
-    <a-modal :footer="false" fullscreen v-model:visible="displayDetail">
+    <a-modal fullscreen v-model:visible="displayDetail">
       <TableVue />
     </a-modal>
   </div>
