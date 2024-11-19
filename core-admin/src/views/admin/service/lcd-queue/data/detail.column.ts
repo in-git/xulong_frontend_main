@@ -5,7 +5,7 @@ const columns = [
     key: "queueId"
   },
   {
-    title: "媒体ID",
+    title: "设备ID",
     dataIndex: "mediaId",
     key: "mediaId"
   },
@@ -40,7 +40,7 @@ const columns = [
     key: "memberPrice"
   },
   {
-    title: "销售价",
+    title: "促销价",
     dataIndex: "salePrice",
     key: "salePrice"
   },

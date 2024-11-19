@@ -18,9 +18,7 @@
           {{ record.timeout }} | {{ record.suc }} | {{ record.wait }}
         </div>
       </template>
-      <template #operation>
-        <a-button>详情</a-button>
-      </template>
+
       <template #triggerDesc="{ record }">
         {{
           getOptionLabel({
@@ -30,6 +28,11 @@
           })
         }}</template
       >
+      <template #operation>
+        <a-button shape="circle">
+          <IconEye />
+        </a-button>
+      </template>
     </a-table>
   </div>
 </template>
@@ -40,6 +43,7 @@ import columns from "../data/group.column";
 import { getDetail, list } from "./curd";
 import { formatColumns, getOptionLabel } from "@/utils/form";
 import { triggerTypeOptions } from "../data/options";
+import { IconEye } from "@arco-design/web-vue/es/icon";
 
 const tc = translate("公共模块");
 onMounted(() => {

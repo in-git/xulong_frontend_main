@@ -26,13 +26,7 @@
         }}
       </template>
       <template #status="{ record }">
-        {{
-          getOptionLabel({
-            options: lightQueueStatus,
-            value: record.status,
-            moduleName: "下发记录"
-          })
-        }}
+        {{ getQueueStatus(record.status).text }}
       </template>
       <template #goodsName="{ record }">
         <a-link @click="detail(record.goodsName)">
@@ -47,13 +41,13 @@
 import { formatColumns, getOptionLabel } from "@/utils/form";
 
 import router from "@/router";
-import { lightQueueStatus } from "../../light-queue/data/options";
 import columns from "../data/detail.column";
 import { list } from "../group/curd";
 import { triggerTypeOptions } from "../data/options";
 
 import TableHead from "./TableHead.vue";
 import { detailData, detailQuery } from "./data";
+import { getQueueStatus } from "@/data/system/status";
 
 const pageChange = (page: number) => {
   detailQuery.value.pageNum = page;
