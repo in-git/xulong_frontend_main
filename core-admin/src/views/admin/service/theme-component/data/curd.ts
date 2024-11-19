@@ -38,7 +38,7 @@ export const create = async () => {
   });
 };
 export const del = async (id?: string) => {
-  const ids = [`${id}`] || keys.value;
+  const ids = id ? [id] : keys.value;
   await deleteThemeComponents(ids);
   await list();
   keys.value = [];

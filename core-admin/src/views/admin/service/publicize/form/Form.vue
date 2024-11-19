@@ -97,12 +97,13 @@
             :type="form.timeType"
             @del="delTime(item.id)"
             @update:week="updateWeek"
-            v-model="item.raw"
+            :item="item"
+            @change="updateItem"
           ></TimeSelector>
         </div>
         <template #extra>
-          <a-button @click="addTime">{{ tc["新增"] }}</a-button></template
-        >
+          <a-button @click="addTime">{{ tc["新增"] }}</a-button>
+        </template>
         <a-empty v-if="form.publishTime.length === 0" />
       </a-card>
       <NextStep v-model:step="step" :loading="table.loading" />
@@ -131,6 +132,7 @@ import MaterialSelector from "./MaterialSelector.vue";
 import TimeSelector from "./TimeSelector.vue";
 import NextStep from "./NextStep.vue";
 import { planOptions } from "../../scheduled";
+import { PublishTime } from "@/api/service/publicize/types";
 
 const tc = translate("公共模块");
 const step = ref(1);
@@ -153,7 +155,9 @@ const updateWeek = (week: string[]) => {
     e.work = week;
   });
 };
-
+const updateItem = (data: PublishTime) => {
+  console.log("data===========", data);
+};
 const reset = async () => {
   await list();
   resetForm();
