@@ -118,7 +118,6 @@ const onClickMenuItem = async (item: string) => {
   });
 
   findInfo(menuList.value, item);
-  router.go(1);
 };
 watch(
   route,

@@ -63,7 +63,7 @@ const tc = translate("公共模块");
 const options = [
   {
     label: tc.value["公共"],
-    value: ENUM_DATA_SCOPE.COMMON
+    value: ENUM_DATA_SCOPE.ALL
   },
   {
     label: tc.value["本门店"],

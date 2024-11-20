@@ -1,6 +1,4 @@
 import { deleteTheme, getTheme, listTheme } from "@/api/service/theme/theme";
-import { getDictList } from "@/api/service/dict/utils";
-import { DICT_ENUM } from "@/enum/dict.enum";
 import { componentList, componentObj, currentComponent } from "../board/data/data";
 import { resetForm, showForm, themForm } from "./form";
 import { keys, query, table } from "./table";

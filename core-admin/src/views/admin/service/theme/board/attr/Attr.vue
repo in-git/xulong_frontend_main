@@ -24,7 +24,7 @@
       <a-card :title="t['基本操作']" class="mt-12">
         <div class="flex g-8 flex-wrap items-center">
           <a-button status="danger" @click="deleteComponent"> {{ t["删除"] }}</a-button>
-          <a-button v-auth @click="edit"> {{ t["编辑"] }} </a-button>
+          <a-button @click="edit"> {{ t["编辑"] }} </a-button>
           <a-button @click="moveUp"> {{ t["上移一层"] }} </a-button>
           <a-button @click="moveDown"> {{ t["下移一层"] }}</a-button>
         </div>

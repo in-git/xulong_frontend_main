@@ -27,7 +27,12 @@
               </a-list-item>
             </a-list>
           </a-card>
-
+          <a-card :body-style="{ padding: '12px' }" class="mt-4">
+            <div class="flex justify-between align-center">
+              <div>LCD</div>
+              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
+            </div>
+          </a-card>
           <Flip @change="onChange"></Flip>
 
           <a-card :bordered="false" :title="t['分屏']">
@@ -40,13 +45,6 @@
               >
                 <img :src="item.image" height="46" />
               </a-card>
-            </div>
-          </a-card>
-
-          <a-card v-auth :body-style="{ padding: '12px' }" class="mt-4">
-            <div class="flex justify-between align-center">
-              <div>LCD</div>
-              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
           </a-card>
         </div>

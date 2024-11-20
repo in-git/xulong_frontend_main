@@ -47,7 +47,7 @@
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
-              <div>
+              <div v-if="item.items[0].deptId == userInfo.$state.user.deptId">
                 <a-button @click.stop="create(item)">
                   <IconPlus />
                 </a-button>
@@ -89,7 +89,8 @@ import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";
 import SelectDeviceGroup from "./SelectDeviceGroup.vue";
-
+import { userStore } from "@/store/modules/user/user";
+const userInfo = userStore();
 const deviceModal = ref(false);
 const form = ref({
   name: "",
