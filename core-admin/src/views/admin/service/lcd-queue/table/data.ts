@@ -13,3 +13,7 @@ export const listDetail = async () => {
 
   detailData.value.loading = false;
 };
+export const searchDetail = async () => {
+  detailQuery.value.pageNum = 1;
+  await listDetail();
+};

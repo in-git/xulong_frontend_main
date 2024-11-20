@@ -19,7 +19,7 @@ export const create = async () => {
   resetForm();
   showForm.value = true;
 };
-export const search = async (id?: string) => {
+export const search = async () => {
   query.value.pageNum = 1;
   await list();
 };

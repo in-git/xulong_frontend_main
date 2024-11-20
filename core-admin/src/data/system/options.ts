@@ -1,5 +1,9 @@
 export const triggerOptions = [
   {
+    label: "全部",
+    value: ""
+  },
+  {
     label: "准备就绪",
     value: "0"
   },
@@ -21,7 +25,7 @@ export const triggerOptions = [
   },
   {
     label: "已被删除",
-    value: "4"
+    value: "5"
   }
 ];
 export const globalOptions = ref<Record<string, any>>({});

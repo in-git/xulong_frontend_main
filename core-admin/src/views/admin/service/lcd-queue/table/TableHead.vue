@@ -10,27 +10,32 @@
         label-align="left"
         auto-label-width
       >
-        <a-row :gutter="12">
-          <a-col :span="6">
-            <a-form-item field="value1" label="ID">
-              <a-input v-model="query.mediaId" @keydown.enter="search" />
-            </a-form-item>
-          </a-col>
-
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary" @click="search()">{{ tc["查询"] }}</a-button>
-            </div>
-          </a-col>
-        </a-row>
+        <div class="flex">
+          <div>
+            <a-input
+              class="w-[200px]"
+              v-model="detailQuery.mediaId"
+              @keydown.enter="searchDetail"
+            />
+          </div>
+          <a-button type="primary" @click="searchDetail">{{ tc["查询"] }}</a-button>
+          <div class="w-[200px]">
+            <a-select
+              @change="searchDetail"
+              v-model="detailQuery.status"
+              :options="translateOptions(triggerOptions, '公共模块')"
+            />
+          </div>
+        </div>
       </a-form>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { list, search } from "../group/curd";
-import { query } from "../group/table";
+import { triggerOptions } from "@/data/system/options";
+import { detailQuery, searchDetail } from "./data";
+import { translateOptions } from "@/utils/form";
 
 const tc = translate("公共模块");
 const t = translate("下发记录");
