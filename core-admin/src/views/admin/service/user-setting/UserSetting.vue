@@ -8,7 +8,7 @@
           <PageSetting />
         </a-card>
       </a-tab-pane>
-      <a-tab-pane key="password" title="修改密码">
+      <a-tab-pane key="password" :title="t['密码配置']">
         <Password />
       </a-tab-pane>
     </a-tabs>
