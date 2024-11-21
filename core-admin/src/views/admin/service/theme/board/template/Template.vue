@@ -47,7 +47,6 @@ import { nanoid } from "nanoid";
 
 import { ENUM_MAJOR } from "@/enum/system.enum";
 
-import { IStage } from "@/interface/shape/IStage";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
@@ -78,7 +77,7 @@ const getTemplateList = async () => {
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
   if (data.stage.w > themForm.value.width! || data.stage.h > themForm.value.height!) {
-    Message.warning("该组件过大");
+    Message.warning(t.value[`组件过大`]);
     return;
   }
 
@@ -88,10 +87,11 @@ const selectItem = (item: ThemeComponents) => {
     }
     return false;
   });
-  if (target) {
-    Message.warning(`已存在视频组件，无法添加`);
+  if (target && data.stage.placeholders) {
+    Message.warning(t.value[`已存在视频组件,无法添加`]);
     return;
   }
+
   const newItem: DragBox = {
     x: 0,
     y: 0,
