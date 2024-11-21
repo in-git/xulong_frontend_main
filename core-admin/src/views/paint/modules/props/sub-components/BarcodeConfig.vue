@@ -26,7 +26,7 @@
         ></a-switch>
       </a-form-item>
 
-      <a-form-item label="类型">
+      <a-form-item :label="t['类型']">
         <a-select :options="typeOptions" v-model="currentShape.encoding"> </a-select>
       </a-form-item>
     </a-form>
