@@ -3,31 +3,26 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> {{ t["下发记录"] }} </template>
 
-      <a-form
-        :model="{}"
-        :wrapper-col-props="{ span: 4 }"
-        :label-col-props="{ span: 2 }"
-        label-align="left"
-        auto-label-width
-      >
-        <div class="flex">
-          <div>
-            <a-input
-              class="w-[200px]"
-              v-model="detailQuery.mediaId"
-              @keydown.enter="searchDetail"
-            />
-          </div>
-          <a-button type="primary" @click="searchDetail">{{ tc["查询"] }}</a-button>
-          <div class="w-[200px]">
-            <a-select
-              @change="searchDetail"
-              v-model="detailQuery.status"
-              :options="translateOptions(triggerOptions, '公共模块')"
-            />
-          </div>
+      <div class="flex gap-4 justify-between">
+        <div>
+          <a-input-search
+            class="w-[200px]"
+            @search="searchDetail"
+            v-model="detailQuery.mediaId"
+            @keydown.enter="searchDetail"
+          />
         </div>
-      </a-form>
+
+        <div class="flex items-center">
+          <div class="mr-4">{{ t["状态"] }}</div>
+          <a-select
+            class="w-[200px]"
+            @change="searchDetail"
+            v-model="detailQuery.status"
+            :options="translateOptions(triggerOptions, '公共模块')"
+          />
+        </div>
+      </div>
     </a-card>
   </div>
 </template>
