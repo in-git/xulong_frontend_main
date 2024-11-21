@@ -27,9 +27,10 @@
         <LcdThemeSelector
           :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
           v-model="query.category"
+          @change="getList"
         ></LcdThemeSelector>
       </div>
-      <a-spin :loading="loading" class="w-100">
+      <a-spin :loading="loading" class="w-100" v-if="templateList?.length > 0">
         <div class="grid grid-cols-2 gap-4">
           <a-card
             v-for="item in templateList"
@@ -55,6 +56,7 @@
           </a-card>
         </div>
       </a-spin>
+      <a-empty v-else />
     </a-card>
   </div>
 </template>
@@ -70,7 +72,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");
-const templateList = ref<LcdGroup[]>();
+const templateList = ref<LcdGroup[]>([]);
 const loading = ref(false);
 
 const query = useQuery({

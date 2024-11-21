@@ -15,5 +15,8 @@ export const fetchStoreData = async () => {
 
 export const fetchThemeCategory = async (scoped: ENUM_DATA_SCOPE) => {
   const data = await themeCategoryTree(scoped);
-  themeCategoryList.value = data.data;
+  themeCategoryList.value = data.data.map((v: any) => {
+    v.id = v.label;
+    return v;
+  });
 };

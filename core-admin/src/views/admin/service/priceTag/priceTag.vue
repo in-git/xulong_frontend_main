@@ -62,7 +62,7 @@
       </div>
     </a-card>
     <div>
-      <a-form-item label="选择尺寸">
+      <a-form-item :label="t['分辨率']">
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </a-form-item>
     </div>

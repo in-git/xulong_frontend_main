@@ -63,7 +63,7 @@
         </div>
         <div>
           <a-button-group>
-            <TranslateByStore />
+            <TranslateByStore v-if="false" />
             <Translate />
             <a-button @click="combinedScreen" v-if="false">联屏</a-button>
             <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
