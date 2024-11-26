@@ -30,7 +30,7 @@
         </div>
         <div class="flex-1 flex flex-s bg-gray-50 p-12 relative">
           <a-button-group
-            v-if="query.scope !== ENUM_DATA_SCOPE.COMMON"
+            v-if="query.scope === ENUM_DATA_SCOPE.SELF"
             class="absolute bottom-4 right-4 flex gap-8"
           >
             <a-button @click="editItem">
@@ -92,7 +92,9 @@ const del = () => {
       if (current.value) {
         resp(deleteTheme, [current.value.themeId]);
       }
-    }
+    },
+    okText: tc.value["确定"],
+    cancelText: tc.value["取消"]
   });
 };
 const selectItem = (item: LcdTheme) => {

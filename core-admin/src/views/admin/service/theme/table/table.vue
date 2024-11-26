@@ -28,9 +28,12 @@
             <template #actions>
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
 
-              <template v-if="query.scope !== ENUM_DATA_SCOPE.COMMON">
+              <template v-if="query.scope === ENUM_DATA_SCOPE.SELF">
                 <a-button @click.stop="del(item)">
                   <IconDelete />
+                </a-button>
+                <a-button @click.stop="create(item)">
+                  <IconPlus />
                 </a-button>
                 <a-dropdown @click.stop>
                   <a-button>
@@ -47,11 +50,6 @@
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
-              <div v-if="item.items[0].deptId == userInfo.$state.user.deptId">
-                <a-button @click.stop="create(item)">
-                  <IconPlus />
-                </a-button>
-              </div>
             </template>
           </a-card>
         </li>
@@ -135,7 +133,8 @@ const del = (item: LcdGroup) => {
       await resp(delThemeGroup, item.groupId);
       list();
     },
-    content: tc.value["是否执行操作"]
+    content: tc.value["是否执行操作"],
+    okText: tc.value["确定"]
   });
 };
 const selectTheme = (item: LcdGroup) => {
