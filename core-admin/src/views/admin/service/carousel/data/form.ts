@@ -3,14 +3,14 @@ import { AppCarousel } from "@/api/service/carousel/carousel";
 export const showForm = ref(false);
 
 const formObj: AppCarousel = {
-  id: null,
-  picture: null,
-  link: null,
-  linkTarget: null,
-  beginTime: null,
-  endTime: null,
-  enable: null,
-  sort: null
+  id: "",
+  picture: "",
+  link: "",
+  linkTarget: "",
+  beginTime: "",
+  endTime: "",
+  enable: "",
+  sort: 0
 };
 export const form = ref<AppCarousel>({
   ...formObj

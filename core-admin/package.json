@@ -6,11 +6,11 @@
   "author": "ArcoDesign Team",
   "license": "MIT",
   "scripts": {
-    "dev": "vite   --host",
-    "build": " vite build   -m production",
-    "build-en": " vite build   -m en",
-    "build-local-en": " vite build   -m locale",
-    "build-https": " vite build   -m https"
+    "dev": "vite --host",
+    "build": "vite build -m production",
+    "build-en": "vite build -m en",
+    "build-local-en": "vite build -m locale",
+    "build-https": "vite build -m https"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx}": [

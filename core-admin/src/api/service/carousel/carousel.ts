@@ -2,14 +2,14 @@ import http from "@/api/config/http";
 import { IQuery } from "@/interface/http/IAxios";
 
 export interface AppCarousel {
-  id: null;
-  picture: null;
-  link: null;
-  linkTarget: null;
-  beginTime: null;
-  endTime: null;
-  enable: null;
-  sort: null;
+  id: string;
+  picture: string;
+  link: string;
+  linkTarget: string;
+  beginTime: string;
+  endTime: string;
+  enable: string;
+  sort: number;
 }
 export const listCarousel = (query: IQuery) => {
   return http.request({

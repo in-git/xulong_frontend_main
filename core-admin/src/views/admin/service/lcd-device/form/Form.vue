@@ -11,6 +11,33 @@
         <a-form-item :label="t['MAC地址']" :disabled="disabled">
           <a-input v-model="form.mac" allow-clear></a-input>
         </a-form-item>
+        <div>
+          <div>条形码配置</div>
+          <div class="flex gap-4">
+            <a-form-item label="水平偏移">
+              <a-input-number v-model="form.offsetX" />
+            </a-form-item>
+            <a-form-item label="垂直偏移">
+              <a-input-number v-model="form.offsetY" />
+            </a-form-item>
+          </div>
+        </div>
+        <a-form-item label="屏幕亮度">
+          <a-input-number :max="100" v-model="form.brightness"></a-input-number>
+        </a-form-item>
+
+        <a-form-item label="屏幕声音">
+          <a-input-number v-model="form.volume" :max="100"></a-input-number>
+        </a-form-item>
+        <a-form-item label="翻转" :disabled="disabled">
+          <a-radio-group
+            :options="translateOptions(isOptions, '公共模块')"
+            v-model="form.screenFlip"
+            allow-clear
+          >
+          </a-radio-group>
+        </a-form-item>
+
         <!-- <a-form-item :label="t['尺寸选择']" :disabled="disabled">
           <a-select
             v-model="form.resolutionId"
@@ -31,11 +58,11 @@
 import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
 
 import { userStore } from "@/store/modules/user/user";
-import { resp } from "@/utils/form";
+import { resp, translateOptions } from "@/utils/form";
 
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
-import { librarySizeOptions } from "../data/table";
+import { isOptions } from "../../menu/data";
 
 const t = translate("LCD设备");
 const userInfo = userStore();

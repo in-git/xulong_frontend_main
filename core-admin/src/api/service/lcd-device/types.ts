@@ -16,6 +16,7 @@ export interface MediaQueue {
   deptId: string;
   nlast: number;
 }
+
 export interface Media {
   mediaId: string;
   mac: string;
@@ -38,8 +39,14 @@ export interface Media {
   resolutionWidth: number;
   resolutionHeight: number;
   nlast: string;
-  label: any;
+
   goodsList: any[];
-  display: "0" | "1";
-  conn: "0" | "1";
+  label: string;
+  display: string;
+  offsetX: number;
+  offsetY: number;
+  brightness: number;
+  volume: number;
+  screenFlip: number;
+  conn: string;
 }
