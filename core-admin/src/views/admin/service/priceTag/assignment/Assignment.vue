@@ -21,7 +21,7 @@
           <a-tab-pane key="3" :title="t['整店迁移']">
             <Overall></Overall>
           </a-tab-pane>
-          <a-tab-pane key="4" title="回收">
+          <a-tab-pane key="4" title="回收" v-if="false">
             <Recycle></Recycle>
           </a-tab-pane>
         </a-tabs>

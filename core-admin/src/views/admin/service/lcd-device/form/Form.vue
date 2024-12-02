@@ -15,19 +15,19 @@
           <div>条形码配置</div>
           <div class="flex gap-4">
             <a-form-item label="水平偏移">
-              <a-input-number v-model="form.offsetX" />
+              <a-input-number :min="0" v-model="form.offsetX" />
             </a-form-item>
             <a-form-item label="垂直偏移">
-              <a-input-number v-model="form.offsetY" />
+              <a-input-number :min="0" v-model="form.offsetY" />
             </a-form-item>
           </div>
         </div>
         <a-form-item label="屏幕亮度">
-          <a-input-number :max="100" v-model="form.brightness"></a-input-number>
+          <a-slider :min="0" :max="100" v-model="form.brightness"></a-slider>
         </a-form-item>
 
         <a-form-item label="屏幕声音">
-          <a-input-number v-model="form.volume" :max="100"></a-input-number>
+          <a-slider :min="0" :max="100" v-model="form.volume"></a-slider>
         </a-form-item>
         <a-form-item label="翻转" :disabled="disabled">
           <a-radio-group
