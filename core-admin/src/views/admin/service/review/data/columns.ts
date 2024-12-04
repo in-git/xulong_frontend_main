@@ -23,10 +23,6 @@ export default [
     dataIndex: "reason"
   },
   {
-    title: "创建者",
-    dataIndex: "createBy"
-  },
-  {
     title: "创建时间",
     dataIndex: "createTime"
   },

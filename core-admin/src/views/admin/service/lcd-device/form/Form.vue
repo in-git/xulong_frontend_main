@@ -12,24 +12,24 @@
           <a-input v-model="form.mac" allow-clear></a-input>
         </a-form-item>
         <div>
-          <div>条形码配置</div>
+          <div>{{ t["条形码配置"] }}</div>
           <div class="flex gap-4">
-            <a-form-item label="水平偏移">
+            <a-form-item :label="t['水平偏移']">
               <a-input-number :min="0" v-model="form.offsetX" />
             </a-form-item>
-            <a-form-item label="垂直偏移">
+            <a-form-item :label="t['垂直偏移']">
               <a-input-number :min="0" v-model="form.offsetY" />
             </a-form-item>
           </div>
         </div>
-        <a-form-item label="屏幕亮度">
+        <a-form-item :label="t['屏幕亮度']">
           <a-slider :min="0" :max="100" v-model="form.brightness"></a-slider>
         </a-form-item>
 
-        <a-form-item label="屏幕声音">
+        <a-form-item :label="t['屏幕声音']">
           <a-slider :min="0" :max="100" v-model="form.volume"></a-slider>
         </a-form-item>
-        <a-form-item label="翻转" :disabled="disabled">
+        <a-form-item :label="t['翻转']" :disabled="disabled">
           <a-radio-group
             :options="translateOptions(isOptions, '公共模块')"
             v-model="form.screenFlip"
