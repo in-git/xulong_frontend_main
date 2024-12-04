@@ -1,11 +1,3 @@
-/*
- * @Author: in-git 444891953@qq.com
- * @Date: 2024-09-19 15:08:22
- * @LastEditors: in-git 444891953@qq.com
- * @LastEditTime: 2024-11-28 11:32:03
- * @FilePath: \core-admin\src\views\admin\service\lcd-device\data\form.ts
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
- */
 import { Media } from "@/api/service/lcd-device/types";
 
 export const showForm = ref(false);
