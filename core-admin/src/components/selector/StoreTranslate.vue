@@ -1,10 +1,10 @@
 <template>
   <div class="flex gap-2 items-center">
-    <a-card title="源门店">
+    <a-card :title="t['源门店']">
       <StoreSelector v-model="from" :multiple="false"></StoreSelector>
     </a-card>
     <IconDoubleRight />
-    <a-card title="目标门店">
+    <a-card :title="t['目标门店']">
       <StoreSelector v-model="to" :multiple="false"></StoreSelector>
     </a-card>
   </div>
@@ -13,6 +13,8 @@
 <script setup lang="ts">
 const from = defineModel<string[]>("from");
 const to = defineModel<string[]>("to");
+
+const t = translate("商品信息");
 </script>
 
 <style lang="scss" scoped></style>
