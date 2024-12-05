@@ -156,7 +156,7 @@ const root = ref();
 const loading = ref(true);
 const typeOptions = [
   {
-    label: "二级菜单",
+    label: "多级菜单",
     value: "M"
   },
   {
