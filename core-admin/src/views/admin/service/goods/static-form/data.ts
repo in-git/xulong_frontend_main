@@ -68,5 +68,9 @@ export const fields = [
   {
     key: "promotionBegin",
     label: "促销开始"
+  },
+  {
+    key: "sku",
+    label: "商品SKU"
   }
 ];

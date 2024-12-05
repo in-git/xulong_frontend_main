@@ -29,7 +29,7 @@
         <a-input-number v-model="form.scale" :max="3" :min="0" :step="0.1" />
       </a-form-item>
 
-      <a-form-item field="resolutionId" label="价签尺寸" required>
+      <a-form-item field="resolutionId" :label="t['尺寸']" required>
         <a-select v-model="form.resolutionId" :options="resolutionList"></a-select>
       </a-form-item>
 

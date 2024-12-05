@@ -24,18 +24,15 @@
             :min="0"
           />
         </a-form-item>
-        <!--  -->
         <a-form-item field="retailPrice" :label="t['零售价']">
           <a-input-number v-model="form.retailPrice" allow-clear mode="button" :precision="2" />
         </a-form-item>
-        <!--  -->
         <a-form-item field="memberPrice" :label="t['会员价']">
           <a-input-number v-model="form.memberPrice" allow-clear :precision="2" mode="button" />
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
         </a-form-item>
-        <!--  -->
 
         <a-form-item field="share" :label="t['是否共享']">
           <a-radio-group v-model="form.share" :options="isList" allow-clear />
