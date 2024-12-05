@@ -11,7 +11,7 @@
         <a-form-item name="dictValue" :label="t['排序']">
           <a-input-number v-model="form.dictSort"></a-input-number>
         </a-form-item>
-        <a-form-item name="dictType" disabled label="字典类型">
+        <a-form-item name="dictType" disabled :label="t['字典类型']">
           <a-input v-model="form.dictType"></a-input>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit">
