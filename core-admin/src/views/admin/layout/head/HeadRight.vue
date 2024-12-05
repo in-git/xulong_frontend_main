@@ -1,6 +1,6 @@
 <template>
   <div v-if="getToken()" class="flex gc-24 align-center">
-    <Developer />
+    <!-- <Developer /> -->
     <a-button v-auth shape="circle" @click="visible = true">
       <IconCheck />
     </a-button>
@@ -62,11 +62,11 @@
         </a-card>
       </template>
     </a-dropdown>
-    <div v-if="visible">
+    <!-- <div v-if="visible">
       <a-modal v-model:visible="visible" width="800px" title="操作">
         <AuditVue />
       </a-modal>
-    </div>
+    </div> -->
 
     <BatchUpdate></BatchUpdate>
   </div>
@@ -83,8 +83,6 @@ import { Message } from "@arco-design/web-vue";
 import router from "@/router";
 import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
-
-import Developer from "./developer/Developer.vue";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();

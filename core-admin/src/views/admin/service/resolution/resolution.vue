@@ -6,22 +6,24 @@
           <a-button type="primary" @click="newItem">
             {{ tc["新增"] }}
           </a-button>
-          <a-popover trigger="click">
-            <a-button v-auth class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
-              导出编码
-              <template #icon> <IconExport /> </template>
-            </a-button>
-            <template #content>
-              <a-input-number
-                v-model="exportConfig.count"
-                :max="1000000"
-                placeholder="请输入数量"
-                class="mb-8"
-              >
-              </a-input-number>
-              <a-button long type="primary" @click="exportCodes">确定</a-button>
-            </template>
-          </a-popover>
+          <template>
+            <a-popover trigger="click">
+              <a-button class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
+                导出编码
+                <template #icon> <IconExport /> </template>
+              </a-button>
+              <template #content>
+                <a-input-number
+                  v-model="exportConfig.count"
+                  :max="1000000"
+                  placeholder="请输入数量"
+                  class="mb-8"
+                >
+                </a-input-number>
+                <a-button long type="primary" @click="exportCodes">确定</a-button>
+              </template>
+            </a-popover>
+          </template>
         </div>
         <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
