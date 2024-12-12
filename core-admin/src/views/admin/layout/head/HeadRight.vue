@@ -1,10 +1,5 @@
 <template>
   <div v-if="getToken()" class="flex gc-24 align-center">
-    <!-- <Developer /> -->
-    <a-button v-auth shape="circle" @click="visible = true">
-      <IconCheck />
-    </a-button>
-
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
       <a-button shape="circle">
         <icon-translate :size="18" />
@@ -81,7 +76,6 @@ import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 
 import router from "@/router";
-import AuditVue from "./audit/Audit.vue";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
 
 const t = translate("系统主页");

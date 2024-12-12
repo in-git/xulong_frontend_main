@@ -1,13 +1,8 @@
 <template>
   <div class="card mt-12 flex gc-4" :bordered="false" :loading="libraryTable.loading">
     <Category />
-    <a-grid
-      v-if="libraryTable.data.length > 0"
-      :cols="{ xs: 4, sm: 3, md: 4, lg: 4, xl: 5, xxl: 6 }"
-      :col-gap="12"
-      :row-gap="12"
-    >
-      <a-grid-item v-for="(item, key) in libraryTable.data" :key="key">
+    <div v-if="libraryTable.data.length > 0" class="grid grid-cols-6 w-full gap-2">
+      <div v-for="(item, key) in libraryTable.data" :key="key">
         <a-card :loading="libraryTable.loading">
           <template v-if="store.$state.user.deptId === item.deptId" #actions>
             <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
@@ -54,8 +49,8 @@
             </template>
           </a-card-meta>
         </a-card>
-      </a-grid-item>
-    </a-grid>
+      </div>
+    </div>
     <a-empty v-else></a-empty>
   </div>
 </template>

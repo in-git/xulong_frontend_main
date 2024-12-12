@@ -18,9 +18,7 @@ const onChange = () => {
 const getData = async () => {
   if (list.value.length > 0) return;
   const data = await themeCategoryTree(ENUM_DATA_SCOPE.ALL);
-  console.log(data.data);
-
-  list.value = data.data.map((v: any) => {
+  list.value = data.data?.map((v: any) => {
     return {
       label: v.label,
       value: v.label

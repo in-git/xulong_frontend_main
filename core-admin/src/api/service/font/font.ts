@@ -9,6 +9,7 @@ export function queryFont(query?: IQuery): Promise<ITableResponse<Font>> {
     params: query
   });
 }
+
 export function font(data?: Partial<IQuery>): Promise<IResponse<Font>> {
   return http.request({
     url: "/fonts/fonts",
@@ -16,6 +17,7 @@ export function font(data?: Partial<IQuery>): Promise<IResponse<Font>> {
     data
   });
 }
+
 export function deleteFont(id: string): Promise<IResponse<Font>> {
   return http.request({
     url: `/fonts/fonts/${id}`,

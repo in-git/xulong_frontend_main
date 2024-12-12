@@ -29,3 +29,14 @@ export const triggerOptions = [
   }
 ];
 export const globalOptions = ref<Record<string, any>>({});
+
+export const onlineOptions = [
+  {
+    label: "在线",
+    value: "1"
+  },
+  {
+    label: "离线",
+    value: "0"
+  }
+];

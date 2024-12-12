@@ -5,10 +5,11 @@
         <a-button>{{ tc["新增"] }}</a-button>
         <template #content>
           <div>
-            <common-upload multiple @success="success" accept=".ttf" />
+            <common-upload directory multiple @success="success" accept=".ttf" />
           </div>
         </template>
       </a-popover>
+      <a-button @click="getList" type="text"> 刷新 </a-button>
     </div>
     <a-divider />
     <a-table
@@ -16,6 +17,7 @@
         pageSize: query.pageSize,
         current: query.pageNum
       }"
+      :loading="tableData.loading"
       :columns="watchColumn"
       :data="tableData.data"
       table-layout-fixed
@@ -30,9 +32,7 @@
 <script setup lang="ts">
 import { deleteFont, font, queryFont } from "@/api/service/font/font";
 import { Font } from "@/api/service/font/types";
-import { updateFile } from "@/api/service/utils";
 
-import { useUploadFile } from "@/utils/file";
 import { getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { FileItem, Message } from "@arco-design/web-vue";
@@ -46,24 +46,22 @@ const query = useQuery();
 const t = translate("字体");
 const tc = translate("公共模块");
 
-const getList = () => {
-  queryFont(query.value).then((res) => {
-    tableData.value.data = res.rows;
-    query.value.total = res.total;
-  });
+const getList = async () => {
+  tableData.value.loading = true;
+  const res = await queryFont(query.value);
+  tableData.value.data = res.rows;
+  query.value.total = res.total;
+  tableData.value.loading = false;
 };
-const success = (data: FileItem) => {};
-const upload = async () => {
-  const file = await useUploadFile(`.ttf`);
-  Message.success("正在上传");
-  const result = await updateFile(file);
-  const path = result.data.data;
-
+const success = async (payload: FileItem) => {
+  const { data } = payload.response;
+  console.log(data);
   const res = await font({
-    name: file.name.split(".")[0],
-    path
+    name: payload.name,
+    path: data
   });
-  getResult(res, getList, null);
+  getList();
+  Message.success("成功上传");
 };
 
 const del = async (record: any) => {

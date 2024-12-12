@@ -52,7 +52,7 @@ import SidebarVue from "./SidebarVue.vue";
 import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
-import { loadResolution, resolutionList } from "./init";
+import { loadFontFamily, loadResolution, resolutionList } from "./init";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 
 const left = ref(0.2);
@@ -154,6 +154,9 @@ const loadTemplate = async () => {
 
 onMounted(async () => {
   stageConfig.value.subs = [];
+  await loadFontFamily();
+  console.log("==========");
+
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };

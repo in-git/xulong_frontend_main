@@ -10,8 +10,8 @@
         label-align="left"
         auto-label-width
       >
-        <a-row :gutter="12">
-          <a-col :span="6">
+        <div class="flex justify-between">
+          <div class="flex">
             <a-form-item :label="t['输入关键字']">
               <a-input-search
                 v-model="query.keyword"
@@ -21,9 +21,12 @@
                 @search="search"
               />
             </a-form-item>
-          </a-col>
+            <!-- <a-form-item :label="t['设备类型']">
+              <a-radio-group :options="translateOptions(onlineOptions, '公共模块')"></a-radio-group>
+            </a-form-item> -->
+          </div>
 
-          <a-col :span="18">
+          <div>
             <div class="flex gc-4 flex-wrap justify-right">
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
@@ -43,8 +46,8 @@
               </a-button>
               <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
             </div>
-          </a-col>
-        </a-row>
+          </div>
+        </div>
       </a-form>
 
       <div class="flex justify-between">
@@ -97,13 +100,14 @@ import {
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 
-import { resp } from "@/utils/form";
+import { resp, translateOptions } from "@/utils/form";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
 import { keys, query } from "../data/table";
 import Time from "./Time.vue";
 import Translate from "./Translate.vue";
 import TranslateByStore from "./TranslateByStore.vue";
+import { onlineOptions } from "@/data/system/options";
 
 const displayLink = ref();
 const updateConfig = {

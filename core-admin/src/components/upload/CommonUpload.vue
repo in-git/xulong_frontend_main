@@ -48,6 +48,7 @@ const fileList = ref([]);
 
 const emit = defineEmits(["success"]);
 const BASE_URL = import.meta.env.VITE_BASEURL;
+
 const uploadURL = `/v2/sys/api/upload`;
 
 withDefaults(
