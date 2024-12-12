@@ -49,6 +49,7 @@
             :options="fontFamilyList"
             :field-names="{ label: 'title' }"
             size="mini"
+            allow-clear
             @change="setFontFamily"
           >
             <template #prepend> prepend </template>
@@ -106,7 +107,7 @@
 
     <div>
       <div>
-        <div class="text-999 flex justify-between w-100 mb-12 align-center">
+        <div class="text-999 flex justify-between w-full mb-12 align-center">
           <div v-if="currentShape.type === 'd-text'" class="flex justify-between">
             <div class="text-12 title text-nowrap text-999 mr-8">{{ t["显示小数"] }}</div>
             <a-switch v-model="currentShape.decimal.hasDecimal"></a-switch>

@@ -1,7 +1,7 @@
 <template>
-  <div class="layout-props relative h-100">
+  <div class="layout-props relative h-full">
     <!-- 分隔线 -->
-    <a-tabs class="h-100" :active-key="mode" @tab-click="change">
+    <a-tabs class="h-full" :active-key="mode" @tab-click="change">
       <a-tab-pane key="1" :title="t['模板属性']" style="height: 100%">
         <StageConfig />
       </a-tab-pane>

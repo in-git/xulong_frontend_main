@@ -38,7 +38,7 @@
       </a-form-item>
 
       <a-form-item>
-        <div class="flex w-100">
+        <div class="flex w-full">
           <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
         </div>
       </a-form-item>

@@ -1,5 +1,5 @@
 <template>
-  <div id="drag-parent" class="drag-parent relative w-100 h-100" @mousedown="parentMousedown">
+  <div id="drag-parent" class="drag-parent relative w-full h-full" @mousedown="parentMousedown">
     <VueDraggable
       v-for="item in currentStage.components"
       v-show="item.show"
@@ -31,7 +31,7 @@
       @contextmenu="createContextmenu(item)"
       data-contextmenu
     >
-      <div v-if="stageConfig.showOutline" class="auxiliary-line w-100 h-100"></div>
+      <div v-if="stageConfig.showOutline" class="auxiliary-line w-full h-full"></div>
       <!-- 矩形 -->
       <div v-if="item.type === 'rect'" data-shape="rect" :style="componentStyle(item)"></div>
       <!-- 视频类型 -->
@@ -52,7 +52,7 @@
         >
           <source :key="item.src" />
         </video>
-        <div v-else class="no-video w-100 h-100 flex flex-s">
+        <div v-else class="no-video w-full h-full flex flex-s">
           {{ t["上传"] }}
         </div>
       </div>
@@ -67,7 +67,7 @@
         <div
           v-if="!item.edit"
           :style="getTextStyle(item)"
-          class="w-100 h-100"
+          class="w-full h-full"
           :class="[item.textPosition]"
           v-text="item.text"
         ></div>
@@ -76,7 +76,7 @@
           v-model="item.text"
           v-focus
           v-noPaste
-          class="w-100 h-100"
+          class="w-full h-full"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
@@ -94,7 +94,7 @@
         <div
           v-if="!item.edit"
           :style="getTextStyle(item)"
-          class="w-100 h-100"
+          class="w-full h-full"
           :class="[item.textPosition]"
         >
           {{ item.text }}
@@ -104,7 +104,7 @@
           v-model="item.text"
           v-focus
           v-noPaste
-          class="w-100 h-100"
+          class="w-full h-full"
           :style="getTextStyle(item)"
           @blur="onTextBlur(item)"
           @focus="onTextFocus(item)"
@@ -116,16 +116,16 @@
         v-if="item.type === 'qrcode'"
         data-shape="qrcode"
         :style="(componentStyle(item), { backgroundImage: `url(${item.src})` })"
-        class="w-100 h-100 bgimage"
+        class="w-full h-full bgimage"
       ></div>
       <!-- 动态二维码 -->
       <div
         v-if="item.type === 'd-qrcode'"
         data-shape="qrcode"
-        class="d-qrcode w-100 h-100 flex flex-s"
+        class="d-qrcode w-full h-full flex flex-s"
         :style="componentStyle(item)"
       >
-        <IconQrcode class="w-100 h-100" style="pointer-events: none; color: black" />
+        <IconQrcode class="w-full h-full" style="pointer-events: none; color: black" />
       </div>
       <!-- 条形码 -->
       <div
@@ -137,7 +137,7 @@
             backgroundImage: `url(${item.src})`
           })
         "
-        class="w-100 h-100 bg-init"
+        class="w-full h-full bg-init"
       ></div>
       <!-- 动态条形码 -->
       <div

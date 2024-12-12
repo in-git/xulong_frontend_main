@@ -1,7 +1,7 @@
 <template>
   <div
     v-draggable="true"
-    class="x-drag h-100 w-100"
+    class="x-drag h-full w-full"
     data-shape="drag"
     :class="{ active: dragActive === id }"
     @click="dragActive = id"

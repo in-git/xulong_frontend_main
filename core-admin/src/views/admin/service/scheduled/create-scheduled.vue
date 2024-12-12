@@ -1,8 +1,8 @@
 <template>
-  <div class="px-16 flex gr-8 w-100 gc-4 create-scheduled flex flex-s">
+  <div class="px-16 flex gr-8 w-full gc-4 create-scheduled flex flex-s">
     <div class="inner relative">
       <div class="frame-bg">
-        <div class="frame-body flex flex-col h-100">
+        <div class="frame-body flex flex-col h-full">
           <div class="main-content flex-1">
             <div class="flex justify-between mb-16">
               <div>{{ t["定时任务"] }}</div>

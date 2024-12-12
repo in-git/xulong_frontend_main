@@ -65,7 +65,7 @@
           <a-tree-select
             v-model="formData.parentId"
             :expanded-keys="[]"
-            class="w-100"
+            class="w-full"
             tree-checked-strategy="parent"
             :data="root"
             :field-names="{

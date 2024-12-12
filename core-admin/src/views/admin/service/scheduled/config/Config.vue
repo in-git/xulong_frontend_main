@@ -1,5 +1,5 @@
 <template>
-  <div class="h-100 px-16" style="background-color: #f8f8f8">
+  <div class="h-full px-16" style="background-color: #f8f8f8">
     <div>
       <a-form
         size="medium"

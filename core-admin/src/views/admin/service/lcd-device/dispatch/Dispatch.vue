@@ -1,5 +1,5 @@
 <template>
-  <div class="h-100 flex gc-12 dispatch">
+  <div class="h-full flex gc-12 dispatch">
     <Templates></Templates>
     <Preview></Preview>
     <Product></Product>

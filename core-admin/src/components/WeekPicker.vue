@@ -1,5 +1,5 @@
 <template>
-  <div class="week-picker gc-4 w-100">
+  <div class="week-picker gc-4 w-full">
     <div
       v-for="item in weeks"
       :key="item.value"

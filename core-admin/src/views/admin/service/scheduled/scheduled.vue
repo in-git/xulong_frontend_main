@@ -16,7 +16,7 @@
               @keydown.enter="search"
             />
           </div>
-          <a-divider direction="vertical" class="h-100"></a-divider>
+          <a-divider direction="vertical" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
         </div>
       </div>

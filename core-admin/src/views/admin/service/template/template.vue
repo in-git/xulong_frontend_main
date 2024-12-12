@@ -22,7 +22,7 @@
               @search="search"
             ></a-input-search>
           </div>
-          <a-divider direction="vertical" class="h-100"></a-divider>
+          <a-divider direction="vertical" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
         </div>
       </div>
@@ -64,7 +64,7 @@
           <a-image :preview="false" :width="100" :height="60" :src="record.imgSrc" fit="contain" />
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 w-100 align-center">
+          <div class="flex gc-4 w-full align-center">
             <template v-if="record.share === '1'">
               <a-link @click="copy(record.templateId)">
                 {{ t["复制"] }}
@@ -165,7 +165,7 @@
             <div
               v-for="(item, key) in form.templateList"
               :key="key"
-              class="flex gc-8 justify-between w-100"
+              class="flex gc-8 justify-between w-full"
             >
               <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
                 <template v-for="(item, key) in paramOptions" :key="key">
@@ -206,7 +206,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-100 mt-12"
+          class="w-full mt-12"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >

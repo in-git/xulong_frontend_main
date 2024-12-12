@@ -88,7 +88,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-100 mt-12"
+          class="w-full mt-12"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >

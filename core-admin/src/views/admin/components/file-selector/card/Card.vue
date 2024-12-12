@@ -1,5 +1,5 @@
 <template>
-  <div class="h-100">
+  <div class="h-full">
     <ul class="grid">
       <li
         v-for="(item, key) in libraryTable.data"

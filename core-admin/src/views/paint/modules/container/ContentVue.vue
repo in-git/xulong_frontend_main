@@ -1,5 +1,5 @@
 <template>
-  <div class="layout-content w-100 relative" @mousedown.left="mousedown" @wheel="wheel">
+  <div class="layout-content w-full relative" @mousedown.left="mousedown" @wheel="wheel">
     <div :style="style" class="canvas relative">
       <!--  -->
       <div v-show="currentStage.showRule">

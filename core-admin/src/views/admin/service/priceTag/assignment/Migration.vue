@@ -1,5 +1,5 @@
 <template>
-  <div class="migration h-100 flex-s flex">
+  <div class="migration h-full flex-s flex">
     <div class="file w-90 h-90 flex flex-s flex-col text-center gr-12">
       <icon-drive-file size="48" />
       <div>

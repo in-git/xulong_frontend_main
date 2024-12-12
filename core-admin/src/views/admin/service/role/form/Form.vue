@@ -14,11 +14,11 @@
         <a-textarea v-model="form.remark" auto-size></a-textarea>
       </a-form-item>
       <a-form-item :label="t['角色分配']">
-        <div class="w-100">
+        <div class="w-full">
           <div>
             <a-checkbox v-model="checkStrictly" v-auth>{{ t["联动"] }}</a-checkbox>
           </div>
-          <a-card class="tree w-100">
+          <a-card class="tree w-full">
             <a-tree
               v-model:checked-keys="form.menuIds"
               v-model:half-checked-keys="halfCheckedKeys"

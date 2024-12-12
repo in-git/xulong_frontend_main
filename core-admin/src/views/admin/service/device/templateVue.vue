@@ -25,7 +25,7 @@
         @keydown.enter="search"
         @search="search"
       ></a-input-search>
-      <a-spin :loading="loading" class="w-100 h-100">
+      <a-spin :loading="loading" class="w-full h-full">
         <a-row>
           <a-col
             v-for="(item, key) in templateList"

@@ -4,7 +4,7 @@
       <template #extra>
         <a-button size="mini" @click="getTemplateList"> <icon-refresh /></a-button>
       </template>
-      <a-spin class="w-100" :loading="loading">
+      <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
           <a-grid-item
             v-for="item in templateList"

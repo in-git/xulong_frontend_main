@@ -21,7 +21,7 @@
         </a-card>
       </a-col>
     </a-row>
-    <a-row class="flex-2 h-100">
+    <a-row class="flex-2 h-full">
       <a-col>
         <a-card :title="t['设备变动频次']">
           <div id="device"></div>

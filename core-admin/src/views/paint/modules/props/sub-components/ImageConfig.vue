@@ -7,7 +7,7 @@
           :auto-size="false"
           allow-clear
           placeholder="Image Src"
-          class="w-100"
+          class="w-full"
           @keydown.enter="setSrc"
         ></a-textarea>
         <div class="justify-between flex">

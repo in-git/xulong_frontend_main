@@ -43,7 +43,7 @@
           <div
             v-for="(item, key) in form.templateList"
             :key="key"
-            class="flex gc-8 justify-between w-100"
+            class="flex gc-8 justify-between w-full"
           >
             <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
               <template v-for="(item, key) in paramOptions" :key="key">

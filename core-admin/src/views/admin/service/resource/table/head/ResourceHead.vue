@@ -11,12 +11,12 @@
         <a-row :gutter="12" class="border-bottom">
           <a-col :span="6">
             <a-form-item field="value1" :label="t['商品名称']">
-              <a-input v-model="goodsQuery.goodsName" class="w-100" allow-clear @change="search" />
+              <a-input v-model="goodsQuery.goodsName" class="w-full" allow-clear @change="search" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
             <a-form-item field="value1" :label="t['条形码']">
-              <a-input v-model="goodsQuery.barCode" class="w-100" allow-clear @change="search" />
+              <a-input v-model="goodsQuery.barCode" class="w-full" allow-clear @change="search" />
             </a-form-item>
           </a-col>
 

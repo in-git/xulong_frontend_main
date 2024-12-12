@@ -9,12 +9,12 @@
     </a-form-item>
 
     <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" :label="t['关联模板']">
-      <a-card class="w-100">
+      <a-card class="w-full">
         <div class="flex gr-8 flex-col">
           <div
             v-for="(item, key) in getFiledList()"
             :key="key"
-            class="flex gc-8 justify-between w-100"
+            class="flex gc-8 justify-between w-full"
           >
             <div style="width: 120px">
               {{ tg[item.title] }}

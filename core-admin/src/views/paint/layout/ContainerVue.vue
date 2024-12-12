@@ -1,17 +1,17 @@
 <template>
   <div class="container-layout flex flex-col relative" @dragover="cancelEvent" @drop="onDrop">
     <HeaderVue />
-    <div class="flex w-100 h-100 flex-1 gc-4">
-      <a-split v-model:size="left" class="w-100" :max="600" :min="300">
+    <div class="flex w-full h-full flex-1 gc-4">
+      <a-split v-model:size="left" class="w-full" :max="600" :min="300">
         <template #first>
           <!-- 边栏区 -->
           <SidebarVue />
         </template>
         <template #second>
-          <a-split v-model:size="right" class="w-100 h-100 relative" :max="1100">
+          <a-split v-model:size="right" class="w-full h-full relative" :max="1100">
             <template #first>
               <!-- 图层区域 -->
-              <ContentVue class="h-100" />
+              <ContentVue class="h-full" />
             </template>
             <template #second>
               <!-- 属性区 -->

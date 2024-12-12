@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex w-100 align-center gc-4">
+    <div class="flex w-full align-center gc-4">
       <a-form :model="{}">
         <a-form-item :label="t['源门店']">
           <a-select v-model="from" :options="storeList"> </a-select>

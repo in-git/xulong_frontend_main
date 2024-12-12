@@ -2,7 +2,7 @@
   <div class="template-container">
     <a-tabs>
       <a-tab-pane key="base" :title="t['基础配置']">
-        <a-card class="h-100">
+        <a-card class="h-full">
           <BaseSetting />
           <a-divider></a-divider>
           <PageSetting />

@@ -2,7 +2,7 @@
   <a-card class="dynamic-config" :body-style="{ padding: '10px' }">
     <div class="flex flex-col gr-8">
       <div>{{ t["小数"] }}</div>
-      <div class="w-100 flex justify-between">
+      <div class="w-full flex justify-between">
         <div class="text-12 title text-nowrap text-999">{{ t["对齐"] }}</div>
 
         <div>
@@ -14,7 +14,7 @@
         </div>
       </div>
 
-      <div class="w-100 flex align-center gc-4">
+      <div class="w-full flex align-center gc-4">
         <div class="text-12 title text-nowrap text-999">
           {{ t["字体大小"] }}
         </div>
@@ -25,7 +25,7 @@
         ></a-input-number>
       </div>
 
-      <div class="w-100 flex align-center gc-4">
+      <div class="w-full flex align-center gc-4">
         <div class="text-12 title text-nowrap text-999">{{ t["显示小数点"] }}</div>
         <a-switch v-model="currentShape.decimal.includeDecimal"></a-switch>
       </div>

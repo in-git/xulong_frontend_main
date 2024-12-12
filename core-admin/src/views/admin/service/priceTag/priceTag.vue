@@ -301,7 +301,7 @@
             </a-radio-group>
           </a-form-item>
           <a-form-item>
-            <div class="w-100 text-right">
+            <div class="w-full text-right">
               <a-button class="mr-4" @click="showForm = false">{{ tc["取消"] }} </a-button>
               <a-button html-type="submit" type="primary">
                 {{ t["保存"] }}

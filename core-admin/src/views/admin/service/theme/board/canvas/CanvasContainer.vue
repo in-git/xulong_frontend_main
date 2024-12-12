@@ -16,7 +16,7 @@
         :draggable="edit"
         @click="selectItem(item)"
       >
-        <img :src="item.imageSrc" class="w-100 h-100" />
+        <img :src="item.imageSrc" class="w-full h-full" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">

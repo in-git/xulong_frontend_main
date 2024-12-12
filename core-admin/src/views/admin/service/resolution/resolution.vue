@@ -153,7 +153,7 @@
         </a-row>
         <a-divider />
         <a-form-item>
-          <div class="text-right w-100">
+          <div class="text-right w-full">
             <a-button html-type="submit" type="primary">
               {{ tc["保存"] }}
             </a-button>

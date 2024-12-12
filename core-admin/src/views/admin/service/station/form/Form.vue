@@ -37,7 +37,7 @@
             <a-auto-complete v-model="stationForm.mac" :data="MacData" />
           </a-form-item>
           <a-form-item>
-            <div class="flex justify-between w-100">
+            <div class="flex justify-between w-full">
               <a-button type="outline" html-type="submit">
                 {{ t["确定"] }}
               </a-button>

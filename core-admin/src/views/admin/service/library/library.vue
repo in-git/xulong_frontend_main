@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-100 gc-8 flex-col library relative">
+  <div class="flex h-full gc-8 flex-col library relative">
     <CardHead></CardHead>
     <CardVue></CardVue>
     <a-drawer

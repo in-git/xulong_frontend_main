@@ -1,6 +1,6 @@
 <template>
   <div class="board-head px-12">
-    <div class="flex justify-between align-center h-100" style="height: 42px">
+    <div class="flex justify-between align-center h-full" style="height: 42px">
       <div class="flex">
         <div class="flex">
           <a-input v-model="themForm.themeName" allow-clear>

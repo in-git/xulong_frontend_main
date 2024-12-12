@@ -1,5 +1,5 @@
 <template>
-  <div class="w-100">
+  <div class="w-full">
     <a-row :gutter="12">
       <a-col :span="6">
         <a-card>

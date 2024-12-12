@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card class="w-100">
+    <a-card class="w-full">
       <div class="text-16 px-12 flex justify-between align-center">
         <span>{{ t["选择商品"] }}</span>
         <div class="flex">

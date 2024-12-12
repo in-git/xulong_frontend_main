@@ -2,7 +2,7 @@
   <div>
     <a-layout class="main-layout">
       <a-layout-header class="px-16 layout-header" :class="pageForm.theme">
-        <div class="flex justify-between align-center h-100">
+        <div class="flex justify-between align-center h-full">
           <div class="text-center">
             <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
           </div>

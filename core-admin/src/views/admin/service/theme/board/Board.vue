@@ -9,7 +9,7 @@
       :title="t['画板']"
       hide-title
     >
-      <div class="flex gc-12 h-100 flex-col">
+      <div class="flex gc-12 h-full flex-col">
         <BoardHead />
         <div class="flex gc-12 flex-1 canvas-wrapper">
           <TemplateVue></TemplateVue>

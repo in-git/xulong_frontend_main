@@ -13,12 +13,12 @@
           v-show="item.auth"
           :key="item.title"
           :title="t[item.title]"
-          class="w-100"
+          class="w-full"
         >
           <div class="text-12 text-444 desc">
             {{ t[item.desc] }}
           </div>
-          <div class="flex justify-between align-center h-100">
+          <div class="flex justify-between align-center h-full">
             <a-button type="outline" @click.stop="item.upload">
               {{ t["更新"] }}
             </a-button>

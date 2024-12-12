@@ -21,6 +21,7 @@
                 @search="search"
               />
             </a-form-item>
+
             <!-- <a-form-item :label="t['设备类型']">
               <a-radio-group :options="translateOptions(onlineOptions, '公共模块')"></a-radio-group>
             </a-form-item> -->

@@ -7,10 +7,8 @@
           <icon-close />
         </a-button>
       </div>
-      <div class="h-100 flex">
-        <div class="h-100 border-right">
-          <goods-list></goods-list>
-        </div>
+      <div class="h-full flex">
+        <goods-list></goods-list>
         <preview-content />
       </div>
     </div>
@@ -49,8 +47,8 @@ const t = translate("模板模块");
   pointer-events: initial;
   overflow: hidden;
   position: absolute;
-  width: 800px;
-  height: 600px;
+  width: 1000px;
+  height: 800px;
   border: 1px solid #eee;
   background-color: #f8f8f8;
   z-index: 60;

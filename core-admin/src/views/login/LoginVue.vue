@@ -2,7 +2,7 @@
   <div class="login-container flex flex-d">
     <div class="background"></div>
     <div class="login-form">
-      <div class="form h-100">
+      <div class="form h-full">
         <div class="text-24 mb-24" style="color: #030303">
           {{ lang.logo }}
         </div>

@@ -39,7 +39,7 @@
           </a-card>
         </a-form-item>
         <a-form-item :label="tc['广告素材']">
-          <a-card :title="tc['动态新增']" class="w-100" :body-style="bodyStyle">
+          <a-card :title="tc['动态新增']" class="w-full" :body-style="bodyStyle">
             <MaterialSelector
               v-for="(item, key) in form.materials"
               :key="item.id"

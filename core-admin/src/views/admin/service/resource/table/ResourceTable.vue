@@ -31,7 +31,7 @@
         @page-size-change="pageSizeChange"
       >
         <template #video="{ record }">
-          <div class="flex gc-12 justify-center h-100 align-center">
+          <div class="flex gc-12 justify-center h-full align-center">
             <video
               v-if="record.goodsVideo"
               width="90"

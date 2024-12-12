@@ -30,13 +30,13 @@
           @change="getList"
         ></LcdThemeSelector>
       </div>
-      <a-spin :loading="loading" class="w-100" v-if="templateList?.length > 0">
+      <a-spin :loading="loading" class="w-full" v-if="templateList?.length > 0">
         <div class="grid grid-cols-2 gap-4">
           <a-card
             v-for="item in templateList"
             :key="item.groupId"
             hoverable
-            class="image-card w-100"
+            class="image-card w-full"
             :body-style="{ padding: '0 8px' }"
             :class="{ active: currentGroup?.groupId === item.groupId }"
             @click="selectItem(item)"
@@ -45,7 +45,7 @@
               <div class="text-center image">
                 <a-image
                   :preview="false"
-                  class="w-100"
+                  class="w-full"
                   alt="dessert"
                   height="100px"
                   :src="item.items[0].imgSrc"
