@@ -97,18 +97,6 @@ onMounted(async () => {
   previewImage();
   nextTick(() => {
     elRef.value?.addEventListener("wheel", onWheel, { passive: false });
-    wheelEvent = useEventListener(
-      "wheel",
-      (e: WheelEvent) => {
-        e.preventDefault();
-        if (e.deltaY > 0) {
-          scale.value += 0.05;
-        } else {
-          scale.value -= 0.05;
-        }
-      },
-      { passive: false }
-    );
   });
 });
 

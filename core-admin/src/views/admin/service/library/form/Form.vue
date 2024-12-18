@@ -22,7 +22,7 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
-      <a-form-item v-if="libraryForm.type === '1'" :label="t['素材封面']">
+      <a-form-item v-if="libraryForm.type === '1' && libraryForm.cover" :label="t['素材封面']">
         <img :src="libraryForm.cover" height="120" />
       </a-form-item>
       <a-form-item :label="t['素材名称']" required field="name">
@@ -114,6 +114,7 @@ const uploadFile = async (file: FileItem): Promise<string | undefined> => {
 /* 检测资源的大小 */
 const checkResource = (file: File) => {
   const sizeInfo = getResolution()!;
+
   return new Promise((res) => {
     if (libraryForm.value.type === "0") {
       const image = new Image();
@@ -146,7 +147,9 @@ const checkResource = (file: File) => {
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
 
         const cover = base64toFile(base64, `${nanoid()}.png`);
-        if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
+        const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
+        const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
+        if (limitWidth && limitHeight) {
           const coverData = await uploadFile({
             uid: nanoid(),
             file: cover
@@ -165,9 +168,9 @@ const checkResource = (file: File) => {
       });
       // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
-        const width = video.videoWidth;
-        const height = video.videoHeight;
-        if (width === sizeInfo.width && height === sizeInfo.height) {
+        const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
+        const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
+        if (limitWidth && limitHeight) {
           res(true);
           return;
         }

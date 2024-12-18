@@ -19,6 +19,7 @@
                 width="120"
                 fit="contain"
                 :src="item.uri"
+                :preview="false"
               >
               </a-image>
               <video

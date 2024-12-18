@@ -27,7 +27,7 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item :disabled="!!themForm.groupsId" required :label="t['分类']" field="category">
+        <a-form-item :disabled="!!themForm.groupsId" :label="t['分类']" field="category">
           <lcd-theme-selector
             :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
             v-model="themForm.category"
