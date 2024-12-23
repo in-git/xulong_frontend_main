@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <Header />
+    <Header @confirm="search" />
     <div>
       <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
     </div>

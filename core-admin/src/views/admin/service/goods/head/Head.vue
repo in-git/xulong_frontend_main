@@ -53,7 +53,7 @@
             {{ t["导出商品清单"] }} <IconExport />
           </a-button>
         </div>
-        <DeleteAll />
+        <DeleteAll @confirm="confirm" />
       </div>
     </div>
   </div>
@@ -65,15 +65,17 @@ import { shareOptions } from "../data/options";
 import { createConfig, updateConfig, query, categoryList } from "../data/table";
 import { getList, search, create } from "../data/curd";
 
-const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
 const tc = translate("公共模块");
 import { manifestFile } from "@/api/service/goods/goods";
 import DeleteAll from "./DeleteAll.vue";
-const emit = defineEmits(["column"]);
+const emit = defineEmits(["column", "confirm"]);
 
 const showColumnConfig = () => {
   emit("column");
+};
+const confirm = () => {
+  emit("confirm");
 };
 </script>
 

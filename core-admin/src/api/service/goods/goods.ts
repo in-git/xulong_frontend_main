@@ -117,9 +117,19 @@ export function goodsRecordList(query: IQuery) {
   });
 }
 // goods/field/emptyData
-export const emptyData = (password: string) => {
+export const clearFields = (password: string) => {
   return http.request({
     url: `/goods/field/emptyData`,
+    method: "post",
+    data: {
+      password
+    }
+  });
+};
+// goods/field/emptyData
+export const clearProduction = (password: string) => {
+  return http.request({
+    url: `/goods/goods/emptyData`,
     method: "post",
     data: {
       password

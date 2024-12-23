@@ -23,16 +23,18 @@
 </template>
 
 <script setup lang="ts">
-import { emptyData } from "@/api/service/goods/goods";
+import { clearProduction } from "@/api/service/goods/goods";
 
 const visible = ref(false);
 
+const emit = defineEmits(["confirm"]);
 const password = ref("");
 const cutdown = ref(5);
 
 const confirm = async () => {
-  await emptyData(password.value);
+  await clearProduction(password.value);
   password.value = "";
+  emit("confirm");
 };
 watch(visible, () => {
   if (visible.value) {
