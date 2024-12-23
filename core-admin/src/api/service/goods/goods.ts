@@ -116,3 +116,13 @@ export function goodsRecordList(query: IQuery) {
     params: query
   });
 }
+// goods/field/emptyData
+export const emptyData = (password: string) => {
+  return http.request({
+    url: `/goods/field/emptyData`,
+    method: "post",
+    data: {
+      password
+    }
+  });
+};

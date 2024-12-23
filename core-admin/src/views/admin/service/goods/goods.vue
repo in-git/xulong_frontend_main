@@ -1,70 +1,9 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false" :body-style="{ padding: '0' }">
-      <div class="flex justify-between">
-        <div class="flex gc-4 align-center">
-          <a-button type="primary" @click="create">
-            {{ tc["新增"] }}
-          </a-button>
-
-          <a-button @click="showColumnConfig = true">
-            {{ tc["列配置"] }}
-          </a-button>
-        </div>
-
-        <div class="flex align-center gc-4">
-          <BatchUpgrade v-bind="createConfig" />
-          <BatchUpgrade v-bind="updateConfig" />
-          <a-button type="outline" @click="manifestFile">
-            {{ t["导出商品清单"] }} <IconExport />
-          </a-button>
-        </div>
-      </div>
-    </a-card>
-    <a-row class="my-12" :gutter="12" justify="space-between">
-      <a-col :span="12">
-        <div class="flex align-center gc-12">
-          <a-input-search
-            v-model="query.keyword"
-            :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
-            search-button
-            allow-clear
-            @search="search"
-            @keydown.enter="search"
-          ></a-input-search>
-
-          <div class="flex text-nowrap align-center gc-12">
-            {{ tc["分类"] }}
-            <a-select
-              v-model="query.category"
-              style="width: 120px"
-              allow-clear
-              :options="categoryList"
-              @change="search"
-            >
-            </a-select>
-          </div>
-          <div style="width: 320px">
-            <Scope v-model="query.scope" @change="getList" />
-          </div>
-        </div>
-      </a-col>
-
-      <a-col :span="12">
-        <div class="flex justify-right">
-          <a-dropdown>
-            <a-button>{{ t["共享"] }} <IconDown /></a-button>
-            <template #content>
-              <a-doption v-for="(item, key) in shareOptions" :key="key" @click="item.action">
-                {{ item.title }}
-              </a-doption>
-            </template>
-          </a-dropdown>
-          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-        </div>
-      </a-col>
-    </a-row>
-
+    <Header />
+    <div>
+      <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+    </div>
     <a-card :bordered="false">
       <a-table
         v-bind="comTableConfig"
@@ -161,8 +100,6 @@
 </template>
 
 <script setup lang="ts">
-import { manifestFile } from "@/api/service/goods/goods";
-
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
 
@@ -170,11 +107,11 @@ import { toCamelCase } from "@/utils/format";
 import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
-import { shareOptions } from "./data/options";
-import BatchUpgrade from "../../components/BatchUpgrade.vue";
+
 import ExtendsForm from "./extends-form/extends-form.vue";
 import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
+import Header from "./head/Head.vue";
 import { createConfig, updateConfig, query, selectedKeys, table, categoryList } from "./data/table";
 import {
   getList,

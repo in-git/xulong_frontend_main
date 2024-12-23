@@ -1,0 +1,52 @@
+<template>
+  <div>
+    <a-button @click="visible = true" :status="'danger'"> 清空 </a-button>
+    <a-modal title="警告" :footer="false" width="700px" v-model:visible="visible">
+      <a-card class="h-[400px] w-[100%]" :body-style="{ height: '100%' }">
+        <div class="w-full h-full flex justify-center items-center flex-col">
+          <div>
+            <img src="./warn.png" width="120" alt="" />
+          </div>
+          <div class="text-orange-600">
+            将会删除所有商品
+            <span class="text-[1rem] text-red-500" v-if="cutdown !== 0"> [{{ cutdown }}] </span>
+          </div>
+
+          <div class="flex mt-12" v-if="cutdown === 0">
+            <a-input-password v-model="password" placeholder="请输入密码"></a-input-password>
+            <a-button type="primary" :disabled="!password" @click="confirm">确定</a-button>
+          </div>
+        </div>
+      </a-card>
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { emptyData } from "@/api/service/goods/goods";
+
+const visible = ref(false);
+
+const password = ref("");
+const cutdown = ref(5);
+
+const confirm = async () => {
+  await emptyData(password.value);
+  password.value = "";
+};
+watch(visible, () => {
+  if (visible.value) {
+    let clear = setInterval(() => {
+      if (cutdown.value <= 0) {
+        clearTimeout(clear);
+        return;
+      }
+      cutdown.value--;
+    }, 1000);
+  } else {
+    cutdown.value = 5;
+  }
+});
+</script>
+
+<style lang="scss" scoped></style>
