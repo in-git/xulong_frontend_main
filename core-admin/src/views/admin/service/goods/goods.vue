@@ -1,9 +1,7 @@
 <template>
   <div class="table-container">
     <Header @confirm="search" />
-    <div>
-      <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
-    </div>
+
     <a-card :bordered="false">
       <a-table
         v-bind="comTableConfig"

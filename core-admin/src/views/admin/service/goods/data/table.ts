@@ -39,4 +39,4 @@ export const updateConfig = {
   uploadType: "1",
   downloadType: "1"
 };
-export const categoryList = ref();
+export const categoryList = ref([]);

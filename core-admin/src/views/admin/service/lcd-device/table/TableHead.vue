@@ -10,25 +10,32 @@
         label-align="left"
         auto-label-width
       >
-        <div class="flex justify-between">
-          <div class="flex">
-            <a-form-item :label="t['输入关键字']">
-              <a-input-search
-                v-model="query.keyword"
-                :placeholder="t['设备ID,区域,模板名称']"
-                allows-clear
-                @keydown.enter="search"
-                @search="search"
-              />
+        <div>
+          <div>
+            <a-form-item :label="t['输入关键字']" class="w-[200px]">
+              <div>
+                <a-input-search
+                  v-model="query.keyword"
+                  :placeholder="t['设备ID,区域,模板名称']"
+                  allows-clear
+                  @keydown.enter="search"
+                  @search="search"
+                />
+              </div>
             </a-form-item>
 
-            <!-- <a-form-item :label="t['设备类型']">
-              <a-radio-group :options="translateOptions(onlineOptions, '公共模块')"></a-radio-group>
-            </a-form-item> -->
-          </div>
-
-          <div>
-            <div class="flex gc-4 flex-wrap justify-right">
+            <a-form-item :label="t['是否在线']">
+              <a-radio-group
+                :type="'button'"
+                v-model="query.status"
+                @change="search"
+                :options="translateOptions(onlineOptions, '公共模块')"
+              ></a-radio-group>
+            </a-form-item>
+            <a-form-item label="数据范围">
+              <Scope type="radio" v-model="query.scope" @change="changeScope"> </Scope>
+            </a-form-item>
+            <a-form-item label="数据导入导出">
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
               </a-button>
@@ -46,7 +53,7 @@
                 </template>
               </a-button>
               <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
-            </div>
+            </a-form-item>
           </div>
         </div>
       </a-form>
@@ -62,8 +69,6 @@
             </a-button>
           </div>
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
-
-          <Scope v-model="query.scope" @change="changeScope"> </Scope>
         </div>
         <div>
           <a-button-group>
@@ -73,8 +78,12 @@
             <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
               回收
             </a-button>
-            <a-button @click="batchDisplay('1')">{{ t["批量显示"] }}</a-button>
-            <a-button @click="batchDisplay('0')">{{ t["批量隐藏"] }}</a-button>
+            <a-button :disabled="keys.length === 0" @click="batchDisplay('1')">
+              {{ t["批量显示"] }}
+            </a-button>
+            <a-button :disabled="keys.length === 0" @click="batchDisplay('0')">
+              {{ t["批量隐藏"] }}
+            </a-button>
           </a-button-group>
 
           <a-button type="text" @click="group">{{ t["自动分组"] }}</a-button>

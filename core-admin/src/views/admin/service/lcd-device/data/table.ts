@@ -11,7 +11,8 @@ export const table = ref<TableConfig<LibrarySize>>({
 let queryObj = {
   mType: ["0", "1", "2", "3", "4", "5"],
   keyword: "",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.ALL,
+  status: "0"
 };
 // 查询参数
 export const query = useQuery({ ...queryObj });

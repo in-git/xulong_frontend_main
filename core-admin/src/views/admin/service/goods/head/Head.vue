@@ -22,8 +22,10 @@
           allow-clear
           :options="categoryList"
           @change="search"
+          v-if="categoryList.length > 0"
         >
         </a-radio-group>
+        <span v-else class="text-gray-500">暂无数据</span>
       </div>
       <div class="production-item">
         <div>范围</div>
@@ -39,14 +41,6 @@
       <div class="production-item">
         <div>操作</div>
         <div class="flex">
-          <a-button type="primary" @click="create">
-            {{ tc["新增"] }}
-          </a-button>
-
-          <a-button @click="showColumnConfig">
-            {{ tc["列配置"] }}
-          </a-button>
-          <a-divider :direction="'vertical'" />
           <BatchUpgrade v-bind="createConfig" />
           <BatchUpgrade v-bind="updateConfig" />
           <a-button type="outline" @click="manifestFile">
@@ -55,6 +49,18 @@
         </div>
         <DeleteAll @confirm="confirm" />
       </div>
+
+      <div class="flex gap-2">
+        <a-button type="primary" @click="create">
+          {{ tc["新增"] }}
+        </a-button>
+        <a-button @click="getList" ghost> 刷新 </a-button>
+        <a-button @click="showColumnConfig">
+          {{ tc["列配置"] }}
+        </a-button>
+
+        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+      </div>
     </div>
   </div>
 </template>
@@ -62,13 +68,14 @@
 <script setup lang="ts">
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { shareOptions } from "../data/options";
-import { createConfig, updateConfig, query, categoryList } from "../data/table";
-import { getList, search, create } from "../data/curd";
+import { createConfig, updateConfig, query, categoryList, selectedKeys } from "../data/table";
+import { getList, search, create, delByIds } from "../data/curd";
 
 const t = translate("商品信息");
 const tc = translate("公共模块");
 import { manifestFile } from "@/api/service/goods/goods";
 import DeleteAll from "./DeleteAll.vue";
+import InDelete from "@/views/admin/components/InDelete.vue";
 const emit = defineEmits(["column", "confirm"]);
 
 const showColumnConfig = () => {
@@ -83,7 +90,7 @@ const confirm = () => {
 .production-item {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 6px;
   margin: 1rem 0;
 }
 </style>

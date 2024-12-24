@@ -24,6 +24,7 @@
 
 <script setup lang="ts">
 import { clearProduction } from "@/api/service/goods/goods";
+import { Message } from "@arco-design/web-vue";
 
 const visible = ref(false);
 
@@ -32,8 +33,10 @@ const password = ref("");
 const cutdown = ref(5);
 
 const confirm = async () => {
-  await clearProduction(password.value);
+  const data = await clearProduction(password.value);
+  Message.info(data.msg);
   password.value = "";
+  visible.value = false;
   emit("confirm");
 };
 watch(visible, () => {

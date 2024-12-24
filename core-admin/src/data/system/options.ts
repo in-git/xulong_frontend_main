@@ -33,10 +33,10 @@ export const globalOptions = ref<Record<string, any>>({});
 export const onlineOptions = [
   {
     label: "在线",
-    value: "1"
+    value: "0"
   },
   {
     label: "离线",
-    value: "0"
+    value: "1"
   }
 ];
