@@ -6,9 +6,12 @@ import { auth } from './src/auth/verify';
 import { connectWs } from './src/config/ws';
 import router from './src/modules/router/router';
 import mock from './src/modules/mock/mock';
+import { createSerialPort, parser } from './src/config/serialport';
 
 const app = express();
-const expressServer = app.listen(3000);
+const expressServer = app.listen(20000);
+
+createSerialPort();
 
 app.use(express.json());
 

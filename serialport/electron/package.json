@@ -1,0 +1,52 @@
+{
+  "name": "electron-vue-vite",
+  "version": "28.1.0",
+  "main": "dist-electron/main/index.js",
+  "description": "Really simple Electron + Vue + Vite boilerplate.",
+  "author": "吴文龙",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "electron",
+    "rollup",
+    "vite",
+    "vue3",
+    "vue"
+  ],
+  "debug": {
+    "env": {
+      "VITE_DEV_SERVER_URL": "http://127.0.0.1:3344/"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build && electron-builder",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "latest",
+    "code-inspector-plugin": "^0.18.3",
+    "electron": "^29.1.1",
+    "electron-builder": "^24.13.3",
+    "postcss": "latest",
+    "sass-embedded": "^1.83.0",
+    "tailwindcss": "latest",
+    "typescript": "^5.4.2",
+    "unplugin-auto-import": "^0.19.0",
+    "unplugin-vue-components": "^0.28.0",
+    "vite": "^5.1.5",
+    "vite-plugin-electron": "^0.28.4",
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "vue": "^3.4.21",
+    "vue-tsc": "^2.0.6"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "@jitsi/robotjs": "^0.6.13",
+    "@vueuse/core": "^12.2.0",
+    "ant-design-vue": "^4.2.6",
+    "vue-router": "^4.5.0"
+  }
+}
