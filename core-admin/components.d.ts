@@ -35,5 +35,6 @@ declare module 'vue' {
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
     SysOptions: typeof import('./src/components/options/SysOptions.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
+    XImage: typeof import('./src/components/image/XImage.vue')['default']
   }
 }

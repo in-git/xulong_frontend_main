@@ -14,14 +14,10 @@
     "noEmit": true,
     "baseUrl": "./",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@t/*": ["types/*"]
     }
   },
-  "include": [
-    "src",
-    "vite-plugins",
-    "./auto-imports.d.ts",
-    "./components.d.ts"
-  ],
+  "include": ["src", "electron", "./auto-imports.d.ts", "./components.d.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

@@ -13,7 +13,7 @@
           >
             <a-card :class="{ active: item.templateId === currentComponent?.id }">
               <template #cover>
-                <img height="80" :src="item.imgSrc" style="object-fit: contain" />
+                <x-image height="80" :src="item.imgSrc" style="object-fit: contain"></x-image>
               </template>
               <a-card-meta :title="item.templateName">
                 <template #description>

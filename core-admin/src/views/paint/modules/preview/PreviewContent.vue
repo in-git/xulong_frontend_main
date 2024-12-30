@@ -1,6 +1,6 @@
 <template>
-  <div class="flex flex-col h-full gr-2">
-    <div class="w-full flex justify-between container-header py-12 px-16">
+  <div class="flex flex-col h-full gr-2 w-full">
+    <div class="w-full flex justify-between items-center container-header py-12 px-16">
       <div class="flex gc-4">
         <div class="text-14 text-bold">
           {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
@@ -42,7 +42,7 @@
       </div>
     </div>
     <div class="flex-1 h-full overflow-auto" ref="elRef">
-      <div class="w-full h-full flex flex-s" :style="{ scale }">
+      <div class="w-full h-full flex justify-center items-center" :style="{ scale }">
         <a-image width="80%" :src="previewImageSrc" />
       </div>
     </div>

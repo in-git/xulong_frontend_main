@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 import setMenu from './menu';
-import { readFileListener } from './listener';
+import { globalListener } from '../modules/listener';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -60,9 +60,12 @@ async function createWindow() {
     width: 1000,
     height: 800,
     center: true,
+    resizable: false,
   });
+  /* 设置窗口 */
   setMenu(win);
-  readFileListener();
+  /* 监听前端发过来的消息 */
+  globalListener();
   if (VITE_DEV_SERVER_URL) {
     // #298
     win.loadURL(VITE_DEV_SERVER_URL);

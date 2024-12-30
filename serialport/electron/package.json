@@ -25,6 +25,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/matter-js": "^0.19.8",
     "@vitejs/plugin-vue": "^5.0.4",
     "autoprefixer": "latest",
     "code-inspector-plugin": "^0.18.3",
@@ -44,9 +45,12 @@
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
-    "@jitsi/robotjs": "^0.6.13",
+    "@types/html2canvas": "^1.0.0",
     "@vueuse/core": "^12.2.0",
     "ant-design-vue": "^4.2.6",
-    "vue-router": "^4.5.0"
+    "html2canvas": "^1.4.1",
+    "matter-js": "^0.20.0",
+    "vue-router": "^4.5.0",
+    "vue-use": "^0.2.0"
   }
 }

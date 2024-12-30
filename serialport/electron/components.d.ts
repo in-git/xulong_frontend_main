@@ -10,6 +10,8 @@ declare module 'vue' {
     AButton: typeof import('ant-design-vue/es')['Button']
     AConfigProvider: typeof import('ant-design-vue/es')['ConfigProvider']
     HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
+    HTML2Canvas: typeof import('./src/components/developer/HTML2Canvas.vue')['default']
+    Matters: typeof import('./src/components/developer/Matters.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }
