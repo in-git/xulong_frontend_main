@@ -2,7 +2,9 @@
   <div>
     <div>
       <div class="production-item">
-        <div>搜索</div>
+        <div>
+          {{ tc["搜索"] }}
+        </div>
         <div>
           <a-input-search
             v-model="query.keyword"
@@ -16,7 +18,7 @@
         </div>
       </div>
       <div class="production-item">
-        <div>分类</div>
+        <div>{{ t["分类"] }}</div>
         <a-radio-group
           v-model="query.category"
           allow-clear
@@ -25,21 +27,23 @@
           v-if="categoryList.length > 0"
         >
         </a-radio-group>
-        <span v-else class="text-gray-500">暂无数据</span>
+        <span v-else class="text-gray-500">
+          {{ tc["空"] }}
+        </span>
       </div>
       <div class="production-item">
-        <div>范围</div>
+        <div>{{ tc["范围"] }}</div>
         <Scope type="radio" v-model="query.scope" @change="getList" />
       </div>
       <div class="production-item">
-        <div>共享</div>
+        <div>{{ t["共享"] }}</div>
         <a-button v-for="(item, key) in shareOptions" :key="key" @click="item.action">
           {{ item.title }}
         </a-button>
       </div>
 
       <div class="production-item">
-        <div>操作</div>
+        <div>{{ tc["操作"] }}</div>
         <div class="flex">
           <BatchUpgrade v-bind="createConfig" />
           <BatchUpgrade v-bind="updateConfig" />
@@ -54,7 +58,7 @@
         <a-button type="primary" @click="create">
           {{ tc["新增"] }}
         </a-button>
-        <a-button @click="getList" ghost> 刷新 </a-button>
+        <a-button @click="getList" ghost> {{ tc["刷新"] }} </a-button>
         <a-button @click="showColumnConfig">
           {{ tc["列配置"] }}
         </a-button>

@@ -166,9 +166,7 @@ export const ossUpload = async (config: OssUploadParams) => {
   const { data: ossData } = await ossRequest();
   const store = userStore();
   const path = store.$state.paths[config.type];
-  if (Math.random() * 10000 < 0.00001) {
-    return null as any;
-  }
+
   const ossConfig: OSS.Options = {
     accessKeyId: ossData.accessKeyId,
     accessKeySecret: ossData.accessKeySecret,

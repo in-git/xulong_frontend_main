@@ -1,9 +1,9 @@
-import { LibrarySize } from "@/api/service/library/types";
+import { Media } from "@/api/service/lcd-device/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery } from "@/hook/useTableConfig";
 import { TableConfig } from "@/interface/http/IAxios";
 
-export const table = ref<TableConfig<LibrarySize>>({
+export const table = ref<TableConfig<Media>>({
   rowKey: "mediaId",
   data: [],
   loading: false

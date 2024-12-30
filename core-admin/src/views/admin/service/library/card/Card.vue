@@ -1,15 +1,20 @@
 <template>
-  <div class="card mt-12 flex gc-4" :bordered="false" :loading="libraryTable.loading">
+  <div class="card mt-2 flex gc-4" :bordered="false" :loading="libraryTable.loading">
     <Category />
     <div v-if="libraryTable.data.length > 0" class="grid grid-cols-6 w-full gap-2">
       <div v-for="(item, key) in libraryTable.data" :key="key">
-        <a-card :loading="libraryTable.loading">
-          <template v-if="store.$state.user.deptId === item.deptId" #actions>
-            <span @click="editLibrary(item.resId)"> <IconEdit /> </span>
-            <InDelete @ok="delLibrary(item.resId)">
-              <IconDelete />
-            </InDelete>
-          </template>
+        <a-card :loading="libraryTable.loading" class="image-card">
+          <div class="actions absolute bottom-0 right-0 flex justify-center flex-col gap-2">
+            <div class="icon" @click="editLibrary(item.resId)"><IconEdit /></div>
+
+            <a-popover-confirm>
+              <div class="icon">
+                <IconDelete />
+              </div>
+            </a-popover-confirm>
+            <InDelete shape="circle" @ok="delLibrary(item.resId)"> </InDelete>
+          </div>
+
           <template #cover>
             <!-- 封面图片 -->
             <div v-if="item.status === '0'" class="media">
@@ -107,5 +112,26 @@ onUnmounted(() => {
   max-width: 120px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.image-card {
+  .actions {
+    opacity: 0;
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      place-items: center;
+      place-content: center;
+      border-radius: 50%;
+      background-color: rgb(60, 161, 255);
+      color: white;
+    }
+  }
+  &:hover {
+    .actions {
+      opacity: 1;
+    }
+  }
 }
 </style>

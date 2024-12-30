@@ -1,16 +1,19 @@
 <template>
   <div>
-    <a-button @click="visible = true">批量上传</a-button>
+    <span v-auth>
+      <a-button @click="visible = true">批量上传</a-button>
+    </span>
+
     <a-modal v-model:visible="visible" :maskClosable="false">
-      <a-form :model="libraryForm">
+      <a-form :model="libraryForm" layout="vertical">
         <a-form-item :label="t['素材类型']" required field="type">
-          <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
+          <a-radio-group v-model="libraryForm.type" :options="typeOptions"> </a-radio-group>
         </a-form-item>
 
         <a-form-item :label="t['素材尺寸']" field="sizeId" required>
           <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
         </a-form-item>
-        <a-form-item v-if="libraryForm.type">
+        <a-form-item v-if="libraryForm.type && libraryForm.sizeId">
           <a-upload
             v-model:fileList="fileList"
             name="file"
@@ -33,7 +36,7 @@ import { getToken } from "@/store/modules/user/utils";
 import { libraryForm } from "../data/form";
 import { typeOptions, sizeOptions } from "../data/options";
 import { RequestOption } from "@arco-design/web-vue";
-import { checkResource } from "./utils";
+import { checkResource, createMediaForm, uploadMediaFile } from "./utils";
 const t = translate("素材库");
 
 const fileList = ref();
@@ -48,11 +51,19 @@ const accept = () => {
   };
   return mime[libraryForm.value.type];
 };
-const customRequest = (option: RequestOption) => {
-  const { onProgress, onError, onSuccess, fileItem, name } = option;
-  console.log(fileItem);
+const customRequest: any = async (option: RequestOption) => {
+  const { fileItem, name } = option;
   if (fileItem.file) {
-    checkResource(fileItem.file);
+    const result = await checkResource(fileItem.file);
+
+    if (result) {
+      const href = await uploadMediaFile(fileItem);
+
+      libraryForm.value.uri = `${href}`;
+
+      await createMediaForm(fileItem);
+      visible.value = false;
+    }
   }
   return {
     customRequest

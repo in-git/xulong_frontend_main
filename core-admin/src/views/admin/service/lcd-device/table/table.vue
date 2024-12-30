@@ -138,7 +138,7 @@ const changeConnect = async (record: Media) => {
   list();
 };
 const changeGroup = async (record: Media) => {
-  let label: string = record.label.join(",");
+  let label: string = (record.label as string[]).join(",");
   if (label.startsWith(",")) {
     label = label.slice(1);
   }

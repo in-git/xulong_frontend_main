@@ -41,7 +41,7 @@ export interface Media {
   nlast: string;
 
   goodsList: any[];
-  label: string;
+  label: string | string[];
   display: string;
   offsetX: number;
   offsetY: number;

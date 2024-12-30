@@ -1,9 +1,11 @@
 import { FileItem, Message } from "@arco-design/web-vue";
-import { libraryForm } from "../data/form";
+import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { librarySizeData } from "../data/table";
 import { base64toFile } from "@/utils/file";
 import { userStore } from "@/store/modules/user/user";
 import { ossUpload, uploadToServer } from "@/api/service/utils";
+import { createLibrary, updateLibrary } from "@/api/service/library/library";
+import { listLibrary } from "../data/curd";
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
 const getResolution = () => {
@@ -17,7 +19,6 @@ const getResolution = () => {
 /* 检测资源的大小 */
 export const checkResource = (file: File) => {
   const sizeInfo = getResolution()!;
-
   return new Promise((res) => {
     if (libraryForm.value.type === "0") {
       const image = new Image();
@@ -53,11 +54,11 @@ export const checkResource = (file: File) => {
         const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
         const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
         if (limitWidth && limitHeight) {
-          const coverData = await uploadFile({
+          const coverData = await uploadMediaFile({
             uid: nanoid(),
             file: cover
           });
-          const videoData = await uploadFile({
+          const videoData = await uploadMediaFile({
             uid: nanoid(),
             file
           });
@@ -82,7 +83,7 @@ export const checkResource = (file: File) => {
     }
   });
 };
-const uploadFile = async (file: FileItem): Promise<string | undefined> => {
+const uploadMediaFile = async (file: FileItem): Promise<string | undefined> => {
   const store = userStore();
   if (!file.file) return;
   let href = "";
@@ -115,3 +116,30 @@ const uploadFile = async (file: FileItem): Promise<string | undefined> => {
   // eslint-disable-next-line consistent-return
   return href;
 };
+
+const createMediaForm = async (file: FileItem) => {
+  try {
+    const id = nanoid();
+    console.log(id);
+
+    libraryForm.value.name = `${file.name}${id}` || "Untitled";
+    if (libraryForm.value.resId) {
+      const { msg } = await updateLibrary(libraryForm.value);
+      Message.success(msg);
+    } else {
+      if (!file.file) return;
+      libraryForm.value.uri = "";
+      const url = await uploadMediaFile(file);
+      if (url) {
+        libraryForm.value.uri = url;
+      }
+      console.log(libraryForm.value);
+
+      const { msg } = await createLibrary(libraryForm.value);
+
+      Message.success(msg);
+    }
+    await listLibrary();
+  } catch (error) {}
+};
+export { createMediaForm, uploadMediaFile };

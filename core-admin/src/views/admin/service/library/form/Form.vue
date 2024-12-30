@@ -53,6 +53,7 @@ import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
+import { createMediaForm } from "./utils";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
@@ -198,28 +199,11 @@ const setUri = async () => {
 
 const submit = async () => {
   const file = fileList.value[0];
-  loading.value = true;
-
   try {
-    if (libraryForm.value.resId) {
-      const { msg } = await updateLibrary(libraryForm.value);
-      Message.success(msg);
-    } else {
-      if (!file.file) return;
-      libraryForm.value.uri = "";
-      const url = await uploadFile(file);
-      if (url) {
-        libraryForm.value.uri = url;
-      }
-      const { msg } = await createLibrary(libraryForm.value);
-
-      Message.success(msg);
-      fileList.value = [];
-    }
-    await listLibrary();
+    loading.value = true;
+    await createMediaForm(file);
     resetLibraryForm();
     showLibraryForm.value = !showLibraryForm.value;
-    loading.value = false;
   } catch (error) {
     loading.value = false;
   }

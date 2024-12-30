@@ -24,7 +24,7 @@
               </div>
             </a-form-item>
 
-            <a-form-item :label="t['是否在线']">
+            <a-form-item :label="tc['是否在线']">
               <a-radio-group
                 :type="'button'"
                 v-model="query.status"
@@ -32,10 +32,10 @@
                 :options="translateOptions(onlineOptions, '公共模块')"
               ></a-radio-group>
             </a-form-item>
-            <a-form-item label="数据范围">
+            <a-form-item :label="tc['数据范围']">
               <Scope type="radio" v-model="query.scope" @change="changeScope"> </Scope>
             </a-form-item>
-            <a-form-item label="数据导入导出">
+            <a-form-item :label="t['数据导入导出']">
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
               </a-button>
@@ -74,7 +74,7 @@
           <a-button-group>
             <TranslateByStore v-if="false" />
             <Translate v-if="false" />
-            <a-button @click="combinedScreen" v-if="false">联屏</a-button>
+            <a-button @click="combinedScreen" :disabled="keys.length >= 2">联屏</a-button>
             <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
               回收
             </a-button>
