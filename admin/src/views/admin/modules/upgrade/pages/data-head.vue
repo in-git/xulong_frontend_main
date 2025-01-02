@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t('升级记录')">
-      <a-form :label-col="{ span: 3 }" label-align="left">
+      <a-form :label-col="{ span: 1 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>

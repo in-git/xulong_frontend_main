@@ -29,31 +29,32 @@ const getLangList = async () => {
   langList.value = data.data;
   return data;
 };
-const locale: any = (await localforage.getItem(LOCALSTORAGE_ENUM.LANG)) || 'zh';
-const i18n = createI18n({
-  globalInjection: true,
-  legacy: false,
-  warnHtmlMessage: false,
-  locale: locale,
-  missingWarn: false,
-  silentTranslationWarn: true,
-});
 
+let i18n: any;
 /* 设置语言 */
-export const setMessage = async (): Promise<string> => {
-  const url = `${host}/profile/language/${locale}.json`;
-  const { data } = await http.get(url);
-  let messages: Record<string, any> = {};
-  Object.keys(data).map(e => {
-    messages = Object.assign(data[e], messages);
-  });
-  i18n.global.mergeLocaleMessage(locale, messages);
-  return locale;
-};
 
 export const initI18n = async () => {
+  const setMessage = async (locale: string): Promise<string> => {
+    const url = `${host}/profile/language/${locale}.json`;
+    const { data } = await http.get(url);
+    let messages: Record<string, any> = {};
+    Object.keys(data).map(e => {
+      messages = Object.assign(data[e], messages);
+    });
+    i18n.global.mergeLocaleMessage(locale, messages);
+    return locale;
+  };
+  const locale: any = (await localforage.getItem(LOCALSTORAGE_ENUM.LANG)) || 'zh';
+  i18n = createI18n({
+    globalInjection: true,
+    legacy: false,
+    warnHtmlMessage: false,
+    locale: locale,
+    missingWarn: false,
+    silentTranslationWarn: true,
+  });
   await getLangList();
-  const lang = await setMessage();
+  const lang = await setMessage(locale);
   pageConfig.value.lang = languageMap[lang];
 };
 

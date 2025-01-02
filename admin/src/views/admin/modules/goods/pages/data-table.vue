@@ -84,7 +84,7 @@ const pageChange = (
 };
 
 const computedColumns = computed(() =>
-  columnsRef.value.map(e => {
+  columnsRef.value.map((e: any) => {
     e.title = t(e.title);
     return e;
   }),

@@ -155,13 +155,10 @@ const loadTemplate = async () => {
 onMounted(async () => {
   stageConfig.value.subs = [];
   await loadFontFamily();
-  console.log("==========");
-
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
 
-  /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
 });

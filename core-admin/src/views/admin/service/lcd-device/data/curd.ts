@@ -26,8 +26,9 @@ export const list = async () => {
   table.value.loading = true;
   const data = await fetchMediaList(query.value);
   table.value.data = data.rows.map((e: Media) => {
-    if (e.label) {
-      e.label = e.label.split(",");
+    let label = e.label as string;
+    if (label) {
+      e.label = label.split(",");
     }
     return e;
   });

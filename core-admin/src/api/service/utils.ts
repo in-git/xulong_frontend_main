@@ -32,7 +32,7 @@ export function previewQrCode(data: qrcode) {
   });
 }
 
-type barcode = {
+type Barcode = {
   bgcolor: string;
   showText: string;
   text: string;
@@ -44,7 +44,7 @@ type barcode = {
 };
 
 /* 预览条形码 */
-export function previewBarCode(data: barcode) {
+export function previewBarCode(data: Partial<Barcode>) {
   return http.request({
     url: "/template/template/previewBarCode",
     method: "post",

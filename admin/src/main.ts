@@ -31,4 +31,4 @@ const bootstrap = async () => {
   app.config.globalProperties.$t = i18n.global.t;
 };
 
-await bootstrap();
+bootstrap();

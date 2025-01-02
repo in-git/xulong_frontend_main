@@ -69,6 +69,7 @@
             </a-button>
           </div>
           <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-button @click="resetForm">{{ tc["重置"] }}</a-button>
         </div>
         <div>
           <a-button-group>
@@ -113,7 +114,7 @@ import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { resp, translateOptions } from "@/utils/form";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
-import { keys, query } from "../data/table";
+import { keys, query, resetQuery } from "../data/table";
 import Time from "./Time.vue";
 import Translate from "./Translate.vue";
 import TranslateByStore from "./TranslateByStore.vue";
@@ -137,6 +138,10 @@ const manifest = () => {
   lcdManifest();
 };
 
+const resetForm = () => {
+  resetQuery();
+  list();
+};
 const combinedScreen = () => {
   displayLink.value = true;
 };

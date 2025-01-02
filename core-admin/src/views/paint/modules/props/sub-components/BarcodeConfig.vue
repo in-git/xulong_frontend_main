@@ -65,15 +65,7 @@ const typeOptions = [
   }
 ];
 const rotate = () => {
-  if (currentShape.value.rotate === "0") {
-    const temp = JSON.stringify(currentShape.value.w);
-    currentShape.value.w = Number(JSON.stringify(currentShape.value.h));
-    currentShape.value.h = Number(temp);
-  } else {
-    const temp = JSON.stringify(currentShape.value.h);
-    currentShape.value.h = Number(JSON.stringify(currentShape.value.w));
-    currentShape.value.w = Number(temp);
-  }
+  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
   onChange();
 };
 </script>

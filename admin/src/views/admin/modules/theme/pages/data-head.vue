@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t('主题模板')">
-      <a-form :label-col="{ span: 3 }" label-align="left">
+      <a-form :label-col="{ span: 2 }" label-align="left">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>
@@ -19,7 +19,12 @@
           <Scope v-model="query.scope" @change="search"></Scope>
         </a-form-item>
         <a-form-item :label="t('主题类型')">
-          <ThemeTypeOptions @change="search" v-model="query.category"></ThemeTypeOptions>
+          <ThemeTypeOptions
+            type="select"
+            class="w-[200px]"
+            @change="search"
+            v-model="query.category"
+          ></ThemeTypeOptions>
         </a-form-item>
       </a-form>
       <div class="flex justify-between">
