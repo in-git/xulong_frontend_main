@@ -2,56 +2,58 @@
   <div>
     <div>
       <div class="production-item">
-        <div>
-          {{ tc["搜索"] }}
-        </div>
-        <div>
-          <a-input-search
-            v-model="query.keyword"
-            :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
-            search-button
-            allow-clear
-            @search="search"
-            @keydown.enter="search"
-            class="h-fit w-fit"
-          ></a-input-search>
-        </div>
-      </div>
-      <div class="production-item">
-        <div>{{ t["分类"] }}</div>
-        <a-radio-group
-          v-model="query.category"
-          allow-clear
-          :options="categoryList"
-          @change="search"
-          v-if="categoryList.length > 0"
+        <a-form
+          :model="{}"
+          :wrapper-col-props="{ span: 16 }"
+          label-align="left"
+          :label-col-props="{ span: 2 }"
         >
-        </a-radio-group>
-        <span v-else class="text-gray-500">
-          {{ tc["空"] }}
-        </span>
-      </div>
-      <div class="production-item">
-        <div>{{ tc["范围"] }}</div>
-        <Scope type="radio" v-model="query.scope" @change="getList" />
-      </div>
-      <div class="production-item">
-        <div>{{ t["共享"] }}</div>
-        <a-button v-for="(item, key) in shareOptions" :key="key" @click="item.action">
-          {{ item.title }}
-        </a-button>
-      </div>
+          <a-form-item :label="tc['搜索']">
+            <div>
+              <a-input-search
+                v-model="query.keyword"
+                :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
+                search-button
+                allow-clear
+                @search="search"
+                @keydown.enter="search"
+                class="h-fit w-fit"
+              ></a-input-search>
+            </div>
+          </a-form-item>
+          <a-form-item :label="t['分类']">
+            <a-radio-group
+              v-model="query.category"
+              allow-clear
+              :options="categoryList"
+              @change="search"
+              v-if="categoryList.length > 0"
+            >
+            </a-radio-group>
+            <span v-else class="text-gray-500">
+              {{ tc["空"] }}
+            </span>
+          </a-form-item>
+          <a-form-item :label="tc['数据范围']">
+            <Scope type="radio" v-model="query.scope" @change="getList" />
+          </a-form-item>
+          <a-form-item :label="t['共享']">
+            <a-button-group>
+              <a-button v-for="(item, key) in shareOptions" :key="key" @click="item.action">
+                {{ item.title }}
+              </a-button>
+            </a-button-group>
+          </a-form-item>
 
-      <div class="production-item">
-        <div>{{ tc["操作"] }}</div>
-        <div class="flex">
-          <BatchUpgrade v-bind="createConfig" />
-          <BatchUpgrade v-bind="updateConfig" />
-          <a-button type="outline" @click="manifestFile">
-            {{ t["导出商品清单"] }} <IconExport />
-          </a-button>
-        </div>
-        <DeleteAll @confirm="confirm" />
+          <a-form-item :label="tc['操作']">
+            <BatchUpgrade v-bind="createConfig" />
+            <BatchUpgrade v-bind="updateConfig" />
+            <a-button type="outline" @click="manifestFile">
+              {{ t["导出商品清单"] }} <IconExport />
+            </a-button>
+            <DeleteAll @confirm="confirm" />
+          </a-form-item>
+        </a-form>
       </div>
 
       <div class="flex gap-2">

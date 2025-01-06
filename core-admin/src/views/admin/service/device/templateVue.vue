@@ -111,12 +111,15 @@ const selectItem = async (item: ITemplate) => {
         value: ""
       }
     ];
+  } else {
+    goodsList.value = item.goodsList as any;
   }
   const { data } = await preview({
     templateId: form.value.templateId,
     goodsList: goodsList.value,
     tagCode: form.value.tagCode
   });
+  console.log(item);
 
   form.value.imgSrc = data;
 };

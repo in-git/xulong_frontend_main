@@ -4,19 +4,19 @@
       <a-col :span="16">
         <a-row :gutter="16">
           <a-col :span="12">
-            <a-card :title="t['标签状态']">
+            <a-card>
               <div id="tag" @click="go('/priceTag/')"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
-            <a-card :title="t['基站状态']">
+            <a-card>
               <div id="station" @click="go('/station/')"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
-        <a-card :title="t['下发队列']">
+        <a-card>
           <div id="queue" @click="go('/sendqueue/')"></div>
         </a-card>
       </a-col>

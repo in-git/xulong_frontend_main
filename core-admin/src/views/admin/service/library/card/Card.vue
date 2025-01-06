@@ -4,15 +4,14 @@
     <div v-if="libraryTable.data.length > 0" class="grid grid-cols-6 w-full gap-2">
       <div v-for="(item, key) in libraryTable.data" :key="key">
         <a-card :loading="libraryTable.loading" class="image-card">
-          <div class="actions absolute bottom-0 right-0 flex justify-center flex-col gap-2">
-            <div class="icon" @click="editLibrary(item.resId)"><IconEdit /></div>
+          <div class="actions absolute bottom-2 right-2 flex justify-center flex-col gap-2">
+            <div class="icon bg-blue-500" @click="editLibrary(item.resId)"><IconEdit /></div>
 
-            <a-popover-confirm>
-              <div class="icon">
+            <a-popconfirm :content="tc['是否执行']" @ok="delLibrary(item.resId)">
+              <div class="icon bg-red-500">
                 <IconDelete />
               </div>
-            </a-popover-confirm>
-            <InDelete shape="circle" @ok="delLibrary(item.resId)"> </InDelete>
+            </a-popconfirm>
           </div>
 
           <template #cover>
@@ -70,6 +69,7 @@ import { libraryTable } from "../data/table";
 import Category from "./Category.vue";
 
 const t = translate("素材库");
+const tc = translate("公共模块");
 const store = userStore();
 onMounted(async () => {
   await listLibrary();
@@ -109,7 +109,7 @@ onUnmounted(() => {
   color: orange;
 }
 .material-title {
-  max-width: 120px;
+  width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -124,7 +124,6 @@ onUnmounted(() => {
       place-items: center;
       place-content: center;
       border-radius: 50%;
-      background-color: rgb(60, 161, 255);
       color: white;
     }
   }

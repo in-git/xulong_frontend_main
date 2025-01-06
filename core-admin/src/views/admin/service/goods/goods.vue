@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <Header @confirm="search" />
+    <Header @confirm="search" @column="showColumnConfig = true" />
 
     <a-card :bordered="false">
       <a-table

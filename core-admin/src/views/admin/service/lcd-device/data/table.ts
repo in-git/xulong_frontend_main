@@ -7,12 +7,14 @@ export const table = ref<TableConfig<Media>>({
   data: [],
   loading: false
 });
+
 let queryObj = {
   mType: ["0", "1", "2", "3", "4", "5"],
   keyword: "",
   scope: "",
   status: ""
 };
+
 // 查询参数
 export const query = useQuery<Partial<Media>>({ ...queryObj });
 

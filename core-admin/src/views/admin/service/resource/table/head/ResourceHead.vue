@@ -8,42 +8,35 @@
         label-align="left"
         auto-label-width
       >
-        <a-row :gutter="12" class="border-bottom">
-          <a-col :span="6">
-            <a-form-item field="value1" :label="t['商品名称']">
-              <a-input v-model="goodsQuery.goodsName" class="w-full" allow-clear @change="search" />
-            </a-form-item>
-          </a-col>
-          <a-col :span="6">
-            <a-form-item field="value1" :label="t['条形码']">
-              <a-input v-model="goodsQuery.barCode" class="w-full" allow-clear @change="search" />
-            </a-form-item>
-          </a-col>
-
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
-            </div>
-          </a-col>
-          <a-col :span="6">
-            <div class="flex justify-right gc-4">
-              <a-button @click="match"> {{ t["自动匹配"] }} </a-button>
-              <a-button @click="asyncProduct">{{ t["同步门店商品素材"] }}</a-button>
-            </div>
-          </a-col>
-        </a-row>
+        <a-form-item :label="t['商品名称']">
+          <div class="w-[200px]">
+            <a-input v-model="goodsQuery.goodsName" allow-clear @change="search" />
+          </div>
+        </a-form-item>
+        <a-form-item :label="t['条形码']">
+          <div class="w-[200px]">
+            <a-input v-model="goodsQuery.barCode" class="w-full" allow-clear @change="search" />
+          </div>
+        </a-form-item>
       </a-form>
 
-      <div class="my-24">
-        <a-row>
-          <a-col :span="6">
-            <div class="flex gc-12">
-              <a-button type="primary" @click="search">
+      <div class="mb-[1rem]">
+        <div class="flex justify-between w-full">
+          <div>
+            <a-button-group>
+              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
+              <a-button @click="search">
                 {{ tc["刷新"] }}
               </a-button>
-            </div>
-          </a-col>
-        </a-row>
+            </a-button-group>
+          </div>
+          <div class="flex gc-4">
+            <a-button-group>
+              <a-button @click="match"> {{ t["自动匹配"] }} </a-button>
+              <a-button @click="asyncProduct">{{ t["同步门店商品素材"] }}</a-button>
+            </a-button-group>
+          </div>
+        </div>
       </div>
     </div>
     <a-modal v-model:visible="visible" :footer="false" :title="t['同步门店商品素材']">
