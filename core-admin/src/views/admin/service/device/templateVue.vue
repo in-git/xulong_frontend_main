@@ -119,8 +119,6 @@ const selectItem = async (item: ITemplate) => {
     goodsList: goodsList.value,
     tagCode: form.value.tagCode
   });
-  console.log(item);
-
   form.value.imgSrc = data;
 };
 

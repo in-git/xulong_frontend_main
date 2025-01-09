@@ -15,6 +15,12 @@
         :loading="sizeTable.loading"
         :data="sizeTable.data"
         :bordered="false"
+        :pagination="{
+          current: sizeQuery.pageNum,
+          pageSize: sizeQuery.pageSize,
+          total: sizeQuery.total
+        }"
+        @page-change="pageChange"
         :columns="formatColumns(columns.sizeColumns, '尺寸管理')"
       >
         <template #operation="{ record }">
@@ -45,7 +51,7 @@ import { formatColumns } from "@/utils/form";
 
 import columns from "../data/column";
 import { sizeDelete, sizeEdit, sizeList } from "../data/curd";
-import { sizeKeys, sizeTable } from "../data/table";
+import { sizeKeys, sizeTable, sizeQuery } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 const tc = translate("公共模块");
@@ -54,6 +60,10 @@ const t = translate("尺寸管理");
 onMounted(async () => {
   await sizeList();
 });
+const pageChange = (page: number) => {
+  sizeQuery.value.pageNum = page;
+  sizeList();
+};
 </script>
 
 <style lang="scss" scoped>

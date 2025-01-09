@@ -63,3 +63,11 @@ export function updateUserProfile(data: IUser) {
     data
   });
 }
+
+// store/store/saasInfo
+export const saasInfo = () => {
+  return http.request({
+    url: "/store/store/saasInfo",
+    method: "get"
+  });
+};
