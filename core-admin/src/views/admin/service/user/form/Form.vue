@@ -38,9 +38,7 @@
       </a-form-item>
 
       <a-form-item>
-        <div class="flex w-full">
-          <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
-        </div>
+        <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
       </a-form-item>
     </a-form>
   </div>
@@ -52,7 +50,7 @@ import { addUser, updateUser } from "@/api/service/user/user";
 import { resp } from "@/utils/form";
 
 import { fetchListUser } from "../data/curd";
-import { showForm, userData, userForm } from "../data/form";
+import { resetForm, showForm, userData, userForm } from "../data/form";
 
 const tc = translate("公共模块");
 const t = translate("用户管理");
@@ -67,6 +65,7 @@ const submit = async () => {
   } else {
     await resp(addUser, userForm.value);
   }
+  resetForm();
   loading.value = false;
   await fetchListUser();
   showForm.value = false;
