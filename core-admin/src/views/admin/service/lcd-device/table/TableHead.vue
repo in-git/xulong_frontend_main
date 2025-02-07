@@ -1,15 +1,7 @@
 <template>
   <div class="table-head">
-    <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> {{ t["设备"] }} </template>
-
-      <a-form
-        :model="{}"
-        :wrapper-col-props="{ span: 4 }"
-        :label-col-props="{ span: 2 }"
-        label-align="left"
-        auto-label-width
-      >
+    <a-card :title="t['设备']">
+      <a-form :model="{}" label-align="left" auto-label-width>
         <div>
           <div>
             <a-form-item :label="t['输入关键字']" class="w-[200px]">
@@ -24,17 +16,36 @@
               </div>
             </a-form-item>
 
-            <a-form-item :label="tc['是否在线']">
-              <a-radio-group
-                :type="'button'"
-                v-model="query.status"
-                @change="search"
-                :options="translateOptions(onlineOptions, '公共模块')"
-              ></a-radio-group>
-            </a-form-item>
-            <a-form-item :label="tc['数据范围']">
-              <Scope type="radio" v-model="query.scope" @change="changeScope"> </Scope>
-            </a-form-item>
+            <a-row wrap>
+              <a-col :span="6">
+                <a-form-item :label="tc['是否在线']">
+                  <a-radio-group
+                    :type="'button'"
+                    v-model="query.status"
+                    @change="search"
+                    :options="translateOptions(onlineOptions, '公共模块')"
+                  ></a-radio-group>
+                </a-form-item>
+              </a-col>
+              <a-col :span="6">
+                <a-form-item :label="tc['数据范围']">
+                  <Scope
+                    class="w-[180px]"
+                    type="select"
+                    v-model="query.scope"
+                    @change="changeScope"
+                  >
+                  </Scope>
+                </a-form-item>
+              </a-col>
+              <a-col :span="6">
+                <a-form-item label="门店">
+                  <div class="w-[180px]">
+                    <StoreSelector v-model="query.storeName" @change="search" />
+                  </div>
+                </a-form-item>
+              </a-col>
+            </a-row>
             <a-form-item :label="t['数据导入导出']">
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
@@ -119,6 +130,8 @@ import Time from "./Time.vue";
 import Translate from "./Translate.vue";
 import TranslateByStore from "./TranslateByStore.vue";
 import { onlineOptions } from "@/data/system/options";
+import Scope from "@/components/selector/Scope.vue";
+import StoreSelector from "@/components/selector/StoreSelector.vue";
 
 const displayLink = ref();
 const updateConfig = {

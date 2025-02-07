@@ -1,17 +1,26 @@
 <template>
-  <div>
-    <a-radio-group v-model="modalValue" :options="list" @change="onChange"></a-radio-group>
+  <div class="w-full">
+    <a-select allowClear v-if="mode === 'radio'" :options="list"> </a-select>
+    <a-radio-group v-else v-model="modalValue" :options="list" @change="onChange"></a-radio-group>
   </div>
 </template>
 
 <script setup lang="ts">
 import { themeCategoryTree } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { RadioOption } from "@arco-design/web-vue/es/radio/interface";
 
 const emit = defineEmits(["change"]);
 const modalValue = defineModel<string>();
-const list = ref<RadioOption[]>([]);
+
+withDefaults(
+  defineProps<{
+    mode?: "radio" | "select";
+  }>(),
+  {
+    mode: "radio"
+  }
+);
+const list = ref<any[]>([]);
 const onChange = () => {
   emit("change");
 };

@@ -7,46 +7,50 @@
         <a-row>
           <a-col :span="16">
             <a-form-item :label="tc['名称']">
-              <a-input
-                v-model="query.themeName"
-                allow-clear
-                @clear="search"
-                @keydown.enter="search"
-              />
-            </a-form-item>
-            <a-form-item :label="tc['分类']">
-              <div class="flex items-start">
-                <a-button @click="getAll" class="mr-4" type="outline"> {{ tc["所有"] }} </a-button>
-                <ThemeCategory @change="search" v-model="query.category" />
+              <div class="w-[180px]">
+                <a-input
+                  v-model="query.themeName"
+                  allow-clear
+                  @clear="search"
+                  @keydown.enter="search"
+                />
               </div>
-              <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
-            <a-form-item :label="tc['数据范围']">
-              <a-radio-group
-                v-model="query.scope"
-                :options="options"
-                @change="search"
-              ></a-radio-group>
-            </a-form-item>
-            <a-form-item>
-              <a-pagination
-                v-model="query.pageNum"
-                :page-size="query.pageSize"
-                :total="query.total!"
-                show-total
-                show-page-size
-                @page-size-change="pageSizeChange"
-                @change="onChange"
-              ></a-pagination>
-            </a-form-item>
-            <div class="flex gc-12">
-              <div>
-                <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
-              </div>
-              <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-            </div>
+            <a-row>
+              <a-col :span="6">
+                <a-form-item :label="tc['分类']">
+                  <div class="flex items-start w-[180px]">
+                    <ThemeCategory @change="search" v-model="query.category" />
+                  </div>
+                  <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
+                </a-form-item>
+              </a-col>
+              <a-col :span="6">
+                <a-form-item :label="tc['数据范围']">
+                  <Scope v-model="query.scope" class="w-[180px]" />
+                </a-form-item>
+              </a-col>
+            </a-row>
           </a-col>
         </a-row>
+
+        <div class="flex justify-between w-full">
+          <div>
+            <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
+            <a-button @click="search"> {{ tc["刷新"] }}</a-button>
+          </div>
+
+          <a-pagination
+            v-model="query.pageNum"
+            :page-size="query.pageSize"
+            :total="query.total!"
+            show-total
+            show-page-size
+            @page-size-change="pageSizeChange"
+            @change="onChange"
+            class="mb-16"
+          ></a-pagination>
+        </div>
       </a-form>
     </a-card>
   </div>

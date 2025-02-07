@@ -201,6 +201,10 @@ export const whiteSpaceList = ref([
 ]);
 export const scopeOptions = [
   {
+    label: tc.value["所有"],
+    value: "3"
+  },
+  {
     label: tc.value["本门店"],
     value: "0"
   },
@@ -211,10 +215,6 @@ export const scopeOptions = [
   {
     label: tc.value["本门店和子门店"],
     value: "2"
-  },
-  {
-    label: tc.value["所有"],
-    value: "3"
   }
 ];
 /* 是否 */

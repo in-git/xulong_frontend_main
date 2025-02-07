@@ -5,7 +5,7 @@ export const useUploadFile = (accept?: string) => {
   input.accept = accept ?? "*";
   input.click();
   return new Promise<File>((res) => {
-    input.onchange = () => {
+    input.change = () => {
       const { files } = input;
       if (files?.length === 1) {
         res(files[0]!);

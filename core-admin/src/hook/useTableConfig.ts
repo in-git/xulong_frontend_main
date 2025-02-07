@@ -54,7 +54,7 @@ export const useQuery = <T>(query?: Partial<IQuery> | T): Ref<IQuery<T>> => {
   };
   // @ts-ignore
   return ref({
-    ...Object.assign(obj, query)
+    ...Object.assign(obj, { ...query })
   });
 };
 export const useTable = <T>(config?: Partial<TableConfig<T>>): Ref<TableConfig<T>> => {

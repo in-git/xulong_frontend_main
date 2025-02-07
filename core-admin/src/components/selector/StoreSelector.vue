@@ -4,26 +4,26 @@
       <li
         v-for="item in storeList"
         class="px-4 py-2 text-center cursor-pointer"
-        :class="{ active: selectedKeys?.includes(item.value as any) }"
+        :class="{ active: selected === item.value }"
         :key="item.value"
-        @click="onSelect(item)"
+        @click="onSelect(item.value)"
       >
         {{ item.label }}
       </li>
     </ul>
-    <a-select v-else :options="storeList" allowClear v-model="selectedKeys"> </a-select>
+    <a-select @change="onSelect" v-else :options="storeList" allowClear v-model="selected">
+    </a-select>
   </div>
 </template>
 
 <script setup lang="ts">
 import { fetchStoreData, storeList } from "@/api/selector/selector";
 
-const selectedKeys = defineModel<string[]>();
-const emit = defineEmits(["onchange"]);
+const selected = defineModel<string>();
+const emit = defineEmits(["change"]);
 
 const props = withDefaults(
   defineProps<{
-    multiple?: boolean;
     mode?: "select" | "list";
   }>(),
   {
@@ -33,16 +33,8 @@ const props = withDefaults(
 );
 
 const onSelect = (data: any) => {
-  if (props.multiple) {
-    if (selectedKeys.value?.includes(data.value)) {
-      selectedKeys.value = selectedKeys.value.filter((item) => item !== data.value);
-    } else {
-      selectedKeys.value?.push(data.value);
-    }
-    emit("onchange", selectedKeys.value);
-  } else {
-    selectedKeys.value = [data.value];
-  }
+  selected.value = data;
+  emit("change", data);
 };
 onMounted(() => {
   fetchStoreData();

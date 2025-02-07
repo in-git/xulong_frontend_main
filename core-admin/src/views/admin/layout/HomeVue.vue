@@ -75,7 +75,7 @@ onMounted(async () => {
 
   :deep(.arco-layout-content) {
     font-size: 14px;
-    padding: 8px 8px 0 8px;
+    padding: 0 8px 0 8px;
     height: calc(100vh - 64px);
     overflow-y: auto;
   }
@@ -102,7 +102,7 @@ onMounted(async () => {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 8px;
   background-color: white;
+  padding-top: 8px;
 }
 </style>
