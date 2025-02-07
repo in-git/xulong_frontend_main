@@ -18,9 +18,6 @@
               {{ tc["保存"] }}
             </a-button>
           </a-form-item>
-          <a-form-item>
-            <a-input v-model="form.nickName"> </a-input>
-          </a-form-item>
         </a-form>
       </a-card>
       <a-card class="flex-1" title="门店对接信息">
@@ -47,10 +44,12 @@ import { getResult } from "@/utils/form";
 import { getToken } from "@/store/modules/user/utils";
 import { showUserModal } from "./bus";
 import { saasInfo } from "@/api/service/user/user";
+import { userStore } from "@/store/modules/user/user";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");
 
+const store = userStore();
 const saasData = ref({
   uid: "",
   key: "",
@@ -76,6 +75,7 @@ onMounted(() => {
       form.value.nickName = data.user.nickName;
       form.value.userId = data.user.userId;
       form.value.avatar = data.user.avatar;
+      store.$state.user = data.user;
     });
   }
 });
@@ -85,6 +85,7 @@ const submit = async () => {
   if (result.code === 200) {
     getResult(result, null, null);
     showUserModal.value = false;
+    getUserProfile();
   }
 };
 </script>

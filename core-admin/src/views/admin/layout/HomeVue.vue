@@ -1,11 +1,9 @@
 <template>
   <div>
     <a-layout class="main-layout">
-      <a-layout-header class="px-16 layout-header" :class="pageForm.theme">
+      <a-layout-header class="px-16 layout-header items-center" :class="pageForm.theme">
         <div class="flex justify-between align-center h-full">
-          <div class="text-center">
-            <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
-          </div>
+          <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
           <HeadRight />
         </div>
       </a-layout-header>
@@ -64,26 +62,29 @@ onMounted(async () => {
   height: 100vh;
   overflow-y: hidden;
   z-index: 100;
+
   .layout-header {
     position: sticky;
     top: 0;
-    z-index: 100;
     border-bottom: 1px solid #ddd;
   }
+
   :deep(.arco-layout-header) {
     height: 64px;
   }
+
+  :deep(.arco-layout-content) {
+    font-size: 14px;
+    padding: 8px 8px 0 8px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
 }
+
 .drawer {
   z-index: 100;
 }
-.main-layout :deep(.arco-layout-content) {
-  font-size: 14px;
-  padding: 8px;
-  padding-top: 0;
-  height: calc(100vh - 64px);
-  overflow-y: auto;
-}
+
 ::v-deep(.arco-layout-sider) {
   border-right: 1px solid #ddd;
   height: calc(100vh - 64px);
@@ -92,9 +93,11 @@ onMounted(async () => {
 .light {
   background-color: white;
 }
+
 .dark {
   background-color: #222;
 }
+
 .nav-top {
   position: sticky;
   top: 0;

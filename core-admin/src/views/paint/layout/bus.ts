@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-cycle
 import { currentStage, stageConfig } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";

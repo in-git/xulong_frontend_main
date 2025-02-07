@@ -10,7 +10,10 @@
         @mouseenter="item.showIcon = true"
         @mouseleave="item.showIcon = false"
       >
-        <div>{{ item.type }}-{{ item.z }}</div>
+        <div v-if="item.type === 'd-text'">{{ item.text }}</div>
+        <div v-else>
+          {{ item.type }}
+        </div>
         <div v-show="item.showIcon" class="flex align-center gc-4">
           <IconUp :v-show="getMaxIndex() !== item.z" @click="moveUp(item.z)"></IconUp>
           <IconDown @click="moveDown(item.z)"> </IconDown>

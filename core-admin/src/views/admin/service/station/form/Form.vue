@@ -90,7 +90,7 @@ import { resp } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 
 import { newStationColumns, showStation } from "../data";
-import { stationColumns } from "../table/data";
+import { stationColumns } from "../table/column";
 import { stationForm } from "./data";
 
 const newStationData = ref<NewStation[]>([]);

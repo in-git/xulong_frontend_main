@@ -1,5 +1,5 @@
 <template>
-  <div v-if="getToken()" class="flex gc-24 align-center">
+  <div v-if="getToken()" class="flex gap-4 align-center">
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
       <a-button shape="circle">
         <icon-translate :size="18" />
@@ -38,8 +38,29 @@
       </a-button>
 
       <template #content>
-        <a-card :bordered="false" style="width: 300px" :title="userInfo?.userName">
-          <a-descriptions :column="1" :data="data"> </a-descriptions>
+        <a-card :bordered="false" style="width: 300px" :title="userInfo?.nickName">
+          <div class="flex justify-between">
+            <span> 账号 </span>
+            <div>
+              {{ userInfo?.userName }}
+            </div>
+          </div>
+          <div class="flex justify-between">
+            <span>
+              {{ t["用户昵称"] }}
+            </span>
+            <div>
+              {{ userInfo?.nickName }}
+            </div>
+          </div>
+          <div class="flex justify-between">
+            <span>
+              {{ t["门店编号"] }}
+            </span>
+            <span>
+              {{ userInfo?.storeNo }}
+            </span>
+          </div>
           <a-menu>
             <a-menu-item @click="userSetting">
               {{ t["个人中心"] }}
@@ -80,18 +101,6 @@ import BatchUpdate from "./batch-update/BatchUpdate.vue";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();
-const data = [
-  {
-    label: t.value["用户昵称"],
-    value: userInfo?.nickName
-  },
-  {
-    label: t.value["门店编号"],
-    value: userInfo?.storeNo
-  }
-];
-
-const visible = ref(false);
 
 const host = import.meta.env.VITE_BASEURL;
 

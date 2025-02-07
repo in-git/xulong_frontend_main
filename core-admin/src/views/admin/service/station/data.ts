@@ -13,7 +13,7 @@ export const stationQuery = useQuery({
 });
 
 export const stationData = ref<Station[]>([]);
-
+export const selectedKeys = ref<string[]>([]);
 export const newStationColumns = [
   { title: "基站编码", dataIndex: "stationNum" },
   { title: "基站IP", dataIndex: "stationIp" },

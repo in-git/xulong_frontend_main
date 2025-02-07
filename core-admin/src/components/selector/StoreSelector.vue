@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul class="w-[300px] grid grid-cols-2 gap-2">
+    <ul class="w-[300px] grid grid-cols-2 gap-2" v-if="mode === 'list'">
       <li
         v-for="item in storeList"
         class="px-4 py-2 text-center cursor-pointer"
@@ -11,6 +11,7 @@
         {{ item.label }}
       </li>
     </ul>
+    <a-select v-else :options="storeList" allowClear v-model="selectedKeys"> </a-select>
   </div>
 </template>
 
@@ -18,10 +19,18 @@
 import { fetchStoreData, storeList } from "@/api/selector/selector";
 
 const selectedKeys = defineModel<string[]>();
+const emit = defineEmits(["onchange"]);
 
-const props = defineProps<{
-  multiple: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    multiple?: boolean;
+    mode?: "select" | "list";
+  }>(),
+  {
+    multiple: false,
+    mode: "select"
+  }
+);
 
 const onSelect = (data: any) => {
   if (props.multiple) {
@@ -30,6 +39,7 @@ const onSelect = (data: any) => {
     } else {
       selectedKeys.value?.push(data.value);
     }
+    emit("onchange", selectedKeys.value);
   } else {
     selectedKeys.value = [data.value];
   }

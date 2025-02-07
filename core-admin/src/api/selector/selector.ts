@@ -1,9 +1,9 @@
-import { LabelValue } from "@arco-design/web-vue/es/tree-select/interface";
+import { SelectOption } from "@arco-design/web-vue";
 import { fetchStoreOptions } from "../service/store/store";
 import { themeCategoryTree } from "../service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
-export const storeList = ref<LabelValue[]>([]);
+export const storeList = ref<any[]>([]);
 export const themeCategoryList = ref<any[]>([]);
 
 export const fetchStoreData = async () => {

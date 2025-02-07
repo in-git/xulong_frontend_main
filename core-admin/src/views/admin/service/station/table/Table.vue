@@ -51,9 +51,16 @@ import { isOnline } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
 
 import InDelete from "@/views/admin/components/InDelete.vue";
-import { getStationList, showStation, stationData, stationLoading, stationQuery } from "../data";
+import {
+  getStationList,
+  selectedKeys,
+  showStation,
+  stationData,
+  stationLoading,
+  stationQuery
+} from "../data";
 import { stationForm } from "../form/data";
-import { stationColumns } from "./data";
+import { stationColumns } from "./column";
 
 const watchColumn = useTranslateTable("基站管理", stationColumns);
 const tc = translate("公共模块");
@@ -68,7 +75,7 @@ const editItem = (item: Station) => {
   };
   showStation.value = true;
 };
-const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(stationColumns);
+const { rowSelection, comTableConfig } = useTableConfig(stationColumns);
 
 function pageChange(index: number) {
   stationQuery.value.pageNum = index;
