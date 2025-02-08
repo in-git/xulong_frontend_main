@@ -39,15 +39,12 @@
           </a-popover>
           <div class="flex text-nowrap align-center">
             <div>{{ t["店名"] }}</div>
-            <a-select
-              v-model="query.filterId"
-              :options="storeList"
-              allow-clear
-              style="width: 120px"
-              @popup-visible-change="getStoreList"
+            <StoreSelector
               @change="getList"
-            >
-            </a-select>
+              mode="select"
+              class="w-[120px]"
+              v-model="query.filterId"
+            />
           </div>
         </div>
 

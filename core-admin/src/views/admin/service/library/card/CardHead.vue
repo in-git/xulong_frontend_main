@@ -16,28 +16,41 @@
                 <a-input v-model="libraryQuery.name" allow-clear @change="listLibrary" />
               </a-form-item>
             </div>
-            <div class="w-[300px]">
-              <a-form-item :label="t['素材类型']">
-                <a-radio-group
-                  v-model="libraryQuery.type"
-                  allow-clear
-                  class="w-[120px]"
-                  :options="typeOptions"
-                  @change="listLibrary"
-                />
-              </a-form-item>
-            </div>
-            <div class="w-[300px]">
-              <a-form-item :label="t['素材尺寸']">
-                <a-select
-                  v-model="libraryQuery.sizeId"
-                  allow-clear
-                  class="w-[120px]"
-                  :options="sizeOptions"
-                  @change="listLibrary"
-                >
-                </a-select>
-              </a-form-item>
+            <div class="flex gap-12">
+              <div class="w-[300px]">
+                <a-form-item :label="t['素材类型']">
+                  <a-select
+                    v-model="libraryQuery.type"
+                    allow-clear
+                    class="w-[120px]"
+                    :options="typeOptions"
+                    @change="listLibrary"
+                  />
+                </a-form-item>
+              </div>
+              <div class="w-[300px]">
+                <a-form-item :label="t['素材尺寸']">
+                  <a-select
+                    v-model="libraryQuery.sizeId"
+                    allow-clear
+                    class="w-[120px]"
+                    :options="sizeOptions"
+                    @change="listLibrary"
+                  >
+                  </a-select>
+                </a-form-item>
+              </div>
+              <div class="w-[300px]">
+                <a-form-item label="t['数据范围']">
+                  <a-select
+                    allowClear
+                    v-model="libraryQuery.scope"
+                    :type="'button'"
+                    :options="translateOptions(shareOptions, '素材库')"
+                    @change="listLibrary"
+                  ></a-select>
+                </a-form-item>
+              </div>
             </div>
           </div>
           <div>
@@ -52,12 +65,6 @@
                 {{ tc["刷新"] }}
               </a-button>
               <BatchUpload />
-              <a-radio-group
-                v-model="libraryQuery.scope"
-                :type="'button'"
-                :options="translateOptions(shareOptions, '素材库')"
-                @change="listLibrary"
-              ></a-radio-group>
             </div>
           </div>
           <div>

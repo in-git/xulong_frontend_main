@@ -15,9 +15,8 @@
                 />
               </div>
             </a-form-item>
-
-            <a-row wrap>
-              <a-col :span="6">
+            <div class="flex">
+              <div class="w-[300px]">
                 <a-form-item :label="tc['是否在线']">
                   <a-radio-group
                     :type="'button'"
@@ -26,8 +25,8 @@
                     :options="translateOptions(onlineOptions, '公共模块')"
                   ></a-radio-group>
                 </a-form-item>
-              </a-col>
-              <a-col :span="6">
+              </div>
+              <div class="w-[300px]">
                 <a-form-item :label="tc['数据范围']">
                   <Scope
                     class="w-[180px]"
@@ -37,15 +36,16 @@
                   >
                   </Scope>
                 </a-form-item>
-              </a-col>
-              <a-col :span="6">
+              </div>
+              <div class="w-[300px]">
                 <a-form-item label="门店">
                   <div class="w-[180px]">
                     <StoreSelector v-model="query.storeName" @change="search" />
                   </div>
                 </a-form-item>
-              </a-col>
-            </a-row>
+              </div>
+            </div>
+
             <a-form-item :label="t['数据导入导出']">
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}

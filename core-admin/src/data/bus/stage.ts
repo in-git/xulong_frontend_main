@@ -21,7 +21,7 @@ export const stageObject: IStage = {
   showSubline: false,
   showSize: true,
   ghostHandle: false,
-  deviceColor: IDeviceColor.BWR,
+  deviceColor: IDeviceColor.BWRY,
   name: nanoid().slice(0, 8),
   resolutionId: "",
   /* 需要删除 */

@@ -12,6 +12,10 @@ export const shareOptions = [
   {
     label: "私有专属素材",
     value: "0"
+  },
+  {
+    label: "所有",
+    value: "3"
   }
 ];
 export const storeOptions = [
