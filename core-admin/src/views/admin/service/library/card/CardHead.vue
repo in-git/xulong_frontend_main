@@ -17,6 +17,18 @@
               </a-form-item>
             </div>
             <div class="flex gap-12">
+              <div>
+                <a-form-item label="t['模式']">
+                  <a-radio-group
+                    type="button"
+                    v-model="libraryQuery.mode"
+                    allow-clear
+                    class="w-[120px]"
+                    :options="modeOption"
+                    @change="listLibrary"
+                  />
+                </a-form-item>
+              </div>
               <div class="w-[300px]">
                 <a-form-item :label="t['素材类型']">
                   <a-select
@@ -87,7 +99,7 @@
 <script setup lang="ts">
 import { translateOptions } from "@/utils/form";
 import { createLibrary, listLibrary } from "../data/curd";
-import { shareOptions, sizeOptions, typeOptions } from "../data/options";
+import { modeOption, shareOptions, sizeOptions, typeOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 import BatchUpload from "../form/BatchUpload.vue";
 

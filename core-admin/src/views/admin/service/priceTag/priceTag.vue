@@ -375,6 +375,7 @@ import {
 } from "./data/form";
 import { conditionOptions } from "./data/options";
 import Upgrade from "./upgrade/upgrade.vue";
+import ModelOptions from "@/components/selector/ModelOptions.vue";
 
 const createConfig = {
   uploadType: "",

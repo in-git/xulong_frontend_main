@@ -2,8 +2,8 @@
   <div>
     <a-card title="搜索">
       <a-form :model="{}" auto-label-width>
-        <a-row class="flex gap-4">
-          <a-col :span="6">
+        <div class="flex gap-12">
+          <div>
             <a-form-item :label="t['基站名称']">
               <a-input
                 v-model="stationQuery.stationName"
@@ -12,8 +12,8 @@
                 allow-clear
               ></a-input>
             </a-form-item>
-          </a-col>
-          <a-col :span="6">
+          </div>
+          <div>
             <a-form-item :label="t['基站编码']">
               <a-input
                 v-model="stationQuery.stationNum"
@@ -21,20 +21,23 @@
                 @keydown.enter="getStationList"
                 allow-clear
               ></a-input>
+              <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
             </a-form-item>
-          </a-col>
-          <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
-        </a-row>
-        <More>
-          <a-form-item label="范围筛选">
-            <Scope class="w-[180px]" v-model="stationQuery.scope" @change="getStationList" />
-          </a-form-item>
-          <a-form-item label="店名搜索">
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div>
+            <a-form-item label="范围筛选">
+              <Scope class="w-[180px]" v-model="stationQuery.scope" @change="getStationList" />
+            </a-form-item>
+          </div>
+          <a-form-item label="店名">
             <div class="w-[180px]">
-              <StoreSelector v-model="stationQuery.storeName" />
+              <StoreSelector @change="emit('search')" v-model="stationQuery.storeName" />
             </div>
           </a-form-item>
-        </More>
+        </div>
         <a-form-item :label="`${tc['回收']}${t['分配']}`">
           <Translate />
           <a-button @click="allocate">{{ t["分配"] }}</a-button>
@@ -66,7 +69,7 @@ import { resetForm } from "./form/data";
 import { getStationList, resetQuery, showStation, stationQuery } from "./data";
 import { delStation } from "@/api/service/station/station";
 const { selectedKeys } = useTableConfig(stationColumns);
-
+const emit = defineEmits(["search"]);
 const showAllocatedModal = defineModel("showAllocatedModal");
 
 const allocate = () => {

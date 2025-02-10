@@ -46,9 +46,20 @@ export const isShare = [
     value: "0"
   }
 ];
-export const typeOptions = ref();
+const typeOptions = ref();
 
-export const getMaterialCategory = async () => {
+const getMaterialCategory = async () => {
   const data = await getDictList(DICT_ENUM.MATERIAL_CATEGORY);
   libraryCategoryOptions.value = data;
 };
+const modeOption = [
+  {
+    label: "ESL",
+    value: "1"
+  },
+  {
+    label: "LCD",
+    value: "0"
+  }
+];
+export { modeOption, getMaterialCategory, typeOptions };

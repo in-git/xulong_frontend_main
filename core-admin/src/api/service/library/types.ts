@@ -32,6 +32,7 @@ export interface Library {
   updateBy?: any;
   updateTime?: any;
   cover: string;
+  mode: "0" | "1";
 }
 export interface RejectData {
   resId: string;

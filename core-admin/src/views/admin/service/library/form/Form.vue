@@ -1,6 +1,9 @@
 <template>
   <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
+      <a-form-item label="t['素材模式']" required field="type">
+        <a-radio-group v-model="libraryForm.mode" :options="modeOption"> </a-radio-group>
+      </a-form-item>
       <a-form-item :label="t['素材类型']" required field="type">
         <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
       </a-form-item>
@@ -51,7 +54,7 @@ import { nanoid } from "nanoid";
 
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";
+import { libraryCategoryOptions, modeOption, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 import { createMediaForm } from "./utils";
 

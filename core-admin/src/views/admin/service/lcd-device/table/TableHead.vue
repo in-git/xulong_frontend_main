@@ -40,29 +40,53 @@
               <div class="w-[300px]">
                 <a-form-item label="门店">
                   <div class="w-[180px]">
-                    <StoreSelector v-model="query.storeName" @change="search" />
+                    <StoreSelector v-model="query.filterId" @change="search" />
+                  </div>
+                </a-form-item>
+              </div>
+              <div class="w-[300px]">
+                <a-form-item label="分辨率">
+                  <div class="w-[180px]">
+                    <DeviceResolution />
                   </div>
                 </a-form-item>
               </div>
             </div>
 
             <a-form-item :label="t['数据导入导出']">
+              <a-popover trigger="click" position="bottom">
+                <a-button :disabled="keys.length === 0"> 迁移 </a-button>
+                <template #content>
+                  <div class="flex justify-between mb-4">
+                    <div>选择门店</div>
+                    <a-button @click="translateToStore">确定</a-button>
+                  </div>
+                  <StoreSelector v-model="storeId" mode="list"></StoreSelector>
+                </template>
+              </a-popover>
               <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                 {{ t["升级"] }}
               </a-button>
-              <BatchUpgrade v-bind="updateConfig" />
-              <a-button @click="relations">
-                {{ t["绑定关系"] }}
-                <template #icon>
-                  <IconDownload />
+              <a-popover trigger="click" position="bottom">
+                <a-button>数据导入导出 <IconDown /> </a-button>
+                <template #content>
+                  <div class="w-fit flex">
+                    <BatchUpgrade v-bind="updateConfig" />
+                    <a-button @click="relations">
+                      {{ t["绑定关系"] }}
+                      <template #icon>
+                        <IconDownload />
+                      </template>
+                    </a-button>
+                    <a-button @click="manifest">
+                      {{ t["设备清单"] }}
+                      <template #icon>
+                        <IconDownload />
+                      </template>
+                    </a-button>
+                  </div>
                 </template>
-              </a-button>
-              <a-button @click="manifest">
-                {{ t["设备清单"] }}
-                <template #icon>
-                  <IconDownload />
-                </template>
-              </a-button>
+              </a-popover>
               <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
             </a-form-item>
           </div>
@@ -116,6 +140,7 @@ import {
   deviceConfig,
   lcdManifest,
   lcdRelations,
+  mediaShift,
   recover
 } from "@/api/service/lcd-device/lcd-device";
 
@@ -132,8 +157,22 @@ import TranslateByStore from "./TranslateByStore.vue";
 import { onlineOptions } from "@/data/system/options";
 import Scope from "@/components/selector/Scope.vue";
 import StoreSelector from "@/components/selector/StoreSelector.vue";
+import { Message } from "@arco-design/web-vue";
 
 const displayLink = ref();
+
+const storeId = ref<string>("");
+const translateToStore = async () => {
+  const data = await mediaShift({
+    list: keys.value,
+    to: storeId.value
+  });
+  if (data.code === 200) {
+    translateModal.value = false;
+    Message.info(data.msg);
+    list();
+  }
+};
 const updateConfig = {
   uploadType: "0",
   downloadType: "",

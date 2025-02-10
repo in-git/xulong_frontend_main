@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
-import XCollapse from "@/components/collapse/index.vue";
+import XCollapse from "@/components/admin/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
 

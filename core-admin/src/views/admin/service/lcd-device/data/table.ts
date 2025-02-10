@@ -12,7 +12,6 @@ interface Query {
 export const table = useTable<Media>({
   rowKey: "mediaId"
 });
-
 let queryObj = {
   mType: ["0", "1", "2", "3", "4", "5"],
   keyword: "",

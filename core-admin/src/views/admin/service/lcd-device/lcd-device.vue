@@ -25,7 +25,7 @@
       <OldVersionDisPatch />
     </a-modal>
 
-    <a-drawer
+    <a-modal
       v-model:visible="showForm"
       popup-container=".drawer"
       width="500px"
@@ -33,7 +33,7 @@
       :mask-closable="false"
     >
       <FormVue></FormVue>
-    </a-drawer>
+    </a-modal>
     <Upgrade />
   </div>
 </template>

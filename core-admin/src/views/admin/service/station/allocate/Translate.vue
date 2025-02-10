@@ -5,7 +5,7 @@
         {{ tc["回收"] }}
       </a-button>
       <a-popover :title="tc['选择门店']" trigger="click" placement="bottom">
-        <a-button>{{ tc["部分转移"] }}</a-button>
+        <a-button :disabled="selectedKeys.length === 0">{{ tc["部分转移"] }}</a-button>
         <template #content>
           <a-card>
             <StoreSelector v-model="targetStore" mode="list"></StoreSelector>
@@ -35,11 +35,12 @@
 import { recoverStation, shiftStation, shiftStationByStore } from "@/api/service/station/station";
 import { resp } from "@/utils/form";
 import { selectedKeys } from "../data";
+import StoreTranslate from "@/components/selector/StoreTranslate.vue";
 
 const tc = translate("公共模块");
-const to = ref<string[]>([]);
-const from = ref<string[]>([]);
-const targetStore = ref<string[]>([]);
+const to = ref<string>();
+const from = ref<string>();
+const targetStore = ref<string>();
 const recycleDevice = () => {
   resp(recoverStation, selectedKeys.value);
 };
@@ -47,12 +48,12 @@ const recycleDevice = () => {
 const translateDevice = () => {
   resp(shiftStation, {
     list: selectedKeys.value,
-    to: targetStore.value[0]
+    to: targetStore.value
   });
 };
 
 const translateData = () => {
-  resp(shiftStationByStore, from.value[0], to.value[0]);
+  resp(shiftStationByStore, from.value, to.value);
 };
 </script>
 

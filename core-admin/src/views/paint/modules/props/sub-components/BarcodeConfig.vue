@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import { previewBarCode } from "@/api/service/utils";
-import XCollapse from "@/components/collapse/index.vue";
+import XCollapse from "@/components/admin/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 
 const t = translate("模板模块");

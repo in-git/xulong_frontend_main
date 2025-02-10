@@ -3,7 +3,7 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> {{ tc["列表"] }} </template>
 
-      <a-form :model="{}" label-align="left" auto-label-width :wrapper-col-props="{ span: 8 }">
+      <a-form :model="{}" label-align="left" auto-label-width>
         <a-row>
           <a-col :span="16">
             <a-form-item :label="tc['名称']">
@@ -16,24 +16,22 @@
                 />
               </div>
             </a-form-item>
-            <a-row>
-              <a-col :span="6">
-                <a-form-item :label="tc['分类']">
-                  <div class="flex items-start w-[180px]">
-                    <ThemeCategory @change="search" v-model="query.category" />
-                  </div>
-                  <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
-                </a-form-item>
-              </a-col>
-              <a-col :span="6">
-                <a-form-item :label="tc['数据范围']">
-                  <Scope v-model="query.scope" class="w-[180px]" />
-                </a-form-item>
-              </a-col>
-            </a-row>
           </a-col>
         </a-row>
+        <div class="flex gap-4">
+          <div>
+            <a-form-item :label="tc['分类']">
+              <div class="flex items-start w-[180px]">
+                <ThemeCategory @change="search" v-model="query.category" />
+              </div>
+              <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
+            </a-form-item>
+          </div>
 
+          <a-form-item :label="tc['数据范围']">
+            <Scope v-model="query.scope" class="w-[180px]" />
+          </a-form-item>
+        </div>
         <div class="flex justify-between w-full">
           <div>
             <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>

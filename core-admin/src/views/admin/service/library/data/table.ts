@@ -1,13 +1,22 @@
 import { Library, LibrarySize } from "@/api/service/library/types";
 import { TableConfig } from "@/interface/http/IAxios";
-
-export const queryObj = {
+interface LibraryQuery {
+  name: string;
+  type: string;
+  share: string;
+  orderByColumn: string;
+  word: string;
+  sizeId: string;
+  mode: "1" | "0";
+}
+export const queryObj: LibraryQuery = {
   name: "",
   type: "",
   share: "0",
   orderByColumn: "res_id",
   word: "",
-  sizeId: ""
+  sizeId: "",
+  mode: "0"
 };
 export const libraryKeys = ref();
 

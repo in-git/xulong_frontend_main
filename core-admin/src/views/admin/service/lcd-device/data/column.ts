@@ -40,6 +40,10 @@ const columns: TableColumnData[] = [
     dataIndex: "fwVersion"
   },
   {
+    title: "最后在线时间",
+    dataIndex: "fwVersion"
+  },
+  {
     dataIndex: "operation",
     title: "操作",
     fixed: "right"

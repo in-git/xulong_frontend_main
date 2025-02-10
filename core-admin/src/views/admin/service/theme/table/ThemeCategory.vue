@@ -1,6 +1,6 @@
 <template>
   <div class="w-full">
-    <a-select allowClear v-if="mode === 'radio'" :options="list"> </a-select>
+    <a-select allowClear v-if="mode === 'radio'" :options="list" @change="onChange"> </a-select>
     <a-radio-group v-else v-model="modalValue" :options="list" @change="onChange"></a-radio-group>
   </div>
 </template>

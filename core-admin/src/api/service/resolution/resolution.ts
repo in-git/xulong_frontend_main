@@ -9,6 +9,7 @@ export function queryResolution(): Promise<ITableResponse<IResolution>> {
     method: "get"
   });
 }
+
 export function listResolution(query?: IQuery): Promise<ITableResponse<IResolution>> {
   return http.request({
     url: "/resolution/resolution/list",

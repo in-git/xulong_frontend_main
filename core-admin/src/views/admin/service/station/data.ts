@@ -31,6 +31,12 @@ export const getStationList = async () => {
     stationLoading.value = false;
   }
 };
-export const resetQuery = () => {
+const resetQuery = () => {
   stationQuery.value.stationName = "";
 };
+
+const searchStation = () => {
+  stationQuery.value.pageNum = 1;
+  getStationList();
+};
+export { searchStation, resetQuery };

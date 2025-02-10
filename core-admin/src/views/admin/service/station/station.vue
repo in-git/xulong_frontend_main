@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <Filter v-model:show-allocated-modal="showAllocatedModal" />
+    <Filter @search="searchStation" v-model:show-allocated-modal="showAllocatedModal" />
     <StationTable></StationTable>
     <a-modal
       v-model:visible="showStation"
@@ -22,7 +22,7 @@
 import useTableConfig from "@/hook/useTableConfig";
 
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
-import { getStationList, resetQuery, showStation, stationQuery } from "./data";
+import { getStationList, resetQuery, showStation, searchStation } from "./data";
 import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";
 import StationTable from "./table/Table.vue";
