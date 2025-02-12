@@ -39,7 +39,9 @@ const table = ref<TableConfig<LibrarySize>>({
   data: [],
   loading: false
 });
-
+const props = defineProps<{
+  keyword: string;
+}>();
 // 查询参数
 const query = ref<IQuery>({
   pageNum: 1,
@@ -87,6 +89,17 @@ const pageChange = (page: number) => {
 };
 
 const onChange = () => {};
+
+watch(
+  props,
+  () => {
+    query.value.keyword = props.keyword;
+    list();
+  },
+  {
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped></style>

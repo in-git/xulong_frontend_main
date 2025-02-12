@@ -57,16 +57,23 @@
 
       <a-card v-else-if="step === 2" :title="tc['素材']">
         <div>
-          <a-radio-group
-            v-model="form.type"
-            type="button"
-            class="mb-4"
-            :options="translateOptions(objectsOptions, '公共模块')"
-          ></a-radio-group>
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <a-radio-group
+                v-model="form.type"
+                type="button"
+                :options="translateOptions(objectsOptions, '公共模块')"
+              ></a-radio-group>
+            </div>
+            <div>
+              <a-input placeholder="请输入设备ID" v-model="keyword"></a-input>
+            </div>
+          </div>
+
           <div>
             <a-card :body-style="bodyStyle">
               <template v-if="form.type === DeviceTypeEnum.CUSTOM">
-                <DeviceSelector />
+                <DeviceSelector :keyword="keyword" />
               </template>
               <template v-else-if="form.type === DeviceTypeEnum.GROUP">
                 <Group />
@@ -138,6 +145,7 @@ const tc = translate("公共模块");
 const step = ref(1);
 const visible = ref();
 const index = ref();
+const keyword = ref();
 const bodyStyle: any = { height: "400px", "overflow-y": "auto" };
 const upload = (key: number) => {
   visible.value = true;

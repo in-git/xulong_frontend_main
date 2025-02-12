@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :title="t['设备']">
-      <a-form :model="{}" label-align="left" auto-label-width>
+      <a-form :model="{}" auto-label-width :label-col-props="{ span: 8 }">
         <div>
           <div>
             <a-form-item :label="t['输入关键字']" class="w-[200px]">
@@ -16,7 +16,7 @@
               </div>
             </a-form-item>
             <div class="flex">
-              <div class="w-[300px]">
+              <div class="form-item">
                 <a-form-item :label="tc['是否在线']">
                   <a-radio-group
                     :type="'button'"
@@ -26,27 +26,21 @@
                   ></a-radio-group>
                 </a-form-item>
               </div>
-              <div class="w-[300px]">
+              <div class="form-item">
                 <a-form-item :label="tc['数据范围']">
-                  <Scope
-                    class="w-[180px]"
-                    type="select"
-                    v-model="query.scope"
-                    @change="changeScope"
-                  >
-                  </Scope>
+                  <Scope type="select" v-model="query.scope" @change="changeScope"> </Scope>
                 </a-form-item>
               </div>
-              <div class="w-[300px]">
+              <div class="form-item">
                 <a-form-item label="门店">
-                  <div class="w-[180px]">
+                  <div>
                     <StoreSelector v-model="query.filterId" @change="search" />
                   </div>
                 </a-form-item>
               </div>
-              <div class="w-[300px]">
+              <div class="form-item">
                 <a-form-item label="分辨率">
-                  <div class="w-[180px]">
+                  <div class="w-[120px]">
                     <DeviceResolution />
                   </div>
                 </a-form-item>
@@ -236,5 +230,9 @@ const batchDisplay = async (display: "1" | "0") => {
 <style lang="scss" scoped>
 :deep(.arco-card-header) {
   border: none;
+}
+.form-item {
+  display: flex;
+  width: 300px;
 }
 </style>
