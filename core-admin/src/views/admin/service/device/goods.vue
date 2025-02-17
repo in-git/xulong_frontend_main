@@ -1,7 +1,7 @@
 <template>
   <div class="goods-list">
     <a-card :title="t['商品列表']" :loading="loading">
-      <div class="flex gc-8 align-center">
+      <div class="flex gc-8 items-center">
         <span>{{ t["选择屏幕"] }}</span>
         <a-button
           v-for="(item, key) in goodsList"

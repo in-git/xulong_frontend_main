@@ -1,7 +1,7 @@
 <template>
   <div class="px-12">
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
-      <a-row :gutter="12" class="py-12">
+      <a-row :gutter="12" class="py-4">
         <a-col :span="4">
           <a-form-item :label="t['素材尺寸']">
             <a-select
@@ -30,7 +30,7 @@
             </a-input-search>
           </a-form-item>
         </a-col>
-        <a-col :span="12" class="flex justify-right">
+        <a-col :span="12" class="flex justify-end">
           <a-button
             type="primary"
             :disabled="selectedLibrary.length === 0"
@@ -47,7 +47,7 @@
     </a-form>
   </div>
 
-  <div class="mb-12">
+  <div class="mb-3">
     <a-pagination
       :total="libraryQuery.total!"
       :current="libraryQuery.pageNum"

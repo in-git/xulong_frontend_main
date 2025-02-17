@@ -1,7 +1,7 @@
 <template>
   <div v-if="showAssignment" class="assignment flex-col justify-center items-center">
     <div class="inner w-50 h-70 flex flex-col">
-      <div class="head flex justify-between align-center">
+      <div class="head flex justify-between items-center">
         <div>{{ t["分配"] }}</div>
         <div>
           <a-button @click="showAssignment = false">

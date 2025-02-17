@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-modal v-model:visible="modelValue" align-center unmount-on-close @ok="ok">
+    <a-modal v-model:visible="modelValue" items-center unmount-on-close @ok="ok">
       <a-tabs v-model:active-key="active" @tab-click="clear">
         <a-tab-pane key="1" :title="tc['请选择分组']">
           <device-group v-model="groups"></device-group>

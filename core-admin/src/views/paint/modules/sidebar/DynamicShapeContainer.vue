@@ -1,11 +1,11 @@
 <template>
   <div class="dynamic-template">
-    <x-collapse expand :title="t['静态模板']" class="px-16">
+    <x-collapse expand :title="t['静态模板']" class="px-4">
       <ul class="item-list">
         <template v-for="item in allShapeNav" :key="item.title">
           <a-tooltip :content="item.title">
             <li
-              class="px-1 text-center cursor-pointer mt-8"
+              class="px-1 text-center cursor-pointer mt-2"
               @click="selectNav(item)"
               @mouseenter="item.showSubItems = true"
             >
@@ -17,8 +17,8 @@
         </template>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['动态模板']" class="px-16">
-      <ul class="flex gap-2 item-list mt-8">
+    <x-collapse expand :title="t['动态模板']" class="px-4">
+      <ul class="flex gap-2 item-list mt-2">
         <li
           v-for="(item, key) in dynamicImageList"
           :key="key"
@@ -30,8 +30,8 @@
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['动态文本']" class="px-16">
-      <ul class="filed-list gc-2 gr-2">
+    <x-collapse expand :title="t['动态文本']" class="px-4">
+      <ul class="filed-list gap-2">
         <li
           v-for="(item, key) in filedList"
           :key="key"

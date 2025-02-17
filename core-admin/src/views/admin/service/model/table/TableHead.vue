@@ -3,7 +3,7 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> {{ tc["终端型号"] }} </template>
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>

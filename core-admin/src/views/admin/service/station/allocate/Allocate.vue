@@ -8,7 +8,7 @@
         >
           <IconPlus class="text-[24px]" />
           <div>批量迁移</div>
-          <div class="mt-12">
+          <div class="mt-3">
             <a-link type="text" class="text-[12px]" @click.stop="transferTemplateDownload">
               批量迁移模板 <IconDownload />
             </a-link>
@@ -23,7 +23,7 @@
         >
           <IconPlus class="text-[24px]" />
           <div>上传文件</div>
-          <div class="mt-12">
+          <div class="mt-3">
             <a-link
               type="text"
               class="text-[12px]"

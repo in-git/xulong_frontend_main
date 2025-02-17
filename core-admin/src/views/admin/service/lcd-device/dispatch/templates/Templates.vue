@@ -9,7 +9,7 @@
           @keydown.enter="getList"
         />
       </template>
-      <div class="flex justify-between mb-12">
+      <div class="flex justify-between mb-3">
         <a-pagination
           :current="query.pageNum"
           :total="query.total!"
@@ -22,7 +22,7 @@
           <IconRefresh />
         </a-button>
       </div>
-      <div class="flex text-nowrap gc-8 align-center my-12">
+      <div class="flex text-nowrap gc-8 items-center my-12">
         <div>{{ tc["分类"] }}</div>
         <LcdThemeSelector
           :scoped="ENUM_DATA_SCOPE.THIS_SHOP"

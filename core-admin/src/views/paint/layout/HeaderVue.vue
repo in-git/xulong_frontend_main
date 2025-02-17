@@ -1,8 +1,8 @@
 <template>
   <div class="layout-header">
-    <div class="flex justify-between align-center px-4">
+    <div class="flex justify-between items-center px-4">
       <div class="flex flex-1">
-        <div class="mr-4 flex gap-2 x-button px-16 align-center">
+        <div class="mr-4 flex gap-2 items-center">
           <a-popover trigger="click" position="right" :title="t['警告']">
             <a-button type="outline">
               <IconHome />
@@ -23,12 +23,12 @@
         </div>
         <!-- 顶部图形工具栏 -->
       </div>
-      <div class="flex align-center gap-2">
+      <div class="flex items-center gap-2 flex-1">
         {{ t["模板名称"] }}
         <span>
           <input v-model.trim="stageConfig.name" v-noPaste type="text" />
         </span>
-        <div class="flex align-center gap-2">
+        <div class="flex items-center gap-2">
           <a-button class="random">
             <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
           </a-button>
@@ -40,7 +40,7 @@
           </a-button>
         </div>
       </div>
-      <div class="flex-1 flex justify-right">
+      <div class="flex justify-end items-center">
         <a-button type="text" @click="exportJson">
           <IconExport></IconExport>
         </a-button>

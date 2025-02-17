@@ -88,7 +88,7 @@
       </a-form>
 
       <div class="flex justify-between">
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <div v-auth>
             <a-button type="primary" @click="create">
               {{ tc["新建"] }}

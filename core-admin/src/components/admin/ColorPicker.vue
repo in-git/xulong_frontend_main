@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-2 align-center">
+  <div class="flex gap-2 items-center">
     <div v-for="(item, key) in getColorList" :key="key" @click="selectItem(item)">
       <div :class="['color-' + item]" class="color-item flex justify-center items-center">
         <IconCheck v-if="model === item" />

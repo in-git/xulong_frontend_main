@@ -6,7 +6,7 @@
           <div class="flex">
             <img :src="getImage(item)" v-for="item in keys" class="w-[200px]" />
           </div>
-          <div class="mt-12">
+          <div class="mt-3">
             <a-date-picker v-model="time" show-time> </a-date-picker>
             <a-button type="primary" :disabled="!time" @click="confirm">
               {{ tc["确定"] }}

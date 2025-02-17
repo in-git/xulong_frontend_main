@@ -1,12 +1,12 @@
 <template>
-  <div class="flex justify-right g-12">
-    <div class="text-right mt-12">
+  <div class="flex justify-end g-12">
+    <div class="text-right mt-3">
       <a-button :disabled="index === 1" @click="preStep"> {{ tc["上一步"] }} </a-button>
     </div>
-    <div class="text-right mt-12">
+    <div class="text-right mt-3">
       <a-button :disabled="index === 3" @click="nextStep"> {{ tc["下一步"] }} </a-button>
     </div>
-    <div v-if="index === 3" class="text-right mt-12">
+    <div v-if="index === 3" class="text-right mt-3">
       <a-button :loading="loading" type="primary" html-type="submit"> {{ tc["保存"] }} </a-button>
     </div>
   </div>

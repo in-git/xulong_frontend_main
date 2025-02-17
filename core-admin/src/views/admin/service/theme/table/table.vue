@@ -1,7 +1,7 @@
 <template>
   <div>
     <TableHead />
-    <a-card v-if="table.data.length > 0" :bordered="false" class="mt-8" :loading="table.loading">
+    <a-card v-if="table.data.length > 0" :bordered="false" class="mt-2" :loading="table.loading">
       <ul class="g-4 w-full grid sm:grid-cols-4 lg:grid-cols-6 gap-[12px]">
         <li
           v-for="(item, key) in table.data"

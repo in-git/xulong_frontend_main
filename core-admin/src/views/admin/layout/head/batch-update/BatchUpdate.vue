@@ -18,7 +18,7 @@
           <div class="text-[12px] text-444 desc">
             {{ t[item.desc] }}
           </div>
-          <div class="flex justify-between align-center h-full">
+          <div class="flex justify-between items-center h-full">
             <a-button type="outline" @click.stop="item.upload">
               {{ t["更新"] }}
             </a-button>

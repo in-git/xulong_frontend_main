@@ -1,7 +1,7 @@
 <template>
   <div class="preview-container flex justify-center items-center">
     <div v-draggable="true" class="preview flex flex-col">
-      <div data-drag class="flex justify-between align-center header px-16">
+      <div data-drag class="flex justify-between items-center header px-4">
         <div class="text-bold">{{ t["预览"] }}</div>
         <a-button @click="showPreview = false">
           <icon-close />

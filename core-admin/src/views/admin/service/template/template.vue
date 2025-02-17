@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-card class="mb-12" :bordered="false">
+    <a-card class="mb-3" :bordered="false">
       <div class="flex justify-between">
         <div class="flex gap-2">
           <a-button type="primary" @click="draw()">
@@ -64,7 +64,7 @@
           <a-image :preview="false" :width="100" :height="60" :src="record.imgSrc" fit="contain" />
         </template>
         <template #optional="{ record }">
-          <div class="flex gap-2 w-full align-center">
+          <div class="flex gap-2 w-full items-center">
             <template v-if="record.share === '1'">
               <a-link @click="copy(record.templateId)">
                 {{ t["复制"] }}
@@ -101,7 +101,7 @@
         </template>
         <template #templateId="{ record }">
           <a-tooltip :content="record.templateId">
-            <div class="flex align-center" @click="copyText(record.templateId)">
+            <div class="flex items-center" @click="copyText(record.templateId)">
               <div>...{{ record.templateId.slice(10, 18) }}</div>
               <IconCopy></IconCopy>
             </div>
@@ -206,7 +206,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-full mt-12"
+          class="w-full mt-3"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >

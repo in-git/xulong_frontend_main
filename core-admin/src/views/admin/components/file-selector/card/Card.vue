@@ -32,8 +32,8 @@
           </template>
           <a-card-meta>
             <template #title>
-              <div class="flex align-center">
-                <span class="mr-14"> {{ item.name }} </span>
+              <div class="flex items-center">
+                <span class="mr-3"> {{ item.name }} </span>
               </div>
             </template>
             <template #description>

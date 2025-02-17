@@ -27,7 +27,7 @@
         </a-grid>
       </a-spin>
       <a-pagination
-        class="mt-8"
+        class="mt-2"
         :page-size="templateQuery.pageSize"
         :current="templateQuery.pageNum"
         :total="templateQuery.total!"

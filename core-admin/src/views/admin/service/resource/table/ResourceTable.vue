@@ -31,7 +31,7 @@
         @page-size-change="pageSizeChange"
       >
         <template #video="{ record }">
-          <div class="flex gc-12 justify-center h-full align-center">
+          <div class="flex gap-3 justify-center h-full items-center">
             <video
               v-if="record.goodsVideo"
               width="90"
@@ -48,7 +48,7 @@
         </template>
 
         <template #goodsPhoto="{ record }">
-          <div class="flex justify-center align-center gc-10">
+          <div class="flex justify-center items-center gc-10">
             <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
             <div class="create-button" @click="setImage">
               <icon-plus />

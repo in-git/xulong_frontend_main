@@ -1,10 +1,10 @@
 <template>
-  <div class="px-16 flex gr-8 w-full gap-2 create-scheduled flex justify-center items-center">
+  <div class="px-4 flex gr-8 w-full gap-2 create-scheduled justify-center items-center">
     <div class="inner relative">
       <div class="frame-bg">
         <div class="frame-body flex flex-col h-full">
           <div class="main-content flex-1">
-            <div class="flex justify-between mb-16">
+            <div class="flex justify-between mb-4">
               <div>{{ t["定时任务"] }}</div>
               <a-button status="danger" @click="onClose">
                 <icon-close></icon-close>

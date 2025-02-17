@@ -1,6 +1,6 @@
 <template>
   <a-card>
-    <div class="flex gc-12 align-center justify-between" v-if="item">
+    <div class="flex gap-3 items-center justify-between" v-if="item">
       <div v-if="type === '0' || type === '2'">
         <a-range-picker v-model="item.raw" show-time @change="setDate" @ok="setDate" />
       </div>

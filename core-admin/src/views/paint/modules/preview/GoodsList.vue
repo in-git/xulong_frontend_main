@@ -1,7 +1,7 @@
 <template>
   <div class="goods-list flex flex-col">
-    <div class="py-4 text-666 border-bottom sticky-top header flex justify-between px-16">
-      <div class="flex align-center">
+    <div class="py-4 text-666 border-bottom sticky-top header flex justify-between px-4">
+      <div class="flex items-center">
         <span>{{ t["商品列表"] }} [{{ goods.total }}]</span>
       </div>
     </div>

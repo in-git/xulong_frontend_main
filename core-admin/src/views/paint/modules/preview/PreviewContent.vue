@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col h-full gr-2 w-full">
-    <div class="w-full flex justify-between items-center container-header py-12 px-16">
+    <div class="w-full flex justify-between items-center container-header py-4 px-4">
       <div class="flex gap-2">
         <div class="text-14 text-bold">
           {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
@@ -19,7 +19,7 @@
                   <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
                 </div>
               </div>
-              <div class="flex align-center text-[12px] gap-2">
+              <div class="flex items-center text-[12px] gap-2">
                 {{ t["模板颜色"] }}
                 <a-tag>
                   {{
@@ -35,7 +35,7 @@
           </template>
         </a-popover>
       </div>
-      <div class="flex gap-2 align-center">
+      <div class="flex gap-2 items-center">
         <a-button @click="previewImage">
           <IconRefresh />
         </a-button>

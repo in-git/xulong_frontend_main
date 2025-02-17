@@ -1,5 +1,5 @@
 <template>
-  <div class="filed-list px-16">
+  <div class="filed-list px-4">
     <a-scrollbar style="height: 100%; overflow: auto">
       <a-form :model="form" auto-label-width layout="vertical">
         <div class="grid">

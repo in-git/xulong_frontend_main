@@ -4,7 +4,7 @@
       <li
         v-for="(item, key) in comList"
         :key="key"
-        class="flex justify-between px-16 cursor-pointer align-center text-nowrap"
+        class="flex justify-between px-4 cursor-pointer items-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
         @mouseenter="item.showIcon = true"
@@ -14,7 +14,7 @@
         <div v-else>
           {{ item.type }}
         </div>
-        <div v-show="item.showIcon" class="flex align-center gap-2">
+        <div v-show="item.showIcon" class="flex items-center gap-2">
           <IconUp :v-show="getMaxIndex() !== item.z" @click="moveUp(item.z)"></IconUp>
           <IconDown @click="moveDown(item.z)"> </IconDown>
 

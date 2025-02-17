@@ -37,7 +37,7 @@
               />
             </template>
           </a-popover>
-          <div class="flex text-nowrap align-center">
+          <div class="flex text-nowrap items-center">
             <div>{{ t["店名"] }}</div>
             <StoreSelector
               @change="getList"
@@ -63,7 +63,7 @@
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </a-form-item>
     </div>
-    <div class="flex justify-center items-center my-24">
+    <div class="flex justify-center items-center my-4">
       <div class="relative">
         <GlobalSearch
           v-model:keyword="query.keyword"
@@ -81,7 +81,7 @@
           </div>
           <a-divider margin="8px" />
           <div class="flex flex-col gr-12">
-            <div class="flex align-center justify-between">
+            <div class="flex items-center justify-between">
               <div class="text-nowrap">{{ t["范围"] }}</div>
               <select v-model="query.scope" style="width: 120px" @change="getList">
                 <option v-for="(item, key) in scopeOptions" :key="key" :value="item.value">
@@ -98,7 +98,7 @@
               </a-checkbox-group>
             </div>
 
-            <div class="mt-12">
+            <div class="mt-3">
               {{ t["耗时"] }}:
               <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
                 {{ condition.endTime / 1000 }}s

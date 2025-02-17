@@ -1,7 +1,7 @@
 <template>
   <x-collapse expand :title="t['私有配置']">
     <a-space fill direction="vertical">
-      <a-space class="flex justify-between px-16" fill>
+      <a-space class="flex justify-between px-4" fill>
         <div class="text-[12px] text-gray-500 text-nowrap">{{ t["线条颜色"] }}</div>
         <a-select
           v-model="currentShape.stroke"
@@ -11,7 +11,7 @@
         ></a-select>
       </a-space>
 
-      <a-space class="flex justify-between px-16" fill>
+      <a-space class="flex justify-between px-4" fill>
         <div class="text-[12px] text-gray-500 text-nowrap">{{ t["背景颜色"] }}</div>
         <a-select
           v-model="currentShape.fill"

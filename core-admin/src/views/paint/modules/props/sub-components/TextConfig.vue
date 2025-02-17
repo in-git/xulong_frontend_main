@@ -1,6 +1,6 @@
 <template>
   <x-collapse expand :title="t['私有配置']">
-    <a-space fill direction="vertical" class="mt-8">
+    <a-space fill direction="vertical" class="mt-2">
       <!-- 编辑区域 -->
       <div>
         <textarea v-model="currentShape.text" v-noPaste v-focus class="textarea"> </textarea>
@@ -10,15 +10,15 @@
           </a-typography-text>
         </div>
 
-        <div class="flex justify-between format align-center mt-8">
+        <div class="flex justify-between format items-center mt-2">
           <div
             v-if="currentShape.type === 'd-text'"
-            class="flex gap-2 text-666 align-center text-[12px]"
+            class="flex gap-2 text-666 items-center text-[12px]"
           >
             <span>{{ t["分隔符"] }}</span>
             <a-checkbox v-model="currentShape.format" style="width: 64px"></a-checkbox>
           </div>
-          <div class="flex align-center">
+          <div class="flex items-center">
             <span class="text-[12px] text-666">{{ t["阿拉伯"] }}</span>
             <a-checkbox
               v-model="currentShape.arabic"
@@ -107,9 +107,9 @@
 
     <div>
       <div>
-        <div class="text-gray-500 flex justify-between w-full mb-12 align-center">
+        <div class="text-gray-500 flex justify-between w-full mb-3 items-center">
           <div v-if="currentShape.type === 'd-text'" class="flex justify-between">
-            <div class="text-[12px] title text-nowrap text-gray-500 mr-8">{{ t["显示小数"] }}</div>
+            <div class="text-[12px] title text-nowrap text-gray-500 mr-2">{{ t["显示小数"] }}</div>
             <a-switch v-model="currentShape.decimal.hasDecimal"></a-switch>
           </div>
         </div>

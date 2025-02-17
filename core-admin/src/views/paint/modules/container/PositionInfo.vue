@@ -1,6 +1,6 @@
 <template>
   <div class="shape-position" :style="style">
-    <div class="shape-info px-16">
+    <div class="shape-info px-4">
       {{ Math.ceil(currentShape.w) }}x{{ Math.ceil(currentShape.h) }}
     </div>
   </div>

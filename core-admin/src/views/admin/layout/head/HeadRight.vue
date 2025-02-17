@@ -1,5 +1,5 @@
 <template>
-  <div v-if="getToken()" class="flex gap-4 align-center">
+  <div v-if="getToken()" class="flex gap-4 items-center">
     <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
       <a-button shape="circle">
         <icon-translate :size="18" />

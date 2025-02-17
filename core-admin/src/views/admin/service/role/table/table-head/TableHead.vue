@@ -4,7 +4,7 @@
       <template #title> {{ t["角色管理"] }} </template>
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>

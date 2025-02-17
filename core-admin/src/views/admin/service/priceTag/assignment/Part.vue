@@ -6,7 +6,7 @@
         </a-statistic>
       </a-card>
     </div>
-    <div class="px-14 flex align-center">
+    <div class="px-14 flex items-center">
       <icon-double-right />
     </div>
     <a-card class="flex-1 stores">

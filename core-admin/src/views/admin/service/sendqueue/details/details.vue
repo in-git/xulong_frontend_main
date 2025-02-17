@@ -15,7 +15,7 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div class="flex align-center gap-2">
+      <div class="flex items-center gap-2">
         <a-popover trigger="click">
           <a-button>{{ tc["列配置"] }}</a-button>
           <template #content>

@@ -66,7 +66,7 @@
             </div>
           </div>
           <div>
-            <div class="flex gc-12">
+            <div class="flex gap-3">
               <a-button type="primary" @click="createLibrary">
                 <template #icon>
                   <IconPlus />
@@ -80,7 +80,7 @@
             </div>
           </div>
           <div>
-            <div class="flex justify-right">
+            <div class="flex justify-end">
               <a-pagination
                 show-total
                 :total="libraryQuery.total!"

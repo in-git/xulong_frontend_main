@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card :bordered="false" class="mb-12">
+    <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
         <div>
           <a-button type="primary" @click="newMenu">{{ t["新增"] }}</a-button>

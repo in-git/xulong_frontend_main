@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-card class="mb-12" :bordered="false">
+    <a-card class="mb-3" :bordered="false">
       <div class="flex justify-between">
         <a-button type="primary" @click="addNew">
           {{ tc["新增"] }}

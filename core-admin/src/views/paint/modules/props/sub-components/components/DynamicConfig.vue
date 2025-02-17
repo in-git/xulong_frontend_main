@@ -14,7 +14,7 @@
         </div>
       </div>
 
-      <div class="w-full flex align-center gap-2">
+      <div class="w-full flex items-center gap-2">
         <div class="text-[12px] title text-nowrap text-gray-500">
           {{ t["字体大小"] }}
         </div>
@@ -25,7 +25,7 @@
         ></a-input-number>
       </div>
 
-      <div class="w-full flex align-center gap-2">
+      <div class="w-full flex items-center gap-2">
         <div class="text-[12px] title text-nowrap text-gray-500">{{ t["显示小数点"] }}</div>
         <a-switch v-model="currentShape.decimal.includeDecimal"></a-switch>
       </div>

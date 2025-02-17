@@ -27,7 +27,7 @@
             </a-radio>
           </a-radio-group> -->
         </div>
-        <div class="justify-between flex align-center">
+        <div class="justify-between flex items-center">
           <div class="text-gray-500 text-[12px]">{{ t["删除图片"] }}</div>
           <a-button @click="deleteImage">
             <icon-delete />

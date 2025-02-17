@@ -21,7 +21,7 @@
       <a-input-search
         v-model="query.templateName"
         :placeholder="t['请输入模板名称']"
-        class="mb-8"
+        class="mb-2"
         @keydown.enter="search"
         @search="search"
       ></a-input-search>

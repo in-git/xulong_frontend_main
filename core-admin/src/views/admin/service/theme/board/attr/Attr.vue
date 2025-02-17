@@ -21,7 +21,7 @@
           </div>
         </div>
       </a-card>
-      <a-card :title="t['基本操作']" class="mt-12">
+      <a-card :title="t['基本操作']" class="mt-3">
         <div class="flex g-8 flex-wrap items-center">
           <a-button status="danger" @click="deleteComponent"> {{ t["删除"] }}</a-button>
           <a-button @click="edit"> {{ t["编辑"] }} </a-button>

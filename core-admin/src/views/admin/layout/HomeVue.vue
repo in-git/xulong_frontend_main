@@ -1,8 +1,8 @@
 <template>
   <div>
     <a-layout class="main-layout">
-      <a-layout-header class="px-16 layout-header items-center" :class="pageForm.theme">
-        <div class="flex justify-between align-center h-full">
+      <a-layout-header class="px-4 layout-header items-center" :class="pageForm.theme">
+        <div class="flex justify-between items-center h-full">
           <img fit="fill" :preview="false" :src="pageForm.logo" height="40" />
           <HeadRight />
         </div>
@@ -20,7 +20,7 @@
                 {{ tc[item.meta?.title] || item.meta?.title }}
               </a-breadcrumb-item>
             </a-breadcrumb>
-            <NavBar class="py-12" />
+            <NavBar class="py-4" />
           </div>
           <router-view></router-view>
         </a-layout-content>

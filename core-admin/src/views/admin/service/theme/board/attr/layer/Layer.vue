@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-12">
+  <div class="mt-3">
     <a-card :title="t['列表']" :body-style="{ padding: 0 }">
       <ul ref="ulRef">
         <li class="flex justify-between">
@@ -11,7 +11,7 @@
           :class="{ active: currentComponent?.id === item.id }"
           @click="selectItem(item)"
         >
-          <div class="flex justify-between align-center">
+          <div class="flex justify-between items-center">
             <span> {{ item.name }}-{{ item.z }} </span>
             <div class="delete" @click="deleteComponent">
               <IconClose />

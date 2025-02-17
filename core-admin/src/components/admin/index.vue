@@ -1,6 +1,6 @@
 <template>
-  <div class="x-collapse mb-16">
-    <div class="flex justify-between header mb-8 align-center" @click="show = !show">
+  <div class="x-collapse mb-2">
+    <div class="flex justify-between header mb-2 items-center" @click="show = !show">
       <span>
         <span :class="[{ active: show }, 'text-[12px]']">{{ title }}</span>
       </span>
@@ -8,7 +8,7 @@
       <icon-minus v-else></icon-minus>
     </div>
     <!--  -->
-    <div v-if="show" class="py-8">
+    <div v-if="show" class="py-2">
       <slot></slot>
     </div>
   </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="queue">
-    <a-card class="mb-16">
+    <a-card class="mb-4">
       <div class="flex gc-16 justify-between">
         <div>{{ t["下发队列"] }}</div>
         <div>
@@ -58,7 +58,7 @@
         </template>
         <template #actions="{ record }">
           <a-link @click="reissue(record)">{{ t["补发"] }}</a-link>
-          <a-tag class="mr-8" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
+          <a-tag class="mr-2" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
         </template>
       </a-table>
     </a-card>

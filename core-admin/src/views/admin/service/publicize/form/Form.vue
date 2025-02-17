@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-form :model="form" @submit-success="submit">
-      <a-card class="mb-8">
+      <a-card class="mb-2">
         <div class="flex justify-between">
           <div>{{ tc["基础信息"] }}</div>
           <div>
@@ -12,7 +12,7 @@
         </div>
       </a-card>
 
-      <a-card class="mb-8">
+      <a-card class="mb-2">
         <a-steps changeable :current="step" @change="setCurrent">
           <a-step>{{ tc["基础信息"] }}</a-step>
           <a-step>{{ tc["选择设备"] }}</a-step>
@@ -79,7 +79,7 @@
                 <Group />
               </template>
               <template v-else>
-                <div class="text-center pt-32 text-gray-500">{{ tc["已选择全部设备"] }}</div>
+                <div class="text-center pt-4 text-gray-500">{{ tc["已选择全部设备"] }}</div>
               </template>
             </a-card>
           </div>

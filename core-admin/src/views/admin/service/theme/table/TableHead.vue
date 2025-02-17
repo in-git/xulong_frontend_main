@@ -46,7 +46,7 @@
             show-page-size
             @page-size-change="pageSizeChange"
             @change="onChange"
-            class="mb-16"
+            class="mb-4"
           ></a-pagination>
         </div>
       </a-form>

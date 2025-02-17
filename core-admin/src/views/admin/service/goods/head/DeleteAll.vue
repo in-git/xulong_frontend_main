@@ -12,7 +12,7 @@
             <span class="text-[1rem] text-red-500" v-if="cutdown !== 0"> [{{ cutdown }}] </span>
           </div>
 
-          <div class="flex mt-12" v-if="cutdown === 0">
+          <div class="flex mt-3" v-if="cutdown === 0">
             <a-input-password v-model="password" :placeholder="t['请输入密码']"></a-input-password>
             <a-button type="primary" :disabled="!password" @click="confirm">{{
               tc["确定"]

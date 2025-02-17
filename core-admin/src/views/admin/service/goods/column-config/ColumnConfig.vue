@@ -25,7 +25,7 @@
             <li
               v-for="(item, key) in staticColumns"
               :key="key"
-              class="flex justify-between align-center"
+              class="flex justify-between items-center"
               @click="selectStaticItem(item)"
             >
               <div>{{ item.title }}</div>

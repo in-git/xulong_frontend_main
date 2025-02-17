@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card class="w-full">
-      <div class="text-16 px-12 flex justify-between align-center">
+      <div class="text-16 px-12 flex justify-between items-center">
         <span>{{ t["选择商品"] }}</span>
         <div class="flex">
           <a-select v-model="goodsQuery.category" style="width: 100px" :options="categoryList">
@@ -44,7 +44,7 @@
       </a-table>
     </a-card>
 
-    <div class="flex justify-between mt-12">
+    <div class="flex justify-between mt-3">
       <a-button status="danger" @click="setStep(1)">{{ t["上一步"] }}</a-button>
       <a-button type="primary" @click="nexStep">{{ t["下一步"] }}</a-button>
     </div>

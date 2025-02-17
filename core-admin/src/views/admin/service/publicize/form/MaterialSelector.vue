@@ -4,7 +4,7 @@
       <a-col :span="6">
         <a-form-item class="relative">
           <template #label>
-            <div class="text-nowrap mr-8">{{ tc["资源"] }}</div>
+            <div class="text-nowrap mr-2">{{ tc["资源"] }}</div>
           </template>
           <input v-model="data.url" />
           <a-button v-if="!data.url" @click="upload">{{ tc["上传"] }}</a-button>
@@ -22,7 +22,7 @@
       <a-col :span="7">
         <a-form-item>
           <template #label>
-            <div class="text-nowrap mr-8">{{ tc["名称"] }}</div>
+            <div class="text-nowrap mr-2">{{ tc["名称"] }}</div>
           </template>
           <a-input v-model="data.name" allow-clear />
         </a-form-item>

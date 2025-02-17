@@ -32,15 +32,15 @@
               </a-form-item>
             </a-col>
             <a-col :span="6" class="text-right">
-              <a-button type="primary" class="ml-12" @click="getLibraryList">{{
+              <a-button type="primary" class="ml-4" @click="getLibraryList">{{
                 tc["查询"]
               }}</a-button>
             </a-col>
           </a-row>
         </a-form>
 
-        <div class="flex gc-12">
-          <div class="flex gc-12">
+        <div class="flex gap-3">
+          <div class="flex gap-3">
             <a-button @click="getLibraryList">{{ tc["刷新"] }}</a-button>
           </div>
           <div class="text-right">

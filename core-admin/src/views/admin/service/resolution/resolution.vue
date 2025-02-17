@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false" class="mb-12">
+    <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
         <div>
           <a-button type="primary" @click="newItem">
@@ -17,7 +17,7 @@
                   v-model="exportConfig.count"
                   :max="1000000"
                   placeholder="请输入数量"
-                  class="mb-8"
+                  class="mb-2"
                 >
                 </a-input-number>
                 <a-button long type="primary" @click="exportCodes">确定</a-button>

@@ -1,7 +1,7 @@
 <template>
   <div class="preview flex-1 flex flex-col">
     <div class="pb-12">
-      <div class="flex justify-between align-center">
+      <div class="flex justify-between items-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
           <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>

@@ -2,7 +2,7 @@
   <div class="flex flex-col gr-8 market">
     <a-card class="head">
       <div class="flex justify-between">
-        <div class="flex gap-2 align-center">
+        <div class="flex gap-2 items-center">
           {{ t["模板市场"] }}
           <a-tag>
             [{{ cardList.length }}/
@@ -42,7 +42,7 @@
           </a-popover>
         </div>
       </div>
-      <a-row class="mt-12">
+      <a-row class="mt-3">
         <a-col>
           <a-pagination
             :total="query.total"
@@ -64,7 +64,7 @@
           </template>
           <a-card-meta :title="item.templateName">
             <template #description>
-              <div class="flex justify-between align-center">
+              <div class="flex justify-between items-center">
                 <div class="title">{{ item.resolutionWidth }}x{{ item.resolutionHeight }}</div>
                 <div class="size">
                   <a-tag>{{ item.resolutionDesc }}</a-tag>
@@ -88,7 +88,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-full mt-12"
+          class="w-full mt-3"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >

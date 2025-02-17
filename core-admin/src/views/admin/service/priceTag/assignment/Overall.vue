@@ -1,6 +1,6 @@
 <template>
   <div class="overall flex gap-2 flex-col gr-4">
-    <div class="flex justify-between align-center head">
+    <div class="flex justify-between items-center head">
       <span>{{ t["门店列表"] }} 【{{ storeList.length }}】</span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
         >{{ tc["确定"] }}
@@ -24,7 +24,7 @@
           </ul>
         </a-card>
       </div>
-      <div class="px-14 flex align-center">
+      <div class="px-14 flex items-center">
         <icon-double-right />
       </div>
       <div class="flex-1 target">

@@ -12,7 +12,7 @@
       <div :key="updateKey">
         <a-table
           v-model:selected-keys="selectedProductIds"
-          class="mt-8"
+          class="mt-2"
           :loading="loading"
           :data="productList"
           :columns="formatColumns(columns, '商品信息')"

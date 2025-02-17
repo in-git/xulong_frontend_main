@@ -23,7 +23,7 @@
         </div>
       </div>
     </a-card>
-    <div class="flex justify-between mt-12">
+    <div class="flex justify-between mt-3">
       <a-button status="danger" @click="back">{{ t["上一步"] }}</a-button>
       <a-button type="primary" @click="finished">{{ t["完成"] }}</a-button>
     </div>

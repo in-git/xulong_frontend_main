@@ -9,7 +9,7 @@
         ></ColorPicker>
       </div>
       <a-card v-if="stageConfig.lcd" :bordered="false" :body-style="{ padding: '0' }">
-        <div class="flex gap-2 mt-12">
+        <div class="flex gap-2 mt-3">
           <a-input-number v-model="stageConfig.w" @change="changeWidth">
             <template #prefix> W</template>
           </a-input-number>
@@ -23,7 +23,7 @@
         </div>
       </a-card>
 
-      <a-space class="mt-8" size="medium">
+      <a-space class="mt-2" size="medium">
         <a-button @click="setPerfectScale">
           <icon-paste />
         </a-button>
