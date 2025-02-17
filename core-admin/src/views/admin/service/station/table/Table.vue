@@ -28,7 +28,7 @@
           </a-tag>
         </template>
         <template #optional="{ record }">
-          <div class="flex justify-center gc-4">
+          <div class="flex justify-center gap-2">
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>

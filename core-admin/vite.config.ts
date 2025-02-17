@@ -74,7 +74,7 @@ export default defineConfig({
       }
     },
     postcss: {
-      plugins: [tailwindcss, autoprefixer()]
+      plugins: [tailwindcss(), autoprefixer()]
     }
   },
   build: {

@@ -70,13 +70,13 @@ onMounted(async () => {
   }
 
   :deep(.arco-layout-header) {
-    height: 64px;
+    height: 48px;
   }
 
   :deep(.arco-layout-content) {
     font-size: 14px;
     padding: 0 8px 0 8px;
-    height: calc(100vh - 64px);
+    height: calc(100vh - 48px);
     overflow-y: auto;
   }
 }

@@ -11,14 +11,14 @@
             >
               <!-- 底部导航 -->
               <component :is="item.icon" :size="20"></component>
-              <div class="text-999 text-12 item-desc">{{ item.title }}</div>
+              <div class="text-gray-500 text-[12px] item-desc">{{ item.title }}</div>
             </li>
           </a-tooltip>
         </template>
       </ul>
     </x-collapse>
     <x-collapse expand :title="t['动态模板']" class="px-16">
-      <ul class="flex gc-4 item-list mt-8">
+      <ul class="flex gap-2 item-list mt-8">
         <li
           v-for="(item, key) in dynamicImageList"
           :key="key"
@@ -26,7 +26,7 @@
           @click="item.event"
         >
           <component :is="item.icon" :size="20"></component>
-          <div class="text-12 text-999 item-desc">{{ item.text }}</div>
+          <div class="text-[12px] text-gray-500 item-desc">{{ item.text }}</div>
         </li>
       </ul>
     </x-collapse>
@@ -35,17 +35,17 @@
         <li
           v-for="(item, key) in filedList"
           :key="key"
-          class="flex flex-s cursor-pointer"
+          class="flex justify-center items-center cursor-pointer"
           @click="createDText(item)"
         >
-          <div class="text-button text-wrap cursor-pointer text-12 text-666">
+          <div class="text-button text-wrap cursor-pointer text-[12px] text-666">
             {{ item.fieldName }}
           </div>
         </li>
       </ul>
       <div
         v-if="query.pageSize !== query.total"
-        class="load-more text-999 text-center cursor-pointer"
+        class="load-more text-gray-500 text-center cursor-pointer"
         @click="loadMore"
       >
         {{ t["加载全部"] }}

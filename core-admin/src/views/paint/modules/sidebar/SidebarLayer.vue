@@ -14,7 +14,7 @@
         <div v-else>
           {{ item.type }}
         </div>
-        <div v-show="item.showIcon" class="flex align-center gc-4">
+        <div v-show="item.showIcon" class="flex align-center gap-2">
           <IconUp :v-show="getMaxIndex() !== item.z" @click="moveUp(item.z)"></IconUp>
           <IconDown @click="moveDown(item.z)"> </IconDown>
 

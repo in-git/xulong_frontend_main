@@ -1,15 +1,15 @@
 <template>
   <div>
     <x-collapse expand :title="t['画布配置']" class="px-[16px]">
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
+      <div class="flex justify-between items-center">
+        <div class="text-[12px] text-gray-500">{{ t["背景颜色"] }}</div>
         <ColorPicker
           v-model="stageConfig.backgroundColor"
           @change="(color) => (currentStage.backgroundColor = color)"
         ></ColorPicker>
-      </a-space>
+      </div>
       <a-card v-if="stageConfig.lcd" :bordered="false" :body-style="{ padding: '0' }">
-        <div class="flex gc-4 mt-12">
+        <div class="flex gap-2 mt-12">
           <a-input-number v-model="stageConfig.w" @change="changeWidth">
             <template #prefix> W</template>
           </a-input-number>

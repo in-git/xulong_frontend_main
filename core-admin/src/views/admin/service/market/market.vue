@@ -2,14 +2,14 @@
   <div class="flex flex-col gr-8 market">
     <a-card class="head">
       <div class="flex justify-between">
-        <div class="flex gc-4 align-center">
+        <div class="flex gap-2 align-center">
           {{ t["模板市场"] }}
           <a-tag>
             [{{ cardList.length }}/
             <template v-if="query.total"> {{ query.total }}] </template>
           </a-tag>
         </div>
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-input-search
             v-model="query.templateName"
             @search="search"
@@ -22,7 +22,7 @@
             </a-button>
             <template #content>
               <a-card>
-                <div class="flex gc-4 resolution-list">
+                <div class="flex gap-2 resolution-list">
                   <a-button
                     v-for="item in resolutionList"
                     :key="item.label"

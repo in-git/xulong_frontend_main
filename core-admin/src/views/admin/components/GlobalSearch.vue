@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-s global-search">
+  <div class="flex justify-center items-center global-search">
     <div class="flex search-input">
       <input
         v-model="kw"
@@ -11,7 +11,7 @@
       <!-- <a-button size="large" status="danger" @click="refresh">
           {{ tc["重置"] }}
         </a-button> -->
-      <div class="search-button text-white flex flex-s">
+      <div class="search-button text-white flex justify-center items-center">
         <div class="px-12" @click="search">
           <IconSearch :size="16" />
         </div>

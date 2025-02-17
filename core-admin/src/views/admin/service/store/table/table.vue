@@ -20,7 +20,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-button size="mini" @click="edit(record.id)"> {{ tc["编辑"] }} </a-button>
         </div>
       </template>

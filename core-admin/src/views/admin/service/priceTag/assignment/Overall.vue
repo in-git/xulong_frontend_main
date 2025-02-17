@@ -1,16 +1,16 @@
 <template>
-  <div class="overall flex gc-4 flex-col gr-4">
+  <div class="overall flex gap-2 flex-col gr-4">
     <div class="flex justify-between align-center head">
       <span>{{ t["门店列表"] }} 【{{ storeList.length }}】</span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
         >{{ tc["确定"] }}
       </a-button>
     </div>
-    <div class="flex gc-4 flex-1">
+    <div class="flex gap-2 flex-1">
       <div class="flex-1 source">
         <a-card :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-12">{{ t["源门店"] }}</span></template
+            <span class="text-[12px]">{{ t["源门店"] }}</span></template
           >
           <ul>
             <li
@@ -30,7 +30,7 @@
       <div class="flex-1 target">
         <a-card :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-12">{{ t["目标门店"] }}</span>
+            <span class="text-[12px]">{{ t["目标门店"] }}</span>
           </template>
           <ul>
             <li

@@ -1,7 +1,7 @@
 <template>
   <div class="container-layout flex flex-col relative" @dragover="cancelEvent" @drop="onDrop">
     <HeaderVue />
-    <div class="flex w-full h-full flex-1 gc-4">
+    <div class="flex w-full h-full flex-1 gap-2">
       <a-split v-model:size="left" class="w-full" :max="600" :min="300">
         <template #first>
           <!-- 边栏区 -->

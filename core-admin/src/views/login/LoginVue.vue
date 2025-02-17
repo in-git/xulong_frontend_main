@@ -3,7 +3,7 @@
     <div class="background"></div>
     <div class="login-form">
       <div class="form h-full">
-        <div class="text-24 mb-24" style="color: #030303">
+        <div class="text-[24px] mb-24" style="color: #030303">
           {{ lang.logo }}
         </div>
 

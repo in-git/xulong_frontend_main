@@ -4,7 +4,7 @@
       <div
         v-for="(item, key) in positionMap"
         :key="item.title"
-        class="grid-item flex flex-s"
+        class="grid-item flex justify-center items-center"
         :class="[{ active: item.value == value }]"
         @click="selectItem(item, key)"
       >

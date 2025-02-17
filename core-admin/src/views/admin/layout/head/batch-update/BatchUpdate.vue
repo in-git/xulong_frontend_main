@@ -15,7 +15,7 @@
           :title="t[item.title]"
           class="w-full"
         >
-          <div class="text-12 text-444 desc">
+          <div class="text-[12px] text-444 desc">
             {{ t[item.desc] }}
           </div>
           <div class="flex justify-between align-center h-full">

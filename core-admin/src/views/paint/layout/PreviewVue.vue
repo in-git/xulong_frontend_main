@@ -1,5 +1,5 @@
 <template>
-  <div class="preview-container flex flex-s">
+  <div class="preview-container flex justify-center items-center">
     <div v-draggable="true" class="preview flex flex-col">
       <div data-drag class="flex justify-between align-center header px-16">
         <div class="text-bold">{{ t["预览"] }}</div>

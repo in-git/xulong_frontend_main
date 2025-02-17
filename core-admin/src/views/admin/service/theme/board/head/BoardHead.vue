@@ -12,7 +12,7 @@
         <a-select v-model="themForm.category" style="width: 200px" :options="themeCategoryList">
         </a-select>
       </div>
-      <div class="flex gc-4">
+      <div class="flex gap-2">
         <a-button size="mini" @click="close">{{ tc["取消"] }}</a-button>
         <a-button size="mini" type="primary" @click="save">{{ tc["保存"] }}</a-button>
       </div>

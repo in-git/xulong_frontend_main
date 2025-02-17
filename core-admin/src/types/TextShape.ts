@@ -51,11 +51,11 @@ export class TextShape extends BaseShape {
   /* 文本位置 */
   textPosition:
     | "flex-q"
-    | "flex-s"
+    | "justify-center items-center"
     | "flex-w"
     | "flex-e"
     | "flex-a"
-    | "flex-s"
+    | "justify-center items-center"
     | "flex-d"
     | "flex-z"
     | "flex-x"

@@ -24,7 +24,7 @@
         :columns="formatColumns(columns.sizeColumns, '尺寸管理')"
       >
         <template #operation="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-dropdown-button size="mini" @click="sizeEdit(record.sizeId)">
               <IconEdit />
 

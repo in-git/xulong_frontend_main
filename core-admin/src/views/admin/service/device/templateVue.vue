@@ -2,13 +2,13 @@
   <div class="template-list">
     <a-card :bordered="false">
       <template #title>
-        <div class="card-header flex gc-4">
+        <div class="card-header flex gap-2">
           <span>{{ t["模板列表"] }}</span>
           <a-tag>{{ form.resolutionDesc }}</a-tag>
         </div>
       </template>
       <template #extra>
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-pagination
             simple
             :current="query.pageNum"

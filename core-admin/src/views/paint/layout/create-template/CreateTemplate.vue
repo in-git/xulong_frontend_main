@@ -1,11 +1,18 @@
 <template>
-  <div v-show="show" class="wrap flex flex-s">
+  <div v-show="show" class="wrap flex justify-center items-center">
     <div class="inner flex flex-col justify-between">
       <a-card :body-style="{ padding: '12px' }">
         <div class="flex justify-between align-center">
-          <div class="flex justify-between align-center gc-12">
-            <div class="text-nowrap">{{ t["模板名称"] }}</div>
-            <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
+          <div class="flex gap-2">
+            <div class="flex justify-between align-center gc-12">
+              <div class="text-nowrap">{{ t["模板名称"] }}</div>
+              <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
+            </div>
+
+            <div class="flex justify-between align-center">
+              <div>LCD</div>
+              <a-checkbox @change="setResolution" v-model="stageConfig.lcd"></a-checkbox>
+            </div>
           </div>
           <div>
             <a-button type="primary" @click="confirm">{{ t["确定"] }}</a-button>
@@ -14,7 +21,7 @@
       </a-card>
 
       <div class="flex-1 flex gc-8">
-        <div class="sidebar">
+        <div class="sidebar" v-if="!stageConfig.lcd">
           <a-card :title="t['价签颜色']" :bordered="false">
             <a-list :bordered="false">
               <a-list-item
@@ -26,12 +33,6 @@
                 {{ t[item.label] }}
               </a-list-item>
             </a-list>
-          </a-card>
-          <a-card :body-style="{ padding: '12px' }" class="mt-4">
-            <div class="flex justify-between align-center">
-              <div>LCD</div>
-              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
-            </div>
           </a-card>
           <Flip @change="onChange"></Flip>
 
@@ -52,13 +53,13 @@
           <a-card :title="t['价签尺寸']" :bordered="false" :body-style="{ padding: '12px' }">
             <ul class="flex">
               <li
-                v-for="(item, key) in resolutionList"
+                v-for="(item, key) in comList"
                 :key="key"
                 :class="{
-                  active: stageConfig.resolutionId === item.resolutionId
+                  active: id == `${item.id}`
                 }"
-                class="flex flex-s flex-col relative"
-                @click="selectResolution(item.resolutionId)"
+                class="flex justify-center items-center flex-col relative"
+                @click="selectResolution(item)"
               >
                 <div class="shape" :style="shapeStyle(item)"></div>
                 <div class="absolute b-0 l-0 px-12">
@@ -74,8 +75,6 @@
 </template>
 
 <script setup lang="ts">
-import { IResolution } from "@/api/service/resolution/types";
-
 import {
   currentStage,
   propMode,
@@ -90,10 +89,12 @@ import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { IDirection, directions, splitScreen } from "./create-template";
 import Flip from "./Flip.vue";
+import { ResolutionModal } from "@/api/service/model/model";
 
 const deviceColorList = ref();
-const t = translate("模板模块");
 
+const t = translate("模板模块");
+let id = ref();
 const emit = defineEmits(["update:show"]);
 
 const selectDirection = (item: IDirection) => {
@@ -105,14 +106,15 @@ const getDeviceList = async () => {
 const props = defineProps<{
   show: boolean;
 }>();
-
-const selectResolution = (id: string) => {
+const setResolution = () => {};
+const selectResolution = (item: ResolutionModal) => {
   currentStage.value.components = [];
   propMode.value = true;
-  stageConfig.value.resolutionId = id;
+  id.value = item.id;
+  stageConfig.value.resolutionId = item.resolutionId;
 };
 
-const shapeStyle = (item: IResolution): CSSProperties => {
+const shapeStyle = (item: ResolutionModal): CSSProperties => {
   const wRatio = item.width / item.height;
   return {
     height: `${40 / wRatio}px`,
@@ -153,7 +155,14 @@ const confirm = () => {
     setPerfectScale();
   }
 };
-
+const comList = computed(() => {
+  return resolutionList.value.filter((v) => {
+    if (stageConfig.value.lcd) {
+      return (v.id || 0) > 100;
+    }
+    return v;
+  });
+});
 onMounted(() => {
   getDeviceList();
 });

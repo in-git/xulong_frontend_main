@@ -11,7 +11,7 @@
         <div>
           <div>
             <a-card class="mb-8" :title="t['任务名称']">
-              <div class="flex flex-s">
+              <div class="flex justify-center items-center">
                 <a-form-item field="name" required :label="t['任务名称']">
                   <a-input v-model="form.name" style="width: 200px" />
                 </a-form-item>
@@ -22,7 +22,10 @@
                 <a-radio-group v-model="form.type" type="button" :options="planOptions" />
               </a-form-item>
 
-              <div style="height: 120px; background-color: #f8f8f8" class="py-12 flex flex-s">
+              <div
+                style="height: 120px; background-color: #f8f8f8"
+                class="py-12 flex justify-center items-center"
+              >
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
                     <a-range-picker v-model="form.rangDate" show-time />

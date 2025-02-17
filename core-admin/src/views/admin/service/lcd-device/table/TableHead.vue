@@ -38,13 +38,13 @@
                   </div>
                 </a-form-item>
               </div>
-              <div class="form-item">
+              <!-- <div class="form-item">
                 <a-form-item label="分辨率">
                   <div class="w-[120px]">
                     <DeviceResolution />
                   </div>
                 </a-form-item>
-              </div>
+              </div> -->
             </div>
 
             <a-form-item :label="t['数据导入导出']">

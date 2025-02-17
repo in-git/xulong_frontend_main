@@ -34,7 +34,7 @@
         @select="onChange"
       >
         <template #optional>
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="editGoods()">
               <icon-edit />
             </a-link>

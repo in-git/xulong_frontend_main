@@ -3,11 +3,11 @@
     <x-collapse expand :title="t['私有配置']">
       <a-space fill direction="vertical">
         <a-space v-if="currentShape.type !== 'd-qrcode'" class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["文字"] }}</div>
+          <div class="text-[12px] text-gray-500 text-nowrap">{{ t["文字"] }}</div>
           <a-input v-model="currentShape.text" style="width: 120px" @change="changeText"></a-input>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["大小"] }}</div>
+          <div class="text-[12px] text-gray-500 text-nowrap">{{ t["大小"] }}</div>
           <a-input-number
             v-model="currentShape.size"
             :options="colorList"
@@ -15,7 +15,7 @@
           ></a-input-number>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["背景颜色"] }}</div>
+          <div class="text-[12px] text-gray-500 text-nowrap">{{ t["背景颜色"] }}</div>
           <color-picker
             v-model="currentShape.bgcolor"
             style="width: 120px"
@@ -23,7 +23,7 @@
           ></color-picker>
         </a-space>
         <a-space class="flex justify-between px-16" fill>
-          <div class="text-12 text-999 text-nowrap">{{ t["线条颜色"] }}</div>
+          <div class="text-[12px] text-gray-500 text-nowrap">{{ t["线条颜色"] }}</div>
           <color-picker
             v-model="currentShape.textColor"
             style="width: 120px"

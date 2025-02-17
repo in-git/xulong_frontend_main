@@ -1,10 +1,10 @@
 <template>
   <div class="split">
-    <ul class="flex gc-4" :class="[`style-${stageConfig.split}`]">
+    <ul class="flex gap-2" :class="[`style-${stageConfig.split}`]">
       <li
         v-for="(item, key) in stageConfig.subs"
         :key="key"
-        class="flex-s flex relative"
+        class="justify-center items-center flex relative"
         :class="[{ active: item.alias === currentStage.alias }]"
         @click="selectItem(item)"
       >

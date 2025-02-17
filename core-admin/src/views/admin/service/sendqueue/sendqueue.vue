@@ -37,7 +37,7 @@
           <a-progress :percent="progress(record).percent" :status="progress(record).status" />
         </template>
         <template #status="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-tag color="red" bordered>{{ record.timeout }}</a-tag>
             <a-tag color="green">{{ record.suc }}</a-tag>
             <a-tag color="orange">{{ record.wait }}</a-tag>

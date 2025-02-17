@@ -7,7 +7,7 @@
       <template #content>
         <a-card title="本地配置">
           <a-form-item label="当前服务器">
-            <div class="text-12">{{ system.$state.baseUrl }}</div>
+            <div class="text-[12px]">{{ system.$state.baseUrl }}</div>
           </a-form-item>
 
           <a-form-item label="服务器选择">

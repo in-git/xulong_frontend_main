@@ -6,7 +6,7 @@
           {{ tc["新增"] }}
         </a-button>
         <div class="flex">
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <a-input-search
               v-model="query.fieldName"
               search-button

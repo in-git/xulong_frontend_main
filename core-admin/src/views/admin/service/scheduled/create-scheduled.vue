@@ -1,5 +1,5 @@
 <template>
-  <div class="px-16 flex gr-8 w-full gc-4 create-scheduled flex flex-s">
+  <div class="px-16 flex gr-8 w-full gap-2 create-scheduled flex justify-center items-center">
     <div class="inner relative">
       <div class="frame-bg">
         <div class="frame-body flex flex-col h-full">

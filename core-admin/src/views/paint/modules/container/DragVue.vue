@@ -52,7 +52,7 @@
         >
           <source :key="item.src" />
         </video>
-        <div v-else class="no-video w-full h-full flex flex-s">
+        <div v-else class="no-video w-full h-full flex justify-center items-center">
           {{ t["上传"] }}
         </div>
       </div>
@@ -122,7 +122,7 @@
       <div
         v-if="item.type === 'd-qrcode'"
         data-shape="qrcode"
-        class="d-qrcode w-full h-full flex flex-s"
+        class="d-qrcode w-full h-full flex justify-center items-center"
         :style="componentStyle(item)"
       >
         <IconQrcode class="w-full h-full" style="pointer-events: none; color: black" />
@@ -143,13 +143,17 @@
       <div
         v-if="item.type === 'd-barcode'"
         data-shape="d-barcode"
-        class="flex flex-s d-barcode"
+        class="flex justify-center items-center d-barcode"
         :style="componentStyle(item)"
       ></div>
       <!-- 图片 -->
       <div v-if="item.type === 'image'" :style="componentStyle(item)" data-shape="image">
         <!-- 没有图片 -->
-        <div v-if="!item.cacheSrc" class="text-12 flex flex-s no-image" @dblclick="setImage">
+        <div
+          v-if="!item.cacheSrc"
+          class="text-[12px] flex justify-center items-center no-image"
+          @dblclick="setImage"
+        >
           <div>{{ t["上传"] }}</div>
         </div>
         <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="setImage">
@@ -160,7 +164,7 @@
       <div
         v-if="item.type === 'd-image'"
         data-shape="image"
-        class="flex flex-s"
+        class="flex justify-center items-center"
         :style="componentStyle(item)"
       >
         <IconImage class="text-[1.5rem]" />
@@ -169,7 +173,7 @@
       <div
         v-if="item.type === 'd-video'"
         data-shape="video"
-        class="flex flex-s"
+        class="flex justify-center items-center"
         :style="componentStyle(item)"
       >
         <IconVideoCamera></IconVideoCamera>

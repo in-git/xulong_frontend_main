@@ -22,7 +22,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
             {{ t["编辑"] }}
             <template #content>

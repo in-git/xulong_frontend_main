@@ -30,7 +30,7 @@
               </a-button>
             </a-button-group>
           </div>
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <a-button-group>
               <a-button @click="match"> {{ t["自动匹配"] }} </a-button>
               <a-button @click="asyncProduct">{{ t["同步门店商品素材"] }}</a-button>

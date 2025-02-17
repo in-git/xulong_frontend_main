@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <a-button @click="add">{{ tc["新增"] }}</a-button>
         <div class="flex">
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <a-button status="warning" @click="resetQuery">
               {{ tc["重置"] }}
             </a-button>
@@ -58,7 +58,7 @@
           ></a-switch>
         </template>
         <template #actions="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>

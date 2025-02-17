@@ -138,7 +138,7 @@ export const positionMap = ref([
   },
   {
     title: "中",
-    value: "flex-s"
+    value: "justify-center items-center"
   },
   {
     title: "中右",

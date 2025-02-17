@@ -2,7 +2,7 @@
   <div class="table-container">
     <a-card class="mb-12" :bordered="false">
       <div class="flex justify-between">
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-button type="primary" @click="draw()">
             {{ t["新增"] }}
           </a-button>
@@ -11,7 +11,7 @@
           </a-button>
         </div>
         <div class="flex">
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
             <a-input-search
               v-model="query.templateName"
@@ -64,7 +64,7 @@
           <a-image :preview="false" :width="100" :height="60" :src="record.imgSrc" fit="contain" />
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 w-full align-center">
+          <div class="flex gap-2 w-full align-center">
             <template v-if="record.share === '1'">
               <a-link @click="copy(record.templateId)">
                 {{ t["复制"] }}

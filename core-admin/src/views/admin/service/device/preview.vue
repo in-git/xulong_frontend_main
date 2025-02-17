@@ -1,5 +1,5 @@
 <template>
-  <div class="preview flex flex-s" @wheel.prevent="onWheel">
+  <div class="preview flex justify-center items-center" @wheel.prevent="onWheel">
     <div class="dispatch">
       <a-card hoverable>
         <div class="flex justify-between">
@@ -18,7 +18,7 @@
         </div>
       </a-card>
     </div>
-    <div class="image-container flex flex-s">
+    <div class="image-container flex justify-center items-center">
       <img :src="image" :style="{ transform: `scale(${scale})` }" />
     </div>
   </div>

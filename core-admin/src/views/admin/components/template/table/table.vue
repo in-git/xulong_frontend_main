@@ -21,7 +21,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
 

@@ -1,13 +1,13 @@
 <template>
-  <div class="migration h-full flex-s flex">
-    <div class="file w-90 h-90 flex flex-s flex-col text-center gr-12">
+  <div class="migration h-full justify-center items-center flex">
+    <div class="file w-90 h-90 flex justify-center items-center flex-col text-center gr-12">
       <icon-drive-file size="48" />
       <div>
         <a-button type="primary" @click="upload"> {{ t["上传文件"] }} <IconUpload /> </a-button>
       </div>
       <div>
         <a-link @click="download">
-          <span class="text-12 text-blue">{{ t["下载excel"] }}</span>
+          <span class="text-[12px] text-blue">{{ t["下载excel"] }}</span>
         </a-link>
       </div>
     </div>

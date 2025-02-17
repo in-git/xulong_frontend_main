@@ -2,7 +2,7 @@
   <div class="x-collapse mb-16">
     <div class="flex justify-between header mb-8 align-center" @click="show = !show">
       <span>
-        <span :class="[{ active: show }, 'text-12']">{{ title }}</span>
+        <span :class="[{ active: show }, 'text-[12px]']">{{ title }}</span>
       </span>
       <icon-plus v-if="!show"></icon-plus>
       <icon-minus v-else></icon-minus>

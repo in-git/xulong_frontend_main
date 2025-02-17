@@ -1,10 +1,10 @@
 <template>
   <a-card class="mt-4" :title="t['翻转']" :body-style="{ padding: '12px' }">
-    <div class="flex gc-4 justify-between">
+    <div class="flex gap-2 justify-between">
       <div
         v-for="(item, key) in data"
         :key="key"
-        class="square flex flex-s"
+        class="square flex justify-center items-center"
         :class="{ active: key === active }"
         :style="{ transform: `rotate(${item.rotate}deg)` }"
         @click="setActive(item, key)"

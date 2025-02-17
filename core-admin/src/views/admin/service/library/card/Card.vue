@@ -1,5 +1,5 @@
 <template>
-  <div class="card mt-2 flex gc-4" :bordered="false" :loading="libraryTable.loading">
+  <div class="card mt-2 flex gap-2" :bordered="false" :loading="libraryTable.loading">
     <Category />
     <div v-if="libraryTable.data.length > 0" class="grid grid-cols-5 w-full gap-2">
       <div v-for="(item, key) in libraryTable.data" :key="key">
@@ -37,7 +37,9 @@
           <!--  -->
           <div class="p-4">
             <a-badge :color="reviewStatusList[item.status].color" :count="1" dot :offset="[6, -2]">
-              <span class="text-999 text-12">{{ t[reviewStatusList[item.status].title] }}</span>
+              <span class="text-gray-500 text-[12px]">{{
+                t[reviewStatusList[item.status].title]
+              }}</span>
             </a-badge>
             <a-tooltip :content="item.name">
               <div class="text-nowrap material-title">

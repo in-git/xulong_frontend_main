@@ -2,7 +2,7 @@
   <div class="table-container">
     <div class="flex justify-between">
       <div></div>
-      <div class="flex gc-4">
+      <div class="flex gap-2">
         <a-input-search
           v-model="query.keyword"
           search-button
@@ -15,7 +15,7 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div class="flex align-center gc-4">
+      <div class="flex align-center gap-2">
         <a-popover trigger="click">
           <a-button>{{ tc["列配置"] }}</a-button>
           <template #content>

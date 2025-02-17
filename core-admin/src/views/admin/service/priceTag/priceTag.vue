@@ -2,7 +2,7 @@
   <div class="table-container">
     <a-card :bordered="false">
       <div class="flex justify-between">
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-button v-auth type="primary" @click="openModal">
             {{ t["新增"] }}
           </a-button>
@@ -48,7 +48,7 @@
           </div>
         </div>
 
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <div v-auth>
             <BatchUpgrade v-bind="createConfig" />
           </div>
@@ -63,7 +63,7 @@
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </a-form-item>
     </div>
-    <div class="flex flex-s my-24">
+    <div class="flex justify-center items-center my-24">
       <div class="relative">
         <GlobalSearch
           v-model:keyword="query.keyword"
@@ -148,7 +148,7 @@
           <span>{{ rowIndex + 1 }}</span>
         </template>
         <template #imgSrc="{ record }">
-          <div style="height: 60px" class="flex flex-s">
+          <div style="height: 60px" class="flex justify-center items-center">
             <img
               v-if="record.imgSrc"
               :src="record.imgSrc"
@@ -177,7 +177,7 @@
           <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
         </template>
         <template #goodsName="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <template v-for="(item, key) in getTags(record.goodsName)" :key="key">
               <a-tooltip :content="item">
                 <a-tag>
@@ -188,7 +188,7 @@
           </div>
         </template>
         <template #barcode="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <template v-for="(item, key) in getTags(record.barcode)" :key="key">
               <a-tooltip :content="item">
                 <a-tag>
@@ -205,7 +205,7 @@
           </a-tag>
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="send(record)">
               {{ t["下发"] }}
             </a-link>

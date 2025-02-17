@@ -5,6 +5,7 @@ import { listResolution } from "@/api/service/priceTag/priceTag";
 import { IResolution } from "@/api/service/resolution/types";
 import { getFonts } from "@/api/service/home";
 import { Font } from "@/api/service/font/types";
+import { queryModel, ResolutionModal } from "@/api/service/model/model";
 
 const loadFontFromFile = (font: Font) => {
   const head = document.querySelector("head") as HTMLHeadElement;
@@ -19,7 +20,7 @@ const loadFontFromFile = (font: Font) => {
   head.append(style);
   document.head.appendChild(style);
 };
-export const resolutionList = ref<Array<IResolution>>([]);
+export const resolutionList = ref<Array<ResolutionModal>>([]);
 
 export const fontFamilyList = ref<Font[]>([]);
 /**
@@ -29,14 +30,11 @@ export const fontFamilyList = ref<Font[]>([]);
 export const loadResolution = async () => {
   const token = getToken();
   if (!token) return;
-  const list = await listResolution({
-    pageSize: 100,
-    pageNum: 1
-  });
+  const list = await queryModel();
 
   if (list.code === 200) {
     resolutionList.value = [];
-    list.rows.forEach((item: any) => {
+    list.data.forEach((item: any) => {
       resolutionList.value.push({
         title: item.description,
         ...item,

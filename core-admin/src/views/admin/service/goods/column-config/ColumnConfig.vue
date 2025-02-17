@@ -1,5 +1,5 @@
 <template>
-  <div v-if="show" class="column-config flex flex-s">
+  <div v-if="show" class="column-config flex justify-center items-center">
     <div class="flex flex-col w-60 h-70 gr-4 inner">
       <div class="head flex justify-between">
         <div>{{ t["列配置"] }}</div>
@@ -18,7 +18,7 @@
         </ul>
       </div>
 
-      <div class="be-configured flex-1 flex gc-4">
+      <div class="be-configured flex-1 flex gap-2">
         <div class="static-list">
           <div class="title">{{ t["固定字段"] }}</div>
           <ul class="list flex flex-col">

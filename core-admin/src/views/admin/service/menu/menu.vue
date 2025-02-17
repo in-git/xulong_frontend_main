@@ -34,7 +34,7 @@
           {{ record.menuName }}
         </template>
         <template #actions="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-button class="p-8" type="text" @click="createNewMenu(record)">
               <IconPlus></IconPlus>
             </a-button>
@@ -93,7 +93,7 @@
                     :key="key"
                     @click="selectIcon(item)"
                   >
-                    <div class="icon-item flex flex-s">
+                    <div class="icon-item flex justify-center items-center">
                       <component :is="item"></component>
                     </div>
                   </a-grid-item>

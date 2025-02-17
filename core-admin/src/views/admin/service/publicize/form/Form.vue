@@ -79,7 +79,7 @@
                 <Group />
               </template>
               <template v-else>
-                <div class="text-center pt-32 text-999">{{ tc["已选择全部设备"] }}</div>
+                <div class="text-center pt-32 text-gray-500">{{ tc["已选择全部设备"] }}</div>
               </template>
             </a-card>
           </div>

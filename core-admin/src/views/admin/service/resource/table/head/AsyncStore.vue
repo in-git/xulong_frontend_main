@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex w-full align-center gc-4">
+    <div class="flex w-full align-center gap-2">
       <a-form :model="{}">
         <a-form-item :label="t['源门店']">
           <a-select v-model="from" :options="storeList"> </a-select>
@@ -10,7 +10,7 @@
         </a-form-item>
       </a-form>
     </div>
-    <div class="flex justify-center gc-4 mt-32">
+    <div class="flex justify-center gap-2 mt-32">
       <a-button type="primary" :disabled="!from || !to" @click="asyncStore">
         {{ tc["确定"] }}
       </a-button>
