@@ -2,14 +2,14 @@
   <div>
     <a-layout class="h-screen">
       <Header></Header>
-      <a-layout-content class="p-8 h-full">
+      <a-layout-content class="p-4 h-full">
         <a-row :gutter="12" class="h-full">
           <a-col :span="8" class="h-full">
             <History ref="historyRef" />
           </a-col>
           <a-col :span="16">
-            <a-form :model="mainForm" @finish="submit" :disabled="loading">
-              <a-card :title="t('Form')">
+            <a-form :model="mainForm" @finish="submit" :disabled="loading" class="h-full">
+              <a-card :title="t('Form')" class="h-full">
                 <template #extra>
                   <a-button type="primary" htmlType="submit">{{ t('Submit') }}</a-button>
                 </template>

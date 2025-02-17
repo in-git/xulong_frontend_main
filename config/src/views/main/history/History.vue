@@ -3,7 +3,9 @@
     <div class="flex justify-between py-2 px-4 items-center border-b border-gray-100">
       <div>{{ t('Mission list') }}</div>
       <div>
-        <a-button @click="getList" :loading="loading">{{ t('Refresh') }}</a-button>
+        <a-button @click="getList" :loading="loading" :disabled="loading">
+          {{ t('Refresh') }}
+        </a-button>
       </div>
     </div>
     <a-spin v-if="historyList.length > 0" :spinning="loading">
@@ -37,10 +39,14 @@ import { historyList } from '..';
 const loading = ref();
 const { t } = useI18n();
 const getData = async () => {
-  loading.value = false;
-  const { data } = await getList();
-  historyList.value = data.data;
-  loading.value = false;
+  try {
+    loading.value = true;
+    const { data } = await getList();
+    historyList.value = data.data;
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+  }
 };
 onMounted(async () => {
   getData();
