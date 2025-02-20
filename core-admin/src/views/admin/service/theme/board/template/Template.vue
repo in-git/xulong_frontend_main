@@ -2,7 +2,12 @@
   <div class="template">
     <a-card class="container" :title="t['选择模板']">
       <template #extra>
-        <a-button size="mini" @click="getTemplateList"> <icon-refresh /></a-button>
+        <div class="flex gap-2">
+          <a-button size="mini" @click="swapSort">
+            <icon-swap />
+          </a-button>
+          <a-button size="mini" @click="list"> <icon-refresh /></a-button>
+        </div>
       </template>
       <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
@@ -60,9 +65,15 @@ const templateQuery = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  major: ENUM_MAJOR.MAIN
+  major: ENUM_MAJOR.MAIN,
+  isAsc: "asc",
+  orderByColumn: "create_time"
 });
-const getTemplateList = async () => {
+const swapSort = () => {
+  templateQuery.value.isAsc = templateQuery.value.isAsc === "asc" ? "desc" : "asc";
+  list();
+};
+const list = async () => {
   loading.value = true;
   const data = await listThemeComponents(templateQuery.value);
   templateList.value = data.rows;
@@ -116,15 +127,15 @@ const selectItem = (item: ThemeComponents) => {
 
 const pageChange = (num: number) => {
   templateQuery.value.pageNum = num;
-  getTemplateList();
+  list();
 };
 const pageSizeChange = (size: number) => {
   templateQuery.value.pageSize = size;
-  getTemplateList();
+  list();
 };
 
 onMounted(() => {
-  getTemplateList();
+  list();
 });
 </script>
 

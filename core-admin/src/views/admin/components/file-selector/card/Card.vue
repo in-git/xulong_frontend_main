@@ -12,7 +12,7 @@
           :body-style="{ padding: '8px', height: 'fit-content' }"
         >
           <template #cover>
-            <div class="text-center p-8 media">
+            <div class="text-center p-2 media">
               <a-image
                 v-if="item.type.includes('0')"
                 height="80"

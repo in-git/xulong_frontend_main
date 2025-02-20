@@ -29,13 +29,19 @@
           </div>
 
           <a-form-item :label="tc['数据范围']">
-            <Scope v-model="query.scope" class="w-[180px]" />
+            <a-radio-group
+              :options="options"
+              @change="search"
+              v-model="query.scope"
+              class="w-[180px]"
+            >
+            </a-radio-group>
           </a-form-item>
         </div>
         <div class="flex justify-between w-full">
           <div>
             <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
-            <a-button @click="search"> {{ tc["刷新"] }}</a-button>
+            <a-button @click="list"> {{ tc["刷新"] }}</a-button>
           </div>
 
           <a-pagination

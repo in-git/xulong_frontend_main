@@ -1,5 +1,5 @@
 <template>
-  <div class="px-12">
+  <div class="px-4">
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
       <a-row :gutter="12" class="py-4">
         <a-col :span="4">

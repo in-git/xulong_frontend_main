@@ -7,7 +7,7 @@
       <template #extra>
         <a-button @click="visible = false"> <IconClose /> </a-button>
       </template>
-      <div class="flex list g-8 h-full">
+      <div class="flex list gap-2 h-full">
         <div>
           <ul class="flex gap-4 flex-col overflow-auto h-full">
             <li
@@ -28,11 +28,12 @@
             </li>
           </ul>
         </div>
-        <div class="flex-1 flex justify-center items-center bg-gray-50 p-12 relative">
+        <div class="flex-1 flex justify-center items-center bg-gray-50 p-3 relative">
           <a-button-group
             v-if="query.scope === ENUM_DATA_SCOPE.SELF"
             class="absolute bottom-4 right-4 flex gap-8"
           >
+            <a-button @click="changeSkin"> 换肤 </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
@@ -55,7 +56,7 @@
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { deleteTheme } from "@/api/service/theme/theme";
+import { deleteTheme, selectSkin } from "@/api/service/theme/theme";
 import { resp } from "@/utils/form";
 import { Modal } from "@arco-design/web-vue";
 import { themForm, showForm, showBoard } from "../data/form";
@@ -78,6 +79,10 @@ const drawItem = () => {
       componentList.value = current.value.image;
     }
   }
+};
+
+const changeSkin = () => {
+  if (current.value) resp(selectSkin, current.value.themeId, current.value.background);
 };
 const editItem = () => {
   if (current.value) {

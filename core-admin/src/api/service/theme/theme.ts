@@ -52,6 +52,16 @@ export const deleteTheme = (ids: string[]) => {
     method: "delete"
   });
 };
+export const selectSkin = (themeId: string, background: string) => {
+  return http.request({
+    url: `/theme/template/skin`,
+    method: "post",
+    data: {
+      themeId,
+      background
+    }
+  });
+};
 export const previewTheme = (goodsId: string, componentId: string): Promise<IResponse<string>> => {
   return http.request({
     url: `/theme/component/preview`,

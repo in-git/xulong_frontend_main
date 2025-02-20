@@ -37,7 +37,7 @@
           <Flip @change="onChange"></Flip>
 
           <a-card :bordered="false" :title="t['分屏']">
-            <div class="flex p-12 g-8">
+            <div class="flex p-3 gap-2">
               <a-card
                 v-for="item in directions"
                 :key="item.direction"

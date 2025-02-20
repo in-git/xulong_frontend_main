@@ -27,8 +27,15 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item :disabled="!!themForm.groupsId" :label="t['分类']" field="category">
+        <a-form-item
+          v-if="typeof themForm.category === 'object'"
+          :disabled="!!themForm.groupsId"
+          :label="t['分类']"
+          field="category"
+        >
           <lcd-theme-selector
+            class="w-full"
+            multiple
             :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
             v-model="themForm.category"
           ></lcd-theme-selector>
@@ -66,12 +73,14 @@ import { resp } from "@/utils/form";
 import { showBoard, showForm, themForm } from "../data/form";
 import { componentList } from "../board/data/data";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import ModelOptions from "@/components/selector/ModelOptions.vue";
+import { queryModel, ResolutionModal } from "@/api/service/model/model";
 
 const t = translate("公共模块");
 const themeCategoryList = ref<any[]>([]);
 const loading = ref(false);
 const resolutionId = ref();
-const resolutionList = ref<IResolution[]>([]);
+const resolutionList = ref<ResolutionModal[]>([]);
 
 const submit = async () => {
   if (!themForm.value.themeId) {
@@ -82,7 +91,7 @@ const submit = async () => {
   componentList.value = [];
   showForm.value = false;
 };
-const selectResolution = (item: IResolution) => {
+const selectResolution = (item: ResolutionModal) => {
   themForm.value.width = item.width;
   themForm.value.height = item.height;
   themForm.value.scale = item.scale;
@@ -90,12 +99,10 @@ const selectResolution = (item: IResolution) => {
 
 onMounted(async () => {
   if (!themForm.value.groupsId) {
-    const data = await listResolution({
-      pageNum: 1,
-      pageSize: 30,
-      mode: 1
+    const data = await queryModel();
+    resolutionList.value = data.data.filter((v) => {
+      if (v.id! > 100) return v;
     });
-    resolutionList.value = data.rows;
   }
 });
 </script>

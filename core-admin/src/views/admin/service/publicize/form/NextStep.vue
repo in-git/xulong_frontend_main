@@ -1,5 +1,5 @@
 <template>
-  <div class="flex justify-end g-12">
+  <div class="flex justify-end gap-3">
     <div class="text-right mt-3">
       <a-button :disabled="index === 1" @click="preStep"> {{ tc["上一步"] }} </a-button>
     </div>

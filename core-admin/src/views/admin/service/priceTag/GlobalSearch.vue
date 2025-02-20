@@ -12,10 +12,10 @@
           {{ tc["重置"] }}
         </a-button> -->
       <div class="search-button text-white flex justify-center items-center">
-        <div class="px-12" @click="search">
+        <div class="px-4" @click="search">
           <IconSearch :size="16" />
         </div>
-        <div class="px-12" @click="reset">
+        <div class="px-4" @click="reset">
           <IconDelete :size="16" />
         </div>
       </div>
@@ -32,8 +32,8 @@ const props = defineProps<{
   placeholder?: string;
 }>();
 const reset = () => {
-  emit("reset");
   kw.value = "";
+  emit("reset");
 };
 const search = () => {
   emit("update:keyword", kw.value);

@@ -1,9 +1,10 @@
 <template>
   <div class="inline-flex">
     <a-tree-select
+      :multiple="multiple"
       class="w-[200px]"
       v-model="selectedKeys"
-      :data="themeCategoryList"
+      :data="[...(themeCategoryList as any)]"
       :field-names="{
         key: 'id',
         title: 'label'
@@ -23,9 +24,10 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Message } from "@arco-design/web-vue";
 const props = defineProps<{
   scoped: ENUM_DATA_SCOPE;
+  multiple?: boolean;
 }>();
 const emit = defineEmits(["change"]);
-const selectedKeys = defineModel<string>();
+const selectedKeys = defineModel<string[]>();
 const onChange = () => {
   emit("change", selectedKeys.value);
 };

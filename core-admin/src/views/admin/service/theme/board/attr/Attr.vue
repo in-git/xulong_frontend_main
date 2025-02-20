@@ -22,7 +22,7 @@
         </div>
       </a-card>
       <a-card :title="t['基本操作']" class="mt-3">
-        <div class="flex g-8 flex-wrap items-center">
+        <div class="flex gap-2 flex-wrap items-center">
           <a-button status="danger" @click="deleteComponent"> {{ t["删除"] }}</a-button>
           <a-button @click="edit"> {{ t["编辑"] }} </a-button>
           <a-button @click="moveUp"> {{ t["上移一层"] }} </a-button>

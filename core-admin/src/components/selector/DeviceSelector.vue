@@ -1,5 +1,9 @@
 <template>
   <div>
+    <div class="flex gap-4 mb-4">
+      <a-input @press-enter="search" v-model="query.keyword"></a-input>
+      <a-button @click="search" type="primary">搜索</a-button>
+    </div>
     <a-table
       v-model:selected-keys="modelValue"
       :data="table.data"
@@ -57,7 +61,10 @@ const list = async () => {
   query.value.total = data.total;
   table.value.loading = false;
 };
-
+const search = () => {
+  query.value.pageNum = 1;
+  list();
+};
 onMounted(() => {
   list();
 });

@@ -35,10 +35,10 @@
         </template>
         <template #actions="{ record }">
           <div class="flex gap-2 justify-center">
-            <a-button class="p-8" type="text" @click="createNewMenu(record)">
+            <a-button class="p-2" type="text" @click="createNewMenu(record)">
               <IconPlus></IconPlus>
             </a-button>
-            <a-button class="p-8" type="text" @click="editMenu(record)">
+            <a-button class="p-2" type="text" @click="editMenu(record)">
               <IconEdit />
             </a-button>
             <InDelete @ok="deleteById(record.menuId)">

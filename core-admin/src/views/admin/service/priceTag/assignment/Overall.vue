@@ -24,7 +24,7 @@
           </ul>
         </a-card>
       </div>
-      <div class="px-14 flex items-center">
+      <div class="px-3 flex items-center">
         <icon-double-right />
       </div>
       <div class="flex-1 target">

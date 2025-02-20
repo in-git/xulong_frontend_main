@@ -316,7 +316,7 @@
   <a-modal
     v-model:visible="historyModal.show"
     fullscreen
-    body-class="p-16 modal-class"
+    body-class="p-4 modal-class"
     :style="{
       width: '94%',
       height: '94%',
@@ -356,7 +356,7 @@ import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { queryModel } from "@/api/service/model/model";
 import { useQuery } from "@/hook/useTableConfig";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import GlobalSearch from "../../components/GlobalSearch.vue";
+import GlobalSearch from "./GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
 import { selectedGoods, showDispatch } from "../device/form";
@@ -629,7 +629,7 @@ const updateTag = async () => {
  * */
 const resetQuery = () => {
   selectedKeys.value = [];
-  keyword.value = "";
+  query.value.keyword = "";
   getList();
 };
 const sorterChange = (columnName: string, asc: string) => {

@@ -5,7 +5,7 @@ export interface LcdTheme {
   themeName: string;
   groupsId: string;
   groupsIndex: number;
-  category: string;
+  category: string | string[];
   scale: number;
   width: number;
   height: number;

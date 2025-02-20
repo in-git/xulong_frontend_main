@@ -1,5 +1,5 @@
 <template>
-  <div class="board-head px-12">
+  <div class="board-head px-4">
     <div class="flex justify-between items-center h-full" style="height: 42px">
       <div class="flex">
         <div class="flex">
@@ -42,6 +42,10 @@ const close = async () => {
   showBoard.value = false;
 };
 const save = async () => {
+  if (themForm.value.category instanceof Array) {
+    themForm.value.category = themForm.value.category.join(",");
+  }
+
   const data = {
     ...themForm.value,
     image: componentList.value
