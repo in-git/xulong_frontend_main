@@ -15,8 +15,11 @@
     <a-table
       :pagination="{
         pageSize: query.pageSize,
-        current: query.pageNum
+        current: query.pageNum,
+        total: query.total
       }"
+      @page-change="pageChange"
+      @page-size-change="pageSizeChange"
       :loading="tableData.loading"
       :columns="watchColumn"
       :data="tableData.data"
@@ -46,6 +49,14 @@ const query = useQuery();
 const t = translate("字体");
 const tc = translate("公共模块");
 
+function pageChange(index: number) {
+  query.value.pageNum = index;
+  getList();
+}
+
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
+};
 const getList = async () => {
   tableData.value.loading = true;
   const res = await queryFont(query.value);
