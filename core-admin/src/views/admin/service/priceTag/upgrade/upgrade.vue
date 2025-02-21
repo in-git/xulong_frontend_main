@@ -111,7 +111,11 @@ onMounted(() => {
  *
  * */
 const upgradeHardware = async () => {
+  console.log("run");
+
   const file = await useUploadFile("*");
+  console.log(file);
+
   const res = await updateFile(file, "/firmware/firmware/upload");
   getResult(res.data, null, null);
 };
