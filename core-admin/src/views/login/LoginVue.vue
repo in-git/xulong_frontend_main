@@ -3,39 +3,22 @@
     <div class="background"></div>
     <div class="login-form">
       <div class="form h-full">
-        <div class="text-[24px] mb-6" style="color: #030303">
+        <div class="text-[24px] mb-2" style="color: #030303">
           {{ lang.logo }}
         </div>
 
-        <a-form
-          :model="formState"
-          autocomplete="off"
-          layout="vertical"
-          size="large"
-          @submit-success="onFinish"
-        >
+        <a-form :model="formState" autocomplete="off" layout="vertical" size="large" @submit-success="onFinish">
           <a-space direction="vertical" fill :size="16">
             <a-form-item field="username" :label="lang.username" :rules="[{ required: true }]">
               <a-input v-model="formState.username" />
             </a-form-item>
 
-            <a-form-item
-              field="password"
-              :label="lang.password"
-              required
-              :rules="[{ required: true, message: 'required' }]"
-            >
+            <a-form-item field="password" :label="lang.password" required
+              :rules="[{ required: true, message: 'required' }]">
               <a-input-password v-model="formState.password" />
             </a-form-item>
-            <a-button
-              long
-              html-type="submit"
-              :loading="loading"
-              size="large"
-              type="primary"
-              class="mt-24"
-              :disabled="!formState.username || !formState.password"
-            >
+            <a-button long html-type="submit" :loading="loading" size="large" type="primary" class="mt-4"
+              :disabled="!formState.username || !formState.password">
               {{ lang.login }}
             </a-button>
           </a-space>
@@ -149,6 +132,7 @@ const onFinish = async () => {
   filter: brightness(90%);
   z-index: -1;
 }
+
 .login-container {
   width: 100vw;
   height: 100vh;
@@ -157,6 +141,7 @@ const onFinish = async () => {
   top: 0;
   left: 0;
   z-index: 10000;
+
   .login-form {
     background-color: white;
     backdrop-filter: blur(2px);
@@ -166,9 +151,11 @@ const onFinish = async () => {
     height: 500px;
     box-shadow: 0 4px 20px #00368014;
   }
+
   .form {
     width: 400px;
   }
+
   .beian {
     position: fixed;
     bottom: 0;
@@ -177,6 +164,7 @@ const onFinish = async () => {
 
     text-align: center;
     width: 100%;
+
     a {
       color: white;
     }
