@@ -26,7 +26,7 @@
           </ul>
         </div>
         <div class="flex-1 flex justify-center items-center bg-gray-50 p-3 relative">
-          <a-button-group v-if="query.scope === ENUM_DATA_SCOPE.SELF" class="absolute bottom-4 right-4 flex gap-8">
+          <a-button-group v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP" class="absolute bottom-4 right-4 flex gap-8">
             <a-button @click="changeSkin"> 换肤 </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}

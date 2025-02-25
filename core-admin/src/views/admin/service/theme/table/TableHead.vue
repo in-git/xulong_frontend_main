@@ -8,12 +8,7 @@
           <a-col :span="16">
             <a-form-item :label="tc['名称']">
               <div class="w-[180px]">
-                <a-input
-                  v-model="query.themeName"
-                  allow-clear
-                  @clear="search"
-                  @keydown.enter="search"
-                />
+                <a-input v-model="query.themeName" allow-clear @clear="search" @keydown.enter="search" />
               </div>
             </a-form-item>
           </a-col>
@@ -29,12 +24,7 @@
           </div>
 
           <a-form-item :label="tc['数据范围']">
-            <a-radio-group
-              :options="options"
-              @change="search"
-              v-model="query.scope"
-              class="w-[180px]"
-            >
+            <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
             </a-radio-group>
           </a-form-item>
         </div>
@@ -44,16 +34,8 @@
             <a-button @click="list"> {{ tc["刷新"] }}</a-button>
           </div>
 
-          <a-pagination
-            v-model="query.pageNum"
-            :page-size="query.pageSize"
-            :total="query.total!"
-            show-total
-            show-page-size
-            @page-size-change="pageSizeChange"
-            @change="onChange"
-            class="mb-4"
-          ></a-pagination>
+          <a-pagination v-model="query.pageNum" :page-size="query.pageSize" :total="query.total!" show-total
+            show-page-size @page-size-change="pageSizeChange" @change="onChange" class="mb-4"></a-pagination>
         </div>
       </a-form>
     </a-card>
@@ -71,17 +53,14 @@ const tc = translate("公共模块");
 const options = [
   {
     label: tc.value["公共"],
-    value: ENUM_DATA_SCOPE.ALL
+    value: "4"
   },
   {
     label: tc.value["本门店"],
-    value: ENUM_DATA_SCOPE.SELF
+    value: "0"
   }
 ];
-const getAll = () => {
-  query.value.category = "";
-  search();
-};
+
 const onChange = (page: number) => {
   query.value.pageNum = page;
   list();

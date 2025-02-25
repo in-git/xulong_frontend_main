@@ -8,12 +8,8 @@
 
         <a-form-item v-if="!themForm.groupsId" :label="t['尺寸']">
           <a-select :key="themForm.themeId" v-model="resolutionId">
-            <a-option
-              v-for="(item, key) in resolutionList"
-              :key="key"
-              :value="item.resolutionId"
-              @click="selectResolution(item)"
-            >
+            <a-option v-for="(item, key) in resolutionList" :key="key" :value="item.resolutionId"
+              @click="selectResolution(item)">
               {{ item.description }}
             </a-option>
           </a-select>
@@ -27,18 +23,10 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item
-          v-if="typeof themForm.category === 'object'"
-          :disabled="!!themForm.groupsId"
-          :label="t['分类']"
-          field="category"
-        >
-          <lcd-theme-selector
-            class="w-full"
-            multiple
-            :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
-            v-model="themForm.category"
-          ></lcd-theme-selector>
+        <a-form-item v-if="typeof themForm.category === 'object'" :disabled="!!themForm.groupsId" :label="t['分类']"
+          field="category">
+          <lcd-theme-selector class="w-full" multiple :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
+            v-model="themForm.category"></lcd-theme-selector>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>
@@ -63,8 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { listResolution } from "@/api/service/resolution/resolution";
-import { IResolution } from "@/api/service/resolution/types";
+
 
 import { isList } from "@/data/system/selection";
 
@@ -77,7 +64,6 @@ import ModelOptions from "@/components/selector/ModelOptions.vue";
 import { queryModel, ResolutionModal } from "@/api/service/model/model";
 
 const t = translate("公共模块");
-const themeCategoryList = ref<any[]>([]);
 const loading = ref(false);
 const resolutionId = ref();
 const resolutionList = ref<ResolutionModal[]>([]);
@@ -88,6 +74,7 @@ const submit = async () => {
   } else {
     await resp(updateTheme, themForm.value);
   }
+  resolutionId.value = ""
   componentList.value = [];
   showForm.value = false;
 };

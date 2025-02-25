@@ -11,11 +11,7 @@
       </template>
       <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
-          <a-grid-item
-            v-for="item in templateList"
-            :key="item.templateId"
-            @click="selectItem(item)"
-          >
+          <a-grid-item v-for="item in templateList" :key="item.templateId" @click="selectItem(item)">
             <a-card :class="{ active: item.templateId === currentComponent?.id }">
               <template #cover>
                 <x-image height="80" :src="item.imgSrc" style="object-fit: contain"></x-image>
@@ -31,14 +27,9 @@
           </a-grid-item>
         </a-grid>
       </a-spin>
-      <a-pagination
-        class="mt-2"
-        :page-size="templateQuery.pageSize"
-        :current="templateQuery.pageNum"
-        :total="templateQuery.total!"
-        @change="pageChange"
-        @page-size-change="pageSizeChange"
-      ></a-pagination>
+      <a-pagination class="mt-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
+        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
+      </a-pagination>
     </a-card>
   </div>
 </template>
@@ -143,11 +134,13 @@ onMounted(() => {
 .template {
   width: 400px;
 }
+
 :deep(.arco-card) {
   height: 100%;
 }
+
 .container {
-  & > :deep(.arco-card-body) {
+  &> :deep(.arco-card-body) {
     padding: 4px;
   }
 }

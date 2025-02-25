@@ -1,18 +1,25 @@
 import { LcdGroup } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
+import { IQuery } from "@/interface/http/IAxios";
 
 export const table = useTable<LcdGroup>();
-
-let queryObj = {
+interface QueryObj {
+  themeName: string;
+  orderByColumn: string;
+  queryType: string;
+  scope: any;
+  category: string;
+}
+let queryObj: QueryObj = {
   themeName: "",
   orderByColumn: "create_time",
   queryType: "0",
-  scope: ENUM_DATA_SCOPE.ALL,
+  scope: "4",
   category: ""
 };
 // 查询参数
-export const query = useQuery({
+export const query = useQuery<IQuery<QueryObj>>({
   ...queryObj
 });
 // 已选中的元素数组
