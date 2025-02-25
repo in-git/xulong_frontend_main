@@ -3,13 +3,8 @@
     <div class="flex-1 card-head">
       <a-card :bordered="false" :body-style="{ paddingTop: '0' }">
         <template #title> {{ t["素材库"] }} </template>
-        <a-form
-          :model="libraryQuery"
-          :wrapper-col-props="{ span: 4 }"
-          :label-col-props="{ span: 2 }"
-          label-align="left"
-          auto-label-width
-        >
+        <a-form :model="libraryQuery" :wrapper-col-props="{ span: 4 }" :label-col-props="{ span: 2 }" label-align="left"
+          auto-label-width>
           <div class="flex flex-col">
             <div class="w-[300px]">
               <a-form-item :label="t['素材名称']">
@@ -19,48 +14,27 @@
             <div class="flex gap-12">
               <div>
                 <a-form-item label="t['模式']">
-                  <a-radio-group
-                    type="button"
-                    v-model="libraryQuery.mode"
-                    allow-clear
-                    class="w-[120px]"
-                    :options="modeOption"
-                    @change="listLibrary"
-                  />
+                  <a-radio-group type="button" v-model="libraryQuery.mode" allow-clear class="w-[120px]"
+                    :options="modeOption" @change="listLibrary" />
                 </a-form-item>
               </div>
               <div class="w-[300px]">
                 <a-form-item :label="t['素材类型']">
-                  <a-select
-                    v-model="libraryQuery.type"
-                    allow-clear
-                    class="w-[120px]"
-                    :options="typeOptions"
-                    @change="listLibrary"
-                  />
+                  <a-select v-model="libraryQuery.type" allow-clear class="w-[120px]" :options="typeOptions"
+                    @change="listLibrary" />
                 </a-form-item>
               </div>
               <div class="w-[300px]">
                 <a-form-item :label="t['素材尺寸']">
-                  <a-select
-                    v-model="libraryQuery.sizeId"
-                    allow-clear
-                    class="w-[120px]"
-                    :options="sizeOptions"
-                    @change="listLibrary"
-                  >
+                  <a-select v-model="libraryQuery.sizeId" allow-clear class="w-[120px]" :options="sizeOptions"
+                    @change="listLibrary">
                   </a-select>
                 </a-form-item>
               </div>
               <div class="w-[300px]">
                 <a-form-item label="t['数据范围']">
-                  <a-select
-                    allowClear
-                    v-model="libraryQuery.scope"
-                    :type="'button'"
-                    :options="translateOptions(shareOptions, '素材库')"
-                    @change="listLibrary"
-                  ></a-select>
+                  <a-select allowClear v-model="libraryQuery.scope" :options="translateOptions(shareOptions, '素材库')"
+                    @change="listLibrary"></a-select>
                 </a-form-item>
               </div>
             </div>
@@ -81,13 +55,8 @@
           </div>
           <div>
             <div class="flex justify-end">
-              <a-pagination
-                show-total
-                :total="libraryQuery.total!"
-                :page-size="libraryQuery.pageSize"
-                :current="libraryQuery.pageNum"
-                @change="onChange"
-              ></a-pagination>
+              <a-pagination show-total :total="libraryQuery.total!" :page-size="libraryQuery.pageSize"
+                :current="libraryQuery.pageNum" @change="onChange"></a-pagination>
             </div>
           </div>
         </a-form>

@@ -1,10 +1,6 @@
 <template>
   <div v-show="visible" v-if="visible" class="file-selector flex flex-col">
-    <HeadVue
-      :disable-selected="!!type"
-      @change="onChange"
-      @update:visible="emit('update:visible', false)"
-    ></HeadVue>
+    <HeadVue :disable-selected="!!type" @change="onChange" @update:visible="emit('update:visible', false)"></HeadVue>
     <CardVue :limit="limit" :type="type"></CardVue>
   </div>
 </template>
@@ -21,8 +17,9 @@ withDefaults(
   defineProps<{
     visible: boolean | undefined;
     limit?: number;
-    // "0" | "1"
-    type?: any;
+    // "0" | "1"，图片或视频
+    type?: string;
+    sizeId?: string
   }>(),
   {
     limit: 1

@@ -5,22 +5,14 @@
         <div class="flex gap-12">
           <div>
             <a-form-item :label="t['基站名称']">
-              <a-input
-                v-model="stationQuery.stationName"
-                style="width: fit-content"
-                @keydown.enter="getStationList"
-                allow-clear
-              ></a-input>
+              <a-input v-model="stationQuery.stationName" style="width: fit-content" @keydown.enter="getStationList"
+                allow-clear></a-input>
             </a-form-item>
           </div>
           <div>
             <a-form-item :label="t['基站编码']">
-              <a-input
-                v-model="stationQuery.stationNum"
-                style="width: fit-content"
-                @keydown.enter="getStationList"
-                allow-clear
-              ></a-input>
+              <a-input v-model="stationQuery.stationNum" style="width: fit-content" @keydown.enter="getStationList"
+                allow-clear></a-input>
               <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
             </a-form-item>
           </div>
@@ -34,7 +26,7 @@
           </div>
           <a-form-item label="店名">
             <div class="w-[180px]">
-              <StoreSelector @change="emit('search')" v-model="stationQuery.storeName" />
+              <StoreSelector @change="emit('search')" v-model="stationQuery.filterId" />
             </div>
           </a-form-item>
         </div>
@@ -96,6 +88,5 @@ const openModal = () => {
 </script>
 
 <style lang="scss" scoped>
-.arco-form-item {
-}
+.arco-form-item {}
 </style>

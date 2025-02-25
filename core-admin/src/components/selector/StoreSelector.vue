@@ -1,13 +1,9 @@
 <template>
   <div>
-    <ul class="w-[300px] grid grid-cols-2 gap-2" v-if="mode === 'list'">
-      <li
-        v-for="item in storeList"
-        class="px-4 py-2 text-center cursor-pointer"
-        :class="{ active: selected === item.value }"
-        :key="item.value"
-        @click="onSelect(item.value)"
-      >
+
+    <ul class="w-[300px] h-[400px] overflow-auto grid grid-cols-2 gap-2" v-if="mode === 'list'">
+      <li v-for="item in storeList" class="px-4 py-2 text-center cursor-pointer"
+        :class="{ active: selected === item.value }" :key="item.value" @click="onSelect(item.value)">
         {{ item.label }}
       </li>
     </ul>

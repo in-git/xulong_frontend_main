@@ -43,7 +43,7 @@
         </div>
       </div>
     </a-card>
-    <FileSelector @change="save" v-model:visible="showFileSelector" />
+    <FileSelector type="0" @change="save" v-model:visible="showFileSelector" />
   </div>
 </template>
 
@@ -86,8 +86,6 @@ const changeSkin = () => {
 };
 
 const save = (item: Library[]) => {
-  console.log(item);
-
   if (current.value) resp(selectSkin, current.value.themeId, item[0].uri);
 }
 const editItem = () => {
@@ -110,6 +108,8 @@ const del = () => {
 };
 const selectItem = (item: LcdTheme) => {
   current.value = item;
+  console.log(item);
+
 };
 
 watch(

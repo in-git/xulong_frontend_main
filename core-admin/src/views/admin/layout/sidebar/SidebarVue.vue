@@ -1,29 +1,20 @@
 <template>
-  <div>
-    <a-menu
-      v-model:open-keys="expandKeys"
-      v-model:selected-keys="selectedMenus"
-      @menu-item-click="onClickMenuItem"
-    >
+  <div class="h-full">
+    <a-menu v-model:open-keys="expandKeys" v-model:selected-keys="selectedMenus" @menu-item-click="onClickMenuItem"
+      class="h-full">
       <template v-for="item in menuList">
         <template v-if="!item.meta">
           <div v-show="!item.hidden" :key="item.id">
             <a-menu-item :key="`${item.children[0].path}`">
               <template #icon>
-                <component
-                  :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"
-                ></component>
+                <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.children[0].meta.icon)]"></component>
               </template>
               {{ t[item.children[0].meta.title] || item.children[0].meta.title }}
             </a-menu-item>
           </div>
         </template>
 
-        <a-sub-menu
-          v-else-if="!item.hidden"
-          :key="item.id"
-          :title="t[item.meta?.title] || item.meta.title"
-        >
+        <a-sub-menu v-else-if="!item.hidden" :key="item.id" :title="t[item.meta?.title] || item.meta.title">
           <template #icon>
             <component :is="(ArcoVueIcon as any)[convertToCamelCase(item.meta.icon)]"></component>
           </template>

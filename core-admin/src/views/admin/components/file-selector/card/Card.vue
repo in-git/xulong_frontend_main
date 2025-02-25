@@ -1,6 +1,6 @@
 <template>
   <div class="h-full">
-    <ul class="grid">
+    <ul class="grid" v-if="libraryTable.data.length > 0">
       <li v-for="(item, key) in libraryTable.data" :key="key" class="card-item" @click="selectItem(item)">
         <a-card :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
           :body-style="{ padding: '8px', height: 'fit-content' }">
@@ -27,6 +27,7 @@
         </a-card>
       </li>
     </ul>
+    <a-empty v-else />
   </div>
 </template>
 
@@ -43,7 +44,9 @@ const t = translate("素材库");
 const tc = translate("公共模块");
 const props = defineProps<{
   limit?: number;
-  type?: "0" | "1";
+  /* 图片|视频 */
+  type?: "0" | "1" | string;
+  sizeId?: string
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {
@@ -58,6 +61,7 @@ const selectItem = (item: Library) => {
 
 onMounted(async () => {
   libraryQuery.value.type = props.type;
+  libraryQuery.value.sizeId = props.sizeId;
   await listLibrary();
   await listLibrarySize();
 });

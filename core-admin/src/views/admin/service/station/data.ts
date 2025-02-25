@@ -9,7 +9,8 @@ export const showStation = ref(false);
 export const stationQuery = useQuery({
   scope: ENUM_DATA_SCOPE.ALL,
   isAsc: "desc",
-  orderByColumn: "station_id"
+  orderByColumn: "station_id",
+  filterId: ""
 });
 
 export const stationData = ref<Station[]>([]);

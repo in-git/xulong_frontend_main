@@ -8,14 +8,16 @@
         </div>
       </a-layout-header>
 
-      <a-layout>
-        <a-layout-sider :width="240" :theme="pageForm.theme">
+      <a-layout class="h-full">
+        <a-layout-sider style="height: 100%;" :width="240" :theme="pageForm.theme">
           <SidebarVue />
         </a-layout-sider>
         <a-layout-content class="drawer relative">
           <div class="nav-top">
             <a-breadcrumb>
-              <a-breadcrumb-item> <IconHome /></a-breadcrumb-item>
+              <a-breadcrumb-item>
+                <IconHome />
+              </a-breadcrumb-item>
               <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
                 {{ tc[item.meta?.title] || item.meta?.title }}
               </a-breadcrumb-item>
@@ -61,7 +63,6 @@ onMounted(async () => {
 .main-layout {
   height: 100vh;
   overflow-y: hidden;
-  z-index: 100;
 
   .layout-header {
     position: sticky;
