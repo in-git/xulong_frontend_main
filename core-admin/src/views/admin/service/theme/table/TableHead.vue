@@ -22,10 +22,11 @@
               <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
           </div>
-
+          <!-- - ,4,5 -->
           <a-form-item :label="tc['数据范围']">
-            <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
-            </a-radio-group>
+            <Scope :exclude="['1', '0', '2', '3',]" type="radio" @change="search" v-model="query.scope"></Scope>
+            <!-- <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
+            </a-radio-group> -->
           </a-form-item>
         </div>
         <div class="flex justify-between w-full">
@@ -53,12 +54,13 @@ const tc = translate("公共模块");
 const options = [
   {
     label: tc.value["公共"],
-    value: "4"
+    value: "5"
   },
   {
-    label: tc.value["本门店"],
-    value: "0"
-  }
+    label: tc.value["公共"],
+    value: "4"
+  },
+
 ];
 
 const onChange = (page: number) => {
