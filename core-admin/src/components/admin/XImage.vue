@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const id = useId();
+const id = nanoid();
 defineProps<{
   src: string;
 }>();
