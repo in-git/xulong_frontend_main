@@ -1,12 +1,7 @@
 <template>
   <div class="template-container">
     <TableVue></TableVue>
-    <a-drawer
-      v-model:visible="sizeShowForm"
-      popup-container=".drawer"
-      width="400px"
-      :footer="false"
-    >
+    <a-drawer v-model:visible="sizeShowForm" width="400px" :footer="false">
       <FormVue></FormVue>
     </a-drawer>
   </div>

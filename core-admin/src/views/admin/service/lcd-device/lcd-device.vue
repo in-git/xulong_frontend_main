@@ -3,35 +3,17 @@
     <TableHead />
     <TableVue></TableVue>
     <!-- 新版 -->
-    <a-modal
-      v-model:visible="dispatchModal"
-      :body-style="{ height: '100%', padding: '0' }"
-      :title="t['操作']"
-      fullscreen
-      title-align="start"
-      :footer="false"
-    >
+    <a-modal v-model:visible="dispatchModal" :body-style="{ height: '100%', padding: '0' }" :title="t['操作']" fullscreen
+      title-align="start" :footer="false">
       <Dispatch></Dispatch>
     </a-modal>
     <!-- 旧版 -->
-    <a-modal
-      v-model:visible="showDispatch"
-      :body-style="{ height: '100%', padding: '0' }"
-      :title="t['操作']"
-      fullscreen
-      title-align="start"
-      :footer="false"
-    >
+    <a-modal v-model:visible="showDispatch" :body-style="{ height: '100%', padding: '0' }" :title="t['操作']" fullscreen
+      title-align="start" :footer="false">
       <OldVersionDisPatch />
     </a-modal>
 
-    <a-modal
-      v-model:visible="showForm"
-      popup-container=".drawer"
-      width="500px"
-      :footer="false"
-      :mask-closable="false"
-    >
+    <a-modal v-model:visible="showForm" width="500px" :footer="false" :mask-closable="false">
       <FormVue></FormVue>
     </a-modal>
     <Upgrade />

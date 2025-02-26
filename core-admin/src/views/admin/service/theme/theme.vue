@@ -1,13 +1,7 @@
 <template>
   <div class="template-container" style="z-index: 100">
     <TableVue></TableVue>
-    <a-modal
-      v-model:visible="showForm"
-      popup-container=".draw"
-      title-align="start"
-      :footer="false"
-      :mask-closable="false"
-    >
+    <a-modal v-model:visible="showForm" title-align="start" :footer="false" :mask-closable="false">
       <FormVue></FormVue>
     </a-modal>
     <Board />

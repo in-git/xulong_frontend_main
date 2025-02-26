@@ -2,13 +2,7 @@
   <div class="flex h-full gc-8 flex-col library relative">
     <CardHead></CardHead>
     <CardVue></CardVue>
-    <a-drawer
-      v-model:visible="showLibraryForm"
-      title="Create"
-      width="400px"
-      popup-container=".main-layout"
-      :footer="false"
-    >
+    <a-drawer v-model:visible="showLibraryForm" title="Create" width="400px" :footer="false">
       <FormVue></FormVue>
     </a-drawer>
   </div>
@@ -34,6 +28,7 @@ onMounted(async () => {
 :deep(.arco-card-header) {
   border: none;
 }
+
 :deep(.arco-badge) {
   z-index: 0;
 }
