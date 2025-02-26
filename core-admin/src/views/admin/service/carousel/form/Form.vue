@@ -38,8 +38,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-
 import { addCarousel, updateCarousel } from "@/api/service/carousel/carousel";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
@@ -49,9 +47,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (form.value.id) {
-    await resp(updateCarousel, form.value);
+    await updateCarousel(form.value);
   } else {
-    await resp(addCarousel, form.value);
+    await addCarousel(form.value);
   }
   loading.value = false;
   list();

@@ -14,8 +14,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-
 import { addCategory, updateCategory } from "@/api/service/classify/classify";
 
 import { list } from "../data/curd";
@@ -26,9 +24,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (form.value.categoryId) {
-    await resp(updateCategory, form.value);
+    await updateCategory(form.value);
   } else {
-    await resp(addCategory, form.value);
+    await addCategory(form.value);
   }
   loading.value = false;
   await list();

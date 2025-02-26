@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { resp, translateOptions } from "@/utils/form";
+import { translateOptions } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";
@@ -96,9 +96,9 @@ const isOptions = [
 const save = async () => {
   loading.value = true;
   if (form.value.createTime) {
-    await resp(updateModel, form.value);
+    await updateModel(form.value);
   } else {
-    await resp(createModal, form.value);
+    await createModal(form.value);
   }
   loading.value = false;
   list();

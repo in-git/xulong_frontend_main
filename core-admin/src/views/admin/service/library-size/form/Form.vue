@@ -19,7 +19,6 @@
 
 <script setup lang="ts">
 import { createLibrarySize, updateLibrarySize } from "@/api/service/library/size";
-import { resp } from "@/utils/form";
 
 import { sizeList } from "../data/curd";
 import { sizeForm, sizeShowForm } from "../data/form";
@@ -28,9 +27,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (sizeForm.value.sizeId) {
-    await resp(updateLibrarySize, sizeForm.value);
+    await updateLibrarySize(sizeForm.value);
   } else {
-    await resp(createLibrarySize, sizeForm.value);
+    await createLibrarySize(sizeForm.value);
   }
   loading.value = false;
   sizeList();

@@ -45,13 +45,9 @@ export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, 
   }
 };
 
-export const resp = async (func: any, ...arg: any) => {
-  const data = await func(...arg);
-  if (data.code === 200) Message.success(data.msg);
-  else {
-    Message.warning(data.msg);
-  }
-};
+// export const resp = async (func: any, ...arg: any) => {
+//   await func(...arg);
+// };
 
 export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
   const t = translate(moduleName);

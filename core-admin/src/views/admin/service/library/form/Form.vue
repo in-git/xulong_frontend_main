@@ -10,12 +10,19 @@
       <a-form-item :label="t['素材尺寸']" field="sizeId" required>
         <a-select v-model="libraryForm.sizeId" :options="sizeOptions"></a-select>
       </a-form-item>
-      <a-form-item :label="t['素材分类']" field="word">
+      <a-form-item label="素材分类" field="word">
         <a-select v-model="libraryForm.word" :options="libraryCategoryOptions"></a-select>
       </a-form-item>
       <a-form-item :label="t['素材上传']" field="uri">
-        <a-upload v-model:file-list="fileList" :auto-upload="false" draggable :disabled="!libraryForm.sizeId" :limit="1"
-          :accept="accept()" @change="setUri"></a-upload>
+        <a-upload
+          v-model:file-list="fileList"
+          :auto-upload="false"
+          draggable
+          :disabled="!libraryForm.sizeId"
+          :limit="1"
+          :accept="accept()"
+          @change="setUri"
+        ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
       <a-form-item v-if="libraryForm.type === '1' && libraryForm.cover" :label="t['素材封面']">
@@ -36,7 +43,6 @@
 </template>
 
 <script setup lang="ts">
-import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
 
@@ -49,7 +55,7 @@ import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
 import { libraryCategoryOptions, modeOption, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
-import { createMediaForm } from "./utils";
+import { createMediaForm, updateLibraryInfo } from "./utils";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
@@ -194,12 +200,19 @@ const setUri = async () => {
 };
 
 const submit = async () => {
-  const file = fileList.value[0];
   try {
     loading.value = true;
-    await createMediaForm(file);
-    resetLibraryForm();
+    if (libraryForm.value.resId) {
+      await updateLibraryInfo();
+    } else {
+      const file = fileList.value[0];
+      await createMediaForm(file);
+    }
+
     showLibraryForm.value = !showLibraryForm.value;
+    loading.value = false;
+    await listLibrary();
+    resetLibraryForm();
   } catch (error) {
     loading.value = false;
   }

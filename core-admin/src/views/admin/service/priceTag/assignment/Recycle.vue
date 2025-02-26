@@ -6,11 +6,11 @@
 
 <script setup lang="ts">
 import { mediaRecover } from "@/api/service/lcd-device/lcd-device";
-import { resp } from "@/utils/form";
+
 import { selectedKeys } from "../data/form";
 
 const recycle = () => {
-  resp(mediaRecover, selectedKeys.value);
+  mediaRecover(selectedKeys.value);
 };
 </script>
 

@@ -48,7 +48,6 @@
 <script setup lang="ts">
 import { goodsAutoMatch } from "@/api/service/goods/goods";
 
-import { resp } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
 
 import { goodsQuery, search } from "../../data/data";
@@ -64,7 +63,7 @@ const t = translate("商品信息");
 const tc = translate("公共模块");
 
 const match = async () => {
-  await resp(goodsAutoMatch);
+  await goodsAutoMatch();
   bus.emit("match");
 };
 </script>

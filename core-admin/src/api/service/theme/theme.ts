@@ -87,7 +87,7 @@ export const priority = (id: string) => {
 
 interface CopyData {
   rename: string;
-  copyList: number[];
+  copyList: string[];
 }
 export const copyTheme = (data: CopyData) => {
   return http.request({

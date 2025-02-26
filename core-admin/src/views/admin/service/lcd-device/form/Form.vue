@@ -59,7 +59,7 @@
 import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
 
 import { userStore } from "@/store/modules/user/user";
-import { resp, translateOptions } from "@/utils/form";
+import { translateOptions } from "@/utils/form";
 
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
@@ -75,9 +75,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (form.value.deptId) {
-    await resp(updateMedia, form.value);
+    await updateMedia(form.value);
   } else {
-    await resp(createMedia, form.value);
+    await createMedia(form.value);
   }
   loading.value = false;
   list();

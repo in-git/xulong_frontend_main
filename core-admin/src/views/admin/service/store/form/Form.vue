@@ -55,8 +55,6 @@
 <script setup lang="ts">
 import { addStore, updateStore } from "@/api/service/store/store";
 
-import { resp } from "@/utils/form";
-
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 
@@ -66,9 +64,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (!form.value.id) {
-    await resp(addStore, form.value);
+    await addStore(form.value);
   } else {
-    await resp(updateStore, form.value);
+    await updateStore(form.value);
   }
   loading.value = false;
   await list();

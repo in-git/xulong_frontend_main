@@ -8,8 +8,12 @@
 
         <a-form-item v-if="!themForm.groupsId" :label="t['尺寸']">
           <a-select :key="themForm.themeId" v-model="resolutionId">
-            <a-option v-for="(item, key) in resolutionList" :key="key" :value="item.resolutionId"
-              @click="selectResolution(item)">
+            <a-option
+              v-for="(item, key) in resolutionList"
+              :key="key"
+              :value="item.resolutionId"
+              @click="selectResolution(item)"
+            >
               {{ item.description }}
             </a-option>
           </a-select>
@@ -23,10 +27,18 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item v-if="typeof themForm.category === 'object'" :disabled="!!themForm.groupsId" :label="t['分类']"
-          field="category">
-          <lcd-theme-selector class="w-full" multiple :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
-            v-model="themForm.category"></lcd-theme-selector>
+        <a-form-item
+          v-if="typeof themForm.category === 'object'"
+          :disabled="!!themForm.groupsId"
+          :label="t['分类']"
+          field="category"
+        >
+          <lcd-theme-selector
+            class="w-full"
+            multiple
+            :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
+            v-model="themForm.category"
+          ></lcd-theme-selector>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>
@@ -51,12 +63,10 @@
 </template>
 
 <script setup lang="ts">
-
-
 import { isList } from "@/data/system/selection";
 
 import { updateTheme } from "@/api/service/theme/theme";
-import { resp } from "@/utils/form";
+
 import { showBoard, showForm, themForm } from "../data/form";
 import { componentList } from "../board/data/data";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
@@ -72,9 +82,9 @@ const submit = async () => {
   if (!themForm.value.themeId) {
     showBoard.value = true;
   } else {
-    await resp(updateTheme, themForm.value);
+    await updateTheme(themForm.value);
   }
-  resolutionId.value = ""
+  resolutionId.value = "";
   componentList.value = [];
   showForm.value = false;
 };

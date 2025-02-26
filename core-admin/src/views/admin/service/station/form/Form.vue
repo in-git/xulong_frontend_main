@@ -14,11 +14,20 @@
       </a-col>
       <a-col :span="12">
         <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
-          <a-form-item field="stationName" :rules="{ required: true, message: tc['校验失败'] }" :label="t['基站名称']"
-            :message="tc['必填']">
+          <a-form-item
+            field="stationName"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['基站名称']"
+            :message="tc['必填']"
+          >
             <a-input v-model="stationForm.stationName" />
           </a-form-item>
-          <a-form-item field="stationNum" :rules="{ required: true, message: tc['校验失败'] }" :label="t['基站编码']" disabled>
+          <a-form-item
+            field="stationNum"
+            :rules="{ required: true, message: tc['校验失败'] }"
+            :label="t['基站编码']"
+            disabled
+          >
             <a-input v-model="stationForm.stationNum" />
           </a-form-item>
           <a-form-item disabled field="stationIp" :label="t['基站IP']">
@@ -35,7 +44,7 @@
               <a-popover trigger="click" position="tr">
                 <template #content>
                   <div style="width: 300px">
-                    <div class="flex flex-col ">
+                    <div class="flex flex-col">
                       <h3>{{ t["更新基站"] }}</h3>
                       <a-select v-model="upgradeConfig.type" :options="updateOptions"></a-select>
                       <a-button @click="upload">
@@ -55,7 +64,8 @@
                     </div>
                   </div>
                 </template>
-                <a-button v-if="stationForm.stationId"> {{ tc["更新"] }}
+                <a-button v-if="stationForm.stationId">
+                  {{ tc["更新"] }}
                   <IconCaretUp />
                 </a-button>
               </a-popover>
@@ -79,7 +89,7 @@ import { updateFile } from "@/api/service/utils";
 import useTableConfig from "@/hook/useTableConfig";
 
 import { useUploadFile } from "@/utils/file";
-import { resp } from "@/utils/form";
+
 import { Message } from "@arco-design/web-vue";
 
 import { newStationColumns, showStation } from "../data";
@@ -146,7 +156,7 @@ const upload = async () => {
  * */
 const upgrade = async () => {
   upgradeConfig.value.id = stationForm.value.stationId;
-  resp(upgradeStation, upgradeConfig.value);
+  upgradeStation(upgradeConfig.value);
 };
 
 onMounted(async () => {

@@ -43,8 +43,6 @@
 <script setup lang="ts">
 import { addRole, updateRole } from "@/api/service/user/roles";
 
-import { resp } from "@/utils/form";
-
 import { nanoid } from "nanoid";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
@@ -60,9 +58,9 @@ const submit = async () => {
   loading.value = true;
   if (!form.value.roleId) {
     form.value.roleKey = nanoid();
-    await resp(addRole, form.value);
+    await addRole(form.value);
   } else {
-    await resp(updateRole, form.value);
+    await updateRole(form.value);
   }
   loading.value = false;
   list();

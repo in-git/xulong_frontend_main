@@ -1,5 +1,5 @@
 import { deleteCategory, getCateGoryDetail, listCategory } from "@/api/service/classify/classify";
-import { resp } from "@/utils/form";
+
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -22,8 +22,8 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id!] || keys.value;
-  await resp(deleteCategory, targetId);
+  const targetId = [id!];
+  await deleteCategory(targetId);
   await list();
   keys.value = [];
 };

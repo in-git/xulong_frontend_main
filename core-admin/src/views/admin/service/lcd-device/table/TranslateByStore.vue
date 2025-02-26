@@ -14,13 +14,12 @@
 
 <script setup lang="ts">
 import { shiftByStore } from "@/api/service/lcd-device/lcd-device";
-import { resp } from "@/utils/form";
 
-const from = ref<string[]>([]);
-const to = ref<string[]>([]);
+const from = ref<string>("");
+const to = ref<string>("");
 
 const confirm = () => {
-  resp(shiftByStore, from.value[0], to.value[0]);
+  shiftByStore(from.value, to.value);
 };
 </script>
 

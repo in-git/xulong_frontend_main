@@ -12,8 +12,13 @@
       <div class="flex list gap-2 h-full">
         <div>
           <ul class="flex gap-4 flex-col overflow-auto h-full">
-            <li v-for="item in data.items" :key="item.themeId" class="relative w-[120px]"
-              :class="{ active: current?.themeId === item.themeId }" @click="selectItem(item)">
+            <li
+              v-for="item in data.items"
+              :key="item.themeId"
+              class="relative w-[120px]"
+              :class="{ active: current?.themeId === item.themeId }"
+              @click="selectItem(item)"
+            >
               <a-card>
                 <template #cover>
                   <img :src="item.imgSrc" class="w-full" />
@@ -26,7 +31,10 @@
           </ul>
         </div>
         <div class="flex-1 flex justify-center items-center bg-gray-50 p-3 relative">
-          <a-button-group v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP" class="absolute bottom-4 right-4 flex gap-8">
+          <a-button-group
+            v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP"
+            class="absolute bottom-4 right-4 flex gap-8"
+          >
             <a-button @click="changeSkin"> 换肤 </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}
@@ -52,7 +60,7 @@ import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { deleteTheme, selectSkin } from "@/api/service/theme/theme";
-import { resp } from "@/utils/form";
+
 import { Modal } from "@arco-design/web-vue";
 import { themForm, showForm, showBoard } from "../data/form";
 import { query } from "../data/table";
@@ -60,8 +68,7 @@ import { componentList } from "../board/data/data";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Library } from "@/api/service/library/types";
 
-
-const showFileSelector = ref(false)
+const showFileSelector = ref(false);
 const tc = translate("公共模块");
 const visible = defineModel("visible");
 
@@ -81,13 +88,12 @@ const drawItem = () => {
 };
 
 const changeSkin = () => {
-  showFileSelector.value = true
-  // if (current.value) resp(selectSkin, current.value.themeId, current.value.background);
+  showFileSelector.value = true;
 };
 
 const save = (item: Library[]) => {
-  if (current.value) resp(selectSkin, current.value.themeId, item[0].uri);
-}
+  if (current.value) selectSkin(current.value.themeId, item[0].uri);
+};
 const editItem = () => {
   if (current.value) {
     themForm.value = current.value;
@@ -99,7 +105,7 @@ const del = () => {
     content: tc.value["是否执行操作"],
     onOk() {
       if (current.value) {
-        resp(deleteTheme, [current.value.themeId]);
+        deleteTheme([current.value.themeId]);
       }
     },
     okText: tc.value["确定"],
@@ -109,7 +115,6 @@ const del = () => {
 const selectItem = (item: LcdTheme) => {
   current.value = item;
   console.log(item);
-
 };
 
 watch(

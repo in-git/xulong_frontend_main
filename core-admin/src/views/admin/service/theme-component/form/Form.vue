@@ -15,8 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-
 import { updateThemeComponent } from "@/api/service/theme-coms/theme.coms";
 
 import { list } from "../data/curd";
@@ -29,7 +27,7 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (form.value.templateId) {
-    await resp(updateThemeComponent, form.value);
+    await updateThemeComponent(form.value);
   }
   loading.value = false;
   list();

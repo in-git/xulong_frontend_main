@@ -117,29 +117,24 @@ const uploadMediaFile = async (file: FileItem): Promise<string | undefined> => {
   return href;
 };
 
+const updateLibraryInfo = async () => {
+  await updateLibrary(libraryForm.value);
+};
 const createMediaForm = async (file: FileItem) => {
   try {
     const id = nanoid();
-    console.log(id);
 
     libraryForm.value.name = `${file.name}${id}` || "Untitled";
-    if (libraryForm.value.resId) {
-      const { msg } = await updateLibrary(libraryForm.value);
-      Message.success(msg);
-    } else {
-      if (!file.file) return;
-      libraryForm.value.uri = "";
-      const url = await uploadMediaFile(file);
-      if (url) {
-        libraryForm.value.uri = url;
-      }
-      console.log(libraryForm.value);
 
-      const { msg } = await createLibrary(libraryForm.value);
-
-      Message.success(msg);
+    if (!file.file) return;
+    libraryForm.value.uri = "";
+    const url = await uploadMediaFile(file);
+    if (url) {
+      libraryForm.value.uri = url;
     }
-    await listLibrary();
-  } catch (error) {}
+    await createLibrary(libraryForm.value);
+  } catch (error) {
+    console.log(error);
+  }
 };
-export { createMediaForm, uploadMediaFile };
+export { createMediaForm, uploadMediaFile, updateLibraryInfo };

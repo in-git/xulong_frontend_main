@@ -5,8 +5,12 @@
         <div class="flex justify-between">
           <span>{{ t["预览"] }}</span>
           <div class="flex">
-            <a-select v-model="stationId" :options="stationList" style="width: 160px"
-              :placeholder="t['请选择基站']"></a-select>
+            <a-select
+              v-model="stationId"
+              :options="stationList"
+              style="width: 160px"
+              :placeholder="t['请选择基站']"
+            ></a-select>
             <a-button :loading="loading" type="primary" @click="save">
               {{ t["下发"] }}
             </a-button>
@@ -26,7 +30,6 @@ import { saveAndSend } from "@/api/service/priceTag/priceTag";
 import { Message } from "@arco-design/web-vue";
 
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
-import { resp } from "@/utils/form";
 import { form, stationList } from "../priceTag/data/form";
 import { deviceMode, goodsList, showDispatch } from "./form";
 import { list } from "../lcd-device/data/curd";
@@ -67,7 +70,7 @@ const save = async () => {
         Message.success(msg);
       }
     } else {
-      await resp(boundMedia, {
+      await boundMedia({
         templateId,
         mediaId: tagId,
         goodsList: goodsList.value

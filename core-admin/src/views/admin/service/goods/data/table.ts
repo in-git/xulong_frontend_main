@@ -1,6 +1,18 @@
-import { TableConfig } from "@/interface/http/IAxios";
-
-export const queryObject = {
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+interface GoodsQuery {
+  pageNum: number;
+  pageSize: number;
+  total: number;
+  orderByColumn: string;
+  isAsc: string;
+  barCode: string;
+  keyword: string;
+  retailPrice: string;
+  category: string;
+  scope: ENUM_DATA_SCOPE;
+}
+export const queryObject: GoodsQuery = {
   pageNum: 1,
   pageSize: 20,
   total: 0,
@@ -14,9 +26,9 @@ export const queryObject = {
   // These fields must come from the "./columns" file
   retailPrice: "",
   category: "",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 };
-export const query = ref({
+export const query = ref<IQuery<GoodsQuery>>({
   ...queryObject
 });
 export const selectedKeys = ref<string[]>([]);

@@ -40,7 +40,7 @@ export const deleteLibrary = (ids: string[]) => {
   });
 };
 
-export const libraryThrough = (ids: number[]) => {
+export const libraryThrough = (ids: string[]) => {
   return http.request({
     url: `/library/library/through/${ids.join(",")}`,
     method: "get"

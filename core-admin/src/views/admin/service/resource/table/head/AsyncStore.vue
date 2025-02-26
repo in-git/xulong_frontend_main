@@ -23,8 +23,6 @@
 import { librarySync } from "@/api/service/library/library";
 import { fetchStoreOptions } from "@/api/service/store/store";
 
-import { resp } from "@/utils/form";
-
 const tc = translate("公共模块");
 const t = translate("商品信息");
 const emit = defineEmits(["close"]);
@@ -40,7 +38,7 @@ const cancel = () => {
   emit("close", false);
 };
 const asyncStore = async () => {
-  await resp(librarySync, from.value, to.value);
+  await librarySync(from.value, to.value);
   emit("close");
 };
 onMounted(() => {

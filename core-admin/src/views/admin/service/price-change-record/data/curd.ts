@@ -18,7 +18,7 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
+  const targetId = [id];
   await list();
   keys.value = [];
 };

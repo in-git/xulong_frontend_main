@@ -44,7 +44,6 @@
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { previewTheme } from "@/api/service/theme/theme";
 
-import { resp } from "@/utils/form";
 import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { dispatchModal, form } from "../../data/form";
@@ -106,7 +105,7 @@ const bound = async () => {
     })
   };
   // 等待 boundMedia 接口响应
-  await resp(boundMedia, data);
+  await boundMedia(data);
   await list();
   // 绑定完成后，关闭模态框
   dispatchModal.value = false;

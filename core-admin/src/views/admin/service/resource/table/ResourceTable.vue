@@ -1,23 +1,46 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false" :body-style="{ padding: '0 12px' }" :header-style="{ padding: '0 12px' }">
+    <a-card
+      :bordered="false"
+      :body-style="{ padding: '0 12px' }"
+      :header-style="{ padding: '0 12px' }"
+    >
       <template #title> {{ t["商品素材"] }} </template>
       <TableHead />
-      <a-table v-model:selectedKeys="goodsData.selectedKeys" table-layout-fixed :data="goodsData.data"
-        :loading="loading" :columns="formatColumns(columns, '商品信息')" :bordered="false" row-key="goodsId" :pagination="{
+      <a-table
+        v-model:selectedKeys="goodsData.selectedKeys"
+        table-layout-fixed
+        :data="goodsData.data"
+        :loading="loading"
+        :columns="formatColumns(columns, '商品信息')"
+        :bordered="false"
+        row-key="goodsId"
+        :pagination="{
           pageSize: goodsQuery.pageSize,
           total: goodsQuery.total,
           current: goodsQuery.pageNum,
           showJumper: true,
           showPageSize: true,
           showTotal: true
-        }" :row-selection="{
+        }"
+        :row-selection="{
           selectedRowKeys: goodsKeys
-        }" @cell-click="cellClick" @page-change="pageChange" @page-size-change="pageSizeChange">
+        }"
+        @cell-click="cellClick"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
         <template #video="{ record }">
           <div class="flex gap-3 justify-center h-full items-center">
-            <video v-if="record.goodsVideo" width="90" class="flex-1" height="120" controls controlslist="nodownload"
-              :src="record.goodsVideo"></video>
+            <video
+              v-if="record.goodsVideo"
+              width="90"
+              class="flex-1"
+              height="120"
+              controls
+              controlslist="nodownload"
+              :src="record.goodsVideo"
+            ></video>
             <div class="create-button" @click="setVideo">
               <icon-plus />
             </div>
@@ -48,7 +71,7 @@ import { removeUrl, updateGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
 
-import { formatColumns, resp } from "@/utils/form";
+import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
@@ -84,7 +107,7 @@ const setSrc = async (library: Library[]) => {
 const delResource = async (record: Goods) => {
   record.goodsPhoto = "";
   record.goodsVideo = "";
-  await resp(removeUrl, record.goodsId);
+  await removeUrl(record.goodsId);
   loadGoods();
 };
 

@@ -8,7 +8,7 @@
               <div>
                 <a-input-search
                   v-model="query.keyword"
-                  :placeholder="t['设备ID,区域,模板名称']"
+                  placeholder="设备ID,商品"
                   allows-clear
                   @keydown.enter="search"
                   @search="search"
@@ -153,7 +153,7 @@ import {
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 
-import { resp, translateOptions } from "@/utils/form";
+import { translateOptions } from "@/utils/form";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
 import { keys, query, resetQuery } from "../data/table";
@@ -190,7 +190,7 @@ const updateConfig = {
 const tc = translate("公共模块");
 const t = translate("LCD设备");
 const group = async () => {
-  await resp(automaticGrouping);
+  await automaticGrouping();
   list();
 };
 const manifest = () => {
@@ -229,10 +229,10 @@ const changeScope = () => {
   list();
 };
 const recoverDevice = () => {
-  resp(recover, keys.value);
+  recover(keys.value);
 };
 const batchDisplay = async (display: "1" | "0") => {
-  await resp(deviceConfig, {
+  await deviceConfig({
     display,
     mediaIds: keys.value
   });

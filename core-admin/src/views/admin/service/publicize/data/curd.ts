@@ -1,5 +1,5 @@
 import { deletePublicize, listPublicize } from "@/api/service/publicize";
-import { resp } from "@/utils/form";
+
 import { useCloned } from "@vueuse/core";
 import { Publicize } from "@/api/service/publicize/types";
 import { form, resetForm, showForm } from "./form";
@@ -26,8 +26,10 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const ids: string[] = [id!] || keys.value;
-  await resp(deletePublicize, ids);
-  await list();
-  keys.value = [];
+  if (id) {
+    const ids: string[] = [id];
+    await deletePublicize(ids);
+    await list();
+    keys.value = [];
+  }
 };

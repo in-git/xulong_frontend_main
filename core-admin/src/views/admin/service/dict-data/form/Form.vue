@@ -23,8 +23,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-
 import { addDictData, updateDictData } from "@/api/service/dict/data/dict.data";
 
 import { list } from "../data/curd";
@@ -37,9 +35,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (!form.value.dictId) {
-    await resp(addDictData, form.value);
+    await addDictData(form.value);
   } else {
-    await resp(updateDictData, form.value);
+    await updateDictData(form.value);
   }
   loading.value = false;
   list();

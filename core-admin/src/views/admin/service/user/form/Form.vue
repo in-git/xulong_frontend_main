@@ -47,8 +47,6 @@
 <script setup lang="ts">
 import { addUser, updateUser } from "@/api/service/user/user";
 
-import { resp } from "@/utils/form";
-
 import { fetchListUser } from "../data/curd";
 import { resetForm, showForm, userData, userForm } from "../data/form";
 
@@ -61,9 +59,9 @@ const submit = async () => {
   loading.value = true;
   userForm.value.roleIds = userData.value.roleIds;
   if (userData.value.user?.userId) {
-    await resp(updateUser, userForm.value);
+    await updateUser(userForm.value);
   } else {
-    await resp(addUser, userForm.value);
+    await addUser(userForm.value);
   }
   resetForm();
   loading.value = false;

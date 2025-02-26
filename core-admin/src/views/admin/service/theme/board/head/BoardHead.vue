@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { createTheme, updateTheme } from "@/api/service/theme/theme";
-import { resp } from "@/utils/form";
+
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 
 import { list } from "../../data/curd";
@@ -51,9 +51,9 @@ const save = async () => {
     image: componentList.value
   };
   if (!themForm.value.themeId) {
-    await resp(createTheme, data);
+    await createTheme(data);
   } else {
-    await resp(updateTheme, data);
+    await updateTheme(data);
   }
   await close();
 };

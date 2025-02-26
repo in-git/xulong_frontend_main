@@ -19,8 +19,6 @@
 <script setup lang="ts">
 import { addField, updateField } from "@/api/service/field/field";
 
-import { resp } from "@/utils/form";
-
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import { filedOptions } from "../data/options";
@@ -31,9 +29,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (!form.value.fieldId) {
-    await resp(addField, form.value);
+    await addField(form.value);
   } else {
-    await resp(updateField, form.value);
+    await updateField(form.value);
   }
   loading.value = false;
   list();

@@ -1,6 +1,6 @@
 import { deleteLibrary, libraryList, libraryThrough, reject } from "@/api/service/library/library";
 import { RejectData } from "@/api/service/library/types";
-import { resp } from "@/utils/form";
+
 import { Message } from "@arco-design/web-vue";
 import { reviewData, reviewKeys, reviewQuery } from "./data";
 
@@ -19,13 +19,13 @@ export const delLibrary = async (id?: string) => {
   getLibraryList();
 };
 
-export const allow = async (id?: number) => {
+export const allow = async (id?: string) => {
   const ids = id ? [id] : reviewKeys.value;
-  await resp(libraryThrough, ids);
+  await libraryThrough(ids);
   getLibraryList();
   reviewKeys.value = [];
 };
 export const rejectLib = async (data: RejectData) => {
-  await resp(reject, data);
+  await reject(data);
   getLibraryList();
 };

@@ -31,14 +31,13 @@
 <script setup lang="ts">
 import { mediaShift } from "@/api/service/lcd-device/lcd-device";
 import { keys } from "../data/table";
-import { resp } from "@/utils/form";
 
 const stores = ref<string[]>([]);
 
 const confirm = () => {
   const store = stores.value.at(0);
   if (!store) return;
-  resp(mediaShift, {
+  mediaShift({
     list: keys.value,
     to: store
   });

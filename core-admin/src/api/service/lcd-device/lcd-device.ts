@@ -60,9 +60,9 @@ interface GoodsList {
 }
 
 type BoundData = {
-  themeId: string;
+  templateId?: string;
   mediaId: string;
-  goodsList?: string[];
+  goodsList?: any[];
 };
 export function boundMedia(data: BoundData) {
   return http.request({
@@ -99,8 +99,8 @@ export const lcdRelations = () => {
 };
 
 type Firmware = {
-  resolutionId: string;
   version: string;
+  modelId: string;
 };
 type VersionType = {
   tags: string[];
@@ -145,8 +145,9 @@ export const automaticGrouping = () => {
 };
 
 type DeviceConfig = {
-  display: "0" | "1";
+  display: string;
   mediaIds: string[];
+  conn?: string;
 };
 export const deviceConfig = (config: DeviceConfig) => {
   return http.request({
@@ -183,7 +184,7 @@ export const mediaRecover = (data: string[]) => {
 };
 
 type MediaLink = {
-  date: string;
+  datetime: string;
   mediaIds: string[];
 };
 export const mediaLink = (data: MediaLink) => {

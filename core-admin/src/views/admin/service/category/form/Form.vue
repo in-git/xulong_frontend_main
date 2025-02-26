@@ -15,7 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import { addThemeCategory, updateCategory } from "@/api/service/theme/theme";
@@ -25,9 +24,9 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (!form.value.categoryId) {
-    await resp(addThemeCategory, form.value);
+    await addThemeCategory(form.value);
   } else {
-    await resp(updateCategory, form.value);
+    await updateCategory(form.value);
   }
   loading.value = false;
   list();

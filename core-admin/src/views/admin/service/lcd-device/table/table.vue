@@ -94,7 +94,7 @@
 <script setup lang="ts">
 import { isOnline } from "@/data/system/status";
 
-import { formatColumns, resp } from "@/utils/form";
+import { formatColumns } from "@/utils/form";
 
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
@@ -121,7 +121,7 @@ const pageSizeChange = (pageSize: number) => {
   list();
 };
 const changeDisplay = async (record: Media) => {
-  await resp(deviceConfig, {
+  await deviceConfig({
     display: record.display,
     conn: record.conn,
     mediaIds: [record.mediaId]
@@ -130,7 +130,7 @@ const changeDisplay = async (record: Media) => {
 };
 
 const changeConnect = async (record: Media) => {
-  await resp(deviceConfig, {
+  await deviceConfig({
     display: record.display,
     conn: record.conn,
     mediaIds: [record.mediaId]
@@ -142,7 +142,7 @@ const changeGroup = async (record: Media) => {
   if (label.startsWith(",")) {
     label = label.slice(1);
   }
-  await resp(labelGroup, {
+  await labelGroup({
     label,
     mediaIds: [record.mediaId]
   });

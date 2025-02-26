@@ -52,8 +52,14 @@ export class Interceptors {
       // eslint-disable-next-line consistent-return
       (response) => {
         const res = response.data;
+        if (response.config.method !== "get") {
+          if (res.code === 200) {
+            Message.info(res.msg);
+          } else if (res.code === 500) {
+            Message.error(res.msg);
+          }
+        }
         /* 没有权限 */
-
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);

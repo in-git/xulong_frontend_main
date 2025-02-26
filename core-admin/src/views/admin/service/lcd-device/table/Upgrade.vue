@@ -34,7 +34,6 @@
 import { listFw } from "@/api/service/priceTag/priceTag";
 
 import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
-import { resp } from "@/utils/form";
 
 import { upgradeModal } from "../data/form";
 import { keys, librarySizeOptions } from "../data/table";
@@ -51,7 +50,7 @@ const getVersionList = async () => {
 };
 
 const save = async () => {
-  await resp(firmwareUpgrade, {
+  await firmwareUpgrade({
     tags: keys.value,
     firmware: {
       modelId: upgrade.value.modelId,

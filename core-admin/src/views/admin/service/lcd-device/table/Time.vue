@@ -21,8 +21,6 @@
 <script setup lang="ts">
 import { mediaLink } from "@/api/service/lcd-device/lcd-device";
 
-import { resp } from "@/utils/form";
-
 import { keys, table } from "../data/table";
 
 const tc = translate("公共模块");
@@ -40,7 +38,7 @@ const getImage = (id: string) => {
 const visible = defineModel<boolean>();
 const time = ref();
 const confirm = async () => {
-  await resp(mediaLink, {
+  await mediaLink({
     datetime: time.value,
     mediaIds: keys.value
   });

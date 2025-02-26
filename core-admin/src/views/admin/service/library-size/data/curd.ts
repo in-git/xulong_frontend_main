@@ -1,5 +1,5 @@
 import { deleteLibrarySize, getLibrarySize, librarySizeList } from "@/api/service/library/size";
-import { resp } from "@/utils/form";
+
 import { resetForm, sizeForm, sizeShowForm } from "./form";
 import { sizeKeys, sizeQuery, sizeTable } from "./table";
 
@@ -24,8 +24,9 @@ export const sizeCreate = async () => {
 };
 
 export const sizeDelete = async (id?: string) => {
-  const targetId = [id] || sizeKeys.value;
-  await resp(deleteLibrarySize, targetId);
+  if (!id) return;
+  const targetId = [id];
+  await deleteLibrarySize(targetId);
   await sizeList();
   sizeKeys.value = [];
 };

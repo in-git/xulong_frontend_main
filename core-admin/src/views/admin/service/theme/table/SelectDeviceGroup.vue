@@ -19,8 +19,6 @@
 <script setup lang="ts">
 import { changeTheme } from "@/api/service/lcd-device/lcd-device";
 
-import { resp } from "@/utils/form";
-
 const active = ref("1");
 const tc = translate("公共模块");
 const props = defineProps<{
@@ -40,7 +38,7 @@ const ok = () => {
     (active.value === "1" && groups.value.length > 0) ||
     (active.value === "2" && mediaIds.value.length > 0)
   )
-    resp(changeTheme, {
+    changeTheme({
       labels: groups.value,
       themeId: props.themeId,
       mediaIds: mediaIds.value

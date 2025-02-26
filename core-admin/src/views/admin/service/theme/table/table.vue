@@ -3,18 +3,25 @@
     <TableHead />
     <a-card v-if="table.data.length > 0" :bordered="false" class="mt-2" :loading="table.loading">
       <ul class="g-4 w-full grid sm:grid-cols-4 lg:grid-cols-6 gap-[12px]">
-        <li v-for="(item, key) in table.data" :key="key" class="h-full card w-full" @click="selectTheme(item)">
+        <li
+          v-for="(item, key) in table.data"
+          :key="key"
+          class="h-full card w-full"
+          @click="selectTheme(item)"
+        >
           <a-card>
             <template #cover>
-              <img v-if="item.items[0].background" style="object-fit: contain" :height="120"
-                :src="item.items[0].background" />
+              <img
+                v-if="item.items[0].background"
+                style="object-fit: contain"
+                :height="120"
+                :src="item.items[0].background"
+              />
               <a-empty v-else style="height: 120px" />
             </template>
             <a-card-meta :title="item.name">
               <template #description>
-                <div @click.stop="copy(item.groupId)">
-                  <IconCopy />{{ item.groupId }}
-                </div>
+                <div @click.stop="copy(item.groupId)"><IconCopy />{{ item.groupId }}</div>
               </template>
             </a-card-meta>
 
@@ -51,7 +58,11 @@
     </a-card>
     <a-empty v-else />
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
-    <SelectDeviceGroup v-if="currentTheme" v-model="deviceModal" :theme-id="currentTheme?.groupId"></SelectDeviceGroup>
+    <SelectDeviceGroup
+      v-if="currentTheme"
+      v-model="deviceModal"
+      :theme-id="currentTheme?.groupId"
+    ></SelectDeviceGroup>
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
         <a-form-item field="name" required :label="tc['重命名']">
@@ -68,7 +79,6 @@ import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme, delThemeGroup, priority, themeFunc } from "@/api/service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Message, Modal } from "@arco-design/web-vue";
-import { resp } from "@/utils/form";
 
 import { copyText } from "@/utils/utils";
 import { list } from "../data/curd";
@@ -93,10 +103,10 @@ onMounted(async () => {
   await list();
 });
 const defaultTheme = (item: LcdGroup) => {
-  resp(themeFunc, item.groupId);
+  themeFunc(item.groupId);
 };
 const priorityTheme = (item: LcdGroup) => {
-  resp(priority, item.groupId);
+  priority(item.groupId);
 };
 const copy = (id: string) => {
   copyText(id);
@@ -120,7 +130,7 @@ const del = (item: LcdGroup) => {
   Modal.info({
     title: tc.value["警告"],
     async onOk() {
-      await resp(delThemeGroup, item.groupId);
+      await delThemeGroup(item.groupId);
       list();
     },
     content: tc.value["是否执行操作"],
@@ -136,9 +146,9 @@ const favorite = (item: LcdGroup) => {
   currentTheme.value = item;
 };
 const submit = async () => {
-  await resp(copyTheme, {
+  await copyTheme({
     rename: form.value.name,
-    copyList: [currentTheme.value?.groupId]
+    copyList: [currentTheme.value?.groupId || ""]
   });
   form.value.name = "";
   modalVisible.value = false;

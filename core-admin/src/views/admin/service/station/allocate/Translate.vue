@@ -33,27 +33,27 @@
 
 <script setup lang="ts">
 import { recoverStation, shiftStation, shiftStationByStore } from "@/api/service/station/station";
-import { resp } from "@/utils/form";
+
 import { selectedKeys } from "../data";
 import StoreTranslate from "@/components/selector/StoreTranslate.vue";
 
 const tc = translate("公共模块");
-const to = ref<string>();
-const from = ref<string>();
-const targetStore = ref<string>();
+const to = ref<string>("");
+const from = ref<string>("");
+const targetStore = ref<string>("");
 const recycleDevice = () => {
-  resp(recoverStation, selectedKeys.value);
+  recoverStation(selectedKeys.value);
 };
 
 const translateDevice = () => {
-  resp(shiftStation, {
+  shiftStation({
     list: selectedKeys.value,
     to: targetStore.value
   });
 };
 
 const translateData = () => {
-  resp(shiftStationByStore, from.value, to.value);
+  shiftStationByStore(from.value, to.value);
 };
 </script>
 

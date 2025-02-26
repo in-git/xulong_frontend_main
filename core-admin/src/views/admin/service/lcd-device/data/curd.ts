@@ -7,7 +7,6 @@ import {
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import { listTheme } from "@/api/service/theme/theme";
-import { resp } from "@/utils/form";
 import { getUserProfile } from "@/api/service/user";
 import { queryModel } from "@/api/service/model/model";
 import {
@@ -48,7 +47,7 @@ export const create = async () => {
 };
 export const del = async (id?: string) => {
   const ids = id ? [id] : keys.value;
-  await resp(deleteMedia, ids);
+  await deleteMedia(ids);
   await list();
   keys.value = [];
 };
@@ -143,7 +142,7 @@ export const dispatch = async (record: Media) => {
 };
 
 export const unbound = async (id: string) => {
-  await resp(unboundMedia, id);
+  await unboundMedia(id);
   list();
 };
 
