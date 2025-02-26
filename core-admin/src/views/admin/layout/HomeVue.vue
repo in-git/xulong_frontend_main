@@ -9,7 +9,7 @@
       </a-layout-header>
 
       <a-layout class="h-full">
-        <a-layout-sider style="height: 100%;" :width="240" :theme="pageForm.theme">
+        <a-layout-sider style="height: 100%; overflow: auto" :width="240" :theme="pageForm.theme">
           <SidebarVue />
         </a-layout-sider>
         <a-layout-content class="drawer relative">

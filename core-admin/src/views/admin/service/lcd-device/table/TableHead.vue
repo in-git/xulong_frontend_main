@@ -6,20 +6,35 @@
           <div>
             <a-form-item :label="t['输入关键字']" class="w-[200px]">
               <div>
-                <a-input-search v-model="query.keyword" :placeholder="t['设备ID,区域,模板名称']" allows-clear
-                  @keydown.enter="search" @search="search" />
+                <a-input-search
+                  v-model="query.keyword"
+                  :placeholder="t['设备ID,区域,模板名称']"
+                  allows-clear
+                  @keydown.enter="search"
+                  @search="search"
+                />
               </div>
             </a-form-item>
             <div class="flex">
               <div class="form-item">
                 <a-form-item :label="tc['是否在线']">
-                  <a-radio-group :type="'button'" v-model="query.status" @change="search"
-                    :options="translateOptions(onlineOptions, '公共模块')"></a-radio-group>
+                  <a-radio-group
+                    :type="'button'"
+                    v-model="query.status"
+                    @change="search"
+                    :options="translateOptions(onlineOptions, '公共模块')"
+                  ></a-radio-group>
                 </a-form-item>
               </div>
               <div class="form-item">
                 <a-form-item :label="tc['数据范围']">
-                  <Scope :include="['-', '1', '3']" type="select" v-model="query.scope" @change="changeScope"> </Scope>
+                  <Scope
+                    :include="['-', '1', '3']"
+                    type="select"
+                    v-model="query.scope"
+                    @change="changeScope"
+                  >
+                  </Scope>
                 </a-form-item>
               </div>
               <div class="form-item">
@@ -44,7 +59,10 @@
                 <template #content>
                   <div class="flex justify-between mb-4">
                     <div>选择门店</div>
-                    <a-button @click="translateToStore">确定</a-button>
+                    <div class="flex">
+                      <a-button @click="fetchStoreData(true)">刷新</a-button>
+                      <a-button :disabled="!storeId" @click="translateToStore">确定</a-button>
+                    </div>
                   </div>
                   <StoreSelector v-model="storeId" mode="list"></StoreSelector>
                 </template>
@@ -53,7 +71,8 @@
                 {{ t["升级"] }}
               </a-button>
               <a-popover trigger="click" position="bottom">
-                <a-button>数据导入导出
+                <a-button
+                  >数据导入导出
                   <IconDown />
                 </a-button>
                 <template #content>
@@ -145,6 +164,7 @@ import { onlineOptions } from "@/data/system/options";
 import Scope from "@/components/selector/Scope.vue";
 import StoreSelector from "@/components/selector/StoreSelector.vue";
 import { Message } from "@arco-design/web-vue";
+import { fetchStoreData } from "@/api/selector/selector";
 
 const displayLink = ref();
 

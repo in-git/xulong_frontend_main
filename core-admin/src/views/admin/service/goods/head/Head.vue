@@ -10,12 +10,15 @@
             </div>
           </a-form-item>
           <a-form-item :label="t['分类']">
-            <a-radio-group v-model="query.category" allow-clear :options="categoryList" @change="search"
-              v-if="categoryList.length > 0">
-            </a-radio-group>
-            <span v-else class="text-gray-500">
-              {{ tc["空"] }}
-            </span>
+            <div class="w-[200px]">
+              <a-select v-model="query.category" allow-clear :options="categoryList" @change="search"
+                v-if="categoryList.length > 0">
+              </a-select>
+              <span v-else class="text-gray-500">
+                {{ tc["空"] }}
+              </span>
+            </div>
+
           </a-form-item>
           <a-form-item :label="tc['数据范围']">
             <Scope :include="['-', '2', '1', '0']" type="radio" v-model="query.scope" @change="getList" />

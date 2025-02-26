@@ -7,7 +7,10 @@ import { queryModel } from "../service/model/model";
 const storeList = ref<any[]>([]);
 const themeCategoryList = ref<SelectOption[]>([]);
 const deviceSizeOption = ref<SelectOption[]>([]);
-const fetchStoreData = async () => {
+const fetchStoreData = async (forceUpdate = false) => {
+  if (forceUpdate) {
+    storeList.value = [];
+  }
   if (storeList.value.length === 0) {
     const data = await fetchStoreOptions();
     storeList.value = data.data;
