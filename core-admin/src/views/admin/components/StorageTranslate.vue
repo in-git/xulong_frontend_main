@@ -2,7 +2,10 @@
   <div>
     <a-tabs>
       <a-tab-pane key="file" :title="tc['批量迁移']">
-        <div class="upload flex justify-center items-center flex-col" @click="uploadFile(upload.migration)">
+        <div
+          class="upload flex justify-center items-center flex-col"
+          @click="uploadFile(upload.migration)"
+        >
           <div class="flex justify-center items-center flex-col gap-3">
             <IconPlus class="text-[32px]" />
             <div>{{ tc["批量迁移"] }}</div>
@@ -16,7 +19,10 @@
         </div>
       </a-tab-pane>
       <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state.user.admin">
-        <div class="upload flex justify-center items-center flex-col gap-3" @click="uploadFile(upload.storage)">
+        <div
+          class="upload flex justify-center items-center flex-col gap-3"
+          @click="uploadFile(upload.storage)"
+        >
           <IconPlus class="text-[32px]" />
           <div>{{ tc["入库"] }}</div>
           <div>
@@ -67,7 +73,6 @@ const props = defineProps<Props>();
 /* 下载迁移模板 */
 const downloadMigrationFile = async () => {
   await fileTemplate(props.download.migration);
-  Message.success("Success");
 };
 
 const modal = ref(false);

@@ -41,8 +41,6 @@
 <script setup lang="ts">
 import { updateUserPwd } from "@/api/service/user";
 
-import { getResult } from "@/utils/form";
-
 import { showUserModal } from "./bus";
 
 const t = translate("用户管理");
@@ -56,7 +54,6 @@ const form = ref({
 const submit = async () => {
   const result = await updateUserPwd(form.value.oldPassword, form.value.newPassword);
   if (result.code === 200) {
-    getResult(result, null, null);
     showUserModal.value = false;
   }
 };

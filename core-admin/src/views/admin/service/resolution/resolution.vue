@@ -177,7 +177,6 @@ import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 
 import { IQuery } from "@/interface/http/IAxios";
-import { getResult } from "@/utils/form";
 import { TableData } from "@arco-design/web-vue";
 
 import InDelete from "../../components/InDelete.vue";
@@ -249,8 +248,8 @@ function pageChange(index: number) {
 
 async function delByIds(id: string) {
   const ids = id ? [id] : selectedKeys.value;
-  const result = await delResolution(ids);
-  getResult(result, getList, null);
+  await delResolution(ids);
+  getList();
   selectedKeys.value = [];
 }
 
@@ -265,7 +264,7 @@ const save = async () => {
   } else {
     result = await addResolution(formModal.value);
   }
-  getResult(result, getList, null);
+  getList();
   showModal.value = false;
 };
 const pageSizeChange = (size: number) => {

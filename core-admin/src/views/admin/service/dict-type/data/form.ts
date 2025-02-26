@@ -1,9 +1,9 @@
 export const showForm = ref(false);
 const formObj: DictType = {
-  dictId: "",
+  id: "",
   dictName: "",
   dictType: "",
-  dictValue: ""
+  status: ""
 };
 export const form = ref<DictType>({
   ...formObj

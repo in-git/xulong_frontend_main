@@ -42,7 +42,6 @@
 import { transportPart } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
 
-import { getResult } from "@/utils/form";
 import { SelectOptionData } from "@arco-design/web-vue";
 
 import { selectedKeys, tableData } from "../data/form";
@@ -61,9 +60,7 @@ const selectStore = (id: any) => {
   storeId.value = id;
 };
 const finished = async () => {
-  const result = await transportPart(storeId.value, selectedKeys.value);
-
-  getResult(result, null, null);
+  await transportPart(storeId.value, selectedKeys.value);
 };
 onMounted(() => {
   getStores();

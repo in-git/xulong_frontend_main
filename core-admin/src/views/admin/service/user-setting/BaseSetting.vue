@@ -39,8 +39,6 @@
 <script setup lang="ts">
 import { getUserProfile, updateUserProfile } from "@/api/service/user";
 
-import { getResult } from "@/utils/form";
-
 import { getToken } from "@/store/modules/user/utils";
 import { showUserModal } from "./bus";
 import { saasInfo } from "@/api/service/user/user";
@@ -83,7 +81,6 @@ onMounted(() => {
 const submit = async () => {
   const result = await updateUserProfile(form.value);
   if (result.code === 200) {
-    getResult(result, null, null);
     showUserModal.value = false;
     getUserProfile();
   }

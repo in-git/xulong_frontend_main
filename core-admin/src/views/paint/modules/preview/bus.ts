@@ -17,6 +17,5 @@ export const send = async (immediately = false) => {
   if (result.code === 200) {
     const id = result.data.templateId || result.data.componentId;
     stageConfig.value.id = id;
-    Message.success(result.msg);
   }
 };

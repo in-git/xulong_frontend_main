@@ -1,4 +1,4 @@
-interface Field {
+export interface Field {
   fieldId: string;
   fieldName: string;
   status: string;

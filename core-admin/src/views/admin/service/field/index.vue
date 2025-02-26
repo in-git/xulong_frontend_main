@@ -117,8 +117,6 @@ import { Field } from "@/api/service/field/type";
 import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { getResult } from "@/utils/form";
-
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
@@ -168,8 +166,8 @@ async function delByIds(id: string) {
   } else {
     ids = selectedKeys.value;
   }
-  const result = await delField(ids);
-  getResult(result, getList, form.value);
+  await delField(ids);
+  getList();
   selectedKeys.value = [];
 }
 const filedOptions = [
@@ -208,11 +206,9 @@ const addNew = () => {
 const submit = async (validate: any) => {
   if (!validate.errors) {
     if (!form.value.fieldId) {
-      const res = await addField(form.value);
-      getResult(res, getList, form.value);
+      await addField(form.value);
     } else {
-      const res = await updateField(form.value);
-      getResult(res, getList, form.value);
+      await updateField(form.value);
     }
   }
 };

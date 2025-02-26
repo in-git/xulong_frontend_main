@@ -133,7 +133,7 @@ import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
 import { IMenu } from "@/api/service/menu/types";
 import { listMenu } from "@/api/service/system/menu";
 
-import { getResult, translateOptions } from "@/utils/form";
+import { translateOptions } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 
@@ -189,7 +189,7 @@ const getList = async () => {
 const deleteById = async (id: string) => {
   if (id) {
     const result = await delMenu([id]);
-    getResult(result, getList, null);
+    getList();
   }
 };
 onMounted(() => {
@@ -232,7 +232,7 @@ const save = async () => {
   } else {
     result = await addMenu(formData.value);
   }
-  getResult(result, getList, null);
+  getList();
   resetForm();
   showForm.value = false;
 };

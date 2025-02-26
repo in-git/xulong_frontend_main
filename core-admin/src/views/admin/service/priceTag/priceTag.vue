@@ -14,7 +14,7 @@
               <IconDown />
             </a-button>
             <template #content>
-              <div class="flex flex-col " style="width: 140px">
+              <div class="flex flex-col" style="width: 140px">
                 <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
                 <a-button @click="exportManifestFile">
                   {{ t["设备清单"] }}
@@ -29,13 +29,22 @@
           <a-popover trigger="click">
             <a-button>{{ t["列配置"] }}</a-button>
             <template #content>
-              <a-transfer v-model:model-value="tagTableConfig.defaultField" :data="transferColumns"
-                :title="[tc['已隐藏'], tc['已显示']]" @change="setColumns" />
+              <a-transfer
+                v-model:model-value="tagTableConfig.defaultField"
+                :data="transferColumns"
+                :title="[tc['已隐藏'], tc['已显示']]"
+                @change="setColumns"
+              />
             </template>
           </a-popover>
           <div class="flex text-nowrap items-center">
             <div>{{ t["店名"] }}</div>
-            <StoreSelector @change="getList" mode="select" class="w-[120px]" v-model="query.filterId" />
+            <StoreSelector
+              @change="getList"
+              mode="select"
+              class="w-[120px]"
+              v-model="query.filterId"
+            />
           </div>
         </div>
 
@@ -51,20 +60,28 @@
     </a-card>
     <div class="flex gap-4">
       <div class="flex items-center gap-4">
-        <span> {{ t['分辨率'] }}</span>
+        <span> {{ t["分辨率"] }}</span>
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </div>
       <div class="flex items-center gap-4">
         <span>数据范围</span>
-        <Scope v-model="query.scope" @change="search" class="w-[180px]" :include="['-', '1', '3']" />
+        <Scope
+          v-model="query.scope"
+          @change="search"
+          class="w-[180px]"
+          :include="['-', '1', '3']"
+        />
       </div>
-
-
     </div>
     <div class="flex justify-center items-center my-4">
       <div class="relative">
-        <GlobalSearch v-model:keyword="query.keyword" :placeholder="t['请输入价签编码']" @search="search" @reset="resetQuery"
-          @on-focus="condition.show = true" />
+        <GlobalSearch
+          v-model:keyword="query.keyword"
+          :placeholder="t['请输入价签编码']"
+          @search="search"
+          @reset="resetQuery"
+          @on-focus="condition.show = true"
+        />
         <div v-show="condition.show" class="condition absolute">
           <div class="flex justify-between">
             <div>{{ t["区域"] }}</div>
@@ -84,7 +101,11 @@
               </select> -->
             </div>
             <div>
-              <a-checkbox-group v-model="query.mType" :default-value="[]" :options="conditionOptions">
+              <a-checkbox-group
+                v-model="query.mType"
+                :default-value="[]"
+                :options="conditionOptions"
+              >
               </a-checkbox-group>
             </div>
 
@@ -99,18 +120,27 @@
       </div>
     </div>
     <a-card>
-      <a-table v-bind="tagTableConfig.tableConfig" v-model:selected-keys="selectedKeys" :loading="loading"
-        :size="tagTableConfig.tableConfig.size" :columns="columnsData"
-        :page-position="tagTableConfig.tableConfig.pagePosition" :bordered="{
+      <a-table
+        v-bind="tagTableConfig.tableConfig"
+        v-model:selected-keys="selectedKeys"
+        :loading="loading"
+        :size="tagTableConfig.tableConfig.size"
+        :columns="columnsData"
+        :page-position="tagTableConfig.tableConfig.pagePosition"
+        :bordered="{
           bodyCell: tagTableConfig.tableConfig.bordered.bodyCell,
           wrapper: tagTableConfig.tableConfig.bordered.wrapper,
           headerCell: tagTableConfig.tableConfig.bordered.headerCell,
           cell: tagTableConfig.tableConfig.bordered.cell
-        }" :data="tableData" :row-selection="{
+        }"
+        :data="tableData"
+        :row-selection="{
           showCheckedAll: true,
           type: 'checkbox',
           onlyCurrent: false
-        }" row-key="tagId" :pagination="{
+        }"
+        row-key="tagId"
+        :pagination="{
           pageSize: query.pageSize,
           total: query.total,
           current: query.pageNum,
@@ -119,15 +149,26 @@
           showTotal: tagTableConfig.tableConfig.pagination.showTotal,
           simple: tagTableConfig.tableConfig.pagination.simple,
           showMore: tagTableConfig.tableConfig.pagination.showMore
-        }" @filter-change="filterChange" @sorter-change="sorterChange" @page-change="pageChange"
-        @page-size-change="pageSizeChange">
+        }"
+        @filter-change="filterChange"
+        @sorter-change="sorterChange"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
         <template #index="{ rowIndex }">
           <span>{{ rowIndex + 1 }}</span>
         </template>
         <template #imgSrc="{ record }">
           <div style="height: 60px" class="flex justify-center items-center">
-            <img v-if="record.imgSrc" :src="record.imgSrc" :preview="false" class="image" height="60" width="100"
-              @error="onError(record)" />
+            <img
+              v-if="record.imgSrc"
+              :src="record.imgSrc"
+              :preview="false"
+              class="image"
+              height="60"
+              width="100"
+              @error="onError(record)"
+            />
           </div>
         </template>
         <template #rssi="{ record }">
@@ -180,9 +221,7 @@
               {{ t["下发"] }}
             </a-link>
             <a-link @click="getHistory(record)"> {{ t["记录"] }} </a-link>
-            <a-link @click="editTag(record)">
-              <IconEdit /> {{ t["编辑"] }}
-            </a-link>
+            <a-link @click="editTag(record)"> <IconEdit /> {{ t["编辑"] }} </a-link>
           </div>
         </template>
         <template #tagColor="{ record }">
@@ -192,38 +231,71 @@
     </a-card>
 
     <!-- 模态框 -->
-    <a-modal v-model:visible="showForm" :draggable="true" :title="tc['操作']" :footer="false" :mask-closable="false"
-      width="500px">
+    <a-modal
+      v-model:visible="showForm"
+      :draggable="true"
+      :title="tc['操作']"
+      :footer="false"
+      :mask-closable="false"
+      width="500px"
+    >
       <a-card :bordered="false">
         <a-form :model="form" :wrapper-col-props="{ span: 16 }" @submit-success="updateTag">
-          <a-form-item field="tagCode" :rules="{
-            required: true,
-            maxLength: 18,
-            minLength: 16,
-            message: tc['校验失败']
-          }" :label="t['价签编码']" :disabled="!getUserInfo()?.admin">
-            <a-input v-model="form.tagCode" :min-length="16" :max-length="18" allow-clear show-word-limit />
+          <a-form-item
+            field="tagCode"
+            :rules="{
+              required: true,
+              maxLength: 18,
+              minLength: 16,
+              message: tc['校验失败']
+            }"
+            :label="t['价签编码']"
+            :disabled="!getUserInfo()?.admin"
+          >
+            <a-input
+              v-model="form.tagCode"
+              :min-length="16"
+              :max-length="18"
+              allow-clear
+              show-word-limit
+            />
           </a-form-item>
 
-          <a-form-item field="location" :rules="{
-            message: tc['校验失败']
-          }" :label="t['区域']">
+          <a-form-item
+            field="location"
+            :rules="{
+              message: tc['校验失败']
+            }"
+            :label="t['区域']"
+          >
             <a-input v-model="form.location" allow-clear show-word-limit />
           </a-form-item>
 
           <!--  -->
-          <a-form-item field="resolutionId" :rules="{ message: tc['校验失败'] }" :label="t['价签尺寸']"
-            :disabled="!getUserInfo().admin">
+          <a-form-item
+            field="resolutionId"
+            :rules="{ message: tc['校验失败'] }"
+            :label="t['价签尺寸']"
+            :disabled="!getUserInfo().admin"
+          >
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
           <!--  -->
-          <a-form-item field="tagColor" :rules="{ message: tc['校验失败'] }" :label="t['价签颜色']"
-            :disabled="!getUserInfo().admin">
+          <a-form-item
+            field="tagColor"
+            :rules="{ message: tc['校验失败'] }"
+            :label="t['价签颜色']"
+            :disabled="!getUserInfo().admin"
+          >
             <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
           </a-form-item>
 
-          <a-form-item field="stationId" :rules="{ message: tc['校验失败'] }" :label="t['选取基站']"
-            :disabled="!getUserInfo().admin">
+          <a-form-item
+            field="stationId"
+            :rules="{ message: tc['校验失败'] }"
+            :label="t['选取基站']"
+            :disabled="!getUserInfo().admin"
+          >
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
 
@@ -252,12 +324,18 @@
     </a-modal>
   </div>
 
-  <a-modal v-model:visible="historyModal.show" fullscreen body-class="p-4 modal-class" :style="{
-    width: '94%',
-    height: '94%',
-    left: '3%',
-    top: '3%'
-  }" :title="t['下发队列']">
+  <a-modal
+    v-model:visible="historyModal.show"
+    fullscreen
+    body-class="p-4 modal-class"
+    :style="{
+      width: '94%',
+      height: '94%',
+      left: '3%',
+      top: '3%'
+    }"
+    :title="t['下发队列']"
+  >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
   <AssignmentVue></AssignmentVue>
@@ -280,7 +358,6 @@ import { getBindMode, isOnline } from "@/data/system/status";
 
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getUserInfo } from "@/store/modules/user/utils";
-import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
@@ -548,11 +625,9 @@ const setColumns = () => {
 
 const updateTag = async () => {
   if (form.value.tagId) {
-    const res = await updatePriceTag(form.value);
-    getResult(res, getList, form.value);
+    await updatePriceTag(form.value);
   } else {
-    const res = await addPriceTag(form.value);
-    getResult(res, getList, form.value);
+    await addPriceTag(form.value);
   }
   showForm.value = false;
 };

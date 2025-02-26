@@ -87,7 +87,7 @@ import useTableConfig from "@/hook/useTableConfig";
 
 import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
-import { getOptionLabel, getResult } from "@/utils/form";
+import { getOptionLabel } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { getColumns } from "@/views/admin/utils/form";
 
@@ -156,15 +156,15 @@ function pageChange(index: number) {
 }
 
 async function delByIds() {
-  const result = await delSendqueue(selectedKeys.value);
+  await delSendqueue(selectedKeys.value);
   selectedKeys.value = [];
-  getResult(result, getList, tableData.value);
+  getList();
   selectedKeys.value = [];
 }
 
 const retry = async (item: QueueItem) => {
   const result = await reissue(item.queueId);
-  getResult(result, getList, null);
+  getList();
 };
 
 const setColumns = () => {

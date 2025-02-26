@@ -70,7 +70,6 @@ import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
 
 import { useUploadFile } from "@/utils/file";
-import { getResult } from "@/utils/form";
 
 const t = translate("价签管理");
 const lightConfig = ref({
@@ -116,8 +115,7 @@ const upgradeHardware = async () => {
   const file = await useUploadFile("*");
   console.log(file);
 
-  const res = await updateFile(file, "/firmware/firmware/upload");
-  getResult(res.data, null, null);
+  await updateFile(file, "/firmware/firmware/upload");
 };
 
 /**
@@ -136,8 +134,6 @@ const oneKeyUpgrade = () => {
       version: upgrade.value.version
     },
     tags: props.selectedKeys
-  }).then((res) => {
-    getResult(res, null, null);
   });
 };
 
@@ -149,9 +145,6 @@ const sendLight = () => {
   light({
     ...lightConfig.value,
     tags: [...props.selectedKeys]
-  }).then((res) => {
-    getResult(res, null, null);
-    flashModal.value = false;
   });
 };
 </script>

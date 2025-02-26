@@ -69,7 +69,7 @@ export function dithered(data: dithered) {
 }
 const uploadURL = `/v2/sys/api/upload`;
 /* 上传文件 */
-export function updateFile(
+export async function updateFile(
   file: File,
   // eslint-disable-next-line default-param-last
   url: string = uploadURL,
@@ -82,11 +82,17 @@ export function updateFile(
     formData.append("type", type.toString());
   }
 
-  return Axios.post(BASE_URL + url, formData, {
+  const data = await Axios.post(BASE_URL + url, formData, {
     headers: {
       Authorization: getToken()
     }
   });
+  if (data.data.code === 500) {
+    Message.warning(data.data.msg);
+  } else {
+    Message.info(data.data.msg);
+  }
+  return data;
 }
 
 /**

@@ -36,7 +36,6 @@
 import { deleteFont, font, queryFont } from "@/api/service/font/font";
 import { Font } from "@/api/service/font/types";
 
-import { getResult } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { FileItem, Message } from "@arco-design/web-vue";
 
@@ -77,7 +76,7 @@ const success = async (payload: FileItem) => {
 
 const del = async (record: any) => {
   const result = await deleteFont(record.id);
-  getResult(result, getList, null);
+  getList();
 };
 onMounted(() => {
   getList();

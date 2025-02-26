@@ -81,7 +81,6 @@ import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 
 import { IQuery } from "@/interface/http/IAxios";
-import { getResult } from "@/utils/form";
 import { useEventBus } from "@vueuse/core";
 
 import { form, getType, productKeys, resetForm } from ".";
@@ -199,8 +198,7 @@ const search = () => {
 
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
-  const result = await delJobs(ids);
-  getResult(result, getList, null);
+  await delJobs(ids);
 };
 </script>
 

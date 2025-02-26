@@ -34,16 +34,16 @@ export const resetForm = (form: any) => {
 /*
 form:用于重置表单
 */
-export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, form: any) => {
-  if (res.code === 200) {
-    Message.success(res.msg);
-    // eslint-disable-next-line no-unused-expressions
-    !!list && list();
-    resetForm(form);
-  } else {
-    Message.warning(res.msg);
-  }
-};
+// export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, form: any) => {
+//   if (res.code === 200) {
+//     Message.success(res.msg);
+//     // eslint-disable-next-line no-unused-expressions
+//     !!list && list();
+//     resetForm(form);
+//   } else {
+//     Message.warning(res.msg);
+//   }
+// };
 
 // export const resp = async (func: any, ...arg: any) => {
 //   await func(...arg);

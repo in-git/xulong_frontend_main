@@ -8,9 +8,9 @@
         <a-form-item :label="t['字典类型']" field="dictType" required>
           <a-input v-model="form.dictType"></a-input>
         </a-form-item>
-        <a-form-item :label="t['字典值']" field="dictValue" required>
+        <!-- <a-form-item :label="t['字典值']" field="dictValue">
           <a-input v-model="form.dictValue"></a-input>
-        </a-form-item>
+        </a-form-item> -->
         <a-button :loading="loading" long type="primary" html-type="submit">
           {{ tc["确定"] }}
         </a-button>
@@ -30,7 +30,9 @@ const t = translate("字典模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  if (!form.value.dictId) {
+  console.log(form.value);
+
+  if (!form.value.id) {
     await addDictType(form.value);
   } else {
     await updateDictType(form.value);
