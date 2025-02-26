@@ -2,40 +2,23 @@
   <div>
     <div>
       <div class="production-item">
-        <a-form
-          :model="{}"
-          :wrapper-col-props="{ span: 16 }"
-          label-align="left"
-          :label-col-props="{ span: 2 }"
-        >
+        <a-form :model="{}" :wrapper-col-props="{ span: 16 }" label-align="left" :label-col-props="{ span: 2 }">
           <a-form-item :label="tc['搜索']">
             <div>
-              <a-input-search
-                v-model="query.keyword"
-                :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
-                search-button
-                allow-clear
-                @search="search"
-                @keydown.enter="search"
-                class="h-fit w-fit"
-              ></a-input-search>
+              <a-input-search v-model="query.keyword" :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`" search-button
+                allow-clear @search="search" @keydown.enter="search" class="h-fit w-fit"></a-input-search>
             </div>
           </a-form-item>
           <a-form-item :label="t['分类']">
-            <a-radio-group
-              v-model="query.category"
-              allow-clear
-              :options="categoryList"
-              @change="search"
-              v-if="categoryList.length > 0"
-            >
+            <a-radio-group v-model="query.category" allow-clear :options="categoryList" @change="search"
+              v-if="categoryList.length > 0">
             </a-radio-group>
             <span v-else class="text-gray-500">
               {{ tc["空"] }}
             </span>
           </a-form-item>
           <a-form-item :label="tc['数据范围']">
-            <Scope type="radio" v-model="query.scope" @change="getList" />
+            <Scope :include="['-', '2', '1', '0']" type="radio" v-model="query.scope" @change="getList" />
           </a-form-item>
           <a-form-item :label="t['共享']">
             <a-button-group>
@@ -49,7 +32,8 @@
             <BatchUpgrade v-bind="createConfig" />
             <BatchUpgrade v-bind="updateConfig" />
             <a-button type="outline" @click="manifestFile">
-              {{ t["导出商品清单"] }} <IconExport />
+              {{ t["导出商品清单"] }}
+              <IconExport />
             </a-button>
             <DeleteAll @confirm="confirm" />
           </a-form-item>

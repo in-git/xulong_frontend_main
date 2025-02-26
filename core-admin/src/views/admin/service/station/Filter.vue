@@ -21,7 +21,8 @@
         <div class="flex gap-4">
           <div>
             <a-form-item label="范围筛选">
-              <Scope class="w-[180px]" v-model="stationQuery.scope" @change="getStationList" />
+              <Scope :include="['-', '1', '3']" class="w-[180px]" v-model="stationQuery.scope"
+                @change="getStationList" />
             </a-form-item>
           </div>
           <a-form-item label="店名">

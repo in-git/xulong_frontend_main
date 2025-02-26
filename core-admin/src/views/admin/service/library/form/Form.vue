@@ -1,9 +1,9 @@
 <template>
   <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
-      <a-form-item label="t['素材模式']" required field="type">
+      <!-- <a-form-item label="t['素材模式']" required field="type">
         <a-radio-group v-model="libraryForm.mode" :options="modeOption"> </a-radio-group>
-      </a-form-item>
+      </a-form-item> -->
       <a-form-item :label="t['素材类型']" required field="type">
         <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
       </a-form-item>
@@ -14,15 +14,8 @@
         <a-select v-model="libraryForm.word" :options="libraryCategoryOptions"></a-select>
       </a-form-item>
       <a-form-item :label="t['素材上传']" field="uri">
-        <a-upload
-          v-model:file-list="fileList"
-          :auto-upload="false"
-          draggable
-          :disabled="!libraryForm.sizeId"
-          :limit="1"
-          :accept="accept()"
-          @change="setUri"
-        ></a-upload>
+        <a-upload v-model:file-list="fileList" :auto-upload="false" draggable :disabled="!libraryForm.sizeId" :limit="1"
+          :accept="accept()" @change="setUri"></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
       <a-form-item v-if="libraryForm.type === '1' && libraryForm.cover" :label="t['素材封面']">

@@ -24,7 +24,7 @@
           </div>
           <!-- - ,4,5 -->
           <a-form-item :label="tc['数据范围']">
-            <Scope :exclude="['1', '0', '2', '3',]" type="radio" @change="search" v-model="query.scope"></Scope>
+            <Scope :include="['-', '4', '5']" type="radio" @change="search" v-model="query.scope"></Scope>
             <!-- <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
             </a-radio-group> -->
           </a-form-item>

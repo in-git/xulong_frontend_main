@@ -3,32 +3,25 @@
     <TableHead />
     <a-card v-if="table.data.length > 0" :bordered="false" class="mt-2" :loading="table.loading">
       <ul class="g-4 w-full grid sm:grid-cols-4 lg:grid-cols-6 gap-[12px]">
-        <li
-          v-for="(item, key) in table.data"
-          :key="key"
-          class="h-full card w-full"
-          @click="selectTheme(item)"
-        >
+        <li v-for="(item, key) in table.data" :key="key" class="h-full card w-full" @click="selectTheme(item)">
           <a-card>
             <template #cover>
-              <img
-                v-if="item.items[0].background"
-                style="object-fit: contain"
-                :height="120"
-                :src="item.items[0].background"
-              />
+              <img v-if="item.items[0].background" style="object-fit: contain" :height="120"
+                :src="item.items[0].background" />
               <a-empty v-else style="height: 120px" />
             </template>
             <a-card-meta :title="item.name">
               <template #description>
-                <div @click.stop="copy(item.groupId)"><IconCopy />{{ item.groupId }}</div>
+                <div @click.stop="copy(item.groupId)">
+                  <IconCopy />{{ item.groupId }}
+                </div>
               </template>
             </a-card-meta>
 
             <template #actions>
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
 
-              <template v-if="query.scope === ENUM_DATA_SCOPE.SELF">
+              <template v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP">
                 <a-button @click.stop="del(item)">
                   <IconDelete />
                 </a-button>
@@ -42,7 +35,8 @@
                   <template #content>
                     <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
                     <a-doption @click="defaultTheme(item)">
-                      {{ tc["解绑主题"] }} <IconUnlock />
+                      {{ tc["解绑主题"] }}
+                      <IconUnlock />
                     </a-doption>
                   </template>
                 </a-dropdown>
@@ -57,11 +51,7 @@
     </a-card>
     <a-empty v-else />
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
-    <SelectDeviceGroup
-      v-if="currentTheme"
-      v-model="deviceModal"
-      :theme-id="currentTheme?.groupId"
-    ></SelectDeviceGroup>
+    <SelectDeviceGroup v-if="currentTheme" v-model="deviceModal" :theme-id="currentTheme?.groupId"></SelectDeviceGroup>
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
         <a-form-item field="name" required :label="tc['重命名']">

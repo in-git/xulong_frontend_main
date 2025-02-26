@@ -12,12 +12,12 @@
               </a-form-item>
             </div>
             <div class="flex gap-12">
-              <div>
+              <!-- <div>
                 <a-form-item label="t['模式']">
                   <a-radio-group type="button" v-model="libraryQuery.mode" allow-clear class="w-[120px]"
                     :options="modeOption" @change="listLibrary" />
                 </a-form-item>
-              </div>
+              </div> -->
               <div class="w-[300px]">
                 <a-form-item :label="t['素材类型']">
                   <a-select v-model="libraryQuery.type" allow-clear class="w-[120px]" :options="typeOptions"
@@ -33,8 +33,10 @@
               </div>
               <div class="w-[300px]">
                 <a-form-item label="t['数据范围']">
-                  <a-select allowClear v-model="libraryQuery.scope" :options="translateOptions(shareOptions, '素材库')"
-                    @change="listLibrary"></a-select>
+                  <Scope class="w-[180px]" v-model="libraryQuery.scope" @change="listLibrary" :include="['4', '-', '5']">
+                  </Scope>
+                  <!-- <a-select allowClear v-model="libraryQuery.scope" :options="translateOptions(shareOptions, '素材库')"
+                    @change="listLibrary"></a-select> -->
                 </a-form-item>
               </div>
             </div>

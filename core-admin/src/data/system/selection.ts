@@ -213,11 +213,11 @@ export const scopeOptions = [
     value: "1"
   },
   {
-    label: "本门店及所有下级门店",
+    label: "本门店及直属下级门店",
     value: "2"
   },
   {
-    label: "本门店及所有下级门",
+    label: "本门店及所有下级门店",
     value: "3"
   },
   {

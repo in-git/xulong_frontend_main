@@ -1,12 +1,6 @@
 <template>
   <div class="w-full">
-    <a-select
-      allowClear
-      v-model="modalValue"
-      v-if="mode === 'radio'"
-      :options="list"
-      @change="onChange"
-    >
+    <a-select allowClear v-model="modalValue" v-if="mode === 'radio'" :options="list" @change="onChange">
     </a-select>
     <a-radio-group v-else v-model="modalValue" :options="list" @change="onChange"></a-radio-group>
   </div>
@@ -33,7 +27,7 @@ const onChange = () => {
 };
 const getData = async () => {
   if (list.value.length > 0) return;
-  const data = await themeCategoryTree(ENUM_DATA_SCOPE.ALL);
+  const data = await themeCategoryTree(ENUM_DATA_SCOPE.PARENT_SHARED);
   list.value = data.data?.map((v: any) => {
     return {
       label: v.label,

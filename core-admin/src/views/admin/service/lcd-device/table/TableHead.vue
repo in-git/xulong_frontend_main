@@ -6,29 +6,20 @@
           <div>
             <a-form-item :label="t['输入关键字']" class="w-[200px]">
               <div>
-                <a-input-search
-                  v-model="query.keyword"
-                  :placeholder="t['设备ID,区域,模板名称']"
-                  allows-clear
-                  @keydown.enter="search"
-                  @search="search"
-                />
+                <a-input-search v-model="query.keyword" :placeholder="t['设备ID,区域,模板名称']" allows-clear
+                  @keydown.enter="search" @search="search" />
               </div>
             </a-form-item>
             <div class="flex">
               <div class="form-item">
                 <a-form-item :label="tc['是否在线']">
-                  <a-radio-group
-                    :type="'button'"
-                    v-model="query.status"
-                    @change="search"
-                    :options="translateOptions(onlineOptions, '公共模块')"
-                  ></a-radio-group>
+                  <a-radio-group :type="'button'" v-model="query.status" @change="search"
+                    :options="translateOptions(onlineOptions, '公共模块')"></a-radio-group>
                 </a-form-item>
               </div>
               <div class="form-item">
                 <a-form-item :label="tc['数据范围']">
-                  <Scope type="select" v-model="query.scope" @change="changeScope"> </Scope>
+                  <Scope :include="['-', '1', '3']" type="select" v-model="query.scope" @change="changeScope"> </Scope>
                 </a-form-item>
               </div>
               <div class="form-item">
@@ -62,7 +53,9 @@
                 {{ t["升级"] }}
               </a-button>
               <a-popover trigger="click" position="bottom">
-                <a-button>数据导入导出 <IconDown /> </a-button>
+                <a-button>数据导入导出
+                  <IconDown />
+                </a-button>
                 <template #content>
                   <div class="w-fit flex">
                     <BatchUpgrade v-bind="updateConfig" />
@@ -231,6 +224,7 @@ const batchDisplay = async (display: "1" | "0") => {
 :deep(.arco-card-header) {
   border: none;
 }
+
 .form-item {
   display: flex;
   width: 300px;

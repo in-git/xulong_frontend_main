@@ -2,7 +2,7 @@
   <div>
     <a-radio-group v-if="type === 'radio'" v-model="model" allow-clear :options="comOptions" @change="onChange"
       :type="'button'" />
-    <a-select v-else v-model="model" allow-clear :options="scopeOptions" @change="onChange" />
+    <a-select v-else v-model="model" allow-clear :options="comOptions" @change="onChange" />
   </div>
 </template>
 
@@ -14,9 +14,11 @@ const emit = defineEmits(["update:modelValue", "change"]);
 const props = withDefaults(defineProps<{
   modelValue: string | number | undefined;
   type?: "select" | "radio";
+  include?: any
   exclude?: any
 }>(), {
-  exclude: ["1", "2", "3", "4", "5", "-"]
+  exclude: [],
+  include: ["1", "2", "3", "4", "5", "-"],
 });
 const onChange = () => {
   emit("update:modelValue", model.value);
@@ -34,8 +36,16 @@ watch(
 );
 
 const comOptions = computed(() => {
+  console.log(props.include);
+  if (props.exclude.length > 0) {
+    return scopeOptions.filter((v => {
+      return props.exclude?.includes(v.value)
+    }))
+  }
+
+
   return scopeOptions.filter((v => {
-    return !props.exclude?.includes(v.value)
+    return props.include?.includes(v.value)
   }))
 })
 </script>
