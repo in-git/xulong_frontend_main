@@ -20,16 +20,13 @@
         </div>
       </a-card>
 
-      <div class="flex-1 flex gc-8">
+      <div class="flex-1 flex gap-2">
         <div class="sidebar" v-if="!stageConfig.lcd">
           <a-card :title="t['价签颜色']" :bordered="false">
             <a-list :bordered="false">
-              <a-list-item
-                v-for="(item, key) in deviceColorList"
-                :key="key"
+              <a-list-item v-for="(item, key) in deviceColorList" :key="key"
                 :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
-                @click="selectColor(item.value)"
-              >
+                @click="selectColor(item.value)">
                 {{ t[item.label] }}
               </a-list-item>
             </a-list>
@@ -38,12 +35,8 @@
 
           <a-card :bordered="false" :title="t['分屏']">
             <div class="flex p-3 gap-2">
-              <a-card
-                v-for="item in directions"
-                :key="item.direction"
-                :class="{ 'selected-screen': item.direction === stageConfig.split }"
-                @click="selectDirection(item)"
-              >
+              <a-card v-for="item in directions" :key="item.direction"
+                :class="{ 'selected-screen': item.direction === stageConfig.split }" @click="selectDirection(item)">
                 <img :src="item.image" height="46" />
               </a-card>
             </div>
@@ -52,15 +45,9 @@
         <div class="device-size flex-1">
           <a-card :title="t['价签尺寸']" :bordered="false" :body-style="{ padding: '12px' }">
             <ul class="flex">
-              <li
-                v-for="(item, key) in comList"
-                :key="key"
-                :class="{
-                  active: id == `${item.id}`
-                }"
-                class="flex justify-center items-center flex-col relative"
-                @click="selectResolution(item)"
-              >
+              <li v-for="(item, key) in comList" :key="key" :class="{
+                active: id == `${item.id}`
+              }" class="flex justify-center items-center flex-col relative" @click="selectResolution(item)">
                 <div class="shape" :style="shapeStyle(item)"></div>
                 <div class="absolute b-0 l-0 px-3">
                   {{ item.description }}
@@ -106,7 +93,7 @@ const getDeviceList = async () => {
 const props = defineProps<{
   show: boolean;
 }>();
-const setResolution = () => {};
+const setResolution = () => { };
 const selectResolution = (item: ResolutionModal) => {
   currentStage.value.components = [];
   propMode.value = true;
@@ -170,6 +157,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 @import "./style.scss";
+
 :deep(.arco-card-body) {
   padding: 0;
 }

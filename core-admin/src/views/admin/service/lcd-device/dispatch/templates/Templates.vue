@@ -2,54 +2,28 @@
   <div class="templates">
     <a-card :title="t['模板列表']" class="head">
       <template #extra>
-        <a-input-search
-          v-model="query.themeName"
-          allow-clear
-          @search="getList"
-          @keydown.enter="getList"
-        />
+        <a-input-search v-model="query.themeName" allow-clear @search="getList" @keydown.enter="getList" />
       </template>
       <div class="flex justify-between mb-3">
-        <a-pagination
-          :current="query.pageNum"
-          :total="query.total!"
-          size="mini"
-          :page-size="query.pageSize"
-          @change="onPageChange"
-          @page-size-change="pageSizeChange"
-        />
+        <a-pagination :current="query.pageNum" :total="query.total!" size="mini" :page-size="query.pageSize"
+          @change="onPageChange" @page-size-change="pageSizeChange" />
         <a-button @click="getList">
           <IconRefresh />
         </a-button>
       </div>
-      <div class="flex text-nowrap gc-8 items-center my-12">
+      <div class="flex text-nowrap gap-2 items-center my-2">
         <div>{{ tc["分类"] }}</div>
-        <LcdThemeSelector
-          :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
-          v-model="query.category"
-          @change="getList"
-        ></LcdThemeSelector>
+        <LcdThemeSelector :scoped="ENUM_DATA_SCOPE.THIS_SHOP" v-model="query.category" @change="getList">
+        </LcdThemeSelector>
       </div>
       <a-spin :loading="loading" class="w-full" v-if="templateList?.length > 0">
         <div class="grid grid-cols-2 gap-4">
-          <a-card
-            v-for="item in templateList"
-            :key="item.groupId"
-            hoverable
-            class="image-card w-full"
-            :body-style="{ padding: '0 8px' }"
-            :class="{ active: currentGroup?.groupId === item.groupId }"
-            @click="selectItem(item)"
-          >
+          <a-card v-for="item in templateList" :key="item.groupId" hoverable class="image-card w-full"
+            :body-style="{ padding: '0 8px' }" :class="{ active: currentGroup?.groupId === item.groupId }"
+            @click="selectItem(item)">
             <template #cover>
               <div class="text-center image">
-                <a-image
-                  :preview="false"
-                  class="w-full"
-                  alt="dessert"
-                  height="100px"
-                  :src="item.items[0].imgSrc"
-                />
+                <a-image :preview="false" class="w-full" alt="dessert" height="100px" :src="item.items[0].imgSrc" />
               </div>
             </template>
             <a-card-meta :title="item.name"> </a-card-meta>

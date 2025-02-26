@@ -40,13 +40,8 @@
         </a-form-item>
         <a-form-item :label="tc['广告素材']">
           <a-card :title="tc['动态新增']" class="w-full" :body-style="bodyStyle">
-            <MaterialSelector
-              v-for="(item, key) in form.materials"
-              :key="item.id"
-              :value="item"
-              @upload="upload(key)"
-              @del="delMaterial(item.id)"
-            />
+            <MaterialSelector v-for="(item, key) in form.materials" :key="item.id" :value="item" @upload="upload(key)"
+              @del="delMaterial(item.id)" />
             <template #extra>
               <a-button @click="addMaterial">{{ tc["新增"] }}</a-button>
             </template>
@@ -59,11 +54,8 @@
         <div>
           <div class="flex justify-between items-center mb-4">
             <div>
-              <a-radio-group
-                v-model="form.type"
-                type="button"
-                :options="translateOptions(objectsOptions, '公共模块')"
-              ></a-radio-group>
+              <a-radio-group v-model="form.type" type="button"
+                :options="translateOptions(objectsOptions, '公共模块')"></a-radio-group>
             </div>
             <div>
               <a-input placeholder="请输入设备ID" v-model="keyword"></a-input>
@@ -92,21 +84,13 @@
             <a-radio-group v-model="form.timeType" :options="planOptions"></a-radio-group>
           </div>
         </template>
-        <div class="flex gr-8 flex-col">
+        <div class="flex gap-2 flex-col">
           <div v-if="form.timeType === ScheduleTypeEnum.WEEKLY">
             <WeekPicker v-model="form.week" />
           </div>
 
-          <TimeSelector
-            v-for="(item, key) in form.publishTime"
-            :key="key"
-            :value="item"
-            :type="form.timeType"
-            @del="delTime(item.id)"
-            @update:week="updateWeek"
-            :item="item"
-            @change="updateItem"
-          ></TimeSelector>
+          <TimeSelector v-for="(item, key) in form.publishTime" :key="key" :value="item" :type="form.timeType"
+            @del="delTime(item.id)" @update:week="updateWeek" :item="item" @change="updateItem"></TimeSelector>
         </div>
         <template #extra>
           <a-button @click="addTime">{{ tc["新增"] }}</a-button>

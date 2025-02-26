@@ -1,17 +1,15 @@
 <template>
   <div class="queue">
     <a-card class="mb-4">
-      <div class="flex gc-16 justify-between">
+      <div class="flex gc-4 justify-between">
         <div>{{ t["下发队列"] }}</div>
         <div>
           <a-dropdown>
-            <a-button type="text">{{ t["按时间补发"] }} <IconDown /></a-button>
+            <a-button type="text">{{ t["按时间补发"] }}
+              <IconDown />
+            </a-button>
             <template #content>
-              <a-doption
-                v-for="(item, key) in reissueTimeList"
-                :key="key"
-                @click="reissueWithTime(item.value)"
-              >
+              <a-doption v-for="(item, key) in reissueTimeList" :key="key" @click="reissueWithTime(item.value)">
                 {{ t[item.label] }}
               </a-doption>
             </template>
@@ -20,19 +18,12 @@
       </div>
     </a-card>
     <a-card>
-      <a-table
-        :pagination="{
-          pageSize: tableConfig.pageSize,
-          current: query.pageNum,
-          total: query.total,
-          showTotal: true
-        }"
-        size="medium"
-        :loading="tableLoading"
-        :columns="columns"
-        :data="tableData"
-        @page-change="pageChange"
-      >
+      <a-table :pagination="{
+        pageSize: tableConfig.pageSize,
+        current: query.pageNum,
+        total: query.total,
+        showTotal: true
+      }" size="medium" :loading="tableLoading" :columns="columns" :data="tableData" @page-change="pageChange">
         <template #progress="{ record }">
           <a-progress :percent="progress(record).percent" :status="progress(record).status" />
         </template>

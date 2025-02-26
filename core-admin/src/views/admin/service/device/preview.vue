@@ -1,16 +1,12 @@
 <template>
-  <div class="preview flex justify-center items-center" @wheel.prevent="onWheel">
+  <div class="preview flex-1 flex justify-center items-center" @wheel.prevent="onWheel">
     <div class="dispatch">
       <a-card hoverable>
         <div class="flex justify-between">
           <span>{{ t["预览"] }}</span>
           <div class="flex">
-            <a-select
-              v-model="stationId"
-              :options="stationList"
-              style="width: 160px"
-              :placeholder="t['请选择基站']"
-            ></a-select>
+            <a-select v-model="stationId" :options="stationList" style="width: 160px"
+              :placeholder="t['请选择基站']"></a-select>
             <a-button :loading="loading" type="primary" @click="save">
               {{ t["下发"] }}
             </a-button>
@@ -92,17 +88,20 @@ const save = async () => {
   background-color: #eee;
   position: relative;
   overflow: hidden;
+
   .dispatch {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
   }
+
   .image-container {
     height: calc(100% - 100px);
     overflow: hidden;
     padding: 20px;
     width: 100%;
+
     img {
       max-width: 100%;
       transform-origin: 50% 30%;

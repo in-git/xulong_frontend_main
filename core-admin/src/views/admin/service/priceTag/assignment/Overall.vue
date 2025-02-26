@@ -1,24 +1,18 @@
 <template>
-  <div class="overall flex gap-2 flex-col gr-4">
+  <div class="overall flex gap-2 flex-col ">
     <div class="flex justify-between items-center head">
       <span>{{ t["门店列表"] }} 【{{ storeList.length }}】</span>
-      <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
-        >{{ tc["确定"] }}
+      <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm">{{ tc["确定"] }}
       </a-button>
     </div>
     <div class="flex gap-2 flex-1">
       <div class="flex-1 source">
         <a-card :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-[12px]">{{ t["源门店"] }}</span></template
-          >
+            <span class="text-[12px]">{{ t["源门店"] }}</span></template>
           <ul>
-            <li
-              v-for="(item, key) in storeList"
-              :key="key"
-              :class="{ active: item.value === sourceId }"
-              @click="sourceId = item.value"
-            >
+            <li v-for="(item, key) in storeList" :key="key" :class="{ active: item.value === sourceId }"
+              @click="sourceId = item.value">
               {{ item.label }}
             </li>
           </ul>
@@ -33,15 +27,10 @@
             <span class="text-[12px]">{{ t["目标门店"] }}</span>
           </template>
           <ul>
-            <li
-              v-for="(item, key) in storeList"
-              :key="key"
-              :class="{
-                active: item.value === targetId,
-                disabled: item.value === sourceId
-              }"
-              @click="targetId = item.value"
-            >
+            <li v-for="(item, key) in storeList" :key="key" :class="{
+              active: item.value === targetId,
+              disabled: item.value === sourceId
+            }" @click="targetId = item.value">
               {{ item.label }}
             </li>
           </ul>
@@ -82,6 +71,7 @@ onMounted(() => {
   background: var(--color-bg-3);
   height: 100%;
   font-size: 12px;
+
   ul {
     display: flex;
     flex-direction: column;
@@ -90,6 +80,7 @@ onMounted(() => {
     height: 100%;
     background: var(--color-bg-3);
     padding: 8px;
+
     li {
       background: var(--color-bg-3);
       height: 32px;
@@ -99,6 +90,7 @@ onMounted(() => {
       cursor: pointer;
       font-size: 12px;
       border-bottom: 1px solid #eee;
+
       &:hover {
         background: #eee;
       }
@@ -109,12 +101,14 @@ onMounted(() => {
       color: white;
       pointer-events: none;
     }
+
     li.disabled {
       background-color: #ddd;
       color: #666;
       cursor: not-allowed;
     }
   }
+
   .head {
     background: var(--color-bg-3);
     line-height: 42px;

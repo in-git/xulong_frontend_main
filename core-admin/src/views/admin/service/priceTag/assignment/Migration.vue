@@ -1,9 +1,11 @@
 <template>
   <div class="migration h-full justify-center items-center flex">
-    <div class="file w-90 h-90 flex justify-center items-center flex-col text-center gr-12">
+    <div class="file w-90 h-90 flex justify-center items-center flex-col text-center gap-3">
       <icon-drive-file size="48" />
       <div>
-        <a-button type="primary" @click="upload"> {{ t["上传文件"] }} <IconUpload /> </a-button>
+        <a-button type="primary" @click="upload"> {{ t["上传文件"] }}
+          <IconUpload />
+        </a-button>
       </div>
       <div>
         <a-link @click="download">
@@ -12,7 +14,7 @@
       </div>
     </div>
     <a-modal v-model:visible="visible" :title="t['结果']">
-      <div v-if="visible" class="flex gc-8">
+      <div v-if="visible" class="flex gap-2">
         <UploadResult v-bind="uploadResult"></UploadResult>
       </div>
     </a-modal>
@@ -52,6 +54,7 @@ const upload = async () => {
 .migration {
   background: var(--color-bg-3);
   height: calc(100%);
+
   .file {
     border: 2px dashed #aaa;
     background: var(--color-bg-3);

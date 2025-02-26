@@ -1,13 +1,7 @@
 <template>
   <div class="flex justify-center items-center global-search">
     <div class="flex search-input">
-      <input
-        v-model="kw"
-        :placeholder="placeholder"
-        @keydown.enter="search"
-        @blur="onBlur"
-        @focus="onFocus"
-      />
+      <input v-model="kw" :placeholder="placeholder" @keydown.enter="search" @focus="onFocus" />
       <!-- <a-button size="large" status="danger" @click="refresh">
           {{ tc["重置"] }}
         </a-button> -->
@@ -24,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-const emit = defineEmits(["search", "update:keyword", "reset", "onBlur", "onFocus"]);
+const emit = defineEmits(["search", "update:keyword", "reset", "onFocus"]);
 
 const kw = ref("");
 const props = defineProps<{
@@ -40,9 +34,7 @@ const search = () => {
   emit("search", kw.value);
 };
 
-const onBlur = () => {
-  emit("onBlur");
-};
+
 const onFocus = () => {
   emit("onFocus");
 };
@@ -53,11 +45,13 @@ const onFocus = () => {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
+
   &:hover {
     .search-button {
       opacity: 1;
     }
   }
+
   input {
     width: 400px;
     border: 2px solid #111;
@@ -77,16 +71,20 @@ const onFocus = () => {
     cursor: pointer;
 
     opacity: 0;
+
     &:hover {
       background-color: #333;
     }
+
     &:active {
       background-color: #666;
     }
+
     div {
       height: 100%;
       line-height: 40px;
       text-align: center;
+
       &:hover {
         background-color: rgb(73, 73, 73);
       }

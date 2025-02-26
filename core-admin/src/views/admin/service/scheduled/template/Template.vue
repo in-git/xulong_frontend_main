@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t['选择模板']">
-      <div class="flex gc-8">
+      <div class="flex gap-2">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
             <template #count="{ record }">
@@ -11,7 +11,7 @@
         </div>
         <div class="flex-1">
           <a-card>
-            <ul class="list flex flex-col gr-4">
+            <ul class="list flex flex-col ">
               <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
                 <div class="text-nowrap">
                   {{ item.desc }}

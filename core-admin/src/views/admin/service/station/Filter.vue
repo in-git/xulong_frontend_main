@@ -3,21 +3,21 @@
     <a-card title="搜索">
       <a-form :model="{}" auto-label-width>
         <div class="flex gap-12">
-          <div>
-            <a-form-item :label="t['基站名称']">
-              <a-input v-model="stationQuery.stationName" style="width: fit-content" @keydown.enter="getStationList"
-                allow-clear></a-input>
-            </a-form-item>
-          </div>
-          <div>
+
+
+          <!-- <div>
             <a-form-item :label="t['基站编码']">
               <a-input v-model="stationQuery.stationNum" style="width: fit-content" @keydown.enter="getStationList"
                 allow-clear></a-input>
-              <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
-            </a-form-item>
-          </div>
-        </div>
 
+            </a-form-item>
+          </div> -->
+        </div>
+        <a-form-item :label="t['基站名称']">
+          <a-input v-model="stationQuery.stationName" style="width: fit-content" @keydown.enter="getStationList"
+            allow-clear></a-input>
+          <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
+        </a-form-item>
         <div class="flex gap-4">
           <div>
             <a-form-item label="范围筛选">

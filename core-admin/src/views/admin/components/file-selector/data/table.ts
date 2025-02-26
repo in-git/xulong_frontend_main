@@ -1,4 +1,5 @@
 import { Library } from "@/api/service/library/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { SelectOption } from "@arco-design/web-vue";
 
@@ -15,7 +16,7 @@ const query: IQuery = {
   pageSize: 20,
   total: 0,
   sizeId: "",
-  scope: "3",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED,
   name: "",
   type: "",
   orderByColumn: "res_id",

@@ -9,41 +9,19 @@
       </template>
       <template #extra>
         <div class="flex gap-2">
-          <a-pagination
-            simple
-            :current="query.pageNum"
-            :total="query.total"
-            :page-size="query.pageSize"
-            @change="pageChange"
-          ></a-pagination>
+          <a-pagination simple :current="query.pageNum" :total="query.total" :page-size="query.pageSize"
+            @change="pageChange">
+          </a-pagination>
         </div>
       </template>
-      <a-input-search
-        v-model="query.templateName"
-        :placeholder="t['请输入模板名称']"
-        class="mb-2"
-        @keydown.enter="search"
-        @search="search"
-      ></a-input-search>
+      <a-input-search v-model="query.templateName" :placeholder="t['请输入模板名称']" class="mb-2" @keydown.enter="search"
+        @search="search"></a-input-search>
       <a-spin :loading="loading" class="w-full h-full">
         <a-row>
-          <a-col
-            v-for="(item, key) in templateList"
-            :key="key"
-            :sm="{ span: 24 }"
-            :lg="{ span: 12 }"
-            :md="{ span: 12 }"
-            class="cursor-pointer p-4"
-            @click="selectItem(item)"
-          >
+          <a-col v-for="(item, key) in templateList" :key="key" :sm="{ span: 24 }" :lg="{ span: 12 }" :md="{ span: 12 }"
+            class="cursor-pointer p-4" @click="selectItem(item)">
             <a-card :class="{ active: form.templateId === item.templateId }">
-              <a-image
-                :src="item.imgSrc"
-                width="100%"
-                height="80px"
-                :preview="false"
-                :description="item.templateName"
-              >
+              <a-image :src="item.imgSrc" width="100%" height="80px" :preview="false" :description="item.templateName">
               </a-image>
             </a-card>
           </a-col>
@@ -64,7 +42,7 @@ import { ITemplate } from "@/api/service/template/types";
 import { IQuery } from "@/interface/http/IAxios";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
-import { deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
+import { currentScreen, deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
 
 const t = translate("绑定下发");
 const templateList = ref<Array<ITemplate>>([]);
@@ -79,7 +57,7 @@ const query = ref<Required<IQuery>>({
   major: ENUM_MAJOR.MAIN,
   orderByColumn: "create_time",
   isAsc: "desc",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 const getList = async () => {
   try {
@@ -104,6 +82,9 @@ const pageChange = (num: number) => {
 
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
+  if (item.goodsList?.length === 1) {
+    currentScreen.value = 'a'
+  }
   if (!goodsList.value) {
     goodsList.value = [
       {
@@ -114,6 +95,8 @@ const selectItem = async (item: ITemplate) => {
   } else {
     goodsList.value = item.goodsList as any;
   }
+
+
   const { data } = await preview({
     templateId: form.value.templateId,
     goodsList: goodsList.value,
@@ -146,11 +129,17 @@ watch(showDispatch, async () => {
 <style lang="scss" scoped>
 .active {
   border: 1px solid rgb(var(--primary-6));
+
   ::v-deep(.arco-image) {
     filter: opacity(1) !important;
   }
 }
+
 :deep(.arco-card-body) {
   height: 100%;
+}
+
+.template-list {
+  width: 300px;
 }
 </style>

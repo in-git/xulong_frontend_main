@@ -10,23 +10,14 @@
 
     <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" :label="t['关联模板']">
       <a-card class="w-full">
-        <div class="flex gr-8 flex-col">
-          <div
-            v-for="(item, key) in getFiledList()"
-            :key="key"
-            class="flex gc-8 justify-between w-full"
-          >
+        <div class="flex gap-2 flex-col">
+          <div v-for="(item, key) in getFiledList()" :key="key" class="flex gap-2 justify-between w-full">
             <div style="width: 120px">
               {{ tg[item.title] }}
             </div>
 
-            <a-select
-              v-model="form.templateList![key].template"
-              :placeholder="t['选择模板']"
-              style="width: 160px"
-              :options="refTemplateOptions"
-              allow-clear
-            ></a-select>
+            <a-select v-model="form.templateList![key].template" :placeholder="t['选择模板']" style="width: 160px"
+              :options="refTemplateOptions" allow-clear></a-select>
           </div>
         </div>
       </a-card>

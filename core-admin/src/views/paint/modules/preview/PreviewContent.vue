@@ -12,7 +12,7 @@
             <IconDown />
           </a-button>
           <template #content>
-            <div class="flex gr-4 flex-col">
+            <div class="flex  flex-col">
               <div class="flex gap-2 text-gray-500">
                 <div class="text-[12px]">
                   {{ t["模板尺寸"] }}
@@ -110,10 +110,12 @@ onUnmounted(() => {
   background-color: #f8f8f8;
   color: black;
   max-height: 500px;
+
   .container-header {
     background-color: white;
     line-height: 24px;
   }
+
   .dispatch {
     background-color: var(--primary);
     border-radius: 4px;
@@ -126,6 +128,7 @@ onUnmounted(() => {
   img {
     object-fit: contain;
   }
+
   .tags {
     background-color: #333;
     color: white;

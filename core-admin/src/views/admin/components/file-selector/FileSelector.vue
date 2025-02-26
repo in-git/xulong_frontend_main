@@ -45,6 +45,7 @@ onUnmounted(() => {
   min-width: 900px;
   height: 90%;
   background: white;
+  z-index: 1000;
   z-index: 100;
   border-radius: 4px;
   box-shadow: 0 0 15px #80808081;

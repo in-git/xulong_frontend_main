@@ -14,7 +14,7 @@
               <IconDown />
             </a-button>
             <template #content>
-              <div class="flex flex-col gr-4" style="width: 140px">
+              <div class="flex flex-col " style="width: 140px">
                 <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
                 <a-button @click="exportManifestFile">
                   {{ t["设备清单"] }}
@@ -49,10 +49,17 @@
         </div>
       </div>
     </a-card>
-    <div>
-      <a-form-item :label="t['分辨率']">
+    <div class="flex gap-4">
+      <div class="flex items-center gap-4">
+        <span> {{ t['分辨率'] }}</span>
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
-      </a-form-item>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>数据范围</span>
+        <Scope v-model="query.scope" @change="search" class="w-[180px]" :include="['-', '1', '3']" />
+      </div>
+
+
     </div>
     <div class="flex justify-center items-center my-4">
       <div class="relative">
@@ -66,10 +73,10 @@
             </div>
           </div>
           <a-divider margin="8px" />
-          <div class="flex flex-col gr-12">
+          <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <div class="text-nowrap">{{ t["范围"] }}</div>
-              <Scope v-model="query.scope" class="w-[180px]" :include="['-', '1', '3']" />
+
               <!-- <select v-model="query.scope" style="width: 120px" @change="getList">
                 <option v-for="(item, key) in scopeOptions" :key="key" :value="item.value">
                   {{ item.label }}
@@ -604,4 +611,3 @@ const copy = (text: string) => {
 <style scope lang="scss">
 @import "./index";
 </style>
-./data/columns ./data/form ./data/options

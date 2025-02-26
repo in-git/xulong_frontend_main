@@ -17,6 +17,7 @@ export const libraryForm = ref<Library>({
   share: "0",
   status: "0",
   oss: "0",
-  cover: ""
+  cover: "",
+  mode: "0"
 });
 export const showLibraryForm = ref(false);

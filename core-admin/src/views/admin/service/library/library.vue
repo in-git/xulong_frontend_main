@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full gc-8 flex-col library relative">
+  <div class="flex h-full gap-2 flex-col library relative">
     <CardHead></CardHead>
     <CardVue></CardVue>
     <a-drawer v-model:visible="showLibraryForm" title="Create" width="400px" :footer="false">

@@ -41,7 +41,7 @@ import { IQuery } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 
-import { ENUM_MAJOR } from "@/enum/system.enum";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
@@ -58,7 +58,8 @@ const templateQuery = ref<IQuery>({
   total: 0,
   major: ENUM_MAJOR.MAIN,
   isAsc: "asc",
-  orderByColumn: "create_time"
+  orderByColumn: "create_time",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 const swapSort = () => {
   templateQuery.value.isAsc = templateQuery.value.isAsc === "asc" ? "desc" : "asc";

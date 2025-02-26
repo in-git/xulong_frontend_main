@@ -13,14 +13,8 @@
         <div class="flex">
           <div class="flex gap-2">
             <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
-            <a-input-search
-              v-model="query.templateName"
-              search-button
-              :placeholder="t['请输入模板名称']"
-              allow-clear
-              @keydown.enter="search"
-              @search="search"
-            ></a-input-search>
+            <a-input-search v-model="query.templateName" search-button :placeholder="t['请输入模板名称']" allow-clear
+              @keydown.enter="search" @search="search"></a-input-search>
           </div>
           <a-divider direction="vertical" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
@@ -29,33 +23,19 @@
     </a-card>
 
     <a-card :bordered="false">
-      <a-table
-        v-model:selectedKeys="selectedKeys"
-        column-resizable
-        page-position="bottom"
-        :columns="watchColumn"
-        :data="tableData"
-        :loading="loading"
-        :row-selection="{
+      <a-table v-model:selectedKeys="selectedKeys" column-resizable page-position="bottom" :columns="watchColumn"
+        :data="tableData" :loading="loading" :row-selection="{
           type: 'checkbox',
           showCheckedAll: true,
           onlyCurrent: false
-        }"
-        :bordered="false"
-        size="medium"
-        row-key="templateId"
-        :pagination="{
+        }" :bordered="false" size="medium" row-key="templateId" :pagination="{
           pageSize: query.pageSize,
           total: query.total,
           current: query.pageNum,
           showJumper: true,
           showPageSize: true,
           showTotal: true
-        }"
-        @filter-change="filterChange"
-        @page-change="pageChange"
-        @page-size-change="pageSizeChange"
-      >
+        }" @filter-change="filterChange" @page-change="pageChange" @page-size-change="pageSizeChange">
         <template #index="{ rowIndex }">
           <span>{{ rowIndex + 1 }}</span>
         </template>
@@ -110,25 +90,14 @@
       </a-table>
     </a-card>
 
-    <a-modal
-      v-model:visible="modelBox"
-      draggable
-      :footer="false"
-      :title="t['操作']"
-      width="600px"
-      @close="resetForm"
-    >
+    <a-modal v-model:visible="modelBox" draggable :footer="false" :title="t['操作']" width="600px" @close="resetForm">
       <a-form :model="form" auto-label-width @submit-success="saveOrUpdate">
-        <a-form-item
-          field="templateName"
-          :label="t['模板名称']"
-          :rules="{
-            required: true,
-            minLength: 2,
-            maxLength: 50,
-            message: tc['校验失败']
-          }"
-        >
+        <a-form-item field="templateName" :label="t['模板名称']" :rules="{
+          required: true,
+          minLength: 2,
+          maxLength: 50,
+          message: tc['校验失败']
+        }">
           <a-input v-model.trim="form.templateName" />
         </a-form-item>
 
@@ -156,28 +125,16 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item
-          v-if="form.major === ENUM_MAJOR.MAIN"
-          field="templateColor"
-          :label="t['关联模板']"
-        >
-          <div class="flex gr-8 flex-col">
-            <div
-              v-for="(item, key) in form.templateList"
-              :key="key"
-              class="flex gc-8 justify-between w-full"
-            >
+        <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" field="templateColor" :label="t['关联模板']">
+          <div class="flex gap-2 flex-col">
+            <div v-for="(item, key) in form.templateList" :key="key" class="flex gap-2 justify-between w-full">
               <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
                 <template v-for="(item, key) in paramOptions" :key="key">
                   <a-option :value="item.value">{{ ts[item.label] }}</a-option>
                 </template>
               </a-select>
-              <a-select
-                v-model="item.template"
-                :placeholder="t['选择模板']"
-                style="width: 160px"
-                :options="refTemplateOptions"
-              ></a-select>
+              <a-select v-model="item.template" :placeholder="t['选择模板']" style="width: 160px"
+                :options="refTemplateOptions"></a-select>
               <a-button @click="form.templateList[key].template = ''">{{ tc["取消"] }}</a-button>
             </div>
           </div>
@@ -191,25 +148,11 @@
       </a-form>
     </a-modal>
 
-    <a-modal
-      v-model:visible="newTemplate.show"
-      :title="t['复制模板']"
-      :footer="false"
-      width="400px"
-    >
+    <a-modal v-model:visible="newTemplate.show" :title="t['复制模板']" :footer="false" width="400px">
       <div class="my-12">
-        <a-input
-          v-model="newTemplate.rename"
-          size="large"
-          :placeholder="t['请输入模板名称']"
-        ></a-input>
-        <a-button
-          size="large"
-          type="primary"
-          class="w-full mt-3"
-          :disabled="newTemplate.rename.length === 0"
-          @click="submit"
-        >
+        <a-input v-model="newTemplate.rename" size="large" :placeholder="t['请输入模板名称']"></a-input>
+        <a-button size="large" type="primary" class="w-full mt-3" :disabled="newTemplate.rename.length === 0"
+          @click="submit">
           {{ tc["确定"] }}
         </a-button>
       </div>

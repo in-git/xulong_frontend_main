@@ -1,13 +1,7 @@
 <template>
   <div class="h-full px-4" style="background-color: #f8f8f8">
     <div>
-      <a-form
-        size="medium"
-        :model="form"
-        :label-col-props="{ span: 4 }"
-        layout="vertical"
-        @submit-success="submit"
-      >
+      <a-form size="medium" :model="form" :label-col-props="{ span: 4 }" layout="vertical" @submit-success="submit">
         <div>
           <div>
             <a-card class="mb-2" :title="t['任务名称']">
@@ -22,10 +16,7 @@
                 <a-radio-group v-model="form.type" type="button" :options="planOptions" />
               </a-form-item>
 
-              <div
-                style="height: 120px; background-color: #f8f8f8"
-                class="py-4 flex justify-center items-center"
-              >
+              <div style="height: 120px; background-color: #f8f8f8" class="py-4 flex justify-center items-center">
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
                     <a-range-picker v-model="form.rangDate" show-time />
@@ -66,7 +57,7 @@
             <div v-if="form.fields.length > 0" class="overflow">
               <template v-for="(post, index) of form.fields" :key="index">
                 <a-form-item :label="post.label">
-                  <div class="flex gc-8 items-center">
+                  <div class="flex gap-2 items-center">
                     <a-select v-model="post.label" :options="filedList" style="width: 120px">
                     </a-select>
                     <a-input-number v-model="post.value" :step="0.01" :min="0" />
@@ -74,7 +65,7 @@
                     </a-select>
                     <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
-                  </a-input-number> -->
+  </a-input-number> -->
                     <a-button @click="handleDelete(index)">
                       <IconDelete />
                     </a-button>
@@ -151,6 +142,7 @@ const submit = (data: any) => {
   max-height: 350px;
   overflow-x: hidden;
 }
+
 input[type="number"] {
   border: 1px solid gray;
   height: 28px;
