@@ -65,9 +65,6 @@
                 :options="translateOptions(objectsOptions, '公共模块')"
               ></a-radio-group>
             </div>
-            <div>
-              <a-input placeholder="请输入设备ID" v-model="keyword"></a-input>
-            </div>
           </div>
 
           <div>

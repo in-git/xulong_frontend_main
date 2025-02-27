@@ -1,5 +1,9 @@
 <template>
   <div>
+    <div class="flex mb-4">
+      <a-input allow-clear placeholder="请输入设备ID" v-model="keyword"></a-input>
+      <a-button type="primary" @click="list">搜索</a-button>
+    </div>
     <a-table
       v-model:selected-keys="form.objects"
       :data="table.data"
@@ -39,9 +43,7 @@ const table = ref<TableConfig<LibrarySize>>({
   data: [],
   loading: false
 });
-const props = defineProps<{
-  keyword: string;
-}>();
+const keyword = ref();
 // 查询参数
 const query = ref<IQuery>({
   pageNum: 1,
@@ -49,7 +51,7 @@ const query = ref<IQuery>({
   total: 0,
   mType: ["0", "1", "2", "3"],
   keyword: "",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 
 const list = async () => {
@@ -89,17 +91,6 @@ const pageChange = (page: number) => {
 };
 
 const onChange = () => {};
-
-watch(
-  props,
-  () => {
-    query.value.keyword = props.keyword;
-    list();
-  },
-  {
-    deep: true
-  }
-);
 </script>
 
 <style lang="scss" scoped></style>

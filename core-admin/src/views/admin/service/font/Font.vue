@@ -66,12 +66,12 @@ const getList = async () => {
 const success = async (payload: FileItem) => {
   const { data } = payload.response;
   console.log(data);
-  const res = await font({
+  await font({
     name: payload.name,
     path: data
   });
   getList();
-  Message.success("成功上传");
+  Message.success("Success");
 };
 
 const del = async (record: any) => {

@@ -72,5 +72,9 @@ export const fields = [
   {
     key: "sku",
     label: "商品SKU"
+  },
+  {
+    key: "supplier",
+    label: "供应商"
   }
 ];

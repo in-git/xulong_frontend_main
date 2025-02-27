@@ -46,7 +46,7 @@
             :label-col-props="{ span: 8 }"
             :wrapper-col-props="{ span: 16 }"
             :field="item.key"
-            :label="t[item.label]"
+            :label="t[item.label] || item.label"
             allow-clear
           >
             <a-input v-model="(form as any)[item.key]" allow-clear />
@@ -89,10 +89,9 @@ const validate = async () => {
       if (!res.code) {
         form.value.barCode = "";
         form.value.goodsName = "";
-        Message.warning(res.msg);
         return;
       }
-      Message.success(res.msg);
+
       showGoods.value = false;
       props.getList();
     }

@@ -2,9 +2,14 @@
   <div class="table-container">
     <a-card class="mb-3" :bordered="false">
       <div class="flex justify-between">
-        <a-button type="primary" @click="addNew">
-          {{ tc["新增"] }}
-        </a-button>
+        <div class="flex">
+          <a-button type="primary" @click="addNew">
+            {{ tc["新增"] }}
+          </a-button>
+          <a-button @click="search">
+            {{ tc["搜索"] }}
+          </a-button>
+        </div>
         <div class="flex">
           <div class="flex gap-2">
             <a-input-search
