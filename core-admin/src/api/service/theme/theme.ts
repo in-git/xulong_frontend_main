@@ -112,7 +112,9 @@ export const themeCategoryTree = (scope: ENUM_DATA_SCOPE) =>
     url: `theme/category/tree`,
     method: "get",
     params: {
-      scope
+      scope,
+      orderByColumn: "create_time",
+      isAsc: "desc"
     }
   });
 

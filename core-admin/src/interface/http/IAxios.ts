@@ -3,7 +3,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 export type IQuery<T = Record<string, any>> = {
   pageNum: number;
   pageSize: number;
-  isAsc?: "desc" | "asc" | string;
+  isAsc?: "desc" | "asc";
   orderByColumn?: string;
   total?: number;
   scope?: ENUM_DATA_SCOPE;

@@ -1,7 +1,7 @@
 import { ThemeCategory } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
-export const queryObj: any = {
+export const queryObj = {
   categoryName: "",
   scope: ENUM_DATA_SCOPE.THIS_SHOP
 };
@@ -11,7 +11,8 @@ export const table = useTable<ThemeCategory>({
 // 查询参数
 export const query = useQuery({
   ...queryObj,
-  scope: ENUM_DATA_SCOPE.THIS_SHOP
+  orderByColumn: "create_time",
+  isAsc: "desc"
 });
 
 // 已选中的元素数组
