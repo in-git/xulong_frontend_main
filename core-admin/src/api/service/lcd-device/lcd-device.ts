@@ -1,7 +1,6 @@
 import http from "@/api/config/http";
 import { IQuery } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
-import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";
 

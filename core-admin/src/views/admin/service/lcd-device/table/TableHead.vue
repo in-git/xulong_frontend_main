@@ -116,7 +116,9 @@
           <a-button-group>
             <TranslateByStore v-if="false" />
             <Translate v-if="false" />
-            <a-button @click="combinedScreen" :disabled="keys.length < 2">联屏</a-button>
+            <a-button v-if="false" @click="combinedScreen" :disabled="keys.length < 2">
+              联屏
+            </a-button>
             <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
               回收
             </a-button>
