@@ -1,7 +1,7 @@
 <template>
   <div>
     <span v-auth>
-      <a-button @click="visible = true">批量上传</a-button>
+      <a-button @click="visible = true">{{ tc["批量上传"] }}</a-button>
     </span>
 
     <a-modal v-model:visible="visible" :maskClosable="false">
@@ -38,6 +38,7 @@ import { typeOptions, sizeOptions } from "../data/options";
 import { RequestOption } from "@arco-design/web-vue";
 import { checkResource, createMediaForm, uploadMediaFile } from "./utils";
 const t = translate("素材库");
+const tc = translate("公共模块");
 
 const fileList = ref();
 const url = ref();

@@ -1,10 +1,8 @@
 <template>
   <div>
-    <a-card title="搜索">
+    <a-card :title="tc['搜索']">
       <a-form :model="{}" auto-label-width>
         <div class="flex gap-12">
-
-
           <!-- <div>
             <a-form-item :label="t['基站编码']">
               <a-input v-model="stationQuery.stationNum" style="width: fit-content" @keydown.enter="getStationList"
@@ -14,18 +12,16 @@
           </div> -->
         </div>
         <a-form-item :label="t['基站名称']">
-          <a-input v-model="stationQuery.stationName" style="width: fit-content" @keydown.enter="getStationList"
-            allow-clear></a-input>
+          <a-input
+            v-model="stationQuery.stationName"
+            style="width: fit-content"
+            @keydown.enter="getStationList"
+            allow-clear
+          ></a-input>
           <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
         </a-form-item>
         <div class="flex gap-4">
-          <div>
-            <a-form-item label="范围筛选">
-              <Scope :include="['-', '1', '3']" class="w-[180px]" v-model="stationQuery.scope"
-                @change="getStationList" />
-            </a-form-item>
-          </div>
-          <a-form-item label="店名">
+          <a-form-item :label="t['店名']">
             <div class="w-[180px]">
               <StoreSelector @change="emit('search')" v-model="stationQuery.filterId" />
             </div>
@@ -89,5 +85,6 @@ const openModal = () => {
 </script>
 
 <style lang="scss" scoped>
-.arco-form-item {}
+.arco-form-item {
+}
 </style>

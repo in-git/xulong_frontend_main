@@ -1,15 +1,33 @@
 <template>
   <div class="h-full">
-    <ul class="grid" v-if="libraryTable.data.length > 0">
-      <li v-for="(item, key) in libraryTable.data" :key="key" class="card-item" @click="selectItem(item)">
-        <a-card :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
-          :body-style="{ padding: '8px', height: 'fit-content' }">
+    <ul class="grid grid-cols-6 gap-2 p-2" v-if="libraryTable.data.length > 0">
+      <li
+        v-for="(item, key) in libraryTable.data"
+        :key="key"
+        class="card-item"
+        @click="selectItem(item)"
+      >
+        <a-card
+          :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
+          :body-style="{ padding: '8px', height: 'fit-content' }"
+        >
           <template #cover>
             <div class="text-center p-2 media">
-              <a-image v-if="item.type.includes('0')" height="80" width="120" fit="contain" :src="item.uri"
-                :preview="false">
+              <a-image
+                v-if="item.type.includes('0')"
+                height="80"
+                width="120"
+                fit="contain"
+                :src="item.uri"
+                :preview="false"
+              >
               </a-image>
-              <video v-else-if="item.type.includes('1')" controls :src="item.uri" height="120"></video>
+              <video
+                v-else-if="item.type.includes('1')"
+                controls
+                :src="item.uri"
+                height="120"
+              ></video>
             </div>
           </template>
           <a-card-meta>
@@ -46,7 +64,7 @@ const props = defineProps<{
   limit?: number;
   /* 图片|视频 */
   type?: "0" | "1" | string;
-  sizeId?: string
+  sizeId?: string;
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {
@@ -70,17 +88,6 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .grid {
   background-color: var(--color-neutral-1);
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  padding: 12px;
-  height: 100%;
-  place-content: start;
-
-  .card-item {
-    height: 200px;
-    width: 180px;
-  }
 }
 
 ::v-deep(.arco-card-meta-footer) {

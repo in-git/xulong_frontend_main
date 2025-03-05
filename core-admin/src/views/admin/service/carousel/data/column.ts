@@ -2,10 +2,6 @@ import { TableColumnData } from "@arco-design/web-vue";
 
 const columns: TableColumnData[] = [
   {
-    title: "主键",
-    dataIndex: "id"
-  },
-  {
     title: "图片",
     dataIndex: "picture"
   },

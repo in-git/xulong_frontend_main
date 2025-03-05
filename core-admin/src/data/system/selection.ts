@@ -201,31 +201,31 @@ export const whiteSpaceList = ref([
 ]);
 export const scopeOptions = [
   {
-    label: "本门店",
+    label: tc.value["本门店"],
     value: "-"
   },
   {
-    label: "本门店及共享",
+    label: tc.value["本门店及共享"],
     value: "0"
   },
   {
-    label: "直属子门店",
+    label: tc.value["直属子门店"],
     value: "1"
   },
   {
-    label: "本门店及直属下级门店",
+    label: tc.value["本门店及直属下级门店"],
     value: "2"
   },
   {
-    label: "本门店及所有下级门店",
+    label: tc.value["本门店及所有下级门店"],
     value: "3"
   },
   {
-    label: "超级管理员共享",
+    label: tc.value["超级管理员共享"],
     value: "4"
   },
   {
-    label: "上级共享",
+    label: tc.value["上级共享"],
     value: "5"
   }
 ];

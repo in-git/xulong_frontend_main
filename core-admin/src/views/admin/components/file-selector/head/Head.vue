@@ -1,17 +1,27 @@
 <template>
-  <div class="px-4">
+  <div class="px-4 sticky z-10 top-0 bg-white">
     <a-form :model="{}" label-align="left" auto-label-width layout="horizontal">
       <a-row :gutter="12" class="py-4">
         <a-col :span="4">
           <a-form-item :label="t['素材尺寸']">
-            <a-select v-model="libraryQuery.sizeId" :options="librarySizeData" allow-clear @change="listLibrary">
+            <a-select
+              v-model="libraryQuery.sizeId"
+              :options="librarySizeData"
+              allow-clear
+              @change="listLibrary"
+            >
             </a-select>
           </a-form-item>
         </a-col>
         <a-col :span="4">
           <a-form-item :label="t['素材类型']">
-            <a-select v-model="libraryQuery.type" allow-clear :disabled="disableSelected" :options="options"
-              @change="listLibrary" />
+            <a-select
+              v-model="libraryQuery.type"
+              allow-clear
+              :disabled="disableSelected"
+              :options="options"
+              @change="listLibrary"
+            />
           </a-form-item>
         </a-col>
         <a-col :span="4">
@@ -21,8 +31,12 @@
           </a-form-item>
         </a-col>
         <a-col :span="12" class="flex justify-end">
-          <a-button type="primary" :disabled="selectedLibrary.length === 0" @change="listLibrary"
-            @click="emit('change')">
+          <a-button
+            type="primary"
+            :disabled="selectedLibrary.length === 0"
+            @change="listLibrary"
+            @click="emit('change')"
+          >
             {{ tc["确定"] }}
           </a-button>
           <a-button status="danger" @click="emit('update:visible', false)">
@@ -31,11 +45,14 @@
         </a-col>
       </a-row>
     </a-form>
-  </div>
-
-  <div class="mb-3">
-    <a-pagination :total="libraryQuery.total!" :current="libraryQuery.pageNum" :page-size="libraryQuery.pageSize"
-      @change="change"></a-pagination>
+    <div class="mb-3">
+      <a-pagination
+        :total="libraryQuery.total!"
+        :current="libraryQuery.pageNum"
+        :page-size="libraryQuery.pageSize"
+        @change="change"
+      ></a-pagination>
+    </div>
   </div>
 </template>
 
@@ -59,7 +76,6 @@ const change = (current: number) => {
 };
 const options = ref([]);
 onMounted(async () => {
-
   options.value = await getOptions(DICT_ENUM.MATERIAL_TYPE, "素材库");
 });
 </script>

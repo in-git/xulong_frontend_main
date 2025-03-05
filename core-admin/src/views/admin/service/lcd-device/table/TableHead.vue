@@ -8,11 +8,22 @@
               <div>
                 <a-input-search
                   v-model="query.keyword"
-                  placeholder="设备ID,商品"
+                  :placeholder="`id`"
                   allows-clear
                   @keydown.enter="search"
                   @search="search"
                 />
+              </div>
+            </a-form-item>
+            <a-form-item :label="tc['数据范围']">
+              <div class="w-[300px]">
+                <Scope
+                  :include="['-', '1', '3']"
+                  type="select"
+                  v-model="query.scope"
+                  @change="changeScope"
+                >
+                </Scope>
               </div>
             </a-form-item>
             <div class="flex">
@@ -26,24 +37,7 @@
                   ></a-radio-group>
                 </a-form-item>
               </div>
-              <div class="form-item">
-                <a-form-item :label="tc['数据范围']">
-                  <Scope
-                    :include="['-', '1', '3']"
-                    type="select"
-                    v-model="query.scope"
-                    @change="changeScope"
-                  >
-                  </Scope>
-                </a-form-item>
-              </div>
-              <div class="form-item">
-                <a-form-item label="门店">
-                  <div>
-                    <StoreSelector v-model="query.filterId" @change="search" />
-                  </div>
-                </a-form-item>
-              </div>
+
               <!-- <div class="form-item">
                 <a-form-item label="分辨率">
                   <div class="w-[120px]">
@@ -53,15 +47,24 @@
               </div> -->
             </div>
 
+            <div class="form-item">
+              <a-form-item :label="tc['门店']">
+                <div>
+                  <StoreSelector v-model="query.filterId" @change="search" />
+                </div>
+              </a-form-item>
+            </div>
             <a-form-item :label="t['数据导入导出']">
               <a-popover trigger="click" position="bottom">
-                <a-button :disabled="keys.length === 0"> 迁移 </a-button>
+                <a-button :disabled="keys.length === 0"> {{ t["迁移"] }} </a-button>
                 <template #content>
                   <div class="flex justify-between mb-4">
-                    <div>选择门店</div>
+                    <div>{{ tc["选择门店"] }}</div>
                     <div class="flex">
-                      <a-button @click="fetchStoreData(true)">刷新</a-button>
-                      <a-button :disabled="!storeId" @click="translateToStore">确定</a-button>
+                      <a-button @click="fetchStoreData(true)">{{ tc["刷新"] }}</a-button>
+                      <a-button :disabled="!storeId" @click="translateToStore">{{
+                        tc["确定"]
+                      }}</a-button>
                     </div>
                   </div>
                   <StoreSelector v-model="storeId" mode="list"></StoreSelector>
@@ -71,12 +74,12 @@
                 {{ t["升级"] }}
               </a-button>
               <a-popover trigger="click" position="bottom">
-                <a-button
-                  >数据导入导出
+                <a-button>
+                  {{ t["数据导入导出"] }}
                   <IconDown />
                 </a-button>
                 <template #content>
-                  <div class="w-fit flex">
+                  <div class="w-fit flex flex-col gap-2">
                     <BatchUpgrade v-bind="updateConfig" />
                     <a-button @click="relations">
                       {{ t["绑定关系"] }}

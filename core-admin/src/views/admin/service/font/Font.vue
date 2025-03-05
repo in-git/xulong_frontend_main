@@ -9,7 +9,7 @@
           </div>
         </template>
       </a-popover>
-      <a-button @click="getList" type="text"> 刷新 </a-button>
+      <a-button @click="getList" type="text"> {{ tc["刷新"] }} </a-button>
     </div>
     <a-divider />
     <a-table
@@ -26,7 +26,7 @@
       table-layout-fixed
     >
       <template #optional="{ record }">
-        <in-delete @ok="del(record)"> 删除 </in-delete>
+        <in-delete @ok="del(record)"> {{ tc["删除"] }} </in-delete>
       </template>
     </a-table>
   </div>

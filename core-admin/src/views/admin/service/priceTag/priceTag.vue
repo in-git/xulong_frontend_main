@@ -64,7 +64,7 @@
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </div>
       <div class="flex items-center gap-4">
-        <span>数据范围</span>
+        <span>{{ tc["数据范围"] }}</span>
         <Scope
           v-model="query.scope"
           @change="search"
@@ -641,7 +641,7 @@ const resetQuery = () => {
   getList();
 };
 const sorterChange = (columnName: string, asc: string) => {
-  query.value.isAsc = asc.replace("end", "");
+  query.value.isAsc = asc.replace("end", "") as any;
   query.value.orderByColumn = camelToUnderline(columnName);
   getList();
 };

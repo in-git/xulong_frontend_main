@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 轮播图 </template>
+      <template #title> {{ tc["轮播管理"] }} </template>
 
       <div>
         <div class="flex gap-3">

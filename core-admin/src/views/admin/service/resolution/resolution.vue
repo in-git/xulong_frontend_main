@@ -58,16 +58,7 @@
             <IconClose v-else style="color: red"></IconClose>
           </div>
         </template>
-        <template #color="{ record }">
-          <a-tag>
-            {{ deviceColorList[record.color]?.label }}
-          </a-tag>
-        </template>
-        <template #mode="{ record }">
-          <a-tag>
-            {{ t[modeOptions[record.mode]?.label] }}
-          </a-tag>
-        </template>
+
         <template #optional="{ record }">
           <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">

@@ -8,16 +8,13 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     Admin: typeof import('./src/components/admin/index.vue')['default']
-    Collapse: (typeof import("./src/components/admin/index.vue"))["default"]
     ColorPicker: typeof import('./src/components/admin/ColorPicker.vue')['default']
-    ColorPickerColorPicker: (typeof import("./src/components/admin/ColorPicker.vue"))["default"]
     CommonUpload: typeof import('./src/components/upload/CommonUpload.vue')['default']
     Contextmenu: typeof import('./src/components/contextmenu/Contextmenu.vue')['default']
     DeviceGroup: typeof import('./src/components/selector/DeviceGroup.vue')['default']
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
-    DragHeader: (typeof import("./src/components/drag/header.vue"))["default"]
     Header: typeof import('./src/components/drag/header.vue')['default']
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
     Major: typeof import('./src/components/admin/Major.vue')['default']
