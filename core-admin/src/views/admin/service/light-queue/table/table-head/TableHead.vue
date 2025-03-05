@@ -32,7 +32,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { list } from "../../data/curd";
 import { query } from "../../data/table";
 

@@ -1,27 +1,29 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false" class="mb-12">
+    <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
         <div>
           <a-button type="primary" @click="newItem">
             {{ tc["新增"] }}
           </a-button>
-          <a-popover trigger="click">
-            <a-button v-auth class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
-              导出编码
-              <template #icon> <IconExport /> </template>
-            </a-button>
-            <template #content>
-              <a-input-number
-                v-model="exportConfig.count"
-                :max="1000000"
-                placeholder="请输入数量"
-                class="mb-8"
-              >
-              </a-input-number>
-              <a-button long type="primary" @click="exportCodes">确定</a-button>
-            </template>
-          </a-popover>
+          <template>
+            <a-popover trigger="click">
+              <a-button class="ml-4 px-6" type="text" :disabled="selectedKeys.length !== 1">
+                导出编码
+                <template #icon> <IconExport /> </template>
+              </a-button>
+              <template #content>
+                <a-input-number
+                  v-model="exportConfig.count"
+                  :max="1000000"
+                  placeholder="请输入数量"
+                  class="mb-2"
+                >
+                </a-input-number>
+                <a-button long type="primary" @click="exportCodes">确定</a-button>
+              </template>
+            </a-popover>
+          </template>
         </div>
         <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
@@ -56,18 +58,9 @@
             <IconClose v-else style="color: red"></IconClose>
           </div>
         </template>
-        <template #color="{ record }">
-          <a-tag>
-            {{ deviceColorList[record.color]?.label }}
-          </a-tag>
-        </template>
-        <template #mode="{ record }">
-          <a-tag>
-            {{ t[modeOptions[record.mode]?.label] }}
-          </a-tag>
-        </template>
+
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>
@@ -151,7 +144,7 @@
         </a-row>
         <a-divider />
         <a-form-item>
-          <div class="text-right w-100">
+          <div class="text-right w-full">
             <a-button html-type="submit" type="primary">
               {{ tc["保存"] }}
             </a-button>
@@ -173,11 +166,10 @@ import {
 import { IResolution } from "@/api/service/resolution/types";
 import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { getResult } from "@/utils/form";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { TableData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { formModal, resetForm, rotateOptions, showModal } from "./form";
@@ -192,7 +184,7 @@ const tc = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
 const watchColumn = useTranslateTable("尺寸管理", columns);
 const loading = ref(true);
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageSize: 10,
   pageNum: 1,
   total: 0,
@@ -247,8 +239,8 @@ function pageChange(index: number) {
 
 async function delByIds(id: string) {
   const ids = id ? [id] : selectedKeys.value;
-  const result = await delResolution(ids);
-  getResult(result, getList, null);
+  await delResolution(ids);
+  getList();
   selectedKeys.value = [];
 }
 
@@ -263,7 +255,7 @@ const save = async () => {
   } else {
     result = await addResolution(formModal.value);
   }
-  getResult(result, getList, null);
+  getList();
   showModal.value = false;
 };
 const pageSizeChange = (size: number) => {

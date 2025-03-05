@@ -1,7 +1,7 @@
 <template>
   <div class="goods-list">
     <a-card :title="t['商品列表']" :loading="loading">
-      <div class="flex gc-8 align-center">
+      <div class="flex gap-2 items-center">
         <span>{{ t["选择屏幕"] }}</span>
         <a-button
           v-for="(item, key) in goodsList"
@@ -34,7 +34,7 @@
         @select="onChange"
       >
         <template #optional>
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="editGoods()">
               <icon-edit />
             </a-link>
@@ -58,23 +58,19 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { preview } from "@/api/service/priceTag/priceTag";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { TableColumnData } from "@arco-design/web-vue";
-import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { form } from "../priceTag/data/form";
-import { goodsList, selectedGoods, showDispatch } from "./form";
+import { currentScreen, goodsList, selectedGoods, showDispatch } from "./form";
 
 const router = useRouter();
-
-const currentScreen = ref("a");
 
 const loading = ref(true);
 
 const t = translate("价签管理");
 
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageNum: 1,
   pageSize: 20,
   total: 0,
@@ -119,6 +115,7 @@ const selectGoods = async (item: Goods) => {
     }
     return e;
   });
+
   form.value.goodsList = goodsList.value;
   selectedGoods.value.push(item.goodsId);
   const { data } = await preview({
@@ -183,6 +180,7 @@ watch(showDispatch, () => {
   overflow: hidden;
   overflow-y: auto;
 }
+
 .label {
   text-transform: uppercase;
 }

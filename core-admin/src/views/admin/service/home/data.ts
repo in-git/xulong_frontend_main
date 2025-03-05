@@ -1,6 +1,3 @@
-import translate from "@/hook/useTranslate";
-import { ref } from "vue";
-
 const t = translate("系统主页");
 // powerState();
 export const tagData = ref({

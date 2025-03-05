@@ -1,64 +1,84 @@
 <template>
   <div>
-    <a-modal v-model:visible="showFontModal" :title="t['字体']" width="600px">
-      <div>
-        <a-button @click="upload">{{ tc["新增"] }}</a-button>
-      </div>
-      <a-divider />
-      <a-table :columns="watchColumn" :data="tableData" table-layout-fixed>
-        <template #optional="{ record }">
-          <in-delete @ok="del(record)"> 删除 </in-delete>
+    <div>
+      <a-popover position="bl" trigger="click">
+        <a-button>{{ tc["新增"] }}</a-button>
+        <template #content>
+          <div>
+            <common-upload directory multiple @success="success" accept=".ttf" />
+          </div>
         </template>
-      </a-table>
-    </a-modal>
+      </a-popover>
+      <a-button @click="getList" type="text"> {{ tc["刷新"] }} </a-button>
+    </div>
+    <a-divider />
+    <a-table
+      :pagination="{
+        pageSize: query.pageSize,
+        current: query.pageNum,
+        total: query.total
+      }"
+      @page-change="pageChange"
+      @page-size-change="pageSizeChange"
+      :loading="tableData.loading"
+      :columns="watchColumn"
+      :data="tableData.data"
+      table-layout-fixed
+    >
+      <template #optional="{ record }">
+        <in-delete @ok="del(record)"> {{ tc["删除"] }} </in-delete>
+      </template>
+    </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
 import { deleteFont, font, queryFont } from "@/api/service/font/font";
 import { Font } from "@/api/service/font/types";
-import { updateFile } from "@/api/service/utils";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { useUploadFile } from "@/utils/file";
-import { getResult } from "@/utils/form";
+
 import InDelete from "@/views/admin/components/InDelete.vue";
-import { Message } from "@arco-design/web-vue";
-import { ref, watch } from "vue";
-import { showFontModal } from "./bus";
+import { FileItem, Message } from "@arco-design/web-vue";
+
 import { columns } from "./columns";
 
 const watchColumn = useTranslateTable("字体", columns);
-const tableData = ref<Font[]>([]);
+const tableData = useTable<Font>();
+
+const query = useQuery();
 const t = translate("字体");
 const tc = translate("公共模块");
 
-const getList = () => {
-  queryFont().then((res) => {
-    tableData.value = res.rows;
-  });
+function pageChange(index: number) {
+  query.value.pageNum = index;
+  getList();
+}
+
+const pageSizeChange = (size: number) => {
+  query.value.pageSize = size;
 };
-
-const upload = async () => {
-  const file = await useUploadFile(`.ttf`);
-  Message.success("正在上传");
-  const result = await updateFile(file);
-  const path = result.data.data;
-
-  const res = await font({
-    name: file.name.split(".")[0],
-    path
+const getList = async () => {
+  tableData.value.loading = true;
+  const res = await queryFont(query.value);
+  tableData.value.data = res.rows;
+  query.value.total = res.total;
+  tableData.value.loading = false;
+};
+const success = async (payload: FileItem) => {
+  const { data } = payload.response;
+  await font({
+    name: payload.name,
+    path: data
   });
-  getResult(res, getList, null);
+  getList();
+  Message.success("Success");
 };
 
 const del = async (record: any) => {
   const result = await deleteFont(record.id);
-  getResult(result, getList, null);
+  getList();
 };
-watch(showFontModal, (v) => {
-  if (v) {
-    getList();
-  }
+onMounted(() => {
+  getList();
 });
 </script>
 

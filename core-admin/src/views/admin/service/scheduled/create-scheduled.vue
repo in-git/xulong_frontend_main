@@ -1,10 +1,10 @@
 <template>
-  <div class="px-16 flex gr-8 w-100 gc-4 create-scheduled flex flex-s">
+  <div class="px-4 flex gap-2 w-full gap-2 create-scheduled justify-center items-center">
     <div class="inner relative">
       <div class="frame-bg">
-        <div class="frame-body flex flex-col h-100">
+        <div class="frame-body flex flex-col h-full">
           <div class="main-content flex-1">
-            <div class="flex justify-between mb-16">
+            <div class="flex justify-between mb-4">
               <div>{{ t["定时任务"] }}</div>
               <a-button status="danger" @click="onClose">
                 <icon-close></icon-close>
@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { currentStep } from "./step";
 
 const t = translate("定时任务");
@@ -39,6 +38,7 @@ const onClose = () => {
   top: 0;
   z-index: 100;
   left: 0;
+
   .inner {
     width: 60%;
     min-width: 1000px;
@@ -57,6 +57,7 @@ const onClose = () => {
   text-align: center;
   height: 100%;
 }
+
 .close {
   top: 0;
   right: 0;

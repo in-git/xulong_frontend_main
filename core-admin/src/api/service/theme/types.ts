@@ -1,9 +1,11 @@
+import { DragBox } from "@/views/admin/service/theme/board/data/types";
+
 export interface LcdTheme {
   themeId: string;
   themeName: string;
   groupsId: string;
   groupsIndex: number;
-  category: string;
+  category: string | string[];
   scale: number;
   width: number;
   height: number;
@@ -14,14 +16,26 @@ export interface LcdTheme {
   share: string;
   func: string;
   priority: number;
-  image: null;
+  image?: DragBox[];
   deptId: string;
   createTime: string;
   updateTime: null | string;
 }
-export interface LcdThemeResponse {
+export interface LcdGroup {
   groupId: string;
   name: string;
   count: number;
   items: LcdTheme[];
+}
+
+export interface ThemeCategory {
+  categoryId: string;
+  categoryName: string;
+  status: string;
+  parentId: string;
+  deptId: string;
+  createBy: string;
+  createTime: string;
+  updateBy: null;
+  updateTime: null;
 }

@@ -1,4 +1,4 @@
-export interface IAudit {
+interface IAudit {
   uid: string;
   parentUid: null;
   platform: string;

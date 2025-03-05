@@ -1,7 +1,6 @@
-import { App } from "vue";
+import { type App } from "vue";
 import { auth } from "./auth";
 import { copy } from "./copy";
-import "./directives.scss";
 import { draggable } from "./draggable";
 import { focus } from "./focus";
 import { noPaste } from "./no-paste";

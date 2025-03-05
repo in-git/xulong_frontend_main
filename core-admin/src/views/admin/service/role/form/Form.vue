@@ -14,11 +14,11 @@
         <a-textarea v-model="form.remark" auto-size></a-textarea>
       </a-form-item>
       <a-form-item :label="t['角色分配']">
-        <div class="w-100">
+        <div class="w-full">
           <div>
-            <a-checkbox v-model="checkStrictly" v-auth>父子关联</a-checkbox>
+            <a-checkbox v-model="checkStrictly" v-auth>{{ t["联动"] }}</a-checkbox>
           </div>
-          <a-card class="tree w-100">
+          <a-card class="tree w-full">
             <a-tree
               v-model:checked-keys="form.menuIds"
               v-model:half-checked-keys="halfCheckedKeys"
@@ -42,9 +42,7 @@
 
 <script setup lang="ts">
 import { addRole, updateRole } from "@/api/service/user/roles";
-import translate from "@/hook/useTranslate";
-import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { nanoid } from "nanoid";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
@@ -60,9 +58,9 @@ const submit = async () => {
   loading.value = true;
   if (!form.value.roleId) {
     form.value.roleKey = nanoid();
-    await resp(addRole, form.value);
+    await addRole(form.value);
   } else {
-    await resp(updateRole, form.value);
+    await updateRole(form.value);
   }
   loading.value = false;
   list();

@@ -1,10 +1,14 @@
 <template>
   <div>
+    <div class="flex mb-4">
+      <a-input allow-clear placeholder="请输入设备ID" v-model="query.keyword"></a-input>
+      <a-button type="primary" @click="list">搜索</a-button>
+    </div>
     <a-table
       v-model:selected-keys="form.objects"
       :data="table.data"
       :loading="table.loading"
-      :columns="formatColumns(columns)"
+      :columns="formatColumns(columns, 'LCD设备')"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: form.objects,
@@ -28,9 +32,10 @@
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
-import { onMounted, ref } from "vue";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+
 import { formatColumns } from "@/utils/form";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { form } from "../data/form";
 
 const table = ref<TableConfig<LibrarySize>>({
@@ -38,19 +43,19 @@ const table = ref<TableConfig<LibrarySize>>({
   data: [],
   loading: false
 });
-
 // 查询参数
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  mType: ["0", "1", "2", "3"],
+  mType: ["3"],
   keyword: "",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 
 const list = async () => {
   table.value.loading = true;
+
   const data = await fetchMediaList(query.value);
   table.value.data = data.rows;
   query.value.total = data.total;

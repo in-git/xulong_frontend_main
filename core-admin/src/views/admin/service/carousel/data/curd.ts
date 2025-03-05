@@ -1,5 +1,5 @@
 import { listCarousel, getCarousel, deleteCarousel } from "@/api/service/carousel/carousel";
-import { resp } from "@/utils/form";
+
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -22,8 +22,8 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
-  await resp(deleteCarousel, `${targetId}`);
+  const targetId = [id];
+  deleteCarousel(targetId.join(","));
   await list();
   keys.value = [];
 };

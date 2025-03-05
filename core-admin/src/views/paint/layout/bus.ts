@@ -1,6 +1,3 @@
-import { ref } from "vue";
-
-// eslint-disable-next-line import/no-cycle
 import { currentStage, stageConfig } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
@@ -9,11 +6,6 @@ import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
-
-/* 是否显示登录页面 */
-export const showLogin = ref(false);
-/* 打开用户中心 */
-export const showUserInfo = ref(false);
 
 export const forbiddenPaster = ref(false);
 export const tipsModal = ref(false);
@@ -73,3 +65,5 @@ export const cancelEvent = () => {
   const e = window.event as Event;
   e.preventDefault();
 };
+
+export const contextmenuData = ref({ x: 0, y: 0, data: undefined });

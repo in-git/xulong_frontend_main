@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t['选择模板']">
-      <div class="flex gc-8">
+      <div class="flex gap-2">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
             <template #count="{ record }">
@@ -11,7 +11,7 @@
         </div>
         <div class="flex-1">
           <a-card>
-            <ul class="list flex flex-col gr-4">
+            <ul class="list flex flex-col ">
               <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
                 <div class="text-nowrap">
                   {{ item.desc }}
@@ -23,7 +23,7 @@
         </div>
       </div>
     </a-card>
-    <div class="flex justify-between mt-12">
+    <div class="flex justify-between mt-3">
       <a-button status="danger" @click="back">{{ t["上一步"] }}</a-button>
       <a-button type="primary" @click="finished">{{ t["完成"] }}</a-button>
     </div>
@@ -32,11 +32,11 @@
 
 <script setup lang="ts">
 import { addJobs, updateJobs } from "@/api/service/scheduled/scheduled";
-import translate from "@/hook/useTranslate";
+
 import { getUserInfo } from "@/store/modules/user/utils";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { onMounted } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { form, productKeys, resetForm } from "..";
 // eslint-disable-next-line import/no-cycle

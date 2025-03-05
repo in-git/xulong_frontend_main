@@ -1,4 +1,3 @@
-import { computed } from "vue";
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { librarySizeData } from "./table";
@@ -13,6 +12,10 @@ export const shareOptions = [
   {
     label: "私有专属素材",
     value: "0"
+  },
+  {
+    label: "所有",
+    value: "3"
   }
 ];
 export const storeOptions = [
@@ -43,9 +46,20 @@ export const isShare = [
     value: "0"
   }
 ];
-export const typeOptions = ref();
+const typeOptions = ref();
 
-export const getMaterialCategory = async () => {
+const getMaterialCategory = async () => {
   const data = await getDictList(DICT_ENUM.MATERIAL_CATEGORY);
   libraryCategoryOptions.value = data;
 };
+const modeOption = [
+  {
+    label: "ESL",
+    value: "1"
+  },
+  {
+    label: "LCD",
+    value: "0"
+  }
+];
+export { modeOption, getMaterialCategory, typeOptions };

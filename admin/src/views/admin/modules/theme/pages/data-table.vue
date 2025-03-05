@@ -1,8 +1,8 @@
 <template>
   <div>
     <DataHead />
-    <a-card class="mt-4">
-      <ul class="grid grid-cols-6 gap-6" v-if="table.data.length > 0">
+    <a-card class="mt-4" :loading="table.loading">
+      <ul class="grid sm:grid-cols-4 lg:grid-cols-6 gap-6" v-if="table.data.length > 0">
         <li v-for="item in table.data">
           <a-card>
             <template #cover>

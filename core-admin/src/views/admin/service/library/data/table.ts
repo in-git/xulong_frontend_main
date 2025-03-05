@@ -1,7 +1,23 @@
 import { Library, LibrarySize } from "@/api/service/library/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
-
+import { TableConfig } from "@/interface/http/IAxios";
+interface LibraryQuery {
+  name: string;
+  type: string;
+  share: string;
+  orderByColumn: string;
+  word: string;
+  sizeId: string;
+  mode: "1" | "0";
+}
+export const queryObj: LibraryQuery = {
+  name: "",
+  type: "",
+  share: "0",
+  orderByColumn: "res_id",
+  word: "",
+  sizeId: "",
+  mode: "0"
+};
 export const libraryKeys = ref();
 
 export const libraryTable = ref<TableConfig<Library>>({
@@ -9,18 +25,7 @@ export const libraryTable = ref<TableConfig<Library>>({
   loading: false,
   rowKey: ""
 });
-
-export const libraryQuery = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 20,
-  total: 0,
-  sizeId: "",
-  scope: "3",
-  name: "",
-  type: "",
-  share: "0",
-  orderByColumn: "res_id",
-  isAsc: "desc",
-  word: ""
+export const libraryQuery = useQuery({
+  ...queryObj
 });
 export const librarySizeData = ref<LibrarySize[]>([]);

@@ -1,8 +1,8 @@
 <template>
-  <div class="flex gc-8 px-16">
-    <TemplateVue class="flex-1" />
-    <PreviewVue class="flex-2" />
-    <GoodsVue class="flex-1" />
+  <div class="flex gap-8">
+    <TemplateVue />
+    <PreviewVue />
+    <GoodsVue />
   </div>
 </template>
 

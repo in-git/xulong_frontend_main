@@ -31,7 +31,7 @@
         @page-size-change="pageSizeChange"
       >
         <template #video="{ record }">
-          <div class="flex gc-12 justify-center h-100 align-center">
+          <div class="flex gap-3 justify-center h-full items-center">
             <video
               v-if="record.goodsVideo"
               width="90"
@@ -48,7 +48,7 @@
         </template>
 
         <template #goodsPhoto="{ record }">
-          <div class="flex justify-center align-center gc-10">
+          <div class="flex justify-center items-center gc-2">
             <a-image v-if="record.goodsPhoto" height="60" :src="record.goodsPhoto"></a-image>
             <div class="create-button" @click="setImage">
               <icon-plus />
@@ -70,12 +70,12 @@
 import { removeUrl, updateGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
-import translate from "@/hook/useTranslate";
-import { formatColumns, resp } from "@/utils/form";
+
+import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { onMounted, ref } from "vue";
+
 import columns from "../data/columns";
 import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from "../data/data";
 import TableHead from "./head/ResourceHead.vue";
@@ -107,7 +107,7 @@ const setSrc = async (library: Library[]) => {
 const delResource = async (record: Goods) => {
   record.goodsPhoto = "";
   record.goodsVideo = "";
-  await resp(removeUrl, record.goodsId);
+  await removeUrl(record.goodsId);
   loadGoods();
 };
 
@@ -142,10 +142,12 @@ bus.on(() => {
   height: 100%;
   background-color: white;
   padding: 12px;
+
   ::v-deep(.arco-card-header) {
     border: none;
   }
 }
+
 .create-button {
   display: flex;
   align-items: center;

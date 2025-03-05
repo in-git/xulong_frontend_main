@@ -1,46 +1,48 @@
 <template>
-  <a-modal
-    v-model:visible="showBatchUpdate"
-    :title="t['批量更新']"
-    class="update-excel"
-    width="700px"
-    :footer="false"
-  >
-    <div class="card-list">
-      <a-card
-        v-for="item in list"
-        v-show="item.auth"
-        :key="item.title"
-        :title="t[item.title]"
-        class="w-100"
-      >
-        <div class="text-12 text-444 desc">
-          {{ t[item.desc] }}
-        </div>
-        <div class="flex justify-between align-center h-100">
-          <a-button type="outline" @click.stop="item.upload">
-            {{ t["更新"] }}
-          </a-button>
-          <a-button type="primary" @click.stop="item.download">
-            {{ t["下载模板"] }}
-          </a-button>
-        </div>
-      </a-card>
-    </div>
-  </a-modal>
-  <a-modal v-model:visible="resultModel" title="结果">
-    <UploadResult v-bind="batchAddTagResult" />
-  </a-modal>
+  <div>
+    <a-modal
+      v-model:visible="showBatchUpdate"
+      :title="t['批量更新']"
+      class="update-excel"
+      width="700px"
+      :footer="false"
+    >
+      <div class="card-list">
+        <a-card
+          v-for="item in list"
+          v-show="item.auth"
+          :key="item.title"
+          :title="t[item.title]"
+          class="w-full"
+        >
+          <div class="text-[12px] text-444 desc">
+            {{ t[item.desc] }}
+          </div>
+          <div class="flex justify-between items-center h-full">
+            <a-button type="outline" @click.stop="item.upload">
+              {{ t["更新"] }}
+            </a-button>
+            <a-button type="primary" @click.stop="item.download">
+              {{ t["下载模板"] }}
+            </a-button>
+          </div>
+        </a-card>
+      </div>
+    </a-modal>
+    <a-modal v-model:visible="resultModel" title="结果">
+      <UploadResult v-bind="batchAddTagResult" />
+    </a-modal>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
+
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { showBatchUpdate } from "./bus";
 
 const resultModel = ref(false);

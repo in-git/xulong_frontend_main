@@ -23,6 +23,7 @@ export class Barcode extends BaseShape {
 
   /* 预览图，上传时需要清除 */
   src: string;
+  encoding: "code128" | "ean13";
 
   constructor() {
     super(IType.BARCODE);
@@ -35,6 +36,7 @@ export class Barcode extends BaseShape {
     this.w = 80;
     this.h = 20;
     this.rotate = 0;
+    this.encoding = "code128";
     // this.lockAspectRatio = true;
     this.icon = "upc-scan";
     this.handles = ["tr", "tl", "bl", "br"];

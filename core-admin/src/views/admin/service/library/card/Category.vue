@@ -14,7 +14,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { listLibrary } from "../data/curd";
 
 import { libraryQuery } from "../data/table";

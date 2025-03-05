@@ -1,12 +1,17 @@
 <template>
   <div class="table-container">
-    <a-card class="mb-12" :bordered="false">
+    <a-card class="mb-3" :bordered="false">
       <div class="flex justify-between">
-        <a-button type="primary" @click="addNew">
-          {{ tc["新增"] }}
-        </a-button>
         <div class="flex">
-          <div class="flex gc-4">
+          <a-button type="primary" @click="addNew">
+            {{ tc["新增"] }}
+          </a-button>
+          <a-button @click="search">
+            {{ tc["搜索"] }}
+          </a-button>
+        </div>
+        <div class="flex">
+          <div class="flex gap-2">
             <a-input-search
               v-model="query.fieldName"
               search-button
@@ -19,7 +24,7 @@
               <IconClose />
             </a-button>
           </div>
-          <a-divider :direction="'vertical'" class="h-100"></a-divider>
+          <a-divider :direction="'vertical'" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
         </div>
       </div>
@@ -116,9 +121,7 @@ import { addField, delField, listField, updateField } from "@/api/service/field/
 import { Field } from "@/api/service/field/type";
 import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
@@ -168,8 +171,8 @@ async function delByIds(id: string) {
   } else {
     ids = selectedKeys.value;
   }
-  const result = await delField(ids);
-  getResult(result, getList, form.value);
+  await delField(ids);
+  getList();
   selectedKeys.value = [];
 }
 const filedOptions = [
@@ -208,11 +211,9 @@ const addNew = () => {
 const submit = async (validate: any) => {
   if (!validate.errors) {
     if (!form.value.fieldId) {
-      const res = await addField(form.value);
-      getResult(res, getList, form.value);
+      await addField(form.value);
     } else {
-      const res = await updateField(form.value);
-      getResult(res, getList, form.value);
+      await updateField(form.value);
     }
   }
 };

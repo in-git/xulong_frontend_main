@@ -1,4 +1,3 @@
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 
 const t = translate("价签管理");

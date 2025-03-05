@@ -1,12 +1,12 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 
 export interface ResolutionModal {
   id?: number;
   color: string;
   scale: number;
   dpi: number;
-  flip: number;
+  flip: "0" | "1";
   description: string;
   resolutionId: string;
   width: number;
@@ -15,14 +15,14 @@ export interface ResolutionModal {
   updateTime: string;
 }
 
-export const modelList = (query: IQueryParams) => {
+export const modelList = (query: IQuery) => {
   return http.request({
     url: `/resolution/type/list`,
     method: "get",
     params: query
   });
 };
-export const queryModel = () => {
+export const queryModel = (): Promise<IResponse<ResolutionModal[]>> => {
   return http.request({
     url: `/resolution/type/query`,
     method: "get"

@@ -1,15 +1,15 @@
 <template>
-  <div class="flex flex-col gr-8 market">
+  <div class="flex flex-col gap-2 market">
     <a-card class="head">
       <div class="flex justify-between">
-        <div class="flex gc-4 align-center">
+        <div class="flex gap-2 items-center">
           {{ t["模板市场"] }}
           <a-tag>
             [{{ cardList.length }}/
             <template v-if="query.total"> {{ query.total }}] </template>
           </a-tag>
         </div>
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-input-search
             v-model="query.templateName"
             @search="search"
@@ -22,7 +22,7 @@
             </a-button>
             <template #content>
               <a-card>
-                <div class="flex gc-4 resolution-list">
+                <div class="flex gap-2 resolution-list">
                   <a-button
                     v-for="item in resolutionList"
                     :key="item.label"
@@ -42,7 +42,7 @@
           </a-popover>
         </div>
       </div>
-      <a-row class="mt-12">
+      <a-row class="mt-3">
         <a-col>
           <a-pagination
             :total="query.total"
@@ -55,7 +55,7 @@
       </a-row>
     </a-card>
     <a-card :loading="loading">
-      <div class="template-list">
+      <div class="template-list grid grid-cols-5 gap-2">
         <a-card v-for="item in cardList" :key="item.templateId">
           <template #cover>
             <div class="cover">
@@ -64,7 +64,7 @@
           </template>
           <a-card-meta :title="item.templateName">
             <template #description>
-              <div class="flex justify-between align-center">
+              <div class="flex justify-between items-center">
                 <div class="title">{{ item.resolutionWidth }}x{{ item.resolutionHeight }}</div>
                 <div class="size">
                   <a-tag>{{ item.resolutionDesc }}</a-tag>
@@ -79,7 +79,7 @@
       </div>
     </a-card>
     <a-modal v-model:visible="visible" :title="t['复制模板']" :footer="false" width="400px">
-      <div class="my-12">
+      <div class="my-3">
         <a-input
           v-model="newTemplate.rename"
           size="large"
@@ -88,7 +88,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-100 mt-12"
+          class="w-full mt-3"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
@@ -104,10 +104,10 @@ import { queryResolution } from "@/api/service/priceTag/priceTag";
 import { IResolution } from "@/api/service/resolution/types";
 import { copyTemplate, listMarket } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
 
 const t = translate("模板市场");
 const tc = translate("公共模块");
@@ -120,7 +120,7 @@ const newTemplate = ref({
   copyList: [""],
   rename: ""
 });
-const query = ref<Required<IQueryParams>>({
+const query = ref<Required<IQuery>>({
   pageSize: 30,
   pageNum: 1,
   templateName: "",
@@ -129,7 +129,7 @@ const query = ref<Required<IQueryParams>>({
   isAsc: "desc",
   orderByColumn: "create_time",
   scoped: "0",
-  scope: ""
+  scope: ENUM_DATA_SCOPE.SUPER_ADMIN_SHARED
 });
 
 const cardList = ref<ITemplate[]>([]);

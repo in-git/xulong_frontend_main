@@ -1,11 +1,10 @@
 import http from "@/api/config/http";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
-import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";
 
-export function fetchMediaList(query: IQueryParams) {
+export function fetchMediaList(query: IQuery) {
   const q = useCloned(query).cloned.value;
   if (q.mType) {
     q.mType = q.mType.join(",");
@@ -60,9 +59,9 @@ interface GoodsList {
 }
 
 type BoundData = {
-  themeId: string;
+  templateId?: string;
   mediaId: string;
-  goodsList?: string[];
+  goodsList?: any[];
 };
 export function boundMedia(data: BoundData) {
   return http.request({
@@ -99,8 +98,8 @@ export const lcdRelations = () => {
 };
 
 type Firmware = {
-  resolutionId: string;
   version: string;
+  modelId: string;
 };
 type VersionType = {
   tags: string[];
@@ -145,8 +144,9 @@ export const automaticGrouping = () => {
 };
 
 type DeviceConfig = {
-  display: "0" | "1";
+  display: string;
   mediaIds: string[];
+  conn?: string;
 };
 export const deviceConfig = (config: DeviceConfig) => {
   return http.request({
@@ -155,3 +155,61 @@ export const deviceConfig = (config: DeviceConfig) => {
     data: config
   });
 };
+
+export const recover = (data: string[]) =>
+  http.request({
+    url: `media/device/recover`,
+    method: "post",
+    data
+  });
+type ChangeTheme = {
+  mediaIds?: string[];
+  labels: string[];
+  themeId: string;
+};
+export const changeTheme = (data: ChangeTheme) => {
+  return http.request({
+    url: `media/device/change/theme/${data.themeId}`,
+    method: "post",
+    data
+  });
+};
+export const mediaRecover = (data: string[]) => {
+  return http.request({
+    url: `media/device/recover`,
+    method: "post",
+    data
+  });
+};
+
+type MediaLink = {
+  datetime: string;
+  mediaIds: string[];
+};
+export const mediaLink = (data: MediaLink) => {
+  return http.request({
+    url: `media/device/link`,
+    method: "post",
+    data
+  });
+};
+
+interface MediaShift {
+  list: string[];
+  to: string;
+}
+export const mediaShift = (data: MediaShift) =>
+  http.request({
+    url: `media/device/shift`,
+    method: "post",
+    data
+  });
+export const shiftByStore = (from: string, to: string) =>
+  http.request({
+    url: `media/device/shift`,
+    method: "get",
+    params: {
+      from,
+      to
+    }
+  });

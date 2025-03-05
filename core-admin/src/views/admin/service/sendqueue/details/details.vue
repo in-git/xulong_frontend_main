@@ -2,7 +2,7 @@
   <div class="table-container">
     <div class="flex justify-between">
       <div></div>
-      <div class="flex gc-4">
+      <div class="flex gap-2">
         <a-input-search
           v-model="query.keyword"
           search-button
@@ -15,7 +15,7 @@
           {{ tc["重置"] }}
         </a-button>
       </div>
-      <div class="flex align-center gc-4">
+      <div class="flex items-center gap-2">
         <a-popover trigger="click">
           <a-button>{{ tc["列配置"] }}</a-button>
           <template #content>
@@ -84,13 +84,13 @@ import { errOptions, getQueueStatus } from "@/data/system/status";
 
 import { triggerOptions } from "@/data/system/options";
 import useTableConfig from "@/hook/useTableConfig";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
-import { getOptionLabel, getResult } from "@/utils/form";
+import { getOptionLabel } from "@/utils/form";
 import InDelete from "@/views/admin/components/InDelete.vue";
 import { getColumns } from "@/views/admin/utils/form";
-import { computed, onMounted, ref, watch } from "vue";
+
 import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -103,7 +103,7 @@ const props = defineProps<{
   tagCode?: string;
   batchName?: string;
 }>();
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   keyword: "",
   pageNum: 1,
   pageSize: 20,
@@ -111,7 +111,7 @@ const queryObject: IQueryParams = {
   batchName: ""
 };
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   ...queryObject
 });
 function getList() {
@@ -156,15 +156,15 @@ function pageChange(index: number) {
 }
 
 async function delByIds() {
-  const result = await delSendqueue(selectedKeys.value);
+  await delSendqueue(selectedKeys.value);
   selectedKeys.value = [];
-  getResult(result, getList, tableData.value);
+  getList();
   selectedKeys.value = [];
 }
 
 const retry = async (item: QueueItem) => {
   const result = await reissue(item.queueId);
-  getResult(result, getList, null);
+  getList();
 };
 
 const setColumns = () => {

@@ -1,22 +1,32 @@
-import { LcdThemeResponse } from "@/api/service/theme/theme";
-import { LcdTheme } from "@/api/service/theme/types";
+import { LcdGroup } from "@/api/service/theme/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { ref } from "vue";
+import { IQuery } from "@/interface/http/IAxios";
 
-export const table = useTable<LcdThemeResponse>();
-
-// 查询参数
-export const query = ref<IQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
-  isAsc: "desc",
+export const table = useTable<LcdGroup>();
+interface QueryObj {
+  themeName: string;
+  orderByColumn: string;
+  queryType: string;
+  scope: any;
+  category: string;
+}
+let queryObj: QueryObj = {
   themeName: "",
   orderByColumn: "create_time",
-  scope: "3",
-  queryType: "0"
+  queryType: "0",
+  scope: "4",
+  category: ""
+};
+// 查询参数
+export const query = useQuery<IQuery<QueryObj>>({
+  ...queryObj
 });
-useQuery();
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
+
+export const resetQuery = () => {
+  query.value = useQuery({
+    ...queryObj
+  }).value;
+};

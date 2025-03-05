@@ -22,7 +22,7 @@
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <div class="flex gc-12">
+            <div class="flex gap-3">
               <a-button type="primary" @click="search">{{ tc["查询"] }}</a-button>
             </div>
           </a-col>
@@ -30,7 +30,7 @@
       </a-form>
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>
@@ -45,7 +45,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, list, search } from "../../data/curd";
 import { query } from "../../data/table";
 

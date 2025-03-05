@@ -20,7 +20,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-button size="mini" @click="edit(record.id)"> {{ tc["编辑"] }} </a-button>
         </div>
       </template>
@@ -29,9 +29,8 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

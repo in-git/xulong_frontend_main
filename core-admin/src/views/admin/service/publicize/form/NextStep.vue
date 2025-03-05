@@ -1,20 +1,19 @@
 <template>
-  <div class="flex justify-right g-12">
-    <div class="text-right mt-12">
-      <a-button :disabled="index === 1" @click="preStep"> 上一步 </a-button>
+  <div class="flex justify-end gap-3">
+    <div class="text-right mt-3">
+      <a-button :disabled="index === 1" @click="preStep"> {{ tc["上一步"] }} </a-button>
     </div>
-    <div class="text-right mt-12">
-      <a-button :disabled="index === 3" @click="nextStep"> 下一步 </a-button>
+    <div class="text-right mt-3">
+      <a-button :disabled="index === 3" @click="nextStep"> {{ tc["下一步"] }} </a-button>
     </div>
-    <div v-if="index === 3" class="text-right mt-12">
-      <a-button :loading="loading" type="primary" html-type="submit"> 保存 </a-button>
+    <div v-if="index === 3" class="text-right mt-3">
+      <a-button :loading="loading" type="primary" html-type="submit"> {{ tc["保存"] }} </a-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
-
+const tc = translate("公共模块");
 const index = ref(0);
 const emit = defineEmits(["update:step"]);
 const props = defineProps<{

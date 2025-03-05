@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card :bordered="false" class="mb-12">
+    <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
         <div>
           <a-button type="primary" @click="newMenu">{{ t["新增"] }}</a-button>
@@ -34,11 +34,11 @@
           {{ record.menuName }}
         </template>
         <template #actions="{ record }">
-          <div class="flex gc-4 justify-center">
-            <a-button class="p-8" type="text" @click="createNewMenu(record)">
+          <div class="flex gap-2 justify-center">
+            <a-button class="p-2" type="text" @click="createNewMenu(record)">
               <IconPlus></IconPlus>
             </a-button>
-            <a-button class="p-8" type="text" @click="editMenu(record)">
+            <a-button class="p-2" type="text" @click="editMenu(record)">
               <IconEdit />
             </a-button>
             <InDelete @ok="deleteById(record.menuId)">
@@ -61,11 +61,11 @@
         <a-form-item :label="t['菜单名称']" field="menuName" required>
           <a-input v-model="formData.menuName"></a-input>
         </a-form-item>
-        <a-form-item label="父级">
+        <a-form-item :label="t['父级']">
           <a-tree-select
             v-model="formData.parentId"
             :expanded-keys="[]"
-            class="w-100"
+            class="w-full"
             tree-checked-strategy="parent"
             :data="root"
             :field-names="{
@@ -93,7 +93,7 @@
                     :key="key"
                     @click="selectIcon(item)"
                   >
-                    <div class="icon-item flex flex-s">
+                    <div class="icon-item flex justify-center items-center">
                       <component :is="item"></component>
                     </div>
                   </a-grid-item>
@@ -102,16 +102,19 @@
             </template>
           </a-popover>
         </a-form-item>
-        <a-form-item field="path" label="菜单类型">
-          <a-radio-group v-model="formData.menuType" :options="typeOptions"></a-radio-group>
+        <a-form-item field="path" :label="t['菜单类型']">
+          <a-radio-group
+            v-model="formData.menuType"
+            :options="translateOptions(typeOptions, '菜单管理')"
+          ></a-radio-group>
         </a-form-item>
-        <a-form-item field="menuType" label="路由">
+        <a-form-item field="menuType" :label="t['路由']">
           <a-input v-model="formData.path" :options="typeOptions"></a-input>
         </a-form-item>
-        <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms">
+        <!-- <a-form-item v-if="formData.menuType === 'C'" label="权限字符" field="perms">
           <a-input v-model="formData.perms"></a-input>
-        </a-form-item>
-        <a-form-item field="visible" label="是否显示">
+        </a-form-item> -->
+        <a-form-item field="visible" :label="t['是否显示']">
           <a-radio-group v-model="formData.visible">
             <a-radio value="0">{{ t["是"] }}</a-radio>
             <a-radio value="1">{{ t["否"] }}</a-radio>
@@ -129,11 +132,11 @@
 import { addMenu, delMenu, updateMenu } from "@/api/service/menu/menu";
 import { IMenu } from "@/api/service/menu/types";
 import { listMenu } from "@/api/service/system/menu";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
+
+import { translateOptions } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
-import { onMounted, ref } from "vue";
+
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";
@@ -153,7 +156,7 @@ const root = ref();
 const loading = ref(true);
 const typeOptions = [
   {
-    label: "二级菜单",
+    label: "多级菜单",
     value: "M"
   },
   {
@@ -175,7 +178,7 @@ const getList = async () => {
   const parentMenu = [
     {
       menuId: "0",
-      menuName: "主页",
+      menuName: t.value["主页"],
       children: treeData.value
     }
   ];
@@ -186,7 +189,7 @@ const getList = async () => {
 const deleteById = async (id: string) => {
   if (id) {
     const result = await delMenu([id]);
-    getResult(result, getList, null);
+    getList();
   }
 };
 onMounted(() => {
@@ -229,7 +232,7 @@ const save = async () => {
   } else {
     result = await addMenu(formData.value);
   }
-  getResult(result, getList, null);
+  getList();
   resetForm();
   showForm.value = false;
 };

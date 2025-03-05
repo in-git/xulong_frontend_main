@@ -1,6 +1,5 @@
 import { Publicize } from "@/api/service/publicize/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
-import { ref } from "vue";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
 export const table = ref<TableConfig<Publicize>>({
   rowKey: "id",
@@ -9,7 +8,7 @@ export const table = ref<TableConfig<Publicize>>({
 });
 
 // 查询参数
-export const query = ref<IQueryParams>({
+export const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,

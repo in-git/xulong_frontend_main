@@ -1,7 +1,7 @@
 import { getGoods, listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { ref } from "vue";
+import { IQuery } from "@/interface/http/IAxios";
+
 import { goodsForm, productDraw } from "./form";
 
 interface GoodsData {
@@ -16,15 +16,15 @@ export const goodsData = ref<GoodsData>({
   selectedKeys: [],
   current: undefined
 });
-
-export const goodsQuery = ref<IQueryParams>({
-  total: 0,
-  pageNum: 1,
-  pageSize: 10,
+let queryObj = {
   keyword: "",
   orderByColumn: "goods_id",
   isAsc: "desc",
   barCode: ""
+};
+
+export const goodsQuery = useQuery({
+  ...queryObj
 });
 export const goodsKeys = ref<string[]>([]);
 
@@ -46,4 +46,10 @@ export const cellClick = (data: any) => {
 export const search = () => {
   goodsQuery.value.pageNum = 1;
   loadGoods();
+};
+
+export const resetQuery = () => {
+  goodsQuery.value = useQuery({
+    ...queryObj
+  }).value;
 };

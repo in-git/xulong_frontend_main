@@ -14,7 +14,7 @@
       </a-form> -->
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="list">
             {{ tc["刷新"] }}
           </a-button>
@@ -25,7 +25,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { list } from "../../data/curd";
 
 const t = translate("升级记录");

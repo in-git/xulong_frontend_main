@@ -1,5 +1,4 @@
 import { LcdTheme } from "@/api/service/theme/types";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 
@@ -8,7 +7,7 @@ const formObj: LcdTheme = {
   themeName: "",
   groupsId: "",
   groupsIndex: 0,
-  category: "",
+  category: [],
   scale: 0,
   width: 0,
   height: 0,
@@ -16,10 +15,9 @@ const formObj: LcdTheme = {
   texture: "",
   imgSrc: "",
   videoArea: 0,
-  share: "",
+  share: "0",
   func: "",
   priority: 0,
-  image: null,
   deptId: "",
   createTime: "",
   updateTime: null

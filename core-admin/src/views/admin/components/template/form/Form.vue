@@ -18,8 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-import { ref } from "vue";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 
@@ -27,9 +25,7 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   if (form.value.id) {
-    await resp(undefined, form.value);
   } else {
-    await resp(undefined, form.value);
   }
   loading.value = false;
   list();

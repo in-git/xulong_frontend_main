@@ -1,5 +1,4 @@
 import { ResolutionModal } from "@/api/service/model/model";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 const formObj: ResolutionModal = {
@@ -7,7 +6,7 @@ const formObj: ResolutionModal = {
   color: "",
   scale: 0,
   dpi: 0,
-  flip: 0,
+  flip: "1",
   description: "",
   resolutionId: "",
   width: 0,
@@ -15,7 +14,7 @@ const formObj: ResolutionModal = {
   createTime: "",
   updateTime: ""
 };
-export const form = ref<any>({
+export const form = ref<ResolutionModal>({
   ...formObj
 });
 

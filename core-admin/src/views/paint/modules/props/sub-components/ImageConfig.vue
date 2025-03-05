@@ -7,11 +7,11 @@
           :auto-size="false"
           allow-clear
           placeholder="Image Src"
-          class="w-100"
+          class="w-full"
           @keydown.enter="setSrc"
         ></a-textarea>
         <div class="justify-between flex">
-          <div class="text-999 text-12">{{ t["抖动"] }}</div>
+          <div class="text-gray-500 text-[12px]">{{ t["抖动"] }}</div>
           <a-switch
             v-model="currentShape.keep"
             :checked-text="t['原图']"
@@ -20,15 +20,15 @@
           ></a-switch>
           <!-- <a-radio-group v-model="isDithered" @change="setImageIsDithered">
             <a-radio :value="false">
-              <span class="text-12 text-999">{{ t["原图"] }}</span>
+              <span class="text-[12px] text-gray-500">{{ t["原图"] }}</span>
             </a-radio>
             <a-radio :value="true">
-              <span class="text-12 text-999">{{ t["抖动"] }}</span>
+              <span class="text-[12px] text-gray-500">{{ t["抖动"] }}</span>
             </a-radio>
           </a-radio-group> -->
         </div>
-        <div class="justify-between flex align-center">
-          <div class="text-999 text-12">{{ t["删除图片"] }}</div>
+        <div class="justify-between flex items-center">
+          <div class="text-gray-500 text-[12px]">{{ t["删除图片"] }}</div>
           <a-button @click="deleteImage">
             <icon-delete />
           </a-button>
@@ -40,11 +40,9 @@
 
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
-import XCollapse from "@/components/collapse/index.vue";
+import XCollapse from "@/components/admin/index.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 
 const src = ref();
 const t = translate("模板模块");
@@ -86,6 +84,6 @@ textarea {
   resize: none;
   height: 100px;
   border: 1px solid #eee;
-  border-radius: $radius-small;
+  border-radius: 6px;
 }
 </style>

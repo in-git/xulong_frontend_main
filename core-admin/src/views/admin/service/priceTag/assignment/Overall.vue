@@ -1,16 +1,16 @@
 <template>
-  <div class="overall flex gc-4 flex-col gr-4">
-    <div class="flex justify-between align-center head">
+  <div class="overall flex gap-2 flex-col">
+    <div class="flex justify-between items-center head">
       <span>{{ t["门店列表"] }} 【{{ storeList.length }}】</span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
         >{{ tc["确定"] }}
       </a-button>
     </div>
-    <div class="flex gc-4 flex-1">
+    <div class="flex gap-2 flex-1">
       <div class="flex-1 source">
         <a-card :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-12">{{ t["源门店"] }}</span></template
+            <span class="text-[12px]">{{ t["源门店"] }}</span></template
           >
           <ul>
             <li
@@ -24,13 +24,13 @@
           </ul>
         </a-card>
       </div>
-      <div class="px-14 flex align-center">
+      <div class="px-3 flex items-center">
         <icon-double-right />
       </div>
       <div class="flex-1 target">
         <a-card :body-style="{ height: '420px' }">
           <template #title>
-            <span class="text-12">{{ t["目标门店"] }}</span>
+            <span class="text-[12px]">{{ t["目标门店"] }}</span>
           </template>
           <ul>
             <li
@@ -54,10 +54,8 @@
 <script setup lang="ts">
 import { transportAll } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
+
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
 
 const storeList = ref<SelectOptionData[]>([]);
 
@@ -70,8 +68,7 @@ const getStoreList = async () => {
   storeList.value = data;
 };
 const confirm = async () => {
-  const result = await transportAll(targetId.value || "", sourceId.value || "");
-  getResult(result, null, null);
+  await transportAll(targetId.value || "", sourceId.value || "");
 };
 onMounted(() => {
   getStoreList();
@@ -83,6 +80,7 @@ onMounted(() => {
   background: var(--color-bg-3);
   height: 100%;
   font-size: 12px;
+
   ul {
     display: flex;
     flex-direction: column;
@@ -91,6 +89,7 @@ onMounted(() => {
     height: 100%;
     background: var(--color-bg-3);
     padding: 8px;
+
     li {
       background: var(--color-bg-3);
       height: 32px;
@@ -100,6 +99,7 @@ onMounted(() => {
       cursor: pointer;
       font-size: 12px;
       border-bottom: 1px solid #eee;
+
       &:hover {
         background: #eee;
       }
@@ -110,12 +110,14 @@ onMounted(() => {
       color: white;
       pointer-events: none;
     }
+
     li.disabled {
       background-color: #ddd;
       color: #666;
       cursor: not-allowed;
     }
   }
+
   .head {
     background: var(--color-bg-3);
     line-height: 42px;

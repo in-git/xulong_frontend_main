@@ -21,7 +21,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
 
@@ -36,14 +36,15 @@
           </a-dropdown-button>
         </div>
       </template>
+      <template #picture="{ record }">
+        <a-image :src="record.picture" height="80" class="w-full" />
+      </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

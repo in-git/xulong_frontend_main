@@ -1,6 +1,6 @@
 <template>
   <div class="shape-position" :style="style">
-    <div class="shape-info px-16">
+    <div class="shape-info px-4">
       {{ Math.ceil(currentShape.w) }}x{{ Math.ceil(currentShape.h) }}
     </div>
   </div>
@@ -8,7 +8,6 @@
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
-import { computed } from "vue";
 
 const style = computed(() => {
   return {
@@ -33,7 +32,7 @@ const style = computed(() => {
     width: fit-content;
     transform: translateX(-50%) translateY(5px);
     zoom: 0.5;
-    background-color: $primary;
+    background-color: var(--primary);
     border-radius: 2px;
   }
 }

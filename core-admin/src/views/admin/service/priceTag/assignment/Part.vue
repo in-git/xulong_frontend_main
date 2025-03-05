@@ -6,13 +6,13 @@
         </a-statistic>
       </a-card>
     </div>
-    <div class="px-14 flex align-center">
+    <div class="px-3 flex items-center">
       <icon-double-right />
     </div>
     <a-card class="flex-1 stores">
       <template #title>
         <div class="flex justify-between">
-          <span class="text-12">{{ t["门店列表"] }} {{ storeList.length }}】 </span>
+          <span class="text-[12px]">{{ t["门店列表"] }} {{ storeList.length }}】 </span>
           <div class="flex justify-between">
             <a-button type="primary" :disabled="!storeId || selectKeys.length > 0" @click="finished"
               >{{ tc["完成"] }}
@@ -20,7 +20,7 @@
           </div>
         </div>
       </template>
-      <ul class="p-12">
+      <ul class="p-3">
         <li
           v-for="(item, key) in storeList"
           :key="key"
@@ -41,10 +41,9 @@
 <script setup lang="ts">
 import { transportPart } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
-import { getResult } from "@/utils/form";
+
 import { SelectOptionData } from "@arco-design/web-vue";
-import { computed, onMounted, ref } from "vue";
+
 import { selectedKeys, tableData } from "../data/form";
 
 const selectKeys = ref<string[]>([]);
@@ -61,9 +60,7 @@ const selectStore = (id: any) => {
   storeId.value = id;
 };
 const finished = async () => {
-  const result = await transportPart(storeId.value, selectedKeys.value);
-
-  getResult(result, null, null);
+  await transportPart(storeId.value, selectedKeys.value);
 };
 onMounted(() => {
   getStores();

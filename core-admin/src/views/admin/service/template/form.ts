@@ -1,6 +1,5 @@
 import { ITemplate } from "@/api/service/template/types";
 import { ENUM_MAJOR } from "@/enum/system.enum";
-import { ref } from "vue";
 
 /* 字段列表 */
 export const getFiledList = () => {
@@ -8,7 +7,7 @@ export const getFiledList = () => {
     {
       param: "salePrice",
       template: "",
-      title: "销售价"
+      title: "促销价"
     },
     {
       param: "memberPrice",

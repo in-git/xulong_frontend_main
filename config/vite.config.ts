@@ -1,22 +1,18 @@
 import vue from '@vitejs/plugin-vue';
 import autoprefixer from 'autoprefixer';
 import { codeInspectorPlugin } from 'code-inspector-plugin';
-import { visualizer } from 'rollup-plugin-visualizer';
 import tailwindcss from 'tailwindcss';
 import AutoImport from 'unplugin-auto-import/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import Components from 'unplugin-vue-components/vite';
 import { fileURLToPath, URL } from 'url';
 import { defineConfig } from 'vite';
-import PkgConfig from 'vite-plugin-package-config';
 
 /* 配置信息 */
 export default defineConfig(() => {
-  const lifecycle = process.env.npm_lifecycle_event;
   return {
     base: '/',
     plugins: [
-      PkgConfig(),
       vue(),
       codeInspectorPlugin({
         bundler: 'vite',
@@ -42,27 +38,20 @@ export default defineConfig(() => {
           }),
         ],
       }),
-
-      lifecycle === 'report'
-        ? visualizer({ open: true, brotliSize: true, filename: 'report.html' })
-        : null,
     ],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-    css: {
-      preprocessorOptions: {
-        less: {
-          javascriptEnabled: true,
-          modifyVars: {},
-        },
+    build: {
+      rollupOptions: {
+        // Customize Rollup options if necessary
       },
-      loaderOptions: {
-        less: {
-          javascriptEnabled: true,
-        },
+    },
+    css: {
+      scss: {
+        api: 'modern-compiler', // or 'modern'
       },
       postcss: {
         plugins: [tailwindcss, autoprefixer],
@@ -76,6 +65,5 @@ export default defineConfig(() => {
       open: true,
       port: 5678,
     },
-    build: {},
   };
 });

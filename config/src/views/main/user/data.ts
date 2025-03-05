@@ -6,10 +6,6 @@ export const columns: TableColumnType[] = [
     dataIndex: 'username',
   },
   {
-    title: 'Password',
-    dataIndex: 'password',
-  },
-  {
     title: 'Shop id',
     dataIndex: 'shopid',
   },

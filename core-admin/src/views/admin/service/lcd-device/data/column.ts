@@ -3,7 +3,8 @@ import { TableColumnData } from "@arco-design/web-vue";
 const columns: TableColumnData[] = [
   {
     dataIndex: "mediaId",
-    title: "设备ID"
+    title: "设备ID",
+    width: 160
   },
   {
     dataIndex: "status",
@@ -23,7 +24,8 @@ const columns: TableColumnData[] = [
   },
   {
     dataIndex: "resolutionDesc",
-    title: "分辨率"
+    title: "分辨率",
+    width: 100
   },
 
   {
@@ -37,7 +39,12 @@ const columns: TableColumnData[] = [
   },
   {
     title: "固件版本",
-    dataIndex: "fwVersion"
+    dataIndex: "fwVersion",
+    width: 100
+  },
+  {
+    title: "最后在线时间",
+    dataIndex: "lastOnlineTime"
   },
   {
     dataIndex: "operation",

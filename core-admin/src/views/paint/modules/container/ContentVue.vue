@@ -1,10 +1,5 @@
 <template>
-  <div
-    class="layout-content w-100 relative"
-    data-contextmenu
-    @mousedown.left="mousedown"
-    @wheel="wheel"
-  >
+  <div class="layout-content w-full relative" @mousedown.left="mousedown" @wheel="wheel">
     <div :style="style" class="canvas relative">
       <!--  -->
       <div v-show="currentStage.showRule">
@@ -56,7 +51,7 @@ import { IShapeProps } from "@/interface/shape/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
 import { collide, range } from "@/utils/utils";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";
 import VerticalRule from "./rules/VerticalRule.vue";
@@ -423,7 +418,7 @@ const containerStyle = computed(() => {
 // 框选样式
 .selection,
 .drag-container {
-  outline: 1px solid $primary;
+  outline: 1px solid var(--primary);
   background-color: #006eff15;
   position: fixed;
   z-index: 50;

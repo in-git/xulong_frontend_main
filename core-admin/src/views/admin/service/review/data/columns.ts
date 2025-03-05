@@ -2,7 +2,7 @@ import { TableColumnData } from "@arco-design/web-vue";
 
 export default [
   {
-    title: "名称",
+    title: "素材名称",
     dataIndex: "name"
   },
   {
@@ -21,10 +21,6 @@ export default [
   {
     title: "原因",
     dataIndex: "reason"
-  },
-  {
-    title: "创建者",
-    dataIndex: "createBy"
   },
   {
     title: "创建时间",

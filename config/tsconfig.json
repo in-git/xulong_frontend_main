@@ -17,7 +17,7 @@
     "allowJs": true,
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
-    "types": ["@types/wicg-file-system-access", "@types/node"]
+    "types": ["@types/node"]
   },
   "include": ["src/**/*", "src/**/*.vue"],
   "extends": ["@vue/tsconfig/tsconfig.json"],

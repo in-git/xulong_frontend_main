@@ -37,14 +37,14 @@
             <a-auto-complete v-model="stationForm.mac" :data="MacData" />
           </a-form-item>
           <a-form-item>
-            <div class="flex justify-between w-100">
+            <div class="flex justify-between w-full">
               <a-button type="outline" html-type="submit">
                 {{ t["确定"] }}
               </a-button>
               <a-popover trigger="click" position="tr">
                 <template #content>
                   <div style="width: 300px">
-                    <div class="flex flex-col gr-4">
+                    <div class="flex flex-col">
                       <h3>{{ t["更新基站"] }}</h3>
                       <a-select v-model="upgradeConfig.type" :options="updateOptions"></a-select>
                       <a-button @click="upload">
@@ -64,7 +64,10 @@
                     </div>
                   </div>
                 </template>
-                <a-button v-if="stationForm.stationId"> {{ tc["更新"] }}<IconCaretUp /> </a-button>
+                <a-button v-if="stationForm.stationId">
+                  {{ tc["更新"] }}
+                  <IconCaretUp />
+                </a-button>
               </a-popover>
             </div>
           </a-form-item>
@@ -84,14 +87,13 @@ import {
 import { NewStation } from "@/api/service/station/types";
 import { updateFile } from "@/api/service/utils";
 import useTableConfig from "@/hook/useTableConfig";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
-import { resp } from "@/utils/form";
+
 import { Message } from "@arco-design/web-vue";
 
-import { onMounted, ref } from "vue";
 import { newStationColumns, showStation } from "../data";
-import { stationColumns } from "../table/data";
+import { stationColumns } from "../table/column";
 import { stationForm } from "./data";
 
 const newStationData = ref<NewStation[]>([]);
@@ -154,7 +156,7 @@ const upload = async () => {
  * */
 const upgrade = async () => {
   upgradeConfig.value.id = stationForm.value.stationId;
-  resp(upgradeStation, upgradeConfig.value);
+  upgradeStation(upgradeConfig.value);
 };
 
 onMounted(async () => {

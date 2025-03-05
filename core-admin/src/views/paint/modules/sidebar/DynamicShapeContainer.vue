@@ -1,24 +1,24 @@
 <template>
   <div class="dynamic-template">
-    <x-collapse expand :title="t['静态模板']" class="px-16">
+    <x-collapse expand :title="t['静态模板']" class="px-4">
       <ul class="item-list">
         <template v-for="item in allShapeNav" :key="item.title">
           <a-tooltip :content="item.title">
             <li
-              class="px-1 text-center cursor-pointer mt-8"
+              class="px-1 text-center cursor-pointer mt-2"
               @click="selectNav(item)"
               @mouseenter="item.showSubItems = true"
             >
               <!-- 底部导航 -->
               <component :is="item.icon" :size="20"></component>
-              <div class="text-999 text-12 item-desc">{{ item.title }}</div>
+              <div class="text-gray-500 text-[12px] item-desc">{{ item.title }}</div>
             </li>
           </a-tooltip>
         </template>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['动态模板']" class="px-16">
-      <ul class="flex gc-4 item-list mt-8">
+    <x-collapse expand :title="t['动态模板']" class="px-4">
+      <ul class="flex gap-2 item-list mt-2">
         <li
           v-for="(item, key) in dynamicImageList"
           :key="key"
@@ -26,26 +26,26 @@
           @click="item.event"
         >
           <component :is="item.icon" :size="20"></component>
-          <div class="text-12 text-999 item-desc">{{ item.text }}</div>
+          <div class="text-[12px] text-gray-500 item-desc">{{ item.text }}</div>
         </li>
       </ul>
     </x-collapse>
-    <x-collapse expand :title="t['动态文本']" class="px-16">
-      <ul class="filed-list gc-2 gr-2">
+    <x-collapse expand :title="t['动态文本']" class="px-4">
+      <ul class="filed-list gap-2">
         <li
           v-for="(item, key) in filedList"
           :key="key"
-          class="flex flex-s cursor-pointer"
+          class="flex justify-center items-center cursor-pointer"
           @click="createDText(item)"
         >
-          <div class="text-button text-wrap cursor-pointer text-12 text-666">
+          <div class="text-button text-wrap cursor-pointer text-[12px] text-666">
             {{ item.fieldName }}
           </div>
         </li>
       </ul>
       <div
         v-if="query.pageSize !== query.total"
-        class="load-more text-999 text-center cursor-pointer"
+        class="load-more text-gray-500 text-center cursor-pointer"
         @click="loadMore"
       >
         {{ t["加载全部"] }}
@@ -56,8 +56,8 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
-import XCollapse from "@/components/collapse/index.vue";
-import translate from "@/hook/useTranslate";
+import XCollapse from "@/components/admin/index.vue";
+
 import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import {
   createBarcode,
@@ -80,7 +80,6 @@ import {
   IconQrcode,
   IconScan
 } from "@arco-design/web-vue/es/icon";
-import { markRaw, onMounted, reactive, ref } from "vue";
 
 const t = translate("模板模块");
 const query = ref({
@@ -119,7 +118,7 @@ const dynamicImageList = ref([
     }
   }
 ]);
-const allShapeNav = reactive([
+const allShapeNav = ref([
   {
     icon: markRaw(IconScan),
     title: t.value["条形码"],

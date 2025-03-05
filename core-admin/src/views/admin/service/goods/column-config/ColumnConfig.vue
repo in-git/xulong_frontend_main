@@ -1,6 +1,6 @@
 <template>
-  <div v-if="show" class="column-config flex flex-s">
-    <div class="flex flex-col w-60 h-70 gr-4 inner">
+  <div v-if="show" class="column-config flex justify-center items-center">
+    <div class="flex flex-col w-60 h-70  inner">
       <div class="head flex justify-between">
         <div>{{ t["列配置"] }}</div>
         <div>
@@ -18,16 +18,12 @@
         </ul>
       </div>
 
-      <div class="be-configured flex-1 flex gc-4">
+      <div class="be-configured flex-1 flex gap-2">
         <div class="static-list">
           <div class="title">{{ t["固定字段"] }}</div>
           <ul class="list flex flex-col">
-            <li
-              v-for="(item, key) in staticColumns"
-              :key="key"
-              class="flex justify-between align-center"
-              @click="selectStaticItem(item)"
-            >
+            <li v-for="(item, key) in staticColumns" :key="key" class="flex justify-between items-center"
+              @click="selectStaticItem(item)">
               <div>{{ item.title }}</div>
               <input :id="item.dataIndex" v-model="item.selected" type="checkbox" />
             </li>
@@ -36,13 +32,8 @@
         <div class="dynamic-list flex-1">
           <div class="title">{{ t["自定义字段"] }}</div>
           <ul v-if="dynamicList.length > 0">
-            <li
-              v-for="(item, key) in dynamicList"
-              :key="key"
-              class="flex justify-between"
-              :class="{ active: isActive(item) }"
-              @click="selectDynamicItem(item)"
-            >
+            <li v-for="(item, key) in dynamicList" :key="key" class="flex justify-between"
+              :class="{ active: isActive(item) }" @click="selectDynamicItem(item)">
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>
@@ -55,9 +46,9 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
-import translate from "@/hook/useTranslate";
+
 import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
-import { computed, onMounted, ref } from "vue";
+
 import { toCamelCase } from "@/utils/format";
 import columns, { fixedFields, transferColumns } from "../data/columns";
 import { extendsFields, form } from "../data/form";

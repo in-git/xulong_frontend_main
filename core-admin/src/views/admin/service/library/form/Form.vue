@@ -1,6 +1,9 @@
 <template>
   <div class="form">
     <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
+      <!-- <a-form-item label="t['素材模式']" required field="type">
+        <a-radio-group v-model="libraryForm.mode" :options="modeOption"> </a-radio-group>
+      </a-form-item> -->
       <a-form-item :label="t['素材类型']" required field="type">
         <a-select v-model="libraryForm.type" :options="typeOptions"> </a-select>
       </a-form-item>
@@ -22,7 +25,7 @@
         ></a-upload>
         <input v-model="libraryForm.uri" hidden />
       </a-form-item>
-      <a-form-item v-if="libraryForm.type === '1'" :label="t['素材封面']">
+      <a-form-item v-if="libraryForm.type === '1' && libraryForm.cover" :label="t['素材封面']">
         <img :src="libraryForm.cover" height="120" />
       </a-form-item>
       <a-form-item :label="t['素材名称']" required field="name">
@@ -40,19 +43,19 @@
 </template>
 
 <script setup lang="ts">
-import { createLibrary, updateLibrary } from "@/api/service/library/library";
 import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";
 import { FileItem, Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
-import { ref } from "vue";
+
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";
+import { libraryCategoryOptions, modeOption, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
+import { createMediaForm, updateLibraryInfo } from "./utils";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
@@ -114,6 +117,7 @@ const uploadFile = async (file: FileItem): Promise<string | undefined> => {
 /* 检测资源的大小 */
 const checkResource = (file: File) => {
   const sizeInfo = getResolution()!;
+
   return new Promise((res) => {
     if (libraryForm.value.type === "0") {
       const image = new Image();
@@ -146,7 +150,9 @@ const checkResource = (file: File) => {
         const base64 = canvas.toDataURL("image/webp").replace(`data:image/webp;base64,`, "");
 
         const cover = base64toFile(base64, `${nanoid()}.png`);
-        if (canvas.width === sizeInfo.width && canvas.height === sizeInfo.height) {
+        const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
+        const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
+        if (limitWidth && limitHeight) {
           const coverData = await uploadFile({
             uid: nanoid(),
             file: cover
@@ -165,9 +171,9 @@ const checkResource = (file: File) => {
       });
       // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
-        const width = video.videoWidth;
-        const height = video.videoHeight;
-        if (width === sizeInfo.width && height === sizeInfo.height) {
+        const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
+        const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
+        if (limitWidth && limitHeight) {
           res(true);
           return;
         }
@@ -194,29 +200,19 @@ const setUri = async () => {
 };
 
 const submit = async () => {
-  const file = fileList.value[0];
-  loading.value = true;
-
   try {
+    loading.value = true;
     if (libraryForm.value.resId) {
-      const { msg } = await updateLibrary(libraryForm.value);
-      Message.success(msg);
+      await updateLibraryInfo();
     } else {
-      if (!file.file) return;
-      libraryForm.value.uri = "";
-      const url = await uploadFile(file);
-      if (url) {
-        libraryForm.value.uri = url;
-      }
-      const { msg } = await createLibrary(libraryForm.value);
-
-      Message.success(msg);
-      fileList.value = [];
+      const file = fileList.value[0];
+      await createMediaForm(file);
     }
-    await listLibrary();
-    resetLibraryForm();
+
     showLibraryForm.value = !showLibraryForm.value;
     loading.value = false;
+    await listLibrary();
+    resetLibraryForm();
   } catch (error) {
     loading.value = false;
   }

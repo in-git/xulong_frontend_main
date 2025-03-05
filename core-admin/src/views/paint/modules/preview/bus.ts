@@ -1,7 +1,6 @@
 import { saveTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
 
 export const previewImageSrc = ref();
 /**
@@ -18,6 +17,5 @@ export const send = async (immediately = false) => {
   if (result.code === 200) {
     const id = result.data.templateId || result.data.componentId;
     stageConfig.value.id = id;
-    Message.success(result.msg);
   }
 };

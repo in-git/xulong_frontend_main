@@ -1,4 +1,3 @@
-import { computed } from "vue";
 import { deviceData, queueData, stationData, tagData } from "./data";
 
 export const stationOptions = computed(() => {

@@ -1,9 +1,9 @@
 import http from "@/api/config/http";
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Scheduled } from "./type";
 
 // 查询下发队列列表
-export function jobsList(query?: IQueryParams): Promise<ITableResponse<any>> {
+export function jobsList(query?: IQuery): Promise<ITableResponse<any>> {
   return http.request({
     url: "/jobs/jobs/list",
     method: "get",

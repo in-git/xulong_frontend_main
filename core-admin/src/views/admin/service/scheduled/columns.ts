@@ -1,7 +1,5 @@
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
-import { computed } from "vue";
 
 const tg = translate("商品信息");
 const t = translate("定时任务");

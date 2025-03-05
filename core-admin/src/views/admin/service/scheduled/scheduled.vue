@@ -1,10 +1,10 @@
 <template>
   <div>
-    <a-card :bordered="false" class="mb-12">
+    <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
         <a-button @click="add">{{ tc["新增"] }}</a-button>
         <div class="flex">
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <a-button status="warning" @click="resetQuery">
               {{ tc["重置"] }}
             </a-button>
@@ -16,7 +16,7 @@
               @keydown.enter="search"
             />
           </div>
-          <a-divider direction="vertical" class="h-100"></a-divider>
+          <a-divider direction="vertical" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
         </div>
       </div>
@@ -58,7 +58,7 @@
           ></a-switch>
         </template>
         <template #actions="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>
@@ -79,11 +79,10 @@ import { delJobs, jobsList } from "@/api/service/scheduled/scheduled";
 import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
-import { getResult } from "@/utils/form";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { useEventBus } from "@vueuse/core";
-import { computed, onMounted, ref } from "vue";
+
 import { form, getType, productKeys, resetForm } from ".";
 import InDelete from "../../components/InDelete.vue";
 import { getColumns } from "../../utils/form";
@@ -98,7 +97,7 @@ const tc = translate("公共模块");
 const selectedKeys = ref<string[]>([]);
 const loading = ref(true);
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   name: "",
   pageNum: 1,
   pageSize: 30,
@@ -199,8 +198,7 @@ const search = () => {
 
 const deleteItem = async (id?: string) => {
   const ids = id ? [id] : selectedKeys.value;
-  const result = await delJobs(ids);
-  getResult(result, getList, null);
+  await delJobs(ids);
 };
 </script>
 

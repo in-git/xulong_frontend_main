@@ -1,6 +1,6 @@
 import { IColor, IDeviceColor, IStage } from "@/interface/shape/IStage";
 import { nanoid } from "nanoid";
-import { nextTick, ref } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { resolutionList } from "@/views/paint/layout/init";
 import { Message } from "@arco-design/web-vue";
@@ -21,7 +21,7 @@ export const stageObject: IStage = {
   showSubline: false,
   showSize: true,
   ghostHandle: false,
-  deviceColor: IDeviceColor.BWR,
+  deviceColor: IDeviceColor.BWRY,
   name: nanoid().slice(0, 8),
   resolutionId: "",
   /* 需要删除 */
@@ -37,7 +37,7 @@ export const stageObject: IStage = {
   lcd: false,
   flipX: false,
   swap: false,
-  placeholders: "0"
+  placeholders: false
 };
 
 export const stageConfig = ref<IStage>({
@@ -136,8 +136,6 @@ export const setChildCenter = () => {
 export const setStageSize = (w: number, h: number, scale: number) => {
   stageConfig.value.w = w;
   stageConfig.value.h = h;
-  console.log(scale || 1);
-
   stageConfig.value.scale = scale;
   setChildCenter();
   updateStage.value += 1;

@@ -1,10 +1,11 @@
 import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 
-interface PublishTime {
+export interface PublishTime {
   start: string;
   end: string;
   work: string[];
   id: string;
+  raw: any;
 }
 
 interface Material {

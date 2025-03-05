@@ -25,4 +25,5 @@ export default {
   OFF: 'ปิด',
   'Required user': 'ต้องกรอกผู้ใช้',
   'Number of users': 'จำนวนผู้ใช้',
+  Relation: 'คำอธิบาย',
 };

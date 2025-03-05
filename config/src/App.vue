@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { ConfigProvider, theme } from 'ant-design-vue';
+import { ConfigProvider } from 'ant-design-vue';
 import './api/config/interceptor';
 import usePageStore from './store/page';
 import { langMap } from './i18';

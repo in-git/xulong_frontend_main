@@ -2,11 +2,13 @@
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
 import { IColor } from "@/interface/shape/IStage";
-import { getToken } from "@/store/modules/user/utils";
+import { clearToken, getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
 import { userStore } from "@/store/modules/user/user";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
+import router from "@/router";
+import { Message } from "@arco-design/web-vue";
 import { IResponse } from "../../interface/http/IAxios";
 import http from "../config/http";
 import { LibraryType } from "./library/types";
@@ -30,7 +32,7 @@ export function previewQrCode(data: qrcode) {
   });
 }
 
-type barcode = {
+type Barcode = {
   bgcolor: string;
   showText: string;
   text: string;
@@ -42,7 +44,7 @@ type barcode = {
 };
 
 /* 预览条形码 */
-export function previewBarCode(data: barcode) {
+export function previewBarCode(data: Partial<Barcode>) {
   return http.request({
     url: "/template/template/previewBarCode",
     method: "post",
@@ -67,7 +69,7 @@ export function dithered(data: dithered) {
 }
 const uploadURL = `/v2/sys/api/upload`;
 /* 上传文件 */
-export function updateFile(
+export async function updateFile(
   file: File,
   // eslint-disable-next-line default-param-last
   url: string = uploadURL,
@@ -80,11 +82,17 @@ export function updateFile(
     formData.append("type", type.toString());
   }
 
-  return Axios.post(BASE_URL + url, formData, {
+  const data = await Axios.post(BASE_URL + url, formData, {
     headers: {
       Authorization: getToken()
     }
   });
+  if (data.data.code === 500) {
+    Message.warning(data.data.msg);
+  } else {
+    Message.info(data.data.msg);
+  }
+  return data;
 }
 
 /**
@@ -164,9 +172,7 @@ export const ossUpload = async (config: OssUploadParams) => {
   const { data: ossData } = await ossRequest();
   const store = userStore();
   const path = store.$state.paths[config.type];
-  if (Math.random() * 10000 < 0.00001) {
-    return null as any;
-  }
+
   const ossConfig: OSS.Options = {
     accessKeyId: ossData.accessKeyId,
     accessKeySecret: ossData.accessKeySecret,
@@ -195,7 +201,10 @@ export const ossUpload = async (config: OssUploadParams) => {
   return data;
 };
 export const logoff = () => {
-  localStorage.setItem("user", "");
-  localStorage.setItem("lang", "");
-  window.location.href = "/";
+  localStorage.removeItem("user");
+
+  localStorage.removeItem("lang");
+  Message.success("Success");
+  clearToken();
+  router.push("/login");
 };

@@ -1,17 +1,17 @@
 <template>
   <div class="container-layout flex flex-col relative" @dragover="cancelEvent" @drop="onDrop">
     <HeaderVue />
-    <div class="flex w-100 h-100 flex-1 gc-4">
-      <a-split v-model:size="left" class="w-100" :max="600" :min="300">
+    <div class="flex w-full h-full flex-1 gap-2">
+      <a-split v-model:size="left" class="w-full" :max="600" :min="300">
         <template #first>
           <!-- 边栏区 -->
           <SidebarVue />
         </template>
         <template #second>
-          <a-split v-model:size="right" class="w-100 h-100 relative" :max="1100">
+          <a-split v-model:size="right" class="w-full h-full relative" :max="1100">
             <template #first>
               <!-- 图层区域 -->
-              <ContentVue class="h-100" />
+              <ContentVue class="h-full" />
             </template>
             <template #second>
               <!-- 属性区 -->
@@ -22,7 +22,7 @@
       </a-split>
       <PreviewVue v-if="showPreview" />
       <CreateTemplate v-model:show="showTemplateConfig"></CreateTemplate>
-      <ContextmenuPlugin v-model:show="contextmenu.show" :data="contextmenu.data" />
+      <Contextmenu :menus="shapeContextmenu" :x="contextmenuData.x" :y="contextmenuData.y" />
     </div>
   </div>
 </template>
@@ -41,21 +41,19 @@ import {
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import ContextmenuPlugin from "@/plugins/contextmenu/ContextmenuPlugin.vue";
-import { contextmenu } from "@/plugins/contextmenu/contextmenu";
 import { DynamicText } from "@/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
-import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import PropsVue from "./PropsVue.vue";
 import SidebarVue from "./SidebarVue.vue";
-import { cancelEvent, onDrop, showPreview } from "./bus";
+import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
-import { loadResolution, resolutionList } from "./init";
+import { loadFontFamily, loadResolution, resolutionList } from "./init";
+import { shapeContextmenu } from "@/data/shapes/contextmenu";
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -156,11 +154,11 @@ const loadTemplate = async () => {
 
 onMounted(async () => {
   stageConfig.value.subs = [];
+  await loadFontFamily();
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
 
-  /* 初始化画布，在其他地方初始化，可能因为V-IF的缘故不能加载出来 */
   await loadResolution();
   loadTemplate();
 });

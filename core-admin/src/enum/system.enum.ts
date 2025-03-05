@@ -25,10 +25,12 @@ export enum ENUM_MAJOR {
 /**
  * @description:数据范围
  */
-
 export enum ENUM_DATA_SCOPE {
-  THIS_SHOP = "0",
-  SUB_SHOP = "1",
-  THIS_AND_SUB_SHOP = "2",
-  ALL = "3"
+  THIS_SHOP = "-",
+  THIS_SHOP_AND_SHARED = "0",
+  DIRECT_SUB_SHOP = "1",
+  THIS_AND_ALL_SUB_SHOP = "2",
+  THIS_AND_ALL_SUB = "3",
+  SUPER_ADMIN_SHARED = "4",
+  PARENT_SHARED = "5"
 }

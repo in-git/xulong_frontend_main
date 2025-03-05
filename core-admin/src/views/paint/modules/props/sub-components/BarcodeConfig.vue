@@ -25,15 +25,18 @@
           @change="rotate"
         ></a-switch>
       </a-form-item>
+
+      <a-form-item :label="t['类型']">
+        <a-select :options="typeOptions" v-model="currentShape.encoding"> </a-select>
+      </a-form-item>
     </a-form>
   </x-collapse>
 </template>
 
 <script setup lang="ts">
 import { previewBarCode } from "@/api/service/utils";
-import XCollapse from "@/components/collapse/index.vue";
+import XCollapse from "@/components/admin/index.vue";
 import { currentShape } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
 
 const t = translate("模板模块");
 
@@ -51,16 +54,18 @@ const onChange = async () => {
   currentShape.value.src = barcode.data;
 };
 
-const rotate = () => {
-  if (currentShape.value.rotate === "0") {
-    const temp = JSON.stringify(currentShape.value.w);
-    currentShape.value.w = Number(JSON.stringify(currentShape.value.h));
-    currentShape.value.h = Number(temp);
-  } else {
-    const temp = JSON.stringify(currentShape.value.h);
-    currentShape.value.h = Number(JSON.stringify(currentShape.value.w));
-    currentShape.value.w = Number(temp);
+const typeOptions = [
+  {
+    label: "CODE128",
+    value: "CODE128"
+  },
+  {
+    label: "EAN13",
+    value: "EAN13"
   }
+];
+const rotate = () => {
+  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
   onChange();
 };
 </script>

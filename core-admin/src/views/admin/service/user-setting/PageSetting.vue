@@ -51,23 +51,23 @@
         </a-row>
       </a-card>
     </a-form>
-
+  </div>
+  <Teleport to="body">
     <FileSelector
       v-model:visible="showFileSelector"
       v-model:selectedList="pageForm.logo"
       @change="setAvatar"
     />
-  </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
-import translate from "@/hook/useTranslate";
+
 import { translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { pageForm, showUserModal, themeOptions } from "./bus";
 
 const showFileSelector = ref();
@@ -75,8 +75,7 @@ const t = translate("用户管理");
 const tc = translate("公共模块");
 
 const submit = async () => {
-  const result = await updateDetails(pageForm.value);
-  Message.success(result.msg);
+  await updateDetails(pageForm.value);
   document.title = pageForm.value.title;
   showUserModal.value = false;
 };
@@ -91,6 +90,7 @@ const setAvatar = (library: Library[]) => {
 <style lang="scss" scoped>
 .upload {
   padding: 0 12px;
+
   * {
     pointer-events: none;
   }

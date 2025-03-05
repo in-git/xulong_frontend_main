@@ -1,16 +1,14 @@
 <template>
-  <div class="preview-container flex flex-s">
+  <div class="preview-container flex justify-center items-center">
     <div v-draggable="true" class="preview flex flex-col">
-      <div data-drag class="flex justify-between align-center header px-16">
+      <div data-drag class="flex justify-between items-center header px-4">
         <div class="text-bold">{{ t["预览"] }}</div>
         <a-button @click="showPreview = false">
           <icon-close />
         </a-button>
       </div>
-      <div class="h-100 flex">
-        <div class="h-100 border-right">
-          <goods-list></goods-list>
-        </div>
+      <div class="h-full flex">
+        <goods-list></goods-list>
         <preview-content />
       </div>
     </div>
@@ -18,7 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import GoodsList from "@/views/paint/modules/preview/GoodsList.vue";
 import PreviewContent from "@/views/paint/modules/preview/PreviewContent.vue";
 import { showPreview } from "./bus";
@@ -50,12 +47,12 @@ const t = translate("模板模块");
   pointer-events: initial;
   overflow: hidden;
   position: absolute;
-  width: 800px;
-  height: 600px;
+  width: 1000px;
+  height: 800px;
   border: 1px solid #eee;
   background-color: #f8f8f8;
   z-index: 60;
-  border-radius: $radius-small;
+  border-radius: 6px;
   box-shadow: 0 0 25px #8080801a;
 }
 </style>

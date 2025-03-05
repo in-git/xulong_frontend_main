@@ -1,12 +1,4 @@
-import { dynamicShapeConfig } from "@/plugins/dynamic-shape";
 import { copyShape, pasteShape } from "@/store/events/shape.actions";
-import {
-  createBarcode,
-  createImage,
-  createQrcode,
-  createRect,
-  createText
-} from "@/store/events/shape.create";
 import { unredo } from "@/store/undo.redo";
 import {
   currentShape,
@@ -18,39 +10,8 @@ import {
 
 import { allowPaste, currentStage, stageConfig } from "../data/bus/stage";
 
-const altMap: any = {
-  2() {
-    createBarcode();
-  },
-  3() {
-    createImage();
-  },
-  4() {
-    createQrcode();
-  },
-  q() {
-    createRect();
-  },
-  w() {
-    createText();
-  },
-  e() {
-    dynamicShapeConfig.value = true;
-    // eslint-disable-next-line no-restricted-globals
-    event?.preventDefault();
-  }
-};
-
 /* 带ctrl的快捷键 */
 const ctrlMap: any = {
-  /* 撤销 */
-  z() {
-    unredo.redo();
-  },
-  /* 反撤销 */
-  y() {
-    unredo.undo();
-  },
   v() {
     if (allowPaste.value) {
       pasteShape();
@@ -109,10 +70,7 @@ const keydown = (e: KeyboardEvent) => {
     // eslint-disable-next-line no-unused-expressions
     !!ctrlMap[e.key] && ctrlMap[e.key]();
   }
-  if (e.altKey) {
-    // eslint-disable-next-line no-unused-expressions
-    !!altMap[e.key] && altMap[e.key]();
-  }
+
   /* 直接响应的按键 */
   if (keyMap[e.key]) {
     if (allowPaste.value) keyMap[e.key]();

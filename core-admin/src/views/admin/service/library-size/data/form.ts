@@ -1,5 +1,4 @@
 import { LibrarySize } from "@/api/service/library/types";
-import { ref } from "vue";
 
 export const sizeShowForm = ref(false);
 const form: LibrarySize = {

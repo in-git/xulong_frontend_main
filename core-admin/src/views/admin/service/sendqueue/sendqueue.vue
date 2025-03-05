@@ -1,17 +1,15 @@
 <template>
   <div class="queue">
-    <a-card class="mb-16">
-      <div class="flex gc-16 justify-between">
+    <a-card class="mb-4">
+      <div class="flex gc-4 justify-between">
         <div>{{ t["下发队列"] }}</div>
         <div>
           <a-dropdown>
-            <a-button type="text">{{ t["按时间补发"] }} <IconDown /></a-button>
+            <a-button type="text">{{ t["按时间补发"] }}
+              <IconDown />
+            </a-button>
             <template #content>
-              <a-doption
-                v-for="(item, key) in reissueTimeList"
-                :key="key"
-                @click="reissueWithTime(item.value)"
-              >
+              <a-doption v-for="(item, key) in reissueTimeList" :key="key" @click="reissueWithTime(item.value)">
                 {{ t[item.label] }}
               </a-doption>
             </template>
@@ -20,24 +18,17 @@
       </div>
     </a-card>
     <a-card>
-      <a-table
-        :pagination="{
-          pageSize: tableConfig.pageSize,
-          current: query.pageNum,
-          total: query.total,
-          showTotal: true
-        }"
-        size="medium"
-        :loading="tableLoading"
-        :columns="columns"
-        :data="tableData"
-        @page-change="pageChange"
-      >
+      <a-table :pagination="{
+        pageSize: tableConfig.pageSize,
+        current: query.pageNum,
+        total: query.total,
+        showTotal: true
+      }" size="medium" :loading="tableLoading" :columns="columns" :data="tableData" @page-change="pageChange">
         <template #progress="{ record }">
           <a-progress :percent="progress(record).percent" :status="progress(record).status" />
         </template>
         <template #status="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-tag color="red" bordered>{{ record.timeout }}</a-tag>
             <a-tag color="green">{{ record.suc }}</a-tag>
             <a-tag color="orange">{{ record.wait }}</a-tag>
@@ -58,7 +49,7 @@
         </template>
         <template #actions="{ record }">
           <a-link @click="reissue(record)">{{ t["补发"] }}</a-link>
-          <a-tag class="mr-8" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
+          <a-tag class="mr-2" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
         </template>
       </a-table>
     </a-card>
@@ -71,11 +62,11 @@
 <script setup lang="ts">
 import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
-import { computed, onMounted, ref } from "vue";
+
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
@@ -93,7 +84,7 @@ const batchName = ref("");
 
 const modelVisible = ref(false);
 
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   total: 0,
   pageSize: 20

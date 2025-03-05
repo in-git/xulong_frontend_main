@@ -1,5 +1,5 @@
 <template>
-  <div v-if="currentShape.id" class="px-16 overflow">
+  <div v-if="currentShape.id" class="px-4 overflow">
     <!-- 动态组件 -->
     <DynamicComponent />
     <BaseInfo />

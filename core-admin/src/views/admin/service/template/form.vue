@@ -1,16 +1,12 @@
 <template>
   <div>
     <a-form :model="form" auto-label-width @submit-success="saveOrUpdate">
-      <a-form-item
-        field="templateName"
-        :label="t['模板名称']"
-        :rules="{
-          required: true,
-          minLength: 2,
-          maxLength: 50,
-          message: tc['校验失败']
-        }"
-      >
+      <a-form-item field="templateName" :label="t['模板名称']" :rules="{
+        required: true,
+        minLength: 2,
+        maxLength: 50,
+        message: tc['校验失败']
+      }">
         <a-input v-model.trim="form.templateName" />
       </a-form-item>
 
@@ -39,23 +35,15 @@
       </a-form-item>
 
       <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" field="templateColor" label="关联副模板">
-        <div class="flex gr-8 flex-col">
-          <div
-            v-for="(item, key) in form.templateList"
-            :key="key"
-            class="flex gc-8 justify-between w-100"
-          >
+        <div class="flex gap-2 flex-col">
+          <div v-for="(item, key) in form.templateList" :key="key" class="flex gap-2 justify-between w-full">
             <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
               <template v-for="(item, key) in paramOptions" :key="key">
                 <a-option :value="item.value">{{ ts[item.label] }}</a-option>
               </template>
             </a-select>
-            <a-select
-              v-model="item.template"
-              :placeholder="t['选择模板']"
-              style="width: 160px"
-              :options="refTemplateOptions"
-            ></a-select>
+            <a-select v-model="item.template" :placeholder="t['选择模板']" style="width: 160px"
+              :options="refTemplateOptions"></a-select>
             <a-button @click="form.templateList[key].template = ''">{{ tc["取消"] }}</a-button>
           </div>
         </div>
@@ -73,9 +61,9 @@
 <script setup lang="ts">
 import { updateTemplate } from "@/api/service/template/template";
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { SelectOptionData } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { resolutionList } from "./data";
 import { form, majorList, paramOptions, resetForm } from "./form";

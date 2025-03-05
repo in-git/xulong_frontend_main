@@ -5,7 +5,6 @@
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
 import { getFileName } from "@/utils/reg";
-import { computed, defineAsyncComponent, markRaw, ref } from "vue";
 
 // 批量导入组件,必须以类型+config命名
 const components = import.meta.glob("./**.vue");

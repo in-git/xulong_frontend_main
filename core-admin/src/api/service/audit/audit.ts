@@ -1,10 +1,9 @@
-import { IQueryParams, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import http from "../../config/http";
-import { IAudit } from "./types";
 
 // 查询商品信息列表
 
-export function saasMapList(query?: IQueryParams): Promise<ITableResponse<IAudit>> {
+export function saasMapList(query?: IQuery): Promise<ITableResponse<IAudit>> {
   return http.request({
     url: "saas/map/list",
     method: "get",

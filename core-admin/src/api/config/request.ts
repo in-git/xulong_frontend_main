@@ -1,5 +1,6 @@
 // 首先引入axios和上一步封装的cookie方法
 import { LocalForageEnum } from "@/enum/localforage";
+import router from "@/router";
 import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
 import { getTimeZone } from "@/utils/utils";
 import { Message } from "@arco-design/web-vue";
@@ -36,6 +37,7 @@ export class Interceptors {
           config.headers.timeZone = getTimeZone();
         } else {
           if (config.url === "/login") return config;
+          router.push("/login");
           throw new Error("NO_TOKEN");
         }
         return config;
@@ -50,8 +52,14 @@ export class Interceptors {
       // eslint-disable-next-line consistent-return
       (response) => {
         const res = response.data;
+        if (response.config.method !== "get") {
+          if (res.code === 200) {
+            Message.info(res.msg);
+          } else if (res.code === 500) {
+            Message.error(res.msg);
+          }
+        }
         /* 没有权限 */
-
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);
@@ -62,7 +70,7 @@ export class Interceptors {
           /* 处理参数错误 */
           Message.warning(res.msg);
           // setHttpWarning("请求错误", report);
-          return res.msg;
+          return res;
         }
         if (res.code !== 200) {
           /* 成功返回 */

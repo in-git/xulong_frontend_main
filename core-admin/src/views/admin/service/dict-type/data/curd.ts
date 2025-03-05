@@ -1,5 +1,4 @@
 import { delDictType, getDictType, listDictType } from "@/api/service/dict/type/dict.type";
-import { resp } from "@/utils/form";
 import router from "@/router";
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
@@ -23,8 +22,8 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const targetId = [id] || keys.value;
-  await resp(delDictType, targetId);
+  const targetId = [id];
+  await delDictType(targetId.join(","));
   await list();
   keys.value = [];
 };
@@ -35,7 +34,7 @@ export const search = () => {
 };
 export const editDictType = (dictType: string) => {
   router.push({
-    path: "/dict-data/",
+    name: "dict-data",
     query: {
       dictType
     }

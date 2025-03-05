@@ -1,5 +1,5 @@
 <template>
-  <div class="canvas-container" @mousedown="startDrag">
+  <div class="canvas-container" @mousedown="startDrag" @wheel="onWheel">
     <div class="parent" :style="style">
       <draggable-resizable-vue
         v-for="item in data"
@@ -16,7 +16,7 @@
         :draggable="edit"
         @click="selectItem(item)"
       >
-        <img :src="item.imageSrc" class="w-100 h-100" />
+        <img :src="item.imageSrc" class="w-full h-full" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
       <div class="line-w">
@@ -30,10 +30,9 @@
 </template>
 
 <script setup lang="ts">
-import { useEventListener } from "@vueuse/core";
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { computed, CSSProperties, onUnmounted, ref } from "vue";
 import { DragBox } from "../data/types";
+import { CSSProperties } from "vue";
 
 const stage = ref({
   x: 0,
@@ -80,12 +79,6 @@ const selectItem = (item: DragBox) => {
   emit("update:modelValue", item);
 };
 
-const wheelEvent = useEventListener("wheel", (e) => {
-  const delta = e.deltaY > 0 ? 0.1 : -0.1;
-  const scaleDelta = Number(Math.min(Math.max(props.scale + delta, 0.2), 2).toFixed(1));
-  emit("update:scale", scaleDelta);
-});
-
 const style = computed((): CSSProperties => {
   const background = props.background ? `url(${props.background})` : "white";
 
@@ -99,10 +92,11 @@ const style = computed((): CSSProperties => {
     top: `${stage.value.y}px`
   };
 });
-
-onUnmounted(() => {
-  wheelEvent();
-});
+const onWheel = (e: WheelEvent) => {
+  const delta = e.deltaY > 0 ? 0.1 : -0.1;
+  const scaleDelta = Number(Math.min(Math.max(props.scale + delta, 0.2), 2).toFixed(1));
+  emit("update:scale", scaleDelta);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -126,13 +120,16 @@ onUnmounted(() => {
   background-position: center;
 
   overflow: hidden;
+
   .active {
-    border: 1px solid var(--primary) !important;
+    outline: 2px solid rgb(240, 36, 223) !important;
   }
 }
+
 .drv {
   border: 1px solid #000;
 }
+
 .line-h {
   position: absolute;
   height: 100%;
@@ -143,6 +140,7 @@ onUnmounted(() => {
   text-orientation: upright;
   text-align: center;
 }
+
 .line-w {
   position: absolute;
   width: 100%;
@@ -150,5 +148,8 @@ onUnmounted(() => {
   top: calc(100%);
   z-index: 10;
   text-align: center;
+}
+.preview-image {
+  background: #e9e9e9e8;
 }
 </style>

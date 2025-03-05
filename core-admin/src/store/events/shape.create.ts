@@ -36,9 +36,7 @@ export const createText = () => {
 
   textConfig.w = 80;
   textConfig.h = 30;
-  // var rect = getTextDomRect(textConfig);
-  // textConfig.w = Math.round(rect.width);
-  // textConfig.h = Math.round(rect.height);
+
   textConfig.text = "text";
   createShape(textConfig);
 };

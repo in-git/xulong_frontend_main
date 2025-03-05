@@ -132,6 +132,7 @@ watch(
   left: 0;
   z-index: 10;
   background-color: var(--opacity-background);
+
   .wrapper {
     min-height: 80vh;
   }

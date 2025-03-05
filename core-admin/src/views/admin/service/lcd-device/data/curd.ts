@@ -6,11 +6,16 @@ import {
   unboundMedia
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
-import { listResolution } from "@/api/service/resolution/resolution";
-import { IResolution } from "@/api/service/resolution/types";
-import { getTheme, previewTheme } from "@/api/service/theme/theme";
-import { resp } from "@/utils/form";
-import { canvasConfig, componentList, currentTemplate } from "../dispatch/data/data";
+import { listTheme } from "@/api/service/theme/theme";
+import { getUserProfile } from "@/api/service/user";
+import { queryModel } from "@/api/service/model/model";
+import {
+  canvasConfig,
+  currentGroup,
+  groupIndex,
+  previewToggle,
+  selectedProductIds
+} from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
 import { deviceMode, goodsList, selectedGoods, showDispatch } from "../../device/form";
@@ -20,8 +25,9 @@ export const list = async () => {
   table.value.loading = true;
   const data = await fetchMediaList(query.value);
   table.value.data = data.rows.map((e: Media) => {
-    if (e.label) {
-      e.label = e.label.split(",");
+    let label = e.label as string;
+    if (label) {
+      e.label = label.split(",");
     }
     return e;
   });
@@ -40,22 +46,19 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const ids = [id!] || keys.value;
-  await resp(deleteMedia, ids);
+  const ids = id ? [id] : keys.value;
+  await deleteMedia(ids);
   await list();
   keys.value = [];
 };
 
 export const getTagSize = async () => {
-  if (!librarySizeOptions.value) {
-    const data = await listResolution({
-      pageSize: 20,
-      pageNum: 1
-    });
-    librarySizeOptions.value = data.rows.map((e) => {
+  if (librarySizeOptions.value.length === 0) {
+    const data = await queryModel();
+    librarySizeOptions.value = data.data.map((e) => {
       return {
         label: e.description,
-        value: e.resolutionId
+        value: e.id
       };
     });
   }
@@ -101,26 +104,36 @@ export const dispatch = async (record: Media) => {
 
   const { templateId } = form.value;
   try {
+    const { data: mediaData } = await getMediaById(record.mediaId);
+
+    let targetGroupId = "";
     if (templateId) {
-      const { data: mediaData } = await getMediaById(record.mediaId);
-      if (templateId) {
-        const { data } = await getTheme(templateId);
-        if (data) {
-          componentList.value = data.image;
-          mediaData.ref?.forEach(async (e: any, i: number) => {
-            const component = componentList.value[i];
-            if (component) {
-              component.productIds = [e.value];
-              if (e.value && component.templateId) {
-                const { data: imageData } = await previewTheme(e.value, component.templateId);
-                component.imageSrc = imageData;
-              }
-            }
-          });
-          currentTemplate.value = templateId;
-          canvasConfig.value = data;
-        }
-      }
+      targetGroupId = templateId;
+    } else {
+      /* 处理未绑定模版的逻辑 */
+      const { data } = await getUserProfile();
+      const { groupId } = data;
+      targetGroupId = groupId;
+    }
+    /* 处理已绑定模版的逻辑 */
+    const data = await listTheme({
+      groupsId: targetGroupId,
+      queryType: "0"
+    });
+    // eslint-disable-next-line prefer-destructuring
+    const targetGroup = data.rows[0];
+
+    if (targetGroup) {
+      // eslint-disable-next-line no-unsafe-optional-chaining
+      const index = mediaData.ref?.length || 0;
+      currentGroup.value = targetGroup;
+      canvasConfig.value = targetGroup.items[index];
+      groupIndex.value = index;
+      mediaData.ref?.forEach(async (e: any) => {
+        const goodsId = e.value;
+        selectedProductIds.value.push(goodsId);
+      });
+      previewToggle.value += 1;
     }
     dispatchModal.value = true;
   } catch (error) {
@@ -129,19 +142,19 @@ export const dispatch = async (record: Media) => {
 };
 
 export const unbound = async (id: string) => {
-  await resp(unboundMedia, id);
+  await unboundMedia(id);
   list();
 };
 
-export const getResolution = async () => {
-  const res = await listResolution();
-  resolutionList.value = res.rows.map((item: IResolution) => {
-    return {
-      value: item.resolutionId,
-      label: item.description
-    };
-  });
-};
+// export const getResolution = async () => {
+//   const res = await listResolution();
+//   resolutionList.value = res.rows.map((item: IResolution) => {
+//     return {
+//       value: item.resolutionId,
+//       label: item.description
+//     };
+//   });
+// };
 
 export const getLabelOptions = async () => {
   const data = await fetchLabelOptions(true);

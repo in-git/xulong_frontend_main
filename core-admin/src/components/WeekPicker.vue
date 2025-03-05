@@ -1,9 +1,9 @@
 <template>
-  <div class="week-picker gc-4 w-100">
+  <div class="week-picker gap-2 w-full">
     <div
       v-for="item in weeks"
       :key="item.value"
-      class="week flex flex-s flex-wrap text-999"
+      class="week flex justify-center items-center flex-wrap text-gray-500"
       :class="{ active: selectedKeys.has(item.value) }"
       @click="selectItem(item.value)"
     >
@@ -13,9 +13,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-import { ref, watch } from "vue";
-
 const props = defineProps<{
   modelValue: any[];
 }>();
@@ -89,9 +86,9 @@ const weeks = ref([
     cursor: pointer;
   }
   .active {
-    background-color: $primary;
+    background-color: var(--primary);
     color: white;
-    border: 1px solid $primary;
+    border: 1px solid var(--primary);
   }
 }
 </style>

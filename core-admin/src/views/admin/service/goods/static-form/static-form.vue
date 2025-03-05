@@ -24,18 +24,15 @@
             :min="0"
           />
         </a-form-item>
-        <!--  -->
         <a-form-item field="retailPrice" :label="t['零售价']">
           <a-input-number v-model="form.retailPrice" allow-clear mode="button" :precision="2" />
         </a-form-item>
-        <!--  -->
         <a-form-item field="memberPrice" :label="t['会员价']">
           <a-input-number v-model="form.memberPrice" allow-clear :precision="2" mode="button" />
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
         </a-form-item>
-        <!--  -->
 
         <a-form-item field="share" :label="t['是否共享']">
           <a-radio-group v-model="form.share" :options="isList" allow-clear />
@@ -49,7 +46,7 @@
             :label-col-props="{ span: 8 }"
             :wrapper-col-props="{ span: 16 }"
             :field="item.key"
-            :label="t[item.label]"
+            :label="t[item.label] || item.label"
             allow-clear
           >
             <a-input v-model="(form as any)[item.key]" allow-clear />
@@ -61,8 +58,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 import { addGoods, updateGoods } from "@/api/service/goods/goods";
 import { isList } from "@/data/system/selection";
 import { Message } from "@arco-design/web-vue";
@@ -94,10 +89,9 @@ const validate = async () => {
       if (!res.code) {
         form.value.barCode = "";
         form.value.goodsName = "";
-        Message.warning(res.msg);
         return;
       }
-      Message.success(res.msg);
+
       showGoods.value = false;
       props.getList();
     }

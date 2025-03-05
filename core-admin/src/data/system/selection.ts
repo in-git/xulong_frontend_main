@@ -1,6 +1,3 @@
-import translate from "@/hook/useTranslate";
-import { computed, ref } from "vue";
-
 const tc = translate("公共模块");
 const t = translate("模板模块");
 /* 颜色列表 */
@@ -205,19 +202,31 @@ export const whiteSpaceList = ref([
 export const scopeOptions = [
   {
     label: tc.value["本门店"],
+    value: "-"
+  },
+  {
+    label: tc.value["本门店及共享"],
     value: "0"
   },
   {
-    label: tc.value["子门店"],
+    label: tc.value["直属子门店"],
     value: "1"
   },
   {
-    label: tc.value["本门店和子门店"],
+    label: tc.value["本门店及直属下级门店"],
     value: "2"
   },
   {
-    label: tc.value["所有"],
+    label: tc.value["本门店及所有下级门店"],
     value: "3"
+  },
+  {
+    label: tc.value["超级管理员共享"],
+    value: "4"
+  },
+  {
+    label: tc.value["上级共享"],
+    value: "5"
   }
 ];
 /* 是否 */

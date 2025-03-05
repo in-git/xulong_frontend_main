@@ -2,13 +2,13 @@
   <div class="template-container">
     <a-tabs>
       <a-tab-pane key="base" :title="t['基础配置']">
-        <a-card class="h-100">
+        <a-card class="h-full">
           <BaseSetting />
           <a-divider></a-divider>
           <PageSetting />
         </a-card>
       </a-tab-pane>
-      <a-tab-pane key="password" title="修改密码">
+      <a-tab-pane key="password" :title="t['密码配置']">
         <Password />
       </a-tab-pane>
     </a-tabs>
@@ -16,7 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import BaseSetting from "./BaseSetting.vue";
 import PageSetting from "./PageSetting.vue";
 import Password from "./Password.vue";

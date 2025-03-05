@@ -5,7 +5,7 @@
       <a-input v-model:value="currentTheme.themeName" allowClear></a-input>
     </a-form-item>
     <a-form-item label="选择分类" name="category" required>
-      <ThemeTypeOptions v-model="currentTheme.category" />
+      <ThemeTypeOptions type="select" v-model="currentTheme.category" />
     </a-form-item>
     <a-form-item label="选择背景">
       <div

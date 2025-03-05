@@ -25,4 +25,5 @@ export default {
   OFF: '关',
   'Required user': '必须填写用户',
   'Number of users': '用户数量',
+  Relation: '关系',
 };

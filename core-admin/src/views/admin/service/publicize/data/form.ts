@@ -1,7 +1,6 @@
 import { Publicize } from "@/api/service/publicize/types";
 import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 import { getTimeZone } from "@/utils/utils";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 

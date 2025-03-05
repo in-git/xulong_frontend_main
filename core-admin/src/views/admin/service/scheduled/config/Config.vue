@@ -1,28 +1,22 @@
 <template>
-  <div class="h-100 px-16" style="background-color: #f8f8f8">
+  <div class="h-full px-4" style="background-color: #f8f8f8">
     <div>
-      <a-form
-        size="medium"
-        :model="form"
-        :label-col-props="{ span: 4 }"
-        layout="vertical"
-        @submit-success="submit"
-      >
+      <a-form size="medium" :model="form" :label-col-props="{ span: 4 }" layout="vertical" @submit-success="submit">
         <div>
           <div>
-            <a-card class="mb-8" :title="t['任务名称']">
-              <div class="flex flex-s">
+            <a-card class="mb-2" :title="t['任务名称']">
+              <div class="flex justify-center items-center">
                 <a-form-item field="name" required :label="t['任务名称']">
                   <a-input v-model="form.name" style="width: 200px" />
                 </a-form-item>
               </div>
             </a-card>
-            <a-card class="mb-8" :title="t['选择时间']">
+            <a-card class="mb-2" :title="t['选择时间']">
               <a-form-item field="type" required :label="t['类型']">
                 <a-radio-group v-model="form.type" type="button" :options="planOptions" />
               </a-form-item>
 
-              <div style="height: 120px; background-color: #f8f8f8" class="py-12 flex flex-s">
+              <div style="height: 120px; background-color: #f8f8f8" class="py-4 flex justify-center items-center">
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
                     <a-range-picker v-model="form.rangDate" show-time />
@@ -63,7 +57,7 @@
             <div v-if="form.fields.length > 0" class="overflow">
               <template v-for="(post, index) of form.fields" :key="index">
                 <a-form-item :label="post.label">
-                  <div class="flex gc-8 align-center">
+                  <div class="flex gap-2 items-center">
                     <a-select v-model="post.label" :options="filedList" style="width: 120px">
                     </a-select>
                     <a-input-number v-model="post.value" :step="0.01" :min="0" />
@@ -71,7 +65,7 @@
                     </a-select>
                     <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
-                  </a-input-number> -->
+  </a-input-number> -->
                     <a-button @click="handleDelete(index)">
                       <IconDelete />
                     </a-button>
@@ -84,7 +78,7 @@
             </div>
           </a-card>
         </div>
-        <div class="flex justify-right mt-8">
+        <div class="flex justify-end mt-2">
           <a-button type="primary" html-type="submit">{{ t["下一步"] }}</a-button>
         </div>
       </a-form>
@@ -94,11 +88,10 @@
 
 <script setup lang="ts">
 import { queryField } from "@/api/service/field/field";
-import translate from "@/hook/useTranslate";
 
 import WeekPicker from "@/components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 // eslint-disable-next-line import/no-cycle
 import { form, planOptions, typeOptions } from "../index";
 
@@ -149,6 +142,7 @@ const submit = (data: any) => {
   max-height: 350px;
   overflow-x: hidden;
 }
+
 input[type="number"] {
   border: 1px solid gray;
   height: 28px;

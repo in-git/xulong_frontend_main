@@ -1,14 +1,17 @@
 <template>
-  <div class="mt-12">
-    <a-card title="图层列表" :body-style="{ padding: 0 }">
+  <div class="mt-3">
+    <a-card :title="t['列表']" :body-style="{ padding: 0 }">
       <ul ref="ulRef">
+        <li class="flex justify-between">
+          <div>{{ t["模板名称"] }}</div>
+        </li>
         <li
           v-for="item in componentList"
           :key="item.id"
           :class="{ active: currentComponent?.id === item.id }"
           @click="selectItem(item)"
         >
-          <div class="flex justify-between align-center">
+          <div class="flex justify-between items-center">
             <span> {{ item.name }}-{{ item.z }} </span>
             <div class="delete" @click="deleteComponent">
               <IconClose />
@@ -25,14 +28,13 @@
 <script setup lang="ts">
 import { IconClose } from "@arco-design/web-vue/es/icon";
 import { useSortable } from "@vueuse/integrations/useSortable";
-import { nextTick, onMounted, ref } from "vue";
+
 import { deleteComponent, moveDown, moveUp } from "../../data/actions";
 import { componentList, currentComponent } from "../../data/data";
 import { DragBox } from "../../data/types";
 
+const t = translate("模板模块");
 const selectItem = (item: DragBox) => {
-  console.log(item);
-
   currentComponent.value = item;
 };
 const ulRef = ref();

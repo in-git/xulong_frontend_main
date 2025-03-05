@@ -9,17 +9,14 @@
           @keydown.enter="search"
         />
       </template>
-      <div v-if="!!currentComponent && currentComponent.id" :key="updateKey">
+      <div :key="updateKey">
         <a-table
-          v-model:selectedKeys="selectedProductIds"
-          class="mt-8"
+          v-model:selected-keys="selectedProductIds"
+          class="mt-2"
           :loading="loading"
           :data="productList"
           :columns="formatColumns(columns, '商品信息')"
           row-key="goodsId"
-          :row-selection="{
-            type: 'radio'
-          }"
           :pagination="{
             total: query.total,
             current: query.pageNum,
@@ -27,12 +24,13 @@
           }"
           @page-change="pageChange"
           @page-size-change="pageSizeChange"
-          @select="onSelect"
-          @cell-click="cellClick"
+          @row-click="cellClick"
         >
+          <template #operational="{ record }">
+            <a-badge v-if="selectedProductIds.includes(record.goodsId)" color="green"> </a-badge>
+          </template>
         </a-table>
       </div>
-      <a-empty v-else> 请选择商品 </a-empty>
     </a-card>
   </div>
 </template>
@@ -40,19 +38,19 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
-import { ref, watch } from "vue";
+
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
-import { currentComponent, previewToggle, selectedProductIds } from "../data/data";
+import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
 const productList = ref<Goods[]>();
 const updateKey = ref(0);
 const loading = ref(false);
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
@@ -63,14 +61,21 @@ const query = ref<IQueryParams>({
 });
 
 const cellClick = (item: any) => {
-  if (!currentComponent.value) return;
-  currentComponent.value.productIds = [item.goodsId];
-  selectedProductIds.value = [item.goodsId];
+  if (selectedProductIds.value.includes(item.goodsId)) {
+    selectedProductIds.value = selectedProductIds.value.filter((e) => e !== item.goodsId);
+  } else {
+    selectedProductIds.value.push(item.goodsId);
+  }
+
+  const max = Math.max(...currentGroup.value.items.map((e) => e.groupsIndex));
+
+  if (selectedProductIds.value.length > max) {
+    selectedProductIds.value.shift();
+  }
+  groupIndex.value = selectedProductIds.value.length;
   previewToggle.value += 1;
 };
-const onSelect = (__: any, _: any, item: any) => {
-  cellClick(item);
-};
+
 const getList = async () => {
   try {
     loading.value = true;

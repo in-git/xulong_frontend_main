@@ -1,5 +1,4 @@
 import { IUser } from "@/api/service/user/types";
-import { ref } from "vue";
 
 interface UserData {
   roleIds: string[];

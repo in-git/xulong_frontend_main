@@ -1,15 +1,15 @@
 <template>
   <div>
-    <x-collapse expand :title="t['画布配置']" class="px-16">
-      <a-space class="flex justify-between" fill>
-        <div class="text-12 text-999">{{ t["背景颜色"] }}</div>
+    <x-collapse expand :title="t['画布配置']" class="px-[16px]">
+      <div class="flex justify-between items-center">
+        <div class="text-[12px] text-gray-500">{{ t["背景颜色"] }}</div>
         <ColorPicker
           v-model="stageConfig.backgroundColor"
           @change="(color) => (currentStage.backgroundColor = color)"
         ></ColorPicker>
-      </a-space>
+      </div>
       <a-card v-if="stageConfig.lcd" :bordered="false" :body-style="{ padding: '0' }">
-        <div class="flex gc-4 mt-12">
+        <div class="flex gap-2 mt-3">
           <a-input-number v-model="stageConfig.w" @change="changeWidth">
             <template #prefix> W</template>
           </a-input-number>
@@ -18,16 +18,12 @@
           </a-input-number>
         </div>
         <div class="flex justify-between my-8">
-          <div>是否占位</div>
-          <a-switch
-            v-model="stageConfig.placeholders"
-            :checked-value="'1'"
-            :unchecked-value="'0'"
-          ></a-switch>
+          <div>{{ t["是否占位"] }}</div>
+          <a-switch v-model="stageConfig.placeholders"></a-switch>
         </div>
       </a-card>
 
-      <a-space class="mt-8" size="medium">
+      <a-space class="mt-2" size="medium">
         <a-button @click="setPerfectScale">
           <icon-paste />
         </a-button>
@@ -43,7 +39,7 @@
 </template>
 
 <script lang="ts" setup>
-import XCollapse from "@/components/collapse/index.vue";
+import XCollapse from "@/components/admin/index.vue";
 import {
   currentStage,
   setChildCenter,
@@ -51,8 +47,6 @@ import {
   setPerfectScale,
   stageConfig
 } from "@/data/bus/stage";
-import translate from "@/hook/useTranslate";
-import { watch } from "vue";
 
 const t = translate("模板模块");
 

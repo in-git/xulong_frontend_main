@@ -1,7 +1,7 @@
 import { Library } from "@/api/service/library/types";
-import { IQueryParams, TableConfig } from "@/interface/http/IAxios";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { SelectOption } from "@arco-design/web-vue";
-import { ref } from "vue";
 
 export const libraryKeys = ref();
 
@@ -11,18 +11,18 @@ export const libraryTable = ref<TableConfig<Library>>({
   rowKey: ""
 });
 
-const query: IQueryParams = {
+const query: IQuery = {
   pageNum: 1,
   pageSize: 20,
   total: 0,
   sizeId: "",
-  scope: "3",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED,
   name: "",
   type: "",
   orderByColumn: "res_id",
   isAsc: "desc"
 };
-export const libraryQuery = ref<IQueryParams>({
+export const libraryQuery = ref<IQuery>({
   ...query
 });
 export const librarySizeData = ref<SelectOption[]>([]);

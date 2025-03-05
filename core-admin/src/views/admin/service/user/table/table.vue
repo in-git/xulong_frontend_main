@@ -20,7 +20,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button size="mini" @click="editUser(record.userId)">
             <IconEdit />
             <template #content>
@@ -41,9 +41,8 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { del, editUser, fetchListUser } from "../data/curd";
 import { keys, tableData, userQuery } from "../data/table";

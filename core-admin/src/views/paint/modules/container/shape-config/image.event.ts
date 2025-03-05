@@ -1,6 +1,5 @@
 import { Library } from "@/api/service/library/types";
 import { currentShape } from "@/data/bus/shapes";
-import { ref } from "vue";
 
 export const fileSelectorConfig = ref({
   type: ["1"],

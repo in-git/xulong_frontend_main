@@ -1,6 +1,6 @@
 <template>
-  <div class="h-100">
-    <ul class="grid">
+  <div class="h-full">
+    <ul class="grid grid-cols-6 gap-2 p-2" v-if="libraryTable.data.length > 0">
       <li
         v-for="(item, key) in libraryTable.data"
         :key="key"
@@ -12,13 +12,14 @@
           :body-style="{ padding: '8px', height: 'fit-content' }"
         >
           <template #cover>
-            <div class="text-center p-8 media">
+            <div class="text-center p-2 media">
               <a-image
                 v-if="item.type.includes('0')"
                 height="80"
                 width="120"
                 fit="contain"
                 :src="item.uri"
+                :preview="false"
               >
               </a-image>
               <video
@@ -31,8 +32,8 @@
           </template>
           <a-card-meta>
             <template #title>
-              <div class="flex align-center">
-                <span class="mr-14"> {{ item.name }} </span>
+              <div class="flex items-center">
+                <span class="mr-3"> {{ item.name }} </span>
               </div>
             </template>
             <template #description>
@@ -44,15 +45,15 @@
         </a-card>
       </li>
     </ul>
+    <a-empty v-else />
   </div>
 </template>
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import translate from "@/hook/useTranslate";
+
 import { reviewStatusList } from "@/views/admin/service/review/data/options";
 import { Message } from "@arco-design/web-vue";
-import { onMounted } from "vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
@@ -60,15 +61,17 @@ import { selectedLibrary } from "./data";
 const t = translate("素材库");
 const tc = translate("公共模块");
 const props = defineProps<{
-  limit: number;
-  type?: "0" | "1";
+  limit?: number;
+  /* 图片|视频 */
+  type?: "0" | "1" | string;
+  sizeId?: string;
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {
     Message.warning(t.value["正在审核"]);
     return;
   }
-  if (props.limit <= selectedLibrary.value.length) {
+  if (props.limit || 1 <= selectedLibrary.value.length) {
     selectedLibrary.value.shift();
   }
   selectedLibrary.value.push(item);
@@ -76,6 +79,7 @@ const selectItem = (item: Library) => {
 
 onMounted(async () => {
   libraryQuery.value.type = props.type;
+  libraryQuery.value.sizeId = props.sizeId;
   await listLibrary();
   await listLibrarySize();
 });
@@ -84,17 +88,8 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .grid {
   background-color: var(--color-neutral-1);
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  padding: 12px;
-  height: 100%;
-  place-content: start;
-  .card-item {
-    height: 200px;
-    width: 180px;
-  }
 }
+
 ::v-deep(.arco-card-meta-footer) {
   margin-top: 8px;
 }
@@ -103,9 +98,11 @@ onMounted(async () => {
   height: 120px;
   overflow: hidden;
   border-bottom: 1px solid #ddd;
+
   &:hover {
     background: #f8f8f8;
   }
+
   img,
   video {
     height: 100%;
@@ -113,6 +110,7 @@ onMounted(async () => {
     width: 100%;
   }
 }
+
 .active {
   border: 1px solid var(--primary);
 }

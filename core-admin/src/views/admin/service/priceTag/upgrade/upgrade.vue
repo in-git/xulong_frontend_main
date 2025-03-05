@@ -64,14 +64,12 @@
 </template>
 
 <script setup lang="ts">
-import { queryModel } from "@/api/service/model/model";
+import { ResolutionModal, queryModel } from "@/api/service/model/model";
 import { light, listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 import { lightColor } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
 import { useUploadFile } from "@/utils/file";
-import { getResult } from "@/utils/form";
-import { ref, onMounted } from "vue";
 
 const t = translate("价签管理");
 const lightConfig = ref({
@@ -79,7 +77,7 @@ const lightConfig = ref({
   color: "1"
 });
 
-const ratioList = ref([]);
+const ratioList = ref<any[]>([]);
 const hardwareModel = ref(false);
 const flashModal = ref(false);
 const upgrade = ref({
@@ -99,6 +97,7 @@ const getModelList = async () => {
     });
   }
 };
+
 const props = defineProps<{
   selectedKeys: string[];
 }>();
@@ -112,8 +111,8 @@ onMounted(() => {
  * */
 const upgradeHardware = async () => {
   const file = await useUploadFile("*");
-  const res = await updateFile(file, "/firmware/firmware/upload");
-  getResult(res.data, null, null);
+
+  await updateFile(file, "/firmware/firmware/upload");
 };
 
 /**
@@ -132,8 +131,6 @@ const oneKeyUpgrade = () => {
       version: upgrade.value.version
     },
     tags: props.selectedKeys
-  }).then((res) => {
-    getResult(res, null, null);
   });
 };
 
@@ -145,9 +142,6 @@ const sendLight = () => {
   light({
     ...lightConfig.value,
     tags: [...props.selectedKeys]
-  }).then((res) => {
-    getResult(res, null, null);
-    flashModal.value = false;
   });
 };
 </script>

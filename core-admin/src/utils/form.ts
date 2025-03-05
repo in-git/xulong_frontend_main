@@ -1,4 +1,3 @@
-import translate from "@/hook/useTranslate";
 import { IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 
@@ -35,24 +34,20 @@ export const resetForm = (form: any) => {
 /*
 form:用于重置表单
 */
-export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, form: any) => {
-  if (res.code === 200) {
-    Message.success(res.msg);
-    // eslint-disable-next-line no-unused-expressions
-    !!list && list();
-    resetForm(form);
-  } else {
-    Message.warning(res.msg);
-  }
-};
+// export const getResult = (res: IResponse<any> | ITableResponse<any>, list: any, form: any) => {
+//   if (res.code === 200) {
+//     Message.success(res.msg);
+//     // eslint-disable-next-line no-unused-expressions
+//     !!list && list();
+//     resetForm(form);
+//   } else {
+//     Message.warning(res.msg);
+//   }
+// };
 
-export const resp = async (func: any, ...arg: any) => {
-  const data = await func(...arg);
-  if (data.code === 200) Message.success(data.msg);
-  else {
-    Message.warning(data.msg);
-  }
-};
+// export const resp = async (func: any, ...arg: any) => {
+//   await func(...arg);
+// };
 
 export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
   const t = translate(moduleName);

@@ -9,7 +9,7 @@
       @delete="handleDelete"
     >
       <a-tab-pane
-        v-for="item of routerList"
+        v-for="item of store.$state.routerList"
         :key="item.key"
         closable
         :title="tc[item.title] || item.title"
@@ -20,21 +20,22 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { useCloned } from "@vueuse/core";
-import { changeRouter, currentRouter, routerList } from "./data";
+import { changeRouter, currentRouter } from "./data";
+import { systemStore } from "@/store/modules/system/system";
 
+const store = systemStore();
 const tc = translate("菜单");
 const handleDelete = (key: number | string) => {
-  if (routerList.value.length === 1) {
+  if (store.$state.routerList.length === 1) {
     return;
   }
 
-  routerList.value = routerList.value.filter((e, i) => {
+  store.$state.routerList = store.$state.routerList.filter((e: any) => {
     return e.key !== key;
   });
   // eslint-disable-next-line prefer-destructuring
-  currentRouter.value = useCloned(routerList.value[0]).cloned.value;
+  currentRouter.value = useCloned(store.$state.routerList[0]).cloned.value;
   changeRouter(currentRouter.value?.key);
 };
 </script>

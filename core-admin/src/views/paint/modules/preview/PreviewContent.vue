@@ -1,51 +1,49 @@
 <template>
-  <div class="h-100 image-container relative flex-1">
-    <div class="flex flex-col h-100 gr-2">
-      <div class="w-100 flex justify-between container-header py-12 px-16">
-        <div class="flex gc-4">
-          <div class="text-14 text-bold">
-            {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
-          </div>
+  <div class="flex flex-col h-full gr-2 w-full">
+    <div class="w-full flex justify-between items-center container-header py-4 px-4">
+      <div class="flex gap-2">
+        <div class="text-14 text-bold">
+          {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
+        </div>
 
-          <a-popover position="bottom" trigger="click">
-            <a-button>
-              <div>{{ t["更多"] }}</div>
-              <IconDown />
-            </a-button>
-            <template #content>
-              <div class="flex gr-4 flex-col">
-                <div class="flex gc-4 text-999">
-                  <div class="text-12">
-                    {{ t["模板尺寸"] }}
-                    <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
-                  </div>
-                </div>
-                <div class="flex align-center text-12 gc-4">
-                  {{ t["模板颜色"] }}
-                  <a-tag>
-                    {{
-                      deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor]
-                    }}
-                  </a-tag>
-                </div>
-                <div class="text-12">
-                  {{ t["绑定数量"] }}
-                  <a-tag>{{ number }}</a-tag>
+        <a-popover position="bottom" trigger="click">
+          <a-button>
+            <div>{{ t["更多"] }}</div>
+            <IconDown />
+          </a-button>
+          <template #content>
+            <div class="flex  flex-col">
+              <div class="flex gap-2 text-gray-500">
+                <div class="text-[12px]">
+                  {{ t["模板尺寸"] }}
+                  <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
                 </div>
               </div>
-            </template>
-          </a-popover>
-        </div>
-        <div class="flex gc-4 align-center">
-          <a-button @click="previewImage">
-            <IconRefresh />
-          </a-button>
-        </div>
+              <div class="flex items-center text-[12px] gap-2">
+                {{ t["模板颜色"] }}
+                <a-tag>
+                  {{
+                    deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor]
+                  }}
+                </a-tag>
+              </div>
+              <div class="text-[12px]">
+                {{ t["绑定数量"] }}
+                <a-tag>{{ number }}</a-tag>
+              </div>
+            </div>
+          </template>
+        </a-popover>
       </div>
-      <div class="flex-1">
-        <div class="w-100 h-100 flex flex-s">
-          <img class="w-80 h-80" :src="previewImageSrc" />
-        </div>
+      <div class="flex gap-2 items-center">
+        <a-button @click="previewImage">
+          <IconRefresh />
+        </a-button>
+      </div>
+    </div>
+    <div class="flex-1 h-full overflow-auto" ref="elRef">
+      <div class="w-full h-full flex justify-center items-center" :style="{ scale }">
+        <a-image width="80%" :src="previewImageSrc" />
       </div>
     </div>
   </div>
@@ -55,15 +53,17 @@
 import { getBoundCount, previewTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 import { deviceColorList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
-import { onMounted, ref } from "vue";
+
 import { previewImageSrc } from "./bus";
 
+const elRef = ref<HTMLElement>();
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const loading = ref(true);
 const number = ref(0);
 
+const scale = ref(1);
+let wheelEvent: any = null;
 /**
  * 注释: 生成预览
  *
@@ -79,6 +79,15 @@ const previewImage = async () => {
   previewImageSrc.value = result.data;
   loading.value = false;
 };
+
+const onWheel = (e: WheelEvent) => {
+  e.preventDefault();
+  if (e.deltaY > 0) {
+    scale.value += 0.05;
+  } else {
+    scale.value -= 0.05;
+  }
+};
 onMounted(async () => {
   const templateId = stageConfig.value.id;
   if (templateId) {
@@ -86,6 +95,13 @@ onMounted(async () => {
     number.value = parseInt(result.data, 10);
   }
   previewImage();
+  nextTick(() => {
+    elRef.value?.addEventListener("wheel", onWheel, { passive: false });
+  });
+});
+
+onUnmounted(() => {
+  elRef.value?.removeEventListener("wheel", onWheel);
 });
 </script>
 
@@ -94,12 +110,14 @@ onMounted(async () => {
   background-color: #f8f8f8;
   color: black;
   max-height: 500px;
+
   .container-header {
     background-color: white;
     line-height: 24px;
   }
+
   .dispatch {
-    background-color: $primary;
+    background-color: var(--primary);
     border-radius: 4px;
     text-align: center;
     color: white;
@@ -110,6 +128,7 @@ onMounted(async () => {
   img {
     object-fit: contain;
   }
+
   .tags {
     background-color: #333;
     color: white;

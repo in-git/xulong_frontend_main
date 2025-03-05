@@ -21,7 +21,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-button size="mini" @click="draw(record[table.rowKey])">{{ tc["绘制"] }}</a-button>
           <a-dropdown-button size="mini" @click="edit(record[table.rowKey])">
             <IconEdit />
@@ -48,10 +48,9 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns } from "@/utils/form";
 import { nanoid } from "nanoid";
-import { onMounted } from "vue";
+
 import router from "@/router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

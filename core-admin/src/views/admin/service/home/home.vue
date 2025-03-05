@@ -4,24 +4,24 @@
       <a-col :span="16">
         <a-row :gutter="16">
           <a-col :span="12">
-            <a-card :title="t['标签状态']">
+            <a-card>
               <div id="tag" @click="go('/priceTag/')"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
-            <a-card :title="t['基站状态']">
+            <a-card>
               <div id="station" @click="go('/station/')"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
-        <a-card :title="t['下发队列']">
+        <a-card>
           <div id="queue" @click="go('/sendqueue/')"></div>
         </a-card>
       </a-col>
     </a-row>
-    <a-row class="flex-2 h-100">
+    <a-row class="flex-2 h-full">
       <a-col>
         <a-card :title="t['设备变动频次']">
           <div id="device"></div>
@@ -33,7 +33,8 @@
 
 <script setup lang="ts">
 import { getHomePageState } from "@/api/service/home";
-import translate from "@/hook/useTranslate";
+// eslint-disable-next-line import/no-cycle
+
 import { LineChart, PieChart } from "echarts/charts";
 import {
   GridComponent,
@@ -44,7 +45,6 @@ import {
 import * as echarts from "echarts/core";
 import { LabelLayout, UniversalTransition } from "echarts/features";
 import { CanvasRenderer } from "echarts/renderers";
-import { onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { deviceData, queueData, stationData, tagData } from "./data";
 import { deviceOptions, queueOptions, stationOptions, tagOptions } from "./options";

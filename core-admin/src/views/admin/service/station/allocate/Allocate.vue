@@ -2,11 +2,14 @@
   <div class="allocate">
     <a-tabs>
       <a-tab-pane key="file" title="批量迁移">
-        <div class="upload flex flex-s flex-col" @click="uploadFile('/station/station/shift/xlsx')">
-          <IconPlus class="text-24" />
+        <div
+          class="upload flex justify-center items-center flex-col"
+          @click="uploadFile('/station/station/shift/xlsx')"
+        >
+          <IconPlus class="text-[24px]" />
           <div>批量迁移</div>
-          <div class="mt-12">
-            <a-link type="text" class="text-12" @click.stop="transferTemplateDownload">
+          <div class="mt-3">
+            <a-link type="text" class="text-[12px]" @click.stop="transferTemplateDownload">
               批量迁移模板 <IconDownload />
             </a-link>
           </div>
@@ -15,15 +18,15 @@
       <a-tab-pane key="allocate" title="入库">
         <div
           v-auth
-          class="upload flex flex-s flex-col"
+          class="upload flex justify-center items-center flex-col"
           @click="uploadFile('/station/station/warehouse/xlsx')"
         >
-          <IconPlus class="text-24" />
+          <IconPlus class="text-[24px]" />
           <div>上传文件</div>
-          <div class="mt-12">
+          <div class="mt-3">
             <a-link
               type="text"
-              class="text-12"
+              class="text-[12px]"
               @click.stop="fileTemplate('/station/station/warehouse/xlsx')"
             >
               入库模板 <IconDownload />
@@ -46,7 +49,7 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
+
 //
 const transferTemplateDownload = async () => {
   await fileTemplate("/station/station/shift/xlsx");

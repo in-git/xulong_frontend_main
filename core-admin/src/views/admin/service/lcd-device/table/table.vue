@@ -22,15 +22,15 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button trigger="click" size="mini" @click="dispatch(record)">
-            {{ t["下发"] }}
+            {{ t["编辑"] }}
             <template #content>
               <a-doption @click="edit(record.mediaId)">
                 <template #icon>
                   <IconSend />
                 </template>
-                {{ t["编辑"] }}
+                {{ tc["设置"] }}
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
@@ -93,9 +93,9 @@
 
 <script setup lang="ts">
 import { isOnline } from "@/data/system/status";
-import translate from "@/hook/useTranslate";
-import { formatColumns, resp } from "@/utils/form";
-import { onMounted } from "vue";
+
+import { formatColumns } from "@/utils/form";
+
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";
@@ -121,7 +121,7 @@ const pageSizeChange = (pageSize: number) => {
   list();
 };
 const changeDisplay = async (record: Media) => {
-  await resp(deviceConfig, {
+  await deviceConfig({
     display: record.display,
     conn: record.conn,
     mediaIds: [record.mediaId]
@@ -130,7 +130,7 @@ const changeDisplay = async (record: Media) => {
 };
 
 const changeConnect = async (record: Media) => {
-  await resp(deviceConfig, {
+  await deviceConfig({
     display: record.display,
     conn: record.conn,
     mediaIds: [record.mediaId]
@@ -138,11 +138,11 @@ const changeConnect = async (record: Media) => {
   list();
 };
 const changeGroup = async (record: Media) => {
-  let label: string = record.label.join(",");
+  let label: string = (record.label as string[]).join(",");
   if (label.startsWith(",")) {
     label = label.slice(1);
   }
-  await resp(labelGroup, {
+  await labelGroup({
     label,
     mediaIds: [record.mediaId]
   });

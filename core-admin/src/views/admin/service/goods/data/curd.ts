@@ -1,6 +1,5 @@
 import { delGoods, getGoods, listGoods } from "@/api/service/goods/goods";
 import { queryField } from "@/api/service/field/field";
-import { resp } from "@/utils/form";
 import { queryCategory } from "@/api/service/classify/classify";
 import { toCamelCase } from "@/utils/format";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
@@ -45,7 +44,7 @@ export const delByIds = async (id?: any) => {
   } else {
     ids = selectedKeys.value;
   }
-  await resp(delGoods, ids);
+  await delGoods(ids);
   getList();
   selectedKeys.value = [];
 };
@@ -78,7 +77,7 @@ export const create = () => {
 };
 export const getCateGoryList = async () => {
   const data = await queryCategory({
-    scope: ENUM_DATA_SCOPE.ALL
+    scope: ENUM_DATA_SCOPE.THIS_SHOP
   });
   categoryList.value = data.data.map((e: any) => {
     return {

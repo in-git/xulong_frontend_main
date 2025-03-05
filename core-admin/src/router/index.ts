@@ -1,9 +1,8 @@
-import { ref } from "vue";
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 
 export const routes: Array<RouteRecordRaw> = [
   {
-    redirect: "/home",
+    redirect: "/login",
     path: "/"
   },
   {
@@ -30,6 +29,10 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/home",
     name: "home",
     component: () => import("@/views/admin/service/home/home.vue")
+  },
+  {
+    path: "/:pathMatch(.*)",
+    redirect: "/login"
   }
 ];
 
@@ -60,5 +63,4 @@ export const loadServiceComponents = () => {
     });
   });
 };
-
 export default router;

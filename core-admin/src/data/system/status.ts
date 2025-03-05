@@ -1,5 +1,3 @@
-import translate from "@/hook/useTranslate";
-
 const t = translate("公共模块");
 
 export const getBindMode = (flag: string) => {
@@ -16,6 +14,7 @@ export const isOnline = (flag: string) => {
 export const getBoolean = (num: string) => {
   return num === "0" ? t.value["是"] : t.value["否"];
 };
+
 export const getQueueStatus = (status: number) => {
   const statusList: any = {
     0: {

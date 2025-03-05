@@ -1,5 +1,5 @@
 import { delModel, modelDetail, modelList } from "@/api/service/model/model";
-import { resp } from "@/utils/form";
+
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
 
@@ -24,10 +24,12 @@ export const create = async () => {
   showForm.value = true;
 };
 export const del = async (id?: string) => {
-  const ids = [id] || keys.value;
-  await resp(delModel, ids);
-  await list();
-  keys.value = [];
+  if (id) {
+    const ids = [id];
+    await delModel(ids);
+    await list();
+    keys.value = [];
+  }
 };
 
 export const search = () => {

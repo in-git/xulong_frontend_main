@@ -1,5 +1,5 @@
 <template>
-  <div class="preview flex flex-s" @wheel.prevent="onWheel">
+  <div class="preview flex-1 flex justify-center items-center" @wheel.prevent="onWheel">
     <div class="dispatch">
       <a-card hoverable>
         <div class="flex justify-between">
@@ -18,7 +18,7 @@
         </div>
       </a-card>
     </div>
-    <div class="image-container flex flex-s">
+    <div class="image-container flex justify-center items-center">
       <img :src="image" :style="{ transform: `scale(${scale})` }" />
     </div>
   </div>
@@ -26,11 +26,10 @@
 
 <script setup lang="ts">
 import { saveAndSend } from "@/api/service/priceTag/priceTag";
-import translate from "@/hook/useTranslate";
+
 import { Message } from "@arco-design/web-vue";
-import { computed, ref } from "vue";
+
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
-import { resp } from "@/utils/form";
 import { form, stationList } from "../priceTag/data/form";
 import { deviceMode, goodsList, showDispatch } from "./form";
 import { list } from "../lcd-device/data/curd";
@@ -71,7 +70,7 @@ const save = async () => {
         Message.success(msg);
       }
     } else {
-      await resp(boundMedia, {
+      await boundMedia({
         templateId,
         mediaId: tagId,
         goodsList: goodsList.value
@@ -92,17 +91,20 @@ const save = async () => {
   background-color: #eee;
   position: relative;
   overflow: hidden;
+
   .dispatch {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
   }
+
   .image-container {
     height: calc(100% - 100px);
     overflow: hidden;
     padding: 20px;
     width: 100%;
+
     img {
       max-width: 100%;
       transform-origin: 50% 30%;

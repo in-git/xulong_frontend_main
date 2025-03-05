@@ -2,7 +2,7 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="save">
       <a-form-item field="id" :rules="{ required: true, message: tc['校验失败'] }" label="id">
-        <a-input-number v-model="form.id" :min="50" />
+        <a-input-number v-model="form.id" />
       </a-form-item>
 
       <a-form-item field="dpi" label="DPI">
@@ -29,17 +29,23 @@
         <a-input-number v-model="form.scale" :max="3" :min="0" :step="0.1" />
       </a-form-item>
 
-      <a-form-item field="resolutionId" label="价签尺寸" required>
+      <a-form-item field="resolutionId" :label="t['尺寸']" required>
         <a-select v-model="form.resolutionId" :options="resolutionList"></a-select>
       </a-form-item>
 
       <a-form-item field="description" :label="t['描述']" required>
         <a-textarea v-model="form.description" :max-length="40"></a-textarea>
       </a-form-item>
+      <a-form-item field="description" :label="t['旋转']" required>
+        <a-radio-group
+          v-model="form.flip"
+          :options="translateOptions(isOptions, '公共模块')"
+        ></a-radio-group>
+      </a-form-item>
 
       <a-divider />
       <a-form-item>
-        <div class="text-right w-100">
+        <div class="text-right w-full">
           <a-button html-type="submit" type="primary">
             {{ tc["保存"] }}
           </a-button>
@@ -50,9 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { resp } from "@/utils/form";
-import { ref, onMounted } from "vue";
-import translate from "@/hook/useTranslate";
+import { translateOptions } from "@/utils/form";
 import { deviceColorList } from "@/data/system/selection";
 import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";
@@ -77,12 +81,24 @@ const loadResolution = async () => {
 onMounted(() => {
   loadResolution();
 });
+
+const isOptions = [
+  {
+    label: "是",
+    value: 1
+  },
+  {
+    label: "否",
+    value: 0
+  }
+];
+
 const save = async () => {
   loading.value = true;
   if (form.value.createTime) {
-    await resp(updateModel, form.value);
+    await updateModel(form.value);
   } else {
-    await resp(createModal, form.value);
+    await createModal(form.value);
   }
   loading.value = false;
   list();

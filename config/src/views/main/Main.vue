@@ -2,27 +2,23 @@
   <div>
     <a-layout class="h-screen">
       <Header></Header>
-      <a-layout-content class="p-8 h-full">
+      <a-layout-content class="p-4 h-full">
         <a-row :gutter="12" class="h-full">
           <a-col :span="8" class="h-full">
             <History ref="historyRef" />
           </a-col>
           <a-col :span="16">
-            <a-form :model="mainForm" @finish="submit" :disabled="loading">
-              <a-card :title="t('Form')">
+            <a-form :model="mainForm" @finish="submit" :disabled="loading" class="h-full">
+              <a-card :title="t('Form')" class="h-full">
                 <template #extra>
                   <a-button type="primary" htmlType="submit">{{ t('Submit') }}</a-button>
                 </template>
                 <a-form-item :label="t('Client')" name="clientTypeName" required>
-                  <a-select
-                    @change="setOptions"
-                    v-model:value="mainForm.clientTypeName"
-                    :options="configList"
-                  ></a-select>
+                  <a-input disabled class="w-fit" v-model:value="mainForm.clientTypeName"></a-input>
                 </a-form-item>
                 <a-form-item
                   :label="t('Upload file')"
-                  v-if="mainForm.clientTypeName === 'Thailand'"
+                  v-if="pageConfig?.allowUploadFile"
                   name="file"
                 >
                   <a-upload
@@ -48,7 +44,7 @@
         </a-row>
       </a-layout-content>
     </a-layout>
-    <Preview :data="mainForm" v-model:visible="resultModal"></Preview>
+    <Preview :data="successData" v-model:visible="resultModal"></Preview>
   </div>
 </template>
 
@@ -56,24 +52,30 @@
 import { onMounted } from 'vue';
 import '../init';
 import { mainForm, resetMainForm } from './index';
-import { getLocalConfig, configList } from '../init';
+import { pageConfig } from '../init';
 import User from './user/User.vue';
 import { userList } from './user/data';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
 import History from './history/History.vue';
 import Preview from './preview/Preview.vue';
-import axios from 'axios';
 import Header from './header/Header.vue';
+import { abutment, initialize } from '@/api/modules';
+import type { AbutmentResponse } from '@/api/modules/types';
 
 const { t } = useI18n();
 const historyRef = ref();
 const resultModal = ref(false);
 const loading = ref(false);
 
+const successData = ref<AbutmentResponse>();
+
 const baseUrl = ref(import.meta.env.VITE_BASEURL + '/uploadFile');
+
 onMounted(async () => {
-  await getLocalConfig();
+  const { data } = await initialize();
+  pageConfig.value = data.data;
+  mainForm.value.clientTypeName = pageConfig.value.companyName;
 });
 const finish = (data: any) => {
   if (data?.file?.response) {
@@ -85,23 +87,19 @@ const finish = (data: any) => {
     }
   }
 };
-const setOptions = () => {
-  configList.value.forEach(e => {
-    if (e.value === mainForm.value.clientTypeName) {
-      mainForm.value.excelColumn = e.data.excelColumn instanceof Array ? e.data.excelColumn : [];
-      mainForm.value.refs = e.data.refs;
-    }
-  });
-};
+
 const submit = async () => {
   try {
     mainForm.value.users = useCloned(userList.value).cloned.value;
-    if (mainForm.value.users.length === 0) {
-      message.warn(t('Required user'));
-      return;
-    }
+    // if (mainForm.value.users.length === 0) {
+    //   message.warn(t('Required user'));
+    //   return;
+    // }
     loading.value = true;
-    const { data } = await axios.post('/abutment', mainForm.value);
+
+    const { data } = await abutment(mainForm.value);
+    console.log(data);
+    successData.value = data.data;
     resultModal.value = true;
     loading.value = false;
     historyRef.value?.getData();

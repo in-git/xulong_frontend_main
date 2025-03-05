@@ -1,5 +1,4 @@
 import { BaseShape } from "@/types/BaseShape";
-import { ref } from "vue";
 
 import { IShapeProps, IType } from "@/interface/shape/IShape";
 // eslint-disable-next-line import/no-cycle

@@ -1,6 +1,4 @@
 import { Goods } from "@/api/service/goods/types";
-import translate from "@/hook/useTranslate";
-import { ref } from "vue";
 
 const t = translate("商品信息");
 export const showGoods = ref(false);

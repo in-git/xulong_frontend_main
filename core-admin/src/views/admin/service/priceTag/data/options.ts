@@ -1,5 +1,3 @@
-import translate from "@/hook/useTranslate";
-
 const t = translate("价签管理");
 
 // eslint-disable-next-line import/prefer-default-export

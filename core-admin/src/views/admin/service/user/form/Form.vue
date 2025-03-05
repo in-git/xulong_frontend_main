@@ -38,9 +38,7 @@
       </a-form-item>
 
       <a-form-item>
-        <div class="flex w-100">
-          <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
-        </div>
+        <a-button type="primary" html-type="submit">{{ t["保存"] }}</a-button>
       </a-form-item>
     </a-form>
   </div>
@@ -48,11 +46,9 @@
 
 <script setup lang="ts">
 import { addUser, updateUser } from "@/api/service/user/user";
-import translate from "@/hook/useTranslate";
-import { resp } from "@/utils/form";
-import { ref } from "vue";
+
 import { fetchListUser } from "../data/curd";
-import { showForm, userData, userForm } from "../data/form";
+import { resetForm, showForm, userData, userForm } from "../data/form";
 
 const tc = translate("公共模块");
 const t = translate("用户管理");
@@ -63,10 +59,11 @@ const submit = async () => {
   loading.value = true;
   userForm.value.roleIds = userData.value.roleIds;
   if (userData.value.user?.userId) {
-    await resp(updateUser, userForm.value);
+    await updateUser(userForm.value);
   } else {
-    await resp(addUser, userForm.value);
+    await addUser(userForm.value);
   }
+  resetForm();
   loading.value = false;
   await fetchListUser();
   showForm.value = false;

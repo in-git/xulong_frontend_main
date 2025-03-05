@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="formatColumns(columns.columns, '公共模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -21,7 +21,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button size="mini" @click="edit(record)">
             <IconEdit />
 
@@ -41,7 +41,7 @@
           getOptionLabel({
             options: publishTypeOption,
             value: record.timeType,
-            moduleName: "广告模块"
+            moduleName: "公共模块"
           })
         }}
       </template>
@@ -50,9 +50,8 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { formatColumns, getOptionLabel } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

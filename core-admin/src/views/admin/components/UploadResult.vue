@@ -1,5 +1,5 @@
 <template>
-  <div class="w-100">
+  <div class="w-full">
     <a-row :gutter="12">
       <a-col :span="6">
         <a-card>
@@ -46,7 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
 const t = translate("价签管理");

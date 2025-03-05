@@ -1,19 +1,20 @@
 <template>
   <div class="template">
-    <a-card class="container" title="选择模板">
+    <a-card class="container" :title="t['选择模板']">
       <template #extra>
-        <a-button size="mini" @click="getTemplateList"> <icon-refresh /></a-button>
+        <div class="flex gap-2">
+          <a-button size="mini" @click="swapSort">
+            <icon-swap />
+          </a-button>
+          <a-button size="mini" @click="list"> <icon-refresh /></a-button>
+        </div>
       </template>
-      <a-spin class="w-100" :loading="loading">
+      <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
-          <a-grid-item
-            v-for="item in templateList"
-            :key="item.templateId"
-            @click="selectItem(item)"
-          >
+          <a-grid-item v-for="item in templateList" :key="item.templateId" @click="selectItem(item)">
             <a-card :class="{ active: item.templateId === currentComponent?.id }">
               <template #cover>
-                <img height="80" :src="item.imgSrc" style="object-fit: contain" />
+                <x-image height="80" :src="item.imgSrc" style="object-fit: contain"></x-image>
               </template>
               <a-card-meta :title="item.templateName">
                 <template #description>
@@ -26,14 +27,9 @@
           </a-grid-item>
         </a-grid>
       </a-spin>
-      <a-pagination
-        class="mt-8"
-        :page-size="templateQuery.pageSize"
-        :current="templateQuery.pageNum"
-        :total="templateQuery.total!"
-        @change="pageChange"
-        @page-size-change="pageSizeChange"
-      ></a-pagination>
+      <a-pagination class="mt-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
+        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
+      </a-pagination>
     </a-card>
   </div>
 </template>
@@ -41,11 +37,12 @@
 <script setup lang="ts">
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
-import { IQueryParams } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
-import { onMounted, ref } from "vue";
-import { ENUM_MAJOR } from "@/enum/system.enum";
+
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
+
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
@@ -53,14 +50,22 @@ import { DragBox } from "../data/types";
 
 const templateList = ref<ThemeComponents[]>([]);
 
+const t = translate("模板模块");
 const loading = ref(false);
-const templateQuery = ref<IQueryParams>({
+const templateQuery = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  major: ENUM_MAJOR.MAIN
+  major: ENUM_MAJOR.MAIN,
+  isAsc: "asc",
+  orderByColumn: "create_time",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
-const getTemplateList = async () => {
+const swapSort = () => {
+  templateQuery.value.isAsc = templateQuery.value.isAsc === "asc" ? "desc" : "asc";
+  list();
+};
+const list = async () => {
   loading.value = true;
   const data = await listThemeComponents(templateQuery.value);
   templateList.value = data.rows;
@@ -75,10 +80,21 @@ const getTemplateList = async () => {
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
   if (data.stage.w > themForm.value.width! || data.stage.h > themForm.value.height!) {
-    Message.warning("该组件过大");
+    Message.warning(t.value[`组件过大`]);
     return;
   }
-  const { stage } = JSON.parse(item.templateData);
+
+  const target = componentList.value.find((e) => {
+    if (e.placeholders) {
+      return e.placeholders;
+    }
+    return false;
+  });
+  if (target && data.stage.placeholders) {
+    Message.warning(t.value[`已存在视频组件,无法添加`]);
+    return;
+  }
+
   const newItem: DragBox = {
     x: 0,
     y: 0,
@@ -94,23 +110,24 @@ const selectItem = (item: ThemeComponents) => {
     z: getMaxIndex() || 0 + 1,
     version: 1.0,
     scale: 1,
-    placeholders: stage?.placeholders
+    placeholders: false
   };
+  newItem.placeholders = data.stage.placeholders;
   componentList.value.push(newItem);
   currentComponent.value = newItem;
 };
 
 const pageChange = (num: number) => {
   templateQuery.value.pageNum = num;
-  getTemplateList();
+  list();
 };
 const pageSizeChange = (size: number) => {
   templateQuery.value.pageSize = size;
-  getTemplateList();
+  list();
 };
 
 onMounted(() => {
-  getTemplateList();
+  list();
 });
 </script>
 
@@ -118,11 +135,13 @@ onMounted(() => {
 .template {
   width: 400px;
 }
+
 :deep(.arco-card) {
   height: 100%;
 }
+
 .container {
-  & > :deep(.arco-card-body) {
+  &> :deep(.arco-card-body) {
     padding: 4px;
   }
 }

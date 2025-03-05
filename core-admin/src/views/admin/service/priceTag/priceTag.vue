@@ -2,16 +2,19 @@
   <div class="table-container">
     <a-card :bordered="false">
       <div class="flex justify-between">
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-button v-auth type="primary" @click="openModal">
             {{ t["新增"] }}
           </a-button>
           <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
           <a-popover trigger="click" position="bl" :title="t['导出']">
-            <a-button> {{ tc["导出"] }}<IconDown /> </a-button>
+            <a-button>
+              {{ tc["导出"] }}
+              <IconDown />
+            </a-button>
             <template #content>
-              <div class="flex flex-col gr-4" style="width: 140px">
+              <div class="flex flex-col" style="width: 140px">
                 <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
                 <a-button @click="exportManifestFile">
                   {{ t["设备清单"] }}
@@ -34,21 +37,18 @@
               />
             </template>
           </a-popover>
-          <div class="flex text-nowrap align-center">
+          <div class="flex text-nowrap items-center">
             <div>{{ t["店名"] }}</div>
-            <a-select
-              v-model="query.filterId"
-              :options="storeList"
-              allow-clear
-              style="width: 120px"
-              @popup-visible-change="getStoreList"
+            <StoreSelector
               @change="getList"
-            >
-            </a-select>
+              mode="select"
+              class="w-[120px]"
+              v-model="query.filterId"
+            />
           </div>
         </div>
 
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <div v-auth>
             <BatchUpgrade v-bind="createConfig" />
           </div>
@@ -58,7 +58,22 @@
         </div>
       </div>
     </a-card>
-    <div class="flex flex-s my-24">
+    <div class="flex gap-4">
+      <div class="flex items-center gap-4">
+        <span> {{ t["分辨率"] }}</span>
+        <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>{{ tc["数据范围"] }}</span>
+        <Scope
+          v-model="query.scope"
+          @change="search"
+          class="w-[180px]"
+          :include="['-', '1', '3']"
+        />
+      </div>
+    </div>
+    <div class="flex justify-center items-center my-4">
       <div class="relative">
         <GlobalSearch
           v-model:keyword="query.keyword"
@@ -75,14 +90,15 @@
             </div>
           </div>
           <a-divider margin="8px" />
-          <div class="flex flex-col gr-12">
-            <div class="flex align-center justify-between">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
               <div class="text-nowrap">{{ t["范围"] }}</div>
-              <select v-model="query.scope" style="width: 120px" @change="getList">
+
+              <!-- <select v-model="query.scope" style="width: 120px" @change="getList">
                 <option v-for="(item, key) in scopeOptions" :key="key" :value="item.value">
                   {{ item.label }}
                 </option>
-              </select>
+              </select> -->
             </div>
             <div>
               <a-checkbox-group
@@ -93,7 +109,7 @@
               </a-checkbox-group>
             </div>
 
-            <div class="mt-12">
+            <div class="mt-3">
               {{ t["耗时"] }}:
               <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
                 {{ condition.endTime / 1000 }}s
@@ -106,7 +122,7 @@
     <a-card>
       <a-table
         v-bind="tagTableConfig.tableConfig"
-        v-model:selectedKeys="selectedKeys"
+        v-model:selected-keys="selectedKeys"
         :loading="loading"
         :size="tagTableConfig.tableConfig.size"
         :columns="columnsData"
@@ -143,7 +159,7 @@
           <span>{{ rowIndex + 1 }}</span>
         </template>
         <template #imgSrc="{ record }">
-          <div style="height: 60px" class="flex flex-s">
+          <div style="height: 60px" class="flex justify-center items-center">
             <img
               v-if="record.imgSrc"
               :src="record.imgSrc"
@@ -172,7 +188,7 @@
           <a-tag>{{ getBindMode(record.bindMode) }}</a-tag>
         </template>
         <template #goodsName="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <template v-for="(item, key) in getTags(record.goodsName)" :key="key">
               <a-tooltip :content="item">
                 <a-tag>
@@ -183,7 +199,7 @@
           </div>
         </template>
         <template #barcode="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <template v-for="(item, key) in getTags(record.barcode)" :key="key">
               <a-tooltip :content="item">
                 <a-tag>
@@ -200,7 +216,7 @@
           </a-tag>
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 justify-center">
+          <div class="flex gap-2 justify-center">
             <a-link @click="send(record)">
               {{ t["下发"] }}
             </a-link>
@@ -293,7 +309,7 @@
             </a-radio-group>
           </a-form-item>
           <a-form-item>
-            <div class="w-100 text-right">
+            <div class="w-full text-right">
               <a-button class="mr-4" @click="showForm = false">{{ tc["取消"] }} </a-button>
               <a-button html-type="submit" type="primary">
                 {{ t["保存"] }}
@@ -311,7 +327,7 @@
   <a-modal
     v-model:visible="historyModal.show"
     fullscreen
-    body-class="p-16 modal-class"
+    body-class="p-4 modal-class"
     :style="{
       width: '94%',
       height: '94%',
@@ -331,7 +347,6 @@ import {
   downloadFile,
   listPriceTag,
   manifestFile,
-  queryResolution,
   relations,
   updatePriceTag
 } from "@/api/service/priceTag/priceTag";
@@ -340,18 +355,18 @@ import { queryStation } from "@/api/service/station/station";
 import { listStore } from "@/api/service/store/store";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
-import translate from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 import { getUserInfo } from "@/store/modules/user/utils";
-import { getResult } from "@/utils/form";
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+
 import { queryModel } from "@/api/service/model/model";
-import GlobalSearch from "../../components/GlobalSearch.vue";
+import { useQuery } from "@/hook/useTableConfig";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import GlobalSearch from "./GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
 import { selectedGoods, showDispatch } from "../device/form";
@@ -370,20 +385,7 @@ import {
 } from "./data/form";
 import { conditionOptions } from "./data/options";
 import Upgrade from "./upgrade/upgrade.vue";
-
-const queryObject = {
-  pageNum: 1,
-  pageSize: 20,
-  total: 0,
-  isAsc: "asc",
-  // 4 represents location.
-  mType: [0, 1, 2, 3, 4, 5],
-  orderByColumn: "tag_code",
-  keyword: "",
-  scope: "3",
-  store: "",
-  filterId: ""
-};
+import ModelOptions from "@/components/selector/ModelOptions.vue";
 
 const createConfig = {
   uploadType: "",
@@ -434,9 +436,18 @@ const loading = ref(false);
 
 const ratioList = ref<Array<SelectOption>>([]);
 
-const query = ref<IQueryParams>({
-  ...queryObject
+const query = useQuery<Tag>({
+  pageSize: 20,
+  isAsc: "asc",
+  mType: [0, 1, 2, 3, 4, 5],
+  orderByColumn: "tag_code",
+  keyword: "",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP,
+  store: "",
+  filterId: "",
+  tagModel: ""
 });
+
 const exportFile = async () => {
   await downloadFile();
 };
@@ -484,7 +495,7 @@ async function getList() {
   clearInterval(flag);
   /* calculate time */
 
-  tableData.value = result.rows.map((e) => {
+  tableData.value = result.rows?.map((e) => {
     if (e.imgSrc) {
       e.imgSrc += `?cache=${Math.random()}`;
     }
@@ -614,11 +625,9 @@ const setColumns = () => {
 
 const updateTag = async () => {
   if (form.value.tagId) {
-    const res = await updatePriceTag(form.value);
-    getResult(res, getList, form.value);
+    await updatePriceTag(form.value);
   } else {
-    const res = await addPriceTag(form.value);
-    getResult(res, getList, form.value);
+    await addPriceTag(form.value);
   }
   showForm.value = false;
 };
@@ -628,14 +637,11 @@ const updateTag = async () => {
  * */
 const resetQuery = () => {
   selectedKeys.value = [];
-  query.value = {
-    ...queryObject
-  };
-  keyword.value = "";
+  query.value.keyword = "";
   getList();
 };
 const sorterChange = (columnName: string, asc: string) => {
-  query.value.isAsc = asc.replace("end", "");
+  query.value.isAsc = asc.replace("end", "") as any;
   query.value.orderByColumn = camelToUnderline(columnName);
   getList();
 };
@@ -680,4 +686,3 @@ const copy = (text: string) => {
 <style scope lang="scss">
 @import "./index";
 </style>
-./data/columns ./data/form ./data/options

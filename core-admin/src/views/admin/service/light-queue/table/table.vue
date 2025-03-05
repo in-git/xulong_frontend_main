@@ -20,7 +20,7 @@
       @page-change="pageChange"
     >
       <template #operation="{ record }">
-        <div class="flex gc-4 justify-center">
+        <div class="flex gap-2 justify-center">
           <a-dropdown-button size="mini" @click="edit(record.sizeId)">
             <IconEdit />
             <template #content>
@@ -52,7 +52,6 @@
 
 <script setup lang="ts">
 import { formatColumns, getOptionLabel } from "@/utils/form";
-import { onMounted } from "vue";
 
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

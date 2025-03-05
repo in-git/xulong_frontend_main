@@ -1,7 +1,7 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 广告列表 </template>
+      <template #title> {{ tc["广告列表"] }} </template>
 
       <a-form
         :model="{}"
@@ -12,12 +12,12 @@
       >
         <a-row :gutter="12">
           <a-col :span="6">
-            <a-form-item label="广告名称">
+            <a-form-item :label="tc['广告名称']">
               <a-input v-model="query.name" allow-clear @clear="list" @keydown.enter="list" />
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <div class="flex gc-12">
+            <div class="flex gap-3">
               <a-button @click="list"> {{ tc["刷新"] }}</a-button>
               <a-button type="primary" @click="list"> {{ tc["查询"] }}</a-button>
             </div>
@@ -26,7 +26,7 @@
       </a-form>
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>
@@ -41,7 +41,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, list } from "../data/curd";
 import { query } from "../data/table";
 

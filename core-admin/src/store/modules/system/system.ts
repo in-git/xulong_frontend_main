@@ -18,7 +18,8 @@ export const systemStore = defineStore("system", {
         local: "",
         version: ""
       },
-      baseUrl: ""
+      baseUrl: "",
+      routerList: [] as any
     };
   },
   persist: true

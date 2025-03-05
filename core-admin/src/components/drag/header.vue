@@ -1,6 +1,6 @@
 <template>
-  <div class="x-drag-header py-6 px-16">
-    <div class="flex justify-between align-center" data-drag>
+  <div class="x-drag-header py-6 px-4">
+    <div class="flex justify-between items-center" data-drag>
       <div>
         <span>{{ title }}</span>
       </div>
@@ -27,8 +27,8 @@ const close = () => {
 <style lang="scss" scoped>
 .x-drag-header {
   background-color: #333;
-  border-top-left-radius: $radius-small;
-  border-top-right-radius: $radius-small;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
   color: white;
 }
 </style>

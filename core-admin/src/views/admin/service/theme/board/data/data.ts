@@ -1,4 +1,3 @@
-import { ref } from "vue";
 import { DragBox } from "./types";
 
 export const componentList = ref<DragBox[]>([]);
@@ -17,7 +16,8 @@ export const componentObj: DragBox = {
   name: "",
   z: 0,
   version: 0,
-  scale: 0
+  scale: 0,
+  placeholders: false
 };
 
 export const currentComponent = ref<DragBox>({

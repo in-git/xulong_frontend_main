@@ -7,7 +7,7 @@
       <template #content>
         <a-card title="本地配置">
           <a-form-item label="当前服务器">
-            <div class="text-12">{{ system.$state.baseUrl }}</div>
+            <div class="text-[12px]">{{ system.$state.baseUrl }}</div>
           </a-form-item>
 
           <a-form-item label="服务器选择">
@@ -36,7 +36,7 @@ const options = [
   },
   {
     label: "局域网-96",
-    value: "http://192.168.0.166:96/epts-api"
+    value: "http://192.168.0.96:9020/epts-api"
   },
   {
     label: "sunlux.site",

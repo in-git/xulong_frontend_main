@@ -2,9 +2,6 @@
   overflow-y: auto;
 }
 .template-list {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(15%, 1fr));
   .cover {
     background: #f5f2f3;
     text-align: center;

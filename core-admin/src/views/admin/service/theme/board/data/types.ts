@@ -22,5 +22,6 @@ export interface DragBox {
   /* 版本号 */
   version: number;
   scale: number;
-  placeholders: "1" | "0";
+  edit?: boolean;
+  placeholders?: boolean;
 }

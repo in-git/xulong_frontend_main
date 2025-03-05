@@ -4,7 +4,7 @@
       <template #extra>
         <XVisible v-model="displayFilter" />
       </template>
-      <a-form :label-col="{ span: 3 }" label-align="left" v-if="displayFilter">
+      <a-form :label-col="{ span: 1 }" label-align="left" v-if="displayFilter">
         <a-form-item :label="t('搜索')">
           <div class="flex gap-4">
             <div>

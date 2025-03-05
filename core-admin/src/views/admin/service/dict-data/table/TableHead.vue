@@ -1,10 +1,10 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> 字典数据 </template>
+      <template #title> {{ t["字典数据"] }} </template>
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>
@@ -19,10 +19,10 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, list } from "../data/curd";
 
 const tc = translate("公共模块");
+const t = translate("字典模块");
 </script>
 
 <style lang="scss" scoped>

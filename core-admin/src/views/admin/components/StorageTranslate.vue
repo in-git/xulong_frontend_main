@@ -2,32 +2,40 @@
   <div>
     <a-tabs>
       <a-tab-pane key="file" :title="tc['批量迁移']">
-        <div class="upload flex flex-s flex-col" @click="uploadFile(upload.migration)">
-          <div class="flex flex-s flex-col gr-12">
-            <IconPlus class="text-32" />
+        <div
+          class="upload flex justify-center items-center flex-col"
+          @click="uploadFile(upload.migration)"
+        >
+          <div class="flex justify-center items-center flex-col gap-3">
+            <IconPlus class="text-[32px]" />
             <div>{{ tc["批量迁移"] }}</div>
             <div>
-              <a-link type="text" class="text-12" @click.stop="downloadMigrationFile">
-                {{ tc["批量迁移模板"] }} <IconDownload />
+              <a-link type="text" class="text-[12px]" @click.stop="downloadMigrationFile">
+                {{ tc["批量迁移模板"] }}
+                <IconDownload />
               </a-link>
             </div>
           </div>
         </div>
       </a-tab-pane>
       <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state.user.admin">
-        <div class="upload flex flex-s flex-col gr-12" @click="uploadFile(upload.storage)">
-          <IconPlus class="text-32" />
+        <div
+          class="upload flex justify-center items-center flex-col gap-3"
+          @click="uploadFile(upload.storage)"
+        >
+          <IconPlus class="text-[32px]" />
           <div>{{ tc["入库"] }}</div>
           <div>
-            <a-link type="text" class="text-12" @click.stop="fileTemplate(download.storage)">
-              {{ tc["入库模板"] }} <IconDownload />
+            <a-link type="text" class="text-[12px]" @click.stop="fileTemplate(download.storage)">
+              {{ tc["入库模板"] }}
+              <IconDownload />
             </a-link>
           </div>
         </div>
       </a-tab-pane>
     </a-tabs>
 
-    <a-modal v-model:visible="modal" :title="tc['结果']" :footer=false>
+    <a-modal v-model:visible="modal" :title="tc['结果']" :footer="false">
       <template v-if="result">
         <UploadResult v-bind="result" />
       </template>
@@ -37,12 +45,11 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
-import translate from "@/hook/useTranslate";
+
 import { userStore } from "@/store/modules/user/user";
 import { useUploadFile } from "@/utils/file";
 import UploadResult from "@/views/admin/components/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
-import { ref } from "vue";
 
 const tc = translate("公共模块");
 
@@ -66,7 +73,6 @@ const props = defineProps<Props>();
 /* 下载迁移模板 */
 const downloadMigrationFile = async () => {
   await fileTemplate(props.download.migration);
-  Message.success("Success");
 };
 
 const modal = ref(false);

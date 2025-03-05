@@ -4,14 +4,17 @@
       <li
         v-for="(item, key) in comList"
         :key="key"
-        class="flex justify-between px-16 cursor-pointer align-center text-nowrap"
+        class="flex justify-between px-4 cursor-pointer items-center text-nowrap"
         :class="{ active: selectSet.has(item.id) }"
         @mousedown="selectItem(item)"
         @mouseenter="item.showIcon = true"
         @mouseleave="item.showIcon = false"
       >
-        <div>{{ item.type }}-{{ item.z }}</div>
-        <div v-show="item.showIcon" class="flex align-center gc-4">
+        <div v-if="item.type === 'd-text'">{{ item.text }}</div>
+        <div v-else>
+          {{ item.type }}
+        </div>
+        <div v-show="item.showIcon" class="flex items-center gap-2">
           <IconUp :v-show="getMaxIndex() !== item.z" @click="moveUp(item.z)"></IconUp>
           <IconDown @click="moveDown(item.z)"> </IconDown>
 
@@ -34,7 +37,7 @@ import {
   moveUp,
   toggleById
 } from "@/store/events/shape.actions";
-import { computed } from "vue";
+
 /* 从外部引入  */
 
 /**
@@ -64,7 +67,7 @@ const comList = computed(() => {
     color: var(--color-text-1);
     background: var(--color-bg-3);
     &:hover {
-      border: 1px solid $primary;
+      border: 1px solid var(--primary);
     }
   }
   li.active {

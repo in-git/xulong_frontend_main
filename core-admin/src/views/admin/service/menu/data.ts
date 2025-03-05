@@ -14,7 +14,7 @@ export const menuTypeOptions = [
     label: "按钮"
   }
 ];
-export const isOptions: RadioOption[] = [
+export const isOptions = [
   {
     label: "是",
     value: 0

@@ -6,7 +6,7 @@
       table-layout-fixed
       :data="reviewData.data"
       :loading="reviewData.loading"
-      :columns="formatColumns(columns)"
+      :columns="formatColumns(columns, '素材审核')"
       :bordered="false"
       row-key="resId"
       :row-selection="{
@@ -57,7 +57,7 @@
 
 <script setup lang="ts">
 import { formatColumns } from "@/utils/form";
-import { onMounted } from "vue";
+
 import columns from "../data/columns";
 import { allow, delLibrary, getLibraryList } from "../data/curd";
 import TableHead from "./table-head/TableHead.vue";

@@ -6,7 +6,7 @@
           <a-input v-model="themForm.themeName"></a-input>
         </a-form-item>
 
-        <a-form-item v-if="!themForm.themeId" :label="t['尺寸']">
+        <a-form-item v-if="!themForm.groupsId" :label="t['尺寸']">
           <a-select :key="themForm.themeId" v-model="resolutionId">
             <a-option
               v-for="(item, key) in resolutionList"
@@ -19,7 +19,7 @@
           </a-select>
         </a-form-item>
 
-        <a-form-item required :label="t['缩放']" field="scale" disabled>
+        <a-form-item required :label="t['缩放']" field="scale">
           <a-input-number v-model="themForm.scale" :step="0.1" :max="4" :min="0.1"></a-input-number>
         </a-form-item>
 
@@ -27,8 +27,18 @@
           <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item required :label="t['分类']" field="category">
-          <a-select v-model="themForm.category" :options="themeCategoryList"></a-select>
+        <a-form-item
+          v-if="typeof themForm.category === 'object'"
+          :disabled="!!themForm.groupsId"
+          :label="t['分类']"
+          field="category"
+        >
+          <lcd-theme-selector
+            class="w-full"
+            multiple
+            :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
+            v-model="themForm.category"
+          ></lcd-theme-selector>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>
@@ -39,7 +49,7 @@
           <a-input-number v-model="themForm.height"></a-input-number>
         </a-form-item>
 
-        <a-form-item disabled label="组ID">
+        <a-form-item disabled label="id">
           <a-input v-model="themForm.groupsId"></a-input>
         </a-form-item>
         <a-row>
@@ -53,45 +63,43 @@
 </template>
 
 <script setup lang="ts">
-import { listResolution } from "@/api/service/resolution/resolution";
-import { IResolution } from "@/api/service/resolution/types";
-import { onMounted, ref, watch } from "vue";
-
 import { isList } from "@/data/system/selection";
-import translate from "@/hook/useTranslate";
+
+import { updateTheme } from "@/api/service/theme/theme";
+
 import { showBoard, showForm, themForm } from "../data/form";
-import { getCategoryList } from "../data/curd";
+import { componentList } from "../board/data/data";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import ModelOptions from "@/components/selector/ModelOptions.vue";
+import { queryModel, ResolutionModal } from "@/api/service/model/model";
 
 const t = translate("公共模块");
-const themeCategoryList = ref();
 const loading = ref(false);
 const resolutionId = ref();
-const resolutionList = ref<IResolution[]>([]);
+const resolutionList = ref<ResolutionModal[]>([]);
 
 const submit = async () => {
+  if (!themForm.value.themeId) {
+    showBoard.value = true;
+  } else {
+    await updateTheme(themForm.value);
+  }
+  resolutionId.value = "";
+  componentList.value = [];
   showForm.value = false;
-  showBoard.value = true;
 };
-const selectResolution = (item: IResolution) => {
+const selectResolution = (item: ResolutionModal) => {
   themForm.value.width = item.width;
   themForm.value.height = item.height;
   themForm.value.scale = item.scale;
 };
 
 onMounted(async () => {
-  themeCategoryList.value = await getCategoryList();
-  const data = await listResolution({
-    pageNum: 1,
-    pageSize: 30,
-    mode: 1
-  });
-  resolutionList.value = data.rows;
-});
-
-watch(showForm, (v) => {
-  resolutionId.value = "";
-  if (v && themForm.value.themeId) {
-    submit();
+  if (!themForm.value.groupsId) {
+    const data = await queryModel();
+    resolutionList.value = data.data.filter((v) => {
+      if (v.id! > 100) return v;
+    });
   }
 });
 </script>

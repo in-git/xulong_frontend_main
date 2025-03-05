@@ -1,5 +1,5 @@
-import { App } from "vue";
-import collapse from "./collapse/index.vue";
+import { type App } from "vue";
+import collapse from "./admin/index.vue";
 import xDragHeader from "./drag/header.vue";
 import drag from "./drag/index.vue";
 

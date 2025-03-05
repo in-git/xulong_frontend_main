@@ -1,5 +1,4 @@
 import { Station } from "@/api/service/station/types";
-import { ref } from "vue";
 
 const formObject: Station = {
   stationId: "",

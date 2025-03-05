@@ -4,7 +4,7 @@
       <template #title> {{ t["商品字段"] }} </template>
 
       <div>
-        <div class="flex gc-12">
+        <div class="flex gap-3">
           <a-button type="primary" @click="create">
             {{ tc["新建"] }}
             <template #icon>
@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import translate from "@/hook/useTranslate";
 import { create, list } from "../../data/curd";
 
 const t = translate("商品字段");

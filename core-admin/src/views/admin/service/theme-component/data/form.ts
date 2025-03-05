@@ -1,6 +1,5 @@
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
-import { ref } from "vue";
 
 export const showForm = ref(false);
 const formObj: ThemeComponents = {

@@ -1,6 +1,6 @@
 interface DictType {
-  dictId: string;
+  id: string;
   dictName: string;
   dictType: string;
-  dictValue: string;
+  status: string;
 }

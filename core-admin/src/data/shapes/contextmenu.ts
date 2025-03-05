@@ -1,5 +1,5 @@
 import { currentShape } from "@/data/bus/shapes";
-import translate from "@/hook/useTranslate";
+
 import {
   deleteShapeById,
   moveDown,
@@ -7,7 +7,6 @@ import {
   moveToTop,
   moveUp
 } from "@/store/events/shape.actions";
-import { ref } from "vue";
 
 const t = translate("模板模块");
 /* 组件的菜单 */
@@ -15,37 +14,32 @@ const t = translate("模板模块");
 export const shapeContextmenu = ref([
   {
     title: t.value["置顶"],
-    exec: () => {
+    onClick: () => {
       moveToTop(currentShape.value.z);
-    },
-    icon: "arrow-up-square"
+    }
   },
   {
     title: t.value["置底"],
-    exec: () => {
+    onClick: () => {
       moveToBottom(currentShape.value.z);
-    },
-    icon: "arrow-down-square"
+    }
   },
   {
     title: t.value["上移一层"],
-    exec: () => {
+    onClick: () => {
       moveUp(currentShape.value.z);
-    },
-    icon: "arrow-bar-up"
+    }
   },
   {
     title: t.value["下移一层"],
-    exec: () => {
+    onClick: () => {
       moveDown(currentShape.value.z);
-    },
-    icon: "arrow-bar-down"
+    }
   },
   {
     title: t.value["删除"],
-    exec: () => {
+    onClick: () => {
       deleteShapeById(currentShape.value.id);
-    },
-    icon: "trash"
+    }
   }
 ]);

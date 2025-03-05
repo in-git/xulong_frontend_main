@@ -1,5 +1,4 @@
 import { Library } from "@/api/service/library/types";
-import { ref } from "vue";
 
 export const libraryForm = ref<Library>({
   resId: "",
@@ -18,6 +17,7 @@ export const libraryForm = ref<Library>({
   share: "0",
   status: "0",
   oss: "0",
-  cover: ""
+  cover: "",
+  mode: "0"
 });
 export const showLibraryForm = ref(false);

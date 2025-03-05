@@ -2,7 +2,7 @@
 
 [data-shape="text"] {
   outline: none !important;
-  caret-color: $primary;
+  caret-color: var(--primary);
   border: none !important;
   overflow: visible;
   textarea {
@@ -88,7 +88,7 @@
     display: none;
   }
   &:hover {
-    outline: 1px solid $primary !important;
+    outline: 1px solid var(--primary) !important;
   }
   /* 包含边距总共一起的宽度 */
   [data-shape] {

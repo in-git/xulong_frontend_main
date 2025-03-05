@@ -1,8 +1,8 @@
 <template>
   <div class="table-container">
-    <a-card class="mb-12" :bordered="false">
+    <a-card class="mb-3" :bordered="false">
       <div class="flex justify-between">
-        <div class="flex gc-4">
+        <div class="flex gap-2">
           <a-button type="primary" @click="draw()">
             {{ t["新增"] }}
           </a-button>
@@ -11,7 +11,7 @@
           </a-button>
         </div>
         <div class="flex">
-          <div class="flex gc-4">
+          <div class="flex gap-2">
             <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
             <a-input-search
               v-model="query.templateName"
@@ -22,7 +22,7 @@
               @search="search"
             ></a-input-search>
           </div>
-          <a-divider direction="vertical" class="h-100"></a-divider>
+          <a-divider direction="vertical" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
         </div>
       </div>
@@ -64,7 +64,7 @@
           <a-image :preview="false" :width="100" :height="60" :src="record.imgSrc" fit="contain" />
         </template>
         <template #optional="{ record }">
-          <div class="flex gc-4 w-100 align-center">
+          <div class="flex gap-2 w-full items-center">
             <template v-if="record.share === '1'">
               <a-link @click="copy(record.templateId)">
                 {{ t["复制"] }}
@@ -101,7 +101,7 @@
         </template>
         <template #templateId="{ record }">
           <a-tooltip :content="record.templateId">
-            <div class="flex align-center" @click="copyText(record.templateId)">
+            <div class="flex items-center" @click="copyText(record.templateId)">
               <div>...{{ record.templateId.slice(10, 18) }}</div>
               <IconCopy></IconCopy>
             </div>
@@ -161,11 +161,11 @@
           field="templateColor"
           :label="t['关联模板']"
         >
-          <div class="flex gr-8 flex-col">
+          <div class="flex gap-2 flex-col">
             <div
               v-for="(item, key) in form.templateList"
               :key="key"
-              class="flex gc-8 justify-between w-100"
+              class="flex gap-2 justify-between w-full"
             >
               <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
                 <template v-for="(item, key) in paramOptions" :key="key">
@@ -197,7 +197,7 @@
       :footer="false"
       width="400px"
     >
-      <div class="my-12">
+      <div class="my-3">
         <a-input
           v-model="newTemplate.rename"
           size="large"
@@ -206,7 +206,7 @@
         <a-button
           size="large"
           type="primary"
-          class="w-100 mt-12"
+          class="w-full mt-3"
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
@@ -227,14 +227,14 @@ import {
   updateTemplate
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
-import translate, { useTranslateTable } from "@/hook/useTranslate";
-import { IQueryParams } from "@/interface/http/IAxios";
+
+import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
-import { onMounted, ref } from "vue";
+
 import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
-import { ENUM_MAJOR } from "@/enum/system.enum";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
@@ -250,7 +250,7 @@ const t = translate("模板模块");
 const tc = translate("公共模块");
 const ts = translate("商品信息");
 const loading = ref(true);
-const queryObject: IQueryParams = {
+const queryObject: IQuery = {
   pageSize: 20,
   pageNum: 1,
   templateName: "",
@@ -258,9 +258,9 @@ const queryObject: IQueryParams = {
   total: 0,
   orderByColumn: "template_id",
   isAsc: "desc",
-  scope: "3"
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 };
-const query = ref<IQueryParams>({
+const query = ref<IQuery>({
   ...queryObject
 });
 
@@ -327,10 +327,10 @@ const editTemplate = async (record: ITemplate) => {
   }
   /* 补充的列表 */
 
-  form.value.templateList = form.value.templateList.concat(
+  form.value.templateList = form.value.templateList?.concat(
     JSON.parse(
       JSON.stringify(
-        new Array(3 - record.templateList.length).fill({
+        new Array(Math.abs(3 - record.templateList.length)).fill({
           param: "",
           template: ""
         })
@@ -363,9 +363,8 @@ onMounted(async () => {
 
 /* 保存或者更新 */
 async function saveOrUpdate() {
-  const result = await updateTemplate(form.value);
+  await updateTemplate(form.value);
   modelBox.value = false;
-  getResult(result.code, result.msg);
   resetForm();
 }
 
@@ -377,8 +376,7 @@ async function delSelectItems(id: string) {
   } else {
     list = selectedKeys.value;
   }
-  const result = await delTemplate(list);
-  getResult(result.code, result.msg);
+  await delTemplate(list);
   resetForm();
   getList();
 }
