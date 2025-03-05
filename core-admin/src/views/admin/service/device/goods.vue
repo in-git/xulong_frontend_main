@@ -3,20 +3,36 @@
     <a-card :title="t['商品列表']" :loading="loading">
       <div class="flex gap-2 items-center">
         <span>{{ t["选择屏幕"] }}</span>
-        <a-button v-for="(item, key) in goodsList" :key="key" :value="item.label"
-          :type="currentScreen === item.label ? 'primary' : 'secondary'" @click="currentScreen = item.label">
+        <a-button
+          v-for="(item, key) in goodsList"
+          :key="key"
+          :value="item.label"
+          :type="currentScreen === item.label ? 'primary' : 'secondary'"
+          @click="currentScreen = item.label"
+        >
           <span class="label"> {{ item.label }} </span>
         </a-button>
       </div>
       <a-divider />
-      <a-table v-model:selected-keys="selectedGoods" :data="goodsData" :columns="watchColumn" row-key="goodsId"
-        size="mini" :scroll="{
+      <a-table
+        v-model:selected-keys="selectedGoods"
+        :data="goodsData"
+        :columns="watchColumn"
+        row-key="goodsId"
+        size="mini"
+        :scroll="{
           x: 320
-        }" :pagination="{
+        }"
+        :pagination="{
           pageSize: query.pageSize,
           current: query.pageNum,
           total: query.total
-        }" :row-selection="{ type: 'radio' }" @page-change="pageChange" @cell-click="cellClick" @select="onChange">
+        }"
+        :row-selection="{ type: 'radio' }"
+        @page-change="pageChange"
+        @cell-click="cellClick"
+        @select="onChange"
+      >
         <template #optional>
           <div class="flex gap-2 justify-center">
             <a-link @click="editGoods()">
@@ -26,8 +42,13 @@
         </template>
       </a-table>
       <template #extra>
-        <a-input-search v-model="query.keyword" allow-clear :placeholder="`${t['商品名称']},${t['条形码']}`"
-          @keydown.enter="search" @search="search"></a-input-search>
+        <a-input-search
+          v-model="query.keyword"
+          allow-clear
+          :placeholder="`${t['商品名称']},${t['条形码']}`"
+          @keydown.enter="search"
+          @search="search"
+        ></a-input-search>
       </template>
     </a-card>
   </div>
@@ -44,8 +65,6 @@ import { form } from "../priceTag/data/form";
 import { currentScreen, goodsList, selectedGoods, showDispatch } from "./form";
 
 const router = useRouter();
-
-
 
 const loading = ref(true);
 
@@ -82,7 +101,6 @@ const goodsData = ref<Array<Goods>>([]);
 
 const selectGoods = async (item: Goods) => {
   selectedGoods.value = [];
-  console.log(goodsList.value);
   if (goodsList.value.length === 0 || !goodsList.value) {
     goodsList.value = [
       {
@@ -97,7 +115,6 @@ const selectGoods = async (item: Goods) => {
     }
     return e;
   });
-
 
   form.value.goodsList = goodsList.value;
   selectedGoods.value.push(item.goodsId);
@@ -154,8 +171,6 @@ watch(showDispatch, () => {
   goodsList.value = form.value.goodsList!;
   currentScreen.value = "a";
 });
-
-
 </script>
 
 <style lang="scss" scoped>

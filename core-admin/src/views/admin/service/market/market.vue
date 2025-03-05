@@ -10,7 +10,11 @@
           </a-tag>
         </div>
         <div class="flex gap-2">
-          <a-input-search v-model="query.templateName" @search="search" @keydown.enter="search"></a-input-search>
+          <a-input-search
+            v-model="query.templateName"
+            @search="search"
+            @keydown.enter="search"
+          ></a-input-search>
           <a-popover trigger="click" position="br" :title="t['分辨率']">
             <a-button type="text">
               {{ t["筛选"] }}
@@ -19,9 +23,13 @@
             <template #content>
               <a-card>
                 <div class="flex gap-2 resolution-list">
-                  <a-button v-for="item in resolutionList" :key="item.label" :value="item.value"
+                  <a-button
+                    v-for="item in resolutionList"
+                    :key="item.label"
+                    :value="item.value"
                     :type="query.resolutionId === item.value ? 'primary' : 'secondary'"
-                    @click="selectResolution(item.value)">
+                    @click="selectResolution(item.value)"
+                  >
                     {{ item.label }}
                   </a-button>
                 </div>
@@ -36,13 +44,18 @@
       </div>
       <a-row class="mt-3">
         <a-col>
-          <a-pagination :total="query.total" :current="query.pageNum" :page-size="query.pageSize" @change="change"
-            @page-size-change="onPageSize"></a-pagination>
+          <a-pagination
+            :total="query.total"
+            :current="query.pageNum"
+            :page-size="query.pageSize"
+            @change="change"
+            @page-size-change="onPageSize"
+          ></a-pagination>
         </a-col>
       </a-row>
     </a-card>
     <a-card :loading="loading">
-      <div class="template-list">
+      <div class="template-list grid grid-cols-5 gap-2">
         <a-card v-for="item in cardList" :key="item.templateId">
           <template #cover>
             <div class="cover">
@@ -66,10 +79,19 @@
       </div>
     </a-card>
     <a-modal v-model:visible="visible" :title="t['复制模板']" :footer="false" width="400px">
-      <div class="my-12">
-        <a-input v-model="newTemplate.rename" size="large" :placeholder="t['请输入模板名称']"></a-input>
-        <a-button size="large" type="primary" class="w-full mt-3" :disabled="newTemplate.rename.length === 0"
-          @click="submit">
+      <div class="my-3">
+        <a-input
+          v-model="newTemplate.rename"
+          size="large"
+          :placeholder="t['请输入模板名称']"
+        ></a-input>
+        <a-button
+          size="large"
+          type="primary"
+          class="w-full mt-3"
+          :disabled="newTemplate.rename.length === 0"
+          @click="submit"
+        >
           {{ tc["确定"] }}
         </a-button>
       </div>
@@ -107,7 +129,7 @@ const query = ref<Required<IQuery>>({
   isAsc: "desc",
   orderByColumn: "create_time",
   scoped: "0",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.SUPER_ADMIN_SHARED
 });
 
 const cardList = ref<ITemplate[]>([]);

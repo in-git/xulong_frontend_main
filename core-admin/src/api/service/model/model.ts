@@ -23,7 +23,6 @@ export const modelList = (query: IQuery) => {
   });
 };
 export const queryModel = (): Promise<IResponse<ResolutionModal[]>> => {
-  axios.get("/resolution/type/query");
   return http.request({
     url: `/resolution/type/query`,
     method: "get"

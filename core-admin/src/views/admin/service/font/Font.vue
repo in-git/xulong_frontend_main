@@ -65,7 +65,6 @@ const getList = async () => {
 };
 const success = async (payload: FileItem) => {
   const { data } = payload.response;
-  console.log(data);
   await font({
     name: payload.name,
     path: data

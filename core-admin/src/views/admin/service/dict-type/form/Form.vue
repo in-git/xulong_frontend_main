@@ -30,8 +30,6 @@ const t = translate("字典模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;
-  console.log(form.value);
-
   if (!form.value.id) {
     await addDictType(form.value);
   } else {

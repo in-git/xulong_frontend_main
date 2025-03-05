@@ -19,14 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import useTableConfig from "@/hook/useTableConfig";
-
 import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
 import { getStationList, resetQuery, showStation, searchStation } from "./data";
 import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";
 import StationTable from "./table/Table.vue";
-import { stationColumns } from "./table/column";
 
 import Filter from "./Filter.vue";
 
@@ -45,8 +42,6 @@ const translateProps = {
   }
 };
 
-const { selectedKeys } = useTableConfig(stationColumns);
-
 onMounted(() => {
   getStationList();
 });
@@ -54,7 +49,6 @@ onMounted(() => {
 onUnmounted(() => {
   resetForm();
   resetQuery();
-  console.log("基站");
 });
 </script>
 

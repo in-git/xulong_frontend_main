@@ -55,7 +55,6 @@ const query = ref<IQuery>({
 
 const list = async () => {
   table.value.loading = true;
-  console.log(query.value);
 
   const data = await fetchMediaList(query.value);
   table.value.data = data.rows;

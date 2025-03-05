@@ -38,7 +38,6 @@ onMounted(async () => {
     pageNum: 1,
     total: 0
   });
-  console.log(res);
 
   goods.value.list = res.rows;
   goods.value.total = res.total;

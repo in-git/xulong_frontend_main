@@ -45,11 +45,7 @@ export const loadResolution = async () => {
 };
 
 export const loadFontFamily = async () => {
-  console.log(fontFamilyList.value);
-
   const res = await getFonts();
-  console.log(res);
-
   fontFamilyList.value = res.data.map((item: Font) => {
     loadFontFromFile(item);
     return item;

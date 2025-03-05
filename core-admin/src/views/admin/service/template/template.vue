@@ -197,7 +197,7 @@
       :footer="false"
       width="400px"
     >
-      <div class="my-12">
+      <div class="my-3">
         <a-input
           v-model="newTemplate.rename"
           size="large"

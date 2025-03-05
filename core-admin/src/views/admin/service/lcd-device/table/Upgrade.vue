@@ -15,7 +15,7 @@
         <a-form-item :label="tc['固件版本']" name="version">
           <a-select
             v-model="upgrade.version"
-            class="my-12"
+            class="my-3"
             :options="versionList"
             :placeholder="tc['固件版本']"
           >

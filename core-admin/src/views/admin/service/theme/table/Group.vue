@@ -35,7 +35,7 @@
             v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP"
             class="absolute bottom-4 right-4 flex gap-8"
           >
-            <a-button @click="changeSkin"> 换肤 </a-button>
+            <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button>
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
@@ -114,7 +114,6 @@ const del = () => {
 };
 const selectItem = (item: LcdTheme) => {
   current.value = item;
-  console.log(item);
 };
 
 watch(

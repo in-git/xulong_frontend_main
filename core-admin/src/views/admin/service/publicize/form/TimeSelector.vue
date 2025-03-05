@@ -54,7 +54,6 @@ const setDate = () => {
   }
   item.value.start = start;
   item.value.end = end;
-  console.log(item.value);
   emit("change", item.value);
 };
 </script>

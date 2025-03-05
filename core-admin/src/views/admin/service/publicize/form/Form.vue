@@ -160,9 +160,7 @@ const updateWeek = (week: string[]) => {
     e.work = week;
   });
 };
-const updateItem = (data: PublishTime) => {
-  console.log("data===========", data);
-};
+const updateItem = (data: PublishTime) => {};
 const reset = async () => {
   await list();
   resetForm();

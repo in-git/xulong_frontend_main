@@ -16,7 +16,6 @@ import TableVue from "./table/table.vue";
 const route = useRoute();
 
 const { query } = route;
-console.log(query);
 </script>
 
 <style lang="scss" scoped></style>

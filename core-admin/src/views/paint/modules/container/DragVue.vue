@@ -280,7 +280,6 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
 const createContextmenu = (shape: IShapeProps) => {
   const e = window.event as MouseEvent;
   currentShape.value = shape;
-  console.log(e.x, e.y);
 
   contextmenuData.value.x = e.x;
   contextmenuData.value.y = e.y;

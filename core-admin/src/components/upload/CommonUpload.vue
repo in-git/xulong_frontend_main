@@ -17,22 +17,22 @@
       <template #upload-button>
         <div class="w-[300px] text-center">
           <slot>
-            <div>{{tc['文件上传']}}</div>
+            <div>{{ tc["文件上传"] }}</div>
             <div class="text-[2rem]">
               <icon-upload />
             </div>
           </slot>
 
           <div class="flex justify-between">
-            <div>{{tc['允许拖拽上传']}}</div>
+            <div>{{ tc["允许拖拽上传"] }}</div>
             <a-checkbox disabled :defaultChecked="draggable" />
           </div>
           <div class="flex justify-between">
-            <span>{{tc['允许多文件']}}</span>
+            <span>{{ tc["允许多文件"] }}</span>
             <a-checkbox disabled :defaultChecked="multiple" />
           </div>
           <div class="flex justify-between">
-            <span>{{tc['允许上传文件夹']}}</span>
+            <span>{{ tc["允许上传文件夹"] }}</span>
             <a-checkbox disabled :value="directory" :defaultChecked="directory" />
           </div>
         </div>
@@ -51,7 +51,7 @@ const BASE_URL = import.meta.env.VITE_BASEURL;
 
 const uploadURL = `/v2/sys/api/upload`;
 
-const tc= translate("公共模块")
+const tc = translate("公共模块");
 
 withDefaults(
   defineProps<{
@@ -71,7 +71,5 @@ withDefaults(
 const success = (fileItem: FileItem) => {
   emit("success", fileItem);
 };
-function handleDrop(e: DragEvent) {
-  console.log(e);
-}
+function handleDrop(e: DragEvent) {}
 </script>

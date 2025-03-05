@@ -49,8 +49,6 @@ import TableHead from "./TableHead.vue";
 
 const tc = translate("公共模块");
 onMounted(async () => {
-  console.log(query.value);
-
   await list();
 });
 

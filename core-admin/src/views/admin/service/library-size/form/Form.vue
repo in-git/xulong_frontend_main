@@ -11,7 +11,9 @@
         <a-form-item :label="t['描述']" required>
           <a-textarea v-model="sizeForm.sizeDesc"></a-textarea>
         </a-form-item>
-        <a-button :loading="loading" long type="primary" html-type="submit"> 确定 </a-button>
+        <a-button :loading="loading" long type="primary" html-type="submit">
+          {{ tc["确定"] }}
+        </a-button>
       </a-card>
     </a-form>
   </div>
@@ -23,6 +25,7 @@ import { createLibrarySize, updateLibrarySize } from "@/api/service/library/size
 import { sizeList } from "../data/curd";
 import { sizeForm, sizeShowForm } from "../data/form";
 const t = translate("尺寸管理");
+const tc = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;

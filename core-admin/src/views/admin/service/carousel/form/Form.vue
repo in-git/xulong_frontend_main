@@ -59,7 +59,6 @@ const submit = async () => {
 const success = async (item: FileItem) => {
   const { data } = await item.response;
   form.value.picture = data;
-  console.log(data);
 };
 </script>
 

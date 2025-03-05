@@ -94,7 +94,6 @@ import { logoff, updateFile } from "@/api/service/utils";
 import { langList, updateUserLang } from "@/i18n";
 import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
-import { Message } from "@arco-design/web-vue";
 
 import router from "@/router";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
@@ -115,11 +114,6 @@ const updateTranslationFile = async () => {
   );
   const url = "/v2/sys/api/language";
   const res = await updateFile(file, url);
-  if (res.status === 200 && res.data.code === 200) {
-    Message.success(res.data.msg);
-  } else {
-    Message.warning(res.data.msg);
-  }
 };
 </script>
 
