@@ -1,5 +1,4 @@
 // 首先引入axios和上一步封装的cookie方法
-import { LocalForageEnum } from "@/enum/localforage";
 import router from "@/router";
 import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
 import { getTimeZone } from "@/utils/utils";
@@ -10,14 +9,8 @@ export class Interceptors {
   instance: AxiosInstance;
 
   constructor() {
-    const isDev = import.meta.env.MODE === "development";
-    let baseUrl = "";
-    if (isDev) {
-      baseUrl = localStorage.getItem(LocalForageEnum.BASE_URL) || import.meta.env.VITE_BASEURL;
-    } else {
-      baseUrl = import.meta.env.VITE_BASEURL;
-    }
-
+    let rootUrl = (globalThis as any)["BASE_URL"];
+    let baseUrl = rootUrl || import.meta.env.VITE_BASEURL;
     this.instance = axios.create({
       baseURL: baseUrl,
       timeout: 20000
