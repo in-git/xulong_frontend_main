@@ -10,6 +10,8 @@ export class Interceptors {
 
   constructor() {
     let rootUrl = (globalThis as any)["BASE_URL"];
+    console.log(rootUrl);
+
     let baseUrl = rootUrl || import.meta.env.VITE_BASEURL;
     this.instance = axios.create({
       baseURL: baseUrl,
