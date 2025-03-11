@@ -1,6 +1,6 @@
 <template>
   <div class="form">
-    <a-form :model="libraryForm" layout="vertical" @submit-success="submit">
+    <a-form ref="formRef" :model="libraryForm" layout="vertical" @submit-success="submit">
       <!-- <a-form-item label="t['素材模式']" required field="type">
         <a-radio-group v-model="libraryForm.mode" :options="modeOption"> </a-radio-group>
       </a-form-item> -->
@@ -60,7 +60,7 @@ import { createMediaForm, updateLibraryInfo } from "./utils";
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
 const store = userStore();
-
+const formRef = ref();
 const loading = ref(false);
 const fileList = ref<FileItem[]>([]);
 
@@ -209,14 +209,21 @@ const submit = async () => {
       await createMediaForm(file);
     }
 
-    showLibraryForm.value = !showLibraryForm.value;
     loading.value = false;
     await listLibrary();
-    resetLibraryForm();
+
+    showLibraryForm.value = !showLibraryForm.value;
   } catch (error) {
     loading.value = false;
   }
 };
+watch(showLibraryForm, (v) => {
+  if (!v) {
+    resetLibraryForm();
+    formRef.value?.resetFields();
+    console.log(libraryForm.value);
+  }
+});
 </script>
 
 <style lang="scss" scoped></style>

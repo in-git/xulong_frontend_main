@@ -2,7 +2,7 @@
   <div class="flex h-full gap-2 flex-col library relative">
     <CardHead></CardHead>
     <CardVue></CardVue>
-    <a-drawer v-model:visible="showLibraryForm" title="Create" width="400px" :footer="false">
+    <a-drawer v-model:visible="showLibraryForm" width="400px" :footer="false">
       <FormVue></FormVue>
     </a-drawer>
   </div>
