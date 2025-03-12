@@ -1,10 +1,10 @@
 <template>
   <div class="group">
-    <ul class="flex flex-col gap-4">
+    <ul class="flex flex-col gap-2">
       <li
         v-for="(item, key) in options"
         :key="key"
-        class="p-4"
+        class="px-4 py-2 hover:bg-slate-100"
         :class="{ active: modelValue?.includes(`${item.value}`) }"
         @click="selectItem(item)"
       >

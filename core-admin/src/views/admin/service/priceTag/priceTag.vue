@@ -64,7 +64,7 @@
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
       </div>
       <div class="flex items-center gap-4">
-        <span>{{ tc["数据范围"] }}</span>
+        <span class="text-nowrap">{{ tc["数据范围"] }}</span>
         <Scope
           v-model="query.scope"
           @change="search"

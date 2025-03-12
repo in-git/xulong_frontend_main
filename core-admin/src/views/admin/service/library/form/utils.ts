@@ -122,9 +122,7 @@ const updateLibraryInfo = async () => {
 };
 const createMediaForm = async (file: FileItem) => {
   try {
-    const id = nanoid();
-
-    libraryForm.value.name = `${libraryForm.value.name}${id}` || "Untitled";
+    libraryForm.value.name = `${libraryForm.value.name}` || "Untitled";
 
     if (!file.file) return;
     libraryForm.value.uri = "";
