@@ -50,7 +50,7 @@ export const useQuery = <T>(query?: Partial<IQuery> | T): Ref<IQuery<T>> => {
     pageNum: 1,
     total: 0,
     isAsc: "desc",
-    scope: ENUM_DATA_SCOPE.ALL
+    scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED
   };
   // @ts-ignore
   return ref({

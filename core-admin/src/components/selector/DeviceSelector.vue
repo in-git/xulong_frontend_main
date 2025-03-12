@@ -51,7 +51,7 @@ const query = ref<IQuery>({
   total: 0,
   mType: ["0", "1", "2", "3"],
   keyword: "",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 
 const list = async () => {

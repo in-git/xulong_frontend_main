@@ -13,7 +13,7 @@ export const query = ref<IQuery>({
   pageSize: 10,
   total: 0,
   isAsc: "desc",
-  scope: ENUM_DATA_SCOPE.ALL
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 
 // 已选中的元素数组

@@ -7,7 +7,7 @@ export const stationLoading = ref(true);
 export const showStation = ref(false);
 
 export const stationQuery = useQuery({
-  scope: ENUM_DATA_SCOPE.ALL,
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB,
   isAsc: "desc",
   orderByColumn: "station_id",
   filterId: ""
