@@ -119,12 +119,12 @@
 <script setup lang="ts">
 import { addField, delField, listField, updateField } from "@/api/service/field/field";
 import { Field } from "@/api/service/field/type";
-import { isList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
+import { IQuery } from "@/interface/http/IAxios";
 
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
@@ -135,7 +135,7 @@ const loading = ref(true);
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<Field>);
 
-const queryConfig = {
+const queryConfig: IQuery = {
   orderByColumn: "field_id",
   pageNum: 1,
   pageSize: 20,
@@ -215,6 +215,7 @@ const submit = async (validate: any) => {
     } else {
       await updateField(form.value);
     }
+    form.value.modal = false;
   }
 };
 /**
