@@ -178,11 +178,11 @@ async function delByIds(id: string) {
 const filedOptions = [
   {
     label: t.value["文本"],
-    value: 0
+    value: "0"
   },
   {
     label: t.value["数字"],
-    value: 1
+    value: "1"
   }
   // {
   //   label: t.value["图片"],
@@ -202,6 +202,7 @@ const addNew = () => {
   resetForm();
   form.value.status = "0";
   form.value.modal = true;
+  getList();
 };
 
 /**

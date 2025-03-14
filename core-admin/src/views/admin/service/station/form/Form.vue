@@ -1,79 +1,87 @@
 <template>
   <div>
-    <a-row :gutter="24">
-      <a-col :span="12">
-        <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
-          <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
-            <template #option="{ record }">
-              <a-button type="text" @click="selectNewStation(record)">
-                <IconCheck />
-              </a-button>
-            </template>
-          </a-table>
-        </a-card>
-      </a-col>
-      <a-col :span="12">
-        <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
-          <a-form-item
-            field="stationName"
-            :rules="{ required: true, message: tc['校验失败'] }"
-            :label="t['基站名称']"
-            :message="tc['必填']"
-          >
-            <a-input v-model="stationForm.stationName" />
-          </a-form-item>
-          <a-form-item
-            field="stationNum"
-            :rules="{ required: true, message: tc['校验失败'] }"
-            :label="t['基站编码']"
-            disabled
-          >
-            <a-input v-model="stationForm.stationNum" />
-          </a-form-item>
-          <a-form-item disabled field="stationIp" :label="t['基站IP']">
-            <a-auto-complete v-model="stationForm.stationIp" :data="IPData" />
-          </a-form-item>
-          <a-form-item field="mac" :label="t['MAC地址']" disabled>
-            <a-auto-complete v-model="stationForm.mac" :data="MacData" />
-          </a-form-item>
-          <a-form-item>
-            <div class="flex justify-between w-full">
-              <a-button type="outline" html-type="submit">
-                {{ t["确定"] }}
-              </a-button>
-              <a-popover trigger="click" position="tr">
-                <template #content>
-                  <div style="width: 300px">
-                    <div class="flex flex-col">
-                      <h3>{{ t["更新基站"] }}</h3>
-                      <a-select v-model="upgradeConfig.type" :options="updateOptions"></a-select>
-                      <a-button @click="upload">
-                        {{ tc["上传文件"] }}
-                        <IconUpload />
-                      </a-button>
-                      <div class="flex flex-nowrap">
-                        <div class="text-nowrap">{{ t["文件"] }}</div>
-                        <a-tag>
-                          {{ upgradeConfig.uri || t["未上传"] }}
-                        </a-tag>
-                      </div>
-
-                      <a-button type="primary" @click="upgrade">
-                        {{ t["上传"] }}
-                      </a-button>
-                    </div>
-                  </div>
+    <div class="flex gap-4">
+      <div class="flex-1">
+        <a-row :gutter="24">
+          <a-col :span="24">
+            <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
+              <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
+                <template #option="{ record }">
+                  <a-button type="text" @click="selectNewStation(record)">
+                    <IconCheck />
+                  </a-button>
                 </template>
-                <a-button v-if="stationForm.stationId">
-                  {{ tc["更新"] }}
-                  <IconCaretUp />
-                </a-button>
-              </a-popover>
-            </div>
-          </a-form-item>
-        </a-form>
-      </a-col>
-    </a-row>
+              </a-table>
+            </a-card>
+          </a-col>
+          <a-col :span="24">
+            <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
+              <a-form-item
+                field="stationName"
+                :rules="{ required: true, message: tc['校验失败'] }"
+                :label="t['基站名称']"
+                :message="tc['必填']"
+              >
+                <a-input v-model="stationForm.stationName" />
+              </a-form-item>
+              <a-form-item
+                field="stationNum"
+                :rules="{ required: true, message: tc['校验失败'] }"
+                :label="t['基站编码']"
+                disabled
+              >
+                <a-input v-model="stationForm.stationNum" />
+              </a-form-item>
+              <a-form-item disabled field="stationIp" :label="t['基站IP']">
+                <a-auto-complete v-model="stationForm.stationIp" :data="IPData" />
+              </a-form-item>
+              <a-form-item field="mac" :label="t['MAC地址']" disabled>
+                <a-auto-complete v-model="stationForm.mac" :data="MacData" />
+              </a-form-item>
+              <a-form-item>
+                <div class="flex justify-between w-full">
+                  <a-button type="outline" html-type="submit">
+                    {{ t["确定"] }}
+                  </a-button>
+                  <a-popover trigger="click" position="tr">
+                    <template #content>
+                      <div style="width: 300px">
+                        <div class="flex flex-col">
+                          <h3>{{ t["更新基站"] }}</h3>
+                          <a-select
+                            v-model="upgradeConfig.type"
+                            :options="updateOptions"
+                          ></a-select>
+                          <a-button @click="upload">
+                            {{ tc["上传文件"] }}
+                            <IconUpload />
+                          </a-button>
+                          <div class="flex flex-nowrap">
+                            <div class="text-nowrap">{{ t["文件"] }}</div>
+                            <a-tag>
+                              {{ upgradeConfig.uri || t["未上传"] }}
+                            </a-tag>
+                          </div>
+
+                          <a-button type="primary" @click="upgrade">
+                            {{ t["上传"] }}
+                          </a-button>
+                        </div>
+                      </div>
+                    </template>
+                    <a-button v-if="stationForm.stationId">
+                      {{ tc["更新"] }}
+                      <IconCaretUp />
+                    </a-button>
+                  </a-popover>
+                </div>
+              </a-form-item>
+            </a-form>
+          </a-col>
+        </a-row>
+      </div>
+      <Allocate class="flex-1" />
+    </div>
   </div>
 </template>
 
@@ -95,6 +103,7 @@ import { Message } from "@arco-design/web-vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/column";
 import { stationForm } from "./data";
+import Allocate from "../allocate/Allocate.vue";
 
 const newStationData = ref<NewStation[]>([]);
 const newColumns = useTranslateTable("基站管理", newStationColumns);

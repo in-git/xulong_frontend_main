@@ -3,18 +3,33 @@
     <TableHead />
     <TableVue></TableVue>
     <!-- 新版 -->
-    <a-modal v-model:visible="dispatchModal" :body-style="{ height: '100%', padding: '0' }" :title="t['操作']" fullscreen
-      title-align="start" :footer="false">
+    <a-modal
+      v-model:visible="dispatchModal"
+      :body-style="{ height: '100%', padding: '0' }"
+      :title="t['操作']"
+      fullscreen
+      title-align="start"
+      :footer="false"
+    >
       <Dispatch></Dispatch>
     </a-modal>
     <!-- 旧版 -->
-    <a-modal v-model:visible="showDispatch" :body-style="{ height: '100%', padding: '0' }" :title="t['操作']" fullscreen
-      title-align="start" :footer="false">
+    <a-modal
+      v-model:visible="showDispatch"
+      :body-style="{ height: '100%', padding: '0' }"
+      :title="t['操作']"
+      fullscreen
+      title-align="start"
+      :footer="false"
+    >
       <OldVersionDisPatch />
     </a-modal>
 
-    <a-modal v-model:visible="showForm" width="500px" :footer="false" :mask-closable="false">
-      <FormVue></FormVue>
+    <a-modal v-model:visible="showForm" width="800px" :footer="false" :mask-closable="false">
+      <div class="flex">
+        <FormVue class="flex-1"></FormVue>
+        <StorageTranslate class="flex-1" v-bind="translateProps" />
+      </div>
     </a-modal>
     <Upgrade />
   </div>
@@ -31,6 +46,7 @@ import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
 import { resetQuery } from "./data/table";
+import StorageTranslate from "../../components/StorageTranslate.vue";
 
 const t = translate("公共模块");
 
@@ -39,6 +55,17 @@ watch(dispatchModal, (v) => {
     clearCanvasData();
   }
 });
+/* 转移，入库 */
+const translateProps = {
+  upload: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  },
+  download: {
+    migration: "/media/device/shift/xlsx",
+    storage: "/media/device/warehouse/xlsx"
+  }
+};
 
 onUnmounted(() => {
   resetQuery();
