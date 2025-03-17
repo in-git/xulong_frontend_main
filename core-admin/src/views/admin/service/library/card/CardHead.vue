@@ -55,8 +55,6 @@
                     :include="['4', '-', '5']"
                   >
                   </Scope>
-                  <!-- <a-select allowClear v-model="libraryQuery.scope" :options="translateOptions(shareOptions, '素材库')"
-                    @change="listLibrary"></a-select> -->
                 </a-form-item>
               </div>
             </div>

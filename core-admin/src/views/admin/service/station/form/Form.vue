@@ -80,7 +80,9 @@
           </a-col>
         </a-row>
       </div>
-      <Allocate class="flex-1" />
+      <div v-auth class="flex-1">
+        <Allocate />
+      </div>
     </div>
   </div>
 </template>

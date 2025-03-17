@@ -36,9 +36,9 @@ const fetchDeviceSizeOption = async () => {
 };
 export {
   deviceSizeOption,
-  fetchStoreData,
-  fetchThemeCategory,
   storeList,
   themeCategoryList,
+  fetchStoreData,
+  fetchThemeCategory,
   fetchDeviceSizeOption
 };

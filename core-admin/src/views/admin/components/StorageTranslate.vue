@@ -1,21 +1,6 @@
 <template>
   <div>
     <a-tabs>
-      <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state.user.admin">
-        <div
-          class="upload flex justify-center items-center flex-col gap-3"
-          @click="uploadFile(upload.storage)"
-        >
-          <IconPlus class="text-[32px]" />
-          <div>{{ tc["入库"] }}</div>
-          <div>
-            <a-link type="text" class="text-[12px]" @click.stop="fileTemplate(download.storage)">
-              {{ tc["入库模板"] }}
-              <IconDownload />
-            </a-link>
-          </div>
-        </div>
-      </a-tab-pane>
       <a-tab-pane key="file" :title="tc['批量迁移']">
         <div
           class="upload flex justify-center items-center flex-col"
@@ -30,6 +15,21 @@
                 <IconDownload />
               </a-link>
             </div>
+          </div>
+        </div>
+      </a-tab-pane>
+      <a-tab-pane key="allocate" :title="tc['入库']" :disabled="!userInfo.$state.user.admin">
+        <div
+          class="upload flex justify-center items-center flex-col gap-3"
+          @click="uploadFile(upload.storage)"
+        >
+          <IconPlus class="text-[32px]" />
+          <div>{{ tc["入库"] }}</div>
+          <div>
+            <a-link type="text" class="text-[12px]" @click.stop="fileTemplate(download.storage)">
+              {{ tc["入库模板"] }}
+              <IconDownload />
+            </a-link>
           </div>
         </div>
       </a-tab-pane>

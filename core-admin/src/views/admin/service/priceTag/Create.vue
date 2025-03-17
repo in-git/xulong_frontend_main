@@ -10,7 +10,12 @@
       width="800px"
     >
       <div class="flex">
-        <a-form :model="form" :wrapper-col-props="{ span: 16 }" @submit-success="updateTag">
+        <a-form
+          :model="form"
+          ref="formRef"
+          :wrapper-col-props="{ span: 16 }"
+          @submit-success="updateTag"
+        >
           <a-form-item
             field="tagCode"
             :rules="{
@@ -103,12 +108,14 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { form } from "./data/form";
 import { deviceColorList, scopeOptions } from "@/data/system/selection";
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
-import { SelectOption } from "@arco-design/web-vue";
+import { FormInstance, SelectOption } from "@arco-design/web-vue";
 import BatchUpgrade from "../../components/BatchUpgrade.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const showForm = defineModel<boolean>();
+const formRef = useTemplateRef<FormInstance>("formRef");
+const emit = defineEmits(["reload"]);
 defineProps<{
   ratioList: Array<SelectOption>;
   stationList: Array<SelectOption>;
@@ -119,7 +126,9 @@ const updateTag = async () => {
   } else {
     await addPriceTag(form.value);
   }
+  emit("reload");
   showForm.value = false;
+  formRef.value?.resetFields();
 };
 
 const createConfig = {

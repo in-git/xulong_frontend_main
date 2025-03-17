@@ -1,5 +1,3 @@
-// system/dict/data/list
-
 import http from "@/api/config/http";
 import { IQuery } from "@/interface/http/IAxios";
 

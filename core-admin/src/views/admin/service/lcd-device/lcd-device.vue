@@ -28,7 +28,9 @@
     <a-modal v-model:visible="showForm" width="800px" :footer="false" :mask-closable="false">
       <div class="flex">
         <FormVue class="flex-1"></FormVue>
-        <StorageTranslate class="flex-1" v-bind="translateProps" />
+        <div class="flex-1" v-auth>
+          <StorageTranslate v-bind="translateProps" />
+        </div>
       </div>
     </a-modal>
     <Upgrade />

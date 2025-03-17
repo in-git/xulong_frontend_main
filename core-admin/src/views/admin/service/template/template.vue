@@ -161,7 +161,8 @@
           field="templateColor"
           :label="t['关联模板']"
         >
-          <div class="flex gap-2 flex-col">
+          <DynamicField />
+          <!-- <div class="flex gap-2 flex-col">
             <div
               v-for="(item, key) in form.templateList"
               :key="key"
@@ -180,7 +181,7 @@
               ></a-select>
               <a-button @click="form.templateList[key].template = ''">{{ tc["取消"] }}</a-button>
             </div>
-          </div>
+          </div> -->
         </a-form-item>
 
         <a-form-item>
@@ -239,6 +240,7 @@ import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
 import { form, getFiledList, majorList, paramOptions, resetForm } from "./form";
+import DynamicField from "./DynamicField.vue";
 
 const newTemplate = ref({
   show: false,
@@ -327,16 +329,16 @@ const editTemplate = async (record: ITemplate) => {
   }
   /* 补充的列表 */
 
-  form.value.templateList = form.value.templateList?.concat(
-    JSON.parse(
-      JSON.stringify(
-        new Array(Math.abs(3 - record.templateList.length)).fill({
-          param: "",
-          template: ""
-        })
-      )
-    )
-  );
+  // form.value.templateList = form.value.templateList?.concat(
+  //   JSON.parse(
+  //     JSON.stringify(
+  //       new Array(Math.abs(3 - record.templateList.length)).fill({
+  //         param: "",
+  //         template: ""
+  //       })
+  //     )
+  //   )
+  // );
   await getTemplateOptions(record.templateId || "");
   getResolution();
   modelBox.value = true;

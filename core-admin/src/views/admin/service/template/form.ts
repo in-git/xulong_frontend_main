@@ -6,16 +6,19 @@ export const getFiledList = () => {
   return [
     {
       param: "salePrice",
+      id: "salePrice",
       template: "",
       title: "促销价"
     },
     {
       param: "memberPrice",
+      id: "memberPrice",
       template: "",
       title: "会员价"
     },
     {
       param: "stock",
+      id: "stock",
       template: "",
       title: "库存"
     }
@@ -59,20 +62,23 @@ export function resetForm() {
   };
 }
 export const orderList = [];
-export const paramOptions = [
+export const paramOptions = ref([
   {
     label: "促销价",
-    value: "salePrice"
+    value: "salePrice",
+    id: "salePrice"
   },
   {
     label: "会员价",
-    value: "memberPrice"
+    value: "memberPrice",
+    id: "memberPrice"
   },
   {
     label: "库存",
-    value: "stock"
+    value: "stock",
+    id: "stock"
   }
-];
+]);
 export const majorList = [
   {
     label: "主模板",

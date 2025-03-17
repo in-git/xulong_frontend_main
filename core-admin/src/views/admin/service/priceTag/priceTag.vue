@@ -61,12 +61,9 @@
       </div>
       <div class="flex items-center gap-4">
         <span class="text-nowrap">{{ tc["数据范围"] }}</span>
-        <Scope
-          v-model="query.scope"
-          @change="search"
-          class="w-[180px]"
-          :include="['-', '1', '3']"
-        />
+        <div class="w-[180px]">
+          <Scope v-model="query.scope" @change="search" :include="['-', '1', '3']" />
+        </div>
       </div>
     </div>
     <div class="flex justify-center items-center my-4">
@@ -229,7 +226,12 @@
     <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false">
       <Dispatch />
     </a-modal>
-    <Create v-model="showForm" :ratio-list="ratioList" :station-list="stationList" />
+    <Create
+      v-model="showForm"
+      :ratio-list="ratioList"
+      @reload="getList"
+      :station-list="stationList"
+    />
   </div>
 
   <a-modal
