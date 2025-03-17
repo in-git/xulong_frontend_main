@@ -4,14 +4,12 @@ import { deleteUserInfo, getToken } from "@/store/modules/user/utils";
 import { getTimeZone } from "@/utils/utils";
 import { Message } from "@arco-design/web-vue";
 import axios, { AxiosInstance } from "axios";
-// eslint-disable-next-line import/prefer-default-export
+
 export class Interceptors {
   instance: AxiosInstance;
 
   constructor() {
     let rootUrl = (globalThis as any)["BASE_URL"];
-    console.log(rootUrl);
-
     let baseUrl = rootUrl || import.meta.env.VITE_BASEURL;
     this.instance = axios.create({
       baseURL: baseUrl,

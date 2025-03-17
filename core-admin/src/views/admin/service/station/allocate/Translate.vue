@@ -1,5 +1,5 @@
 <template>
-  <div v-auth>
+  <div>
     <a-button-group>
       <a-button @click="recycleDevice" :disabled="selectedKeys.length <= 0">
         {{ tc["回收"] }}

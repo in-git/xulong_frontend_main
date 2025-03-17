@@ -102,7 +102,7 @@ const editItem = () => {
 };
 const del = () => {
   Modal.confirm({
-    content: tc.value["是否执行操作"],
+    content: tc.value["是否执行"],
     onOk() {
       if (current.value) {
         deleteTheme([current.value.themeId]);

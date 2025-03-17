@@ -226,12 +226,7 @@
     <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false">
       <Dispatch />
     </a-modal>
-    <Create
-      v-model="showForm"
-      :ratio-list="ratioList"
-      @reload="getList"
-      :station-list="stationList"
-    />
+    <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
   </div>
 
   <a-modal
