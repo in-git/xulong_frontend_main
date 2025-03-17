@@ -106,14 +106,14 @@
 <script setup lang="ts">
 import { getUserInfo } from "@/store/modules/user/utils";
 import { form, showForm } from "./data/form";
-import { deviceColorList, scopeOptions } from "@/data/system/selection";
+import { deviceColorList } from "@/data/system/selection";
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
 import { FormInstance, SelectOption } from "@arco-design/web-vue";
 import BatchUpgrade from "../../components/BatchUpgrade.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");
-const formRef = useTemplateRef<FormInstance>("formRef");
+const formRef = ref<FormInstance>();
 const emit = defineEmits(["reload"]);
 defineProps<{
   ratioList: Array<SelectOption>;
