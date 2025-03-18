@@ -97,7 +97,7 @@
                 </template>
               </a-popover>
               <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
-              <a-button :disabled="keys.length <= 0" @click="recycleDevice">
+              <a-button :disabled="keys.length <= 0" @click="recycleDevice" v-if="false">
                 {{ tc["回收"] }}
               </a-button>
             </a-form-item>
@@ -171,8 +171,8 @@ import TranslateByStore from "./TranslateByStore.vue";
 import { onlineOptions } from "@/data/system/options";
 import Scope from "@/components/selector/Scope.vue";
 import StoreSelector from "@/components/selector/StoreSelector.vue";
-import { Message } from "@arco-design/web-vue";
 import { fetchStoreData } from "@/api/selector/selector";
+import { Message } from "@arco-design/web-vue";
 
 const displayLink = ref();
 
@@ -184,7 +184,6 @@ const translateToStore = async () => {
   });
   if (data.code === 200) {
     translateModal.value = false;
-    Message.info(data.msg);
     list();
   }
 };
@@ -202,8 +201,9 @@ const recycleDevice = () => {
 const tc = translate("公共模块");
 const t = translate("LCD设备");
 const group = async () => {
-  await automaticGrouping();
+  const { msg } = await automaticGrouping();
   list();
+  Message.info(msg);
 };
 const manifest = () => {
   lcdManifest();

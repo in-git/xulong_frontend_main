@@ -66,7 +66,7 @@
         </div>
       </div>
 
-      <a-button :disabled="selectedKeys.length <= 0" @click="recycleDevice">
+      <a-button :disabled="selectedKeys.length <= 0" @click="recycleDevice" v-if="false">
         {{ tc["回收"] }}
       </a-button>
     </div>
@@ -247,7 +247,9 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
-  <AssignmentVue></AssignmentVue>
+  <a-modal width="800px" :title="t['分配']" v-model:visible="showAssignment">
+    <AssignmentVue></AssignmentVue>
+  </a-modal>
 </template>
 
 <script setup lang="ts">
@@ -285,7 +287,6 @@ import {
   form,
   resetForm,
   selectedKeys,
-  showAssignment,
   showForm,
   stationList,
   tableData,
@@ -306,7 +307,7 @@ const updateConfig = {
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const columnsData = ref<TableColumnData[]>([]);
-
+const showAssignment = ref(false);
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });

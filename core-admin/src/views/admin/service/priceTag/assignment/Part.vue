@@ -20,20 +20,9 @@
           </div>
         </div>
       </template>
-      <ul class="p-3">
-        <li
-          v-for="(item, key) in storeList"
-          :key="key"
-          class="flex flex-col"
-          :class="{ active: storeId === item.value }"
-          @click="selectStore(item.value)"
-        >
-          <div class="info-item">
-            <icon-archive size="16" />
-            <div>{{ item.label }}</div>
-          </div>
-        </li>
-      </ul>
+      <div class="flex justify-center">
+        <StoreSelector mode="list" v-model="storeId" />
+      </div>
     </a-card>
   </div>
 </template>

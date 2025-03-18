@@ -1,15 +1,6 @@
 <template>
-  <div v-if="showAssignment" class="assignment flex-col justify-center items-center">
-    <div class="inner w-50 h-70 flex flex-col">
-      <div class="head flex justify-between items-center">
-        <div>{{ t["分配"] }}</div>
-        <div>
-          <a-button @click="showAssignment = false">
-            <IconClose></IconClose>
-          </a-button>
-        </div>
-      </div>
-
+  <div>
+    <div class="h-[400px] flex flex-col">
       <section>
         <a-tabs>
           <a-tab-pane key="1" :title="t['批量迁移']">
@@ -31,7 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { showAssignment } from "../data/form";
 import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";
 import Recycle from "./Recycle.vue";
@@ -40,6 +30,4 @@ import Part from "./Part.vue";
 const t = translate("价签管理");
 </script>
 
-<style lang="scss" scoped>
-@import "./style.scss";
-</style>
+<style lang="scss" scoped></style>

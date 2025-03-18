@@ -53,7 +53,7 @@ const props = withDefaults(
   }
 );
 const setCurrent = () => {
-  selected.value = store.user.storeNo;
+  selected.value = store.user.deptId;
 };
 const onSelect = (data: any) => {
   selected.value = data;
