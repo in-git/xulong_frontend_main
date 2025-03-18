@@ -161,7 +161,7 @@
           field="templateColor"
           :label="t['关联模板']"
         >
-          <DynamicField />
+          <DynamicField :refTemplateOptions="refTemplateOptions" />
           <!-- <div class="flex gap-2 flex-col">
             <div
               v-for="(item, key) in form.templateList"
@@ -239,7 +239,7 @@ import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
-import { form, getFiledList, majorList, paramOptions, resetForm } from "./form";
+import { form, majorList, resetForm } from "./form";
 import DynamicField from "./DynamicField.vue";
 
 const newTemplate = ref({
@@ -250,7 +250,6 @@ const newTemplate = ref({
 const router = useRouter();
 const t = translate("模板模块");
 const tc = translate("公共模块");
-const ts = translate("商品信息");
 const loading = ref(true);
 const queryObject: IQuery = {
   pageSize: 20,
@@ -324,9 +323,10 @@ function pageChange(index: number) {
 const editTemplate = async (record: ITemplate) => {
   resetForm();
   form.value = record;
-  if (!record.templateList || record.templateList.length === 0) {
-    form.value.templateList = getFiledList();
-  }
+
+  // if (!record.templateList || record.templateList.length === 0) {
+  //   form.value.templateList = getFiledList();
+  // }
   /* 补充的列表 */
 
   // form.value.templateList = form.value.templateList?.concat(
@@ -339,9 +339,10 @@ const editTemplate = async (record: ITemplate) => {
   //     )
   //   )
   // );
-  await getTemplateOptions(record.templateId || "");
+  await getTemplateOptions(record.templateId!);
   getResolution();
   modelBox.value = true;
+  console.log(form.value.templateList);
 };
 /* 已经选择的值 */
 const selectedKeys = ref([]);

@@ -61,8 +61,7 @@ export function resetForm() {
     ...formObject
   };
 }
-export const orderList = [];
-export const paramOptions = ref([
+let rawParamOptions = [
   {
     label: "促销价",
     value: "salePrice",
@@ -78,7 +77,9 @@ export const paramOptions = ref([
     value: "stock",
     id: "stock"
   }
-]);
+];
+export const orderList = [];
+export const paramOptions = ref([...rawParamOptions]);
 export const majorList = [
   {
     label: "主模板",
@@ -89,3 +90,4 @@ export const majorList = [
     value: "1"
   }
 ];
+export { rawParamOptions };

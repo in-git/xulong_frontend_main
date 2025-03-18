@@ -34,17 +34,21 @@
 
 <script setup lang="ts">
 import { SelectOptionData } from "@arco-design/web-vue";
-import { form, paramOptions } from "./form";
+import { form, paramOptions, rawParamOptions } from "./form";
 import { getDict } from "@/api/service/dict/data/dict.data";
 
 const ts = translate("商品信息");
 const t = translate("模板模块");
 const tc = translate("公共模块");
-const refTemplateOptions = ref<SelectOptionData[]>([]);
+const props = defineProps<{
+  refTemplateOptions: SelectOptionData;
+}>();
 
 const getDictData = async () => {
+  paramOptions.value = [...rawParamOptions];
   const data = await getDict("dynamic-fields");
   paramOptions.value = paramOptions.value.concat(data.data);
+  console.log("run", paramOptions.value);
 };
 const add = () => {
   form.value.templateList.push({
