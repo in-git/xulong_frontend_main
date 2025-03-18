@@ -12,7 +12,7 @@
     <a-card class="flex-1 stores">
       <template #title>
         <div class="flex justify-between">
-          <span class="text-[12px]">{{ t["门店列表"] }} {{ storeList.length }}】 </span>
+          <span class="text-[12px]">【{{ t["门店列表"] }} {{ storeList.length }}】 </span>
           <div class="flex justify-between">
             <a-button type="primary" :disabled="!storeId || selectKeys.length > 0" @click="finished"
               >{{ tc["完成"] }}

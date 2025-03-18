@@ -97,6 +97,7 @@ import { useUploadFile } from "@/utils/file";
 
 import router from "@/router";
 import BatchUpdate from "./batch-update/BatchUpdate.vue";
+import { setProfile } from "@/api/service/user/utils";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();
@@ -115,6 +116,9 @@ const updateTranslationFile = async () => {
   const url = "/v2/sys/api/language";
   const res = await updateFile(file, url);
 };
+onMounted(() => {
+  setProfile();
+});
 </script>
 
 <style lang="scss" scoped>

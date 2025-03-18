@@ -5,7 +5,10 @@
         {{ tc["回收"] }}
       </a-button>
       <a-popover :title="tc['选择门店']" trigger="click" placement="bottom">
-        <a-button :disabled="selectedKeys.length === 0">{{ tc["部分转移"] }}</a-button>
+        <a-button :disabled="selectedKeys.length === 0"
+          >{{ tc["部分转移"] }} {{ targetStore }}</a-button
+        >
+
         <template #content>
           <a-card>
             <StoreSelector v-model="targetStore" mode="list"></StoreSelector>
