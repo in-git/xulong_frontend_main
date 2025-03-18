@@ -18,11 +18,9 @@
               :placeholder="t['请输入字段名']"
               :button-text="tc['搜索']"
               @search="search"
+              allow-clear
               @keydown.enter="search"
             ></a-input-search>
-            <a-button status="warning" @click="resetQuery">
-              <IconClose />
-            </a-button>
           </div>
           <a-divider :direction="'vertical'" class="h-full"></a-divider>
           <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />

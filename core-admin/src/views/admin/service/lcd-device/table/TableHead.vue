@@ -97,6 +97,9 @@
                 </template>
               </a-popover>
               <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
+              <a-button :disabled="keys.length <= 0" @click="recycleDevice">
+                {{ tc["回收"] }}
+              </a-button>
             </a-form-item>
           </div>
         </div>
@@ -152,7 +155,7 @@ import {
   lcdManifest,
   lcdRelations,
   mediaShift,
-  recover
+  lcdRecover
 } from "@/api/service/lcd-device/lcd-device";
 
 import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
@@ -191,6 +194,10 @@ const updateConfig = {
   downloadLink: `/media/device/xlsx`,
   uploadLink: `/media/device/xlsx`,
   uploadText: "批量绑定LCD"
+};
+
+const recycleDevice = () => {
+  lcdRecover(keys.value);
 };
 const tc = translate("公共模块");
 const t = translate("LCD设备");
@@ -234,7 +241,7 @@ const changeScope = () => {
   list();
 };
 const recoverDevice = () => {
-  recover(keys.value);
+  lcdRecover(keys.value);
 };
 const batchDisplay = async (display: "1" | "0") => {
   await deviceConfig({

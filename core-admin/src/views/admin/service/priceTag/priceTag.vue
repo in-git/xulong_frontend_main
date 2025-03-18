@@ -65,6 +65,10 @@
           <Scope v-model="query.scope" @change="search" :include="['-', '1', '3']" />
         </div>
       </div>
+
+      <a-button :disabled="selectedKeys.length <= 0" @click="recycleDevice">
+        {{ tc["回收"] }}
+      </a-button>
     </div>
     <div class="flex justify-center items-center my-4">
       <div class="relative">
@@ -251,6 +255,7 @@ import {
   downloadFile,
   listPriceTag,
   manifestFile,
+  priceTagRecover,
   relations
 } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
@@ -311,6 +316,10 @@ const condition = ref({
   startTime: 0,
   endTime: 0
 });
+
+const recycleDevice = () => {
+  priceTagRecover(selectedKeys.value);
+};
 // const filter = ref<any[]>(initFilter.value);
 const keyword = ref("");
 const historyModal = ref({

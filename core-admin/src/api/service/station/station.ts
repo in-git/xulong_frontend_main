@@ -90,7 +90,7 @@ export const shiftStation = (data: Translate) => {
 export const shiftStationByStore = (from: string, to: string) =>
   http.request({
     url: `/station/station/shift`,
-    method: "post",
+    method: "get",
     params: {
       from,
       to

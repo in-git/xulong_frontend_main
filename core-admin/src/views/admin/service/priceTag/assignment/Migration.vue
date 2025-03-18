@@ -1,9 +1,10 @@
 <template>
   <div class="migration h-full justify-center items-center flex">
-    <div class="file w-90 h-90 flex justify-center items-center flex-col text-center gap-3">
+    <div class="file w-full h-full flex justify-center items-center flex-col text-center gap-3">
       <icon-drive-file size="48" />
       <div>
-        <a-button type="primary" @click="upload"> {{ t["上传文件"] }}
+        <a-button type="primary" @click="upload">
+          {{ t["上传文件"] }}
           <IconUpload />
         </a-button>
       </div>

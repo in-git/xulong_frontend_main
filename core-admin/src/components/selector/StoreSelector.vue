@@ -1,20 +1,27 @@
 <template>
-  <div>
-    <ul
-      class="w-[300px] h-[400px] overflow-auto grid grid-cols-2 gap-2 place-content-start"
-      v-if="mode === 'list'"
+  <div class="">
+    <div class="w-[300px] h-[400px]" v-if="mode === 'list'">
+      <ul class="overflow-auto grid grid-cols-2 gap-2 place-content-start">
+        <li
+          v-for="item in storeList"
+          class="px-4 py-2 text-center cursor-pointer h-fit"
+          :class="{ active: selected === item.value }"
+          :key="item.value"
+          @click="onSelect(item.value)"
+        >
+          {{ item.label }}
+        </li>
+      </ul>
+      <a-empty v-if="storeList.length === 0" class=""></a-empty>
+    </div>
+
+    <a-select
+      @change="onSelect"
+      v-else-if="mode === 'select'"
+      :options="storeList"
+      allowClear
+      v-model="selected"
     >
-      <li
-        v-for="item in storeList"
-        class="px-4 py-2 text-center cursor-pointer h-fit"
-        :class="{ active: selected === item.value }"
-        :key="item.value"
-        @click="onSelect(item.value)"
-      >
-        {{ item.label }}
-      </li>
-    </ul>
-    <a-select @change="onSelect" v-else :options="storeList" allowClear v-model="selected">
     </a-select>
   </div>
 </template>

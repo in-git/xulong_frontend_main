@@ -169,3 +169,11 @@ export function preview(params: { goodsList: any[]; templateId?: string; tagCode
     data: params
   });
 }
+
+export const priceTagRecover = (list: string[]) => {
+  return http.request({
+    url: "/priceTag/priceTag/recover",
+    method: "post",
+    data: list
+  });
+};

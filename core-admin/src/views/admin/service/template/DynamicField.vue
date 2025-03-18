@@ -48,7 +48,6 @@ const getDictData = async () => {
   paramOptions.value = [...rawParamOptions];
   const data = await getDict("dynamic-fields");
   paramOptions.value = paramOptions.value.concat(data.data);
-  console.log("run", paramOptions.value);
 };
 const add = () => {
   form.value.templateList.push({

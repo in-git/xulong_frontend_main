@@ -156,7 +156,7 @@ export const deviceConfig = (config: DeviceConfig) => {
   });
 };
 
-export const recover = (data: string[]) =>
+export const lcdRecover = (data: string[]) =>
   http.request({
     url: `media/device/recover`,
     method: "post",
