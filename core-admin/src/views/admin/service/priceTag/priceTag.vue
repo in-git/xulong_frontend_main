@@ -247,7 +247,7 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
-  <a-modal width="800px" :title="t['分配']" v-model:visible="showAssignment">
+  <a-modal width="800px" :title="t['分配']" v-model:visible="showAssignment" :footer="false">
     <AssignmentVue></AssignmentVue>
   </a-modal>
 </template>

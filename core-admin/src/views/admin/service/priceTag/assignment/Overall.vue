@@ -55,7 +55,7 @@
 import { transportAll } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
 
-import { SelectOptionData } from "@arco-design/web-vue";
+import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 const storeList = ref<SelectOptionData[]>([]);
 
@@ -68,7 +68,8 @@ const getStoreList = async () => {
   storeList.value = data;
 };
 const confirm = async () => {
-  await transportAll(targetId.value || "", sourceId.value || "");
+  const { msg } = await transportAll(targetId.value, sourceId.value);
+  Message.info(msg);
 };
 onMounted(() => {
   getStoreList();

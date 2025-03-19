@@ -52,7 +52,7 @@
                     class="w-[180px]"
                     v-model="libraryQuery.scope"
                     @change="listLibrary"
-                    :include="['4', '-', '5']"
+                    :include="['4', '-', '0', '5']"
                   >
                   </Scope>
                 </a-form-item>

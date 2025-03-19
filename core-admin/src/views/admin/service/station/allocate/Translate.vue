@@ -41,6 +41,7 @@ import { recoverStation, shiftStation, shiftStationByStore } from "@/api/service
 
 import { selectedKeys } from "../data";
 import StoreTranslate from "@/components/selector/StoreTranslate.vue";
+import { Message } from "@arco-design/web-vue";
 
 const tc = translate("公共模块");
 const to = ref<string>("");
@@ -57,8 +58,9 @@ const translateDevice = () => {
   });
 };
 
-const translateData = () => {
-  shiftStationByStore(from.value, to.value);
+const translateData = async () => {
+  const { msg } = await shiftStationByStore(from.value, to.value);
+  Message.info(msg);
 };
 </script>
 

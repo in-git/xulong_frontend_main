@@ -27,7 +27,7 @@ export const libraryTable = ref<TableConfig<Library>>({
   rowKey: ""
 });
 export const libraryQuery = useQuery({
-  scope: ENUM_DATA_SCOPE.THIS_SHOP,
+  scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED,
   ...queryObj
 });
 export const librarySizeData = ref<LibrarySize[]>([]);

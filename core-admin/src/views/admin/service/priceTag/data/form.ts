@@ -81,5 +81,5 @@ export const transferColumns = computed((): TransferItem[] => {
 });
 
 export const selectedKeys = ref<string[]>([]);
-export const tableData = ref([] as Array<Tag>);
+export const tableData = ref<Tag[]>([]);
 export const stationList = ref<Array<SelectOption>>([]);

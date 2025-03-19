@@ -21,7 +21,6 @@
 
 <script setup lang="ts">
 import { scopeOptions } from "@/data/system/selection";
-const tc = translate("公共模块");
 const model = ref();
 const emit = defineEmits(["update:modelValue", "change"]);
 const props = withDefaults(

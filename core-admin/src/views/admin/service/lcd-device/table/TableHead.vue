@@ -49,7 +49,7 @@
 
             <div class="form-item">
               <a-form-item :label="tc['门店']">
-                <div>
+                <div class="w-[180px]">
                   <StoreSelector v-model="query.filterId" @change="search" />
                 </div>
               </a-form-item>

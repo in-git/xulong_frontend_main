@@ -1,36 +1,52 @@
 <template>
-  <div class="template-list">
-    <a-card :bordered="false">
-      <template #title>
-        <div class="card-header flex gap-2">
-          <span>{{ t["模板列表"] }}</span>
-          <a-tag>{{ form.resolutionDesc }}</a-tag>
+  <div class="w-[300px]">
+    <div class="flex justify-between mb-2">
+      <div class="card-header flex gap-2">
+        <span>{{ t["模板列表"] }}</span>
+        <a-tag>{{ form.resolutionDesc }}</a-tag>
+      </div>
+      <a-pagination
+        simple
+        :current="query.pageNum"
+        :total="query.total"
+        :page-size="query.pageSize"
+        @change="pageChange"
+      >
+      </a-pagination>
+    </div>
+    <div>
+      <a-input-search
+        v-model="query.templateName"
+        :placeholder="t['请输入模板名称']"
+        class="mb-2"
+        @keydown.enter="search"
+        allow-clear
+        @search="search"
+      ></a-input-search>
+      <a-spin :loading="table.loading">
+        <div class="grid grid-cols-2 gap-2">
+          <div
+            v-for="(item, key) in table.data"
+            :key="key"
+            class="cursor-pointer template-item"
+            @click="selectItem(item)"
+            :class="{ active: form.templateId === item.templateId }"
+          >
+            <a-image
+              :src="item.imgSrc"
+              width="100%"
+              height="80px"
+              :preview="false"
+              :description="item.templateName"
+            >
+            </a-image>
+          </div>
         </div>
-      </template>
-      <template #extra>
-        <div class="flex gap-2">
-          <a-pagination simple :current="query.pageNum" :total="query.total" :page-size="query.pageSize"
-            @change="pageChange">
-          </a-pagination>
-        </div>
-      </template>
-      <a-input-search v-model="query.templateName" :placeholder="t['请输入模板名称']" class="mb-2" @keydown.enter="search"
-        @search="search"></a-input-search>
-      <a-spin :loading="loading" class="w-full h-full">
-        <a-row>
-          <a-col v-for="(item, key) in templateList" :key="key" :sm="{ span: 24 }" :lg="{ span: 12 }" :md="{ span: 12 }"
-            class="cursor-pointer p-4" @click="selectItem(item)">
-            <a-card :class="{ active: form.templateId === item.templateId }">
-              <a-image :src="item.imgSrc" width="100%" height="80px" :preview="false" :description="item.templateName">
-              </a-image>
-            </a-card>
-          </a-col>
-        </a-row>
       </a-spin>
-      <ul v-if="templateList.length === 0" class="grid-list">
+      <ul v-if="table.data.length === 0" class="grid-list">
         <a-empty />
       </ul>
-    </a-card>
+    </div>
   </div>
 </template>
 
@@ -45,33 +61,31 @@ import { form } from "../priceTag/data/form";
 import { currentScreen, deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
 
 const t = translate("绑定下发");
-const templateList = ref<Array<ITemplate>>([]);
-const loading = ref(true);
-const query = ref<Required<IQuery>>({
-  pageSize: 10,
-  templateId: "",
-  pageNum: 1,
-  total: 0,
+// const templateList = ref<Array<ITemplate>>([]);
+// const loading = ref(true);
+const table = useTable<ITemplate>();
+const query = useQuery<IQuery<ITemplate>>({
   resolutionId: "",
   templateName: "",
   major: ENUM_MAJOR.MAIN,
   orderByColumn: "create_time",
   isAsc: "desc",
-  scope: ENUM_DATA_SCOPE.THIS_SHOP
+  scope: ENUM_DATA_SCOPE.THIS_SHOP,
+  templateId: ""
 });
 const getList = async () => {
   try {
-    loading.value = true;
+    table.value.loading = true;
     query.value.resolutionId = form.value.resolutionId || "";
     const { total, rows } = await listTemplate(query.value);
-    templateList.value = rows.map((item) => {
+    table.value.data = rows.map((item) => {
       item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
       return item;
     });
     query.value.total = total;
-    loading.value = false;
+    table.value.loading = false;
   } catch (error) {
-    loading.value = false;
+    table.value.loading = false;
   }
 };
 
@@ -83,7 +97,7 @@ const pageChange = (num: number) => {
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
   if (item.goodsList?.length === 1) {
-    currentScreen.value = 'a'
+    currentScreen.value = "a";
   }
   if (!goodsList.value) {
     goodsList.value = [
@@ -95,7 +109,6 @@ const selectItem = async (item: ITemplate) => {
   } else {
     goodsList.value = item.goodsList as any;
   }
-
 
   const { data } = await preview({
     templateId: form.value.templateId,
@@ -128,18 +141,10 @@ watch(showDispatch, async () => {
 
 <style lang="scss" scoped>
 .active {
-  border: 1px solid rgb(var(--primary-6));
-
-  ::v-deep(.arco-image) {
-    filter: opacity(1) !important;
-  }
+  outline: 1px solid var(--primary) !important;
 }
 
-:deep(.arco-card-body) {
-  height: 100%;
-}
-
-.template-list {
-  width: 300px;
+.template-item {
+  outline: 1px solid transparent;
 }
 </style>

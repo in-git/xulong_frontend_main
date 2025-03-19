@@ -20,6 +20,7 @@ declare module 'vue' {
     Major: typeof import('./src/components/admin/Major.vue')['default']
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
     More: typeof import('./src/components/admin/More.vue')['default']
+    ProductSelector: typeof import('./src/components/selector/ProductSelector.vue')['default']
     ProductTag: typeof import('./src/components/admin/ProductTag.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
