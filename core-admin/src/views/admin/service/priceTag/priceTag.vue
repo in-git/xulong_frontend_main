@@ -588,6 +588,7 @@ const send = (item: Tag) => {
   dispatchParams.value.goodsList = item.goodsList;
   dispatchParams.value.selectedGoods = item.goodsList?.map((e) => e.value);
   showDispatch.value = true;
+  dispatchParams.value.templateId = item.templateId;
 };
 
 const copy = (text: string) => {

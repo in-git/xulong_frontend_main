@@ -95,7 +95,8 @@ watch(
     previewImage();
   },
   {
-    deep: true
+    deep: true,
+    immediate: true
   }
 );
 </script>

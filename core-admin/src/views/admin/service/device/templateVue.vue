@@ -130,18 +130,18 @@ const search = () => {
   query.value.pageNum = 1;
   getList();
 };
-watch(
-  showDispatch,
-  async () => {
-    if (form.value.templateId) {
-      const data = await getTemplate(form.value.templateId);
-      selectItem(data.data);
-    }
-  },
-  {
-    immediate: true
-  }
-);
+// watch(
+//   showDispatch,
+//   async () => {
+//     if (form.value.templateId) {
+//       const data = await getTemplate(form.value.templateId);
+//       selectItem(data.data);
+//     }
+//   },
+//   {
+//     immediate: true
+//   }
+// );
 </script>
 
 <style lang="scss" scoped>
