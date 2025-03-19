@@ -3,11 +3,14 @@
     <a-input-search
       :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
       v-model="query.keyword"
-      @keydown.enter="getList"
+      @keydown.enter="search"
+      allow-clear
+      @search="search"
+      class="mb-2"
     />
     <a-table
       v-model:selected-keys="selected"
-      :data="productList"
+      :data="table.data"
       row-key="goodsId"
       size="mini"
       :scroll="{
@@ -29,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { fetchProducts, productList } from "@/api/selector/selector";
+import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { IQuery } from "@/interface/http/IAxios";
 import { formatColumns } from "@/utils/form";
@@ -50,14 +53,23 @@ const columns = [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "零售价", dataIndex: "retailPrice" }
 ];
+
+const table = useTable<Goods>();
 const query = ref({
   ...queryObject
 });
 defineProps<{
   disabled?: boolean;
 }>();
-const getList = () => {
-  fetchProducts(query.value);
+
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
+};
+const getList = async () => {
+  const data = await listGoods(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
 };
 onMounted(() => {
   getList();

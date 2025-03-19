@@ -227,8 +227,10 @@
       </a-table>
     </a-card>
 
+    <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
+  </div>
+  <template v-if="showDispatch">
     <a-modal
-      v-if="showDispatch"
       v-model:visible="showDispatch"
       :title="t['操作']"
       fullscreen
@@ -237,8 +239,7 @@
     >
       <Dispatch />
     </a-modal>
-    <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
-  </div>
+  </template>
 
   <a-modal
     v-if="historyModal.show"

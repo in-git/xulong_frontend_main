@@ -92,7 +92,9 @@ const previewImage = async () => {
 watch(
   [() => dispatchParams.value.templateId, () => dispatchParams.value.selectedGoods],
   () => {
-    previewImage();
+    if (dispatchParams.value.templateId && dispatchParams.value.selectedGoods.length > 0) {
+      previewImage();
+    }
   },
   {
     deep: true,

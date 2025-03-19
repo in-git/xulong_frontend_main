@@ -4,10 +4,7 @@ import { themeCategoryTree } from "../service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { queryModel } from "../service/model/model";
 import { Goods } from "../service/goods/types";
-import { IQuery } from "@/interface/http/IAxios";
-import { listGoods } from "../service/goods/goods";
 
-const productList = ref<Goods[]>([]);
 const storeList = ref<any[]>([]);
 const themeCategoryList = ref<SelectOption[]>([]);
 const deviceSizeOption = ref<SelectOption[]>([]);
@@ -40,22 +37,11 @@ const fetchDeviceSizeOption = async () => {
   });
 };
 
-const fetchProducts = async (query: IQuery, refresh = false) => {
-  if (refresh) {
-    productList.value = [];
-  }
-  if (productList.value.length === 0) {
-    const data = await listGoods(query);
-    productList.value = data.rows;
-  }
-};
 export {
-  productList,
   deviceSizeOption,
   storeList,
   themeCategoryList,
   fetchStoreData,
   fetchThemeCategory,
-  fetchProducts,
   fetchDeviceSizeOption
 };
