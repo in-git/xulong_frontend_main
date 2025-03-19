@@ -1,7 +1,10 @@
 <template>
-  <div class="preview flex-1 flex justify-center items-center" @wheel.prevent="onWheel">
+  <div
+    class="preview flex-1 min-h-[800px] flex justify-center items-center"
+    @wheel.prevent="onWheel"
+  >
     <div class="dispatch">
-      <a-card hoverable>
+      <a-card>
         <div class="flex justify-between">
           <span>{{ t["预览"] }}</span>
           <div class="flex">
@@ -19,19 +22,19 @@
       </a-card>
     </div>
     <div class="image-container flex justify-center items-center">
-      <img :src="image" :style="{ transform: `scale(${scale})` }" />
+      <img :src="dispatchParams.image" :style="{ transform: `scale(${scale})` }" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { saveAndSend } from "@/api/service/priceTag/priceTag";
+import { preview, saveAndSend } from "@/api/service/priceTag/priceTag";
 
 import { Message } from "@arco-design/web-vue";
 
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { form, stationList } from "../priceTag/data/form";
-import { deviceMode, goodsList, showDispatch } from "./form";
+import { deviceMode, dispatchParams, showDispatch } from "./form";
 import { list } from "../lcd-device/data/curd";
 
 const loading = ref(false);
@@ -39,9 +42,7 @@ const t = translate("绑定下发");
 const stationId = ref("");
 
 const scale = ref(1);
-const image = computed(() => {
-  return form.value.imgSrc;
-});
+
 const onWheel = (e: WheelEvent) => {
   if (e.deltaY > 0) {
     scale.value += 0.2;
@@ -49,10 +50,7 @@ const onWheel = (e: WheelEvent) => {
     scale.value -= 0.2;
   }
 };
-/**
- * 注释: 保存下发
- *
- * */
+
 const save = async () => {
   loading.value = true;
   const { tagId, templateId, goodsId } = form.value;
@@ -64,7 +62,7 @@ const save = async () => {
         templateId,
         goodsId,
         stationId: stationId.value,
-        goodsList: goodsList.value
+        goodsList: dispatchParams.value.goodsList
       });
       if (code === 200) {
         Message.success(msg);
@@ -73,7 +71,7 @@ const save = async () => {
       await boundMedia({
         templateId,
         mediaId: tagId,
-        goodsList: goodsList.value
+        goodsList: dispatchParams.value.goodsList
       });
       list();
     }
@@ -83,6 +81,23 @@ const save = async () => {
   loading.value = false;
   showDispatch.value = false;
 };
+const previewImage = async () => {
+  const { data } = await preview({
+    goodsList: dispatchParams.value.goodsList,
+    templateId: form.value.templateId,
+    tagCode: form.value.tagCode
+  });
+  dispatchParams.value.image = data;
+};
+watch(
+  [() => dispatchParams.value.templateId, () => dispatchParams.value.selectedGoods],
+  () => {
+    previewImage();
+  },
+  {
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped>

@@ -323,26 +323,9 @@ function pageChange(index: number) {
 const editTemplate = async (record: ITemplate) => {
   resetForm();
   form.value = record;
-
-  // if (!record.templateList || record.templateList.length === 0) {
-  //   form.value.templateList = getFiledList();
-  // }
-  /* 补充的列表 */
-
-  // form.value.templateList = form.value.templateList?.concat(
-  //   JSON.parse(
-  //     JSON.stringify(
-  //       new Array(Math.abs(3 - record.templateList.length)).fill({
-  //         param: "",
-  //         template: ""
-  //       })
-  //     )
-  //   )
-  // );
   await getTemplateOptions(record.templateId!);
   getResolution();
   modelBox.value = true;
-  console.log(form.value.templateList);
 };
 /* 已经选择的值 */
 const selectedKeys = ref([]);

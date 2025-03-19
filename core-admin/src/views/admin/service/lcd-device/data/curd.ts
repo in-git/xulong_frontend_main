@@ -18,7 +18,7 @@ import {
 } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
 import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
-import { deviceMode, goodsList, selectedGoods, showDispatch } from "../../device/form";
+import { deviceMode, dispatchParams, showDispatch } from "../../device/form";
 import { form as tagFrom } from "../../priceTag/data/form";
 
 export const list = async () => {
@@ -74,19 +74,19 @@ export const dispatch = async (record: Media) => {
     tagFrom.value.resolutionId = record.resolutionId;
     tagFrom.value.goodsList = record.goodsList;
     tagFrom.value.templateId = record.templateId!;
-    goodsList.value = record.goodsList;
-    if (!goodsList.value) {
-      selectedGoods.value = [];
-      goodsList.value = [
+    dispatchParams.value.goodsList = record.goodsList;
+    if (!dispatchParams.value.goodsList) {
+      dispatchParams.value.selectedGoods = [];
+      dispatchParams.value.goodsList = [
         {
           label: "a",
           value: ""
         }
       ];
     } else {
-      const productItem = goodsList.value[0];
+      const productItem = dispatchParams.value.goodsList[0];
       if (!productItem) return;
-      selectedGoods.value = [productItem.value];
+      dispatchParams.value.selectedGoods = [productItem.value];
     }
   };
 

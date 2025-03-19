@@ -222,7 +222,6 @@ watch(showLibraryForm, (v) => {
     resetLibraryForm();
     formRef.value?.resetFields();
     fileList.value = [];
-    console.log(libraryForm.value);
   }
 });
 </script>

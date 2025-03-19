@@ -58,8 +58,6 @@ const add = () => {
 };
 
 const delItem = (id: string) => {
-  console.log(id);
-
   form.value.templateList = form.value.templateList.filter((item: any) => item.id !== id);
 };
 onMounted(() => {

@@ -227,13 +227,21 @@
       </a-table>
     </a-card>
 
-    <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false">
+    <a-modal
+      v-if="showDispatch"
+      v-model:visible="showDispatch"
+      :title="t['操作']"
+      fullscreen
+      :footer="false"
+      modal-class="my-modal"
+    >
       <Dispatch />
     </a-modal>
     <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
   </div>
 
   <a-modal
+    v-if="historyModal.show"
     v-model:visible="historyModal.show"
     fullscreen
     body-class="p-4 modal-class"
@@ -247,7 +255,13 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
-  <a-modal width="800px" :title="t['分配']" v-model:visible="showAssignment" :footer="false">
+  <a-modal
+    v-if="showAssignment"
+    width="800px"
+    :title="t['分配']"
+    v-model:visible="showAssignment"
+    :footer="false"
+  >
     <AssignmentVue></AssignmentVue>
   </a-modal>
 </template>
@@ -279,7 +293,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import GlobalSearch from "./GlobalSearch.vue";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
-import { selectedGoods, showDispatch } from "../device/form";
+import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
 import { columns } from "./data/columns";
@@ -476,23 +490,23 @@ const getStations = async () => {
   });
 };
 
-const getStoreList = async () => {
-  if (storeList.value.length === 0) {
-    const data = await listStore({ pageNum: 1, pageSize: 100 });
-    storeList.value = data.rows.map((e) => {
-      return {
-        label: e.storeName,
-        value: e.id
-      };
-    });
-  }
-};
+// const getStoreList = async () => {
+//   if (storeList.value.length === 0) {
+//     const data = await listStore({ pageNum: 1, pageSize: 100 });
+//     storeList.value = data.rows.map((e) => {
+//       return {
+//         label: e.storeName,
+//         value: e.id
+//       };
+//     });
+//   }
+// };
 
 onMounted(async () => {
   await getStations();
   await getResolutions();
   await getList();
-  await getStoreList();
+  // await getStoreList();
   setColumnsData();
 });
 
@@ -571,8 +585,8 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
  * */
 const send = (item: Tag) => {
   form.value = item;
-
-  selectedGoods.value = item.goodsList.map((e) => e.value);
+  dispatchParams.value.goodsList = item.goodsList;
+  dispatchParams.value.selectedGoods = item.goodsList?.map((e) => e.value);
   showDispatch.value = true;
 };
 

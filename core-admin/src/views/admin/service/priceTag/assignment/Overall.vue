@@ -6,74 +6,35 @@
         >{{ tc["确定"] }}
       </a-button>
     </div>
-    <div class="flex gap-2 flex-1">
-      <div class="flex-1 source">
-        <a-card :body-style="{ height: '420px' }">
-          <template #title>
-            <span class="text-[12px]">{{ t["源门店"] }}</span></template
-          >
-          <ul>
-            <li
-              v-for="(item, key) in storeList"
-              :key="key"
-              :class="{ active: item.value === sourceId }"
-              @click="sourceId = item.value"
-            >
-              {{ item.label }}
-            </li>
-          </ul>
-        </a-card>
-      </div>
-      <div class="px-3 flex items-center">
-        <icon-double-right />
-      </div>
-      <div class="flex-1 target">
-        <a-card :body-style="{ height: '420px' }">
-          <template #title>
-            <span class="text-[12px]">{{ t["目标门店"] }}</span>
-          </template>
-          <ul>
-            <li
-              v-for="(item, key) in storeList"
-              :key="key"
-              :class="{
-                active: item.value === targetId,
-                disabled: item.value === sourceId
-              }"
-              @click="targetId = item.value"
-            >
-              {{ item.label }}
-            </li>
-          </ul>
-        </a-card>
-      </div>
-    </div>
+    <StoreTranslate v-model:from="sourceId" v-model:to="targetId" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { transportAll } from "@/api/service/priceTag/priceTag";
 import { fetchStoreOptions } from "@/api/service/store/store";
+import StoreTranslate from "@/components/selector/StoreTranslate.vue";
 
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 const storeList = ref<SelectOptionData[]>([]);
 
 const targetId = ref();
+const sourceId = ref();
 const t = translate("价签管理");
 const tc = translate("公共模块");
-const sourceId = ref();
-const getStoreList = async () => {
-  const { data } = await fetchStoreOptions();
-  storeList.value = data;
-};
+
+// const getStoreList = async () => {
+//   const { data } = await fetchStoreOptions();
+//   storeList.value = data;
+// };
 const confirm = async () => {
   const { msg } = await transportAll(targetId.value, sourceId.value);
   Message.info(msg);
 };
-onMounted(() => {
-  getStoreList();
-});
+// onMounted(() => {
+//   getStoreList();
+// });
 </script>
 
 <style lang="scss" scoped>

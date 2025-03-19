@@ -2,10 +2,10 @@
   <div>
     <TableHead />
     <a-table
-      v-model:selected-keys="keys"
+      v-model:selected-keys="table"
       :row-key="table.rowKey"
       :row-selection="{
-        selectedRowKeys: keys
+        selectedRowKeys: table.keys
       }"
       :loading="table.loading"
       :data="table.data"
@@ -44,20 +44,24 @@
 import { formatColumns } from "@/utils/form";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
-import { keys, query, table } from "../data/table";
+// import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
-
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+const props = defineProps<{
+  query: IQuery;
+  table: TableConfig;
+}>();
 const tc = translate("公共模块");
 onMounted(async () => {
   await list();
 });
 
 const pageChange = (page: number) => {
-  query.value.pageNum = page;
+  props.query.pageNum = page;
   list();
 };
 const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
+  props.query.pageNum = pageSize;
   list();
 };
 </script>

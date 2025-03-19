@@ -9,8 +9,6 @@ export const listDetail = async () => {
   detailData.value.loading = true;
   const data = await mediaQueue(detailQuery.value);
   detailData.value.data = data.rows;
-  console.log(detailData.value);
-
   detailData.value.loading = false;
 };
 export const searchDetail = async () => {

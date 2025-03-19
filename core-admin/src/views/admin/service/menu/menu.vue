@@ -35,9 +35,6 @@
         </template>
         <template #actions="{ record }">
           <div class="flex gap-2 justify-center">
-            <a-button class="p-2" type="text" @click="createNewMenu(record)">
-              <IconPlus></IconPlus>
-            </a-button>
             <a-button class="p-2" type="text" @click="editMenu(record)">
               <IconEdit />
             </a-button>
@@ -140,10 +137,7 @@ import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";
-/**
- * 注释:构造递归结构
- *
- * */
+
 const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("菜单管理");
 const treeData = ref();

@@ -61,7 +61,8 @@ export const useTable = <T>(config?: Partial<TableConfig<T>>): Ref<TableConfig<T
   const data: TableConfig<T> = {
     data: [],
     loading: false,
-    rowKey: ""
+    rowKey: "",
+    keys: []
   };
   // @ts-ignore
   return ref(Object.assign(data, config));

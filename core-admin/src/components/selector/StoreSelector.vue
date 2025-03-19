@@ -6,7 +6,7 @@
         <a-checkbox v-model="checkBoxValue" @change="setCurrent"></a-checkbox>
       </div>
       <a-divider></a-divider>
-      <ul class="overflow-auto grid grid-cols-2 gap-2 place-content-start">
+      <ul class="overflow-y-auto overflow-x-hidden grid grid-cols-2 gap-2 place-content-start">
         <li
           v-for="item in storeList"
           class="store-item"

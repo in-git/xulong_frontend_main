@@ -27,4 +27,5 @@ export interface TableConfig<T = undefined> {
   data: T[];
   loading: boolean;
   rowKey: string;
+  keys: string[];
 }

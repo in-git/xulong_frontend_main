@@ -23,8 +23,8 @@
         allow-clear
         @search="search"
       ></a-input-search>
-      <a-spin :loading="table.loading">
-        <div class="grid grid-cols-2 gap-2">
+      <a-spin :loading="table.loading" class="w-full h-full">
+        <div class="grid grid-cols-2 gap-2 w-full h-full">
           <div
             v-for="(item, key) in table.data"
             :key="key"
@@ -58,7 +58,7 @@ import { ITemplate } from "@/api/service/template/types";
 import { IQuery } from "@/interface/http/IAxios";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { form } from "../priceTag/data/form";
-import { currentScreen, deviceMode, goodsList, selectedGoods, showDispatch } from "./form";
+import { dispatchParams, generateList, showDispatch } from "./form";
 
 const t = translate("绑定下发");
 // const templateList = ref<Array<ITemplate>>([]);
@@ -77,12 +77,12 @@ const getList = async () => {
   try {
     table.value.loading = true;
     query.value.resolutionId = form.value.resolutionId || "";
-    const { total, rows } = await listTemplate(query.value);
-    table.value.data = rows.map((item) => {
+    const data = await listTemplate(query.value);
+    table.value.data = data.rows.map((item) => {
       item.imgSrc += `?cache=${Math.random().toFixed(4)}`;
       return item;
     });
-    query.value.total = total;
+    query.value.total = data.total;
     table.value.loading = false;
   } catch (error) {
     table.value.loading = false;
@@ -96,55 +96,60 @@ const pageChange = (num: number) => {
 
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
-  if (item.goodsList?.length === 1) {
-    currentScreen.value = "a";
-  }
-  if (!goodsList.value) {
-    goodsList.value = [
-      {
-        label: "a",
-        value: ""
-      }
-    ];
-  } else {
-    goodsList.value = item.goodsList as any;
-  }
+  dispatchParams.value.templateId = item.templateId!;
 
-  const { data } = await preview({
-    templateId: form.value.templateId,
-    goodsList: goodsList.value,
-    tagCode: form.value.tagCode
-  });
-  form.value.imgSrc = data;
+  // if (item.goodsList && item.goodsList.length !== 1) {
+  //   dispatchParams.value.goodsList = generateList(item.goodsList?.length || 1);
+  // } else {
+  //   // dispatchParams.value.goodsList
+  // }
+
+  /* 如果没有值，则判断是否携带价签的值 */
+  const selectedLength = dispatchParams.value.goodsList.length;
+  if (!item.goodsList) {
+    dispatchParams.value.goodsList = [generateList(1)];
+  } else if (selectedLength < item.goodsList.length) {
+    dispatchParams.value.goodsList.push(generateList(selectedLength + 1));
+  } else if (selectedLength > item.goodsList.length) {
+    console.log("run");
+
+    dispatchParams.value.goodsList.pop();
+  }
+  if (item.goodsList?.length === 1) {
+    dispatchParams.value.currentScreen = "a";
+  }
 };
 
 onMounted(async () => {
   query.value.resolutionId = form.value.resolutionId ?? "";
   query.value.templateName = "";
+  getList();
 });
 
 const search = () => {
   query.value.pageNum = 1;
   getList();
 };
-watch(showDispatch, async () => {
-  if (deviceMode.value === "lcd") {
-    form.value.imgSrc = "";
+watch(
+  showDispatch,
+  async () => {
     if (form.value.templateId) {
       const data = await getTemplate(form.value.templateId);
       selectItem(data.data);
     }
+  },
+  {
+    immediate: true
   }
-  search();
-});
+);
 </script>
 
 <style lang="scss" scoped>
 .active {
-  outline: 1px solid var(--primary) !important;
+  border: 1px solid var(--primary) !important;
 }
 
 .template-item {
-  outline: 1px solid transparent;
+  border: 1px solid #adadad;
 }
 </style>
