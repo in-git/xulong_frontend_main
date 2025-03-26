@@ -7,7 +7,7 @@
             {{ tc["新增"] }}
           </a-button>
           <a-button @click="search">
-            {{ tc["搜索"] }}
+            {{ tc["刷新"] }}
           </a-button>
         </div>
         <div class="flex">
@@ -181,11 +181,11 @@ const filedOptions = [
   {
     label: t.value["数字"],
     value: "1"
+  },
+  {
+    label: t.value["图片"],
+    value: "2"
   }
-  // {
-  //   label: t.value["图片"],
-  //   value: 2,
-  // },
 ];
 /**
  * 注释: 更改页数
@@ -216,6 +216,7 @@ const submit = async (validate: any) => {
     }
     form.value.modal = false;
   }
+  getList();
 };
 /**
  * 注释:重置筛选

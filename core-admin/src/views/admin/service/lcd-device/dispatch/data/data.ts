@@ -6,7 +6,7 @@ export const currentTemplate = ref<string>("");
 export const previewImage = ref<string>("");
 export const groupIndex = ref(0);
 export const currentGroup = ref<LcdGroup>({
-  groupId: "",
+  groupsId: "",
   name: "",
   count: 0,
   items: []

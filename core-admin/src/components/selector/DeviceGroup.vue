@@ -1,6 +1,6 @@
 <template>
   <div class="group">
-    <ul class="flex flex-col gap-2">
+    <ul class="flex flex-col gap-2" v-if="options.length > 0">
       <li
         v-for="(item, key) in options"
         :key="key"
@@ -11,6 +11,7 @@
         {{ item.label }}
       </li>
     </ul>
+    <a-empty v-else />
   </div>
 </template>
 

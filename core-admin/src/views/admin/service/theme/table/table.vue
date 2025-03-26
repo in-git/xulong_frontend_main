@@ -21,7 +21,7 @@
             </template>
             <a-card-meta :title="item.name">
               <template #description>
-                <div @click.stop="copy(item.groupId)"><IconCopy />{{ item.groupId }}</div>
+                <div @click.stop="copy(item.groupsId)"><IconCopy />{{ item.groupsId }}</div>
               </template>
             </a-card-meta>
 
@@ -58,11 +58,11 @@
     </a-card>
     <a-empty v-else />
     <Group v-if="currentTheme" v-model:visible="visible" :data="currentTheme"></Group>
-    <SelectDeviceGroup
+    <!-- <SelectDeviceGroup
       v-if="currentTheme"
       v-model="deviceModal"
-      :theme-id="currentTheme?.groupId"
-    ></SelectDeviceGroup>
+      :theme-id="currentTheme?.groupsId"
+    ></SelectDeviceGroup> -->
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
         <a-form-item field="name" required :label="tc['重命名']">
@@ -86,10 +86,8 @@ import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
 import TableHead from "./TableHead.vue";
 import Group from "./Group.vue";
-import SelectDeviceGroup from "./SelectDeviceGroup.vue";
-import { userStore } from "@/store/modules/user/user";
-const userInfo = userStore();
-const deviceModal = ref(false);
+
+import router from "@/router";
 const form = ref({
   name: "",
   id: []
@@ -103,21 +101,28 @@ onMounted(async () => {
   await list();
 });
 const defaultTheme = (item: LcdGroup) => {
-  themeFunc(item.groupId);
+  themeFunc(item.groupsId);
 };
 const priorityTheme = (item: LcdGroup) => {
-  priority(item.groupId);
+  priority(item.groupsId);
 };
 const copy = (id: string) => {
   copyText(id);
   Message.success(`Success`);
 };
 const use = (item: LcdGroup) => {
-  deviceModal.value = true;
+  console.log(item);
+
   currentTheme.value = item;
+  router.push({
+    path: "/sendBySkin",
+    query: {
+      groupsId: item.groupsId
+    }
+  });
 };
 const create = (item: LcdGroup) => {
-  themForm.value.groupsId = item.groupId;
+  themForm.value.groupsId = item.groupsId;
   const { width, height, category, scale, share } = item.items[0];
   themForm.value.width = width;
   themForm.value.height = height;
@@ -130,7 +135,7 @@ const del = (item: LcdGroup) => {
   Modal.info({
     title: tc.value["警告"],
     async onOk() {
-      await delThemeGroup(item.groupId);
+      await delThemeGroup(item.groupsId);
       list();
     },
     content: tc.value["是否执行操作"],
@@ -148,7 +153,7 @@ const favorite = (item: LcdGroup) => {
 const submit = async () => {
   await copyTheme({
     rename: form.value.name,
-    copyList: [currentTheme.value?.groupId || ""]
+    copyList: [currentTheme.value?.groupsId || ""]
   });
   form.value.name = "";
   modalVisible.value = false;

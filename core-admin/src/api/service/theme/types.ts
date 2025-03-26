@@ -22,7 +22,7 @@ export interface LcdTheme {
   updateTime: null | string;
 }
 export interface LcdGroup {
-  groupId: string;
+  groupsId: string;
   name: string;
   count: number;
   items: LcdTheme[];
@@ -38,4 +38,10 @@ export interface ThemeCategory {
   createTime: string;
   updateBy: null;
   updateTime: null;
+}
+export interface QueryTheme {
+  groupsId: string;
+  name: string;
+  count: number;
+  items: LcdTheme[];
 }

@@ -28,7 +28,7 @@
     <a-modal v-model:visible="showForm" width="800px" :footer="false" :mask-closable="false">
       <div class="flex">
         <FormVue class="flex-1"></FormVue>
-        <div class="flex-1" v-auth>
+        <div class="flex-1" v-auth v-if="!form.mediaId">
           <StorageTranslate v-bind="translateProps" />
         </div>
       </div>
@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { dispatchModal, showForm } from "./data/form";
+import { dispatchModal, form, showForm } from "./data/form";
 import Dispatch from "./dispatch/Dispatch.vue";
 import FormVue from "./form/Form.vue";
 import TableHead from "./table/TableHead.vue";

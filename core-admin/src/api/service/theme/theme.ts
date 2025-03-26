@@ -1,10 +1,18 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQuery, IResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
-import { LcdTheme, ThemeCategory } from "./types";
+import { LcdTheme, QueryTheme, ThemeCategory } from "./types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+
+export function queryTheme(query?: Partial<IQuery>) {
+  return http.request<IResponse<QueryTheme[]>>({
+    url: "/theme/template/query",
+    method: "get",
+    params: query
+  });
+}
 
 export function listTheme(query?: Partial<IQuery>) {
   return http.request({
@@ -103,12 +111,13 @@ export const delThemeGroup = (id: string) => {
   });
 };
 export const themeCategoryList = (query?: IQuery) =>
-  http.request({
+  http.request<ITableResponse<LcdTheme>>({
     url: `theme/category/list`,
     params: query
   });
+
 export const themeCategoryTree = (scope: ENUM_DATA_SCOPE) =>
-  http.request({
+  http.request<ITableResponse<LcdTheme>>({
     url: `theme/category/tree`,
     method: "get",
     params: {

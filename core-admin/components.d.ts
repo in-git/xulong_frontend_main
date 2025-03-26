@@ -16,6 +16,7 @@ declare module 'vue' {
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
     Header: typeof import('./src/components/drag/header.vue')['default']
+    LcdDeviceSelector: typeof import('./src/components/selector/LcdDeviceSelector.vue')['default']
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
     Major: typeof import('./src/components/admin/Major.vue')['default']
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
@@ -25,8 +26,10 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scope: typeof import('./src/components/selector/Scope.vue')['default']
+    SkinSelector: typeof import('./src/components/selector/SkinSelector.vue')['default']
     StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
+    ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
     XImage: typeof import('./src/components/admin/XImage.vue')['default']
   }

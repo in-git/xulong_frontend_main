@@ -112,8 +112,8 @@ export const dispatch = async (record: Media) => {
     } else {
       /* 处理未绑定模版的逻辑 */
       const { data } = await getUserProfile();
-      const { groupId } = data;
-      targetGroupId = groupId;
+      const { groupsId } = data;
+      targetGroupId = groupsId;
     }
     /* 处理已绑定模版的逻辑 */
     const data = await listTheme({

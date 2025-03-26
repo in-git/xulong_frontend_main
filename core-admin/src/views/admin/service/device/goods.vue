@@ -1,5 +1,5 @@
 <template>
-  <div class="goods-list">
+  <div class="goods-list p-2">
     <div>
       <div class="flex gap-2 items-center mb-3">
         <span>{{ t["选择屏幕"] }}</span>

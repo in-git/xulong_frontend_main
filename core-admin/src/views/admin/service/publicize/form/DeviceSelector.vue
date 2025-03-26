@@ -41,7 +41,8 @@ import { form } from "../data/form";
 const table = ref<TableConfig<LibrarySize>>({
   rowKey: "mediaId",
   data: [],
-  loading: false
+  loading: false,
+  keys: []
 });
 // 查询参数
 const query = ref<IQuery>({

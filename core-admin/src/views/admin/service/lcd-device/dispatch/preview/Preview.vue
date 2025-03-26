@@ -5,7 +5,7 @@
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
           <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>
-          <a-button type="primary" :disabled="!currentGroup.groupId" @click="bound">
+          <a-button type="primary" :disabled="!currentGroup.groupsId" @click="bound">
             {{ t["下发"] }}
           </a-button>
         </div>
@@ -93,7 +93,7 @@ const bound = async () => {
   // 构建请求数据
   const data = {
     // 当前选中的模板 ID
-    themeId: currentGroup.value.groupId,
+    themeId: currentGroup.value.groupsId,
     // 表单中的媒体 ID
     mediaId: form.value.mediaId,
     // 组件列表

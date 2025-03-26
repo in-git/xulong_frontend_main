@@ -31,21 +31,21 @@
 
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
-import { LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+
 import { formatColumns } from "@/utils/form";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const modelValue = defineModel<string[]>("modelValue");
 const emit = defineEmits(["change"]);
-const table = ref<TableConfig<LibrarySize>>({
+
+const table = useTable({
   rowKey: "mediaId",
   data: [],
-  loading: false
+  loading: false,
+  keys: []
 });
-
 // 查询参数
-const query = ref<IQuery>({
+const query = useQuery({
   pageNum: 1,
   pageSize: 10,
   total: 0,

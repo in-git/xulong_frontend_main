@@ -35,7 +35,7 @@
             v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP"
             class="absolute bottom-4 right-4 flex gap-8"
           >
-            <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button>
+            <!-- <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button> -->
             <a-button @click="editItem">
               {{ tc["编辑"] }}
             </a-button>
@@ -87,9 +87,9 @@ const drawItem = () => {
   }
 };
 
-const changeSkin = () => {
-  showFileSelector.value = true;
-};
+// const changeSkin = () => {
+//   showFileSelector.value = true;
+// };
 
 const save = (item: Library[]) => {
   if (current.value) selectSkin(current.value.themeId, item[0].uri);

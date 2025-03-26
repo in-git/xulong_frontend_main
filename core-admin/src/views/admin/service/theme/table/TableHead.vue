@@ -8,7 +8,12 @@
           <a-col :span="16">
             <a-form-item :label="tc['名称']">
               <div class="w-[180px]">
-                <a-input v-model="query.themeName" allow-clear @clear="search" @keydown.enter="search" />
+                <a-input
+                  v-model="query.themeName"
+                  allow-clear
+                  @clear="search"
+                  @keydown.enter="search"
+                />
               </div>
             </a-form-item>
           </a-col>
@@ -19,12 +24,16 @@
               <div class="flex items-start w-[180px]">
                 <ThemeCategory @change="search" v-model="query.category" />
               </div>
-              <!-- <lcd-theme-selector @change="search" v-model="query.category" /> -->
             </a-form-item>
           </div>
           <!-- - ,4,5 -->
           <a-form-item :label="tc['数据范围']">
-            <Scope :include="['-', '4', '5']" type="radio" @change="search" v-model="query.scope"></Scope>
+            <Scope
+              :include="['-', '4', '5']"
+              type="radio"
+              @change="search"
+              v-model="query.scope"
+            ></Scope>
             <!-- <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
             </a-radio-group> -->
           </a-form-item>
@@ -35,8 +44,16 @@
             <a-button @click="list"> {{ tc["刷新"] }}</a-button>
           </div>
 
-          <a-pagination v-model="query.pageNum" :page-size="query.pageSize" :total="query.total!" show-total
-            show-page-size @page-size-change="pageSizeChange" @change="onChange" class="mb-4"></a-pagination>
+          <a-pagination
+            v-model="query.pageNum"
+            :page-size="query.pageSize"
+            :total="query.total!"
+            show-total
+            show-page-size
+            @page-size-change="pageSizeChange"
+            @change="onChange"
+            class="mb-4"
+          ></a-pagination>
         </div>
       </a-form>
     </a-card>
@@ -59,8 +76,7 @@ const options = [
   {
     label: tc.value["公共"],
     value: "4"
-  },
-
+  }
 ];
 
 const onChange = (page: number) => {

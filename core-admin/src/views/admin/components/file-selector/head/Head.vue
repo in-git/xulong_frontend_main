@@ -39,7 +39,7 @@
           >
             {{ tc["确定"] }}
           </a-button>
-          <a-button status="danger" @click="emit('update:visible', false)">
+          <a-button status="danger" @click="emit('close', false)">
             <IconClose />
           </a-button>
         </a-col>
@@ -65,7 +65,7 @@ import { selectedLibrary } from "../card/data";
 
 const t = translate("素材库");
 const tc = translate("公共模块");
-const emit = defineEmits(["update:visible", "change"]);
+const emit = defineEmits(["close", "change"]);
 const props = defineProps<{
   disableSelected?: boolean;
 }>();

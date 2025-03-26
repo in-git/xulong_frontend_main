@@ -7,11 +7,11 @@ export class HttpServer {
     this.axios = new Interceptors().getInterceptors();
   }
 
-  request<T>(config: AxiosRequestConfig): Promise<any> {
+  request<T = any>(config: AxiosRequestConfig): Promise<T> {
     return new Promise((resolve, reject) => {
       this.axios(config)
         .then((res: AxiosResponse<T>) => {
-          resolve(res);
+          resolve(res as any);
         })
         .catch((err: any) => {
           reject(err);
