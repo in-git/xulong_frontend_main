@@ -3,7 +3,7 @@
 import http from "@/api/config/http";
 import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
-import { LcdTheme, QueryTheme, ThemeCategory } from "./types";
+import { LcdGroup, LcdTheme, QueryTheme, ThemeCategory } from "./types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 export function queryTheme(query?: Partial<IQuery>) {
@@ -15,15 +15,15 @@ export function queryTheme(query?: Partial<IQuery>) {
 }
 
 export function listTheme(query?: Partial<IQuery>) {
-  return http.request({
+  return http.request<ITableResponse<LcdGroup>>({
     url: "/theme/template/list",
     method: "get",
     params: query
   });
 }
 
-export const getTheme = (id: string): Promise<IResponse<LcdTheme>> => {
-  return http.request({
+export const getTheme = (id: string) => {
+  return http.request<IResponse<LcdTheme>>({
     url: `/theme/template/${id}`,
     method: "get"
   });

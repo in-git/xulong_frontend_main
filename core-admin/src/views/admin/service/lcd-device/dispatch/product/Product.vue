@@ -111,5 +111,6 @@ watch(dispatchModal, () => {
 <style lang="scss" scoped>
 .product {
   width: 400px;
+  min-width: 300px;
 }
 </style>

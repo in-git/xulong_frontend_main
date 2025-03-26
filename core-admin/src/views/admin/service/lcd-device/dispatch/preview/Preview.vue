@@ -1,6 +1,6 @@
 <template>
   <div class="preview flex-1 flex flex-col">
-    <div class="pb-12">
+    <div class="pb-4">
       <div class="flex justify-between items-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
@@ -140,6 +140,7 @@ onUnmounted(() => {
 .preview {
   border: 1px solid #ddd;
   padding: 12px;
+  flex: 1;
 }
 
 .preview-container {

@@ -1,6 +1,6 @@
 <template>
   <div class="templates">
-    <a-card :title="t['模板列表']" class="head">
+    <!-- <a-card :title="t['模板列表']" class="head">
       <template #extra>
         <a-input-search
           v-model="query.themeName"
@@ -58,7 +58,8 @@
         </div>
       </a-spin>
       <a-empty v-else />
-    </a-card>
+    </a-card> -->
+    <SkinSelector :cols="3" @select="selectSkin"></SkinSelector>
   </div>
 </template>
 
@@ -70,13 +71,14 @@ import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { ISkin } from "@/api/service/skin";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");
-const templateList = ref<LcdGroup[]>([]);
+const table = useTable<LcdGroup>();
 const loading = ref(false);
 
-const query = useQuery({
+const query = useQuery<LcdGroup>({
   queryType: "0",
   themeName: "",
   pageSize: 10
@@ -86,7 +88,7 @@ const getList = async () => {
   try {
     loading.value = true;
     const data = await listTheme(query.value);
-    templateList.value = data.rows;
+    table.value.data = data.rows;
     query.value.total = data.total;
     loading.value = false;
   } catch (error) {
@@ -102,7 +104,11 @@ watch(dispatchModal, () => {
   }
   getList();
 });
-
+const selectSkin = async (data: ISkin) => {
+  query.value.groupsId = data.groupsId;
+  await getList();
+  selectItem(table.value.data[0]);
+};
 const selectItem = async (item: LcdGroup) => {
   const target = item.items.find((e) => {
     if (e.groupsIndex === selectedProductIds.value.length) {
@@ -134,6 +140,7 @@ const pageSizeChange = (size: number) => {
 .templates {
   width: 400px;
   height: 100%;
+  min-width: 300px;
   overflow-y: auto;
   overflow-x: hidden;
 }
