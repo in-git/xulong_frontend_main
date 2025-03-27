@@ -2,7 +2,7 @@
   <div>
     <a-tabs v-model:active-key="type" @tab-click="clear">
       <a-tab-pane :key="DeviceTypeEnum.GROUP" :title="tc['请选择分组']">
-        <device-group v-model="groups"></device-group>
+        <device-group v-model="objects"></device-group>
       </a-tab-pane>
       <a-tab-pane :key="DeviceTypeEnum.CUSTOM" :title="tc['请选择设备']">
         <device-selector v-model="objects"></device-selector>
@@ -21,10 +21,9 @@ const type = defineModel<DeviceTypeEnum>("type");
 const tc = translate("公共模块");
 const objects = defineModel<string[]>("objects");
 const visible = defineModel<boolean>();
-const groups = ref<string[]>([]);
 const clear = () => {
   objects.value = [];
-  groups.value = [];
+  objects.value = [];
 };
 
 watch(

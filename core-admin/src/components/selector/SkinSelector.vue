@@ -20,12 +20,7 @@
           ></a-input-search>
         </div>
         <div class="w-[140px]">
-          <Scope
-            :include="['-', '2', '1', '0']"
-            type="select"
-            v-model="query.scope"
-            @change="search"
-          />
+          <Scope :include="['-', '2', '4']" type="select" v-model="query.scope" @change="search" />
         </div>
       </div>
       <ul class="ul-grid" :class="[cols]" v-if="table.data.length > 0">
