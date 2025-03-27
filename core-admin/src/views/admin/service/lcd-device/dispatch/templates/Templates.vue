@@ -1,6 +1,6 @@
 <template>
   <div class="templates">
-    <!-- <a-card :title="t['模板列表']" class="head">
+    <a-card :title="t['模板列表']" class="head">
       <template #extra>
         <a-input-search
           v-model="query.themeName"
@@ -58,8 +58,7 @@
         </div>
       </a-spin>
       <a-empty v-else />
-    </a-card> -->
-    <SkinSelector :cols="3" @select="selectSkin"></SkinSelector>
+    </a-card>
   </div>
 </template>
 
@@ -70,14 +69,14 @@ import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { ISkin } from "@/api/service/skin";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");
 const table = useTable<LcdGroup>();
 const loading = ref(false);
-
+const templateList = ref();
 const query = useQuery<LcdGroup>({
   queryType: "0",
   themeName: "",
@@ -104,11 +103,7 @@ watch(dispatchModal, () => {
   }
   getList();
 });
-const selectSkin = async (data: ISkin) => {
-  query.value.groupsId = data.groupsId;
-  await getList();
-  selectItem(table.value.data[0]);
-};
+
 const selectItem = async (item: LcdGroup) => {
   const target = item.items.find((e) => {
     if (e.groupsIndex === selectedProductIds.value.length) {
@@ -122,7 +117,6 @@ const selectItem = async (item: LcdGroup) => {
   }
   themeList.value = item.items;
   currentGroup.value = item;
-  // eslint-disable-next-line no-plusplus
   previewToggle.value++;
 };
 

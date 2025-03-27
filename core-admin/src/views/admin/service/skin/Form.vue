@@ -68,6 +68,7 @@ import { IconDelete, IconPlus } from "@arco-design/web-vue/es/icon";
 import { Library } from "@/api/service/library/types";
 import { addSkins, ISkin, ISkinItem, updateSkins } from "@/api/service/skin";
 import { QueryTheme } from "@/api/service/theme/types";
+import { getTheme } from "@/api/service/theme/theme";
 
 let rawObj = {
   skinId: "",
@@ -78,6 +79,8 @@ let rawObj = {
   groupsId: "",
   skinList: []
 };
+
+const resolution = ref();
 const props = defineProps<{
   formData?: ISkin;
 }>();
@@ -94,9 +97,12 @@ const tc = translate("公共模块");
 const emit = defineEmits(["submit"]);
 const formRef = ref();
 
-const setGroup = (data: QueryTheme) => {
+const setGroup = async (data: QueryTheme) => {
   form.value.skinList = [];
   form.value.groupsId = data.groupsId;
+  console.log(data);
+  const theme = await getTheme(data.groupsId);
+  console.log(theme);
   data.items.forEach((v, k) => {
     let skinItem: ISkinItem = {
       skinIndex: k,

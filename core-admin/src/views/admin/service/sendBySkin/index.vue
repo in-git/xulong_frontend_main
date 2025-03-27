@@ -1,9 +1,20 @@
 <template>
   <div class="pb-5">
-    <a-card title="选择设备" class="mb-4">
+    <a-card title="" class="mb-4" :bodyStyle="{ height: '300px', overflow: 'auto' }">
+      <template #title>
+        <a-button>
+          <template #icon>
+            <IconArrowLeft />
+          </template>
+          返回
+        </a-button>
+      </template>
       <LcdDeviceSelector v-model:type="form.type" v-model:object="form.objects"></LcdDeviceSelector>
     </a-card>
-    <SkinSelector :cols="6" v-model="form.skinId" :theme-id="form.groupsId" />
+    <div class="h-[400px] overflow-y-auto">
+      <SkinSelector cols="grid-cols-8" v-model="form.skinId" :theme-id="form.groupsId" />
+    </div>
+
     <div class="text-left mt-4">
       <button :disabled="!form.skinId" @click="send" class="send">下发</button>
     </div>
@@ -13,6 +24,7 @@
 <script setup lang="ts">
 import { ISendParams, ISkin, ISkinItem, listSkins, sendBySkin } from "@/api/service/skin";
 import { DeviceTypeEnum } from "@/enum/system.enum";
+import { IconArrowLeft, IconBackward } from "@arco-design/web-vue/es/icon";
 
 const form = ref<ISendParams>({
   groupsId: "",

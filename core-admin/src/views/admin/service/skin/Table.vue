@@ -27,7 +27,7 @@
         @page-change="pageChange"
       >
         <template #operation="{ record }">
-          <div class="flex gap-2 justify-center">
+          <div class="flex gap-2 justify-center" v-if="record.depId === store.$state.user.deptId">
             <a-button size="mini" @click="edit(record[table.rowKey])">
               <IconEdit />
             </a-button>
@@ -60,9 +60,10 @@ import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import TableHead from "./Head.vue";
 import { deleteSkins, detailSkins, ISkin, listSkins } from "@/api/service/skin";
 import { Modal } from "@arco-design/web-vue";
+import { userStore } from "@/store/modules/user/user";
 
 const tc = translate("公共模块");
-
+const store = userStore();
 const previewVisible = ref(false);
 
 const previewImage = async (record: ISkin) => {
@@ -70,7 +71,6 @@ const previewImage = async (record: ISkin) => {
   console.log(data);
   current.value = data;
   previewVisible.value = true;
-  console.log(current.value?.skinList.map((v) => v.background));
 };
 const current = ref<ISkin>();
 const props = defineProps<{

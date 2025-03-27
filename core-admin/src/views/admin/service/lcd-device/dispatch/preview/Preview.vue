@@ -1,5 +1,5 @@
 <template>
-  <div class="preview flex-1 flex flex-col">
+  <div class="preview">
     <div class="pb-4">
       <div class="flex justify-between items-center">
         <h3>{{ t["预览"] }}</h3>
@@ -11,17 +11,18 @@
         </div>
       </div>
     </div>
-    <div class="preview-container flex-1 flex gap-2">
-      <div class="top-0 z-10 flex flex-col gap-4">
-        <div
-          v-for="(item, key) in themeList"
-          :key="key"
-          :class="{ active: groupIndex === item.groupsIndex }"
-          class="cursor-pointer p-4"
-        >
-          <a-image :preview="false" :height="120" :src="item.imgSrc"></a-image>
-          <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
-        </div>
+    <div class="preview-container">
+      <div class="sidebar-list">
+        <ul class="flex flex-col gap-4 h-full">
+          <li
+            v-for="(item, key) in themeList"
+            :key="key"
+            :class="{ active: groupIndex === item.groupsIndex }"
+          >
+            <img  :preview="false" :src="item.imgSrc"></img>
+            <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
+          </li>
+        </ul>
       </div>
       <CanvasContainer
         v-if="canvasConfig.themeId"
@@ -138,17 +139,30 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .preview {
+  @apply flex-1 flex flex-col;
   border: 1px solid #ddd;
   padding: 12px;
-  flex: 1;
 }
 
 .preview-container {
   height: calc(100% - 52px);
-  margin-top: 12px;
+  @apply flex-1 flex gap-2;
+.sidebar-list{
+  @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
+}
   border-bottom: 1px solid #ddd;
+  ul{
+    li{
+      @apply cursor-pointer p-1 overflow-hidden ;
+      img{
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+      }
+    }
+  }
 }
 .active {
-  outline: 2px solid #f030e6;
+  border: 2px solid #f030e6;
 }
 </style>

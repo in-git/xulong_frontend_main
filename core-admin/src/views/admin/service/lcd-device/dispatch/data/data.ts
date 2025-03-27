@@ -2,19 +2,19 @@ import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 import { useCloned } from "@vueuse/core";
 import { DragBox } from "../../../theme/board/data/types";
 
-export const currentTemplate = ref<string>("");
-export const previewImage = ref<string>("");
-export const groupIndex = ref(0);
-export const currentGroup = ref<LcdGroup>({
+const currentTemplate = ref<string>("");
+const previewImage = ref<string>("");
+const groupIndex = ref(0);
+const currentGroup = ref<LcdGroup>({
   groupsId: "",
   name: "",
   count: 0,
   items: []
 });
-export const selectedProductIds = ref<string[]>([]);
+const selectedProductIds = ref<string[]>([]);
 /* 用户触发预览 */
-export const previewToggle = ref(0);
-export const componentObj: DragBox = {
+const previewToggle = ref(0);
+const componentObj: DragBox = {
   x: 0,
   y: 0,
   w: 0,
@@ -30,7 +30,7 @@ export const componentObj: DragBox = {
   version: 0,
   scale: 1
 };
-export const themeData: LcdTheme = {
+const themeData: LcdTheme = {
   width: 800,
   height: 1200,
   background: "",
@@ -51,8 +51,22 @@ export const themeData: LcdTheme = {
   createTime: "",
   updateTime: null
 };
-export const currentComponent = ref<DragBox>();
-export const canvasConfig = ref<LcdTheme>(useCloned(themeData).cloned.value);
+const currentComponent = ref<DragBox>();
+const canvasConfig = ref<LcdTheme>(useCloned(themeData).cloned.value);
 
-export const componentList = ref<DragBox[]>([]);
-export const themeList = ref<LcdTheme[]>([]);
+const componentList = ref<DragBox[]>([]);
+const themeList = ref<LcdTheme[]>([]);
+export {
+  themeList,
+  componentList,
+  currentComponent,
+  selectedProductIds,
+  currentTemplate,
+  previewImage,
+  groupIndex,
+  currentGroup,
+  previewToggle,
+  componentObj,
+  canvasConfig,
+  themeData
+};

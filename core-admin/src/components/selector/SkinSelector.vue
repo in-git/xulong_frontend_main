@@ -1,9 +1,16 @@
 <template>
-  <div>
-    <a-card title="选择皮肤" :loading="table.loading">
+  <div class="h-full">
+    <a-card
+      title="选择皮肤"
+      :loading="table.loading"
+      :bodyStyle="{
+        height: '100%'
+      }"
+    >
       <div class="flex justify-between gap-2 mb-4">
         <div class="w-fit">
           <a-input-search
+            placeholder="请输入皮肤名称"
             @keydown.enter="search"
             @search="search"
             allow-clear
@@ -21,13 +28,13 @@
           ></a-pagination>
         </div>
       </div>
-      <ul class="ul-grid" :class="[colsComputed]" v-if="table.data.length > 0">
+      <ul class="ul-grid" :class="[cols]" v-if="table.data.length > 0">
         <li
           :class="{ active: item.skinId === current?.skinId }"
           v-for="item in table.data"
           @click="selectSkin(item)"
         >
-          <img :src="item.skinList[0]?.background" class="flex-1 h-full object-contain" />
+          <img :src="item.skinList[0]?.background" />
           <div class="actions absolute top-4 right-4">
             <a-button shape="circle" @click="preview(item)">
               <IconEye />
@@ -56,10 +63,10 @@ const skinId = defineModel<string>();
 const props = withDefaults(
   defineProps<{
     themeId?: string;
-    cols?: number;
+    cols: string;
   }>(),
   {
-    cols: 4
+    cols: "grid-cols-4"
   }
 );
 
@@ -78,7 +85,6 @@ const getSkin = async () => {
   query.value.total = data.total;
 };
 
-const colsComputed = computed(() => `grid-cols-${props.cols}`);
 const search = () => {
   query.value.pageNum = 1;
   getSkin();
@@ -103,7 +109,13 @@ const preview = (item: ISkin) => {
 .ul-grid {
   @apply grid sm:gap-4 gap-2;
   li {
-    @apply flex flex-col overflow-hidden text-center relative cursor-pointer;
+    @apply flex flex-col overflow-hidden relative cursor-pointer text-center bg-slate-300;
+
+    img {
+      @apply object-contain;
+      width: 100%;
+      height: 180px;
+    }
   }
 }
 
