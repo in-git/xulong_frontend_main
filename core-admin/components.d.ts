@@ -14,6 +14,7 @@ declare module 'vue' {
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
+    HardwareUpdate: typeof import('./src/components/common/HardwareUpdate.vue')['default']
     Header: typeof import('./src/components/drag/header.vue')['default']
     LcdDeviceSelector: typeof import('./src/components/selector/LcdDeviceSelector.vue')['default']
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']

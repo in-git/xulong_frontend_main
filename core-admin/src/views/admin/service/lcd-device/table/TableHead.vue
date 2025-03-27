@@ -54,6 +54,11 @@
                 </div>
               </a-form-item>
             </div>
+            <div class="form-item">
+              <a-form-item label="设备升级">
+                <HardwareUpdate :selected-keys="keys" />
+              </a-form-item>
+            </div>
             <a-form-item :label="t['数据导入导出']">
               <a-popover trigger="click" position="bottom">
                 <a-button :disabled="keys.length === 0"> {{ t["迁移"] }} </a-button>
