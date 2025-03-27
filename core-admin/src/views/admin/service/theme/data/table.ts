@@ -8,14 +8,14 @@ interface QueryObj {
   themeName: string;
   orderByColumn: string;
   queryType: string;
-  scope: any;
+  scope: ENUM_DATA_SCOPE;
   category: string;
 }
 let queryObj: QueryObj = {
   themeName: "",
   orderByColumn: "create_time",
   queryType: "0",
-  scope: "4",
+  scope: ENUM_DATA_SCOPE.THIS_SHOP,
   category: ""
 };
 // 查询参数

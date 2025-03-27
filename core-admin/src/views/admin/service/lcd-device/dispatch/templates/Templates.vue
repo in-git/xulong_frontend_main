@@ -69,15 +69,14 @@ import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
-import { ISkin } from "@/api/service/skin";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");
-const table = useTable<LcdGroup>();
+const templateList = ref<LcdGroup[]>([]);
 const loading = ref(false);
-const templateList = ref();
-const query = useQuery<LcdGroup>({
+
+const query = useQuery({
   queryType: "0",
   themeName: "",
   pageSize: 10
@@ -87,7 +86,7 @@ const getList = async () => {
   try {
     loading.value = true;
     const data = await listTheme(query.value);
-    table.value.data = data.rows;
+    templateList.value = data.rows;
     query.value.total = data.total;
     loading.value = false;
   } catch (error) {
@@ -117,6 +116,7 @@ const selectItem = async (item: LcdGroup) => {
   }
   themeList.value = item.items;
   currentGroup.value = item;
+  // eslint-disable-next-line no-plusplus
   previewToggle.value++;
 };
 
@@ -134,9 +134,9 @@ const pageSizeChange = (size: number) => {
 .templates {
   width: 400px;
   height: 100%;
-  min-width: 300px;
   overflow-y: auto;
   overflow-x: hidden;
+  min-width: 350px;
 }
 
 .head {

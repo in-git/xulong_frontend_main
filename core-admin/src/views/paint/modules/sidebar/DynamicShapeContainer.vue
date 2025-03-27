@@ -56,7 +56,6 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
-import XCollapse from "@/components/admin/index.vue";
 
 import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import {

@@ -32,8 +32,8 @@
                 <a-button @click.stop="del(item)">
                   <IconDelete />
                 </a-button>
-                <a-button @click.stop="create(item)">
-                  <IconPlus />
+                <a-button @click.stop="selectTheme(item)">
+                  <IconEdit />
                 </a-button>
                 <a-dropdown @click.stop>
                   <a-button>
@@ -41,6 +41,7 @@
                   </a-button>
                   <template #content>
                     <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
+                    <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
                     <a-doption @click="defaultTheme(item)">
                       {{ tc["解绑主题"] }}
                       <IconUnlock />

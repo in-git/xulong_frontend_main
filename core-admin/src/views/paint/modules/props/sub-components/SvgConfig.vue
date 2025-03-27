@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import XCollapse from "@/components/admin/index.vue";
+import XCollapse from "@/components/admin/XCollapse.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { colorList } from "@/data/system/selection";
 

@@ -7,10 +7,9 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    Admin: typeof import('./src/components/admin/index.vue')['default']
-    ColorPicker: typeof import('./src/components/admin/ColorPicker.vue')['default']
-    CommonUpload: typeof import('./src/components/upload/CommonUpload.vue')['default']
-    Contextmenu: typeof import('./src/components/contextmenu/Contextmenu.vue')['default']
+    ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
+    CommonUpload: typeof import('./src/components/common/CommonUpload.vue')['default']
+    Contextmenu: typeof import('./src/components/common/Contextmenu.vue')['default']
     DeviceGroup: typeof import('./src/components/selector/DeviceGroup.vue')['default']
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
@@ -18,11 +17,10 @@ declare module 'vue' {
     Header: typeof import('./src/components/drag/header.vue')['default']
     LcdDeviceSelector: typeof import('./src/components/selector/LcdDeviceSelector.vue')['default']
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
-    Major: typeof import('./src/components/admin/Major.vue')['default']
+    Major: typeof import('./src/components/common/Major.vue')['default']
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
-    More: typeof import('./src/components/admin/More.vue')['default']
     ProductSelector: typeof import('./src/components/selector/ProductSelector.vue')['default']
-    ProductTag: typeof import('./src/components/admin/ProductTag.vue')['default']
+    ProductTag: typeof import('./src/components/common/ProductTag.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scope: typeof import('./src/components/selector/Scope.vue')['default']
@@ -31,6 +29,7 @@ declare module 'vue' {
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
-    XImage: typeof import('./src/components/admin/XImage.vue')['default']
+    XCollapse: typeof import('./src/components/common/XCollapse.vue')['default']
+    XImage: typeof import('./src/components/common/XImage.vue')['default']
   }
 }

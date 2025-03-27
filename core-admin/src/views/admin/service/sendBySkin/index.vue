@@ -1,15 +1,15 @@
 <template>
   <div class="pb-5">
+    <a-page-header @back="goBack" title="下发"> </a-page-header>
     <a-card title="" class="mb-4" :bodyStyle="{ height: '300px', overflow: 'auto' }">
       <template #title>
-        <a-button>
-          <template #icon>
-            <IconArrowLeft />
-          </template>
-          返回
-        </a-button>
+        <h2>选择设备</h2>
       </template>
-      <LcdDeviceSelector v-model:type="form.type" v-model:object="form.objects"></LcdDeviceSelector>
+
+      <LcdDeviceSelector
+        v-model:type="form.type"
+        v-model:objects="form.objects"
+      ></LcdDeviceSelector>
     </a-card>
     <div class="h-[400px] overflow-y-auto">
       <SkinSelector cols="grid-cols-8" v-model="form.skinId" :theme-id="form.groupsId" />
@@ -22,9 +22,9 @@
 </template>
 
 <script setup lang="ts">
-import { ISendParams, ISkin, ISkinItem, listSkins, sendBySkin } from "@/api/service/skin";
+import { ISendParams, sendBySkin } from "@/api/service/skin";
 import { DeviceTypeEnum } from "@/enum/system.enum";
-import { IconArrowLeft, IconBackward } from "@arco-design/web-vue/es/icon";
+import router from "@/router";
 
 const form = ref<ISendParams>({
   groupsId: "",
@@ -32,18 +32,16 @@ const form = ref<ISendParams>({
   type: DeviceTypeEnum.ALL,
   objects: []
 });
-const query = useQuery<ISkin>({
-  pageSize: 50
-});
 
 const route = useRoute();
 
 onMounted(() => {
   const { groupsId } = route.query;
-  query.value.groupsId = groupsId as string;
   form.value.groupsId = groupsId as string;
 });
-
+const goBack = () => {
+  router.go(-1);
+};
 const send = () => {
   sendBySkin(form.value);
 };

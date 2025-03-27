@@ -61,23 +61,11 @@
 </template>
 
 <script setup lang="ts">
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { create, search, list } from "../data/curd";
 import { query } from "../data/table";
 import ThemeCategory from "./ThemeCategory.vue";
 
 const tc = translate("公共模块");
-
-const options = [
-  {
-    label: tc.value["公共"],
-    value: "5"
-  },
-  {
-    label: tc.value["公共"],
-    value: "4"
-  }
-];
 
 const onChange = (page: number) => {
   query.value.pageNum = page;

@@ -1,12 +1,14 @@
 <template>
   <div class="h-full">
     <a-card
-      title="选择皮肤"
       :loading="table.loading"
       :bodyStyle="{
         height: '100%'
       }"
     >
+      <template #title>
+        <h2>选择皮肤</h2>
+      </template>
       <div class="flex justify-between gap-2 mb-4">
         <div class="w-fit">
           <a-input-search
@@ -17,15 +19,13 @@
             v-model="query.skinName"
           ></a-input-search>
         </div>
-        <div class="flex">
-          <a-button @click="getSkin">
-            <IconRefresh />
-          </a-button>
-          <a-pagination
-            v-model="query.pageNum"
-            :pageSize="query.pageSize"
-            :total="query.total"
-          ></a-pagination>
+        <div class="w-[140px]">
+          <Scope
+            :include="['-', '2', '1', '0']"
+            type="select"
+            v-model="query.scope"
+            @change="search"
+          />
         </div>
       </div>
       <ul class="ul-grid" :class="[cols]" v-if="table.data.length > 0">
@@ -46,6 +46,13 @@
         </li>
       </ul>
       <a-empty v-else />
+      <div class="flex">
+        <a-pagination
+          v-model="query.pageNum"
+          :pageSize="query.pageSize"
+          :total="query.total"
+        ></a-pagination>
+      </div>
     </a-card>
     <a-image-preview-group
       v-model:visible="visible"
@@ -57,6 +64,7 @@
 
 <script setup lang="ts">
 import { ISkin, listSkins } from "@/api/service/skin";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const emit = defineEmits(["select"]);
 const skinId = defineModel<string>();
@@ -73,7 +81,8 @@ const props = withDefaults(
 const visible = ref();
 const current = ref<ISkin>();
 const query = useQuery<ISkin>({
-  pageSize: 50
+  pageSize: 50,
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 const table = useTable<ISkin>();
 
@@ -89,10 +98,9 @@ const search = () => {
   query.value.pageNum = 1;
   getSkin();
 };
-onMounted(() => {
-  if (props.themeId) query.value.groupsId = props.themeId;
-  getSkin();
-});
+// onMounted(() => {
+//   getSkin();
+// });
 
 const selectSkin = (item: ISkin) => {
   current.value = item;
@@ -103,6 +111,16 @@ const preview = (item: ISkin) => {
   selectSkin(item);
   visible.value = true;
 };
+
+watch(
+  () => props.themeId,
+  () => {
+    if (props.themeId) {
+      query.value.groupsId = props.themeId;
+      getSkin();
+    }
+  }
+);
 </script>
 
 <style lang="scss" scoped>

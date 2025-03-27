@@ -54,6 +54,7 @@ import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
 import { loadFontFamily, loadResolution, resolutionList } from "./init";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
+import Contextmenu from "@/components/common/Contextmenu.vue";
 
 const left = ref(0.2);
 const right = ref(0.7);

@@ -1,8 +1,13 @@
 <template>
   <div>
     <div class="flex gap-4 mb-4">
-      <a-input @press-enter="search" v-model="query.keyword"></a-input>
-      <a-button @click="search" type="primary">搜索</a-button>
+      <a-input-search
+        @search="search"
+        allow-clear
+        @press-enter="search"
+        v-model="query.keyword"
+      ></a-input-search>
+      <a-button @click="search" type="primary">{{ tc["搜索"] }}</a-button>
     </div>
     <a-table
       v-model:selected-keys="modelValue"
@@ -37,7 +42,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const modelValue = defineModel<string[]>("modelValue");
 const emit = defineEmits(["change"]);
-
+const tc = translate("公共模块");
 const table = useTable({
   rowKey: "mediaId",
   data: [],
@@ -49,9 +54,12 @@ const query = useQuery({
   pageNum: 1,
   pageSize: 10,
   total: 0,
-  mType: ["0", "1", "2", "3"],
+  // mType: ["0"],
   keyword: "",
-  scope: ENUM_DATA_SCOPE.THIS_SHOP
+  scope: ENUM_DATA_SCOPE.THIS_SHOP,
+  mType: ["3", "1"],
+  status: "",
+  storeId: ""
 });
 
 const list = async () => {

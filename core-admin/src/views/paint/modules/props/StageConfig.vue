@@ -39,7 +39,6 @@
 </template>
 
 <script lang="ts" setup>
-import XCollapse from "@/components/admin/index.vue";
 import {
   currentStage,
   setChildCenter,

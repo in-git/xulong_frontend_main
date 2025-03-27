@@ -3,9 +3,7 @@
     <div class="flex justify-between items-center h-full" style="height: 42px">
       <div class="flex">
         <div class="flex">
-          <a-input v-model="themForm.themeName" allow-clear>
-            <template #prepend> {{ t["标题"] }} </template>
-          </a-input>
+          <a-input v-model="themForm.themeName" allow-clear> </a-input>
           <a-divider direction="vertical"></a-divider>
           <a-link class="text-nowrap" @click="visible = true"> {{ tc["背景"] }} </a-link>
         </div>

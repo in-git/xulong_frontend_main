@@ -36,9 +36,7 @@
             class="absolute bottom-4 right-4 flex gap-8"
           >
             <!-- <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button> -->
-            <a-button @click="editItem">
-              {{ tc["编辑"] }}
-            </a-button>
+            <a-button @click="editItem"> 设置 </a-button>
             <a-button type="primary" @click="drawItem">
               {{ tc["绘制"] }}
             </a-button>
