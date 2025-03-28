@@ -27,7 +27,7 @@
         @page-change="pageChange"
       >
         <template #operation="{ record }">
-          <div class="flex gap-2 justify-center" v-if="record.depId === store.$state.user.deptId">
+          <div class="flex gap-2 justify-center" v-if="record.deptId === store.$state.user.deptId">
             <a-button size="mini" @click="edit(record[table.rowKey])">
               <IconEdit />
             </a-button>

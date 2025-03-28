@@ -34,7 +34,6 @@
 </template>
 
 <script setup lang="ts">
-import { queryModel } from "@/api/service/model/model";
 import { light } from "@/api/service/priceTag/priceTag";
 import HardwareUpdate from "@/components/common/HardwareUpdate.vue";
 import { lightColor } from "@/data/system/selection";
@@ -44,30 +43,10 @@ const lightConfig = ref({
   times: 1,
   color: "1"
 });
-
-const ratioList = ref<any[]>([]);
 const flashModal = ref(false);
-
-const getModelList = async () => {
-  if (ratioList.value.length === 0) {
-    const res = await queryModel();
-    ratioList.value = res.data.map((e: any) => {
-      return {
-        label: e.description,
-        value: e.id
-      };
-    });
-  }
-};
-
 const props = defineProps<{
   selectedKeys: string[];
 }>();
-
-onMounted(() => {
-  getModelList();
-});
-
 /**
  * 注释: 闪灯
  *
