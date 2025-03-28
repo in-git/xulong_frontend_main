@@ -8,7 +8,6 @@ import router, { loadServiceComponents } from "./router/index";
 
 import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";
-// import "in-less";
 import { getLangList } from "./i18n";
 
 const app = createApp(App);

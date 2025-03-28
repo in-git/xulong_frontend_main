@@ -1,6 +1,12 @@
 <template>
   <div class="pb-5">
-    <a-page-header @back="goBack" title="下发"> </a-page-header>
+    <a-page-header @back="goBack">
+      <template #title>
+        <div class="flex gap-2">
+          <h2>返回</h2>
+        </div>
+      </template>
+    </a-page-header>
     <a-card title="" class="mb-4" :bodyStyle="{ height: '300px', overflow: 'auto' }">
       <template #title>
         <h2>选择设备</h2>

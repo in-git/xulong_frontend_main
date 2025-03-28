@@ -20,7 +20,7 @@
           ></a-input-search>
         </div>
         <div class="w-[140px]">
-          <Scope :include="['-', '2', '4']" type="select" v-model="query.scope" @change="search" />
+          <Scope :include="['-', '0', '4']" type="select" v-model="query.scope" @change="search" />
         </div>
       </div>
       <ul class="ul-grid" :class="[cols]" v-if="table.data.length > 0">
@@ -77,7 +77,7 @@ const visible = ref();
 const current = ref<ISkin>();
 const query = useQuery<ISkin>({
   pageSize: 50,
-  scope: ENUM_DATA_SCOPE.THIS_SHOP
+  scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED
 });
 const table = useTable<ISkin>();
 
@@ -122,7 +122,7 @@ watch(
 .ul-grid {
   @apply grid sm:gap-4 gap-2;
   li {
-    @apply flex flex-col overflow-hidden relative cursor-pointer text-center bg-slate-300;
+    @apply flex flex-col overflow-hidden relative cursor-pointer text-center bg-slate-200;
 
     img {
       @apply object-contain;
