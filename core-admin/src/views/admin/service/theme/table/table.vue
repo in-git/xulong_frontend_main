@@ -2,7 +2,7 @@
   <div>
     <TableHead />
     <a-card v-if="table.data.length > 0" :bordered="false" class="mt-2" :loading="table.loading">
-      <ul class="g-4 w-full grid sm:grid-cols-4 lg:grid-cols-6 gap-[12px]">
+      <ul class="w-full grid grid-cols-3 lg:grid-cols-6 gap-[12px]">
         <li
           v-for="(item, key) in table.data"
           :key="key"
@@ -29,25 +29,27 @@
               <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
 
               <template v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP">
-                <a-button @click.stop="del(item)">
-                  <IconDelete />
-                </a-button>
-                <a-button @click.stop="selectTheme(item)">
-                  <IconEdit />
-                </a-button>
-                <a-dropdown @click.stop>
-                  <a-button>
-                    <IconDown></IconDown>
+                <a-button-group>
+                  <a-button @click.stop="del(item)">
+                    <IconDelete />
                   </a-button>
-                  <template #content>
-                    <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
-                    <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
-                    <a-doption @click="defaultTheme(item)">
-                      {{ tc["解绑主题"] }}
-                      <IconUnlock />
-                    </a-doption>
-                  </template>
-                </a-dropdown>
+                  <a-button @click.stop="selectTheme(item)">
+                    <IconEdit />
+                  </a-button>
+                  <a-dropdown @click.stop>
+                    <a-button>
+                      <IconDown></IconDown>
+                    </a-button>
+                    <template #content>
+                      <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
+                      <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
+                      <a-doption @click="defaultTheme(item)">
+                        {{ tc["解绑主题"] }}
+                        <IconUnlock />
+                      </a-doption>
+                    </template>
+                  </a-dropdown>
+                </a-button-group>
               </template>
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>

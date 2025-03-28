@@ -37,7 +37,6 @@
 
 <script setup lang="ts">
 import { previewQrCode } from "@/api/service/utils";
-import XCollapse from "@/components/admin/XCollapse.vue";
 import { currentShape } from "@/data/bus/shapes";
 import { colorList } from "@/data/system/selection";
 

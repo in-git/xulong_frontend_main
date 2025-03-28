@@ -131,7 +131,6 @@
 
 <script setup lang="ts">
 import { getFonts } from "@/api/service/home";
-import XCollapse from "@/components/admin/XCollapse.vue";
 import { currentShape } from "@/data/bus/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
