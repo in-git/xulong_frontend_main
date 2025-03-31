@@ -225,7 +225,7 @@ export const scopeOptions = [
     value: "4"
   },
   {
-    label: tc.value["上级共享"],
+    label: tc.value["超级管理员共享"],
     value: "5"
   }
 ];
