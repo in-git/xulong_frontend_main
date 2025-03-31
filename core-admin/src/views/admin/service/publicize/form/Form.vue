@@ -56,7 +56,8 @@
       </a-card>
 
       <a-card v-else-if="step === 2" :title="tc['素材']">
-        <div>
+        <LcdDeviceSelector v-model:objects="form.objects" v-model:type="form.type" />
+        <!-- <div>
           <div class="flex justify-between items-center mb-4">
             <div>
               <a-radio-group
@@ -80,7 +81,7 @@
               </template>
             </a-card>
           </div>
-        </div>
+        </div> -->
       </a-card>
 
       <a-card v-else-if="step === 3" :title="tc['选择时间']" :body-style="bodyStyle">

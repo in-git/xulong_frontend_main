@@ -20,22 +20,9 @@ import { DeviceTypeEnum } from "@/enum/system.enum";
 const type = defineModel<DeviceTypeEnum>("type");
 const tc = translate("公共模块");
 const objects = defineModel<string[]>("objects");
-const visible = defineModel<boolean>();
 const clear = () => {
   objects.value = [];
-  objects.value = [];
 };
-
-watch(
-  visible,
-  () => {
-    clear();
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-);
 </script>
 
 <style lang="scss" scoped></style>

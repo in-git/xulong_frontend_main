@@ -17,15 +17,15 @@
 
 <script setup lang="ts">
 import { fetchLabelOptions } from "@/api/service/lcd-device/lcd-device";
-import { SelectOptionData } from "@arco-design/web-vue";
-import { ref, onMounted, onUnmounted } from "vue";
+import { LabelValue } from "@arco-design/web-vue/es/tree-select/interface";
+import { ref, onMounted } from "vue";
 
-const modelValue = defineModel<string[]>("modelValue");
+const modelValue = defineModel<string[]>();
 
 const emit = defineEmits(["change"]);
-const options = ref<SelectOptionData[]>([]);
+const options = ref<LabelValue[]>([]);
 
-const selectItem = (item: SelectOptionData) => {
+const selectItem = (item: LabelValue) => {
   const v = `${item.value}`;
   if (!modelValue.value) return;
   if (modelValue?.value.includes(v)) {
