@@ -3,17 +3,19 @@
     <div class="flex gap-4">
       <div class="flex-1">
         <a-row :gutter="24">
-          <a-col :span="24">
-            <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
-              <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
-                <template #option="{ record }">
-                  <a-button type="text" @click="selectNewStation(record)">
-                    <IconCheck />
-                  </a-button>
-                </template>
-              </a-table>
-            </a-card>
-          </a-col>
+          <div v-auth>
+            <a-col :span="24">
+              <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
+                <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
+                  <template #option="{ record }">
+                    <a-button type="text" @click="selectNewStation(record)">
+                      <IconCheck />
+                    </a-button>
+                  </template>
+                </a-table>
+              </a-card>
+            </a-col>
+          </div>
           <a-col :span="24">
             <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
               <a-form-item

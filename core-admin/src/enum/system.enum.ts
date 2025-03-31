@@ -12,8 +12,11 @@ export enum ScheduleTypeEnum {
 
 /* 设备类型 */
 export enum DeviceTypeEnum {
-  ALL = "2",
-  GROUP = "1",
+  /* 全部 */
+  ALL = "1",
+  /* 分组 */
+  GROUP = "2",
+  /* 自定义选择 */
   CUSTOM = "0"
 }
 
