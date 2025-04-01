@@ -1,3 +1,6 @@
+import { getTemplate } from "@/api/service/template/template";
+import { downloadText } from "./utils";
+
 export const useUploadFile = (accept?: string) => {
   const input = document.createElement("input");
   input.hidden = true;
@@ -66,4 +69,12 @@ export const base64toFile = (base64String: string, filename: string): File => {
   const file = new File([blob], filename, { type: "application/octet-stream" });
 
   return file;
+};
+
+/* 统一下载模板数据,传一个下载一个，传数组批量下载 */
+export const downloadConfig = async (templateId: string | string[]) => {
+  if (typeof templateId === "string") {
+    const data = await getTemplate(templateId);
+    downloadText(data.data.templateData, "config.json");
+  }
 };

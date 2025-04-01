@@ -55,6 +55,7 @@ import { directions } from "./create-template/create-template";
 import { loadFontFamily, loadResolution, resolutionList } from "./init";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import Contextmenu from "@/components/common/Contextmenu.vue";
+import { convertLargeNumbers } from "@/utils/format";
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -80,6 +81,7 @@ const patchField = (templateList: IShapeProps) => {
     return e;
   });
 };
+
 const loadTemplate = async () => {
   const queryObj: any = router.query;
   /* 如果存在模板就加载模板，否则加载本地模板 */
@@ -100,7 +102,7 @@ const loadTemplate = async () => {
     }
     const { templateData, templateName } = templateInfo;
 
-    const { stage, templateList } = JSON.parse(templateData);
+    const { stage, templateList } = JSON.parse(convertLargeNumbers(templateData));
 
     const newTemplate = [
       {

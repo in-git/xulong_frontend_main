@@ -53,12 +53,13 @@
 import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 
-import { downloadText } from "@/utils/utils";
 import { nanoid } from "nanoid";
 import { useRouter } from "vue-router";
 import { Modal } from "@arco-design/web-vue";
 import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
+import { convertLargeNumbers } from "@/utils/format";
+import { downloadConfig } from "@/utils/file";
 
 const t = translate("模板模块");
 const tc = translate("公共模块");
@@ -97,7 +98,7 @@ const preview = () => {
 };
 
 const exportJson = () => {
-  downloadText(JSON.stringify(stageConfig.value), "CONFIG.json");
+  downloadConfig(stageConfig.value.id);
 };
 </script>
 

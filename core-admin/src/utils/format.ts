@@ -13,3 +13,27 @@ export function formatBytes(bytes: number, decimals: number = 2): string {
 
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
 }
+function convertLargeNumbers(obj: any): any {
+  if (typeof obj === "object" && obj !== null) {
+    if (Array.isArray(obj)) {
+      return obj.map(convertLargeNumbers);
+    }
+    const newObj: { [key: string]: any } = {};
+    for (const [key, value] of Object.entries(obj)) {
+      if (
+        typeof value === "number" &&
+        (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER)
+      ) {
+        newObj[key] = BigInt(value);
+      } else if (typeof value === "object" && value !== null) {
+        newObj[key] = convertLargeNumbers(value);
+      } else {
+        newObj[key] = value;
+      }
+    }
+    return newObj;
+  }
+  return obj;
+}
+
+export { convertLargeNumbers };

@@ -15,7 +15,8 @@
       :pagination="{
         current: query.pageNum,
         total: query.total,
-        pageSize: query.pageSize
+        pageSize: query.pageSize,
+        showTotal: true
       }"
       :scroll="{ x: '120%' }"
       @page-size-change="pageSizeChange"

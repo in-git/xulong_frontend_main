@@ -1,8 +1,5 @@
 import { getToken } from "@/store/modules/user/utils";
 
-// eslint-disable-next-line import/no-cycle
-import { listResolution } from "@/api/service/priceTag/priceTag";
-import { IResolution } from "@/api/service/resolution/types";
 import { getFonts } from "@/api/service/home";
 import { Font } from "@/api/service/font/types";
 import { queryModel, ResolutionModal } from "@/api/service/model/model";
