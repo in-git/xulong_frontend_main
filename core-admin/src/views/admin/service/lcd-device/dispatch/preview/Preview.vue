@@ -94,7 +94,8 @@ const bound = async () => {
   // 构建请求数据
   const data = {
     // 当前选中的模板 ID
-    themeId: currentGroup.value.groupsId,
+    //     templateId: currentGroup.value.groupsId,
+    templateId: currentGroup.value.groupsId,
     // 表单中的媒体 ID
     mediaId: form.value.mediaId,
     // 组件列表
