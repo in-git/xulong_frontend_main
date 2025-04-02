@@ -10,6 +10,11 @@
       :row-selection="{
         selectedRowKeys: keys
       }"
+      :pagination="{
+        total: query.total,
+        pageSize: query.pageSize,
+        pageNum: query.pageNum
+      }"
       @page-size-change="pageSizeChange"
       @page-change="pageChange"
     >
@@ -56,7 +61,7 @@ const pageChange = (page: number) => {
 };
 
 const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
+  query.value.pageSize = pageSize;
   list();
 };
 </script>

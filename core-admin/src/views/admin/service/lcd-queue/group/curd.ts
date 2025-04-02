@@ -1,11 +1,11 @@
 import { mediaGroupQueue, mediaQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { resetForm, showForm } from "../data/form";
-import { displayDetail, keys, query, queueQuery, table } from "./table";
+import { displayDetail, keys, query, table } from "./table";
 import { detailQuery, listDetail } from "../table/data";
 
 export const list = async () => {
   table.value.loading = true;
-  const data = await mediaGroupQueue(queueQuery.value);
+  const data = await mediaGroupQueue(query.value);
   query.value.total = data.total;
   table.value.data = data.rows;
   table.value.loading = false;

@@ -17,10 +17,4 @@ export const keys = ref<string[]>([]);
 
 export const queueGroup = useTable();
 
-export const queueQuery = useQuery({
-  history: "1",
-  batchName: "",
-  pageSize: 20
-});
-
 export const displayDetail = ref(false);
