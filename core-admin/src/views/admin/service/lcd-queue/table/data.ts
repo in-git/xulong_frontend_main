@@ -10,6 +10,7 @@ export const listDetail = async () => {
   const data = await mediaQueue(detailQuery.value);
   detailData.value.data = data.rows;
   detailData.value.loading = false;
+  detailQuery.value.total = data.total;
 };
 export const searchDetail = async () => {
   detailQuery.value.pageNum = 1;

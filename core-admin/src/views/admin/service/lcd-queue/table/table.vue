@@ -42,16 +42,15 @@ import { formatColumns, getOptionLabel } from "@/utils/form";
 
 import router from "@/router";
 import columns from "../data/detail.column";
-import { list } from "../group/curd";
 import { triggerTypeOptions } from "../data/options";
 
 import TableHead from "./TableHead.vue";
-import { detailData, detailQuery } from "./data";
+import { detailData, detailQuery, listDetail } from "./data";
 import { getQueueStatus } from "@/data/system/status";
 
 const pageChange = (page: number) => {
   detailQuery.value.pageNum = page;
-  list();
+  listDetail();
 };
 const detail = (name: string) => {
   router.push({
@@ -63,7 +62,7 @@ const detail = (name: string) => {
 };
 const pageSizeChange = (pageSize: number) => {
   detailQuery.value.pageNum = pageSize;
-  list();
+  listDetail();
 };
 </script>
 

@@ -1,4 +1,4 @@
-import { mediaGroupQueue, mediaQueue } from "@/api/service/lcd-queue/lcdQueue";
+import { mediaGroupQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { resetForm, showForm } from "../data/form";
 import { displayDetail, keys, query, table } from "./table";
 import { detailQuery, listDetail } from "../table/data";

@@ -13,8 +13,8 @@
           />
         </div>
 
-        <div class="flex items-center">
-          <div class="mr-4">{{ t["状态"] }}</div>
+        <div class="flex items-center gap-4 text-nowrap">
+          <div>{{ t["状态"] }}</div>
           <a-select
             class="w-[200px]"
             @change="searchDetail"
