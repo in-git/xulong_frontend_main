@@ -48,7 +48,7 @@ import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
 import { resetQuery } from "./data/table";
-import StorageTranslate from "../../components/StorageTranslate.vue";
+import StorageTranslate from "./bulk-options/StorageTranslate.vue";
 
 const t = translate("公共模块");
 

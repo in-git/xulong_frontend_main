@@ -1,6 +1,6 @@
 <template>
   <div class="allocate">
-    <a-tabs>
+    <!-- <a-tabs>
       <a-tab-pane key="file" :title="t['批量迁移']">
         <div
           class="upload flex justify-center items-center flex-col"
@@ -34,8 +34,10 @@
           </div>
         </div>
       </a-tab-pane>
-    </a-tabs>
-
+    </a-tabs> -->
+    <BulkOperation url="/station/station/warehouse/xlsx" @success="success">
+      <h3>上传文件，批量入库</h3>
+    </BulkOperation>
     <a-modal v-model:visible="modal" title="Result">
       <template v-if="result">
         <UploadResult v-bind="result" />
@@ -46,29 +48,16 @@
 
 <script setup lang="ts">
 import { fileTemplate, updateFile } from "@/api/service/utils";
-import { useUploadFile } from "@/utils/file";
-import UploadResult from "@/views/admin/components/UploadResult.vue";
-import { Message } from "@arco-design/web-vue";
+import UploadResult from "@/components/bulkOperation/UploadResult.vue";
+import { FileItem, Message } from "@arco-design/web-vue";
 const t = translate("基站管理");
-//
-const transferTemplateDownload = async () => {
-  await fileTemplate("/station/station/shift/xlsx");
-  Message.success("Success");
-};
 
 const modal = ref(false);
 const result = ref();
-const uploadFile = async (url: string) => {
-  const file = await useUploadFile(".xlsx");
-  const { data } = await updateFile(file, url);
 
-  result.value = data.data;
-
-  if (data.code === 200) {
-    modal.value = true;
-  } else {
-    Message.warning(data.msg);
-  }
+const success = (data: FileItem) => {
+  result.value = data.response.data;
+  modal.value = true;
 };
 </script>
 

@@ -48,7 +48,7 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 
 import { userStore } from "@/store/modules/user/user";
 import { useUploadFile } from "@/utils/file";
-import UploadResult from "@/views/admin/components/UploadResult.vue";
+import UploadResult from "@/components/bulkOperation/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
 
 const tc = translate("公共模块");

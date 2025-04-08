@@ -40,7 +40,7 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 
 import { getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
-import UploadResult from "@/views/admin/components/UploadResult.vue";
+import UploadResult from "@/components/bulkOperation/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
 
 import { showBatchUpdate } from "./bus";

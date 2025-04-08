@@ -32,7 +32,6 @@ import { triggerOptions } from "@/data/system/options";
 import { detailQuery, searchDetail } from "./data";
 import { translateOptions } from "@/utils/form";
 
-const tc = translate("公共模块");
 const t = translate("下发记录");
 </script>
 

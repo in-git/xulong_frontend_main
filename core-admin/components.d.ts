@@ -7,6 +7,8 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
+    BatchMigration: (typeof import("./src/components/bulkOperation/BulkOperation.vue"))["default"]
+    BulkOperation: typeof import('./src/components/bulkOperation/BulkOperation.vue')['default']
     ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
     CommonUpload: typeof import('./src/components/common/CommonUpload.vue')['default']
     Contextmenu: typeof import('./src/components/common/Contextmenu.vue')['default']
@@ -29,6 +31,8 @@ declare module 'vue' {
     StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
+    Uploader: typeof import('./src/components/common/Uploader.vue')['default']
+    UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
     XCollapse: typeof import('./src/components/common/XCollapse.vue')['default']
     XImage: typeof import('./src/components/common/XImage.vue')['default']

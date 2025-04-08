@@ -60,51 +60,44 @@
               </a-form-item>
             </div>
             <a-form-item :label="t['数据导入导出']">
-              <a-popover trigger="click" position="bottom">
-                <a-button :disabled="keys.length === 0"> {{ t["迁移"] }} </a-button>
-                <template #content>
-                  <div class="flex justify-between mb-4">
-                    <div>{{ tc["选择门店"] }}</div>
-                    <div class="flex">
-                      <a-button @click="fetchStoreData(true)">{{ tc["刷新"] }}</a-button>
-                      <a-button :disabled="!storeId" @click="translateToStore">{{
-                        tc["确定"]
-                      }}</a-button>
+              <a-button-group>
+                <a-popover trigger="click" position="bottom">
+                  <a-button :disabled="keys.length === 0"> {{ t["迁移"] }} </a-button>
+                  <template #content>
+                    <div class="flex justify-between mb-4">
+                      <div>{{ tc["选择门店"] }}</div>
+                      <div class="flex">
+                        <a-button @click="fetchStoreData(true)">{{ tc["刷新"] }}</a-button>
+                        <a-button :disabled="!storeId" @click="translateToStore">{{
+                          tc["确定"]
+                        }}</a-button>
+                      </div>
                     </div>
-                  </div>
-                  <StoreSelector v-model="storeId" mode="list"></StoreSelector>
-                </template>
-              </a-popover>
-              <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
-                {{ t["升级"] }}
-              </a-button>
-              <a-popover trigger="click" position="bottom">
-                <a-button>
-                  {{ t["数据导入导出"] }}
-                  <IconDown />
+                    <StoreSelector v-model="storeId" mode="list"></StoreSelector>
+                  </template>
+                </a-popover>
+                <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
+                  {{ t["升级"] }}
                 </a-button>
-                <template #content>
-                  <div class="w-fit flex flex-col gap-2">
-                    <BatchUpgrade v-bind="updateConfig" />
-                    <a-button @click="relations">
-                      {{ t["绑定关系"] }}
-                      <template #icon>
-                        <IconDownload />
-                      </template>
-                    </a-button>
-                    <a-button @click="manifest">
-                      {{ t["设备清单"] }}
-                      <template #icon>
-                        <IconDownload />
-                      </template>
-                    </a-button>
-                  </div>
-                </template>
-              </a-popover>
-              <a-button @click="translateModal = true"> {{ t["分配"] }}</a-button>
-              <a-button :disabled="keys.length <= 0" @click="recycleDevice" v-if="false">
-                {{ tc["回收"] }}
-              </a-button>
+
+                <a-button @click="relations">
+                  {{ t["绑定关系"] }}
+                  <template #icon>
+                    <IconDownload />
+                  </template>
+                </a-button>
+                <a-button @click="manifest">
+                  {{ t["设备清单"] }}
+                  <template #icon>
+                    <IconDownload />
+                  </template>
+                </a-button>
+                <BatchUpgrade />
+                <Transfer />
+                <a-button :disabled="keys.length <= 0" @click="recycleDevice" v-if="false">
+                  {{ tc["回收"] }}
+                </a-button>
+              </a-button-group>
             </a-form-item>
           </div>
         </div>
@@ -146,9 +139,6 @@
       </div>
     </a-card>
 
-    <a-modal v-model:visible="translateModal" :title="t['转移入库']">
-      <StorageTranslate v-bind="translateProps" />
-    </a-modal>
     <Time v-model="displayLink"></Time>
   </div>
 </template>
@@ -163,9 +153,7 @@ import {
   lcdRecover
 } from "@/api/service/lcd-device/lcd-device";
 
-import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
-import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
-
+import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
 import { translateOptions } from "@/utils/form";
 import { create, list } from "../data/curd";
 import { upgradeModal } from "../data/form";
@@ -178,6 +166,7 @@ import Scope from "@/components/selector/Scope.vue";
 import StoreSelector from "@/components/selector/StoreSelector.vue";
 import { fetchStoreData } from "@/api/selector/selector";
 import { Message } from "@arco-design/web-vue";
+import Transfer from "../bulk-options/Transfer.vue";
 
 const displayLink = ref();
 
@@ -191,13 +180,6 @@ const translateToStore = async () => {
     translateModal.value = false;
     list();
   }
-};
-const updateConfig = {
-  uploadType: "0",
-  downloadType: "",
-  downloadLink: `/media/device/xlsx`,
-  uploadLink: `/media/device/xlsx`,
-  uploadText: "批量绑定LCD"
 };
 
 const recycleDevice = () => {
@@ -223,17 +205,6 @@ const combinedScreen = () => {
 };
 const relations = () => {
   lcdRelations();
-};
-/* 转移，入库 */
-const translateProps = {
-  upload: {
-    migration: "/media/device/shift/xlsx",
-    storage: "/media/device/warehouse/xlsx"
-  },
-  download: {
-    migration: "/media/device/shift/xlsx",
-    storage: "/media/device/warehouse/xlsx"
-  }
 };
 
 const translateModal = ref(false);

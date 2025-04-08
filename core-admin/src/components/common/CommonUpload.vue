@@ -1,44 +1,44 @@
 <template>
-  <div>
-    <a-upload
-      v-model:fileList="fileList"
-      :name="name"
-      :multiple="multiple"
-      :draggable="draggable"
-      :action="`${BASE_URL}${url}`"
-      @drop="handleDrop"
-      :directory="directory"
-      @success="success"
-      :accept="accept"
-      :headers="{
-        Authorization: getToken()
-      }"
-    >
-      <template #upload-button>
-        <div class="w-[300px] text-center">
-          <slot>
-            <div>{{ tc["文件上传"] }}</div>
-            <div class="text-[2rem]">
-              <icon-upload />
-            </div>
-          </slot>
-
-          <div class="flex justify-between">
-            <div>{{ tc["允许拖拽上传"] }}</div>
-            <a-checkbox disabled :defaultChecked="draggable" />
-          </div>
-          <div class="flex justify-between">
-            <span>{{ tc["允许多文件"] }}</span>
-            <a-checkbox disabled :defaultChecked="multiple" />
-          </div>
-          <div class="flex justify-between">
-            <span>{{ tc["允许上传文件夹"] }}</span>
-            <a-checkbox disabled :value="directory" :defaultChecked="directory" />
-          </div>
+  <a-upload
+    v-model:fileList="fileList"
+    :name="name"
+    :multiple="multiple"
+    :draggable="draggable"
+    :action="`${BASE_URL}${url}`"
+    @drop="handleDrop"
+    :directory="directory"
+    @success="success"
+    :show-file-list="showFileList"
+    :accept="accept"
+    class="h-full"
+    :headers="{
+      Authorization: getToken()
+    }"
+  >
+    <template #upload-button>
+      <slot>
+        <div class="text-[2rem] text-center w-full">
+          <icon-upload />
         </div>
-      </template>
-    </a-upload>
-  </div>
+        <div>{{ tc["文件上传"] }}</div>
+      </slot>
+      <a-divider></a-divider>
+      <div class="w-full text-center text-gray-300">
+        <div class="flex justify-between">
+          <div>{{ tc["允许拖拽上传"] }}</div>
+          <a-checkbox disabled :defaultChecked="draggable" />
+        </div>
+        <div class="flex justify-between">
+          <span>{{ tc["允许多文件"] }}</span>
+          <a-checkbox disabled :defaultChecked="multiple" />
+        </div>
+        <div class="flex justify-between">
+          <span>{{ tc["允许上传文件夹"] }}</span>
+          <a-checkbox disabled :value="directory" :defaultChecked="directory" />
+        </div>
+      </div>
+    </template>
+  </a-upload>
 </template>
 <script lang="ts" setup>
 import { getToken } from "@/store/modules/user/utils";
@@ -61,6 +61,7 @@ withDefaults(
     directory?: boolean;
     draggable?: boolean;
     multiple?: boolean;
+    showFileList?: boolean;
   }>(),
   {
     url: uploadURL,

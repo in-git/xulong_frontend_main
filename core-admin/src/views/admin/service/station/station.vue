@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import StorageTranslate from "@/views/admin/components/StorageTranslate.vue";
+import StorageTranslate from "@/views/admin/service/lcd-device/bulk-options/StorageTranslate.vue";
 import { getStationList, resetQuery, showStation, searchStation } from "./data";
 import StationForm from "./form/Form.vue";
 import { resetForm } from "./form/data";

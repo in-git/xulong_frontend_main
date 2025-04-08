@@ -26,7 +26,7 @@
 import { fileTemplate, updateFile } from "@/api/service/utils";
 
 import { useUploadFile } from "@/utils/file";
-import UploadResult from "@/views/admin/components/UploadResult.vue";
+import UploadResult from "@/components/bulkOperation/UploadResult.vue";
 import { Message } from "@arco-design/web-vue";
 
 const t = translate("价签管理");
