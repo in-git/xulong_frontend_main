@@ -83,8 +83,6 @@
         <AuditVue />
       </a-modal>
     </div> -->
-
-    <BatchUpdate></BatchUpdate>
   </div>
 </template>
 
@@ -96,7 +94,6 @@ import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 
 import router from "@/router";
-import BatchUpdate from "./batch-update/BatchUpdate.vue";
 import { setProfile } from "@/api/service/user/utils";
 
 const t = translate("系统主页");

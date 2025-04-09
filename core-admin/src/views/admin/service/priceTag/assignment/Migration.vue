@@ -12,7 +12,6 @@
 </template>
 
 <script setup lang="ts">
-import UploadResult from "@/components/bulkOperation/UploadResult.vue";
 import { FileItem, Message } from "@arco-design/web-vue";
 
 const t = translate("价签管理");

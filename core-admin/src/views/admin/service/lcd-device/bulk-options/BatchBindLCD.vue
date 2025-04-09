@@ -17,8 +17,6 @@
 </template>
 
 <script setup lang="ts">
-import { FileItem, Message } from "@arco-design/web-vue";
-
 const t = translate("系统主页");
 const batchAddTagResult = ref();
 const resultModel = ref();

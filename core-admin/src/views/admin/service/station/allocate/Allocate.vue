@@ -47,8 +47,6 @@
 </template>
 
 <script setup lang="ts">
-import { fileTemplate, updateFile } from "@/api/service/utils";
-import UploadResult from "@/components/bulkOperation/UploadResult.vue";
 import { FileItem, Message } from "@arco-design/web-vue";
 const t = translate("基站管理");
 
