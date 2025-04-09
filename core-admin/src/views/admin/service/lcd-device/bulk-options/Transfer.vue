@@ -1,13 +1,15 @@
 <template>
   <div>
-    <a-button @click="modal = true" :disabled="keys.length === 0"> {{ t["分配"] }}</a-button>
+    <a-button @click="modal = true"> {{ t["分配"] }}</a-button>
 
     <a-modal v-model:visible="modal" width="800px" :footer="false" :title="t['分配']">
       <div class="flex gap-4 min-h-[400px]">
         <a-card class="flex-1">
           <a-alert class="mb-2"> 将选中的价签转入到指定门店 </a-alert>
           <StoreSelector @change="selectStore" mode="list"></StoreSelector>
-          <a-button type="primary" @click="translateToStore" :disabled="!storeId">确定</a-button>
+          <a-button type="primary" @click="translateToStore" class="mt-2" :disabled="!storeId"
+            >确定</a-button
+          >
         </a-card>
         <div class="w-[300px]">
           <BulkOperation @success="success" url="/media/device/shift/xlsx">

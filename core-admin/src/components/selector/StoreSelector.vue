@@ -78,7 +78,11 @@ const onSelect = (data: any) => {
 };
 
 onMounted(() => {
-  getList();
+  if (props.mode === "list") {
+    getList();
+  } else {
+    fetchStoreData();
+  }
 });
 </script>
 
