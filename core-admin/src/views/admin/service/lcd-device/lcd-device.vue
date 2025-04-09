@@ -29,9 +29,14 @@
       <div class="flex">
         <FormVue class="flex-1"></FormVue>
         <div class="flex-1" v-auth v-if="!form.mediaId">
-          <StorageTranslate v-bind="translateProps" />
+          <BulkOperation @success="onSuccess" url="/media/device/warehouse/xlsx">
+            <h4>上传文件，批量新增</h4>
+          </BulkOperation>
         </div>
       </div>
+    </a-modal>
+    <a-modal v-model:visible="resultModel" title="结果">
+      <UploadResult v-bind="result" />
     </a-modal>
     <Upgrade />
   </div>
@@ -48,10 +53,11 @@ import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
 import { resetQuery } from "./data/table";
-import StorageTranslate from "./bulk-options/StorageTranslate.vue";
+import { FileItem } from "@arco-design/web-vue";
 
 const t = translate("公共模块");
-
+const resultModel = ref();
+const result = ref();
 watch(dispatchModal, (v) => {
   if (!v) {
     clearCanvasData();
@@ -68,7 +74,10 @@ const translateProps = {
     storage: "/media/device/warehouse/xlsx"
   }
 };
-
+const onSuccess = (data: FileItem) => {
+  resultModel.value = true;
+  result.value = data.response?.data;
+};
 onUnmounted(() => {
   resetQuery();
 });

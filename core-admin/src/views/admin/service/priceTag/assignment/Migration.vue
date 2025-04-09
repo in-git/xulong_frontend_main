@@ -1,6 +1,6 @@
 <template>
   <div class="migration">
-    <BulkOperation url="/priceTag/priceTag/warehouse/xlsx" class="w-full" @success="onSuccess">
+    <BulkOperation url="/priceTag/priceTag/shift/xlsx" class="w-full" @success="onSuccess">
       <h3>上传文件，批量迁移</h3>
     </BulkOperation>
     <a-modal v-model:visible="visible" :title="t['结果']">

@@ -10,18 +10,24 @@
           <a-button type="primary" @click="translateToStore" :disabled="!storeId">确定</a-button>
         </a-card>
         <div class="w-[300px]">
-          <BulkOperation url="/media/device/shift/xlsx">
+          <BulkOperation @success="success" url="/media/device/shift/xlsx">
             <h3>上传文件，批量分配</h3>
           </BulkOperation>
         </div>
       </div>
+    </a-modal>
+
+    <a-modal v-model:visible="resultModel" title="结果">
+      <UploadResult v-bind="result" />
     </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { mediaShift } from "@/api/service/lcd-device/lcd-device";
-
+import { FileItem } from "@arco-design/web-vue";
+const resultModel = ref();
+const result = ref();
 const t = translate("LCD设备");
 const props = defineProps<{
   keys: string[];
@@ -36,6 +42,11 @@ const translateToStore = async () => {
     });
     modal.value = false;
   }
+};
+
+const success = (data: FileItem) => {
+  resultModel.value = true;
+  result.value = data.response?.data;
 };
 interface SelectedData {
   rowKeys: string[];

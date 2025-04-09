@@ -41,11 +41,11 @@
 
       <template #content>
         <a-card :bordered="false" style="width: 300px">
-          <h1 class="mb-4 mt-0">
+          <h2 class="mb-4 mt-0">
             {{ userInfo?.userName }}
-          </h1>
+          </h2>
 
-          <div class="flex justify-between">
+          <div class="flex justify-between mb-2">
             <span>
               {{ t["门店编号"] }}
             </span>
