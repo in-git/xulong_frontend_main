@@ -12,7 +12,8 @@
     :accept="accept"
     class="h-full"
     :headers="{
-      Authorization: getToken()
+      Authorization: getToken(),
+      data: data
     }"
   >
     <template #upload-button>
@@ -66,6 +67,7 @@ withDefaults(
     draggable?: boolean;
     multiple?: boolean;
     showFileList?: boolean;
+    data?: any;
   }>(),
   {
     url: uploadURL,

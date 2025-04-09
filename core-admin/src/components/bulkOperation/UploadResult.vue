@@ -40,8 +40,9 @@
         </a-card>
       </a-col>
     </a-row>
-    <a-divider>{{ t["错误原因"] }}</a-divider>
-    <a-table :data="tips" :columns="errorColumns"></a-table>
+    <a-card class="mt-2" :title="t['错误原因']">
+      <a-table :data="tips" :columns="errorColumns"></a-table>
+    </a-card>
   </div>
 </template>
 

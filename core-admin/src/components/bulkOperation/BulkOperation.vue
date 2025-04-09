@@ -4,7 +4,7 @@
       height: '100%'
     }"
   >
-    <CommonUpload :showFileList="false" :url="url" @success="success">
+    <CommonUpload :data="data" :showFileList="false" :url="url" @success="success">
       <div class="text-center">
         <div class="text-[2rem]">
           <icon-upload />
@@ -28,6 +28,7 @@ const props = withDefaults(
     /* 下载和上传的URL */
     url: string;
     allowDownload?: boolean;
+    data?: any;
   }>(),
   {
     allowDownload: true

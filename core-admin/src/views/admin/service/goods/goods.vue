@@ -87,6 +87,11 @@
         <a-tab-pane key="2" :title="t['拓展字段']">
           <extends-form />
         </a-tab-pane>
+        <a-tab-pane key="3" title="批量新增">
+          <BulkOperation type="0" url="/goods/goods/xlsx?type=0">
+            <h3>上传文件，批量新增</h3>
+          </BulkOperation>
+        </a-tab-pane>
       </a-tabs>
       <template v-if="!form.disable" #footer>
         <a-button type="primary" @click="submit">{{ tc["保存"] }}</a-button>

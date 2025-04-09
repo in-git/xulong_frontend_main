@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-popover position="bottom">
+    <a-popover position="bottom" trigger="click">
       <a-button> 商品批量改价 </a-button>
       <template #content>
         <BulkOperation url="/goods/goods/xlsx" class="w-[300px]">

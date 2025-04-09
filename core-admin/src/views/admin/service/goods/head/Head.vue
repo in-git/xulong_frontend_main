@@ -52,7 +52,6 @@
         </a-form-item>
 
         <a-form-item :label="tc['操作']">
-          <BatchAdditionOfProducts />
           <BatchPriceAdjustmentOfGoods />
           <a-button type="outline" @click="manifestFile">
             {{ t["导出商品清单"] }}

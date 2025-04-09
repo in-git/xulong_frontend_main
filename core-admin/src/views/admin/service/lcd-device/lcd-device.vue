@@ -29,14 +29,14 @@
       <div class="flex">
         <FormVue class="flex-1"></FormVue>
         <div class="flex-1" v-auth v-if="!form.mediaId">
-          <BulkOperation @success="onSuccess" url="/media/device/warehouse/xlsx">
+          <BulkUploadWithResult url="/media/device/warehouse/xlsx">
             <h4>上传文件，批量新增</h4>
-          </BulkOperation>
+          </BulkUploadWithResult>
+          <!-- <BulkOperation @success="onSuccess" url="/media/device/warehouse/xlsx"> 
+
+          </BulkOperation> -->
         </div>
       </div>
-    </a-modal>
-    <a-modal v-model:visible="resultModel" title="结果">
-      <UploadResult v-bind="result" />
     </a-modal>
     <Upgrade />
   </div>
@@ -53,31 +53,24 @@ import OldVersionDisPatch from "../device/dispatch.vue";
 import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
 import { resetQuery } from "./data/table";
-import { FileItem } from "@arco-design/web-vue";
 
 const t = translate("公共模块");
-const resultModel = ref();
-const result = ref();
 watch(dispatchModal, (v) => {
   if (!v) {
     clearCanvasData();
   }
 });
 /* 转移，入库 */
-const translateProps = {
-  upload: {
-    migration: "/media/device/shift/xlsx",
-    storage: "/media/device/warehouse/xlsx"
-  },
-  download: {
-    migration: "/media/device/shift/xlsx",
-    storage: "/media/device/warehouse/xlsx"
-  }
-};
-const onSuccess = (data: FileItem) => {
-  resultModel.value = true;
-  result.value = data.response?.data;
-};
+// const translateProps = {
+//   upload: {
+//     migration: "/media/device/shift/xlsx",
+//     storage: "/media/device/warehouse/xlsx"
+//   },
+//   download: {
+//     migration: "/media/device/shift/xlsx",
+//     storage: "/media/device/warehouse/xlsx"
+//   }
+// };
 onUnmounted(() => {
   resetQuery();
 });

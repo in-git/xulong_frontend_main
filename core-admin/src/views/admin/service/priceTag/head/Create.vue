@@ -91,15 +91,11 @@
         </a-form>
 
         <div v-auth class="w-[400px]">
-          <BulkOperation url="/priceTag/priceTag/warehouse/xlsx" @success="onSuccess">
+          <BulkUploadWithResult url="/priceTag/priceTag/warehouse/xlsx">
             <h3>上传文件，批量新增</h3>
-          </BulkOperation>
+          </BulkUploadWithResult>
         </div>
       </div>
-    </a-modal>
-
-    <a-modal v-model:visible="resultModel" title="结果">
-      <UploadResult v-bind="result" />
     </a-modal>
   </div>
 </template>
@@ -109,11 +105,8 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { form, showForm } from "../data/form";
 import { deviceColorList } from "@/data/system/selection";
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
-import { FileItem, FormInstance, SelectOption } from "@arco-design/web-vue";
+import { FormInstance, SelectOption } from "@arco-design/web-vue";
 
-const resultModel = ref();
-
-const result = ref();
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const formRef = ref<FormInstance>();
@@ -123,12 +116,6 @@ defineProps<{
   stationList: Array<SelectOption>;
 }>();
 
-const onSuccess = (data: FileItem) => {
-  result.value = data.response.data;
-  console.log(result.value);
-
-  resultModel.value = true;
-};
 const updateTag = async () => {
   if (form.value.tagId) {
     await updatePriceTag(form.value);
