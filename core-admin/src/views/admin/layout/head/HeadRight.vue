@@ -1,6 +1,6 @@
 <template>
   <div v-if="getToken()" class="flex gap-4 items-center">
-    <a-popover position="br">
+    <a-popover position="br" trigger="click">
       <a-button shape="circle">
         <icon-translate :size="18" />
       </a-button>
@@ -40,13 +40,10 @@
       </a-button>
 
       <template #content>
-        <a-card :bordered="false" style="width: 300px" :title="userInfo?.nickName">
-          <div class="flex justify-between">
-            <span> 账号 </span>
-            <div>
-              {{ userInfo?.userName }}
-            </div>
-          </div>
+        <a-card :bordered="false" style="width: 300px">
+          <h1 class="mb-4 mt-0">
+            {{ userInfo?.userName }}
+          </h1>
 
           <div class="flex justify-between">
             <span>

@@ -110,7 +110,6 @@ const onWheel = (e: WheelEvent) => {
 
 .canvas-container {
   width: 100%;
-  height: 100% !important;
   border: 1px solid #ddd;
   background-color: #f8f8f8;
   display: flex;

@@ -1,6 +1,6 @@
 <template>
   <div class="product">
-    <a-card :title="t['商品列表']" class="head">
+    <a-card :title="t['商品列表']" class="h-full">
       <template #extra>
         <a-input-search
           v-model="query.goodsName"
@@ -110,7 +110,6 @@ watch(dispatchModal, () => {
 
 <style lang="scss" scoped>
 .product {
-  width: 400px;
-  min-width: 300px;
+  width: 240px;
 }
 </style>

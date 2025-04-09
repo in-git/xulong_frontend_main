@@ -1,5 +1,5 @@
 <template>
-  <div class="templates">
+  <div class="templates xl:min-w-[300px] min-w-[200px]">
     <a-card :title="t['模板列表']" class="head">
       <template #extra>
         <a-input-search
@@ -32,7 +32,7 @@
         </LcdThemeSelector>
       </div>
       <a-spin :loading="loading" class="w-full" v-if="templateList?.length > 0">
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid xl:grid-cols-2 grid-cols-1 gap-4">
           <a-card
             v-for="item in templateList"
             :key="item.groupsId"
@@ -132,11 +132,9 @@ const pageSizeChange = (size: number) => {
 
 <style lang="scss" scoped>
 .templates {
-  width: 400px;
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  min-width: 350px;
 }
 
 .head {
@@ -148,7 +146,7 @@ const pageSizeChange = (size: number) => {
 
 .image-card {
   margin-bottom: 8px;
-
+  cursor: pointer;
   .image {
     background-color: #f8f5f6;
   }

@@ -31,7 +31,6 @@
         :width="canvasConfig.width!"
         :height="canvasConfig.height!"
         :background="canvasConfig.background"
-        @update:model-value="selectItem"
       >
       </CanvasContainer>
       <a-card v-else class="w-full">
@@ -59,7 +58,6 @@ import {
   themeList
 } from "../data/data";
 import { list } from "../../data/curd";
-import { DragBox } from "../../../theme/board/data/types";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");
@@ -78,6 +76,8 @@ const matchTheme = (): LcdTheme | undefined => {
     }
     return null;
   });
+  console.log(target);
+  
   if (target && target.image) {
     canvasConfig.value = target;
     componentList.value = target.image;
@@ -114,14 +114,15 @@ const bound = async () => {
   clearData();
 };
 
-const selectItem = async (item: DragBox) => {};
 const preview = async () => {
   const target = matchTheme();
 
   if (!target) return;
   const promiseArr = target.image?.map(async (v, i) => {
-    const data = await previewTheme(selectedProductIds.value[i], v.templateId);
-    v.imageSrc = data.data;
+    if(!v.placeholders||typeof v.placeholders === undefined){
+      const data = await previewTheme(selectedProductIds.value[i], v.templateId);
+      v.imageSrc = data.data;
+    }
     return v;
   });
   if (promiseArr) {
@@ -147,14 +148,14 @@ onUnmounted(() => {
 
 .preview-container {
   height: calc(100% - 52px);
-  @apply flex-1 flex gap-2;
-.sidebar-list{
-  @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
-}
+  @apply flex-1 flex gap-2  ;
+  .sidebar-list{
+    @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
+  }
   border-bottom: 1px solid #ddd;
   ul{
     li{
-      @apply cursor-pointer p-1 overflow-hidden ;
+      @apply p-1 overflow-hidden ;
       img{
         height: 100%;
         width: 100%;
