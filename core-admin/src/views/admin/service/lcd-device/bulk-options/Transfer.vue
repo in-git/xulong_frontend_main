@@ -1,18 +1,50 @@
 <template>
-  <a-popover trigger="click" position="bottom">
-    <a-button> {{ t["分配"] }}</a-button>
-    <template #content>
-      <div class="w-[300px]">
-        <BulkOperation url="/media/device/shift/xlsx">
-          <h3>上传文件，批量分配</h3>
-        </BulkOperation>
+  <div>
+    <a-button @click="modal = true" :disabled="keys.length === 0"> {{ t["分配"] }}</a-button>
+
+    <a-modal v-model:visible="modal" width="800px" :footer="false" :title="t['分配']">
+      <div class="flex gap-4 min-h-[400px]">
+        <a-card class="flex-1">
+          <a-alert class="mb-2"> 将选中的价签转入到指定门店 </a-alert>
+          <StoreSelector @change="selectStore" mode="list"></StoreSelector>
+          <a-button type="primary" @click="translateToStore" :disabled="!storeId">确定</a-button>
+        </a-card>
+        <div class="w-[300px]">
+          <BulkOperation url="/media/device/shift/xlsx">
+            <h3>上传文件，批量分配</h3>
+          </BulkOperation>
+        </div>
       </div>
-    </template>
-  </a-popover>
+    </a-modal>
+  </div>
 </template>
 
 <script setup lang="ts">
+import { mediaShift } from "@/api/service/lcd-device/lcd-device";
+
 const t = translate("LCD设备");
+const props = defineProps<{
+  keys: string[];
+}>();
+const modal = ref();
+const storeId = ref<string>();
+const translateToStore = async () => {
+  if (storeId.value) {
+    await mediaShift({
+      list: props.keys,
+      to: storeId.value
+    });
+    modal.value = false;
+  }
+};
+interface SelectedData {
+  rowKeys: string[];
+  rowKey: string;
+}
+
+const selectStore = (data: SelectedData) => {
+  storeId.value = data.rowKey;
+};
 </script>
 
 <style lang="scss" scoped></style>

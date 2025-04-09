@@ -1,15 +1,10 @@
 <template>
   <div class="flex flex-nowrap">
-    <a-dropdown :popup-max-height="false">
-      <a-button>{{ t["硬件"] }} <icon-down /></a-button>
-      <template #content>
-        <a-doption :disabled="selectedKeys.length == 0" @click="hardwareModel = true">
-          {{ t["升级固件"] }}
-        </a-doption>
+    <a-button :disabled="selectedKeys.length == 0" @click="hardwareModel = true">
+      {{ t["升级固件"] }}
+    </a-button>
 
-        <a-doption v-auth @click="upgradeHardware"> {{ t["上传固件"] }}</a-doption>
-      </template>
-    </a-dropdown>
+    <a-button v-auth @click="upgradeHardware"> {{ t["上传固件"] }}</a-button>
     <a-modal v-model:visible="hardwareModel" :title="t['操作']" :footer="false">
       <a-space direction="vertical" fill>
         <a-select

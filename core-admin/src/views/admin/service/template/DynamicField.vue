@@ -23,7 +23,6 @@
           allow-clear
           :options="refTemplateOptions"
         ></a-select>
-        <a-button @click="delItem(item.id)">{{ tc["删除"] }}</a-button>
       </div>
       <div>
         <a-button @click="add">新增</a-button>

@@ -25,7 +25,7 @@
             </a-popover>
           </template>
         </div>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        <XDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
     </a-card>
     <a-card :bordered="false">
@@ -64,9 +64,9 @@
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>
-            <InDelete @ok="delByIds(record.resolutionId)">
+            <XDelete @ok="delByIds(record.resolutionId)">
               {{ tc["删除"] }}
-            </InDelete>
+            </XDelete>
           </div>
         </template>
       </a-table>
@@ -170,7 +170,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import { IQuery } from "@/interface/http/IAxios";
 import { TableData } from "@arco-design/web-vue";
 
-import InDelete from "../../components/InDelete.vue";
 import columns from "./columns";
 import { formModal, resetForm, rotateOptions, showModal } from "./form";
 

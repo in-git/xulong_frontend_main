@@ -33,9 +33,9 @@
               {{ tc["编辑"] }}
             </a-link>
             <span v-auth>
-              <InDelete @ok="delByIds(record.stationId)">
+              <XDelete @ok="delByIds(record.stationId)">
                 {{ tc["删除"] }}
-              </InDelete>
+              </XDelete>
             </span>
           </div>
         </template>
@@ -50,7 +50,6 @@ import { Station } from "@/api/service/station/types";
 import { isOnline } from "@/data/system/status";
 import useTableConfig from "@/hook/useTableConfig";
 
-import InDelete from "@/views/admin/components/InDelete.vue";
 import {
   getStationList,
   selectedKeys,

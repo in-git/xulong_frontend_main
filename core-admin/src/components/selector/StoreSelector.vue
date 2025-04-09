@@ -1,23 +1,22 @@
 <template>
   <div class="w-full">
-    <div class="min-w-[240px] h-[400px] overflow-y-auto" v-if="mode === 'list'">
-      <div>
-        {{ t["当前门店"] }}
-        <a-checkbox v-model="checkBoxValue" @change="setCurrent"></a-checkbox>
-      </div>
-      <a-divider></a-divider>
-      <ul class="overflow-y-auto overflow-x-hidden grid grid-cols-2 gap-2 place-content-start">
-        <li
-          v-for="item in storeList"
-          class="store-item"
-          :class="{ active: selected === item.value }"
-          :key="item.value"
-          @click="onSelect(item.value)"
-        >
-          {{ item.label }}
-        </li>
-      </ul>
-      <a-empty v-if="storeList.length === 0" class=""></a-empty>
+    <div class="min-w-[240px] overflow-y-auto" v-if="mode === 'list'">
+      <a-input-search
+        class="mb-2"
+        placeholder="请输入门店名称"
+        allowClear
+        v-model="query.storeName"
+        @search="search"
+        @keydown.enter="search"
+      ></a-input-search>
+      <x-table
+        @getList="getList"
+        @search="search"
+        :columns="formatColumns(columns, '门店管理')"
+        :table="table"
+        :query="query"
+        @select="onSelect"
+      ></x-table>
     </div>
 
     <a-select
@@ -33,14 +32,20 @@
 
 <script setup lang="ts">
 import { fetchStoreData, storeList } from "@/api/selector/selector";
-import { userStore } from "@/store/modules/user/user";
+import { listStore } from "@/api/service/store/store";
+import { IStore } from "@/api/service/store/types";
+import { formatColumns } from "@/utils/form";
 
 const t = translate("公共模块");
 const selected = defineModel<string>();
 const emit = defineEmits(["change"]);
-const checkBoxValue = ref();
-const store = userStore();
 
+const query = useQuery<IStore>({
+  pageSize: 10
+});
+const table = useTable<IStore>({
+  rowKey: "id"
+});
 const props = withDefaults(
   defineProps<{
     mode?: "select" | "list";
@@ -52,16 +57,28 @@ const props = withDefaults(
     allowSelectSelf: true
   }
 );
-const setCurrent = () => {
-  selected.value = store.user.deptId;
+const search = () => {
+  query.value.pageNum = 1;
+  getList();
 };
+const getList = async () => {
+  const data = await listStore(query.value);
+  table.value.data = data.rows;
+  query.value.total = data.total;
+};
+const columns: any[] = [
+  { title: "门店名称", dataIndex: "storeName" },
+  { title: "门店管理者", dataIndex: "storeManager" },
+  { title: "编码", dataIndex: "storeNo" }
+];
+
 const onSelect = (data: any) => {
-  selected.value = data;
-  checkBoxValue.value = false;
+  selected.value = data.rowKey;
   emit("change", data);
 };
+
 onMounted(() => {
-  fetchStoreData();
+  getList();
 });
 </script>
 

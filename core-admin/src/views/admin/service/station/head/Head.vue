@@ -2,15 +2,6 @@
   <div>
     <a-card :title="tc['搜索']">
       <a-form :model="{}" auto-label-width>
-        <div class="flex gap-12">
-          <!-- <div>
-            <a-form-item :label="t['基站编码']">
-              <a-input v-model="stationQuery.stationNum" style="width: fit-content" @keydown.enter="getStationList"
-                allow-clear></a-input>
-
-            </a-form-item>
-          </div> -->
-        </div>
         <a-form-item :label="t['基站名称']">
           <a-input
             v-model="stationQuery.stationName"
@@ -20,16 +11,13 @@
           ></a-input>
           <a-button @click="getStationList" type="primary">{{ tc["搜索"] }}</a-button>
         </a-form-item>
-        <div class="flex gap-4">
-          <a-form-item :label="t['店名']">
-            <div class="w-[180px]">
-              <StoreSelector @change="emit('search')" v-model="stationQuery.filterId" />
-            </div>
-          </a-form-item>
-        </div>
-        <a-form-item :label="`${tc['回收']}${t['分配']}`">
-          <Translate />
-          <a-button @click="allocate">{{ t["入库"] }}</a-button>
+        <a-form-item :label="t['店名']">
+          <div class="w-[180px]">
+            <StoreSelector @change="emit('search')" v-model="stationQuery.filterId" />
+          </div>
+        </a-form-item>
+        <a-form-item :label="`${t['分配']}`">
+          <Allocate />
         </a-form-item>
 
         <div class="flex justify-between">
@@ -42,7 +30,7 @@
             </a-button>
           </div>
           <span v-auth>
-            <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+            <XDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
           </span>
         </div>
       </a-form>
@@ -51,19 +39,12 @@
 </template>
 
 <script setup lang="ts">
-import InDelete from "../../components/InDelete.vue";
-import Translate from "./allocate/Translate.vue";
-import { stationColumns } from "./table/column";
-import { resetForm } from "./form/data";
-import { getStationList, resetQuery, showStation, stationQuery } from "./data";
+import { resetForm } from "../form/data";
+import { getStationList, selectedKeys, showStation, stationQuery } from "../data";
 import { delStation } from "@/api/service/station/station";
-const { selectedKeys } = useTableConfig(stationColumns);
+import Allocate from "./Allocate.vue";
 const emit = defineEmits(["search"]);
-const showAllocatedModal = defineModel("showAllocatedModal");
 
-const allocate = () => {
-  showAllocatedModal.value = true;
-};
 const t = translate("基站管理");
 const tc = translate("公共模块");
 
@@ -83,8 +64,3 @@ const openModal = () => {
   showStation.value = true;
 };
 </script>
-
-<style lang="scss" scoped>
-.arco-form-item {
-}
-</style>

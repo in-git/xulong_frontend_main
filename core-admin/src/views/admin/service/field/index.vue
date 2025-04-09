@@ -23,7 +23,7 @@
             ></a-input-search>
           </div>
           <a-divider :direction="'vertical'" class="h-full"></a-divider>
-          <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+          <XDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
         </div>
       </div>
     </a-card>
@@ -67,9 +67,9 @@
           <a-link :disabled="record.isDel === 'N'" @click="editItem(record)">
             {{ tc["编辑"] }}
           </a-link>
-          <InDelete :disabled="record.isDel === 'N'" @ok="delByIds(record.fieldId)">
+          <XDelete :disabled="record.isDel === 'N'" @ok="delByIds(record.fieldId)">
             {{ tc["删除"] }}
-          </InDelete>
+          </XDelete>
         </template>
       </a-table>
     </a-card>
@@ -119,7 +119,6 @@ import { addField, delField, listField, updateField } from "@/api/service/field/
 import { Field } from "@/api/service/field/type";
 import useTableConfig from "@/hook/useTableConfig";
 
-import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
 import { IQuery } from "@/interface/http/IAxios";

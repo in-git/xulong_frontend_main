@@ -80,13 +80,8 @@
     </a-card>
     <a-modal v-model:visible="visible" :title="t['复制模板']" :footer="false" width="400px">
       <div class="my-3">
-        <a-input
-          v-model="newTemplate.rename"
-          size="large"
-          :placeholder="t['请输入模板名称']"
-        ></a-input>
+        <a-input v-model="newTemplate.rename" :placeholder="t['请输入模板名称']"></a-input>
         <a-button
-          size="large"
           type="primary"
           class="w-full mt-3"
           :disabled="newTemplate.rename.length === 0"

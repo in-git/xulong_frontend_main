@@ -21,7 +21,6 @@ declare module 'vue' {
     Header: typeof import('./src/components/drag/header.vue')['default']
     LcdDeviceSelector: typeof import('./src/components/selector/LcdDeviceSelector.vue')['default']
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
-    Lighten: (typeof import("./src/components/service/Lighten.vue"))["default"]
     Major: typeof import('./src/components/common/Major.vue')['default']
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
     ProductSelector: typeof import('./src/components/selector/ProductSelector.vue')['default']
@@ -36,6 +35,8 @@ declare module 'vue' {
     UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
     XCollapse: typeof import('./src/components/common/XCollapse.vue')['default']
+    XDelete: typeof import('./src/components/common/XDelete.vue')['default']
     XImage: typeof import('./src/components/common/XImage.vue')['default']
+    XTable: typeof import('./src/components/common/XTable.vue')['default']
   }
 }

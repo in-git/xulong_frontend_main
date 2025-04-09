@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card :title="t['选择模板']">
+    <a-card title="选择价签">
       <div class="flex gap-2">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
@@ -9,19 +9,19 @@
             </template>
           </a-table>
         </div>
-        <div class="flex-1">
-          <a-card>
-            <ul class="list flex flex-col ">
-              <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
-                <div class="text-nowrap">
-                  {{ item.desc }}
-                </div>
-                <a-select v-model="item.templateId" :options="item.options"></a-select>
-              </li>
-            </ul>
-          </a-card>
-        </div>
       </div>
+    </a-card>
+    <a-card :title="t['选择模板']">
+      <ul class="list flex flex-col gap-4">
+        <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
+          <div class="text-nowrap w-[200px]">
+            {{ item.desc }}
+          </div>
+          <div class="w-[200px]">
+            <a-select v-model="item.templateId" :options="item.options"></a-select>
+          </div>
+        </li>
+      </ul>
     </a-card>
     <div class="flex justify-between mt-3">
       <a-button status="danger" @click="back">{{ t["上一步"] }}</a-button>

@@ -1,11 +1,11 @@
 <template>
   <div v-if="getToken()" class="flex gap-4 items-center">
-    <a-dropdown position="bottom" trigger="click" :popup-max-height="300">
+    <a-popover position="br">
       <a-button shape="circle">
         <icon-translate :size="18" />
       </a-button>
       <template #content>
-        <a-card style="width: 160px" :body-style="{ padding: '0' }" :bordered="false">
+        <a-card :body-style="{ padding: '0' }" class="w-[160px]" :bordered="false">
           <a-menu>
             <a-menu-item
               v-for="(item, key) in langList"
@@ -18,19 +18,21 @@
                 {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") }}
               </div>
             </a-menu-item>
-            <a-divider />
-            <a-menu-item v-auth>
-              <a :href="langFile" download="file.xlsx" target="_blank">
-                {{ t["翻译文件"] }}<icon-download />
-              </a>
-            </a-menu-item>
-            <a-menu-item v-auth @click="updateTranslationFile">
-              {{ t["更新翻译"] }}
-            </a-menu-item>
+            <div v-auth>
+              <a-divider />
+              <a-menu-item>
+                <a :href="langFile" download="file.xlsx" target="_blank">
+                  {{ t["翻译文件"] }}<icon-download />
+                </a>
+              </a-menu-item>
+              <a-menu-item @click="updateTranslationFile">
+                {{ t["更新翻译"] }}
+              </a-menu-item>
+            </div>
           </a-menu>
         </a-card>
       </template>
-    </a-dropdown>
+    </a-popover>
 
     <a-dropdown :popup-max-height="false" position="br">
       <a-button shape="circle">
@@ -45,14 +47,7 @@
               {{ userInfo?.userName }}
             </div>
           </div>
-          <div class="flex justify-between">
-            <span>
-              {{ t["用户昵称"] }}
-            </span>
-            <div>
-              {{ userInfo?.nickName }}
-            </div>
-          </div>
+
           <div class="flex justify-between">
             <span>
               {{ t["门店编号"] }}

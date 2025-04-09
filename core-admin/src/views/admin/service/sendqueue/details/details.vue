@@ -27,7 +27,7 @@
             />
           </template>
         </a-popover>
-        <InDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
+        <XDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
       </div>
     </div>
     <a-divider></a-divider>
@@ -88,7 +88,7 @@ import useTableConfig from "@/hook/useTableConfig";
 import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel } from "@/utils/form";
-import InDelete from "@/views/admin/components/InDelete.vue";
+
 import { getColumns } from "@/views/admin/utils/form";
 
 import { columns, transferColumns } from "./columns";

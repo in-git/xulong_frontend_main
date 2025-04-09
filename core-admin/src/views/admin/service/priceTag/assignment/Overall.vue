@@ -1,7 +1,7 @@
 <template>
   <div class="overall flex gap-2 flex-col">
     <div class="flex justify-between items-center head">
-      <span>{{ t["门店列表"] }} 【{{ storeList.length }}】</span>
+      <span>{{ t["门店列表"] }} </span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
         >{{ tc["确定"] }}
       </a-button>

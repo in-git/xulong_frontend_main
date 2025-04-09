@@ -2,22 +2,20 @@
   <div>
     <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
-        <a-button @click="add">{{ tc["新增"] }}</a-button>
+        <a-button @click="add" type="primary">{{ tc["新增"] }}</a-button>
         <div class="flex">
           <div class="flex gap-2">
-            <a-button status="warning" @click="resetQuery">
-              {{ tc["重置"] }}
-            </a-button>
             <a-input-search
               v-model="query.name"
               search-button
               :button-text="tc['搜索']"
               @click="search"
               @keydown.enter="search"
+              allow-clear
             />
           </div>
           <a-divider direction="vertical" class="h-full"></a-divider>
-          <InDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
+          <XDelete :disabled="selectedKeys.length <= 0" @ok="deleteItem" />
         </div>
       </div>
     </a-card>
@@ -62,9 +60,9 @@
             <a-link @click="editItem(record)">
               {{ tc["编辑"] }}
             </a-link>
-            <InDelete status="danger" @ok="deleteItem(record.id)">
+            <XDelete status="danger" @ok="deleteItem(record.id)">
               {{ tc["删除"] }}
-            </InDelete>
+            </XDelete>
           </div>
         </template>
       </a-table>
@@ -84,7 +82,7 @@ import { IQuery } from "@/interface/http/IAxios";
 import { useEventBus } from "@vueuse/core";
 
 import { form, getType, productKeys, resetForm } from ".";
-import InDelete from "../../components/InDelete.vue";
+
 import { getColumns } from "../../utils/form";
 import { columns } from "./columns";
 import CreateScheduled from "./create-scheduled.vue";

@@ -1,7 +1,7 @@
 <template>
   <div class="migration">
     <BulkOperation url="/priceTag/priceTag/warehouse/xlsx" class="w-full" @success="onSuccess">
-      <h3>上传文件，批量绑定LCD</h3>
+      <h3>上传文件，批量迁移</h3>
     </BulkOperation>
     <a-modal v-model:visible="visible" :title="t['结果']">
       <div v-if="visible" class="flex gap-2">

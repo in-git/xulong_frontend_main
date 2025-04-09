@@ -82,9 +82,7 @@
           </a-col>
         </a-row>
       </div>
-      <div v-auth class="flex-1">
-        <Allocate />
-      </div>
+      <BulkCreated v-auth class="flex-1" />
     </div>
   </div>
 </template>
@@ -107,7 +105,7 @@ import { Message } from "@arco-design/web-vue";
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/column";
 import { stationForm } from "./data";
-import Allocate from "../allocate/Allocate.vue";
+import BulkCreated from "./BulkCreated.vue";
 
 const newStationData = ref<NewStation[]>([]);
 const newColumns = useTranslateTable("基站管理", newStationColumns);

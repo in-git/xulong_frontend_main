@@ -60,6 +60,7 @@ const query = ref({
 });
 defineProps<{
   disabled?: boolean;
+  multiple?: boolean;
 }>();
 
 const search = () => {

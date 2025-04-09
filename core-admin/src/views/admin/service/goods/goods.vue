@@ -54,9 +54,9 @@
               {{ tc["编辑"] }}
             </a-link>
 
-            <InDelete :disabled="record.disable" @ok="delByIds(record.goodsId)">
+            <XDelete :disabled="record.disable" @ok="delByIds(record.goodsId)">
               {{ tc["删除"] }}
-            </InDelete>
+            </XDelete>
           </div>
         </template>
 
@@ -102,7 +102,6 @@ import { getGoodsTableConfig } from "@/store/modules/form/form.utils";
 import { useEventBus } from "@vueuse/core";
 
 import { toCamelCase } from "@/utils/format";
-import InDelete from "../../components/InDelete.vue";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
 
@@ -110,16 +109,8 @@ import ExtendsForm from "./extends-form/extends-form.vue";
 import { form, showGoods } from "./data/form";
 import StaticForm from "./static-form/static-form.vue";
 import Header from "./head/Head.vue";
-import { createConfig, updateConfig, query, selectedKeys, table, categoryList } from "./data/table";
-import {
-  getList,
-  pageChange,
-  delByIds,
-  editItem,
-  search,
-  create,
-  getCateGoryList
-} from "./data/curd";
+import { query, selectedKeys, table } from "./data/table";
+import { getList, pageChange, delByIds, editItem, search, getCateGoryList } from "./data/curd";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");

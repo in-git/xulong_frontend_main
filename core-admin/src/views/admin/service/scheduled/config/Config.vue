@@ -1,7 +1,13 @@
 <template>
   <div class="h-full px-4" style="background-color: #f8f8f8">
     <div>
-      <a-form size="medium" :model="form" :label-col-props="{ span: 4 }" layout="vertical" @submit-success="submit">
+      <a-form
+        size="medium"
+        :model="form"
+        :label-col-props="{ span: 4 }"
+        layout="vertical"
+        @submit-success="submit"
+      >
         <div>
           <div>
             <a-card class="mb-2" :title="t['任务名称']">
@@ -16,7 +22,7 @@
                 <a-radio-group v-model="form.type" type="button" :options="planOptions" />
               </a-form-item>
 
-              <div style="height: 120px; background-color: #f8f8f8" class="py-4 flex justify-center items-center">
+              <div style="background-color: #f8f8f8" class="py-4 flex justify-center items-center">
                 <div v-if="form.type === '0'">
                   <a-form-item required :label="t['选择时间']" field="rangDate">
                     <a-range-picker v-model="form.rangDate" show-time />

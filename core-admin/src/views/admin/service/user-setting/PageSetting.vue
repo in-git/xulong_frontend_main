@@ -1,15 +1,6 @@
 <template>
-  <div>
-    <a-form
-      :model="pageForm"
-      :wrapper-col-props="{
-        span: 12
-      }"
-      :label-col-props="{
-        span: 6
-      }"
-      @submit-success="submit"
-    >
+  <a-card>
+    <a-form :model="pageForm" auto-label-width @submit-success="submit">
       <a-card :bordered="false">
         <a-form-item
           field="title"
@@ -43,15 +34,15 @@
         </a-form-item>
 
         <a-row>
-          <a-col :span="2" :offset="6">
-            <a-button type="primary" long html-type="submit">
+          <a-col :offset="1">
+            <a-button type="primary" html-type="submit">
               {{ tc["保存"] }}
             </a-button>
           </a-col>
         </a-row>
       </a-card>
     </a-form>
-  </div>
+  </a-card>
   <Teleport to="body">
     <FileSelector
       v-model:visible="showFileSelector"

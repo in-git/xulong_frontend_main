@@ -11,8 +11,6 @@
 </template>
 
 <script setup lang="ts">
-import StoreSelector from "./StoreSelector.vue";
-
 const from = defineModel<string>("from");
 const to = defineModel<string>("to");
 

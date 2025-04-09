@@ -1,38 +1,17 @@
 <template>
   <div>
-    <div class="flex gap-2">
-      <a-card class="flex-1">
-        <a-form
-          :model="form"
-          :wrapper-col-props="{
-            span: 12
-          }"
-          :label-col-props="{
-            span: 6
-          }"
-          @submit-success="submit"
-        >
-          <a-form-item field="nickName" :label="t['昵称']" :rules="[{ required: true }]">
-            <a-input v-model="form.nickName"> </a-input>
-            <a-button html-type="submit">
-              {{ tc["保存"] }}
-            </a-button>
-          </a-form-item>
-        </a-form>
-      </a-card>
-      <a-card class="flex-1" title="门店对接信息">
-        <template #extra>
-          <a-button @click="getSassInfo">
-            {{ tc["查询"] }}
-          </a-button>
-        </template>
-        <div class="flex flex-col gap-2">
-          <div>uid: {{ saasData.uid }}</div>
-          <div>key: {{ saasData.key }}</div>
-          <div>sid: {{ saasData.sid }}</div>
-        </div>
-      </a-card>
-    </div>
+    <a-card class="flex-1" title="门店对接信息">
+      <template #extra>
+        <a-button @click="getSassInfo">
+          {{ tc["查询"] }}
+        </a-button>
+      </template>
+      <div class="flex flex-col gap-2">
+        <div>uid: {{ saasData.uid }}</div>
+        <div>key: {{ saasData.key }}</div>
+        <div>sid: {{ saasData.sid }}</div>
+      </div>
+    </a-card>
   </div>
 </template>
 
@@ -77,14 +56,6 @@ onMounted(() => {
     });
   }
 });
-
-const submit = async () => {
-  const result = await updateUserProfile(form.value);
-  if (result.code === 200) {
-    showUserModal.value = false;
-    getUserProfile();
-  }
-};
 </script>
 
 <style lang="scss" scoped></style>

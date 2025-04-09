@@ -92,7 +92,7 @@
 
         <div v-auth class="w-[400px]">
           <BulkOperation url="/priceTag/priceTag/warehouse/xlsx" @success="onSuccess">
-            <h3>上传文件，批量绑定LCD</h3>
+            <h3>上传文件，批量新增</h3>
           </BulkOperation>
         </div>
       </div>

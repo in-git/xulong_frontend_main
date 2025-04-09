@@ -20,9 +20,9 @@
 <script setup lang="ts">
 const emit = defineEmits(["ok", "cancel"]);
 const tc = translate("公共模块");
-defineProps({
-  disabled: Boolean
-});
+defineProps<{
+  disabled?: boolean;
+}>();
 function ok() {
   emit("ok");
 }

@@ -1,6 +1,5 @@
 <template>
   <a-card
-    class="h-full"
     :bodyStyle="{
       height: '100%'
     }"
@@ -11,7 +10,7 @@
           <icon-upload />
         </div>
         <slot></slot>
-        <div>
+        <div v-if="allowDownload">
           <a-link class="mt-4" type="link" @click.stop="download">下载模板</a-link>
         </div>
       </div>
@@ -24,10 +23,16 @@ import { fileTemplate } from "@/api/service/utils";
 import { FileItem, Message } from "@arco-design/web-vue";
 const emit = defineEmits(["success"]);
 
-const props = defineProps<{
-  /* 下载和上传的URL */
-  url: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    /* 下载和上传的URL */
+    url: string;
+    allowDownload?: boolean;
+  }>(),
+  {
+    allowDownload: true
+  }
+);
 
 const success = (data: FileItem) => {
   const { msg } = data.response;

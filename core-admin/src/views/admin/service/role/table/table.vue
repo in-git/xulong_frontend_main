@@ -3,7 +3,7 @@
     <TableHead />
     <a-table
       v-model:selected-keys="keys"
-      row-key="sizeId"
+      row-key="id"
       :row-selection="{
         selectedRowKeys: keys
       }"

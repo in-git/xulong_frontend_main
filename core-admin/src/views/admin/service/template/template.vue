@@ -23,7 +23,7 @@
             ></a-input-search>
           </div>
           <a-divider direction="vertical" class="h-full"></a-divider>
-          <InDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
+          <XDelete :disabled="selectedKeys.length <= 0" @ok="delSelectItems" />
         </div>
       </div>
     </a-card>
@@ -59,7 +59,6 @@
         <template #index="{ rowIndex }">
           <span>{{ rowIndex + 1 }}</span>
         </template>
-        <template #tooltip> </template>
         <template #imgSrc="{ record }">
           <a-image :preview="false" :width="100" :height="60" :src="record.imgSrc" fit="contain" />
         </template>
@@ -80,9 +79,9 @@
               {{ tc["编辑"] }}
             </a-link>
             <a-divider direction="vertical" />
-            <InDelete @ok="delSelectItems(record.templateId)">
+            <XDelete @ok="delSelectItems(record.templateId)">
               <IconDelete />
-            </InDelete>
+            </XDelete>
           </div>
         </template>
 
@@ -115,7 +114,7 @@
       draggable
       :footer="false"
       :title="t['操作']"
-      width="600px"
+      width="800px"
       @close="resetForm"
     >
       <a-form :model="form" auto-label-width @submit-success="saveOrUpdate">
@@ -162,26 +161,6 @@
           :label="t['关联模板']"
         >
           <DynamicField :refTemplateOptions="refTemplateOptions" />
-          <!-- <div class="flex gap-2 flex-col">
-            <div
-              v-for="(item, key) in form.templateList"
-              :key="key"
-              class="flex gap-2 justify-between w-full"
-            >
-              <a-select v-model="item.param" :placeholder="t['选择字段']" style="width: 160px">
-                <template v-for="(item, key) in paramOptions" :key="key">
-                  <a-option :value="item.value">{{ ts[item.label] }}</a-option>
-                </template>
-              </a-select>
-              <a-select
-                v-model="item.template"
-                :placeholder="t['选择模板']"
-                style="width: 160px"
-                :options="refTemplateOptions"
-              ></a-select>
-              <a-button @click="form.templateList[key].template = ''">{{ tc["取消"] }}</a-button>
-            </div>
-          </div> -->
         </a-form-item>
 
         <a-form-item>
@@ -236,7 +215,7 @@ import { deviceColorList, isList } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
-import InDelete from "../../components/InDelete.vue";
+
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
 import { form, majorList, resetForm } from "./form";

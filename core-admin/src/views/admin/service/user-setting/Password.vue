@@ -1,41 +1,24 @@
 <template>
-  <div>
-    <a-form
-      :model="form"
-      :wrapper-col-props="{
-        span: 12
-      }"
-      :label-col-props="{
-        span: 6
-      }"
-      @submit-success="submit"
-    >
-      <a-card :bordered="false">
-        <a-form-item
-          field="oldPassword"
-          :label="t['旧密码']"
-          :rules="[{ message: '6-16', minLength: 6, maxLength: 16, required: true }]"
-        >
+  <a-card>
+    <a-form :model="form" auto-label-width @submit-success="submit">
+      <a-form-item field="oldPassword" :label="t['旧密码']" :rules="rules">
+        <div class="w-[200px]">
           <a-input-password v-model="form.oldPassword" />
-        </a-form-item>
+        </div>
+      </a-form-item>
 
-        <a-form-item
-          field="newPassword"
-          :label="t['新密码']"
-          :rules="[{ required: true, message: '6-16', minLength: 6, maxLength: 16 }]"
-        >
+      <a-form-item field="newPassword" :label="t['新密码']" :rules="rules">
+        <div class="w-[200px]">
           <a-input-password v-model="form.newPassword" />
-        </a-form-item>
-        <a-row>
-          <a-col :span="12" :offset="6">
-            <a-button type="primary" long html-type="submit">
-              {{ tc["保存"] }}
-            </a-button>
-          </a-col>
-        </a-row>
-      </a-card>
+        </div>
+      </a-form-item>
+      <div>
+        <a-button type="primary" html-type="submit">
+          {{ tc["保存"] }}
+        </a-button>
+      </div>
     </a-form>
-  </div>
+  </a-card>
 </template>
 
 <script setup lang="ts">
@@ -45,7 +28,7 @@ import { showUserModal } from "./bus";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");
-
+const rules = [{ message: "6-16", minLength: 6, maxLength: 16, required: true }];
 const form = ref({
   oldPassword: "",
   newPassword: ""

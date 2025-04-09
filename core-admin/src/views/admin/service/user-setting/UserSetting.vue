@@ -3,8 +3,7 @@
     <a-tabs>
       <a-tab-pane key="base" :title="t['基础配置']">
         <a-card class="h-full">
-          <BaseSetting />
-          <a-divider></a-divider>
+          <BaseSetting class="mb-4" />
           <PageSetting />
         </a-card>
       </a-tab-pane>

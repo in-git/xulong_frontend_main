@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-popover position="bottom">
+    <a-popover position="br">
       <a-button> 标签批量绑定 </a-button>
       <template #content>
         <BulkOperation url="/priceTag/priceTag/xlsx" class="w-[300px]">

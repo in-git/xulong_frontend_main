@@ -38,9 +38,9 @@
             <a-button class="p-2" type="text" @click="editMenu(record)">
               <IconEdit />
             </a-button>
-            <InDelete @ok="deleteById(record.menuId)">
+            <XDelete @ok="deleteById(record.menuId)">
               <IconDelete />
-            </InDelete>
+            </XDelete>
           </div>
         </template>
       </a-table>
@@ -134,7 +134,6 @@ import { translateOptions } from "@/utils/form";
 import { buildTree } from "@/utils/tree";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 
-import InDelete from "../../components/InDelete.vue";
 import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";
 

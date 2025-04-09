@@ -36,7 +36,6 @@
 import { deleteFont, font, queryFont } from "@/api/service/font/font";
 import { Font } from "@/api/service/font/types";
 
-import InDelete from "@/views/admin/components/InDelete.vue";
 import { FileItem, Message } from "@arco-design/web-vue";
 
 import { columns } from "./columns";
