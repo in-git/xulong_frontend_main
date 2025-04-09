@@ -34,7 +34,6 @@ const search = () => {
   emit("search", kw.value);
 };
 
-
 const onFocus = () => {
   emit("onFocus");
 };

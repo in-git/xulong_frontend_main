@@ -29,7 +29,7 @@
         </div>
         <a-form-item :label="`${tc['回收']}${t['分配']}`">
           <Translate />
-          <a-button @click="allocate">{{ t["分配"] }}</a-button>
+          <a-button @click="allocate">{{ t["入库"] }}</a-button>
         </a-form-item>
 
         <div class="flex justify-between">

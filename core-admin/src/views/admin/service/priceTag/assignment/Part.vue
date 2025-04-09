@@ -45,9 +45,7 @@ const getStores = async () => {
   // storeList.value = data;
   storeList.value = data;
 };
-const selectStore = (id: any) => {
-  storeId.value = id;
-};
+
 const finished = async () => {
   await transportPart(storeId.value, selectedKeys.value);
 };
@@ -67,7 +65,6 @@ const selectedList = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-$max-height: 420px;
 .part {
   height: 100%;
   font-size: 12px;
@@ -79,7 +76,6 @@ $max-height: 420px;
     display: grid;
     overflow-y: auto;
     grid-template-columns: 1fr 1fr;
-    max-height: $max-height;
     padding: 8px;
     background: var(--color-bg-3);
     gap: 8px;
@@ -94,49 +90,4 @@ $max-height: 420px;
     }
   }
 }
-.stores {
-  ul {
-    display: grid;
-    gap: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    flex-wrap: wrap;
-    overflow-y: auto;
-    background: var(--color-bg-3);
-    max-height: $max-height;
-  }
-  %active {
-    border: 1px solid #2c9ef4;
-    box-shadow: 0 0 25px #88888825;
-  }
-  li {
-    font-size: 12px;
-    height: fit-content;
-    background: var(--color-bg-3);
-    border-radius: 4px;
-    padding: 8px;
-    border: 1px solid transparent;
-    width: 120px;
-    cursor: pointer;
-    &:hover {
-      @extend %active;
-    }
-  }
-  li.active {
-    @extend %active;
-  }
-
-  .info-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    div {
-      white-space: nowrap;
-      max-width: 70px;
-
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-}
 </style>
-../data/form

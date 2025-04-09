@@ -14,9 +14,9 @@
 
           <div class="flex mt-3" v-if="cutdown === 0">
             <a-input-password v-model="password" :placeholder="t['请输入密码']"></a-input-password>
-            <a-button type="primary" :disabled="!password" @click="confirm">{{
-              tc["确定"]
-            }}</a-button>
+            <a-button type="primary" :disabled="!password" @click="confirm">
+              {{ tc["确定"] }}
+            </a-button>
           </div>
         </div>
       </a-card>

@@ -49,7 +49,7 @@
         </div>
 
         <div class="flex gap-2">
-          <BatchUpgrade v-bind="updateConfig" />
+          <BatchBindingOfTags />
           <a-link @click="showAssignment = true">{{ t["分配"] }}</a-link>
         </div>
       </div>
@@ -245,13 +245,6 @@
     v-if="historyModal.show"
     v-model:visible="historyModal.show"
     fullscreen
-    body-class="p-4 modal-class"
-    :style="{
-      width: '94%',
-      height: '94%',
-      left: '3%',
-      top: '3%'
-    }"
     :title="t['下发队列']"
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
@@ -277,15 +270,13 @@ import {
 } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
-import { listStore } from "@/api/service/store/store";
-import { deviceColorList, scopeOptions } from "@/data/system/selection";
+import { deviceColorList } from "@/data/system/selection";
 import { getBindMode, isOnline } from "@/data/system/status";
 
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 
 import { camelToUnderline } from "@/utils/reg";
 import { copyText, importAssets } from "@/utils/utils";
-import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 
 import { queryModel } from "@/api/service/model/model";
@@ -308,17 +299,18 @@ import {
   transferColumns
 } from "./data/form";
 import { conditionOptions } from "./data/options";
-import Upgrade from "./upgrade/upgrade.vue";
+import Upgrade from "./head/upgrade.vue";
 import ModelOptions from "@/components/selector/ModelOptions.vue";
-import Create from "./Create.vue";
+import Create from "./head/Create.vue";
+import BatchBindingOfTags from "./BatchBindingOfTags.vue";
 
-const updateConfig = {
-  uploadType: "",
-  downloadType: "",
-  downloadLink: `/priceTag/priceTag/xlsx`,
-  uploadLink: `/priceTag/priceTag/xlsx`,
-  uploadText: "标签批量绑定"
-};
+// const updateConfig = {
+//   uploadType: "",
+//   downloadType: "",
+//   downloadLink: `/priceTag/priceTag/xlsx`,
+//   uploadLink: `/priceTag/priceTag/xlsx`,
+//   uploadText: "标签批量绑定"
+// };
 const t = translate("价签管理");
 const tc = translate("公共模块");
 const columnsData = ref<TableColumnData[]>([]);
@@ -326,7 +318,6 @@ const showAssignment = ref(false);
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
-const storeList = ref<any[]>([]);
 const condition = ref({
   show: false,
   startTime: 0,

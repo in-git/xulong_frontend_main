@@ -20,22 +20,20 @@ export const colorList = [
   }
 ];
 /* 闪灯颜色列表 */
-export const lightColor = computed(() => {
-  return [
-    {
-      title: tc.value["红色"],
-      value: "1"
-    },
-    {
-      title: tc.value["绿色"],
-      value: "2"
-    },
-    {
-      title: tc.value["蓝色"],
-      value: "3"
-    }
-  ];
-});
+export const lightColor = [
+  {
+    label: tc.value["红色"],
+    value: "1"
+  },
+  {
+    label: tc.value["绿色"],
+    value: "2"
+  },
+  {
+    label: tc.value["蓝色"],
+    value: "3"
+  }
+];
 
 /* 设备颜色列表 */
 export const deviceColorList = [

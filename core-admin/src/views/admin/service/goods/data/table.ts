@@ -5,7 +5,7 @@ interface GoodsQuery {
   pageSize: number;
   total: number;
   orderByColumn: string;
-  isAsc: string;
+  isAsc: "desc" | "asc";
   barCode: string;
   keyword: string;
   retailPrice: string;
@@ -35,20 +35,8 @@ export const selectedKeys = ref<string[]>([]);
 export const table = ref<TableConfig<any>>({
   data: [],
   rowKey: "",
-  loading: false
+  loading: false,
+  keys: []
 });
-export const createConfig = {
-  downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/goods/goods/xlsx`,
-  uploadText: "商品批量添加",
-  uploadType: "0",
-  downloadType: "0"
-};
-export const updateConfig = {
-  downloadLink: `/goods/goods/xlsx`,
-  uploadLink: `/goods/goods/xlsx`,
-  uploadText: "商品批量改价",
-  uploadType: "1",
-  downloadType: "1"
-};
+
 export const categoryList = ref([]);

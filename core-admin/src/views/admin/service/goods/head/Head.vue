@@ -2,26 +2,47 @@
   <div>
     <div>
       <div class="production-item">
-        <a-form :model="{}" :wrapper-col-props="{ span: 16 }" label-align="left" :label-col-props="{ span: 2 }">
+        <a-form
+          :model="{}"
+          :wrapper-col-props="{ span: 16 }"
+          label-align="left"
+          :label-col-props="{ span: 2 }"
+        >
           <a-form-item :label="tc['搜索']">
             <div>
-              <a-input-search v-model="query.keyword" :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`" search-button
-                allow-clear @search="search" @keydown.enter="search" class="h-fit w-fit"></a-input-search>
+              <a-input-search
+                v-model="query.keyword"
+                :placeholder="`${t['商品名称']},${t['条形码']},${t['部门']}`"
+                search-button
+                allow-clear
+                @search="search"
+                @keydown.enter="search"
+                class="h-fit w-fit"
+              ></a-input-search>
             </div>
           </a-form-item>
-          <a-form-item :label="t['分类']">
+          <a-form-item :label="t['分类']" v-if="categoryList.length > 0">
             <div class="w-[200px]">
-              <a-select v-model="query.category" allow-clear :options="categoryList" @change="search"
-                v-if="categoryList.length > 0">
+              <a-select
+                v-model="query.category"
+                allow-clear
+                :options="categoryList"
+                @change="search"
+                v-if="categoryList.length > 0"
+              >
               </a-select>
               <span v-else class="text-gray-500">
                 {{ tc["空"] }}
               </span>
             </div>
-
           </a-form-item>
           <a-form-item :label="tc['数据范围']">
-            <Scope :include="['-', '2', '1', '0']" type="radio" v-model="query.scope" @change="getList" />
+            <Scope
+              :include="['-', '2', '1', '0']"
+              type="radio"
+              v-model="query.scope"
+              @change="getList"
+            />
           </a-form-item>
           <a-form-item :label="t['共享']">
             <a-button-group>
@@ -32,8 +53,8 @@
           </a-form-item>
 
           <a-form-item :label="tc['操作']">
-            <BatchUpgrade v-bind="createConfig" />
-            <BatchUpgrade v-bind="updateConfig" />
+            <BatchAdditionOfProducts />
+            <BatchPriceAdjustmentOfGoods />
             <a-button type="outline" @click="manifestFile">
               {{ t["导出商品清单"] }}
               <IconExport />
@@ -59,9 +80,8 @@
 </template>
 
 <script setup lang="ts">
-import BatchUpgrade from "@/views/admin/components/BatchUpgrade.vue";
 import { shareOptions } from "../data/options";
-import { createConfig, updateConfig, query, categoryList, selectedKeys } from "../data/table";
+import { query, categoryList, selectedKeys } from "../data/table";
 import { getList, search, create, delByIds } from "../data/curd";
 
 const t = translate("商品信息");
@@ -69,6 +89,8 @@ const tc = translate("公共模块");
 import { manifestFile } from "@/api/service/goods/goods";
 import DeleteAll from "./DeleteAll.vue";
 import InDelete from "@/views/admin/components/InDelete.vue";
+import BatchAdditionOfProducts from "./BatchAdditionOfProducts.vue";
+import BatchPriceAdjustmentOfGoods from "./BatchPriceAdjustmentOfGoods.vue";
 const emit = defineEmits(["column", "confirm"]);
 
 const showColumnConfig = () => {

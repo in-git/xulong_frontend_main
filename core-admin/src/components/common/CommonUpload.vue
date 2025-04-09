@@ -26,15 +26,18 @@
       <div class="w-full text-center text-gray-300">
         <div class="flex justify-between">
           <div>{{ tc["允许拖拽上传"] }}</div>
-          <a-checkbox disabled :defaultChecked="draggable" />
+          <IconCheck v-if="draggable" class="text-green-500" />
+          <IconClose v-else />
         </div>
         <div class="flex justify-between">
           <span>{{ tc["允许多文件"] }}</span>
-          <a-checkbox disabled :defaultChecked="multiple" />
+          <IconCheck v-if="multiple" />
+          <IconClose v-else />
         </div>
         <div class="flex justify-between">
           <span>{{ tc["允许上传文件夹"] }}</span>
-          <a-checkbox disabled :value="directory" :defaultChecked="directory" />
+          <IconCheck v-if="directory" />
+          <IconClose v-else />
         </div>
       </div>
     </template>
@@ -43,6 +46,7 @@
 <script lang="ts" setup>
 import { getToken } from "@/store/modules/user/utils";
 import { FileItem } from "@arco-design/web-vue";
+import { IconCheck, IconClose } from "@arco-design/web-vue/es/icon";
 
 const fileList = ref([]);
 

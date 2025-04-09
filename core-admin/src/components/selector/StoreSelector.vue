@@ -1,6 +1,6 @@
 <template>
-  <div class="">
-    <div class="w-[300px] h-[400px] overflow-y-auto" v-if="mode === 'list'">
+  <div class="w-full">
+    <div class="min-w-[240px] h-[400px] overflow-y-auto" v-if="mode === 'list'">
       <div>
         {{ t["当前门店"] }}
         <a-checkbox v-model="checkBoxValue" @change="setCurrent"></a-checkbox>
