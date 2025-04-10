@@ -18,6 +18,7 @@ declare module 'vue' {
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
     FlashingLight: typeof import('./src/components/service/FlashingLight.vue')['default']
+    FormItem: typeof import('./src/components/common/FormItem.vue')['default']
     HardwareUpdate: typeof import('./src/components/common/HardwareUpdate.vue')['default']
     Header: typeof import('./src/components/drag/header.vue')['default']
     LcdDeviceSelector: typeof import('./src/components/selector/LcdDeviceSelector.vue')['default']

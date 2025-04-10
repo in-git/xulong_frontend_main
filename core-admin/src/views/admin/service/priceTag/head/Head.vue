@@ -55,7 +55,6 @@ import { IQuery } from "@/interface/http/IAxios";
 import Upgrade from "./upgrade.vue";
 import { downloadFile, manifestFile, relations } from "@/api/service/priceTag/priceTag";
 import BatchBindingOfTags from "../BatchBindingOfTags.vue";
-import FormItem from "./FormItem.vue";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");

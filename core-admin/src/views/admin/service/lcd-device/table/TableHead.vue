@@ -56,7 +56,7 @@
             </div>
             <div class="form-item">
               <a-form-item label="设备升级">
-                <HardwareUpdate :selected-keys="keys" />
+                <HardwareUpdate type="lcd" :selected-keys="keys" />
               </a-form-item>
             </div>
             <a-form-item :label="t['数据导入导出']">

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-nowrap">
-    <HardwareUpdate :selected-keys="selectedKeys" />
+    <HardwareUpdate type="esl" :selected-keys="selectedKeys" />
 
     <a-button :disabled="selectedKeys.length == 0" @click="flashModal = true">
       {{ t["闪灯"] }}

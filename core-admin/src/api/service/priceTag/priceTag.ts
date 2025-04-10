@@ -53,7 +53,7 @@ type VersionType = {
   firmware: Firmware;
 };
 /* 硬件升级 */
-export function upgradeVersion(data: VersionType) {
+export function upgradeEslVersion(data: VersionType) {
   return http.request({
     url: "/firmware/firmware/upgrade",
     method: "post",

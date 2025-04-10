@@ -292,7 +292,6 @@ import {
 } from "./data/form";
 import { conditionOptions } from "./data/options";
 import Create from "./head/Create.vue";
-import FormItem from "./head/FormItem.vue";
 
 // const updateConfig = {
 //   uploadType: "",

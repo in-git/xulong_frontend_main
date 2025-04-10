@@ -3,8 +3,12 @@
     <a-card :title="tc['搜索']">
       <a-form :model="{}" auto-label-width>
         <a-form-item :label="t['基站名称']">
-          <a-input v-model="stationQuery.stationName" style="width: fit-content" @keydown.enter="emit('search')"
-            allow-clear></a-input>
+          <a-input
+            v-model="stationQuery.stationName"
+            style="width: fit-content"
+            @keydown.enter="emit('search')"
+            allow-clear
+          ></a-input>
           <a-button @click="emit('search')" type="primary">{{ tc["搜索"] }}</a-button>
         </a-form-item>
         <a-form-item :label="t['店名']">

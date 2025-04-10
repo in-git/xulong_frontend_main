@@ -23,7 +23,12 @@
           </a-select>
         </div>
         <div class="flex justify-between">
-          <a-button type="primary" long @click="oneKeyUpgrade">
+          <a-button
+            type="primary"
+            :disabled="!upgrade.resolution || !upgrade.version"
+            long
+            @click="oneKeyUpgrade"
+          >
             {{ t["升级"] }}
           </a-button>
         </div>
@@ -33,8 +38,9 @@
 </template>
 
 <script setup lang="ts">
+import { upgradeLcdDevice } from "@/api/service/lcd-device/lcd-device";
 import { queryModel } from "@/api/service/model/model";
-import { listFw, upgradeVersion } from "@/api/service/priceTag/priceTag";
+import { listFw, upgradeEslVersion } from "@/api/service/priceTag/priceTag";
 import { updateFile } from "@/api/service/utils";
 
 import { useUploadFile } from "@/utils/file";
@@ -42,6 +48,7 @@ import { useUploadFile } from "@/utils/file";
 const t = translate("价签管理");
 const props = defineProps<{
   selectedKeys: string[];
+  type: "lcd" | "esl";
 }>();
 const ratioList = ref<any[]>([]);
 const hardwareModel = ref(false);
@@ -84,13 +91,19 @@ const getVersionList = async () => {
   upgrade.value.versionList = res.data;
 };
 
-const oneKeyUpgrade = () => {
-  upgradeVersion({
+const oneKeyUpgrade = async () => {
+  let params = {
     firmware: {
       modelId: upgrade.value.resolution,
       version: upgrade.value.version
     },
     tags: props.selectedKeys
-  });
+  };
+  if (props.type === "esl") {
+    await upgradeEslVersion(params);
+  } else {
+    await upgradeLcdDevice(params);
+  }
+  hardwareModel.value = false;
 };
 </script>

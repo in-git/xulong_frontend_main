@@ -101,17 +101,6 @@ type Firmware = {
   version: string;
   modelId: string;
 };
-type VersionType = {
-  tags: string[];
-  firmware: Firmware;
-};
-export const firmwareUpgrade = (data: VersionType) => {
-  return http.request({
-    url: `/firmware/firmware/rgb/upgrade`,
-    method: "post",
-    data
-  });
-};
 
 interface LabelGroup {
   label: string;
@@ -201,6 +190,16 @@ interface MediaShift {
 export const mediaShift = (data: MediaShift) =>
   http.request({
     url: `media/device/shift`,
+    method: "post",
+    data
+  });
+type VersionType = {
+  tags: string[];
+  firmware: Firmware;
+};
+export const upgradeLcdDevice = (data: VersionType) =>
+  http.request({
+    url: `firmware/firmware/rgb/upgrade`,
     method: "post",
     data
   });

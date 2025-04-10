@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { listFw } from "@/api/service/priceTag/priceTag";
 
-import { firmwareUpgrade } from "@/api/service/lcd-device/lcd-device";
+import { upgradeLcdDevice } from "@/api/service/lcd-device/lcd-device";
 
 import { upgradeModal } from "../data/form";
 import { keys, librarySizeOptions } from "../data/table";
@@ -50,7 +50,7 @@ const getVersionList = async () => {
 };
 
 const save = async () => {
-  await firmwareUpgrade({
+  await upgradeLcdDevice({
     tags: keys.value,
     firmware: {
       modelId: upgrade.value.modelId,
