@@ -1,14 +1,7 @@
 <template>
   <div v-if="!!themForm.width && !!themForm.height" class="canvas flex-1">
-    <CanvasContainer
-      v-model="currentComponent"
-      v-model:scale="themForm.scale"
-      :data="componentList"
-      :width="themForm.width"
-      :height="themForm.height"
-      :background="themForm.background"
-      edit
-    ></CanvasContainer>
+    <CanvasContainer v-model="currentComponent" v-model:scale="themForm.scale" :data="componentList"
+      :width="themForm.width" :height="themForm.height" :background="themForm.background" edit></CanvasContainer>
   </div>
 </template>
 

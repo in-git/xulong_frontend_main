@@ -1,21 +1,9 @@
 <template>
   <div class="canvas-container" @mousedown="startDrag" @wheel="onWheel">
     <div class="parent" :style="style">
-      <draggable-resizable-vue
-        v-for="item in data"
-        :key="item.id"
-        v-model:x="item.x"
-        v-model:y="item.y"
-        v-model:h="item.h"
-        v-model:w="item.w"
-        :class="[{ active: item.id === modelValue?.id }]"
-        parent=".parent"
-        :z="item.z"
-        :resizable="false"
-        :scale="scale"
-        :draggable="edit"
-        @click="selectItem(item)"
-      >
+      <draggable-resizable-vue v-for="item in data" :key="item.id" v-model:x="item.x" v-model:y="item.y"
+        v-model:h="item.h" v-model:w="item.w" :class="[{ active: item.id === modelValue?.id }]" parent=".parent"
+        :z="item.z" :resizable="false" :scale="scale" :draggable="edit" @click="selectItem(item)">
         <img :src="item.imageSrc" class="w-full h-full" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
@@ -33,7 +21,7 @@
 import DraggableResizableVue from "draggable-resizable-vue3";
 import { DragBox } from "../data/types";
 import { CSSProperties } from "vue";
-
+const MAX_HEIGHT = innerHeight
 const stage = ref({
   x: 0,
   y: 0
@@ -84,7 +72,7 @@ const style = computed((): CSSProperties => {
 
   return {
     width: `${props.width}px`,
-    height: `${props.height}px`,
+    height: `${props.height - 48}px`,
     background,
     transform: `scale(${props.scale})`,
     border: "1px solid #ddd",
@@ -101,7 +89,7 @@ const onWheel = (e: WheelEvent) => {
 
 <style lang="scss" scoped>
 .parent {
-  height: 100%;
+
   width: 100%;
   position: relative;
   background-color: white;
@@ -110,6 +98,7 @@ const onWheel = (e: WheelEvent) => {
 
 .canvas-container {
   width: 100%;
+  height: calc(100vh - 48px);
   border: 1px solid #ddd;
   background-color: #f8f8f8;
   display: flex;
@@ -148,6 +137,7 @@ const onWheel = (e: WheelEvent) => {
   z-index: 10;
   text-align: center;
 }
+
 .preview-image {
   background: #e9e9e9e8;
 }

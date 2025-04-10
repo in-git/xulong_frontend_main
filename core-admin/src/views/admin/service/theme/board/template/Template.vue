@@ -9,6 +9,9 @@
           <a-button size="mini" @click="list"> <icon-refresh /></a-button>
         </div>
       </template>
+      <a-pagination class="mb-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
+        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
+      </a-pagination>
       <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
           <a-grid-item v-for="item in templateList" :key="item.templateId" @click="selectItem(item)">
@@ -27,9 +30,7 @@
           </a-grid-item>
         </a-grid>
       </a-spin>
-      <a-pagination class="mt-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
-        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
-      </a-pagination>
+
     </a-card>
   </div>
 </template>

@@ -1,17 +1,10 @@
 <template>
   <div>
-    <a-modal
-      v-model:visible="showBoard"
-      :body-style="{ height: '100%', padding: '0' }"
-      :footer="false"
-      fullscreen
-      unmount-on-close
-      :title="t['画板']"
-      hide-title
-    >
-      <div class="flex gap-3 h-full flex-col">
+    <a-modal v-model:visible="showBoard" :body-style="{ height: '100%', padding: '0' }" :footer="false" fullscreen
+      unmount-on-close :title="t['画板']" hide-title>
+      <div class="flex h-full flex-col">
         <BoardHead />
-        <div class="flex gap-3 flex-1 canvas-wrapper">
+        <div class="canvas-wrapper">
           <TemplateVue></TemplateVue>
           <CanvasVue />
           <Attr />
@@ -36,5 +29,6 @@ const t = translate("模板模块");
 .canvas-wrapper {
   flex: 1;
   overflow-y: hidden;
+  @apply flex gap-3 flex-1;
 }
 </style>

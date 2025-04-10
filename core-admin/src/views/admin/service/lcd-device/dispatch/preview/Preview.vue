@@ -14,24 +14,14 @@
     <div class="preview-container">
       <div class="sidebar-list">
         <ul class="flex flex-col gap-4 h-full">
-          <li
-            v-for="(item, key) in themeList"
-            :key="key"
-            :class="{ active: groupIndex === item.groupsIndex }"
-          >
-            <img  :preview="false" :src="item.imgSrc"></img>
+          <li v-for="(item, key) in themeList" :key="key" :class="{ active: groupIndex === item.groupsIndex }">
+            <img :preview="false" :src="item.imgSrc"></img>
             <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
           </li>
         </ul>
       </div>
-      <CanvasContainer
-        v-if="canvasConfig.themeId"
-        v-model:scale="canvasConfig.scale"
-        :data="componentList"
-        :width="canvasConfig.width!"
-        :height="canvasConfig.height!"
-        :background="canvasConfig.background"
-      >
+      <CanvasContainer v-if="canvasConfig.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
+        :width="canvasConfig.width!" :height="canvasConfig.height!" :background="canvasConfig.background">
       </CanvasContainer>
       <a-card v-else class="w-full">
         <a-empty :description="tc['请选择商品']"> </a-empty>
@@ -76,7 +66,7 @@ const matchTheme = (): LcdTheme | undefined => {
     }
     return null;
   });
-  
+
   if (target && target.image) {
     canvasConfig.value = target;
     componentList.value = target.image;
@@ -117,28 +107,24 @@ const preview = async () => {
   const target = matchTheme();
 
   if (!target) return;
-  let placeholder:any=undefined
- const arr= target.image?.filter(v=>{
-  if(v.placeholders){
-    placeholder=v
-return false
-  }
-  return v
- })
-  const promiseArr =arr?.map(async (v, i) => {
+  let placeholder: any = undefined
+  const arr = target.image?.filter(v => {
+    if (v.placeholders) {
+      placeholder = v
+      return false
+    }
+    return v
+  })
+  const promiseArr = arr?.map(async (v, i) => {
     const data = await previewTheme(selectedProductIds.value[i], v.templateId);
     v.imageSrc = data.data;
     return v;
   });
   if (promiseArr) {
     componentList.value = await Promise.all(promiseArr);
-    if(placeholder){
+    if (placeholder) {
       componentList.value.unshift(placeholder)
     }
- 
-    console.log("placeholder====",placeholder,);
-    console.log("componentList====",componentList.value,);
-    
   }
 };
 watch(previewToggle, () => {
@@ -159,15 +145,19 @@ onUnmounted(() => {
 
 .preview-container {
   height: calc(100% - 52px);
-  @apply flex-1 flex gap-2  ;
-  .sidebar-list{
+  @apply flex-1 flex gap-2;
+
+  .sidebar-list {
     @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
   }
+
   border-bottom: 1px solid #ddd;
-  ul{
-    li{
-      @apply p-1 overflow-hidden ;
-      img{
+
+  ul {
+    li {
+      @apply p-1 overflow-hidden;
+
+      img {
         height: 100%;
         width: 100%;
         object-fit: contain;
@@ -175,6 +165,7 @@ onUnmounted(() => {
     }
   }
 }
+
 .active {
   border: 2px solid #f030e6;
 }
