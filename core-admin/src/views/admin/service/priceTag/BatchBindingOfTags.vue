@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-popover position="br" trigger="click">
+    <a-popover position="bl" trigger="click">
       <a-button> 标签批量绑定 </a-button>
       <template #content>
         <BulkUploadWithResult url="/priceTag/priceTag/xlsx" class="w-[300px]">

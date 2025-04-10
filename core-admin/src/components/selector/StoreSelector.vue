@@ -73,7 +73,9 @@ const columns: any[] = [
 ];
 
 const onSelect = (data: any) => {
-  selected.value = data.rowKey;
+  if (props.mode === "list") {
+    selected.value = data.rowKey;
+  }
   emit("change", data);
 };
 

@@ -76,7 +76,6 @@ const matchTheme = (): LcdTheme | undefined => {
     }
     return null;
   });
-  console.log(target);
   
   if (target && target.image) {
     canvasConfig.value = target;
@@ -118,16 +117,28 @@ const preview = async () => {
   const target = matchTheme();
 
   if (!target) return;
-  const promiseArr = target.image?.map(async (v, i) => {
-    if(!v.placeholders||typeof v.placeholders === undefined){
-      const data = await previewTheme(selectedProductIds.value[i], v.templateId);
-      v.imageSrc = data.data;
-    }
+  let placeholder:any=undefined
+ const arr= target.image?.filter(v=>{
+  if(v.placeholders){
+    placeholder=v
+return false
+  }
+  return v
+ })
+  const promiseArr =arr?.map(async (v, i) => {
+    const data = await previewTheme(selectedProductIds.value[i], v.templateId);
+    v.imageSrc = data.data;
     return v;
   });
   if (promiseArr) {
-    const data = await Promise.all(promiseArr);
-    componentList.value = data;
+    componentList.value = await Promise.all(promiseArr);
+    if(placeholder){
+      componentList.value.unshift(placeholder)
+    }
+ 
+    console.log("placeholder====",placeholder,);
+    console.log("componentList====",componentList.value,);
+    
   }
 };
 watch(previewToggle, () => {

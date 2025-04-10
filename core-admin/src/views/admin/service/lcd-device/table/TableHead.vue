@@ -76,9 +76,9 @@
                     <StoreSelector v-model="storeId" mode="list"></StoreSelector>
                   </template>
                 </a-popover> -->
-                <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
+                <!-- <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
                   {{ t["升级"] }}
-                </a-button>
+                </a-button> -->
 
                 <a-button @click="relations">
                   {{ t["绑定关系"] }}

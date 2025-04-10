@@ -1,12 +1,65 @@
 <template>
   <div class="table-container">
-    <a-card :bordered="false">
-      <div class="flex justify-between">
+    <a-card title="价签管理" class="mb-4">
+      <HeadVue
+        :query="query"
+        @reload="getList"
+        @display-assignment="showAssignment = true"
+        :selected-keys="selectedKeys"
+      >
+        <FormItem>
+          <div>其他</div>
+          <a-popover trigger="click" position="bottom">
+            <a-button>{{ t["列配置"] }}</a-button>
+            <template #content>
+              <a-transfer
+                v-model:model-value="tagTableConfig.defaultField"
+                :data="transferColumns"
+                :title="[tc['已隐藏'], tc['已显示']]"
+                @change="setColumns"
+              />
+            </template>
+          </a-popover>
+        </FormItem>
+      </HeadVue>
+      <div class="flex justify-center items-center my-4">
+        <div class="relative">
+          <GlobalSearch
+            v-model:keyword="query.keyword"
+            :placeholder="t['请输入价签编码']"
+            @search="search"
+            @reset="resetQuery"
+            @on-focus="condition.show = true"
+          />
+          <div v-show="condition.show" class="condition absolute">
+            <div class="flex justify-between">
+              <div>{{ t["区域"] }}</div>
+              <div class="cursor-pointer" @click="condition.show = false">
+                <IconClose :size="16" />
+              </div>
+            </div>
+            <a-divider margin="8px" />
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div class="text-nowrap">{{ t["范围"] }}</div>
+              </div>
+              <div>
+                <a-checkbox-group
+                  v-model="query.mType"
+                  :default-value="[]"
+                  :options="conditionOptions"
+                >
+                </a-checkbox-group>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="flex justify-between">
         <div class="flex gap-2">
           <a-button v-auth type="primary" @click="openModal">
             {{ t["新增"] }}
           </a-button>
-          <Upgrade :selected-keys="selectedKeys" :ratio-list="ratioList" />
 
           <a-popover trigger="click" position="bl" :title="t['导出']">
             <a-button>
@@ -47,14 +100,9 @@
             />
           </div>
         </div>
-
-        <div class="flex gap-2">
-          <BatchBindingOfTags />
-          <a-link @click="showAssignment = true">{{ t["分配"] }}</a-link>
-        </div>
-      </div>
+      </div> -->
     </a-card>
-    <div class="flex gap-4">
+    <!-- <div class="flex gap-4">
       <div class="flex items-center gap-4">
         <span> {{ t["分辨率"] }}</span>
         <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
@@ -65,57 +113,8 @@
           <Scope v-model="query.scope" @change="search" :include="['-', '1', '3']" />
         </div>
       </div>
+    </div> -->
 
-      <a-button :disabled="selectedKeys.length <= 0" @click="recycleDevice" v-if="false">
-        {{ tc["回收"] }}
-      </a-button>
-    </div>
-    <div class="flex justify-center items-center my-4">
-      <div class="relative">
-        <GlobalSearch
-          v-model:keyword="query.keyword"
-          :placeholder="t['请输入价签编码']"
-          @search="search"
-          @reset="resetQuery"
-          @on-focus="condition.show = true"
-        />
-        <div v-show="condition.show" class="condition absolute">
-          <div class="flex justify-between">
-            <div>{{ t["区域"] }}</div>
-            <div class="cursor-pointer" @click="condition.show = false">
-              <IconClose :size="16" />
-            </div>
-          </div>
-          <a-divider margin="8px" />
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <div class="text-nowrap">{{ t["范围"] }}</div>
-
-              <!-- <select v-model="query.scope" style="width: 120px" @change="getList">
-                <option v-for="(item, key) in scopeOptions" :key="key" :value="item.value">
-                  {{ item.label }}
-                </option>
-              </select> -->
-            </div>
-            <div>
-              <a-checkbox-group
-                v-model="query.mType"
-                :default-value="[]"
-                :options="conditionOptions"
-              >
-              </a-checkbox-group>
-            </div>
-
-            <div class="mt-3">
-              {{ t["耗时"] }}:
-              <a-tag :color="condition.endTime / 1000 > 1 ? 'orange' : 'green'">
-                {{ condition.endTime / 1000 }}s
-              </a-tag>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
     <a-card>
       <a-table
         v-bind="tagTableConfig.tableConfig"
@@ -177,7 +176,7 @@
 
         <template #tagCode="{ record }">
           <div class="cursor-pointer text-nowrap" @click.stop="copy(record.tagCode)">
-            <span v-html="highLight(record.tagCode)"></span>
+            <span>{{ record.tagCode }}</span>
             <IconCopy />
           </div>
         </template>
@@ -229,17 +228,15 @@
 
     <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
   </div>
-  <template v-if="showDispatch">
-    <a-modal
-      v-model:visible="showDispatch"
-      :title="t['操作']"
-      fullscreen
-      :footer="false"
-      modal-class="my-modal"
-    >
-      <Dispatch />
-    </a-modal>
-  </template>
+  <a-modal
+    v-model:visible="showDispatch"
+    :title="t['操作']"
+    fullscreen
+    :footer="false"
+    modal-class="my-modal"
+  >
+    <Dispatch />
+  </a-modal>
 
   <a-modal
     v-if="historyModal.show"
@@ -249,25 +246,11 @@
   >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
-  <a-modal
-    v-if="showAssignment"
-    width="800px"
-    :title="t['分配']"
-    v-model:visible="showAssignment"
-    :footer="false"
-  >
-    <AssignmentVue></AssignmentVue>
-  </a-modal>
+  <AssignmentVue v-model="showAssignment"></AssignmentVue>
 </template>
 
 <script setup lang="ts">
-import {
-  downloadFile,
-  listPriceTag,
-  manifestFile,
-  priceTagRecover,
-  relations
-} from "@/api/service/priceTag/priceTag";
+import { listPriceTag } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
 import { deviceColorList } from "@/data/system/selection";
@@ -289,6 +272,7 @@ import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
 import { columns } from "./data/columns";
+import HeadVue from "./head/Head.vue";
 import {
   form,
   resetForm,
@@ -299,10 +283,8 @@ import {
   transferColumns
 } from "./data/form";
 import { conditionOptions } from "./data/options";
-import Upgrade from "./head/upgrade.vue";
-import ModelOptions from "@/components/selector/ModelOptions.vue";
 import Create from "./head/Create.vue";
-import BatchBindingOfTags from "./BatchBindingOfTags.vue";
+import FormItem from "./head/FormItem.vue";
 
 // const updateConfig = {
 //   uploadType: "",
@@ -324,10 +306,6 @@ const condition = ref({
   endTime: 0
 });
 
-const recycleDevice = () => {
-  priceTagRecover(selectedKeys.value);
-};
-// const filter = ref<any[]>(initFilter.value);
 const keyword = ref("");
 const historyModal = ref({
   show: false,
@@ -360,16 +338,6 @@ const query = useQuery<Tag>({
   tagModel: ""
 });
 
-const exportFile = async () => {
-  await downloadFile();
-};
-const exportManifestFile = async () => {
-  await manifestFile();
-};
-
-const exportRelationsFile = async () => {
-  await relations();
-};
 /**
  * 注释:价签尺寸列表
  *
@@ -384,27 +352,13 @@ const getResolutions = async () => {
   });
 };
 
-function highLight(text: string) {
-  // 创建匹配关键字的正则表达式，忽略大小写
-  const regex = new RegExp(keyword.value, "gi");
-  // 用 <span> 标签包裹匹配到的关键字
-  const highlightedText = text?.replace(
-    regex,
-    (match) => `<span style='color:red'>${match}</span>`
-  );
-  return highlightedText;
-}
 /* 获取价签列表 */
 async function getList() {
   loading.value = true;
   /* calculate time */
   condition.value.startTime = new Date().getTime();
-  let flag: any = 0;
-  flag = setInterval(() => {
-    condition.value.endTime = new Date().getTime() - condition.value.startTime;
-  });
+
   const result = await listPriceTag(query.value);
-  clearInterval(flag);
   /* calculate time */
 
   tableData.value = result.rows?.map((e) => {

@@ -20,7 +20,8 @@
           :pagination="{
             total: query.total,
             current: query.pageNum,
-            pageSize: query.pageSize
+            pageSize: query.pageSize,
+            simple: true
           }"
           @page-change="pageChange"
           @page-size-change="pageSizeChange"
