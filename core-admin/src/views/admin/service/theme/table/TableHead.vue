@@ -8,34 +8,16 @@
           <a-col :span="16">
             <a-form-item :label="tc['名称']">
               <div class="w-[180px]">
-                <a-input
-                  v-model="query.themeName"
-                  allow-clear
-                  @clear="search"
-                  @keydown.enter="search"
-                />
+                <a-input v-model="query.themeName" allow-clear @clear="search" @keydown.enter="search" />
               </div>
             </a-form-item>
           </a-col>
         </a-row>
         <div class="flex gap-4">
-          <div>
-            <a-form-item :label="tc['分类']">
-              <div class="flex items-start w-[180px]">
-                <ThemeCategory @change="search" v-model="query.category" />
-              </div>
-            </a-form-item>
-          </div>
-          <!-- - ,4,5 -->
+
           <a-form-item :label="tc['数据范围']">
-            <Scope
-              :include="['-', '4', '5']"
-              type="radio"
-              @change="search"
-              v-model="query.scope"
-            ></Scope>
-            <!-- <a-radio-group :options="options" @change="search" v-model="query.scope" class="w-[180px]">
-            </a-radio-group> -->
+            <Scope :include="['-', '4', '5']" type="radio" @change="search" v-model="query.scope"></Scope>
+
           </a-form-item>
         </div>
         <div class="flex justify-between w-full">
@@ -44,16 +26,8 @@
             <a-button @click="list"> {{ tc["刷新"] }}</a-button>
           </div>
 
-          <a-pagination
-            v-model="query.pageNum"
-            :page-size="query.pageSize"
-            :total="query.total!"
-            show-total
-            show-page-size
-            @page-size-change="pageSizeChange"
-            @change="onChange"
-            class="mb-4"
-          ></a-pagination>
+          <a-pagination v-model="query.pageNum" :page-size="query.pageSize" :total="query.total!" show-total
+            show-page-size @page-size-change="pageSizeChange" @change="onChange" class="mb-4"></a-pagination>
         </div>
       </a-form>
     </a-card>

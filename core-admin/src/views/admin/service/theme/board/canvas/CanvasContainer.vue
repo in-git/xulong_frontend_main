@@ -21,7 +21,6 @@
 import DraggableResizableVue from "draggable-resizable-vue3";
 import { DragBox } from "../data/types";
 import { CSSProperties } from "vue";
-const MAX_HEIGHT = innerHeight
 const stage = ref({
   x: 0,
   y: 0
@@ -72,7 +71,7 @@ const style = computed((): CSSProperties => {
 
   return {
     width: `${props.width}px`,
-    height: `${props.height - 48}px`,
+    height: `${props.height}px`,
     background,
     transform: `scale(${props.scale})`,
     border: "1px solid #ddd",
@@ -89,7 +88,6 @@ const onWheel = (e: WheelEvent) => {
 
 <style lang="scss" scoped>
 .parent {
-
   width: 100%;
   position: relative;
   background-color: white;
@@ -98,7 +96,6 @@ const onWheel = (e: WheelEvent) => {
 
 .canvas-container {
   width: 100%;
-  height: calc(100vh - 48px);
   border: 1px solid #ddd;
   background-color: #f8f8f8;
   display: flex;
