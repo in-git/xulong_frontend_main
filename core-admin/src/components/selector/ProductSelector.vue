@@ -84,7 +84,10 @@ const cellClick = (record: Goods) => {
   selected.value = [record.goodsId];
   emit("cellClick", record);
 };
-const onChange = () => {};
+const onChange = (_: any, __: any, record: Goods) => {
+  // emit("cellClick", record);
+  emit("cellClick", record);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -92,6 +95,7 @@ const onChange = () => {};
   opacity: 0.5;
   cursor: not-allowed;
   position: relative;
+
   &::after {
     content: "";
     position: absolute;

@@ -4,13 +4,13 @@
       <FormItem>
         <div class="label">{{ t["店名"] }}</div>
         <div class="w-[200px]">
-          <StoreSelector @change="reload" mode="select" v-model="query.filterId" />
+          <StoreSelector @change="emit('search')" mode="select" v-model="query.filterId" />
         </div>
       </FormItem>
       <FormItem>
         <div class="label">{{ t["分辨率"] }}</div>
         <div class="w-[200px]">
-          <ModelOptions change="reload" v-model="query.tagModel"></ModelOptions>
+          <ModelOptions @change="emit('search')" v-model="query.tagModel"></ModelOptions>
         </div>
       </FormItem>
       <FormItem>
@@ -53,8 +53,7 @@
 <script setup lang="ts">
 import { IQuery } from "@/interface/http/IAxios";
 import Upgrade from "./upgrade.vue";
-import { downloadFile, manifestFile } from "@/api/service/goods/goods";
-import { relations } from "@/api/service/priceTag/priceTag";
+import { downloadFile, manifestFile, relations } from "@/api/service/priceTag/priceTag";
 import BatchBindingOfTags from "../BatchBindingOfTags.vue";
 import FormItem from "./FormItem.vue";
 

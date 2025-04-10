@@ -1,76 +1,38 @@
 <template>
   <div>
     <!-- 模态框 -->
-    <a-modal
-      v-model:visible="showForm"
-      :draggable="true"
-      :title="tc['操作']"
-      :footer="false"
-      :mask-closable="false"
-      width="800px"
-    >
+    <a-modal v-model:visible="showForm" :draggable="true" :title="tc['操作']" :footer="false" :mask-closable="false"
+      width="800px">
       <div class="flex">
-        <a-form
-          :model="form"
-          ref="formRef"
-          :wrapper-col-props="{ span: 16 }"
-          @submit-success="updateTag"
-        >
-          <a-form-item
-            field="tagCode"
-            :rules="{
-              required: true,
-              maxLength: 18,
-              minLength: 16,
-              message: tc['校验失败']
-            }"
-            :label="t['价签编码']"
-            :disabled="!getUserInfo()?.admin"
-          >
-            <a-input
-              v-model="form.tagCode"
-              :min-length="16"
-              :max-length="18"
-              allow-clear
-              show-word-limit
-            />
+        <a-form :model="form" ref="formRef" :wrapper-col-props="{ span: 16 }" @submit-success="updateTag">
+          <a-form-item field="tagCode" :rules="{
+            required: true,
+            maxLength: 18,
+            minLength: 16,
+            message: tc['校验失败']
+          }" :label="t['价签编码']" :disabled="!getUserInfo()?.admin">
+            <a-input v-model="form.tagCode" :min-length="16" :max-length="18" allow-clear show-word-limit />
           </a-form-item>
 
-          <a-form-item
-            field="location"
-            :rules="{
-              message: tc['校验失败']
-            }"
-            :label="t['区域']"
-          >
+          <a-form-item field="location" :rules="{
+            message: tc['校验失败']
+          }" :label="t['区域']">
             <a-input v-model="form.location" allow-clear show-word-limit />
           </a-form-item>
 
           <!--  -->
-          <a-form-item
-            field="resolutionId"
-            :rules="{ message: tc['校验失败'] }"
-            :label="t['价签尺寸']"
-            :disabled="!getUserInfo().admin"
-          >
+          <a-form-item field="resolutionId" :rules="{ message: tc['校验失败'] }" :label="t['价签尺寸']"
+            :disabled="!getUserInfo().admin">
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
           <!--  -->
-          <a-form-item
-            field="tagColor"
-            :rules="{ message: tc['校验失败'] }"
-            :label="t['价签颜色']"
-            :disabled="!getUserInfo().admin"
-          >
+          <a-form-item field="tagColor" :rules="{ message: tc['校验失败'] }" :label="t['价签颜色']"
+            :disabled="!getUserInfo().admin">
             <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
           </a-form-item>
 
-          <a-form-item
-            field="stationId"
-            :rules="{ message: tc['校验失败'] }"
-            :label="t['选取基站']"
-            :disabled="!getUserInfo().admin"
-          >
+          <a-form-item field="stationId" :rules="{ message: tc['校验失败'] }" :label="t['选取基站']"
+            :disabled="!getUserInfo().admin">
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
 
@@ -90,7 +52,7 @@
           </a-form-item>
         </a-form>
 
-        <div v-auth class="w-[400px]">
+        <div v-auth class="w-[400px]" v-if="!form.tagId">
           <BulkUploadWithResult url="/priceTag/priceTag/warehouse/xlsx">
             <h3>上传文件，批量新增</h3>
           </BulkUploadWithResult>

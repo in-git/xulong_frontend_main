@@ -1,27 +1,23 @@
 <template>
-  <div
-    class="preview flex-1 min-h-[800px] flex justify-center items-center"
-    @wheel.prevent="onWheel"
-  >
+  <div class="preview" @wheel.prevent="onWheel">
     <div class="dispatch">
-      <a-card>
-        <div class="flex justify-between">
-          <span>{{ t["预览"] }}</span>
-          <div class="flex">
-            <a-select
-              v-model="stationId"
-              :options="stationList"
-              style="width: 160px"
-              :placeholder="t['请选择基站']"
-            ></a-select>
-            <a-button :loading="loading" type="primary" @click="save">
-              {{ t["下发"] }}
-            </a-button>
-          </div>
+      <div class="flex justify-between">
+        <span>{{ t["预览"] }}</span>
+        <div class="flex">
+          <a-select
+            allowClear
+            v-model="stationId"
+            :options="stationList"
+            style="width: 160px"
+            :placeholder="t['请选择基站']"
+          ></a-select>
+          <a-button :loading="loading" type="primary" @click="save">
+            {{ t["下发"] }}
+          </a-button>
         </div>
-      </a-card>
+      </div>
     </div>
-    <div class="image-container flex justify-center items-center">
+    <div class="image-container">
       <img :src="dispatchParams.image" :style="{ transform: `scale(${scale})` }" />
     </div>
   </div>
@@ -105,29 +101,25 @@ watch(
 
 <style lang="scss" scoped>
 .preview {
+  @apply flex-1 flex flex-col;
   min-width: 400px;
   background-color: #eee;
   position: relative;
   overflow: hidden;
+  height: calc(100vh - 74px);
 
   .dispatch {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    @apply p-2 bg-gray-50;
   }
 
   .image-container {
-    height: calc(100% - 100px);
+    @apply flex-1 flex justify-center items-center;
     overflow: hidden;
-    padding: 20px;
     width: 100%;
 
     img {
       max-width: 100%;
-      transform-origin: 50% 30%;
     }
   }
 }
 </style>
-../priceTag/data/form

@@ -3,21 +3,13 @@
     <div>
       <div class="flex gap-2 items-center mb-3">
         <span>{{ t["选择屏幕"] }}</span>
-        <a-button
-          v-for="(item, key) in dispatchParams.goodsList"
-          :key="key"
-          :value="item.label"
-          :type="dispatchParams.currentScreen === item.label ? 'primary' : 'secondary'"
-          @click="selectScreen(item)"
-        >
+        <a-button v-for="(item, key) in dispatchParams.goodsList" :key="key" :value="item.label"
+          :type="dispatchParams.currentScreen === item.label ? 'primary' : 'secondary'" @click="selectScreen(item)">
           <span class="label"> {{ item.label }} </span>
         </a-button>
       </div>
-      <ProductSelector
-        @cellClick="selectGoods"
-        :disabled="!dispatchParams.templateId"
-        v-model:keys="dispatchParams.selectedGoods"
-      />
+      <ProductSelector @cellClick="selectGoods" :disabled="!dispatchParams.templateId"
+        v-model:keys="dispatchParams.selectedGoods" />
     </div>
   </div>
 </template>
@@ -48,48 +40,9 @@ const selectGoods = async (item: Goods) => {
       }
     }
   });
-  // dispatchParams.value.selectedGoods = [];
-  // if (goodsList.value.length === 0 || !goodsList.value) {
-  //   goodsList.value = [
-  //     {
-  //       label: "a",
-  //       value: ""
-  //     }
-  //   ];
-  // }
-  // goodsList.value = (goodsList.value || []).map((e) => {
-  //   if (e.label === currentScreen.value) {
-  //     e.value = item.goodsId;
-  //   }
-  //   return e;
-  // });
-  // form.value.goodsList = dispatchParams.value.goodsList;
-  // dispatchParams.value.selectedGoods.push(item.goodsId);
+
 };
 
-// const getList = async () => {
-//   loading.value = true;
-//   const { rows, total } = await listGoods(query.value);
-//   goodsData.value = rows;
-//   query.value.total = total;
-//   loading.value = false;
-// };
-
-// onMounted(async () => {
-//   await getList();
-// });
-
-// const search = () => {
-//   query.value.pageNum = 1;
-//   getList();
-// };
-
-// watch(showDispatch, () => {
-//   query.value.goodsName = "";
-//   getList();
-//   dispatchParams.value.goodsList = form.value.goodsList!;
-//   currentScreen.value = "a";
-// });
 </script>
 
 <style lang="scss" scoped>
