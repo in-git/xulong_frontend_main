@@ -65,9 +65,6 @@ defineProps<{
   query: IQuery;
 }>();
 
-const reload = () => {
-  emit("reload");
-};
 const exportFile = async () => {
   await downloadFile();
 };

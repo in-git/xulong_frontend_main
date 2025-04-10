@@ -22,7 +22,7 @@
     <a-select
       @change="onSelect"
       v-else-if="mode === 'select'"
-      :options="storeList"
+      :options="computedList"
       allowClear
       v-model="selected"
     >
@@ -34,12 +34,13 @@
 import { fetchStoreData, storeList } from "@/api/selector/selector";
 import { listStore } from "@/api/service/store/store";
 import { IStore } from "@/api/service/store/types";
+import { userStore } from "@/store/modules/user/user";
 import { formatColumns } from "@/utils/form";
 
 const t = translate("公共模块");
 const selected = defineModel<string>();
 const emit = defineEmits(["change"]);
-
+const store = userStore();
 const query = useQuery<IStore>({
   pageSize: 10
 });
@@ -64,6 +65,20 @@ const search = () => {
 const getList = async () => {
   const data = await listStore(query.value);
   table.value.data = data.rows;
+
+  table.value.data.unshift({
+    id: store.user.deptId,
+    parentId: "",
+    storeName: "本门店",
+    storeManager: store.user.userName,
+    telephone: "",
+    equipmentCount: null,
+    createTime: "",
+    username: "",
+    password: "",
+    userId: "",
+    storeNo: store.user.storeNo
+  });
   query.value.total = data.total;
 };
 const columns: any[] = [
@@ -85,6 +100,11 @@ onMounted(() => {
   } else {
     fetchStoreData();
   }
+});
+
+const computedList = computed(() => {
+  storeList.value;
+  return storeList.value;
 });
 </script>
 

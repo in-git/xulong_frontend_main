@@ -1,23 +1,44 @@
 <template>
   <div class="table-container">
     <a-card title="价签管理" class="mb-4">
-      <HeadVue :query="query" @reload="getList" @display-assignment="showAssignment = true"
-        :selected-keys="selectedKeys" @search="search">
+      <HeadVue
+        :query="query"
+        @reload="getList"
+        @display-assignment="showAssignment = true"
+        :selected-keys="selectedKeys"
+        @search="search"
+      >
         <FormItem>
           <div>其他</div>
-          <a-popover trigger="click" position="bottom">
-            <a-button>{{ t["列配置"] }}</a-button>
-            <template #content>
-              <a-transfer v-model:model-value="tagTableConfig.defaultField" :data="transferColumns"
-                :title="[tc['已隐藏'], tc['已显示']]" @change="setColumns" />
-            </template>
-          </a-popover>
+          <div class="flex gap-4">
+            <div v-auth>
+              <a-button type="primary" @click="openModal">
+                {{ t["新增"] }}
+              </a-button>
+            </div>
+            <a-popover trigger="click" position="bottom">
+              <a-button>{{ t["列配置"] }}</a-button>
+              <template #content>
+                <a-transfer
+                  v-model:model-value="tagTableConfig.defaultField"
+                  :data="transferColumns"
+                  :title="[tc['已隐藏'], tc['已显示']]"
+                  @change="setColumns"
+                />
+              </template>
+            </a-popover>
+          </div>
         </FormItem>
       </HeadVue>
       <div class="flex justify-center items-center my-4">
         <div class="relative">
-          <GlobalSearch v-model:keyword="query.keyword" :placeholder="t['请输入价签编码']" @search="search" @reset="resetQuery"
-            @on-focus="condition.show = true" />
+          <GlobalSearch
+            v-model:keyword="query.keyword"
+            :placeholder="t['请输入价签编码']"
+            @search="search"
+            @reset="resetQuery"
+            @on-focus="condition.show = true"
+          />
           <div v-show="condition.show" class="condition absolute">
             <div class="flex justify-between">
               <div>{{ t["区域"] }}</div>
@@ -31,7 +52,11 @@
                 <div class="text-nowrap">{{ t["范围"] }}</div>
               </div>
               <div>
-                <a-checkbox-group v-model="query.mType" :default-value="[]" :options="conditionOptions">
+                <a-checkbox-group
+                  v-model="query.mType"
+                  :default-value="[]"
+                  :options="conditionOptions"
+                >
                 </a-checkbox-group>
               </div>
             </div>
@@ -99,18 +124,27 @@
     </div> -->
 
     <a-card>
-      <a-table v-bind="tagTableConfig.tableConfig" v-model:selected-keys="selectedKeys" :loading="loading"
-        :size="tagTableConfig.tableConfig.size" :columns="columnsData"
-        :page-position="tagTableConfig.tableConfig.pagePosition" :bordered="{
+      <a-table
+        v-bind="tagTableConfig.tableConfig"
+        v-model:selected-keys="selectedKeys"
+        :loading="loading"
+        :size="tagTableConfig.tableConfig.size"
+        :columns="columnsData"
+        :page-position="tagTableConfig.tableConfig.pagePosition"
+        :bordered="{
           bodyCell: tagTableConfig.tableConfig.bordered.bodyCell,
           wrapper: tagTableConfig.tableConfig.bordered.wrapper,
           headerCell: tagTableConfig.tableConfig.bordered.headerCell,
           cell: tagTableConfig.tableConfig.bordered.cell
-        }" :data="tableData" :row-selection="{
+        }"
+        :data="tableData"
+        :row-selection="{
           showCheckedAll: true,
           type: 'checkbox',
           onlyCurrent: false
-        }" row-key="tagId" :pagination="{
+        }"
+        row-key="tagId"
+        :pagination="{
           pageSize: query.pageSize,
           total: query.total,
           current: query.pageNum,
@@ -119,15 +153,26 @@
           showTotal: tagTableConfig.tableConfig.pagination.showTotal,
           simple: tagTableConfig.tableConfig.pagination.simple,
           showMore: tagTableConfig.tableConfig.pagination.showMore
-        }" @filter-change="filterChange" @sorter-change="sorterChange" @page-change="pageChange"
-        @page-size-change="pageSizeChange">
+        }"
+        @filter-change="filterChange"
+        @sorter-change="sorterChange"
+        @page-change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
         <template #index="{ rowIndex }">
           <span>{{ rowIndex + 1 }}</span>
         </template>
         <template #imgSrc="{ record }">
           <div style="height: 60px" class="flex justify-center items-center">
-            <img v-if="record.imgSrc" :src="record.imgSrc" :preview="false" class="image" height="60" width="100"
-              @error="onError(record)" />
+            <img
+              v-if="record.imgSrc"
+              :src="record.imgSrc"
+              :preview="false"
+              class="image"
+              height="60"
+              width="100"
+              @error="onError(record)"
+            />
           </div>
         </template>
         <template #rssi="{ record }">
@@ -180,9 +225,7 @@
               {{ t["下发"] }}
             </a-link>
             <a-link @click="getHistory(record)"> {{ t["记录"] }} </a-link>
-            <a-link @click="editTag(record)">
-              <IconEdit /> {{ t["编辑"] }}
-            </a-link>
+            <a-link @click="editTag(record)"> <IconEdit /> {{ t["编辑"] }} </a-link>
           </div>
         </template>
         <template #tagColor="{ record }">
@@ -193,11 +236,22 @@
 
     <Create :ratio-list="ratioList" @reload="getList" :station-list="stationList" />
   </div>
-  <a-modal v-model:visible="showDispatch" :title="t['操作']" fullscreen :footer="false" modal-class="my-modal">
+  <a-modal
+    v-model:visible="showDispatch"
+    :title="t['操作']"
+    fullscreen
+    :footer="false"
+    modal-class="my-modal"
+  >
     <Dispatch />
   </a-modal>
 
-  <a-modal v-if="historyModal.show" v-model:visible="historyModal.show" fullscreen :title="t['下发队列']">
+  <a-modal
+    v-if="historyModal.show"
+    v-model:visible="historyModal.show"
+    fullscreen
+    :title="t['下发队列']"
+  >
     <HistoryVue :tag-code="historyModal.tagCode" />
   </a-modal>
   <AssignmentVue v-model="showAssignment"></AssignmentVue>
