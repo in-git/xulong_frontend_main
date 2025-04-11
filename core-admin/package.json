@@ -12,21 +12,6 @@
     "build-local-en": "vite build -m locale",
     "build-https": "vite build -m https"
   },
-  "lint-staged": {
-    "*.{js,ts,jsx,tsx}": [
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.vue": [
-      "stylelint --fix",
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.{less,css}": [
-      "stylelint --fix",
-      "prettier --write"
-    ]
-  },
   "dependencies": {
     "@arco-design/web-vue": "^2.55.3",
     "@vueuse/components": "^10.11.0",
@@ -83,12 +68,6 @@
     "rollup-plugin-visualizer": "^5.12.0",
     "sass": "^1.77.6",
     "sass-loader": "^13.3.3",
-    "stylelint": "^16.6.1",
-    "stylelint-config-prettier": "^9.0.5",
-    "stylelint-config-rational-order": "^0.1.2",
-    "stylelint-config-recommended-vue": "^1.5.0",
-    "stylelint-config-standard": "^36.0.1",
-    "stylelint-order": "^6.0.4",
     "tailwind": "^4.0.0",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.5.3",
