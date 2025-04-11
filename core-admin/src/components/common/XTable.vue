@@ -11,6 +11,7 @@
     :row-selection="{
       type: rowSelection
     }"
+    :loading="table.loading"
     @select="onSelect"
     :row-key="table.rowKey"
     v-model:selectedKeys="props.table.keys"

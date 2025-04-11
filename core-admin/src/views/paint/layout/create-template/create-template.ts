@@ -26,10 +26,8 @@ const split = (arr: IRatio[]) => {
   });
 
   if (!currentStage.value.lcd) {
-    // eslint-disable-next-line prefer-destructuring
     currentStage.value = stageConfig.value.subs[0];
   } else {
-    // eslint-disable-next-line prefer-destructuring
     currentStage.value = stageConfig.value.subs[0];
     currentStage.value.lcd = true;
   }

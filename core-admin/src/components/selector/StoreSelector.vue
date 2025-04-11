@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full">
+  <div class="w-full h-full">
     <div class="min-w-[240px] overflow-y-auto" v-if="mode === 'list'">
       <a-input-search
         class="mb-2"
@@ -42,7 +42,8 @@ const selected = defineModel<string>();
 const emit = defineEmits(["change"]);
 const store = userStore();
 const query = useQuery<IStore>({
-  pageSize: 10
+  pageSize: 10,
+  pageNum: 1
 });
 const table = useTable<IStore>({
   rowKey: "id"
@@ -63,25 +64,19 @@ const search = () => {
   getList();
 };
 const getList = async () => {
+  table.value.data = [];
   const data = await listStore(query.value);
-  table.value.data = data.rows;
 
-  table.value.data.unshift({
-    id: store.user.deptId,
-    parentId: "",
-    storeName: "本门店",
-    storeManager: store.user.userName,
-    telephone: "",
-    equipmentCount: null,
-    createTime: "",
-    username: "",
-    password: "",
-    userId: "",
-    storeNo: store.user.storeNo
-  });
+  table.value.data = data.rows;
+  // table.value.data.unshift({
+  //   id: store.user.deptId,
+  //   storeName: "本门店",
+  //   storeManager: store.user.userName,
+  //   storeNo: store.user.storeNo
+  // });
   query.value.total = data.total;
 };
-const columns: any[] = [
+const columns = [
   { title: "门店名称", dataIndex: "storeName" },
   { title: "门店管理者", dataIndex: "storeManager" },
   { title: "编码", dataIndex: "storeNo" }

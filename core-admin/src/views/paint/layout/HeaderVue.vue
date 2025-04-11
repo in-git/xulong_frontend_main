@@ -41,9 +41,9 @@
         </div>
       </div>
       <div class="flex justify-end items-center">
-        <a-button type="text" @click="exportJson">
+        <!-- <a-button type="text" @click="exportJson">
           <IconExport></IconExport>
-        </a-button>
+        </a-button> -->
       </div>
     </div>
   </div>
@@ -58,7 +58,6 @@ import { useRouter } from "vue-router";
 import { Modal } from "@arco-design/web-vue";
 import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
-import { convertLargeNumbers } from "@/utils/format";
 import { downloadConfig } from "@/utils/file";
 
 const t = translate("模板模块");
@@ -95,10 +94,6 @@ const save = async () => {
 };
 const preview = () => {
   showPreview.value = true;
-};
-
-const exportJson = () => {
-  downloadConfig(stageConfig.value.id);
 };
 </script>
 

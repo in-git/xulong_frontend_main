@@ -63,11 +63,6 @@ const offset = ref({
   oy: 0
 });
 
-/**
- * 注释:  框选区域
- *
- * */
-
 /* 框选的dom */
 const selection = ref();
 

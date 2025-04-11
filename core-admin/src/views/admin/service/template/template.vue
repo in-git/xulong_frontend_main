@@ -9,6 +9,7 @@
           <a-button @click="getList">
             {{ tc["刷新"] }}
           </a-button>
+          <a-button @click="exportTemplateData"> 导出模板数据 </a-button>
         </div>
         <div class="flex">
           <div class="flex gap-2">
@@ -202,6 +203,7 @@ import { listResolution } from "@/api/service/resolution/resolution";
 import {
   copyTemplate,
   delTemplate,
+  getTemplate,
   listTemplate,
   refOptions,
   updateTemplate
@@ -212,7 +214,7 @@ import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList } from "@/data/system/selection";
-import { copyText } from "@/utils/utils";
+import { copyText, downloadText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
@@ -220,6 +222,7 @@ import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
 import { form, majorList, resetForm } from "./form";
 import DynamicField from "./DynamicField.vue";
+import JSZip from "jszip";
 
 const newTemplate = ref({
   show: false,
@@ -250,6 +253,26 @@ const refTemplateOptions = ref<SelectOptionData[]>([]);
 const watchColumn = useTranslateTable("模板模块", columns);
 const ratioList = ref<Array<SelectOptionData>>([]);
 
+const exportTemplateData = async () => {
+  const zip = new JSZip();
+  const arr = selectedKeys.value.map(async (v): Promise<any> => {
+    const { data } = await getTemplate(v);
+    return {
+      data: data.templateData,
+      name: `${data.templateName}.json`
+    };
+  });
+  const dataArr = await Promise.all(arr);
+
+  dataArr.forEach((item) => {
+    zip.file(item.name, item.data);
+  });
+  const content = await zip.generateAsync({ type: "blob" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(content);
+  link.download = "templates.zip";
+  link.click();
+};
 const getResult = (code: number, msg: string) => {
   if (code === 200) {
     Message.success(msg);
