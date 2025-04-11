@@ -9,7 +9,9 @@
           <a-button @click="getList">
             {{ tc["刷新"] }}
           </a-button>
-          <a-button @click="exportTemplateData"> 导出模板数据 </a-button>
+          <a-button @click="exportTemplateData" :disabled="selectedKeys.length === 0">
+            导出模板数据
+          </a-button>
         </div>
         <div class="flex">
           <div class="flex gap-2">
