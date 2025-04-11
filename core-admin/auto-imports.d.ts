@@ -30,11 +30,16 @@ declare global {
   const debouncedWatch: typeof import('@vueuse/core')['debouncedWatch']
   const defineAsyncComponent: typeof import('vue')['defineAsyncComponent']
   const defineComponent: typeof import('vue')['defineComponent']
+  const dithered: typeof import('./src/api/service/utils')['dithered']
+  const downloadSystemFile: typeof import('./src/api/service/utils')['downloadSystemFile']
   const eagerComputed: typeof import('@vueuse/core')['eagerComputed']
   const effectScope: typeof import('vue')['effectScope']
   const extendRef: typeof import('@vueuse/core')['extendRef']
+  const fileTemplate: typeof import('./src/api/service/utils')['fileTemplate']
   const getCurrentInstance: typeof import('vue')['getCurrentInstance']
   const getCurrentScope: typeof import('vue')['getCurrentScope']
+  const getUserProfile: typeof import('./src/api/service/user')['getUserProfile']
+  const getVersion: typeof import('./src/api/service/utils')['getVersion']
   const h: typeof import('vue')['h']
   const ignorableWatch: typeof import('@vueuse/core')['ignorableWatch']
   const inject: typeof import('vue')['inject']
@@ -44,6 +49,8 @@ declare global {
   const isReactive: typeof import('vue')['isReactive']
   const isReadonly: typeof import('vue')['isReadonly']
   const isRef: typeof import('vue')['isRef']
+  const login: typeof import('./src/api/service/user')['login']
+  const logoff: typeof import('./src/api/service/utils')['logoff']
   const makeDestructurable: typeof import('@vueuse/core')['makeDestructurable']
   const markRaw: typeof import('vue')['markRaw']
   const nanoid: typeof import('nanoid')['nanoid']
@@ -68,7 +75,11 @@ declare global {
   const onUnmounted: typeof import('vue')['onUnmounted']
   const onUpdated: typeof import('vue')['onUpdated']
   const onWatcherCleanup: typeof import('vue')['onWatcherCleanup']
+  const ossRequest: typeof import('./src/api/service/utils')['ossRequest']
+  const ossUpload: typeof import('./src/api/service/utils')['ossUpload']
   const pausableWatch: typeof import('@vueuse/core')['pausableWatch']
+  const previewBarCode: typeof import('./src/api/service/utils')['previewBarCode']
+  const previewQrCode: typeof import('./src/api/service/utils')['previewQrCode']
   const provide: typeof import('vue')['provide']
   const provideLocal: typeof import('@vueuse/core')['provideLocal']
   const reactify: typeof import('@vueuse/core')['reactify']
@@ -111,6 +122,12 @@ declare global {
   const unref: typeof import('vue')['unref']
   const unrefElement: typeof import('@vueuse/core')['unrefElement']
   const until: typeof import('@vueuse/core')['until']
+  const updateFile: typeof import('./src/api/service/utils')['updateFile']
+  const updateLang: typeof import('./src/api/service/user')['updateLang']
+  const updateUserProfile: typeof import('./src/api/service/user')['updateUserProfile']
+  const updateUserPwd: typeof import('./src/api/service/user')['updateUserPwd']
+  const uploadAvatar: typeof import('./src/api/service/user')['uploadAvatar']
+  const uploadToServer: typeof import('./src/api/service/utils')['uploadToServer']
   const useActiveElement: typeof import('@vueuse/core')['useActiveElement']
   const useAnimate: typeof import('@vueuse/core')['useAnimate']
   const useArrayDifference: typeof import('@vueuse/core')['useArrayDifference']
@@ -333,11 +350,16 @@ declare module 'vue' {
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
+    readonly dithered: UnwrapRef<typeof import('./src/api/service/utils')['dithered']>
+    readonly downloadSystemFile: UnwrapRef<typeof import('./src/api/service/utils')['downloadSystemFile']>
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
+    readonly fileTemplate: UnwrapRef<typeof import('./src/api/service/utils')['fileTemplate']>
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
+    readonly getUserProfile: UnwrapRef<typeof import('./src/api/service/user')['getUserProfile']>
+    readonly getVersion: UnwrapRef<typeof import('./src/api/service/utils')['getVersion']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
@@ -347,6 +369,8 @@ declare module 'vue' {
     readonly isReactive: UnwrapRef<typeof import('vue')['isReactive']>
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
+    readonly login: UnwrapRef<typeof import('./src/api/service/user')['login']>
+    readonly logoff: UnwrapRef<typeof import('./src/api/service/utils')['logoff']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
     readonly nanoid: UnwrapRef<typeof import('nanoid')['nanoid']>
@@ -371,7 +395,11 @@ declare module 'vue' {
     readonly onUnmounted: UnwrapRef<typeof import('vue')['onUnmounted']>
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
+    readonly ossRequest: UnwrapRef<typeof import('./src/api/service/utils')['ossRequest']>
+    readonly ossUpload: UnwrapRef<typeof import('./src/api/service/utils')['ossUpload']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
+    readonly previewBarCode: UnwrapRef<typeof import('./src/api/service/utils')['previewBarCode']>
+    readonly previewQrCode: UnwrapRef<typeof import('./src/api/service/utils')['previewQrCode']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly reactify: UnwrapRef<typeof import('@vueuse/core')['reactify']>
@@ -414,6 +442,12 @@ declare module 'vue' {
     readonly unref: UnwrapRef<typeof import('vue')['unref']>
     readonly unrefElement: UnwrapRef<typeof import('@vueuse/core')['unrefElement']>
     readonly until: UnwrapRef<typeof import('@vueuse/core')['until']>
+    readonly updateFile: UnwrapRef<typeof import('./src/api/service/utils')['updateFile']>
+    readonly updateLang: UnwrapRef<typeof import('./src/api/service/user')['updateLang']>
+    readonly updateUserProfile: UnwrapRef<typeof import('./src/api/service/user')['updateUserProfile']>
+    readonly updateUserPwd: UnwrapRef<typeof import('./src/api/service/user')['updateUserPwd']>
+    readonly uploadAvatar: UnwrapRef<typeof import('./src/api/service/user')['uploadAvatar']>
+    readonly uploadToServer: UnwrapRef<typeof import('./src/api/service/utils')['uploadToServer']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>

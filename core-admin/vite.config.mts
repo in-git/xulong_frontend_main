@@ -35,7 +35,7 @@ export default defineConfig({
       ],
       dts: "./auto-imports.d.ts",
       vueTemplate: true,
-      dirs: ["src/hook"]
+      dirs: ["src/hook", "src/api/service"]
     })
   ],
   resolve: {

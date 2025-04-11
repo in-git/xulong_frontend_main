@@ -10,7 +10,7 @@
     @success="success"
     :show-file-list="showFileList"
     :accept="accept"
-    class="h-full"
+    class="h-full w-full"
     :headers="{
       Authorization: getToken(),
       data: data

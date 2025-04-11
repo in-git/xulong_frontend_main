@@ -38,7 +38,7 @@
           class="flex justify-center items-center cursor-pointer"
           @click="createDText(item)"
         >
-          <div class="text-button text-wrap cursor-pointer text-[12px] text-666">
+          <div class="text-button text-wrap cursor-pointer text-[12px]">
             {{ item.fieldName }}
           </div>
         </li>
@@ -223,8 +223,6 @@ const createDText = (item: any) => {
   width: 100%;
   color: var(--color-text-1);
   background: var(--color-bg-3);
-  right: 20%;
-  top: 40%;
   ul.filed-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 0.5fr));

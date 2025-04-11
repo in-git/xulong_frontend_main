@@ -20,15 +20,5 @@ const t = translate("模板模块");
 .layout-sidebar {
   color: var(--color-text-1);
   background: var(--color-bg-3);
-  .left-divider {
-    height: 100%;
-
-    width: 4px;
-    cursor: ew-resize;
-    position: absolute;
-    top: 0;
-    left: 100%;
-    z-index: 10;
-  }
 }
 </style>

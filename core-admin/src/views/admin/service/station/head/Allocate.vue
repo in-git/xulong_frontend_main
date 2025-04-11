@@ -7,7 +7,6 @@
           <a-alert class="mb-2"> 选择门店迁移 </a-alert>
           <a-card class="flex-1 flex">
             <StoreSelector v-model="targetStore" mode="list"></StoreSelector>
-            <a-divider></a-divider>
             <div class="text-right">
               <a-button type="primary" @click="translateDevice">{{ tc["确定"] }}</a-button>
             </div>

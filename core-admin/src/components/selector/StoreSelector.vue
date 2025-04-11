@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full">
+  <div class="w-full">
     <div class="min-w-[240px] overflow-y-auto" v-if="mode === 'list'">
       <a-input-search
         class="mb-2"

@@ -11,15 +11,12 @@
         </div>
 
         <div class="flex justify-between format items-center mt-2">
-          <div
-            v-if="currentShape.type === 'd-text'"
-            class="flex gap-2 text-666 items-center text-[12px]"
-          >
+          <div v-if="currentShape.type === 'd-text'" class="flex gap-2 items-center text-[12px]">
             <span>{{ t["分隔符"] }}</span>
             <a-checkbox v-model="currentShape.format" style="width: 64px"></a-checkbox>
           </div>
           <div class="flex items-center">
-            <span class="text-[12px] text-666">{{ t["阿拉伯"] }}</span>
+            <span class="text-[12px]">{{ t["阿拉伯"] }}</span>
             <a-checkbox
               v-model="currentShape.arabic"
               style="width: 64px"
