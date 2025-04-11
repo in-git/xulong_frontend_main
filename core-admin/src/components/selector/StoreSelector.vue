@@ -16,6 +16,7 @@
         :table="table"
         :query="query"
         @select="onSelect"
+        has-extra-data
       ></x-table>
     </div>
 
@@ -66,14 +67,15 @@ const search = () => {
 const getList = async () => {
   table.value.data = [];
   const data = await listStore(query.value);
+  query.value.pageSize = 10;
+  data.rows.unshift({
+    id: store.user.deptId,
+    storeName: "本门店",
+    storeManager: store.user.userName,
+    storeNo: store.user.storeNo || ""
+  });
 
   table.value.data = data.rows;
-  // table.value.data.unshift({
-  //   id: store.user.deptId,
-  //   storeName: "本门店",
-  //   storeManager: store.user.userName,
-  //   storeNo: store.user.storeNo
-  // });
   query.value.total = data.total;
 };
 const columns = [

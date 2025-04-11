@@ -1,11 +1,10 @@
 import { defineConfig } from "vite";
-import autoprefixer from "autoprefixer";
 import { resolve } from "path";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import vue from "@vitejs/plugin-vue";
-import tailwindcss from "tailwindcss";
 import { codeInspectorPlugin } from "code-inspector-plugin";
+import UnoCss from "unocss/vite";
 
 export default defineConfig({
   plugins: [
@@ -13,6 +12,7 @@ export default defineConfig({
     codeInspectorPlugin({
       bundler: "vite"
     }),
+    UnoCss({ configFile: "./uno.config.ts" }),
     Components({
       // 自动加载的组件目录，默认值为 ['src/components']
       dirs: ["src/components"],
@@ -68,9 +68,6 @@ export default defineConfig({
         api: "modern-compiler", // or 'modern'
         silenceDeprecations: ["legacy-js-api"]
       }
-    },
-    postcss: {
-      plugins: [tailwindcss(), autoprefixer()]
     }
   },
   build: {

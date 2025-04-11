@@ -5,7 +5,7 @@ import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import App from "./App.vue";
 import directives from "./directives/index";
 import router, { loadServiceComponents } from "./router/index";
-
+import 'uno.css';
 import "@/assets/style/index.scss";
 import "@arco-design/web-vue/dist/arco.css";
 import { getLangList } from "./i18n";

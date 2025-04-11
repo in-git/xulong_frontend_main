@@ -4,7 +4,7 @@
     :pagination="{
       current: query.pageNum,
       total: query.total,
-      pageSize: query.pageSize
+      pageSize: pageSize
     }"
     @page-change="pageChange"
     :data="table.data"
@@ -30,9 +30,12 @@ const props = withDefaults(
     table: TableConfig<any>;
     columns: TableColumnData[];
     rowSelection?: "radio" | "checkbox";
+    /* 是否有额外数据,针对门店数据 */
+    hasExtraData?: boolean;
   }>(),
   {
-    rowSelection: "radio"
+    rowSelection: "radio",
+    hasExtraData: false
   }
 );
 const onSelect = (rowKeys: string[], rowKey: string, record: TableData) => {
@@ -46,6 +49,10 @@ const pageChange = (pageNum: number) => {
   props.query.pageNum = pageNum;
   emit("getList");
 };
+
+const pageSize = computed(() => {
+  return props.query.pageSize + (props.hasExtraData ? 1 : 0);
+});
 </script>
 
 <style lang="scss" scoped></style>
