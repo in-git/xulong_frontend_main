@@ -53,7 +53,7 @@ import { nanoid } from "nanoid";
 
 import { listLibrary } from "../data/curd";
 import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { libraryCategoryOptions, modeOption, sizeOptions, typeOptions } from "../data/options";
+import { libraryCategoryOptions, sizeOptions, typeOptions } from "../data/options";
 import { librarySizeData } from "../data/table";
 import { createMediaForm, updateLibraryInfo } from "./utils";
 

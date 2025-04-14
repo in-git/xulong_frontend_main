@@ -5,7 +5,7 @@ import { base64toFile } from "@/utils/file";
 import { userStore } from "@/store/modules/user/user";
 import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
-import { listLibrary } from "../data/curd";
+
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
 const getResolution = () => {
@@ -70,7 +70,6 @@ export const checkResource = (file: File) => {
           }
         }
       });
-      // eslint-disable-next-line consistent-return
       video.onloadedmetadata = () => {
         const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
         const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;
@@ -113,7 +112,6 @@ const uploadMediaFile = async (file: FileItem): Promise<string | undefined> => {
       href = data.data;
     }
   }
-  // eslint-disable-next-line consistent-return
   return href;
 };
 
@@ -129,7 +127,15 @@ const createMediaForm = async (file: FileItem) => {
     const url = await uploadMediaFile(file);
     if (url) {
       libraryForm.value.uri = url;
+      let arr = url?.split(".");
+
+      let format = arr[arr.length - 1];
+      if (format) {
+        libraryForm.value.format = format.toUpperCase();
+      }
+      console.log(format);
     }
+
     await createLibrary(libraryForm.value);
   } catch (error) {
     console.log(error);
