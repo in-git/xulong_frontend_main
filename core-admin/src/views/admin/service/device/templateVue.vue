@@ -111,8 +111,6 @@ const selectItem = async (item: ITemplate) => {
   } else if (selectedLength < item.goodsList.length) {
     dispatchParams.value.goodsList.push(generateList(selectedLength + 1));
   } else if (selectedLength > item.goodsList.length) {
-    console.log("run");
-
     dispatchParams.value.goodsList.pop();
   }
   if (item.goodsList?.length === 1) {
@@ -120,28 +118,22 @@ const selectItem = async (item: ITemplate) => {
   }
 };
 
-onMounted(async () => {
-  query.value.resolutionId = form.value.resolutionId ?? "";
-  query.value.templateName = "";
-  getList();
-});
-
 const search = () => {
   query.value.pageNum = 1;
   getList();
 };
-// watch(
-//   showDispatch,
-//   async () => {
-//     if (form.value.templateId) {
-//       const data = await getTemplate(form.value.templateId);
-//       selectItem(data.data);
-//     }
-//   },
-//   {
-//     immediate: true
-//   }
-// );
+watch(showDispatch, async (v) => {
+  if (v) {
+    query.value.resolutionId = form.value.resolutionId ?? "";
+    query.value.templateName = "";
+    getList();
+  }
+
+  if (form.value.templateId) {
+    const data = await getTemplate(form.value.templateId);
+    selectItem(data.data);
+  }
+});
 </script>
 
 <style lang="scss" scoped>

@@ -1,14 +1,18 @@
 <template>
   <div>
     <a-card :title="t['对接审核']" class="mb-4">
-      <div class="flex gap-2">
-        {{ tc["状态"] }}
-        <div class="w-[200px]">
-          <a-select
-            v-model="query.status"
-            @change="emit('search')"
-            :options="translateOptions(isOptions, '公共模块')"
-          />
+      <div class="flex gap-2 items-center">
+        <a-button @click="reload">刷新</a-button>
+        <div class="flex gap-2 items-center">
+          {{ tc["状态"] }}
+          <div class="w-[200px]">
+            <a-select
+              allowClear
+              v-model="query.status"
+              @change="emit('search')"
+              :options="translateOptions(isOptions, '公共模块')"
+            />
+          </div>
         </div>
       </div>
     </a-card>
@@ -47,13 +51,16 @@ const props = defineProps<{
   table: TableConfig<IAudit>;
 }>();
 
-const active = (config: IAudit) => {
-  auditActive({
+const active = async (config: IAudit) => {
+  await auditActive({
     extendParams: config.extendParams,
     uid: config.uid
   });
+  emit("reload");
 };
-
+const reload = () => {
+  emit("reload");
+};
 const pageChange = (page: number) => {
   props.query.pageNum = page;
   emit("reload");
