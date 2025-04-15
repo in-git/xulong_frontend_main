@@ -7,7 +7,6 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    BatchMigration: (typeof import("./src/components/bulkOperation/BulkOperation.vue"))["default"]
     BulkOperation: typeof import('./src/components/bulkOperation/BulkOperation.vue')['default']
     BulkUploadWithResult: typeof import('./src/components/bulkOperation/BulkUploadWithResult.vue')['default']
     ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
