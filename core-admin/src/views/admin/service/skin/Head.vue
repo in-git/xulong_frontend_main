@@ -21,17 +21,6 @@
               v-model="groupsId"
             ></lcd-theme-selector>
           </a-form-item>
-          <a-form-item label="数据范围" field="groupsId" label-col-flex="100px">
-            <!-- <a-input v-model="form.groupsId"></a-input> -->
-            <div>
-              <Scope
-                @change="emit('search')"
-                type="radio"
-                :include="['-', '0', '4', '5']"
-                v-model="query.scope"
-              />
-            </div>
-          </a-form-item>
         </a-form>
       </div>
       <div>

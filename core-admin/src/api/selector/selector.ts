@@ -23,7 +23,8 @@ const fetchStoreData = async (forceUpdate = false) => {
 const fetchLCDThemeCategory = async (update = false) => {
   const data = await queryTheme({
     pageNum: 1,
-    pageSize: 20
+    pageSize: 20,
+    scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED
   });
   if (update) {
     lcdThemeCategoryList.value = [];
