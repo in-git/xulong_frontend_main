@@ -219,7 +219,7 @@ export const scopeOptions = [
     value: "3"
   },
   {
-    label: tc.value["所有"],
+    label: tc.value["上级共享"],
     value: "4"
   },
   {
