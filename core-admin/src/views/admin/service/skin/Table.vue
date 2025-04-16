@@ -1,6 +1,7 @@
 <template>
   <div>
     <TableHead
+      :query="query"
       @search="search"
       v-model:skin-name="props.query.skinName"
       v-model:groups-id="props.query.groupsId"

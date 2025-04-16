@@ -21,11 +21,11 @@
 
 <script setup lang="ts">
 import { scopeOptions } from "@/data/system/selection";
-const model = ref();
-const emit = defineEmits(["update:modelValue", "change"]);
+const model = defineModel();
+
+const emit = defineEmits(["change"]);
 const props = withDefaults(
   defineProps<{
-    modelValue: string | number | undefined;
     type?: "select" | "radio";
     include?: any;
     exclude?: any;
@@ -33,20 +33,6 @@ const props = withDefaults(
   {
     exclude: [],
     include: ["1", "2", "3", "4", "5", "-"]
-  }
-);
-const onChange = () => {
-  emit("update:modelValue", model.value);
-  emit("change", model.value);
-};
-watch(
-  props,
-  () => {
-    model.value = props.modelValue;
-  },
-  {
-    deep: true,
-    immediate: true
   }
 );
 
@@ -61,6 +47,10 @@ const comOptions = computed(() => {
     return props.include?.includes(v.value);
   });
 });
+
+const onChange = () => {
+  emit("change");
+};
 </script>
 
 <style lang="scss" scoped></style>

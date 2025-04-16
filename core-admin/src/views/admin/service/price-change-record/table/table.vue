@@ -82,7 +82,7 @@ const pageChange = (page: number) => {
   list();
 };
 const pageSizeChange = (pageSize: number) => {
-  query.value.pageNum = pageSize;
+  query.value.pageSize = pageSize;
   list();
 };
 </script>

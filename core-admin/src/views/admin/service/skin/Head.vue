@@ -21,6 +21,17 @@
               v-model="groupsId"
             ></lcd-theme-selector>
           </a-form-item>
+          <a-form-item label="数据范围" field="groupsId" label-col-flex="100px">
+            <!-- <a-input v-model="form.groupsId"></a-input> -->
+            <div>
+              <Scope
+                @change="emit('search')"
+                type="radio"
+                :include="['-', '0', '4', '5']"
+                v-model="query.scope"
+              />
+            </div>
+          </a-form-item>
         </a-form>
       </div>
       <div>
@@ -32,12 +43,17 @@
 </template>
 
 <script setup lang="ts">
+import Scope from "@/components/selector/Scope.vue";
 import { IQuery } from "@/interface/http/IAxios";
 
 const tc = translate("公共模块");
 const emit = defineEmits(["create", "reload", "search"]);
 const skinName = defineModel<string>("skinName");
 const groupsId = defineModel<string>("groupsId");
+
+defineProps<{
+  query: IQuery;
+}>();
 </script>
 
 <style lang="scss" scoped></style>

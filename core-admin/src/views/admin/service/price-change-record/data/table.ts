@@ -1,17 +1,14 @@
 import { useQuery } from "@/hook/useTableConfig";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
-export const table = ref<TableConfig<any>>({
-  rowKey: "recordId",
-  data: [],
-  loading: false
+export const table = useTable({
+  rowKey: "recordId"
 });
 
 // 查询参数
 export const query = useQuery({
   isAsc: "desc",
   orderByColumn: "create_time",
-  goodsName: ""
+  pageSize: 50
 });
 // 已选中的元素数组
 export const keys = ref<string[]>([]);

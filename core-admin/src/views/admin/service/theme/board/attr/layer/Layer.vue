@@ -27,9 +27,8 @@
 
 <script setup lang="ts">
 import { IconClose } from "@arco-design/web-vue/es/icon";
-import { useSortable } from "@vueuse/integrations/useSortable";
 
-import { deleteComponent, moveDown, moveUp } from "../../data/actions";
+import { deleteComponent } from "../../data/actions";
 import { componentList, currentComponent } from "../../data/data";
 import { DragBox } from "../../data/types";
 
@@ -38,23 +37,6 @@ const selectItem = (item: DragBox) => {
   currentComponent.value = item;
 };
 const ulRef = ref();
-
-onMounted(() => {
-  nextTick(() => {
-    if (componentList.value) {
-      useSortable(ulRef, componentList.value, {
-        animation: 200,
-        onUpdate(e) {
-          if (e.oldIndex! > e.newIndex!) {
-            moveUp();
-          } else {
-            moveDown();
-          }
-        }
-      });
-    }
-  });
-});
 </script>
 
 <style lang="scss" scoped>
