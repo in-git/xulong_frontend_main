@@ -19,42 +19,42 @@
               />
               <a-empty v-else style="height: 120px" />
             </template>
-            <a-card-meta :title="item.name">
+            <a-card-meta :title="item.name" class="px-0">
               <template #description>
                 <div @click.stop="copy(item.groupsId)"><IconCopy />{{ item.groupsId }}</div>
               </template>
             </a-card-meta>
 
-            <template #actions>
-              <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
+            <div class="w-full flex flex-wrap mt-2">
+              <a-button size="mini" @click.stop="use(item)" class="flex-1">
+                {{ tc["使用"] }}</a-button
+              >
 
               <template v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP">
-                <a-button-group>
-                  <a-button @click.stop="del(item)">
-                    <IconDelete />
+                <a-button @click.stop="del(item)" size="mini" class="flex-1">
+                  <IconDelete />
+                </a-button>
+                <a-button size="mini" @click.stop="selectTheme(item)" class="flex-1">
+                  <IconEdit />
+                </a-button>
+                <a-dropdown @click.stop class="flex-1">
+                  <a-button size="mini">
+                    <IconDown></IconDown>
                   </a-button>
-                  <a-button @click.stop="selectTheme(item)">
-                    <IconEdit />
-                  </a-button>
-                  <a-dropdown @click.stop>
-                    <a-button>
-                      <IconDown></IconDown>
-                    </a-button>
-                    <template #content>
-                      <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
-                      <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
-                      <a-doption @click="defaultTheme(item)">
-                        {{ tc["解绑主题"] }}
-                        <IconUnlock />
-                      </a-doption>
-                    </template>
-                  </a-dropdown>
-                </a-button-group>
+                  <template #content>
+                    <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
+                    <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
+                    <a-doption @click="defaultTheme(item)">
+                      {{ tc["解绑主题"] }}
+                      <IconUnlock />
+                    </a-doption>
+                  </template>
+                </a-dropdown>
               </template>
               <template v-else>
                 <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
               </template>
-            </template>
+            </div>
           </a-card>
         </li>
       </ul>
@@ -166,5 +166,8 @@ const submit = async () => {
 <style lang="scss" scoped>
 .card {
   height: fit-content;
+}
+:deep(.arco-card-body) {
+  padding: 4px;
 }
 </style>

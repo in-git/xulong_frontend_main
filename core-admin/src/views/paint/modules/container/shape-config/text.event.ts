@@ -8,22 +8,7 @@ import { CSSProperties } from "vue";
  *
  * */
 export const onTextBlur = (item: IShapeProps) => {
-  // var current = findShapeById(item.id)
-  // if (!current) return
-  // var dom = document.getElementById(item.id) as HTMLElement
-  // current.edit = false
-  // current.text = dom.innerText
   item.edit = false;
-};
-
-/**
- * 注释: 文字输入时，自动检测宽高
- *
- * */
-export const onTextKeyDown = () => {
-  // var current = findShapeById(id)
-  // var dom = document.getElementById(id) as HTMLElement
-  // current.text = dom.innerText
 };
 
 /**
@@ -55,9 +40,7 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
  *
  * */
 export const onDblClick = (item: IShapeProps) => {
-  // dragBoxConfig.value.show = false
   item.edit = true;
-  // item.resizable = false;
 };
 
 /**

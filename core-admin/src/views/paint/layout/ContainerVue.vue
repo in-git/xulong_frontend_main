@@ -8,7 +8,7 @@
           <SidebarVue />
         </template>
         <template #second>
-          <a-split v-model:size="right" class="w-full h-full relative" :max="1100">
+          <a-split :min="0" v-model:size="right" class="w-full h-full relative" :max="1100">
             <template #first>
               <!-- 图层区域 -->
               <ContentVue class="h-full" />
@@ -31,6 +31,7 @@
 import { getTemplate } from "@/api/service/template/template";
 import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
+import Contextmenu from "../components/Contextmenu.vue";
 import {
   currentStage,
   resetStage,
@@ -54,7 +55,6 @@ import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
 import { loadFontFamily, loadResolution, resolutionList } from "./init";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
-import Contextmenu from "@/components/common/Contextmenu.vue";
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -80,24 +80,34 @@ const patchField = (templateList: IShapeProps) => {
     return e;
   });
 };
-const loadTemplate = async () => {
-  const queryObj: any = router.query;
-  /* 如果存在模板就加载模板，否则加载本地模板 */
 
-  if (queryObj.id) {
-    const templateInfo: any = {
-      templateData: undefined,
+type RouterQuery = {
+  lcd: "1" | "0";
+  id: string;
+  isSub: "1";
+};
+const loadTemplate = async () => {
+  const queryObj = router.query as RouterQuery;
+  /* 如果存在模板就加载模板，否则加载本地模板 */
+  const { lcd, isSub, id } = queryObj;
+  if (id) {
+    const templateInfo = {
+      templateData: "",
       templateName: ""
     };
-    if (queryObj.lcd) {
+    if (lcd) {
       const { data } = await getThemeComponent(queryObj.id);
-      templateInfo.templateData = data.templateData;
-      templateInfo.templateName = data.templateName;
+      // templateInfo.templateData = data.templateData;
+      // templateInfo.templateName = data.templateName;
+      Object.assign(templateInfo, data);
     } else {
       const { data } = await getTemplate(queryObj.id);
-      templateInfo.templateData = data.templateData;
-      templateInfo.templateName = data.templateName;
+      // templateInfo.templateData = data.templateData;
+      // templateInfo.templateName = data.templateName;
+      Object.assign(templateInfo, data);
     }
+    console.log(templateInfo);
+
     const { templateData, templateName } = templateInfo;
 
     const { stage, templateList } = JSON.parse(templateData);

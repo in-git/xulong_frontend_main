@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-space size="large" fill>
+    <div class="grid grid-cols-2 gap-2">
       <a-input-number v-model.number="currentShape.x" :min="0" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">X</span>
@@ -11,9 +11,6 @@
           <span class="text-[12px] text-gray-500">Y</span>
         </template>
       </a-input-number>
-    </a-space>
-
-    <a-space fill class="my-8">
       <a-input-number v-model="currentShape.w" :min="0" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">W</span>
@@ -24,15 +21,13 @@
           <span class="text-[12px] text-gray-500">H</span>
         </template>
       </a-input-number>
-      <div>
-        <a-input-number v-model="currentShape.z">
-          <template #prepend>
-            <span class="text-[12px] text-gray-500">Z</span>
-          </template>
-        </a-input-number>
-      </div>
-    </a-space>
-
+      <a-input-number v-model="currentShape.z">
+        <template #prepend>
+          <span class="text-[12px] text-gray-500">Z</span>
+        </template>
+      </a-input-number>
+    </div>
+    <a-divider />
     <div>
       <a-checkbox v-model="currentShape.lockAspectRatio">
         <span class="text-[12px] text-gray-500 text-nowrap">{{ t["宽高比"] }}</span>

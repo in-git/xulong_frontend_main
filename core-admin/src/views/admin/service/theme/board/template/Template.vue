@@ -9,13 +9,23 @@
           <a-button size="mini" @click="list"> <icon-refresh /></a-button>
         </div>
       </template>
-      <a-pagination class="mb-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
-        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
+      <a-pagination
+        class="mb-2"
+        :page-size="templateQuery.pageSize"
+        :current="templateQuery.pageNum"
+        :total="templateQuery.total!"
+        @change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
       </a-pagination>
       <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
-          <a-grid-item v-for="item in templateList" :key="item.templateId" @click="selectItem(item)">
-            <a-card :class="{ active: item.templateId === currentComponent?.id }">
+          <a-grid-item
+            v-for="item in templateList"
+            :key="item.templateId"
+            @click="selectItem(item)"
+          >
+            <a-card :class="{ active: item.templateId === currentComponent?.id }" class="card">
               <template #cover>
                 <x-image height="80" :src="item.imgSrc" style="object-fit: contain"></x-image>
               </template>
@@ -26,12 +36,15 @@
                   {{ JSON.parse(item.templateData).stage.h }}
                 </template>
               </a-card-meta>
+              <div class="actions">
+                <a-button @click.stop="edit(item)">编辑</a-button>
+              </div>
             </a-card>
           </a-grid-item>
         </a-grid>
       </a-spin>
-
     </a-card>
+    <x-browser :src="browser.src" v-model="browser.visible" />
   </div>
 </template>
 
@@ -48,9 +61,13 @@ import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
+import router from "@/router";
 
 const templateList = ref<ThemeComponents[]>([]);
-
+const browser = ref({
+  src: "",
+  visible: false
+});
 const t = translate("模板模块");
 const loading = ref(false);
 const templateQuery = ref<IQuery>({
@@ -72,6 +89,19 @@ const list = async () => {
   templateList.value = data.rows;
   templateQuery.value.total = data.total;
   loading.value = false;
+};
+
+const edit = (item: ThemeComponents) => {
+  const path = router.resolve({
+    path: "/paint",
+    query: {
+      id: item.templateId,
+      lcd: "1"
+    }
+  });
+  browser.value.src = location.origin + "/" + path.href;
+
+  browser.value.visible = true;
 };
 /**
  * @description:
@@ -142,12 +172,23 @@ onMounted(() => {
 }
 
 .container {
-  &> :deep(.arco-card-body) {
+  & > :deep(.arco-card-body) {
     padding: 4px;
   }
 }
 
 .active {
   border: 1px solid var(--primary);
+}
+
+.card {
+  &:hover {
+    .actions {
+      opacity: 1;
+    }
+  }
+  .actions {
+    @apply absolute right-0 bottom-0 opacity-0;
+  }
 }
 </style>

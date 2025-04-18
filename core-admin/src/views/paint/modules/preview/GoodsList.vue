@@ -1,22 +1,21 @@
 <template>
-  <div class="goods-list flex flex-col">
-    <div class="py-4 border-bottom sticky-top header flex justify-between px-4">
+  <div class="goods-list">
+    <div class="py-2 border-bottom sticky-top flex justify-between px-4">
       <div class="flex items-center">
         <span>{{ t["商品列表"] }} [{{ goods.total }}]</span>
       </div>
     </div>
-    <a-card :bordered="false" :body-style="{ padding: '0' }">
-      <a-list>
-        <a-list-item
-          v-for="item in goods.list"
-          :key="item"
-          :class="{ active: active == item }"
-          @click="selectItem(item)"
-        >
-          {{ item.goodsName }}
-        </a-list-item>
-      </a-list>
-    </a-card>
+    <ul>
+      <li
+        v-for="item in goods.list"
+        :key="item"
+        :class="{ active: active == item }"
+        @click="selectItem(item)"
+        class="py-1 px-3"
+      >
+        {{ item.goodsName }}
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -35,8 +34,7 @@ const goods = ref({
 onMounted(async () => {
   const res = await listGoods({
     pageSize: 20,
-    pageNum: 1,
-    total: 0
+    pageNum: 1
   });
 
   goods.value.list = res.rows;
@@ -63,9 +61,10 @@ const selectItem = async (item: any) => {
 <style lang="scss" scoped>
 .goods-list {
   width: 200px;
-  height: 100%;
   background-color: white;
   overflow-y: auto;
+
+  @apply flex flex-col h-full;
   .active {
     background-color: var(--primary);
     color: white;

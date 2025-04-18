@@ -1,16 +1,15 @@
 <template>
   <div>
-    <a-modal v-model:visible="showBoard" :body-style="{ height: '100%', padding: '0' }" :footer="false" fullscreen
-      unmount-on-close :title="t['画板']" hide-title>
-      <div class="flex h-full flex-col">
-        <BoardHead />
+    <XModal v-model="showBoard">
+      <div class="flex h-full flex-col p-2">
+        <!-- <BoardHead /> -->
         <div class="canvas-wrapper">
           <TemplateVue></TemplateVue>
           <CanvasVue />
-          <Attr />
+          <Attr @close="close" />
         </div>
       </div>
-    </a-modal>
+    </XModal>
   </div>
 </template>
 
@@ -19,9 +18,11 @@ import { showBoard } from "../data/form";
 import Attr from "./attr/Attr.vue";
 import CanvasVue from "./canvas/Canvas.vue";
 import "./data/event";
-import BoardHead from "./head/BoardHead.vue";
 import TemplateVue from "./template/Template.vue";
 
+const close = () => {
+  showBoard.value = false;
+};
 const t = translate("模板模块");
 </script>
 

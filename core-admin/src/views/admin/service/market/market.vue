@@ -64,7 +64,7 @@
           </template>
           <a-card-meta :title="item.templateName">
             <template #description>
-              <div class="flex justify-between items-center">
+              <div class="center">
                 <div class="title">{{ item.resolutionWidth }}x{{ item.resolutionHeight }}</div>
                 <div class="size">
                   <a-tag>{{ item.resolutionDesc }}</a-tag>

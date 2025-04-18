@@ -1,37 +1,34 @@
 <template>
   <div class="layout-header">
-    <div class="flex justify-between items-center px-4">
-      <div class="flex flex-1">
-        <div class="mr-4 flex gap-2 items-center">
-          <a-popover trigger="click" position="right" :title="t['警告']">
-            <a-button type="outline">
-              <IconHome />
+    <div class="center px-4 justify-between">
+      <a-popover trigger="click" position="right" :title="t['警告']">
+        <a-button type="outline">
+          <IconHome />
+        </a-button>
+        <template #content>
+          {{ t["请保存内容后再退出"] }}
+          <a-divider margin="8px" />
+          <div class="flex gap-2">
+            <a-button @click="clear">
+              {{ tc["确定"] }}
             </a-button>
-            <template #content>
-              {{ t["请保存内容后再退出"] }}
-              <a-divider margin="8px" />
-              <div class="flex gap-2">
-                <a-button @click="clear">
-                  {{ tc["确定"] }}
-                </a-button>
-                <a-button>
-                  {{ tc["取消"] }}
-                </a-button>
-              </div>
-            </template>
-          </a-popover>
+            <a-button>
+              {{ tc["取消"] }}
+            </a-button>
+          </div>
+        </template>
+      </a-popover>
+      <div class="center">
+        <div>
+          <a-input :placeholder="t['模板名称']" v-model="stageConfig.name" v-noPaste type="text" />
         </div>
-        <!-- 顶部图形工具栏 -->
+        <a-button>
+          <IconRefresh class="cursor-pointer" @click="randomName" />
+        </a-button>
       </div>
-      <div class="flex items-center gap-2 flex-1">
-        {{ t["模板名称"] }}
-        <span>
-          <input v-model.trim="stageConfig.name" v-noPaste type="text" />
-        </span>
+      <!-- 顶部图形工具栏 -->
+      <div class="flex items-center gap-2">
         <div class="flex items-center gap-2">
-          <a-button class="random">
-            <IconRefresh class="cursor-pointer" :size="20" @click="randomName" />
-          </a-button>
           <a-button type="outline" @click="save">
             {{ t["保存"] }}
           </a-button>
@@ -39,11 +36,6 @@
             {{ t["预览"] }}
           </a-button>
         </div>
-      </div>
-      <div class="flex justify-end items-center">
-        <!-- <a-button type="text" @click="exportJson">
-          <IconExport></IconExport>
-        </a-button> -->
       </div>
     </div>
   </div>
@@ -125,13 +117,6 @@ const preview = () => {
     line-height: 24px;
     border-radius: 6px;
     background-color: #999;
-  }
-}
-.random {
-  background-color: transparent;
-  &:hover {
-    background-color: #eeeeee38;
-    color: white;
   }
 }
 </style>

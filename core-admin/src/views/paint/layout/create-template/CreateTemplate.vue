@@ -2,14 +2,14 @@
   <div v-show="show" class="wrap flex justify-center items-center">
     <div class="inner flex flex-col justify-between">
       <a-card :body-style="{ padding: '12px' }">
-        <div class="flex justify-between items-center">
+        <div class="flex justify-between">
           <div class="flex gap-2">
-            <div class="flex justify-between items-center gap-3">
+            <div class="center justify-between gap-3">
               <div class="text-nowrap">{{ t["模板名称"] }}</div>
               <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
             </div>
 
-            <div class="flex justify-between items-center">
+            <div class="center">
               <div>LCD</div>
               <a-checkbox @change="setResolution" v-model="stageConfig.lcd"></a-checkbox>
             </div>

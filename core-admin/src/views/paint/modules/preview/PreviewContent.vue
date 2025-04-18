@@ -1,39 +1,24 @@
 <template>
-  <div class="flex flex-col h-full gr-2 w-full">
-    <div class="w-full flex justify-between items-center container-header py-4 px-4">
-      <div class="flex gap-2">
-        <div class="text-14 text-bold">
+  <div class="flex flex-col flex-1">
+    <div class="container-header">
+      <div class="flex items-center">
+        <div>
           {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
         </div>
-
-        <a-popover position="bottom" trigger="click">
-          <a-button>
-            <div>{{ t["更多"] }}</div>
-            <IconDown />
-          </a-button>
-          <template #content>
-            <div class="flex  flex-col">
-              <div class="flex gap-2 text-gray-500">
-                <div class="text-[12px]">
-                  {{ t["模板尺寸"] }}
-                  <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
-                </div>
-              </div>
-              <div class="flex items-center text-[12px] gap-2">
-                {{ t["模板颜色"] }}
-                <a-tag>
-                  {{
-                    deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor]
-                  }}
-                </a-tag>
-              </div>
-              <div class="text-[12px]">
-                {{ t["绑定数量"] }}
-                <a-tag>{{ number }}</a-tag>
-              </div>
-            </div>
-          </template>
-        </a-popover>
+        <div>
+          {{ t["模板尺寸"] }}
+          <a-tag>{{ stageConfig.w }}x{{ stageConfig.h }}</a-tag>
+        </div>
+        <div>
+          {{ t["模板颜色"] }}
+          <a-tag>
+            {{ deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor] }}
+          </a-tag>
+        </div>
+        <div>
+          {{ t["绑定数量"] }}
+          <a-tag>{{ number }}</a-tag>
+        </div>
       </div>
       <div class="flex gap-2 items-center">
         <a-button @click="previewImage">
@@ -41,9 +26,9 @@
         </a-button>
       </div>
     </div>
-    <div class="flex-1 h-full overflow-auto" ref="elRef">
-      <div class="w-full h-full flex justify-center items-center" :style="{ scale }">
-        <a-image width="80%" :src="previewImageSrc" />
+    <div class="image-container" ref="elRef">
+      <div :style="{ scale }">
+        <img :src="previewImageSrc" />
       </div>
     </div>
   </div>
@@ -106,34 +91,11 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.container-header {
+  @apply h-[42px] w-full px-4 gap-2 flex justify-between bg-white;
+}
 .image-container {
-  background-color: #f8f8f8;
-  color: black;
-  max-height: 500px;
-
-  .container-header {
-    background-color: white;
-    line-height: 24px;
-  }
-
-  .dispatch {
-    background-color: var(--primary);
-    border-radius: 4px;
-    text-align: center;
-    color: white;
-    height: 24px;
-    line-height: 24px;
-  }
-
-  img {
-    object-fit: contain;
-  }
-
-  .tags {
-    background-color: #333;
-    color: white;
-    border-radius: 2px;
-    padding: 0 12px;
-  }
+  @apply flex-1 overflow-auto center;
+  height: calc(100% - 42px);
 }
 </style>

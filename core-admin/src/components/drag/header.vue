@@ -1,6 +1,6 @@
 <template>
   <div class="x-drag-header py-6 px-4">
-    <div class="flex justify-between items-center" data-drag>
+    <div class="center" data-drag>
       <div>
         <span>{{ title }}</span>
       </div>

@@ -11,7 +11,6 @@ declare module 'vue' {
     BulkUploadWithResult: typeof import('./src/components/bulkOperation/BulkUploadWithResult.vue')['default']
     ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
     CommonUpload: typeof import('./src/components/common/CommonUpload.vue')['default']
-    Contextmenu: typeof import('./src/components/common/Contextmenu.vue')['default']
     DeviceGroup: typeof import('./src/components/selector/DeviceGroup.vue')['default']
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
@@ -35,9 +34,11 @@ declare module 'vue' {
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
+    XBrowser: typeof import('./src/components/common/XBrowser.vue')['default']
     XCollapse: typeof import('./src/components/common/XCollapse.vue')['default']
     XDelete: typeof import('./src/components/common/XDelete.vue')['default']
     XImage: typeof import('./src/components/common/XImage.vue')['default']
+    XModal: typeof import('./src/components/common/XModal.vue')['default']
     XTable: typeof import('./src/components/common/XTable.vue')['default']
   }
 }

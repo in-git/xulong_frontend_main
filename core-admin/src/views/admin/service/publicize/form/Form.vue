@@ -58,7 +58,7 @@
       <a-card v-else-if="step === 2" :title="tc['素材']">
         <LcdDeviceSelector v-model:objects="form.objects" v-model:type="form.type" />
         <!-- <div>
-          <div class="flex justify-between items-center mb-4">
+          <div class="center mb-4">
             <div>
               <a-radio-group
                 v-model="form.type"

@@ -1,7 +1,7 @@
 <template>
   <div>
     <x-collapse expand :title="t['画布配置']" class="px-[16px]">
-      <div class="flex justify-between items-center">
+      <div class="flex gap-2">
         <div class="text-[12px] text-gray-500">{{ t["背景颜色"] }}</div>
         <ColorPicker
           v-model="stageConfig.backgroundColor"

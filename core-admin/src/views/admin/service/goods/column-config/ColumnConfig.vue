@@ -1,6 +1,6 @@
 <template>
   <div v-if="show" class="column-config flex justify-center items-center">
-    <div class="flex flex-col w-60 h-70  inner">
+    <div class="flex flex-col w-60 h-70 inner">
       <div class="head flex justify-between">
         <div>{{ t["列配置"] }}</div>
         <div>
@@ -22,8 +22,12 @@
         <div class="static-list">
           <div class="title">{{ t["固定字段"] }}</div>
           <ul class="list flex flex-col">
-            <li v-for="(item, key) in staticColumns" :key="key" class="flex justify-between items-center"
-              @click="selectStaticItem(item)">
+            <li
+              v-for="(item, key) in staticColumns"
+              :key="key"
+              class="center"
+              @click="selectStaticItem(item)"
+            >
               <div>{{ item.title }}</div>
               <input :id="item.dataIndex" v-model="item.selected" type="checkbox" />
             </li>
@@ -32,8 +36,13 @@
         <div class="dynamic-list flex-1">
           <div class="title">{{ t["自定义字段"] }}</div>
           <ul v-if="dynamicList.length > 0">
-            <li v-for="(item, key) in dynamicList" :key="key" class="flex justify-between"
-              :class="{ active: isActive(item) }" @click="selectDynamicItem(item)">
+            <li
+              v-for="(item, key) in dynamicList"
+              :key="key"
+              class="flex justify-between"
+              :class="{ active: isActive(item) }"
+              @click="selectDynamicItem(item)"
+            >
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>

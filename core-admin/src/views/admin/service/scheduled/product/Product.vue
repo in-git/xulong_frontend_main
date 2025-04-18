@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card class="w-full">
-      <div class="text-[16px] px-4 flex justify-between items-center">
+      <div class="text-[16px] px-4 center">
         <span>{{ t["选择商品"] }}</span>
         <div class="flex">
           <a-select v-model="goodsQuery.category" style="width: 100px" :options="categoryList">
