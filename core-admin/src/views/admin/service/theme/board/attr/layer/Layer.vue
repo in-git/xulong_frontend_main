@@ -11,7 +11,7 @@
           :class="{ active: currentComponent?.id === item.id }"
           @click="selectItem(item)"
         >
-          <div class="center">
+          <div class="flex items-center justify-between">
             <span> {{ item.name }}-{{ item.z }} </span>
             <div class="delete" @click="deleteComponent">
               <IconClose />

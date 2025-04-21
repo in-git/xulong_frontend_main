@@ -1,6 +1,6 @@
 import { Library, LibrarySize } from "@/api/service/library/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { TableConfig } from "@/interface/http/IAxios";
+
 interface LibraryQuery {
   name: string;
   type: string;
@@ -21,12 +21,8 @@ export const queryObj: LibraryQuery = {
 };
 export const libraryKeys = ref();
 
-export const libraryTable = ref<TableConfig<Library>>({
-  data: [],
-  loading: false,
-  rowKey: ""
-});
-export const libraryQuery = useQuery({
+export const libraryTable = useTable<Library>();
+export const libraryQuery = useQuery<Library>({
   scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED,
   ...queryObj
 });

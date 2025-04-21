@@ -29,7 +29,7 @@
                     v-model="libraryQuery.type"
                     allow-clear
                     class="w-[120px]"
-                    :options="typeOptions"
+                    :options="mediaTypeOptions"
                     @change="listLibrary"
                   />
                 </a-form-item>
@@ -91,9 +91,9 @@
 </template>
 
 <script setup lang="ts">
-import { translateOptions } from "@/utils/form";
+import { mediaTypeOptions } from "@/data/system/options";
 import { createLibrary, listLibrary } from "../data/curd";
-import { modeOption, shareOptions, sizeOptions, typeOptions } from "../data/options";
+import { sizeOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 import BatchUpload from "../form/BatchUpload.vue";
 

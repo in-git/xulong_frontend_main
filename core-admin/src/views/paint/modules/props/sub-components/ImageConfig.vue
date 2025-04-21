@@ -18,14 +18,6 @@
             :unchecked-text="t['抖动']"
             @change="setImageIsDithered"
           ></a-switch>
-          <!-- <a-radio-group v-model="isDithered" @change="setImageIsDithered">
-            <a-radio :value="false">
-              <span class="text-[12px] text-gray-500">{{ t["原图"] }}</span>
-            </a-radio>
-            <a-radio :value="true">
-              <span class="text-[12px] text-gray-500">{{ t["抖动"] }}</span>
-            </a-radio>
-          </a-radio-group> -->
         </div>
         <div class="justify-between flex items-center">
           <div class="text-gray-500 text-[12px]">{{ t["删除图片"] }}</div>
@@ -42,6 +34,7 @@
 import { dithered } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 import { stageConfig } from "@/data/bus/stage";
+import XCollapse from "@/views/paint/components/XCollapse.vue";
 
 const src = ref();
 const t = translate("模板模块");

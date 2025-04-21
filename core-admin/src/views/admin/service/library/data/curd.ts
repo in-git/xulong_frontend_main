@@ -3,6 +3,7 @@ import { librarySizeList } from "@/api/service/library/size";
 
 import { libraryForm, resetLibraryForm, showLibraryForm } from "./form";
 import { libraryQuery, librarySizeData, libraryTable, queryObj } from "./table";
+import { Library } from "@/api/service/library/types";
 
 export const listLibrary = async () => {
   libraryTable.value.loading = true;
@@ -39,7 +40,7 @@ export const delLibrary = async (id: string) => {
 };
 
 export const resetQuery = () => {
-  libraryQuery.value = useQuery({
+  libraryQuery.value = useQuery<Library>({
     ...queryObj
   }).value;
 };

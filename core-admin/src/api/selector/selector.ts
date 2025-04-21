@@ -43,10 +43,10 @@ const fetchThemeCategory = async (scoped: ENUM_DATA_SCOPE) => {
 /* 获取LCD尺寸列表 */
 const fetchDeviceSizeOption = async () => {
   const data = await queryModel();
-  deviceSizeOption.value = data.data.map((item: any) => {
+  deviceSizeOption.value = data.data.map((item) => {
     return {
       label: item.description,
-      value: item.id
+      value: item["id"]
     };
   });
 };

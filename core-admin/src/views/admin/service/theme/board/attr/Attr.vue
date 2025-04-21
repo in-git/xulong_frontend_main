@@ -12,29 +12,27 @@
         </a-form>
       </a-card>
       <a-card :title="t['基本属性']">
-        <div>
-          <div class="flex g-4">
-            <a-input-number v-model="currentComponent.x">
-              <template #prepend> X</template>
-            </a-input-number>
-            <a-input-number v-model="currentComponent.y">
-              <template #prepend> Y</template>
-            </a-input-number>
-          </div>
-          <div class="flex g-4 mt-4">
-            <a-input-number v-model="currentComponent.w" disabled>
-              <template #prepend>W</template>
-            </a-input-number>
-            <a-input-number v-model="currentComponent.h" disabled>
-              <template #prepend> H</template>
-            </a-input-number>
-          </div>
+        <div class="grid gap-2 grid-cols-2 grid-rows-2">
+          <a-input-number v-model="currentComponent.x">
+            <template #prepend> X</template>
+          </a-input-number>
+          <a-input-number v-model="currentComponent.y">
+            <template #prepend> Y</template>
+          </a-input-number>
+          <a-input-number v-model="currentComponent.z">
+            <template #prepend> Z</template>
+          </a-input-number>
+          <a-input-number v-model="currentComponent.w" disabled>
+            <template #prepend>W</template>
+          </a-input-number>
+          <a-input-number v-model="currentComponent.h" disabled>
+            <template #prepend> H</template>
+          </a-input-number>
         </div>
       </a-card>
       <a-card :title="t['基本操作']" class="mt-3">
         <div class="flex gap-2 flex-wrap items-center">
           <a-button status="danger" @click="deleteComponent"> {{ t["删除"] }}</a-button>
-          <a-button @click="edit"> {{ t["编辑"] }} </a-button>
           <a-button @click="moveUp"> {{ t["上移一层"] }} </a-button>
           <a-button @click="moveDown"> {{ t["下移一层"] }}</a-button>
         </div>
@@ -52,7 +50,7 @@
         <a-button size="mini" type="primary" @click="save">{{ tc["保存"] }}</a-button>
       </div>
     </a-card>
-    <FileSelector v-model:visible="visible" @change="selectPic"></FileSelector>
+    <SystemFileSelector v-model:visible="visible" @confirm="selectPic"></SystemFileSelector>
   </div>
 </template>
 
@@ -65,14 +63,13 @@ import Layer from "./layer/Layer.vue";
 import { themForm } from "../../data/form";
 import { Library } from "@/api/service/library/types";
 import { createTheme, updateTheme } from "@/api/service/theme/theme";
-import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 
 const emit = defineEmits(["save", "close"]);
 const visible = ref(false);
 const t = translate("模板模块");
 const tc = translate("公共模块");
-const selectPic = (item: Library[]) => {
-  themForm.value.background = item[0].uri;
+const selectPic = (item: Library) => {
+  themForm.value.background = item.uri;
 };
 
 const close = async () => {

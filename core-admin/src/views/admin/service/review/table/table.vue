@@ -63,9 +63,9 @@ import { allow, delLibrary, getLibraryList } from "../data/curd";
 import TableHead from "./table-head/TableHead.vue";
 
 import { reviewData, reviewKeys, reviewQuery } from "../data/data";
-import { reviewStatusList } from "../data/options";
 import { reasonForm, showRejectModal } from "./reject-form/data";
 import Reject from "./reject-form/Reject.vue";
+import { reviewStatusList } from "@/data/system/options";
 
 onMounted(() => {
   getLibraryList();

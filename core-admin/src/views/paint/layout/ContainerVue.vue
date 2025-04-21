@@ -65,12 +65,9 @@ const showTemplateConfig = ref(false);
 /* 给字段打补丁，如果缺少某个字段，则加上 */
 const patchField = (templateList: IShapeProps) => {
   currentStage.value.components = templateList.map((e: any) => {
-    /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
     if (e.type === "d-text") {
       const object: any = new DynamicText();
-      // eslint-disable-next-line no-restricted-syntax, guard-for-in
       for (const key in object) {
-        // eslint-disable-next-line no-prototype-builtins
         if (!e.hasOwnProperty(key)) {
           e[key] = object[key];
         }
@@ -97,16 +94,11 @@ const loadTemplate = async () => {
     };
     if (lcd) {
       const { data } = await getThemeComponent(queryObj.id);
-      // templateInfo.templateData = data.templateData;
-      // templateInfo.templateName = data.templateName;
       Object.assign(templateInfo, data);
     } else {
       const { data } = await getTemplate(queryObj.id);
-      // templateInfo.templateData = data.templateData;
-      // templateInfo.templateName = data.templateName;
       Object.assign(templateInfo, data);
     }
-    console.log(templateInfo);
 
     const { templateData, templateName } = templateInfo;
 
@@ -135,19 +127,12 @@ const loadTemplate = async () => {
       }
     });
     const tempConfig: any = stageConfig.value;
-    // eslint-disable-next-line no-restricted-syntax
     for (const key in tempConfig) {
-      // eslint-disable-next-line no-prototype-builtins
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
       }
     }
-    currentStage.value.id = queryObj.id;
-    stageConfig.value.lcd = !!queryObj.lcd;
-
-    currentStage.value.lcd = !!queryObj.lcd;
     stageConfig.value.name = templateName;
-    stageConfig.value.id = queryObj.id;
 
     setChildCenter();
   } else {
@@ -161,6 +146,11 @@ const loadTemplate = async () => {
     setStageInfo(resolutionId);
     showTemplateConfig.value = true;
   }
+  currentStage.value.id = queryObj.id;
+  stageConfig.value.lcd = queryObj.lcd === "1";
+
+  stageConfig.value.id = queryObj.id;
+  console.log(stageConfig.value.lcd);
 };
 
 onMounted(async () => {

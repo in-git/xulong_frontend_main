@@ -8,7 +8,8 @@ export const libraryKeys = ref();
 export const libraryTable = ref<TableConfig<Library>>({
   data: [],
   loading: false,
-  rowKey: ""
+  rowKey: "",
+  keys: []
 });
 
 const query: IQuery = {

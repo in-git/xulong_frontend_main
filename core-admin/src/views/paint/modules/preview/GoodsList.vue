@@ -2,20 +2,22 @@
   <div class="goods-list">
     <div class="py-2 border-bottom sticky-top flex justify-between px-4">
       <div class="flex items-center">
-        <span>{{ t["商品列表"] }} [{{ goods.total }}]</span>
+        <span>{{ t["商品列表"] }} [{{ query.total }}]</span>
       </div>
     </div>
-    <ul>
-      <li
-        v-for="item in goods.list"
-        :key="item"
-        :class="{ active: active == item }"
-        @click="selectItem(item)"
-        class="py-1 px-3"
-      >
-        {{ item.goodsName }}
-      </li>
-    </ul>
+    <a-spin dot :loading="goods.loading">
+      <ul>
+        <li
+          v-for="(item, key) in goods.data"
+          :key="key"
+          :class="{ active: active == item.goodsId }"
+          @click="selectItem(item)"
+          class="py-1 px-3"
+        >
+          {{ item.goodsName }}
+        </li>
+      </ul>
+    </a-spin>
   </div>
 </template>
 
@@ -25,28 +27,28 @@ import { previewTpl } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 
 import { previewImageSrc } from "./bus";
+import { Goods } from "@/api/service/goods/types";
 
 const t = translate("模板模块");
-const goods = ref({
-  list: [] as any,
-  total: 0
+const goods = useTable<Goods>();
+
+const query = useQuery<Goods>({
+  pageSize: 20
 });
 onMounted(async () => {
-  const res = await listGoods({
-    pageSize: 20,
-    pageNum: 1
-  });
-
-  goods.value.list = res.rows;
-  goods.value.total = res.total;
+  goods.value.loading = true;
+  const res = await listGoods(query.value);
+  goods.value.data = res.rows;
+  query.value.total = res.total;
+  goods.value.loading = false;
 });
-const active = ref(-1);
+const active = ref<string>();
 /**
  * 注释: 选择商品触发
  *
  * */
-const selectItem = async (item: any) => {
-  active.value = item;
+const selectItem = async (item: Goods) => {
+  active.value = item.goodsId;
   const config = { ...stageConfig.value };
   config.goodsId = item.goodsId;
   previewTpl({

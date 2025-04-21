@@ -147,14 +147,12 @@ import {
   deviceConfig,
   lcdManifest,
   lcdRelations,
-  mediaShift,
   lcdRecover
 } from "@/api/service/lcd-device/lcd-device";
 
 import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
 import { translateOptions } from "@/utils/form";
 import { create, list } from "../data/curd";
-import { upgradeModal } from "../data/form";
 import { keys, query, resetQuery } from "../data/table";
 import Time from "./Time.vue";
 import { onlineOptions } from "@/data/system/options";
@@ -164,19 +162,6 @@ import { Message } from "@arco-design/web-vue";
 import Transfer from "../bulk-options/Transfer.vue";
 
 const displayLink = ref();
-
-const storeId = ref<string>("");
-
-const translateToStore = async () => {
-  const data = await mediaShift({
-    list: keys.value,
-    to: storeId.value
-  });
-  if (data.code === 200) {
-    translateModal.value = false;
-    list();
-  }
-};
 
 const recycleDevice = () => {
   lcdRecover(keys.value);

@@ -4,7 +4,7 @@
       <div class="flex h-full flex-col p-2">
         <!-- <BoardHead /> -->
         <div class="canvas-wrapper">
-          <TemplateVue></TemplateVue>
+          <TemplateVue @close="close"></TemplateVue>
           <CanvasVue />
           <Attr @close="close" />
         </div>

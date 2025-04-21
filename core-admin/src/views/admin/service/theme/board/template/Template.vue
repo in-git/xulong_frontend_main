@@ -51,7 +51,6 @@
 <script setup lang="ts">
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
-import { IQuery } from "@/interface/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 
@@ -62,18 +61,17 @@ import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
 import router from "@/router";
+import { ITemplate } from "@/api/service/template/types";
 
 const templateList = ref<ThemeComponents[]>([]);
+const emit = defineEmits(["close"]);
 const browser = ref({
   src: "",
   visible: false
 });
 const t = translate("模板模块");
 const loading = ref(false);
-const templateQuery = ref<IQuery>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
+const templateQuery = useQuery<ITemplate>({
   major: ENUM_MAJOR.MAIN,
   isAsc: "asc",
   orderByColumn: "create_time",
@@ -96,7 +94,8 @@ const edit = (item: ThemeComponents) => {
     path: "/paint",
     query: {
       id: item.templateId,
-      lcd: "1"
+      lcd: "1",
+      isSub: "1"
     }
   });
   browser.value.src = location.origin + "/" + path.href;
@@ -157,8 +156,18 @@ const pageSizeChange = (size: number) => {
   list();
 };
 
+let msgListener: any;
+
 onMounted(() => {
+  msgListener = useEventListener("message", (e) => {
+    browser.value.visible = false;
+    list();
+  });
   list();
+});
+
+onUnmounted(() => {
+  msgListener?.();
 });
 </script>
 

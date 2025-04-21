@@ -127,7 +127,7 @@
 </template>
 
 <script setup lang="ts">
-import { getFonts } from "@/api/service/home";
+import XCollapse from "@/views/paint/components/XCollapse.vue";
 import { currentShape } from "@/data/bus/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
@@ -160,7 +160,6 @@ const underline = ref(false);
 const lineThrough = ref(false);
 
 function getArabic(number: number): any {
-  // eslint-disable-next-line no-restricted-globals
   if (isNaN(number)) {
     return number;
   }

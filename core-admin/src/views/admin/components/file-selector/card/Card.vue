@@ -52,11 +52,11 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 
-import { reviewStatusList } from "@/views/admin/service/review/data/options";
 import { Message } from "@arco-design/web-vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
 import { selectedLibrary } from "./data";
+import { reviewStatusList } from "@/data/system/options";
 
 const t = translate("素材库");
 const tc = translate("公共模块");

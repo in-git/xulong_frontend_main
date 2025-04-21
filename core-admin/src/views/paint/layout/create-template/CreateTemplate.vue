@@ -6,7 +6,11 @@
           <div class="flex gap-2">
             <div class="center justify-between gap-3">
               <div class="text-nowrap">{{ t["模板名称"] }}</div>
-              <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
+              <a-input
+                allow-clear
+                v-model="stageConfig.name"
+                :placeholder="t['请输入模板名称']"
+              ></a-input>
             </div>
 
             <div class="center">

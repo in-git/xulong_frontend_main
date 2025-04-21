@@ -4,11 +4,7 @@
       <ul class="item-list">
         <template v-for="item in allShapeNav" :key="item.title">
           <a-tooltip :content="item.title">
-            <li
-              class="px-1 text-center cursor-pointer mt-2"
-              @click="selectNav(item)"
-              @mouseenter="item.showSubItems = true"
-            >
+            <li class="px-1 text-center cursor-pointer mt-2" @click="selectNav(item)">
               <!-- 底部导航 -->
               <component :is="item.icon" :size="20"></component>
               <div class="text-gray-500 text-[12px] item-desc">{{ item.title }}</div>
@@ -79,7 +75,7 @@ import {
   IconQrcode,
   IconScan
 } from "@arco-design/web-vue/es/icon";
-
+import XCollapse from "@/views/paint/components/XCollapse.vue";
 const t = translate("模板模块");
 const query = ref({
   total: 0,
@@ -123,7 +119,7 @@ const allShapeNav = ref([
     title: t.value["条形码"],
     showIcon: false,
     type: IType.BARCODE,
-    showSubItems: false,
+
     event() {
       createBarcode();
     }
@@ -133,7 +129,7 @@ const allShapeNav = ref([
     title: t.value["图片"],
     showIcon: false,
     type: IType.IMAGE,
-    showSubItems: false,
+
     event() {
       createImage();
     }
@@ -143,7 +139,7 @@ const allShapeNav = ref([
     title: t.value["二维码"],
     showIcon: false,
     type: IType.QRCODE,
-    showSubItems: false,
+
     event() {
       createQrcode();
     }
@@ -153,7 +149,7 @@ const allShapeNav = ref([
     title: t.value["文本"],
     showIcon: false,
     type: IType.TEXT,
-    showSubItems: false,
+
     event() {
       createText();
     }
@@ -163,7 +159,7 @@ const allShapeNav = ref([
     title: t.value["矩形"],
     showIcon: false,
     type: IType.RECT,
-    showSubItems: false,
+
     event() {
       createRect();
     }
@@ -173,7 +169,7 @@ const allShapeNav = ref([
     icon: markRaw(IconCamera),
     type: IType.VIDEO,
     showIcon: false,
-    showSubItems: false,
+
     event() {
       createVideo();
     }

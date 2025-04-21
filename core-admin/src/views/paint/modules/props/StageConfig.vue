@@ -46,6 +46,7 @@ import {
   setPerfectScale,
   stageConfig
 } from "@/data/bus/stage";
+import XCollapse from "../../components/XCollapse.vue";
 
 const t = translate("模板模块");
 
