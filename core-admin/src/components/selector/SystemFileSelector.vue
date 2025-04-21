@@ -16,12 +16,7 @@
               </div>
             </a-form-item>
             <a-form-item :label="t['素材尺寸']">
-              <DeviceResolution
-                :idKey="'resolutionId'"
-                class="w-[120px]"
-                @change="search"
-                v-model="query.sizeId"
-              />
+              <DeviceResolution class="w-[120px]" @change="search" v-model="query.sizeId" />
             </a-form-item>
 
             <a-form-item :label="t['素材类型']">

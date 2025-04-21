@@ -50,7 +50,11 @@
         <a-button size="mini" type="primary" @click="save">{{ tc["保存"] }}</a-button>
       </div>
     </a-card>
-    <SystemFileSelector v-model:visible="visible" @confirm="selectPic"></SystemFileSelector>
+    <SystemFileSelector
+      type="0"
+      v-model:visible="visible"
+      @confirm="selectPic"
+    ></SystemFileSelector>
   </div>
 </template>
 

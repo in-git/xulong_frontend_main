@@ -46,7 +46,7 @@ const fetchDeviceSizeOption = async () => {
   deviceSizeOption.value = data.data.map((item) => {
     return {
       label: item.description,
-      value: item["id"]
+      value: item.id
     };
   });
 };
