@@ -1,0 +1,38 @@
+import { delModel, modelDetail, modelList } from "@/api/service/model/model";
+
+import { form, resetForm, showForm } from "./form";
+import { keys, query, table } from "./table";
+
+export const list = async () => {
+  table.value.loading = true;
+  const data = await modelList(query.value);
+
+  table.value.data = data.rows;
+  table.value.loading = false;
+  query.value.total = data.total;
+};
+
+export const edit = async (id?: string) => {
+  const targetId = id || keys.value[0];
+  const data = await modelDetail(targetId);
+
+  form.value = data.data;
+  showForm.value = true;
+};
+export const create = async () => {
+  resetForm();
+  showForm.value = true;
+};
+export const del = async (id?: string) => {
+  if (id) {
+    const ids = [id];
+    await delModel(ids);
+    await list();
+    keys.value = [];
+  }
+};
+
+export const search = () => {
+  query.value.pageNum = 1;
+  list();
+};

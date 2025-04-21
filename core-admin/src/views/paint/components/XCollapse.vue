@@ -1,0 +1,39 @@
+<template>
+  <div class="x-collapse mb-2">
+    <div class="flex justify-between header mb-2 items-center" @click="show = !show">
+      <span>
+        <span :class="[{ active: show }, 'text-[12px]']">{{ title }}</span>
+      </span>
+      <icon-plus v-if="!show"></icon-plus>
+      <icon-minus v-else></icon-minus>
+    </div>
+    <!--  -->
+    <div v-if="show" class="py-2">
+      <slot></slot>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+const props = defineProps({
+  title: String,
+  icon: String,
+  expand: {
+    type: Boolean,
+    default: false
+  }
+});
+const show = ref();
+onMounted(() => {
+  show.value = props.expand;
+});
+</script>
+
+<style lang="scss" scoped>
+.x-collapse {
+  border-bottom: 1px solid #eee;
+  .active {
+    font-weight: 600;
+  }
+}
+</style>

@@ -1,0 +1,21 @@
+import { Library } from "@/api/service/library/types";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+
+export const reviewData = ref<TableConfig<Library>>({
+  data: [],
+  loading: true,
+  rowKey: "resId"
+});
+
+export const reviewQuery = ref<IQuery>({
+  total: 0,
+  pageNum: 1,
+  pageSize: 20,
+  name: "",
+  sizeId: "",
+  scope: "3",
+  status: "1",
+  orderByColumn: "res_id",
+  isAsc: "desc"
+});
+export const reviewKeys = ref<string[]>([]);

@@ -1,0 +1,22 @@
+import { LibrarySize } from "@/api/service/library/types";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+
+export const sizeTable = ref<TableConfig<LibrarySize>>({
+  // 这里根据实际情况修改
+  // 作用：勾选的唯一标识
+  rowKey: "",
+  data: [],
+  loading: false
+});
+
+// 查询参数
+export const sizeQuery = ref<IQuery>({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+  width: undefined,
+  height: undefined
+});
+
+// 已选中的元素数组
+export const sizeKeys = ref<string[]>([]);

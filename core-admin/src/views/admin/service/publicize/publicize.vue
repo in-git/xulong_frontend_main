@@ -1,0 +1,23 @@
+<template>
+  <div class="template-container">
+    <TableVue></TableVue>
+    <a-modal
+      v-model:visible="showForm"
+      :footer="false"
+      title-align="start"
+      width="1000px"
+      hide-title
+      :body-style="{ overflowY: 'hidden' }"
+    >
+      <FormVue></FormVue>
+    </a-modal>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { showForm } from "./data/form";
+import FormVue from "./form/Form.vue";
+import TableVue from "./table/table.vue";
+</script>
+
+<style lang="scss" scoped></style>

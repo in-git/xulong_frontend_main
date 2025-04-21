@@ -1,0 +1,17 @@
+:root {
+  --secondary: #ece9ea;
+  /* 多处复用，谨慎修改 */
+  --radius: 4px;
+  /* 动画持续时间 */
+  --transition: 0.2s;
+  /* animate 动画持续时间，多处复用 */
+  --animate-duration: var(--transition);
+  /* 文本，全局统一,非必要，勿改动*/
+  --font-size: 12px;
+  /* 主题样式，谨慎修改 */
+  --primary: #3785fa;
+
+  /* 鼠标样式 */
+  --cursor: default;
+  --cursor-pointer: pointer;
+}
