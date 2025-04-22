@@ -6,7 +6,7 @@
     <a-modal
       v-model:visible="dispatchModal"
       :body-style="{ height: '100%', padding: '0' }"
-      :title="t['操作']"
+      :title="tc['操作']"
       fullscreen
       title-align="start"
       :footer="false"
@@ -17,7 +17,7 @@
     <a-modal
       v-model:visible="showDispatch"
       :body-style="{ height: '100%', padding: '0' }"
-      :title="t['操作']"
+      :title="tc['操作']"
       fullscreen
       title-align="start"
       :footer="false"
@@ -30,7 +30,7 @@
         <FormVue class="flex-1"></FormVue>
         <div class="flex-1" v-auth v-if="!form.mediaId">
           <BulkUploadWithResult url="/media/device/warehouse/xlsx">
-            <h4>上传文件，批量新增</h4>
+            <h4>{{ t["上传文件，批量新增"] }}</h4>
           </BulkUploadWithResult>
           <!-- <BulkOperation @success="onSuccess" url="/media/device/warehouse/xlsx"> 
 
@@ -54,23 +54,13 @@ import { showDispatch } from "../device/form";
 import { clearCanvasData } from "./dispatch/data/curd";
 import { resetQuery } from "./data/table";
 
-const t = translate("公共模块");
+const tc = translate("公共模块");
+const t = translate("LCD设备");
 watch(dispatchModal, (v) => {
   if (!v) {
     clearCanvasData();
   }
 });
-/* 转移，入库 */
-// const translateProps = {
-//   upload: {
-//     migration: "/media/device/shift/xlsx",
-//     storage: "/media/device/warehouse/xlsx"
-//   },
-//   download: {
-//     migration: "/media/device/shift/xlsx",
-//     storage: "/media/device/warehouse/xlsx"
-//   }
-// };
 onUnmounted(() => {
   resetQuery();
 });

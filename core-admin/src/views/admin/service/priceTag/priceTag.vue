@@ -1,6 +1,6 @@
 <template>
   <div class="table-container">
-    <a-card title="价签管理" class="mb-4">
+    <a-card :title="t['价签管理']" class="mb-4">
       <HeadVue
         :query="query"
         @reload="getList"
@@ -9,7 +9,7 @@
         @search="search"
       >
         <FormItem>
-          <div>其他</div>
+          <div>{{ t["其他"] }}</div>
           <div class="flex gap-4">
             <div v-auth>
               <a-button type="primary" @click="openModal">

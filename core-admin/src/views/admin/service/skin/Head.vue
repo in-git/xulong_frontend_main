@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="皮肤管理">
+    <a-card :title="t['皮肤管理']">
       <div class="flex">
         <a-form :model="{}">
           <a-form-item label-col-flex="100px" :label="tc['搜索']">
@@ -13,7 +13,7 @@
               ></a-input-search>
             </div>
           </a-form-item>
-          <a-form-item label="选择主题" field="groupsId" label-col-flex="100px">
+          <a-form-item :label="t['选择主题']" field="groupsId" label-col-flex="100px">
             <!-- <a-input v-model="form.groupsId"></a-input> -->
             <lcd-theme-selector
               @change="emit('search')"
@@ -32,10 +32,10 @@
 </template>
 
 <script setup lang="ts">
-import Scope from "@/components/selector/Scope.vue";
 import { IQuery } from "@/interface/http/IAxios";
 
 const tc = translate("公共模块");
+const t = translate("皮肤套装");
 const emit = defineEmits(["create", "reload", "search"]);
 const skinName = defineModel<string>("skinName");
 const groupsId = defineModel<string>("groupsId");
