@@ -36,11 +36,11 @@
     </FormItem>
 
     <FormItem>
-      <div class="label">升级闪灯</div>
+      <div class="label">{{ t["升级闪灯"] }}</div>
       <Upgrade :selected-keys="selectedKeys" />
     </FormItem>
     <FormItem>
-      <div class="label">批量操作</div>
+      <div class="label">{{ t["批量操作"] }}</div>
       <div class="flex gap-2">
         <BatchBindingOfTags />
         <a-button @click="emit('displayAssignment')">{{ t["分配"] }}</a-button>
