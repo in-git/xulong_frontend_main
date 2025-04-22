@@ -89,7 +89,7 @@ export function copyTemplate(data: CopyTemplate): Promise<IResponse<any>> {
   });
 }
 
-export function refOptions(id: string): Promise<IResponse<any>> {
+export function refOptions(id: string): Promise<IResponse<TemplateRefs[]>> {
   return http.request({
     url: `/template/template/refOptions`,
     method: "get",

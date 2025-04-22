@@ -43,7 +43,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "resolutionDesc",
     filterable: {
       filters: [],
-      filter: (value, record) => {
+      filter: (value: any, record: { resolutionDesc: any }) => {
         return record.resolutionDesc === value;
       },
       multiple: false,

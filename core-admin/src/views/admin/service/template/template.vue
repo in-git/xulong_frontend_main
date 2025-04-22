@@ -163,7 +163,13 @@
           field="templateColor"
           :label="t['关联模板']"
         >
-          <DynamicField :refTemplateOptions="refTemplateOptions" />
+          <!-- <DynamicField :refTemplateOptions="refTemplateOptions" /> -->
+          <div class="w-full">
+            <SubTemplateSelector
+              :refTemplateOptions="refTemplateOptions"
+              v-model="form.templateList"
+            />
+          </div>
         </a-form-item>
 
         <a-form-item>
@@ -212,19 +218,18 @@ import {
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
-import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList } from "@/data/system/selection";
-import { copyText, downloadText } from "@/utils/utils";
+import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
 import { columns } from "./columns";
-import { getResolution, resolutionList } from "./data";
+import { resolutionList } from "./data";
 import { form, majorList, resetForm } from "./form";
-import DynamicField from "./DynamicField.vue";
 import JSZip from "jszip";
+import { defaultTemplateParamsOptions } from "@/data/system/options";
 
 const newTemplate = ref({
   show: false,
@@ -235,18 +240,15 @@ const router = useRouter();
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const loading = ref(true);
-const queryObject: IQuery = {
-  pageSize: 20,
-  pageNum: 1,
+const queryObject: Partial<ITemplate> = {
   templateName: "",
-  resolutionId: "",
-  total: 0,
+  resolutionId: ""
+};
+const query = useQuery<ITemplate>({
+  ...queryObject,
   orderByColumn: "template_id",
   isAsc: "desc",
   scope: ENUM_DATA_SCOPE.THIS_SHOP
-};
-const query = ref<IQuery>({
-  ...queryObject
 });
 
 const tableData = ref();
@@ -287,7 +289,7 @@ const getResult = (code: number, msg: string) => {
 };
 const getTemplateOptions = async (id: string) => {
   if (form.value.templateId) {
-    const { data } = await refOptions(id);
+    let { data } = await refOptions(id);
     refTemplateOptions.value = data;
   }
 };
@@ -299,15 +301,15 @@ const getList = () => {
     loading.value = false;
     tableData.value = res.rows.map((e) => {
       e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
-      if (!e.templateList) {
-        e.templateList = form.value.templateList;
-      }
+      // if (!e.templateList) {
+      //   console.log(form.value.templateList);
+      //   e.templateList = form.value.templateList;
+      // }
       return e;
     });
     columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;
-        // eslint-disable-next-line no-shadow
         item.filterable.filters = ratioList.value.map((item: any) => {
           return {
             text: item.label,
@@ -325,10 +327,25 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
-  resetForm();
   form.value = record;
+  if (!record.templateList) {
+    record.templateList = defaultTemplateParamsOptions;
+  } else {
+    form.value.templateList = record.templateList.map((v) => {
+      let rawObj: TemplateRefs = {
+        id: "",
+        count: 1,
+        color: "",
+        template: "",
+        param: ""
+      };
+      v = Object.assign(v, rawObj);
+
+      return v;
+    });
+  }
+
   await getTemplateOptions(record.templateId!);
-  getResolution();
   modelBox.value = true;
 };
 /* 已经选择的值 */
@@ -372,18 +389,16 @@ async function delSelectItems(id: string) {
 }
 
 const draw = (item?: ITemplate) => {
+  let params: Record<string, any> = {
+    path: "/paint"
+  };
   if (item) {
-    router.push({
-      path: "/paint",
-      query: {
-        id: item.templateId
-      }
-    });
-  } else {
-    router.push({
-      path: "/paint"
-    });
+    params.query = {
+      id: item.templateId
+    };
   }
+
+  router.push(params);
 };
 
 const copy = async (id: string) => {

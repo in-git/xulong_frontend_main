@@ -7,7 +7,7 @@ import router from "@/router";
 
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
-import { getFiledList } from "../../template/form";
+import { defaultTemplateParamsOptions } from "@/data/system/options";
 
 export const list = async () => {
   table.value.loading = true;
@@ -22,7 +22,7 @@ export const edit = async (id?: string) => {
   const { data } = await getThemeComponent(targetId);
   form.value = data;
   if (!form.value.templateList || form.value.templateList.length === 0) {
-    form.value.templateList = getFiledList();
+    form.value.templateList = [...defaultTemplateParamsOptions];
   } else {
     form.value.templateList = data.templateList;
   }

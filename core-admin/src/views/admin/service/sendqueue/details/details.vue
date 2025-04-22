@@ -1,7 +1,6 @@
 <template>
   <div class="table-container">
     <div class="flex justify-between">
-      <div></div>
       <div class="flex gap-2">
         <a-input-search
           v-model="query.keyword"
@@ -10,10 +9,8 @@
           :placeholder="t['价签编码']"
           @search="search"
           @keydown.enter="search"
+          allow-clear
         />
-        <a-button status="danger" @click="resetQuery">
-          {{ tc["重置"] }}
-        </a-button>
       </div>
       <div class="flex items-center gap-2">
         <a-popover trigger="click">

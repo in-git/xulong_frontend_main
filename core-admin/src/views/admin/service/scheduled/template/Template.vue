@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="选择价签">
+    <a-card title="统计">
       <div class="flex gap-2">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
@@ -11,7 +11,7 @@
         </div>
       </div>
     </a-card>
-    <a-card :title="t['选择模板']">
+    <a-card :title="t['选择模板']" class="mt-4">
       <ul class="list flex flex-col gap-4">
         <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
           <div class="text-nowrap w-[200px]">
@@ -20,6 +20,7 @@
           <div class="w-[200px]">
             <a-select v-model="item.templateId" :options="item.options"></a-select>
           </div>
+          <div></div>
         </li>
       </ul>
     </a-card>
@@ -37,9 +38,7 @@ import { getUserInfo } from "@/store/modules/user/utils";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 
-// eslint-disable-next-line import/no-cycle
 import { form, productKeys, resetForm } from "..";
-// eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
 import { statisticsList, templateList } from "./data";
 
@@ -64,6 +63,8 @@ const back = () => {
 onMounted(() => {
   if (form.value.template) {
     const formTemplate: [] = form.value.template;
+    console.log(templateList.value);
+
     templateList.value.forEach((e) => {
       formTemplate.forEach((m: any) => {
         if (e.resolutionId === m.resolutionId) {
@@ -82,7 +83,7 @@ const finished = async () => {
     };
   });
 
-  const userinfo = getUserInfo();
+  const userInfo = getUserInfo();
   if (form.value.name.length === 0) {
     Message.warning(t.value["任务名不能为空"]);
     return;
@@ -129,7 +130,7 @@ const finished = async () => {
     stop: rangeTime[1],
     details: JSON.stringify(details),
     status: form.value.status,
-    deptId: userinfo.deptId,
+    deptId: userInfo.deptId,
     id: form.value.id,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };

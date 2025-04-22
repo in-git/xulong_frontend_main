@@ -44,3 +44,40 @@ export const onlineOptions = [
     value: "1"
   }
 ];
+export let defaultTemplateParamsOptions: TemplateRefs[] = [
+  {
+    id: "salePrice",
+    count: 1,
+    color: "1",
+    template: "",
+    param: "salePrice"
+  },
+  {
+    id: "memberPrice",
+    count: 1,
+    color: "1",
+    template: "",
+    param: "memberPrice"
+  },
+  {
+    id: "stock",
+    count: 1,
+    color: "1",
+    template: "",
+    param: "stock"
+  }
+];
+export const defaultTemplateOptions = [
+  {
+    label: "促销价",
+    value: "salePrice"
+  },
+  {
+    label: "会员价",
+    value: "memberPrice"
+  },
+  {
+    label: "库存",
+    value: "stock"
+  }
+];

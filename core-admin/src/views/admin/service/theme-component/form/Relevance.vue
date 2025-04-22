@@ -11,13 +11,23 @@
     <a-form-item v-if="form.major === ENUM_MAJOR.MAIN" :label="t['关联模板']">
       <a-card class="w-full">
         <div class="flex gap-2 flex-col">
-          <div v-for="(item, key) in getFiledList()" :key="key" class="flex gap-2 justify-between w-full">
+          <div
+            v-for="(item, key) in defaultTemplateOptions"
+            :key="key"
+            class="flex gap-2 justify-between w-full"
+          >
             <div style="width: 120px">
-              {{ tg[item.title] }}
+              {{ tg[item.label] }}
             </div>
 
-            <a-select v-model="form.templateList![key].template" :placeholder="t['选择模板']" style="width: 160px"
-              :options="refTemplateOptions" allow-clear></a-select>
+            <a-select
+              v-model="form.templateList![key].template"
+              :placeholder="t['选择模板']"
+              style="width: 160px"
+              :options="refTemplateOptions"
+              allow-clear
+            >
+            </a-select>
           </div>
         </div>
       </a-card>
@@ -29,8 +39,9 @@
 import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 
-import { getFiledList, majorList } from "../../template/form";
+import { majorList } from "../../template/form";
 import { form } from "../data/form";
+import { defaultTemplateOptions } from "@/data/system/options";
 
 const t = translate("模板模块");
 const tg = translate("商品信息");

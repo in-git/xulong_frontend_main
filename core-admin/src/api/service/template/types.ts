@@ -23,7 +23,7 @@ export interface ITemplate {
   resolutionDesc: string;
   resolutionWidth: number;
   resolutionHeight: number;
-  templateList: SelectOptionData;
+  templateList: TemplateRefs[];
   /* 是否是主模板 */
   major: ENUM_MAJOR;
   goodsList?: any[];

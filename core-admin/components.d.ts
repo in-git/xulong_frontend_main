@@ -32,6 +32,7 @@ declare module 'vue' {
     SkinSelector: typeof import('./src/components/selector/SkinSelector.vue')['default']
     StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
+    SubTemplateSelector: typeof import('./src/components/selector/SubTemplateSelector.vue')['default']
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
