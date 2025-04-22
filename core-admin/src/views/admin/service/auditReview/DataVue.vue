@@ -2,7 +2,7 @@
   <div>
     <a-card :title="t['对接审核']" class="mb-4">
       <div class="flex gap-2 items-center">
-        <a-button @click="reload">刷新</a-button>
+        <a-button @click="reload">{{ tc["刷新"] }}</a-button>
         <div class="flex gap-2 items-center">
           {{ tc["状态"] }}
           <div class="w-[200px]">

@@ -5,7 +5,13 @@
         <a-button>{{ tc["新增"] }}</a-button>
         <template #content>
           <div>
-            <common-upload directory multiple @success="success" accept=".ttf" />
+            <common-upload
+              class="min-w-[200px]"
+              directory
+              multiple
+              @success="success"
+              accept=".ttf"
+            />
           </div>
         </template>
       </a-popover>
@@ -26,7 +32,7 @@
       table-layout-fixed
     >
       <template #optional="{ record }">
-        <in-delete @ok="del(record)"> {{ tc["删除"] }} </in-delete>
+        <x-delete @ok="del(record)"> {{ tc["删除"] }} </x-delete>
       </template>
     </a-table>
   </div>

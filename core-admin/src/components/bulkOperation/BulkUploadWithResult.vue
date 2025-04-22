@@ -1,8 +1,6 @@
 <template>
   <div>
-    <BulkOperation :data="{ type }" @success="onSuccess" :url="url">
-      <slot></slot>
-    </BulkOperation>
+    <BulkOperation :data="{ type }" @success="onSuccess" :url="url"> <slot></slot> </BulkOperation>
 
     <a-modal v-model:visible="resultModel" title="结果">
       <UploadResult v-bind="result" />

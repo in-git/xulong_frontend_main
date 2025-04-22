@@ -2,7 +2,7 @@
   <div class="flex flex-col h-full gr-2 w-full">
     <div class="w-full flex justify-between items-center container-header py-4 px-4">
       <div class="flex gap-2">
-        <div class="text-[14px] text-bold">
+        <div class="text-bold">
           {{ t["模板名称"] }} <a-tag>{{ stageConfig.name }}</a-tag>
         </div>
 

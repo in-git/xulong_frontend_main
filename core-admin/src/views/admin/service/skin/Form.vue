@@ -2,12 +2,12 @@
   <a-modal :title="tc['新增']" :footer="false" v-model:visible="visible" width="800px">
     <a-card>
       <a-form :model="form" ref="formRef" @submit-success="submit" :rules="rules">
-        <a-form-item field="skinName" label="名称">
+        <a-form-item field="skinName" :label="t['主题名称']">
           <div class="w-[300px]">
             <a-input allow-clear v-model="form.skinName"></a-input>
           </div>
         </a-form-item>
-        <a-form-item :label="'分类'" field="category">
+        <a-form-item :label="t['分类']" field="category">
           <div class="w-[300px]">
             <theme-category-selector
               class="w-full"
@@ -17,7 +17,7 @@
             ></theme-category-selector>
           </div>
         </a-form-item>
-        <a-form-item label="匹配主题" field="groupsId">
+        <a-form-item :label="t['匹配主题']" field="groupsId">
           <!-- <a-input v-model="form.groupsId"></a-input> -->
           <lcd-theme-selector
             class="w-[300px]"
@@ -26,7 +26,7 @@
             :disabled="!!form.skinId"
           ></lcd-theme-selector>
         </a-form-item>
-        <a-form-item label="添加素材" name="skinList" v-if="!!form.groupsId">
+        <a-form-item :label="t['添加素材']" name="skinList" v-if="!!form.groupsId">
           <ul class="flex gap-2">
             <li @click="selectSource(item)" v-for="(item, key) in form.skinList">
               <div class="source-item">
@@ -41,8 +41,8 @@
                 </template>
               </div>
               <div class="text-center">
-                <div v-if="key === 0">封面</div>
-                <div v-else>商品数量-{{ key }}</div>
+                <div v-if="key === 0">{{ t["封面"] }}</div>
+                <div v-else>{{ t["商品数量"] }}-{{ key }}</div>
               </div>
             </li>
           </ul>
@@ -79,8 +79,7 @@ let rawObj = {
   groupsId: "",
   skinList: []
 };
-
-const resolution = ref();
+const t = translate("皮肤套装");
 const props = defineProps<{
   formData?: ISkin;
 }>();
