@@ -18,7 +18,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="formatColumns(columns.columns)"
+        :columns="formatColumns(columns.columns, '皮肤套装')"
         :pagination="{
           current: query.pageNum,
           total: query.total,
@@ -101,7 +101,7 @@ const edit = async (id: string) => {
 
 const del = (id: string) => {
   Modal.warning({
-    content: "是否执行",
+    content: tc.value["是否执行"],
     onOk: async () => {
       await deleteSkins([id]);
       list();
@@ -124,7 +124,6 @@ const pageSizeChange = (pageSize: number) => {
 const search = () => {
   props.query.pageNum = 1;
   list();
-  console.log("触发搜索");
 };
 
 defineExpose({

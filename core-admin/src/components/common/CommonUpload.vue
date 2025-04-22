@@ -10,7 +10,7 @@
     @success="success"
     :show-file-list="showFileList"
     :accept="accept"
-    class="h-full w-full"
+    class="h-full"
     :headers="{
       Authorization: getToken(),
       data: data
@@ -18,10 +18,12 @@
   >
     <template #upload-button>
       <slot>
-        <div class="text-[2rem] text-center w-full">
-          <icon-upload />
+        <div class="text-center">
+          <div class="text-[2rem] w-full">
+            <icon-upload />
+          </div>
+          <div>{{ tc["文件上传"] }}</div>
         </div>
-        <div>{{ tc["文件上传"] }}</div>
       </slot>
       <a-divider></a-divider>
       <div class="w-full text-center text-gray-300">

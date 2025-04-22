@@ -37,14 +37,6 @@
                   ></a-radio-group>
                 </a-form-item>
               </div>
-
-              <!-- <div class="form-item">
-                <a-form-item label="分辨率">
-                  <div class="w-[120px]">
-                    <DeviceResolution />
-                  </div>
-                </a-form-item>
-              </div> -->
             </div>
 
             <div class="form-item">
@@ -55,31 +47,12 @@
               </a-form-item>
             </div>
             <div class="form-item">
-              <a-form-item label="设备升级">
+              <a-form-item :label="t['设备升级']">
                 <HardwareUpdate type="lcd" :selected-keys="keys" />
               </a-form-item>
             </div>
             <a-form-item :label="t['数据导入导出']">
               <a-button-group>
-                <!-- <a-popover trigger="click" position="bottom">
-                  <a-button :disabled="keys.length === 0"> {{ t["迁移"] }} </a-button>
-                  <template #content>
-                    <div class="flex justify-between mb-4">
-                      <div>{{ tc["选择门店"] }}</div>
-                      <div class="flex">
-                        <a-button @click="fetchStoreData(true)">{{ tc["刷新"] }}</a-button>
-                        <a-button :disabled="!storeId" @click="translateToStore">
-                          {{ tc["确定"] }}
-                        </a-button>
-                      </div>
-                    </div>
-                    <StoreSelector v-model="storeId" mode="list"></StoreSelector>
-                  </template>
-                </a-popover> -->
-                <!-- <a-button :disabled="keys.length === 0" @click="upgradeModal = true">
-                  {{ t["升级"] }}
-                </a-button> -->
-
                 <a-button @click="relations">
                   {{ t["绑定关系"] }}
                   <template #icon>
