@@ -3,7 +3,7 @@
     <div class="min-w-[240px] overflow-y-auto" v-if="mode === 'list'">
       <a-input-search
         class="mb-2"
-        placeholder="请输入门店名称"
+        :placeholder="t['请输入门店名称']"
         allowClear
         v-model="query.storeName"
         @search="search"
