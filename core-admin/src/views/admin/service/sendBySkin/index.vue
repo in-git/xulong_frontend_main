@@ -3,13 +3,13 @@
     <a-page-header @back="goBack">
       <template #title>
         <div class="flex gap-2">
-          <h2>返回</h2>
+          <h2>{{ t["返回"] }}</h2>
         </div>
       </template>
     </a-page-header>
     <a-card title="" class="mb-4" :bodyStyle="{ height: '300px', overflow: 'auto' }">
       <template #title>
-        <h2>选择设备</h2>
+        <h2>{{ t["选择设备"] }}</h2>
       </template>
 
       <LcdDeviceSelector
@@ -22,7 +22,7 @@
     </div>
 
     <div class="text-left mt-4">
-      <button :disabled="!form.skinId" @click="send" class="send">下发</button>
+      <button :disabled="!form.skinId" @click="send" class="send">{{ t["下发"] }}</button>
     </div>
   </div>
 </template>
@@ -32,6 +32,8 @@ import { ISendParams, sendBySkin } from "@/api/service/skin";
 import { DeviceTypeEnum } from "@/enum/system.enum";
 import router from "@/router";
 
+const tc = translate("公共模块");
+const t = translate("皮肤套装");
 const form = ref<ISendParams>({
   groupsId: "",
   skinId: "",

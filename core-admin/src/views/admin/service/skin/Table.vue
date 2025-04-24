@@ -105,7 +105,9 @@ const del = (id: string) => {
     onOk: async () => {
       await deleteSkins([id]);
       list();
-    }
+    },
+    okText: "Ok",
+    cancelText: "Cancel"
   });
 };
 

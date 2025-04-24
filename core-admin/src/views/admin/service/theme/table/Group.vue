@@ -36,7 +36,7 @@
             class="absolute bottom-4 right-4 flex gap-8"
           >
             <!-- <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button> -->
-            <a-button @click="editItem"> 设置 </a-button>
+            <a-button @click="editItem"> {{ tc["设置"] }} </a-button>
             <a-button type="primary" @click="drawItem">
               {{ tc["绘制"] }}
             </a-button>
@@ -106,8 +106,8 @@ const del = () => {
         deleteTheme([current.value.themeId]);
       }
     },
-    okText: tc.value["确定"],
-    cancelText: tc.value["取消"]
+    okText: "Ok",
+    cancelText: "Cancel"
   });
 };
 const selectItem = (item: LcdTheme) => {
