@@ -88,5 +88,23 @@ export default defineConfig({
       strict: true
     },
     port: 9999
+  },
+  /* 切换分支时，会导致浏览器找不到Vite相关文件，需要排除 */
+  optimizeDeps: {
+    exclude: [
+      "chunk-NWF4X5GZ",
+      "chunk-CCEL3GHP",
+      "chunk-ZUMGVBFX",
+      "chunk-XR6X47R7",
+      "chunk-BDNKYNRE",
+      "chunk-F5AIDYMH",
+      "chunk-5ZY3I6JC",
+      "chunk-NM6B6QPK",
+      "chunk-2M5QIUPN",
+      "chunk-WQJF76DH",
+      "chunk-SA3NQFXU",
+      "chunk-X6COC45P",
+      "chunk-23EU7ABK" //在这里去除对应的文件
+    ] // 将问题依赖项添加到 exclude 中
   }
 });

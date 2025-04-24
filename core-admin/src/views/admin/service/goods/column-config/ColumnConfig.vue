@@ -1,6 +1,6 @@
 <template>
   <div v-if="show" class="column-config flex justify-center items-center">
-    <div class="flex flex-col w-60 h-70 inner">
+    <div class="flex flex-col inner">
       <div class="head flex justify-between">
         <div>{{ t["列配置"] }}</div>
         <div>
@@ -25,7 +25,7 @@
             <li
               v-for="(item, key) in staticColumns"
               :key="key"
-              class="center"
+              class="flex justify-between items-center"
               @click="selectStaticItem(item)"
             >
               <div>{{ item.title }}</div>

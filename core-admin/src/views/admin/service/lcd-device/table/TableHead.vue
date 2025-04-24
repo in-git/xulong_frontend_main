@@ -136,6 +136,8 @@ import Transfer from "../bulk-options/Transfer.vue";
 
 const displayLink = ref();
 
+const storeId = ref<string>("");
+
 const recycleDevice = () => {
   lcdRecover(keys.value);
 };

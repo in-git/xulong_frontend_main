@@ -79,8 +79,9 @@ const weeks = ref([
   display: flex;
   width: 100%;
   .week {
-    width: 36px;
+    width: fit-content;
     height: 36px;
+    padding: 0 8px;
     border: 1px solid #aaa;
     border-radius: 4px;
     cursor: pointer;
