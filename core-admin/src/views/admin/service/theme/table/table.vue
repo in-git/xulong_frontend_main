@@ -142,7 +142,8 @@ const del = (item: LcdGroup) => {
       list();
     },
     content: tc.value["是否执行操作"],
-    okText: tc.value["确定"]
+    okText: "Ok",
+    cancelText: "Cancel"
   });
 };
 const selectTheme = (item: LcdGroup) => {

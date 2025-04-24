@@ -25,7 +25,7 @@
         ></a-select>
       </div>
       <div>
-        <a-button @click="add">新增</a-button>
+        <a-button @click="add">{{ tc["新增"] }}</a-button>
       </div>
     </div>
   </div>

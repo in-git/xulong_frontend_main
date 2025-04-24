@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="选择价签">
+    <a-card>
       <div class="flex gap-2">
         <div class="flex-1">
           <a-table :data="statisticsList" :columns="tagColumns">
@@ -11,7 +11,7 @@
         </div>
       </div>
     </a-card>
-    <a-card :title="t['选择模板']">
+    <a-card :title="t['选择模板']" class="mt-4">
       <ul class="list flex flex-col gap-4">
         <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
           <div class="text-nowrap w-[200px]">
@@ -141,9 +141,7 @@ const finished = async () => {
   } else {
     result = await addJobs(post);
   }
-  if (result.code === 200) {
-    Message.success(result.msg);
-  }
+
   resetForm();
   form.value.visible = false;
   setStep(1);

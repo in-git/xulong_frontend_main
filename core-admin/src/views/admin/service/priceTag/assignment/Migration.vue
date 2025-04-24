@@ -4,7 +4,7 @@
       <h3>上传文件，批量迁移</h3>
     </BulkOperation> -->
     <BulkUploadWithResult url="/priceTag/priceTag/shift/xlsx" class="w-full">
-      <h3>上传文件，批量迁移</h3>
+      <h3>{{ t["上传文件，批量迁移"] }}</h3>
     </BulkUploadWithResult>
   </div>
 </template>

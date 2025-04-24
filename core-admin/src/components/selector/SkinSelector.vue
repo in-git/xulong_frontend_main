@@ -7,12 +7,12 @@
       }"
     >
       <template #title>
-        <h2>选择皮肤</h2>
+        <h2>{{ t["选择皮肤"] }}</h2>
       </template>
       <div class="flex justify-between gap-2 mb-4">
         <div class="w-fit">
           <a-input-search
-            placeholder="请输入皮肤名称"
+            :placeholder="t['请输入皮肤名称']"
             @keydown.enter="search"
             @search="search"
             allow-clear
@@ -61,6 +61,7 @@
 import { ISkin, listSkins } from "@/api/service/skin";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
+const t = translate("皮肤套装");
 const emit = defineEmits(["select"]);
 const skinId = defineModel<string>();
 const props = withDefaults(
