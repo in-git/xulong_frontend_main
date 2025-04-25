@@ -3,7 +3,8 @@
     <a-card class="mb-4">
       <div class="flex gc-4 justify-between">
         <div>{{ t["下发队列"] }}</div>
-        <div>
+        <div class="flex gap-2">
+          <ExportButton @change="exportFile"></ExportButton>
           <a-dropdown>
             <a-button type="text"
               >{{ t["按时间补发"] }}
@@ -72,7 +73,12 @@
 </template>
 
 <script setup lang="ts">
-import { batchReissue, groupsList, reissueByTime } from "@/api/service/sendqueue/sendqueue";
+import {
+  batchReissue,
+  exportSendqueue,
+  groupsList,
+  reissueByTime
+} from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
 
 import { IQuery } from "@/interface/http/IAxios";
@@ -82,7 +88,7 @@ import { Message } from "@arco-design/web-vue";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
-import { ITime, reissueTimeList } from "./sendqueue";
+import { ITime, reissueTimeList } from "@/data/system/selection";
 
 const t = translate("下发队列");
 const tableData = ref<QueueGroup[]>([]);
@@ -101,7 +107,9 @@ const query = ref<IQuery>({
   total: 0,
   pageSize: 20
 });
-
+const exportFile = (data: ITime) => {
+  exportSendqueue(data);
+};
 const reset = () => {
   detailsRef.value.resetQuery();
 };

@@ -150,6 +150,13 @@
           <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
         </a-form-item>
 
+        <a-form-item field="time" :label="t['闪灯次数']">
+          <a-input-number :min="0" v-model="form.times"></a-input-number>
+        </a-form-item>
+        <a-form-item field="time" :label="t['闪灯颜色']">
+          <a-select :options="lightColor" v-model="form.light"></a-select>
+        </a-form-item>
+
         <a-form-item field="name" :label="t['价签尺寸']" :disabled="!!form.templateId">
           <a-select v-model="form.resolutionId">
             <a-option v-for="(item, key) in resolutionList" :key="key" :value="item.value">
@@ -220,7 +227,7 @@ import { ITemplate } from "@/api/service/template/types";
 
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
-import { deviceColorList, isList } from "@/data/system/selection";
+import { deviceColorList, isList, lightColor } from "@/data/system/selection";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";

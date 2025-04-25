@@ -16,6 +16,8 @@ export interface DynamicTextConfig {
   includeDecimal: boolean;
   /* 是否显示小数位 */
   hasDecimal: boolean;
+  format: string;
+  prefix?: string;
 }
 export class TextShape extends BaseShape {
   text: string;
@@ -134,7 +136,8 @@ export class DynamicText extends TextShape {
       toFixed: 0,
       align: "normal",
       includeDecimal: true,
-      hasDecimal: true
+      hasDecimal: true,
+      format: ""
     };
     super();
     this.type = IType.DTEXT;

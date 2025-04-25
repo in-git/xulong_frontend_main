@@ -95,4 +95,8 @@ export class BaseShape implements IShapeProps {
     this.icon = "";
     this.borderColor = IColor.BLACK;
   }
+  [key: string]: any;
+  flipX: boolean = false;
+  swap: boolean = false;
+  rotate: number = 0;
 }

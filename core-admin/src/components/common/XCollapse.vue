@@ -31,7 +31,6 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .x-collapse {
-  border-bottom: 1px solid #eee;
   .active {
     font-weight: 600;
   }

@@ -12,7 +12,6 @@ interface LightQueue {
   status: string;
   deptId: string;
 }
-// eslint-disable-next-line import/prefer-default-export
 export function lightQueueList(query?: IQuery): Promise<ITableResponse<LightQueue>> {
   return http.request({
     url: `/queue/light/list`,

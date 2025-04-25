@@ -4,11 +4,13 @@ interface PageForm {
   title: string;
   logo: string;
   theme: "light" | "dark" | undefined;
+  stock: number;
 }
 export const pageForm = ref<PageForm>({
   title: "",
   logo: "",
-  theme: "dark"
+  theme: "dark",
+  stock: 0
 });
 export const themeOptions = [
   {

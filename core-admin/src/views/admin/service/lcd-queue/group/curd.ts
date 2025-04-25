@@ -1,4 +1,4 @@
-import { mediaGroupQueue } from "@/api/service/lcd-queue/lcdQueue";
+import { exportQueue, mediaGroupQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { resetForm, showForm } from "../data/form";
 import { displayDetail, keys, query, table } from "./table";
 import { detailQuery, listDetail } from "../table/data";
@@ -11,8 +11,7 @@ export const list = async () => {
   table.value.loading = false;
 };
 
-export const edit = async (id?: string) => {
-  const targetId = id || keys.value[0];
+export const edit = async () => {
   showForm.value = true;
 };
 export const create = async () => {

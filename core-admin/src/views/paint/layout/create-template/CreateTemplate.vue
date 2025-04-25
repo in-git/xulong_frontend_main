@@ -34,7 +34,11 @@
               </a-list-item>
             </a-list>
           </a-card>
-          <Flip @change="onChange"></Flip>
+          <a-card :title="t['翻转']" class="my-2">
+            <div class="p-2">
+              <Flip @change="onChange"></Flip>
+            </div>
+          </a-card>
 
           <a-card :bordered="false" :title="t['分屏']">
             <div class="flex p-3 gap-2">
@@ -88,7 +92,7 @@ import { resolutionList } from "@/views/paint/layout/init";
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { IDirection, directions, splitScreen } from "./create-template";
-import Flip from "./Flip.vue";
+import Flip from "../../components/Flip.vue";
 import { ResolutionModal } from "@/api/service/model/model";
 
 const deviceColorList = ref();

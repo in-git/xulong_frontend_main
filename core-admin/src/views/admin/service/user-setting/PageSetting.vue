@@ -33,6 +33,12 @@
           </div>
         </a-form-item>
 
+        <a-form-item field="logo" :label="t['库存阈值']">
+          <div class="w-[200px]">
+            <a-input-number :min="0" v-model="pageForm.stock"></a-input-number>
+          </div>
+        </a-form-item>
+
         <a-row>
           <a-col :offset="1">
             <a-button type="primary" html-type="submit">

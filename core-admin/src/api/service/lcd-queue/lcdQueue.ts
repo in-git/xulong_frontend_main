@@ -1,7 +1,7 @@
 import http from "@/api/config/http";
+import { ITime } from "@/data/system/selection";
 import { IQuery } from "@/interface/http/IAxios";
 
-// eslint-disable-next-line import/prefer-default-export
 export function mediaQueue(query?: IQuery) {
   return http.request({
     url: `/media/queue/list`,
@@ -14,5 +14,11 @@ export const mediaGroupQueue = (query: IQuery) => {
     url: `/media/queue/groupsList`,
     method: "get",
     params: query
+  });
+};
+export const exportQueue = (query: ITime) => {
+  fileTemplate(`/media/queue/export`, {
+    type: query.time,
+    value: query.value
   });
 };

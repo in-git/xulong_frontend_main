@@ -279,8 +279,7 @@ textarea {
   outline: none;
 }
 .format {
-  height: 32px;
-  line-height: 32px;
+  @apply center;
 }
 .arco-divider {
   margin: 12px 0;

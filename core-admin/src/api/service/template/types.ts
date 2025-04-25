@@ -27,10 +27,14 @@ export interface ITemplate {
   /* 是否是主模板 */
   major: ENUM_MAJOR;
   goodsList?: any[];
+  times: number;
+  light: string;
 }
 export type TemplateStatistics = {
   desc: string;
   options: SelectOptionData[];
   resolutionId: string;
   templateId: string;
+  count: number;
+  color: "1" | "2" | "3";
 };

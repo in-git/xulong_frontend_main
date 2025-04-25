@@ -1,10 +1,8 @@
 import { currentStage, stageConfig } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
-import { IStage } from "@/interface/shape/IStage";
 import { createImage } from "@/store/events/shape.create";
 import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
-import { splitScreen } from "./create-template/create-template";
 import router from "@/router";
 /* 是否显示预览页面 */
 export const showPreview = ref(false);

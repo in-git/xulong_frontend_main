@@ -1,6 +1,4 @@
-// eslint-disable-next-line import/no-cycle
 /* 所有能创建的类型的集合 */
-// eslint-disable-next-line no-shadow
 export enum IType {
   RECT = "rect",
   TEXT = "text",
@@ -71,6 +69,12 @@ export interface IShapeProps {
   lock: boolean;
   /* 是否具有外边框 */
   hasBorder: boolean;
+  /* 水平翻转 */
+  flipX: boolean;
+  /* 垂直翻转 */
+  swap: boolean;
+  /* 旋转 */
+  rotate: number;
 }
 
 export interface IShapeEvent {

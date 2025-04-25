@@ -1,5 +1,6 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { LabelValue } from "@arco-design/web-vue/es/tree-select/interface";
 
 export const listDictData = (query: IQuery) => {
   return http.request<ITableResponse<DictData>>({
@@ -39,7 +40,7 @@ export const delDictData = (id: string) => {
     method: "delete"
   });
 };
-export const getDict = (dictType: string) => {
+export const getDict = (dictType: string): Promise<IResponse<LabelValue[]>> => {
   return http.request({
     url: `system/dict/data/kv`,
     params: {

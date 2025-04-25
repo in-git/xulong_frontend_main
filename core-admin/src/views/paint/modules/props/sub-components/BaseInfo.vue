@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <a-space size="large" fill>
+  <div class="flex flex-col gap-4">
+    <div class="columns">
       <a-input-number v-model.number="currentShape.x" :min="0" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">X</span>
@@ -11,9 +11,6 @@
           <span class="text-[12px] text-gray-500">Y</span>
         </template>
       </a-input-number>
-    </a-space>
-
-    <a-space fill class="my-8">
       <a-input-number v-model="currentShape.w" :min="0" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">W</span>
@@ -31,7 +28,7 @@
           </template>
         </a-input-number>
       </div>
-    </a-space>
+    </div>
 
     <div>
       <a-checkbox v-model="currentShape.lockAspectRatio">
@@ -53,25 +50,43 @@
         <span class="text-[12px] text-gray-500">{{ t["出界"] }}</span>
       </a-checkbox> -->
     </div>
-  </div>
 
-  <div>
-    <!-- <a-button  :disabled="!enableUpdate">
-      <IconRefresh />
-      <span>{{ t["更新"] }}</span>
-    </a-button> -->
+    <div class="flex items-center gap-2">
+      <div>
+        {{ t["翻转"] }}
+      </div>
+      <Flip @change="flip" />
+    </div>
   </div>
+  <!-- 
+  <div>
+      <a-button  :disabled="!enableUpdate">
+        <IconRefresh />
+        <span>{{ t["更新"] }}</span>
+      </a-button> 
+    </div>
+  -->
 </template>
 
 <script setup lang="ts">
 import { currentShape } from "@/data/bus/shapes";
+import Flip from "@/views/paint/components/Flip.vue";
 
 const t = translate("模板模块");
+
+const flip = (data: any) => {
+  currentShape.value.flipX = data.flipX;
+  currentShape.value.swap = data.swap;
+  currentShape.value.rotate = data.rotate;
+};
 </script>
 
 <style lang="scss" scoped>
 .check-box {
   width: 50%;
   flex-basis: 50%;
+}
+.columns {
+  @apply grid grid-cols-2 grid-rows-2 gap-2;
 }
 </style>

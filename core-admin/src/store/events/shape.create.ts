@@ -1,7 +1,6 @@
 import { IShapeProps, IType } from "@/interface/shape/IShape";
 import { getTextDomRect } from "@/utils/dom.utils";
 import { nanoid } from "nanoid";
-// eslint-disable-next-line import/no-cycle
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
 import { Barcode, DBarcode } from "@/types/Barcode";
 import { DImageShape, ImageShape } from "@/types/ImageShape";
@@ -19,7 +18,8 @@ export const createShape = (config: IShapeProps) => {
   config.y = Math.round(currentStage.value.h / 2 - config.h / 2);
   config.id = nanoid();
   config.z = getMaxIndex() + 1;
-  addShape(JSON.parse(JSON.stringify(config)));
+
+  addShape(useCloned(config).cloned.value);
 };
 
 /**

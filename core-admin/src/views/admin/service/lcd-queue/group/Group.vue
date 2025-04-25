@@ -1,6 +1,9 @@
 <template>
   <div>
-    <a-button type="primary" class="mb-[1rem]" @click="list">{{ tc["刷新"] }}</a-button>
+    <div class="flex justify-between mb-[1rem]">
+      <a-button type="primary" @click="list">{{ tc["刷新"] }}</a-button>
+      <ExportButton @change="exportFile"></ExportButton>
+    </div>
     <a-table
       v-model:selected-keys="keys"
       :columns="formatColumns(columns.columns, '下发记录')"
@@ -49,12 +52,16 @@ import { getDetail, list } from "./curd";
 import { formatColumns, getOptionLabel } from "@/utils/form";
 import { triggerTypeOptions } from "../data/options";
 import { IconEye } from "@arco-design/web-vue/es/icon";
+import { ITime } from "@/data/system/selection";
+import { exportQueue } from "@/api/service/lcd-queue/lcdQueue";
 
 const tc = translate("公共模块");
 onMounted(() => {
   list();
 });
-
+const exportFile = (data: ITime) => {
+  exportQueue(data);
+};
 const pageChange = (page: number) => {
   query.value.pageNum = page;
   list();

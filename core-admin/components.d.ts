@@ -16,6 +16,7 @@ declare module 'vue' {
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
+    ExportButton: typeof import('./src/components/selector/ExportButton.vue')['default']
     FlashingLight: typeof import('./src/components/service/FlashingLight.vue')['default']
     FormItem: typeof import('./src/components/common/FormItem.vue')['default']
     HardwareUpdate: typeof import('./src/components/common/HardwareUpdate.vue')['default']

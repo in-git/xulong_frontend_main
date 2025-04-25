@@ -1,12 +1,6 @@
 <template>
   <div>
-    <div class="flex justify-between mb-2">
-      <div>字段</div>
-      <div>模板</div>
-      <div>闪灯次数</div>
-      <div>闪灯颜色</div>
-      <div></div>
-    </div>
+    <div class="flex justify-between mb-2"></div>
 
     <div class="flex gap-2 flex-col">
       <div v-for="(item, key) in list" :key="key" class="flex gap-2 justify-between w-full">
@@ -27,18 +21,7 @@
           allow-clear
           :options="refTemplateOptions"
         ></a-select>
-        <a-input-number
-          :min="0"
-          style="width: 160px"
-          v-model="item.count"
-          allowClear
-        ></a-input-number>
-        <a-select
-          :options="lightColor"
-          style="width: 160px"
-          v-model="item.color"
-          allowClear
-        ></a-select>
+
         <a-button @click="delItem(item.id)">
           <IconDelete />
         </a-button>
@@ -54,6 +37,7 @@
 import { SelectOptionData } from "@arco-design/web-vue";
 import { getDict } from "@/api/service/dict/data/dict.data";
 import { lightColor } from "@/data/system/selection";
+import { LabelValue } from "@arco-design/web-vue/es/tree-select/interface";
 
 const ts = translate("商品信息");
 const t = translate("模板模块");
@@ -71,7 +55,7 @@ const list = defineModel<TemplateRefs[]>();
 const props = defineProps<{
   refTemplateOptions: SelectOptionData;
 }>();
-const defaultTemplateOptions = [
+const defaultTemplateOptions: LabelValue[] = [
   {
     label: "促销价",
     value: "salePrice"

@@ -1,6 +1,7 @@
 import http from "@/api/config/http";
 import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { QueueGroup, QueueItem } from "./types";
+import { ITime } from "@/data/system/selection";
 
 // 查询下发队列列表
 export function listSendqueue(query?: IQuery): Promise<ITableResponse<QueueItem>> {
@@ -28,13 +29,14 @@ export function delSendqueue(queueId: Array<string>) {
 }
 
 // 导出下发队列
-// export function exportSendqueue(query) {
-//   return request({
-//     url: '/sendqueue/sendqueue/export',
-//     method: 'get',
-//     params: query
-//   })
-// }
+export function exportSendqueue(query: ITime) {
+  console.log(query);
+
+  fileTemplate("/sendqueue/sendqueue/export", {
+    type: query.time,
+    value: query.value
+  });
+}
 
 // 重新下发数据
 export function reissue(queueId: string) {

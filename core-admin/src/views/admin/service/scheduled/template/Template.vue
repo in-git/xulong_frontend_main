@@ -13,12 +13,24 @@
     </a-card>
     <a-card :title="t['选择模板']" class="mt-4">
       <ul class="list flex flex-col gap-4">
-        <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex">
-          <div class="text-nowrap w-[200px]">
+        <li class="flex gap-4">
+          <div class="flex-1">尺寸</div>
+          <div class="flex-1">模板</div>
+          <div class="flex-1">闪灯次数</div>
+          <div class="flex-1">闪灯颜色</div>
+        </li>
+        <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex gap-4">
+          <div class="text-nowrap flex-1">
             {{ item.desc }}
           </div>
-          <div class="w-[200px]">
+          <div class="flex-1">
             <a-select v-model="item.templateId" :options="item.options"></a-select>
+          </div>
+          <div class="flex-1">
+            <a-input-number v-model="item.count"></a-input-number>
+          </div>
+          <div class="flex-1">
+            <a-select v-model="item.color" :options="lightColor"></a-select>
           </div>
         </li>
       </ul>
@@ -42,6 +54,7 @@ import { form, productKeys, resetForm } from "..";
 // eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
 import { statisticsList, templateList } from "./data";
+import { colorList, lightColor } from "@/data/system/selection";
 
 const t = translate("定时任务");
 const bus = useEventBus("refresh");
@@ -78,7 +91,9 @@ const finished = async () => {
   const templateIdList = templateList.value.map((e) => {
     return {
       resolutionId: e.resolutionId,
-      templateId: e.templateId
+      templateId: e.templateId,
+      color: e.color,
+      count: e.count
     };
   });
 
