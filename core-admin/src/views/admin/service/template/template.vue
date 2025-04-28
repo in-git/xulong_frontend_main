@@ -134,6 +134,13 @@
           <a-input v-model.trim="form.templateName" />
         </a-form-item>
 
+        <a-form-item field="time" :label="t['闪灯次数']">
+          <a-input-number :min="0" v-model="form.times"></a-input-number>
+        </a-form-item>
+        <a-form-item field="time" :label="t['闪灯颜色']">
+          <a-select :options="lightColor" v-model="form.light"></a-select>
+        </a-form-item>
+
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-select v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
         </a-form-item>
@@ -150,13 +157,6 @@
           <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
         </a-form-item>
 
-        <a-form-item field="time" :label="t['闪灯次数']">
-          <a-input-number :min="0" v-model="form.times"></a-input-number>
-        </a-form-item>
-        <a-form-item field="time" :label="t['闪灯颜色']">
-          <a-select :options="lightColor" v-model="form.light"></a-select>
-        </a-form-item>
-
         <a-form-item field="name" :label="t['价签尺寸']" :disabled="!!form.templateId">
           <a-select v-model="form.resolutionId">
             <a-option v-for="(item, key) in resolutionList" :key="key" :value="item.value">
@@ -170,13 +170,7 @@
           field="templateColor"
           :label="t['关联模板']"
         >
-          <!-- <DynamicField :refTemplateOptions="refTemplateOptions" /> -->
-          <div class="w-full">
-            <SubTemplateSelector
-              :refTemplateOptions="refTemplateOptions"
-              v-model="form.templateList"
-            />
-          </div>
+          <DynamicField :refTemplateOptions="refTemplateOptions" />
         </a-form-item>
 
         <a-form-item>
@@ -225,18 +219,19 @@ import {
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
+import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
-import { copyText } from "@/utils/utils";
+import { copyText, downloadText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
 import { columns } from "./columns";
-import { resolutionList } from "./data";
+import { getResolution, resolutionList } from "./data";
 import { form, majorList, resetForm } from "./form";
+import DynamicField from "./DynamicField.vue";
 import JSZip from "jszip";
-import { defaultTemplateParamsOptions } from "@/data/system/options";
 
 const newTemplate = ref({
   show: false,
@@ -247,15 +242,18 @@ const router = useRouter();
 const t = translate("模板模块");
 const tc = translate("公共模块");
 const loading = ref(true);
-const queryObject: Partial<ITemplate> = {
+const queryObject: IQuery = {
+  pageSize: 20,
+  pageNum: 1,
   templateName: "",
-  resolutionId: ""
-};
-const query = useQuery<ITemplate>({
-  ...queryObject,
+  resolutionId: "",
+  total: 0,
   orderByColumn: "template_id",
   isAsc: "desc",
   scope: ENUM_DATA_SCOPE.THIS_SHOP
+};
+const query = ref<IQuery>({
+  ...queryObject
 });
 
 const tableData = ref();
@@ -296,7 +294,7 @@ const getResult = (code: number, msg: string) => {
 };
 const getTemplateOptions = async (id: string) => {
   if (form.value.templateId) {
-    let { data } = await refOptions(id);
+    const { data } = await refOptions(id);
     refTemplateOptions.value = data;
   }
 };
@@ -308,15 +306,15 @@ const getList = () => {
     loading.value = false;
     tableData.value = res.rows.map((e) => {
       e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
-      // if (!e.templateList) {
-      //   console.log(form.value.templateList);
-      //   e.templateList = form.value.templateList;
-      // }
+      if (!e.templateList) {
+        e.templateList = form.value.templateList;
+      }
       return e;
     });
     columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;
+        // eslint-disable-next-line no-shadow
         item.filterable.filters = ratioList.value.map((item: any) => {
           return {
             text: item.label,
@@ -334,25 +332,10 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
+  resetForm();
   form.value = record;
-  if (!record.templateList) {
-    record.templateList = defaultTemplateParamsOptions;
-  } else {
-    form.value.templateList = record.templateList.map((v) => {
-      let rawObj: TemplateRefs = {
-        id: "",
-        count: 1,
-        color: "",
-        template: "",
-        param: ""
-      };
-      v = Object.assign(v, rawObj);
-
-      return v;
-    });
-  }
-
   await getTemplateOptions(record.templateId!);
+  getResolution();
   modelBox.value = true;
 };
 /* 已经选择的值 */
@@ -396,16 +379,18 @@ async function delSelectItems(id: string) {
 }
 
 const draw = (item?: ITemplate) => {
-  let params: Record<string, any> = {
-    path: "/paint"
-  };
   if (item) {
-    params.query = {
-      id: item.templateId
-    };
+    router.push({
+      path: "/paint",
+      query: {
+        id: item.templateId
+      }
+    });
+  } else {
+    router.push({
+      path: "/paint"
+    });
   }
-
-  router.push(params);
 };
 
 const copy = async (id: string) => {
