@@ -46,8 +46,9 @@ const tc = translate("菜单");
 const getPageSetting = async () => {
   const result = await getDetails();
   if (!result.data) return;
-  const { logo, title, theme } = JSON.parse(result.data);
+  const { logo, title, theme, stock } = JSON.parse(result.data);
   pageForm.value.logo = logo;
+  pageForm.value.stock = stock || 0;
   pageForm.value.theme = theme || "dark";
 
   pageForm.value.title = title ?? "ESL";

@@ -2,28 +2,26 @@ import { ITemplate } from "@/api/service/template/types";
 import { ENUM_MAJOR } from "@/enum/system.enum";
 
 /* 字段列表 */
-export const getFiledList = () => {
-  return [
-    {
-      param: "salePrice",
-      id: "salePrice",
-      template: "",
-      title: "促销价"
-    },
-    {
-      param: "memberPrice",
-      id: "memberPrice",
-      template: "",
-      title: "会员价"
-    },
-    {
-      param: "stock",
-      id: "stock",
-      template: "",
-      title: "库存"
-    }
-  ];
-};
+export const defaultFields = [
+  {
+    param: "salePrice",
+    id: "salePrice",
+    template: "",
+    title: "促销价"
+  },
+  {
+    param: "memberPrice",
+    id: "memberPrice",
+    template: "",
+    title: "会员价"
+  },
+  {
+    param: "stock",
+    id: "stock",
+    template: "",
+    title: "库存"
+  }
+];
 const formObject: ITemplate = {
   templateId: "",
   templateName: "",
@@ -48,7 +46,9 @@ const formObject: ITemplate = {
   resolutionHeight: 0,
   major: ENUM_MAJOR.MAIN,
   /* 关联的模板列表 */
-  templateList: getFiledList()
+  templateList: defaultFields,
+  times: 0,
+  light: ""
 };
 
 export const form = ref<ITemplate>({
@@ -56,12 +56,12 @@ export const form = ref<ITemplate>({
 });
 
 export function resetForm() {
-  formObject.templateList = getFiledList();
+  formObject.templateList = [...defaultFields];
   form.value = {
     ...formObject
   };
 }
-let rawParamOptions = [
+export let rawParamOptions = [
   {
     label: "促销价",
     value: "salePrice",
@@ -90,4 +90,3 @@ export const majorList = [
     value: "1"
   }
 ];
-export { rawParamOptions };

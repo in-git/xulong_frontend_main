@@ -137,12 +137,13 @@
         <a-form-item field="time" :label="t['闪灯次数']">
           <a-input-number :min="0" v-model="form.times"></a-input-number>
         </a-form-item>
+
         <a-form-item field="time" :label="t['闪灯颜色']">
-          <a-select :options="lightColor" v-model="form.light"></a-select>
+          <a-radio-group :options="lightColor" v-model="form.light"></a-radio-group>
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['模板颜色']">
-          <a-select v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
+          <a-radio-group v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
         </a-form-item>
 
         <a-form-item field="major" :label="t['模式']">
@@ -223,7 +224,7 @@ import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
-import { copyText, downloadText } from "@/utils/utils";
+import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
@@ -332,6 +333,8 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
+  console.log(record);
+
   resetForm();
   form.value = record;
   await getTemplateOptions(record.templateId!);

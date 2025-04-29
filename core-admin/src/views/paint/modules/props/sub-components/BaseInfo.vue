@@ -51,7 +51,7 @@
       </a-checkbox> -->
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2" v-if="currentShape.type.includes('text')">
       <div>
         {{ t["翻转"] }}
       </div>

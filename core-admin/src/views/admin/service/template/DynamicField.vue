@@ -12,10 +12,11 @@
           :placeholder="t['选择字段']"
           style="width: 160px"
         >
-          <a-option v-for="(m, key) in paramOptions" :key="key" :value="m.value"
-            >{{ ts[m.label] || m.label }}
+          <a-option v-for="(m, key) in paramOptions" :key="key" :value="m.value">
+            {{ ts[m.label] || m.label }}
           </a-option>
         </a-select>
+
         <a-select
           v-model="item.template"
           :placeholder="t['选择模板']"
@@ -23,9 +24,13 @@
           allow-clear
           :options="refTemplateOptions"
         ></a-select>
+
+        <a-button @click="delItem(item.id)">
+          <icon-delete />
+        </a-button>
       </div>
       <div>
-        <a-button @click="add">新增</a-button>
+        <a-button @click="add">{{ t["新增"] }}</a-button>
       </div>
     </div>
   </div>
@@ -33,7 +38,7 @@
 
 <script setup lang="ts">
 import { SelectOptionData } from "@arco-design/web-vue";
-import { form, paramOptions, rawParamOptions } from "./form";
+import { form, paramOptions, defaultFields, rawParamOptions } from "./form";
 import { getDict } from "@/api/service/dict/data/dict.data";
 
 const ts = translate("商品信息");
@@ -46,13 +51,16 @@ const props = defineProps<{
 const getDictData = async () => {
   paramOptions.value = [...rawParamOptions];
   const data = await getDict("dynamic-fields");
-  paramOptions.value = paramOptions.value.concat(data.data);
+  paramOptions.value = paramOptions.value.concat(data.data as any);
 };
+console.log(form.value.templateList);
+
 const add = () => {
   form.value.templateList.push({
-    label: "",
-    value: "",
-    id: nanoid()
+    param: "",
+    title: "",
+    id: nanoid(),
+    template: ""
   });
 };
 

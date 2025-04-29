@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card class="flex-1" title="门店对接信息">
+    <a-card class="flex-1" :title="t['门店对接信息']">
       <template #extra>
         <a-button @click="getSassInfo">
           {{ tc["查询"] }}
