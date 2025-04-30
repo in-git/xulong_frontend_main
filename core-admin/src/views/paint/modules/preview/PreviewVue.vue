@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import GoodsList from "@/views/paint/modules/preview/GoodsList.vue";
 import PreviewContent from "@/views/paint/modules/preview/PreviewContent.vue";
-import { showPreview } from "./bus";
+import { showPreview } from "../../layout/bus";
 
 const t = translate("模板模块");
 </script>

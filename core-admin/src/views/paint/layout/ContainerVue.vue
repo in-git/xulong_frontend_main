@@ -42,12 +42,12 @@ import {
 } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import { DynamicText } from "@/types/TextShape";
+import { DynamicText } from "@/views/paint/types/TextShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
 import { useRoute } from "vue-router";
 import HeaderVue from "./HeaderVue.vue";
-import PreviewVue from "./PreviewVue.vue";
+import PreviewVue from "../modules/preview/PreviewVue.vue";
 import PropsVue from "./PropsVue.vue";
 import SidebarVue from "./SidebarVue.vue";
 import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";

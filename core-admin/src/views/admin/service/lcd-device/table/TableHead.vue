@@ -91,12 +91,12 @@
         </div>
         <div>
           <a-button-group>
-            <a-button v-if="false" @click="combinedScreen" :disabled="keys.length < 2">
+            <!-- <a-button v-if="false" @click="combinedScreen" :disabled="keys.length < 2">
               联屏
             </a-button>
             <a-button :disabled="keys.length === 0" @click="recoverDevice" v-if="false">
               回收
-            </a-button>
+            </a-button> -->
             <a-button :disabled="keys.length === 0" @click="batchDisplay('1')">
               {{ t["批量显示"] }}
             </a-button>

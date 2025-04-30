@@ -1,5 +1,5 @@
 <template>
-  <div class="layout-sidebar relative h-full">
+  <div class="layout-sidebar relative h-full overflow-auto">
     <a-tabs default-active-key="1">
       <a-tab-pane key="1" :title="t['动态模板']">
         <DynamicShapeContainer />

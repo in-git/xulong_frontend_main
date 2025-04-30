@@ -3,15 +3,15 @@ import { getTextDomRect } from "@/utils/dom.utils";
 import { nanoid } from "nanoid";
 // eslint-disable-next-line import/no-cycle
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
-import { Barcode, DBarcode } from "@/types/Barcode";
-import { DImageShape, ImageShape } from "@/types/ImageShape";
-import { DQrcode, Qrcode } from "@/types/Qrcode";
-import { RectShape } from "@/types/RectShape";
-import { DynamicText, TextShape } from "@/types/TextShape";
+import { Barcode, DBarcode } from "@/views/paint/types/Barcode";
+import { DImageShape, ImageShape } from "@/views/paint/types/ImageShape";
+import { DQrcode, Qrcode } from "@/views/paint/types/Qrcode";
+import { RectShape } from "@/views/paint/types/RectShape";
+import { DynamicText, TextShape } from "@/views/paint/types/TextShape";
 import { currentStage } from "../../data/bus/stage";
 import { addShape, getMaxIndex } from "./shape.actions";
 
-import { DVideoShape, VideoShape } from "../../types/VideoShape";
+import { DVideoShape, VideoShape } from "../../views/paint/types/VideoShape";
 
 /* 创建公共类型 */
 export const createShape = (config: IShapeProps) => {

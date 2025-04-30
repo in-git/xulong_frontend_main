@@ -1,4 +1,4 @@
-import { BaseShape } from "@/types/BaseShape";
+import { BaseShape } from "@/views/paint/types/BaseShape";
 
 import { IShapeProps, IType } from "@/interface/shape/IShape";
 // eslint-disable-next-line import/no-cycle

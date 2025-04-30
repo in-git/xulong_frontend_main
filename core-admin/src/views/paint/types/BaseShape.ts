@@ -1,5 +1,5 @@
 import { IColor } from "@/interface/shape/IStage";
-import { IShapeProps, IType } from "../interface/shape/IShape";
+import { IShapeProps, IType } from "../../../interface/shape/IShape";
 
 export type Handles = "tl" | "tm" | "tr" | "mr" | "br" | "bm" | "bl" | "ml";
 export class BaseShape implements IShapeProps {

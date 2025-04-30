@@ -7,7 +7,6 @@ export class VideoShape extends BaseShape {
 
   constructor() {
     super(IType.VIDEO);
-    this.icon = "filetype-mp4";
     this.src = "";
     this.w = 100;
     this.h = 40;

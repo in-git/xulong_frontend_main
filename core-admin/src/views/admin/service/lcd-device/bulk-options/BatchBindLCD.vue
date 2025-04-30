@@ -5,7 +5,7 @@
       <template #content>
         <div class="w-[300px]">
           <BulkOperation url="/media/device/xlsx">
-            <h3>上传文件，批量绑定LCD</h3>
+            <h3>{{ t["上传文件，批量绑定LCD"] }}</h3>
           </BulkOperation>
         </div>
       </template>
