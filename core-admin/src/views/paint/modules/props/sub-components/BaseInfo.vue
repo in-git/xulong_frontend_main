@@ -37,9 +37,9 @@
       <a-checkbox v-model="currentShape.lock">
         <span class="text-[12px] text-gray-500">{{ t["禁用"] }}</span>
       </a-checkbox>
-      <a-checkbox v-model="currentShape.resizable">
+      <!-- <a-checkbox v-model="currentShape.resizable">
         <span class="text-[12px] text-gray-500">{{ t["缩放"] }}</span>
-      </a-checkbox>
+      </a-checkbox> -->
       <a-checkbox v-model="currentShape.draggable">
         <span class="text-[12px] text-gray-500">{{ t["拖拽"] }}</span>
       </a-checkbox>

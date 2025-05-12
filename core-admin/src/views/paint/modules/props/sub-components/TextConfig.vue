@@ -191,12 +191,6 @@ const toArabic = () => {
     }
   }
 };
-// const getFont = async () => {
-//   if (fontFamilyList.value.length === 0) {
-//     const res = await getFonts();
-//     fontFamilyList.value = res.data;
-//   }
-// };
 
 function textCheckout() {
   const rect = getTextDomRect(currentShape.value as any);
@@ -204,31 +198,7 @@ function textCheckout() {
   currentShape.value.h = Math.round(rect.height);
   currentShape.value.lineHeight = rect.height;
 }
-// onMounted(async () => {
-//   getFont();
-// });
-
-/**
- * 注释: 设置字体
- *
- * */
 const setFontFamily = (fontFamily: any) => {
-  // const target = fontFamilyList.value.find((item) => {
-  //   if (item.value === fontFamily) {
-  //     return item;
-  //   }
-  //   return null;
-  // });
-  // const head = document.querySelector("head") as HTMLHeadElement;
-  // const style = document.createElement("style");
-  // style.append(
-  //   ` @font-face{
-  //       font-family:'${target.value}';
-  //       src:url('${target.url}');
-  //     }
-  //   `
-  // );
-  // head.append(style);
   currentShape.value.fontFamily = fontFamily;
 };
 

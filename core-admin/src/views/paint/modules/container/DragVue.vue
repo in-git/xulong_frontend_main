@@ -115,10 +115,10 @@
         v-if="item.type.includes('barcode')"
         data-shape="barcode"
         :style="componentStyle(item)"
-        class="w-full h-full"
+        class="w-full h-full bg-center"
       >
         <div
-          class="w-full h-full bg-init"
+          class="w-full h-full bg-center"
           :style="{ backgroundImage: `url(${item.src})` }"
           v-if="item.type === 'barcode'"
         ></div>

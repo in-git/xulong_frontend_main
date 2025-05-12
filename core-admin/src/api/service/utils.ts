@@ -40,7 +40,7 @@ type Barcode = {
   w: string | number;
   h: string | number;
   margin: string | number;
-  rotate: "0" | "90" | "180";
+  rotate: number;
 };
 
 /* 预览条形码 */
