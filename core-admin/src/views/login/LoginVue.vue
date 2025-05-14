@@ -7,18 +7,35 @@
           {{ lang.logo }}
         </div>
 
-        <a-form :model="formState" autocomplete="off" layout="vertical" size="large" @submit-success="onFinish">
+        <a-form
+          :model="formState"
+          autocomplete="off"
+          layout="vertical"
+          size="large"
+          @submit-success="onFinish"
+        >
           <a-space direction="vertical" fill :size="16">
             <a-form-item field="username" :label="lang.username" :rules="[{ required: true }]">
               <a-input v-model="formState.username" />
             </a-form-item>
 
-            <a-form-item field="password" :label="lang.password" required
-              :rules="[{ required: true, message: 'required' }]">
+            <a-form-item
+              field="password"
+              :label="lang.password"
+              required
+              :rules="[{ required: true, message: 'required' }]"
+            >
               <a-input-password v-model="formState.password" />
             </a-form-item>
-            <a-button long html-type="submit" :loading="loading" size="large" type="primary" class="mt-4"
-              :disabled="!formState.username || !formState.password">
+            <a-button
+              long
+              html-type="submit"
+              :loading="loading"
+              size="large"
+              type="primary"
+              class="mt-4"
+              :disabled="!formState.username || !formState.password"
+            >
               {{ lang.login }}
             </a-button>
           </a-space>
@@ -32,11 +49,10 @@
 </template>
 
 <script setup lang="ts">
-import { getToken, setToken } from "@/store/modules/user/utils";
-// eslint-disable-next-line import/no-cycle
 import { login } from "@/api/service/user";
-import router from "@/router";
 import { setProfile } from "@/api/service/user/utils";
+import router from "@/router";
+import { getToken, setToken } from "@/store/modules/user/utils";
 
 interface FormState {
   username: string;

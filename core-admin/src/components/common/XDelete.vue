@@ -8,7 +8,7 @@
     @ok="ok"
     @cancel="cancel"
   >
-    <a-button :disabled="disabled" status="danger" type="text" v-bind="$attrs" class="p-8">
+    <a-button :disabled="disabled" status="danger" type="text" v-bind="$attrs" class="p-2">
       <slot>
         <icon-delete size="14" />
         {{ tc["批量删除"] }}

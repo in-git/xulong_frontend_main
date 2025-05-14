@@ -12,7 +12,8 @@ const table = useTable<IAudit>();
 const query = useQuery<IAudit>({
   orderByColumn: "create_time",
   isAsc: "desc",
-  pageSize: 10
+  pageSize: 10,
+  uid: ""
 });
 const search = () => {
   query.value.pageNum = 1;

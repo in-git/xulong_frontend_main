@@ -52,7 +52,7 @@ export class Interceptors {
             Message.error(res.msg);
           }
         }
-        /* 没有权限 */
+        /* 没有登录 */
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);

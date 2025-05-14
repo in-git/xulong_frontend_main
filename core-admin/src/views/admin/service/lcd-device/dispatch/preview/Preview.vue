@@ -20,7 +20,7 @@
           </li>
         </ul>
       </div>
-      <CanvasContainer v-if="canvasConfig.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
+      <CanvasContainer v-if="canvasConfig?.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
         :width="canvasConfig.width!" :height="canvasConfig.height!" :background="canvasConfig.background">
       </CanvasContainer>
       <a-card v-else class="w-full">
@@ -36,6 +36,7 @@ import { previewTheme } from "@/api/service/theme/theme";
 
 import { LcdTheme } from "@/api/service/theme/types";
 import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
+import { list } from "../../data/curd";
 import { dispatchModal, form } from "../../data/form";
 import {
   canvasConfig,
@@ -47,7 +48,6 @@ import {
   selectedProductIds,
   themeList
 } from "../data/data";
-import { list } from "../../data/curd";
 /* 给下面代码生成注释 */
 
 const t = translate("LCD设备");

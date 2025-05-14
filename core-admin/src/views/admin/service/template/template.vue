@@ -14,7 +14,7 @@
           </a-button> -->
         </div>
         <div class="flex">
-          <div class="flex gap-2">
+          <div class="flex gap-2 item-center">
             <Scope v-model="query.scope" style="width: 160px" @change="getList"> </Scope>
             <a-input-search
               v-model="query.templateName"
@@ -23,6 +23,7 @@
               allow-clear
               @keydown.enter="search"
               @search="search"
+              class="h-fit"
             ></a-input-search>
           </div>
           <a-divider direction="vertical" class="h-full"></a-divider>
@@ -224,15 +225,15 @@ import { IQuery } from "@/interface/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
-import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
+import JSZip from "jszip";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
-import { form, majorList, resetForm } from "./form";
 import DynamicField from "./DynamicField.vue";
-import JSZip from "jszip";
+import { form, majorList, resetForm } from "./form";
 
 const newTemplate = ref({
   show: false,

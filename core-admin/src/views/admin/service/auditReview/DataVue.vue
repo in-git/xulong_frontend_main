@@ -1,10 +1,10 @@
 <template>
   <div>
     <a-card :title="t['对接审核']" class="mb-4">
-      <div class="flex gap-2 items-center">
+      <div class="flex gap-2 items-center w-full">
         <a-button @click="reload">{{ tc["刷新"] }}</a-button>
-        <div class="flex gap-2 items-center">
-          {{ tc["状态"] }}
+        <div class="flex gap-2 items-center text-nowrap">
+          <span>{{ tc["状态"] }}</span>
           <div class="w-[200px]">
             <a-select
               allowClear
@@ -13,6 +13,7 @@
               :options="translateOptions(isOptions, '公共模块')"
             />
           </div>
+          <a-input-search @search="emit('search')" v-model="query.uid"></a-input-search>
         </div>
       </div>
     </a-card>
@@ -39,10 +40,10 @@
 
 <script setup lang="ts">
 import { auditActive } from "@/api/service/audit/audit";
-import { formatColumns, translateOptions } from "@/utils/form";
-import columns from "./columns";
 import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { formatColumns, translateOptions } from "@/utils/form";
 import { isOptions } from "../menu/data";
+import columns from "./columns";
 const t = translate("对接审核");
 const tc = translate("公共模块");
 const emit = defineEmits(["reload", "search"]);
@@ -61,6 +62,7 @@ const active = async (config: IAudit) => {
 const reload = () => {
   emit("reload");
 };
+
 const pageChange = (page: number) => {
   props.query.pageNum = page;
   emit("reload");
