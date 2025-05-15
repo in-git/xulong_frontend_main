@@ -39,6 +39,7 @@ export interface RouterMenu {
   alwaysShow?: boolean;
   meta: Meta;
   isExpand?: boolean;
+  title?: string;
   id: string;
   children?: RouterMenu[];
 }

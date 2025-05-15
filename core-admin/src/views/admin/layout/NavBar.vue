@@ -12,7 +12,7 @@
         v-for="item of store.routerList"
         :key="item.path"
         closable
-        :title="t[item.meta.title] || item.meta.title"
+        :title="t[item?.meta.title] || item?.meta.title || item.title"
       >
       </a-tab-pane>
     </a-tabs>
@@ -30,6 +30,7 @@ const t = translate("菜单");
 const changeRouter = (key: string) => {
   router.push(key);
 };
+
 const handleDelete = (key: number | string) => {
   if (store.routerList.length === 1) {
     return;
