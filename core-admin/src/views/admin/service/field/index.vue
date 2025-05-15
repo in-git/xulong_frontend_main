@@ -119,9 +119,9 @@ import { addField, delField, listField, updateField } from "@/api/service/field/
 import { Field } from "@/api/service/field/type";
 import useTableConfig from "@/hook/useTableConfig";
 
+import { IQuery } from "@/interface/http/IAxios";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
-import { IQuery } from "@/interface/http/IAxios";
 
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");
@@ -174,15 +174,15 @@ async function delByIds(id: string) {
 }
 const filedOptions = [
   {
-    label: t.value["文本"],
+    label: t.value?.["文本"],
     value: "0"
   },
   {
-    label: t.value["数字"],
+    label: t.value?.["数字"],
     value: "1"
   },
   {
-    label: t.value["图片"],
+    label: t.value?.["图片"],
     value: "2"
   }
 ];

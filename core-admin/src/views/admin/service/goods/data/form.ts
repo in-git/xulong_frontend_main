@@ -52,26 +52,26 @@ export const resetForm = () => {
 
 export const keywordOptions = [
   {
-    label: t.value["商品名称"],
+    label: t.value?.["商品名称"],
     value: "goodsName"
   },
   {
-    label: t.value["条形码"],
+    label: t.value?.["条形码"],
     value: "barCode"
   }
 ];
 
 export const orderOptions = [
   {
-    label: t.value["会员价"],
+    label: t.value?.["会员价"],
     value: "member_price"
   },
   {
-    label: t.value["促销价"],
+    label: t.value?.["促销价"],
     value: "sale_price"
   },
   {
-    label: t.value["创建时间"],
+    label: t.value?.["创建时间"],
     value: "goods_id"
   }
 ];

@@ -14,6 +14,8 @@
         <a-button @click="search"> {{ tc["刷新"] }}</a-button>
         <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
       </div>
+
+      <ExportButton />
     </a-card>
   </div>
 </template>

@@ -65,11 +65,11 @@
 <script setup lang="ts">
 import { listTheme } from "@/api/service/theme/theme";
 import { LcdGroup } from "@/api/service/theme/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery } from "@/hook/useTableConfig";
 import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const t = translate("LCD设备");
 const tc = translate("公共模块");
@@ -111,7 +111,7 @@ const selectItem = async (item: LcdGroup) => {
     return null;
   });
   if (!target) {
-    Message.warning(tc.value["不能匹配"]);
+    Message.warning(tc.value?.["不能匹配"]);
     return;
   }
   themeList.value = item.items;

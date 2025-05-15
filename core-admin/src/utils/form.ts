@@ -37,7 +37,7 @@ export const formatColumns = (columns: TableColumnData[], moduleName = "") => {
     e.ellipsis = true;
     e.tooltip = true;
     if (moduleName) {
-      e.title = t.value[e.title as string] || e.title;
+      e.title = t.value?.[e.title as string] || e.title;
     }
     e.slotName = `${e.dataIndex}`;
 
@@ -54,7 +54,7 @@ export const translateOptions = (options: any[], moduleName: string) => {
   const t = translate(moduleName);
   if (!options) return [];
   return options.map((e) => {
-    e.label = t.value[e.label] || e.label;
+    e.label = t.value?.[e.label] || e.label;
     return e;
   });
 };
@@ -76,5 +76,5 @@ export const getOptionLabel = (config: OptionParams) => {
   if (!t.value) {
     return result.label;
   }
-  return result ? t.value[result.label] : "";
+  return result ? t.value?.[result.label] : "";
 };

@@ -81,7 +81,7 @@ export const columns: Array<TableColumnData> = [
 export const transferColumns = (): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label: t.value[e.title],
+      label: t.value?.[e.title],
       value: e.dataIndex,
       disabled: false
     };

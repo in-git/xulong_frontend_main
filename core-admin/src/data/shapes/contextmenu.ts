@@ -13,31 +13,31 @@ const t = translate("模板模块");
 // eslint-disable-next-line import/prefer-default-export
 export const shapeContextmenu = ref([
   {
-    title: t.value["置顶"],
+    title: t.value?.["置顶"],
     onClick: () => {
       moveToTop(currentShape.value.z);
     }
   },
   {
-    title: t.value["置底"],
+    title: t.value?.["置底"],
     onClick: () => {
       moveToBottom(currentShape.value.z);
     }
   },
   {
-    title: t.value["上移一层"],
+    title: t.value?.["上移一层"],
     onClick: () => {
       moveUp(currentShape.value.z);
     }
   },
   {
-    title: t.value["下移一层"],
+    title: t.value?.["下移一层"],
     onClick: () => {
       moveDown(currentShape.value.z);
     }
   },
   {
-    title: t.value["删除"],
+    title: t.value?.["删除"],
     onClick: () => {
       deleteShapeById(currentShape.value.id);
     }

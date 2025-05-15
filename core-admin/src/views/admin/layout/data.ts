@@ -5,6 +5,7 @@ interface Tabs {
   title: string;
 }
 export const currentRouter = ref<Tabs>();
+
 export const changeRouter = (key: any) => {
   router.push({
     path: `${key}`

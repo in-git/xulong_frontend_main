@@ -62,9 +62,9 @@ withDefaults(
 );
 
 const errorColumns: TableColumnData[] = [
-  { title: t.value["门店名称"], dataIndex: "name", align: "center" },
-  { title: t.value["错误原因"], dataIndex: "msg", align: "center" },
-  { title: t.value["行号"], dataIndex: "index", align: "center" }
+  { title: t.value?.["门店名称"], dataIndex: "name", align: "center" },
+  { title: t.value?.["错误原因"], dataIndex: "msg", align: "center" },
+  { title: t.value?.["行号"], dataIndex: "index", align: "center" }
 ];
 </script>
 

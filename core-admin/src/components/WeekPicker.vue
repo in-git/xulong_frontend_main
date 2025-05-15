@@ -44,31 +44,31 @@ const selectItem = (week: string) => {
 };
 const weeks = ref([
   {
-    label: t.value["一"],
+    label: t.value?.["一"],
     value: "2"
   },
   {
-    label: t.value["二"],
+    label: t.value?.["二"],
     value: "3"
   },
   {
-    label: t.value["三"],
+    label: t.value?.["三"],
     value: "4"
   },
   {
-    label: t.value["四"],
+    label: t.value?.["四"],
     value: "5"
   },
   {
-    label: t.value["五"],
+    label: t.value?.["五"],
     value: "6"
   },
   {
-    label: t.value["六"],
+    label: t.value?.["六"],
     value: "7"
   },
   {
-    label: t.value["日"],
+    label: t.value?.["日"],
     value: "1"
   }
 ]);

@@ -56,15 +56,15 @@
 <script setup lang="ts">
 import { LcdGroup, LcdTheme } from "@/api/service/theme/types";
 
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { deleteTheme, selectSkin } from "@/api/service/theme/theme";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
-import { Modal } from "@arco-design/web-vue";
-import { themForm, showForm, showBoard } from "../data/form";
-import { query } from "../data/table";
-import { componentList } from "../board/data/data";
-import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Library } from "@/api/service/library/types";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import { Modal } from "@arco-design/web-vue";
+import { componentList } from "../board/data/data";
+import { showBoard, showForm, themForm } from "../data/form";
+import { query } from "../data/table";
 
 const showFileSelector = ref(false);
 const tc = translate("公共模块");
@@ -100,7 +100,7 @@ const editItem = () => {
 };
 const del = () => {
   Modal.confirm({
-    content: tc.value["是否执行"],
+    content: tc.value?.["是否执行"],
     onOk() {
       if (current.value) {
         deleteTheme([current.value.themeId]);

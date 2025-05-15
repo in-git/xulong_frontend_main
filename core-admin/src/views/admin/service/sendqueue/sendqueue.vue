@@ -85,10 +85,10 @@ import { IQuery } from "@/interface/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 
+import { ITime, reissueTimeList } from "@/data/system/selection";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
-import { ITime, reissueTimeList } from "@/data/system/selection";
 
 const t = translate("下发队列");
 const tableData = ref<QueueGroup[]>([]);
@@ -170,7 +170,7 @@ const columns = computed(() => {
   return groupColumns.map((e) => {
     e.align = "center";
     e.slotName = e.dataIndex;
-    e.title = t.value[e.title as string] || e.title;
+    e.title = t.value?.[e.title as string] || e.title;
 
     return e;
   });

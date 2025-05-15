@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { scopeOptions } from "@/data/system/selection";
 const model = defineModel();
-
+const tc = translate("公共模块");
 const emit = defineEmits(["change"]);
 const props = withDefaults(
   defineProps<{
@@ -39,11 +39,13 @@ const props = withDefaults(
 const comOptions = computed(() => {
   if (props.exclude.length > 0) {
     return scopeOptions.filter((v) => {
+      v.label = tc.value[v.label];
       return props.exclude?.includes(v.value);
     });
   }
 
   return scopeOptions.filter((v) => {
+    v.label = tc.value[v.label];
     return props.include?.includes(v.value);
   });
 });

@@ -89,28 +89,28 @@ const query = ref({
 
 const dynamicImageList = ref([
   {
-    text: t.value["条形码"],
+    text: t.value?.["条形码"],
     icon: markRaw(IconScan),
     event() {
       createDynamicBarcode();
     }
   },
   {
-    text: t.value["二维码"],
+    text: t.value?.["二维码"],
     icon: markRaw(IconQrcode),
     event() {
       createDynamicQrcode();
     }
   },
   {
-    text: t.value["视频"],
+    text: t.value?.["视频"],
     icon: markRaw(IconCamera),
     event() {
       createDVideo();
     }
   },
   {
-    text: t.value["图片"],
+    text: t.value?.["图片"],
     icon: markRaw(IconImage),
     event() {
       createDynamicImage();
@@ -120,7 +120,7 @@ const dynamicImageList = ref([
 const allShapeNav = ref([
   {
     icon: markRaw(IconScan),
-    title: t.value["条形码"],
+    title: t.value?.["条形码"],
     showIcon: false,
     type: IType.BARCODE,
     showSubItems: false,
@@ -130,7 +130,7 @@ const allShapeNav = ref([
   },
   {
     icon: markRaw(IconImage),
-    title: t.value["图片"],
+    title: t.value?.["图片"],
     showIcon: false,
     type: IType.IMAGE,
     showSubItems: false,
@@ -140,7 +140,7 @@ const allShapeNav = ref([
   },
   {
     icon: markRaw(IconQrcode),
-    title: t.value["二维码"],
+    title: t.value?.["二维码"],
     showIcon: false,
     type: IType.QRCODE,
     showSubItems: false,
@@ -150,7 +150,7 @@ const allShapeNav = ref([
   },
   {
     icon: markRaw(IconFontColors),
-    title: t.value["文本"],
+    title: t.value?.["文本"],
     showIcon: false,
     type: IType.TEXT,
     showSubItems: false,
@@ -160,7 +160,7 @@ const allShapeNav = ref([
   },
   {
     icon: markRaw(IconPaste),
-    title: t.value["矩形"],
+    title: t.value?.["矩形"],
     showIcon: false,
     type: IType.RECT,
     showSubItems: false,
@@ -169,7 +169,7 @@ const allShapeNav = ref([
     }
   },
   {
-    title: t.value["视频"],
+    title: t.value?.["视频"],
     icon: markRaw(IconCamera),
     type: IType.VIDEO,
     showIcon: false,

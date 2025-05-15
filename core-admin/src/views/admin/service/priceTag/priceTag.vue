@@ -271,16 +271,14 @@ import { copyText, importAssets } from "@/utils/utils";
 import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 
 import { queryModel } from "@/api/service/model/model";
-import { useQuery } from "@/hook/useTableConfig";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import GlobalSearch from "./GlobalSearch.vue";
+import { useQuery } from "@/hook/useTableConfig";
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
 import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
 import { columns } from "./data/columns";
-import HeadVue from "./head/Head.vue";
 import {
   form,
   resetForm,
@@ -291,7 +289,9 @@ import {
   transferColumns
 } from "./data/form";
 import { conditionOptions } from "./data/options";
+import GlobalSearch from "./GlobalSearch.vue";
 import Create from "./head/Create.vue";
+import HeadVue from "./head/Head.vue";
 
 // const updateConfig = {
 //   uploadType: "",
@@ -415,7 +415,7 @@ onUnmounted(() => {
 
 const setColumnsData = () => {
   columnsData.value = getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
+    item.title = t.value?.[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;
     item.slotName = item.dataIndex;

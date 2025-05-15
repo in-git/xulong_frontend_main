@@ -1,8 +1,29 @@
+import { RouterMenu } from "@/api/service/menu/types";
 import { defineStore } from "pinia";
+interface ISystem {
+  tableConfig: TableConfig;
+  language: Language;
+  baseUrl: string;
+  routerList: RouterMenu[];
+}
 
-// eslint-disable-next-line import/prefer-default-export
+interface Language {
+  message?: any;
+  local: string;
+  version: string;
+}
+
+interface TableConfig {
+  stripe: boolean;
+  bordered: boolean;
+  hoverable: boolean;
+  tableLayoutFixed: boolean;
+  showHeader: boolean;
+  columnResizable: boolean;
+  stickyHeader: boolean;
+}
 export const systemStore = defineStore("system", {
-  state: () => {
+  state: (): ISystem => {
     return {
       tableConfig: {
         stripe: true,
@@ -14,12 +35,12 @@ export const systemStore = defineStore("system", {
         stickyHeader: true
       },
       language: {
-        message: undefined as any,
+        message: undefined,
         local: "",
         version: ""
       },
       baseUrl: "",
-      routerList: [] as any
+      routerList: []
     };
   },
   persist: true

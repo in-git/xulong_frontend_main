@@ -110,12 +110,12 @@ import { toCamelCase } from "@/utils/format";
 import ColumnConfig from "./column-config/ColumnConfig.vue";
 import columns from "./data/columns";
 
-import ExtendsForm from "./extends-form/extends-form.vue";
+import { delByIds, editItem, getCateGoryList, getList, pageChange, search } from "./data/curd";
 import { form, showGoods } from "./data/form";
-import StaticForm from "./static-form/static-form.vue";
-import Header from "./head/Head.vue";
 import { query, selectedKeys, table } from "./data/table";
-import { getList, pageChange, delByIds, editItem, search, getCateGoryList } from "./data/curd";
+import ExtendsForm from "./extends-form/extends-form.vue";
+import Header from "./head/Head.vue";
+import StaticForm from "./static-form/static-form.vue";
 
 const bus = useEventBus<string>("submit");
 const t = translate("商品信息");
@@ -142,7 +142,7 @@ const comTableConfig = computed(() => {
 });
 const columnsData = computed(() => {
   const result = columns.value.filter((item) => {
-    item.title = t.value[item.title as string] || item.title;
+    item.title = t.value?.[item.title as string] || item.title;
     item.align = "center";
     item.slotName = toCamelCase(item.dataIndex || "");
     item.dataIndex = toCamelCase(item.dataIndex || "");

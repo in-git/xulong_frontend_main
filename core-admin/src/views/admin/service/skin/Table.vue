@@ -55,13 +55,13 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-import columns from "./column";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import TableHead from "./Head.vue";
 import { deleteSkins, detailSkins, ISkin, listSkins } from "@/api/service/skin";
-import { Modal } from "@arco-design/web-vue";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { userStore } from "@/store/modules/user/user";
+import { formatColumns } from "@/utils/form";
+import { Modal } from "@arco-design/web-vue";
+import columns from "./column";
+import TableHead from "./Head.vue";
 
 const tc = translate("公共模块");
 const store = userStore();
@@ -101,7 +101,7 @@ const edit = async (id: string) => {
 
 const del = (id: string) => {
   Modal.warning({
-    content: tc.value["是否执行"],
+    content: tc.value?.["是否执行"],
     onOk: async () => {
       await deleteSkins([id]);
       list();

@@ -1,7 +1,7 @@
 <template>
-  <div v-if="currentRouter">
+  <div>
     <a-tabs
-      v-model:active-key="currentRouter.key"
+      v-model:active-key="currentRouter"
       type="card-gutter"
       :editable="true"
       auto-switch
@@ -9,10 +9,10 @@
       @delete="handleDelete"
     >
       <a-tab-pane
-        v-for="item of store.$state.routerList"
-        :key="item.key"
+        v-for="item of store.routerList"
+        :key="item.path"
         closable
-        :title="tc[item.title] || item.title"
+        :title="t[item.meta.title] || item.meta.title"
       >
       </a-tab-pane>
     </a-tabs>
@@ -20,24 +20,54 @@
 </template>
 
 <script setup lang="ts">
-import { useCloned } from "@vueuse/core";
-import { changeRouter, currentRouter } from "./data";
+import router from "@/router";
 import { systemStore } from "@/store/modules/system/system";
+const currentRouter = ref();
 
+const route = useRoute();
 const store = systemStore();
-const tc = translate("菜单");
+const t = translate("菜单");
+const changeRouter = (key: string) => {
+  router.push(key);
+};
 const handleDelete = (key: number | string) => {
-  if (store.$state.routerList.length === 1) {
+  if (store.routerList.length === 1) {
     return;
   }
-
-  store.$state.routerList = store.$state.routerList.filter((e: any) => {
-    return e.key !== key;
+  let delIndex = -1;
+  store.routerList = store.routerList.filter((v, i) => {
+    if (v.path !== key) {
+      return v;
+    } else {
+      delIndex = i;
+    }
   });
-  // eslint-disable-next-line prefer-destructuring
-  currentRouter.value = useCloned(store.$state.routerList[0]).cloned.value;
-  changeRouter(currentRouter.value?.key);
+  if (delIndex > store.routerList.length - 1) {
+    delIndex = store.routerList.length - 1;
+  }
+  let i = delIndex > 1 ? delIndex : 1;
+
+  const lastItem = store.routerList[i];
+  if (lastItem) {
+    router.push(lastItem.path);
+  }
 };
+
+watch(
+  () => route.path,
+  () => {
+    store.routerList.forEach((v) => {
+      const name = route.path.split("/").pop();
+      if (name?.includes(v.path)) {
+        currentRouter.value = v.path;
+      }
+    });
+  },
+  {
+    immediate: true,
+    deep: true
+  }
+);
 </script>
 
 <style lang="scss" scoped>

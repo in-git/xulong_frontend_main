@@ -171,7 +171,7 @@ const getList = async () => {
   const parentMenu = [
     {
       menuId: "0",
-      menuName: t.value["主页"],
+      menuName: t.value?.["主页"],
       children: treeData.value
     }
   ];

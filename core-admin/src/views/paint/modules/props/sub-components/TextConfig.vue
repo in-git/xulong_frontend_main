@@ -127,14 +127,13 @@
 </template>
 
 <script setup lang="ts">
-import { getFonts } from "@/api/service/home";
 import { currentShape } from "@/data/bus/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
 
+import { fontFamilyList } from "@/views/paint/layout/init";
 import TextPosition from "./TextPosition.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";
-import { fontFamilyList } from "@/views/paint/layout/init";
 /**
  * 注释: 打开文本高级配置
  *
@@ -143,15 +142,15 @@ const t = translate("模板模块");
 
 const wrapOptions = [
   {
-    label: t.value["原始格式"],
+    label: t.value?.["原始格式"],
     value: "pre"
   },
   {
-    label: t.value["自动换行"],
+    label: t.value?.["自动换行"],
     value: "normal"
   },
   {
-    label: t.value["不换行"],
+    label: t.value?.["不换行"],
     value: "nowrap"
   }
 ];

@@ -9,12 +9,22 @@
           <a-button size="mini" @click="list"> <icon-refresh /></a-button>
         </div>
       </template>
-      <a-pagination class="mb-2" :page-size="templateQuery.pageSize" :current="templateQuery.pageNum"
-        :total="templateQuery.total!" @change="pageChange" @page-size-change="pageSizeChange">
+      <a-pagination
+        class="mb-2"
+        :page-size="templateQuery.pageSize"
+        :current="templateQuery.pageNum"
+        :total="templateQuery.total!"
+        @change="pageChange"
+        @page-size-change="pageSizeChange"
+      >
       </a-pagination>
       <a-spin class="w-full" :loading="loading">
         <a-grid :cols="2" :col-gap="4" :row-gap="4">
-          <a-grid-item v-for="item in templateList" :key="item.templateId" @click="selectItem(item)">
+          <a-grid-item
+            v-for="item in templateList"
+            :key="item.templateId"
+            @click="selectItem(item)"
+          >
             <a-card :class="{ active: item.templateId === currentComponent?.id }">
               <template #cover>
                 <x-image height="80" :src="item.imgSrc" style="object-fit: contain"></x-image>
@@ -30,7 +40,6 @@
           </a-grid-item>
         </a-grid>
       </a-spin>
-
     </a-card>
   </div>
 </template>
@@ -81,7 +90,7 @@ const list = async () => {
 const selectItem = (item: ThemeComponents) => {
   const data = JSON.parse(item.templateData);
   if (data.stage.w > themForm.value.width! || data.stage.h > themForm.value.height!) {
-    Message.warning(t.value[`组件过大`]);
+    Message.warning(t.value?.[`组件过大`]);
     return;
   }
 
@@ -92,7 +101,7 @@ const selectItem = (item: ThemeComponents) => {
     return false;
   });
   if (target && data.stage.placeholders) {
-    Message.warning(t.value[`已存在视频组件,无法添加`]);
+    Message.warning(t.value?.[`已存在视频组件,无法添加`]);
     return;
   }
 
@@ -142,7 +151,7 @@ onMounted(() => {
 }
 
 .container {
-  &> :deep(.arco-card-body) {
+  & > :deep(.arco-card-body) {
     padding: 4px;
   }
 }

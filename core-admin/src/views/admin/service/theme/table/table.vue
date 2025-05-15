@@ -78,17 +78,17 @@
 </template>
 
 <script setup lang="ts">
-import { LcdGroup } from "@/api/service/theme/types";
 import { copyTheme, delThemeGroup, priority, themeFunc } from "@/api/service/theme/theme";
+import { LcdGroup } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { Message, Modal } from "@arco-design/web-vue";
 
 import { copyText } from "@/utils/utils";
 import { list } from "../data/curd";
-import { query, table } from "../data/table";
 import { showForm, themForm } from "../data/form";
-import TableHead from "./TableHead.vue";
+import { query, table } from "../data/table";
 import Group from "./Group.vue";
+import TableHead from "./TableHead.vue";
 
 import router from "@/router";
 const form = ref({
@@ -136,12 +136,12 @@ const create = (item: LcdGroup) => {
 };
 const del = (item: LcdGroup) => {
   Modal.info({
-    title: tc.value["警告"],
+    title: tc.value?.["警告"],
     async onOk() {
       await delThemeGroup(item.groupsId);
       list();
     },
-    content: tc.value["是否执行操作"],
+    content: tc.value?.["是否执行操作"],
     okText: "Ok",
     cancelText: "Cancel"
   });

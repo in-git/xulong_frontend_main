@@ -3,34 +3,34 @@ const t = translate("模板模块");
 /* 颜色列表 */
 export const colorList = [
   {
-    label: tc.value["白色"],
+    label: tc.value?.["白色"],
     value: "white"
   },
   {
-    label: tc.value["黑色"],
+    label: tc.value?.["黑色"],
     value: "black"
   },
   {
-    label: tc.value["红色"],
+    label: tc.value?.["红色"],
     value: "red"
   },
   {
-    label: tc.value["透明"],
+    label: tc.value?.["透明"],
     value: "transparent"
   }
 ];
 /* 闪灯颜色列表 */
 export const lightColor = [
   {
-    label: tc.value["红色"],
+    label: tc.value?.["红色"],
     value: "1"
   },
   {
-    label: tc.value["绿色"],
+    label: tc.value?.["绿色"],
     value: "2"
   },
   {
-    label: tc.value["蓝色"],
+    label: tc.value?.["蓝色"],
     value: "3"
   }
 ];
@@ -38,22 +38,22 @@ export const lightColor = [
 /* 设备颜色列表 */
 export const deviceColorList = [
   {
-    label: tc.value["黑白"],
+    label: tc.value?.["黑白"],
     value: "0",
     colorList: ["white", "black", "transparent"]
   },
   {
-    label: tc.value["黑白红"],
+    label: tc.value?.["黑白红"],
     value: "1",
     colorList: ["white", "black", "red", "transparent"]
   },
   {
-    label: tc.value["黑白黄"],
+    label: tc.value?.["黑白黄"],
     value: "2",
     colorList: ["white", "black", "yellow", "transparent"]
   },
   {
-    label: tc.value["黑白红黄"],
+    label: tc.value?.["黑白红黄"],
     value: "3",
     colorList: ["white", "black", "red", "yellow", "transparent"]
   }
@@ -81,11 +81,11 @@ export const decorationList = ref([
   //     value: "underline dotted",
   // },
   {
-    title: t.value["删除线"],
+    title: t.value?.["删除线"],
     value: "line-through"
   },
   {
-    title: t.value["下划线"],
+    title: t.value?.["下划线"],
     value: "underline"
   },
   // {
@@ -93,7 +93,7 @@ export const decorationList = ref([
   //     value: "underline wavy",
   // },
   {
-    title: t.value["默认"],
+    title: t.value?.["默认"],
     value: "none"
   }
 ]);
@@ -103,11 +103,11 @@ export const decorationList = ref([
  * */
 export const fontStyleList = ref([
   {
-    title: t.value["倾斜"],
+    title: t.value?.["倾斜"],
     value: "italic"
   },
   {
-    title: t.value["普通"],
+    title: t.value?.["普通"],
     value: "normal"
   }
 ]);
@@ -185,56 +185,56 @@ export const verticalAlignList = ref([
 
 export const whiteSpaceList = ref([
   {
-    title: t.value["普通"],
+    title: t.value?.["普通"],
     value: "normal"
   },
   {
-    title: t.value["不换行"],
+    title: t.value?.["不换行"],
     value: "nowrap"
   },
   {
-    title: t.value["原始格式"],
+    title: t.value?.["原始格式"],
     value: "pre"
   }
 ]);
 export const scopeOptions = [
   {
-    label: tc.value["本门店"],
+    label: "本门店",
     value: "-"
   },
   {
-    label: tc.value["本门店及共享"],
+    label: "本门店及共享",
     value: "0"
   },
   {
-    label: tc.value["直属子门店"],
+    label: "直属子门店",
     value: "1"
   },
   {
-    label: tc.value["本门店及直属下级门店"],
+    label: "本门店及直属下级门店",
     value: "2"
   },
   {
-    label: tc.value["本门店及所有下级门店"],
+    label: "本门店及所有下级门店",
     value: "3"
   },
   {
-    label: tc.value["上级共享"],
+    label: "上级共享",
     value: "4"
   },
   {
-    label: tc.value["超级管理员共享"],
+    label: "超级管理员共享",
     value: "5"
   }
 ];
 /* 是否 */
 export const isList = ref([
   {
-    label: tc.value["是"],
+    label: tc.value?.["是"],
     value: "1"
   },
   {
-    label: tc.value["否"],
+    label: tc.value?.["否"],
     value: "0"
   }
 ]);

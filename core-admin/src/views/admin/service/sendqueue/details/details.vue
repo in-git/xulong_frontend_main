@@ -127,7 +127,7 @@ const getListByBatchName = async (batchName: string) => {
 
 const columnsData = computed(() => {
   return getColumns(columns).filter((item) => {
-    item.title = t.value[item.title as string];
+    item.title = t.value?.[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;
     item.slotName = item.dataIndex;

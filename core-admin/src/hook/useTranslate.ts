@@ -1,5 +1,4 @@
-import { msgData, setLang } from "@/i18n";
-import { useLanguageStore } from "@/store/modules/lang/lang";
+import { msgData } from "@/i18n";
 
 import { TableColumnData } from "@arco-design/web-vue";
 
@@ -19,7 +18,7 @@ export function useTranslateTable(module: string, columns: Array<any>) {
     t,
     () => {
       columnsRef.value = columns.map((item): TableColumnData => {
-        const title = t.value[item.title as string];
+        const title = t.value?.[item.title as string];
         return {
           ellipsis: true,
           tooltip: true,

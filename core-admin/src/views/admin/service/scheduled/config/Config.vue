@@ -113,7 +113,7 @@ const getFiled = () => {
     res.data.forEach((item: any) => {
       filedList.value.push({
         value: item.fieldCode,
-        label: tt.value[item.fieldName]
+        label: tt.value?.[item.fieldName]
       });
     });
   });

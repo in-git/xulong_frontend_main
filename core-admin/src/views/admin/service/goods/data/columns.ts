@@ -50,7 +50,7 @@ const columns = ref<Array<TableColumnData>>([]);
 export const transferColumns = (): TransferItem[] => {
   return fixedFields.map((e: any) => {
     return {
-      label: t.value[e.title] || e.title,
+      label: t.value?.[e.title] || e.title,
       value: e.dataIndex,
       disabled: false
     };

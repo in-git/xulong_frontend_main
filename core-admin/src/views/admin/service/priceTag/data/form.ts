@@ -50,11 +50,11 @@ export const resetForm = () => {
 };
 export const downloadArray = [
   {
-    text: t.value["批量新增价签"],
+    text: t.value?.["批量新增价签"],
     type: 0
   },
   {
-    text: t.value["批量绑定模板"],
+    text: t.value?.["批量绑定模板"],
     type: 1
   }
 ];
@@ -62,18 +62,18 @@ export const downloadArray = [
 /* 1：批量绑定标签&上传 */
 export const uploadArray = [
   {
-    text: t.value["批量新增"],
+    text: t.value?.["批量新增"],
     type: 0
   },
   {
-    text: t.value["批量绑定"],
+    text: t.value?.["批量绑定"],
     type: 1
   }
 ];
 export const transferColumns = computed((): TransferItem[] => {
   return columns.map((e: any) => {
     return {
-      label: t.value[e.title],
+      label: t.value?.[e.title],
       value: e.dataIndex,
       disabled: false
     };

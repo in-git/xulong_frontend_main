@@ -75,19 +75,19 @@ export const resetForm = () => {
 };
 export const planOptions = [
   {
-    label: t.value["单次"],
+    label: t.value?.["单次"],
     value: "0"
   },
   {
-    label: t.value["每天"],
+    label: t.value?.["每天"],
     value: "1"
   },
   {
-    label: t.value["自定义日期"],
+    label: t.value?.["自定义日期"],
     value: "2"
   },
   {
-    label: t.value["星期"],
+    label: t.value?.["星期"],
     value: "3"
   }
 ];
@@ -98,7 +98,7 @@ export const typeOptions = [
     value: 0
   },
   {
-    label: t.value["值"],
+    label: t.value?.["值"],
     value: 1
   }
 ];

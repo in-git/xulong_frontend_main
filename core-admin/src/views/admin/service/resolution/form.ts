@@ -23,11 +23,11 @@ export const resetForm = () => {
 
 export const rotateOptions = [
   {
-    label: t.value["是"],
+    label: t.value?.["是"],
     value: "1"
   },
   {
-    label: t.value["否"],
+    label: t.value?.["否"],
     value: "0"
   }
 ];

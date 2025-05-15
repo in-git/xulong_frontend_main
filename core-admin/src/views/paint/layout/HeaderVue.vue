@@ -53,12 +53,11 @@
 import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 
+import { Modal } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { useRouter } from "vue-router";
-import { Modal } from "@arco-design/web-vue";
 import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
-import { downloadConfig } from "@/utils/file";
 
 const t = translate("模板模块");
 const tc = translate("公共模块");
@@ -81,8 +80,8 @@ const save = async () => {
     if (Number(result.data) > 0) {
       tipsModal.value = true;
       Modal.confirm({
-        title: t.value["立即下发"],
-        content: t.value["立即下发"],
+        title: t.value?.["立即下发"],
+        content: t.value?.["立即下发"],
         onOk() {
           send(true);
         },

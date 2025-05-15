@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { getTemplate } from "@/api/service/template/template";
 import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
+import Contextmenu from "@/components/common/Contextmenu.vue";
 import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
 import {
   currentStage,
@@ -39,6 +40,7 @@ import {
   setStageSize,
   stageConfig
 } from "@/data/bus/stage";
+import { shapeContextmenu } from "@/data/shapes/contextmenu";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
 import { DynamicText } from "@/types/TextShape";
@@ -53,8 +55,6 @@ import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
 import { directions } from "./create-template/create-template";
 import { loadFontFamily, loadResolution, resolutionList } from "./init";
-import { shapeContextmenu } from "@/data/shapes/contextmenu";
-import Contextmenu from "@/components/common/Contextmenu.vue";
 
 const left = ref(0.2);
 const right = ref(0.7);
@@ -145,7 +145,7 @@ const loadTemplate = async () => {
     currentStage.value.components = [];
     resetStage();
     if (resolutionList.value.length === 0) return;
-    const { width, height, scale, resolutionId } = resolutionList.value[0]!;
+    const { width, height, scale, resolutionId } = resolutionList.value?.[0]!;
 
     setStageSize(width, height, Number(scale));
     setStageInfo(resolutionId);

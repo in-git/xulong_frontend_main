@@ -68,7 +68,7 @@ const props = defineProps<{
 }>();
 const selectItem = (item: Library) => {
   if (item.status !== "0") {
-    Message.warning(t.value["正在审核"]);
+    Message.warning(t.value?.["正在审核"]);
     return;
   }
   if (props.limit || 1 <= selectedLibrary.value.length) {

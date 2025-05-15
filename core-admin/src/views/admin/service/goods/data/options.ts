@@ -1,7 +1,5 @@
 import { setGoodsIsPrivate, setGoodsIsPrivateBatch } from "@/api/service/goods/goods";
 
-import { IResponse } from "@/interface/http/IAxios";
-import { Message } from "@arco-design/web-vue";
 import { selectedKeys } from "./table";
 
 const t = translate("商品信息");
@@ -14,25 +12,25 @@ const t = translate("商品信息");
 // eslint-disable-next-line import/prefer-default-export
 export const shareOptions = [
   {
-    title: t.value["所有商品公开"],
+    title: t.value?.["所有商品公开"],
     async action() {
       await setGoodsIsPrivate(1);
     }
   },
   {
-    title: t.value["所有商品私有"],
+    title: t.value?.["所有商品私有"],
     async action() {
       await setGoodsIsPrivate(0);
     }
   },
   {
-    title: t.value["选中商品公开"],
+    title: t.value?.["选中商品公开"],
     async action() {
       await setGoodsIsPrivateBatch(1, selectedKeys.value);
     }
   },
   {
-    title: t.value["选中商品私有"],
+    title: t.value?.["选中商品私有"],
     async action() {
       await setGoodsIsPrivateBatch(0, selectedKeys.value);
     }

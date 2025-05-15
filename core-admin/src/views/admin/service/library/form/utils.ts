@@ -1,10 +1,10 @@
-import { FileItem, Message } from "@arco-design/web-vue";
-import { libraryForm, resetLibraryForm, showLibraryForm } from "../data/form";
-import { librarySizeData } from "../data/table";
-import { base64toFile } from "@/utils/file";
-import { userStore } from "@/store/modules/user/user";
-import { ossUpload, uploadToServer } from "@/api/service/utils";
 import { createLibrary, updateLibrary } from "@/api/service/library/library";
+import { ossUpload, uploadToServer } from "@/api/service/utils";
+import { userStore } from "@/store/modules/user/user";
+import { base64toFile } from "@/utils/file";
+import { FileItem, Message } from "@arco-design/web-vue";
+import { libraryForm } from "../data/form";
+import { librarySizeData } from "../data/table";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
 const t = translate("素材库");
@@ -32,7 +32,7 @@ export const checkResource = (file: File) => {
       };
     } else if (libraryForm.value.type === "1") {
       if (file.size > VIDEO_LIMIT) {
-        Message.warning(t.value["请选择小于5M的视频"]);
+        Message.warning(t.value?.["请选择小于5M的视频"]);
         res(false);
         return;
       }
@@ -141,4 +141,4 @@ const createMediaForm = async (file: FileItem) => {
     console.log(error);
   }
 };
-export { createMediaForm, uploadMediaFile, updateLibraryInfo };
+export { createMediaForm, updateLibraryInfo, uploadMediaFile };

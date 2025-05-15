@@ -14,14 +14,6 @@
         </a-layout-sider>
         <a-layout-content class="drawer relative">
           <div class="nav-top">
-            <a-breadcrumb>
-              <a-breadcrumb-item>
-                <IconHome />
-              </a-breadcrumb-item>
-              <a-breadcrumb-item v-for="item in breadcrumbItems" :key="item.id">
-                {{ tc[item.meta?.title] || item.meta?.title }}
-              </a-breadcrumb-item>
-            </a-breadcrumb>
             <NavBar class="py-4" />
           </div>
           <router-view></router-view>
@@ -35,11 +27,10 @@
 import { getDetails } from "@/api/service/store/store";
 
 import { getToken } from "@/store/modules/user/utils";
+import { pageForm } from "../service/user-setting/bus";
 import NavBar from "./NavBar.vue";
 import HeadRight from "./head/HeadRight.vue";
-import SidebarVue from "./sidebar/SidebarVue.vue";
-import { breadcrumbItems } from "./sidebar/data";
-import { pageForm } from "../service/user-setting/bus";
+import SidebarVue from "./sidebar/Sidebar.vue";
 
 const tc = translate("菜单");
 

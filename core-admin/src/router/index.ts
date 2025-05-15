@@ -25,10 +25,18 @@ export const routes: Array<RouteRecordRaw> = [
     name: "login",
     component: () => import("../views/login/LoginVue.vue")
   },
+
   {
     path: "/home",
     name: "home",
-    component: () => import("@/views/admin/service/home/home.vue")
+    component: () => import("@/views/admin/layout/HomeVue.vue"),
+    children: [
+      {
+        path: "",
+        name: "esl",
+        component: () => import("@/views/admin/service/home/home.vue")
+      }
+    ]
   },
   {
     path: "/:pathMatch(.*)",
@@ -62,5 +70,30 @@ export const loadServiceComponents = () => {
       path: `/${e}`
     });
   });
+};
+
+interface LocalComponent {
+  path: string;
+  component: any;
+}
+export const loadModules = () => {
+  // 1.获取所有路由到数组中
+  const localRoutes: LocalComponent[] = [];
+  const files: Record<string, any> = import.meta.glob("../views/admin/service/*/*.vue", {
+    eager: true
+  });
+  for (const path in files) {
+    const module = files[path];
+    const regex = /\/([^/]+(?:\/[^/]+)*)\.vue$/;
+    const match = path.match(regex);
+
+    if (match) {
+      localRoutes.push({
+        path: match[1],
+        component: module.default
+      });
+    }
+  }
+  return localRoutes;
 };
 export default router;

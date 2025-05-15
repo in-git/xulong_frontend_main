@@ -356,7 +356,7 @@ onMounted(async () => {
     };
   });
   ratioList.value.unshift({
-    label: t.value["所有"],
+    label: t.value?.["所有"],
     value: ""
   });
   getList();

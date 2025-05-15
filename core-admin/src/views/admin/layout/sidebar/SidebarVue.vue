@@ -50,6 +50,7 @@
 import { getRouters } from "@/api/service/system/menu";
 
 import { routes } from "@/router";
+import { systemStore } from "@/store/modules/system/system";
 import { userStore } from "@/store/modules/user/user";
 import { getToken, setToken } from "@/store/modules/user/utils";
 import { openLink } from "@/utils/utils";
@@ -58,8 +59,6 @@ import { useCloned } from "@vueuse/core";
 import { useRoute, useRouter } from "vue-router";
 import { currentRouter } from "../data";
 import { breadcrumbItems, findRouterByPath, type Routers } from "./data";
-import { systemStore } from "@/store/modules/system/system";
-import { findParentNodes } from "@/utils/tree";
 const expandKeys = ref<string[]>([]);
 
 const store = systemStore();
@@ -93,7 +92,6 @@ const findInfo = (data: any[], path: string) => {
       if (!isExist) {
         store.$state.routerList.push(item);
       }
-
       currentRouter.value = useCloned(item).cloned.value;
       return;
     }

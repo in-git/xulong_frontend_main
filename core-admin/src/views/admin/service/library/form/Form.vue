@@ -131,7 +131,7 @@ const checkResource = (file: File) => {
       };
     } else if (libraryForm.value.type === "1") {
       if (file.size > VIDEO_LIMIT) {
-        Message.warning(t.value["请选择小于5M的视频"]);
+        Message.warning(t.value?.["请选择小于5M的视频"]);
         res(false);
         return;
       }
@@ -183,12 +183,12 @@ const checkResource = (file: File) => {
   });
 };
 const setUri = async () => {
-  const file = fileList.value[0];
+  const file = fileList.value?.[0];
   libraryForm.value.cover = "";
 
   const result = await checkResource(file.file!);
   if (!result) {
-    Message.warning(t.value["素材尺寸不符合要求"]);
+    Message.warning(t.value?.["素材尺寸不符合要求"]);
     libraryForm.value.uri = "";
     fileList.value = [];
     return;
@@ -205,7 +205,7 @@ const submit = async () => {
     if (libraryForm.value.resId) {
       await updateLibraryInfo();
     } else {
-      const file = fileList.value[0];
+      const file = fileList.value?.[0];
       await createMediaForm(file);
     }
 

@@ -104,8 +104,8 @@ import { Message } from "@arco-design/web-vue";
 
 import { newStationColumns, showStation } from "../data";
 import { stationColumns } from "../table/column";
-import { stationForm } from "./data";
 import BulkCreated from "./BulkCreated.vue";
+import { stationForm } from "./data";
 
 const newStationData = ref<NewStation[]>([]);
 const newColumns = useTranslateTable("基站管理", newStationColumns);
@@ -137,11 +137,11 @@ const handleSubmit = async () => {
 
 const updateOptions = [
   {
-    label: t.value["网关应用"],
+    label: t.value?.["网关应用"],
     value: 0
   },
   {
-    label: t.value["基站射频"],
+    label: t.value?.["基站射频"],
     value: 1
   },
   {

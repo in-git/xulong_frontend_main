@@ -26,11 +26,11 @@ export const columns: Array<TableColumnData> = [
     filterable: {
       filters: [
         {
-          text: t.value["在线"],
+          text: t.value?.["在线"],
           value: "0"
         },
         {
-          text: t.value["离线"],
+          text: t.value?.["离线"],
           value: "1"
         }
       ],

@@ -52,19 +52,19 @@ import { useEventBus } from "@vueuse/core";
 // eslint-disable-next-line import/no-cycle
 import { form, productKeys, resetForm } from "..";
 // eslint-disable-next-line import/no-cycle
+import { lightColor } from "@/data/system/selection";
 import { setStep } from "../step";
 import { statisticsList, templateList } from "./data";
-import { colorList, lightColor } from "@/data/system/selection";
 
 const t = translate("定时任务");
 const bus = useEventBus("refresh");
 const tagColumns: TableColumnData[] = [
   {
-    title: t.value["价签尺寸"],
+    title: t.value?.["价签尺寸"],
     dataIndex: "desc"
   },
   {
-    title: t.value["数量"],
+    title: t.value?.["数量"],
     dataIndex: "count",
     slotName: "count"
   }
@@ -99,7 +99,7 @@ const finished = async () => {
 
   const userinfo = getUserInfo();
   if (form.value.name.length === 0) {
-    Message.warning(t.value["任务名不能为空"]);
+    Message.warning(t.value?.["任务名不能为空"]);
     return;
   }
   form.value.fields = form.value.fields.map((e) => {
@@ -133,7 +133,7 @@ const finished = async () => {
       }) || [];
   }
   if (!rangeTime[0] || !rangeTime[1]) {
-    Message.warning(t.value["开始时间或者结束时间不能为空"]);
+    Message.warning(t.value?.["开始时间或者结束时间不能为空"]);
     return;
   }
 
