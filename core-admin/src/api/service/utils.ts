@@ -1,15 +1,14 @@
 /* eslint-disable camelcase */
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
+import { IResponse } from "@/interface/http/IAxios";
 import { IColor } from "@/interface/shape/IStage";
-import { clearToken, getToken } from "@/store/modules/user/utils";
-// eslint-disable-next-line import/no-cycle
 import router from "@/router";
 import { userStore } from "@/store/modules/user/user";
+import { clearToken, getToken } from "@/store/modules/user/utils";
 import { Message } from "@arco-design/web-vue";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
-import { IResponse } from "../../types/http/IAxios";
 import http from "../config/http";
 import { LibraryType } from "./library/types";
 

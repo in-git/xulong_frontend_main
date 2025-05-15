@@ -216,7 +216,6 @@ import { queryModel } from "@/api/service/model/model";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery } from "@/hook/useTableConfig";
 
-import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
 import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
@@ -311,7 +310,7 @@ async function getList() {
   const result = await listPriceTag(query.value);
   /* calculate time */
 
-  tableData.value = result.rows?.map((e) => {
+  tableData.value = result.rows?.map((e: { imgSrc: string }) => {
     if (e.imgSrc) {
       e.imgSrc += `?cache=${Math.random()}`;
     }
@@ -357,7 +356,7 @@ onUnmounted(() => {
 });
 
 const setColumnsData = () => {
-  columnsData.value = getColumns(columns).filter((item) => {
+  columnsData.value = useCloned(columns).cloned.value.filter((item) => {
     item.title = t.value?.[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;

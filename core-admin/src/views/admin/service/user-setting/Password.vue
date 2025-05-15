@@ -24,8 +24,6 @@
 <script setup lang="ts">
 import { updateUserPwd } from "@/api/service/user";
 
-import { showUserModal } from "./bus";
-
 const t = translate("用户管理");
 const tc = translate("公共模块");
 const rules = [{ message: "6-16", minLength: 6, maxLength: 16, required: true }];
@@ -35,10 +33,7 @@ const form = ref({
 });
 
 const submit = async () => {
-  const result = await updateUserPwd(form.value.oldPassword, form.value.newPassword);
-  if (result.code === 200) {
-    showUserModal.value = false;
-  }
+  await updateUserPwd(form.value.oldPassword, form.value.newPassword);
 };
 </script>
 

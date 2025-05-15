@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { downloadFile, manifestFile, relations } from "@/api/service/priceTag/priceTag";
-import { IQuery } from "@/types/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import BatchBindingOfTags from "../BatchBindingOfTags.vue";
 import Upgrade from "./upgrade.vue";
 

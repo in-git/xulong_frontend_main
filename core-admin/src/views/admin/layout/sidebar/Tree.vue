@@ -4,7 +4,12 @@
       <div v-if="!item.hidden" class="p-2" @click.stop="selectItem(item)">
         <!-- 当前展示的信息 -->
         <div class="item" :class="{ active: item.id === selected }">
-          <span>{{ t[item.meta.title] || item.meta.title }}</span>
+          <div class="flex gap-2">
+            <div class="w-[16px] h-[16px]">
+              <component :is="item.meta.icon" v-if="!item.meta.icon.includes('#')"></component>
+            </div>
+            <span>{{ t[item.meta.title] || item.meta.title }}</span>
+          </div>
           <span class="cursor-pointer" v-if="allowExpand(item)">
             {{ !item.isExpand ? "+" : "-" }}
           </span>
@@ -61,7 +66,7 @@ const allowExpand = (item: RouterMenu) => item.children && item.children.length 
 .item {
   @apply flex justify-between py-1 px-2  cursor-pointer;
   &:hover {
-    background: #332d2dee;
+    background: #80808023;
   }
 }
 .active {

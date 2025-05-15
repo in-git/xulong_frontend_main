@@ -13,3 +13,11 @@ export const getPrefixOptions = async () => {
   const data = await getDict("prefix");
   prefixOptions.value = data.data;
 };
+
+export const fetchDictOptionsByName = async (name: string) => {
+  const options = ref();
+  const { data } = await getDict(name);
+  options.value = data;
+
+  return options.value;
+};

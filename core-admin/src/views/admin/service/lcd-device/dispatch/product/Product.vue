@@ -40,7 +40,7 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 
-import { IQuery } from "@/types/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";

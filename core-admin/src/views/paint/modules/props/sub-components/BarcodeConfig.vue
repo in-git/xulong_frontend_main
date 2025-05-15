@@ -34,11 +34,15 @@
 </template>
 
 <script setup lang="ts">
+import { fetchDictOptionsByName } from "@/api/dict";
 import { previewBarCode } from "@/api/service/utils";
 import { currentShape } from "@/data/bus/shapes";
 
 const t = translate("模板模块");
-
+onMounted(async () => {
+  const data = await fetchDictOptionsByName("barcode");
+  typeOptions.value = data;
+});
 const onChange = async () => {
   const barcode = await previewBarCode({
     bgcolor: currentShape.value.bgcolor,
@@ -53,7 +57,7 @@ const onChange = async () => {
   currentShape.value.src = barcode.data;
 };
 
-const typeOptions = [
+const typeOptions = ref([
   {
     label: "CODE128",
     value: "CODE128"
@@ -62,10 +66,10 @@ const typeOptions = [
     label: "EAN13",
     value: "EAN13"
   }
-];
+]);
 const rotate = () => {
-  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
   onChange();
+  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
 };
 </script>
 

@@ -85,8 +85,6 @@ import useTableConfig from "@/hook/useTableConfig";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel } from "@/utils/form";
 
-import { getColumns } from "@/views/admin/utils/form";
-
 import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -125,7 +123,7 @@ const getListByBatchName = async (batchName: string) => {
 };
 
 const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
+  return useCloned(columns).cloned.value.filter((item) => {
     item.title = t.value?.[item.title as string];
     item.align = "center";
     if (!item.width) item.width = 120;

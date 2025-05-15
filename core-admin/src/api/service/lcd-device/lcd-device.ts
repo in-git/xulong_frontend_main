@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery } from "@/types/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { useCloned } from "@vueuse/core";
 import { fileTemplate } from "../utils";
 import { Media } from "./types";

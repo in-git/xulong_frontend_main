@@ -115,13 +115,11 @@
         v-if="item.type.includes('barcode')"
         data-shape="barcode"
         :style="componentStyle(item)"
-        class="w-full h-full bg-center"
+        class="w-full h-full"
       >
-        <div
-          class="w-full h-full bg-center"
-          :style="{ backgroundImage: `url(${item.src})` }"
-          v-if="item.type === 'barcode'"
-        ></div>
+        <div class="w-full h-full" v-if="item.type === 'barcode'">
+          <img :src="item.src" class="w-full h-full" />
+        </div>
         <div v-else class="center h-full">
           <IconScan />
         </div>
@@ -155,9 +153,9 @@ import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bu
 import { IShapeProps } from "@/interface/shape/IShape";
 import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties } from "vue";
+import { contextmenuData } from "../../layout/bus";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
-import { contextmenuData } from "../../layout/bus";
 
 const t = translate("模板模块");
 /**

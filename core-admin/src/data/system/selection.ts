@@ -72,33 +72,6 @@ export const fontFamilyList = ref([
 ]);
 
 /**
- * 注释: 背景颜色列表
- *
- * */
-export const decorationList = ref([
-  // {
-  //     title: "虚线",
-  //     value: "underline dotted",
-  // },
-  {
-    title: "删除线",
-    value: "line-through"
-  },
-  {
-    title: "下划线",
-    value: "underline"
-  },
-  // {
-  //     title: "波浪线",
-  //     value: "underline wavy",
-  // },
-  {
-    title: "默认",
-    value: "none"
-  }
-]);
-
-/**
  * 注释: 九宫格位置
  *
  * */

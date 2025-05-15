@@ -1,15 +1,6 @@
-import { IUser } from "@/api/service/user/types";
 import { storeToRefs } from "pinia";
 import { userStore } from "./user";
 
-/**
- * 注释: 获取用户信息
- *
- * */
-export const getUserInfo = (): IUser => {
-  const store = storeToRefs(userStore());
-  return store.user.value;
-};
 /**
  * 注释: 清空token
  *

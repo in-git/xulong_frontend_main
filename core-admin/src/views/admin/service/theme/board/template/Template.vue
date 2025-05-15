@@ -47,12 +47,12 @@
 <script setup lang="ts">
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
 import { ThemeComponents } from "@/api/service/theme-coms/types";
-import { IQuery } from "@/types/http/IAxios";
 import { Message } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
+import { IQuery } from "@/interface/http/IAxios";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";

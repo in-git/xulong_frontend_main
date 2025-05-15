@@ -1,5 +1,10 @@
 <template>
-  <div class="left bg-black text-white">
+  <div class="left" :class="[storeConfig.theme]">
+    <div
+      class="logo"
+      :style="{ backgroundImage: `url(${storeConfig.logo})` }"
+      v-if="storeConfig.logo"
+    ></div>
     <Tree v-model:selected="selected" :data="menus"></Tree>
     <div class="px-4" v-if="userInfo.user.platform === 'YI_JIE_TONG'">
       <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
@@ -13,6 +18,7 @@ import { RouterMenu } from "@/api/service/menu/types";
 import { userStore } from "@/store/modules/user/user";
 import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import { storeConfig } from "../../system/system";
 import Tree from "./Tree.vue";
 
 const selected = ref("-1");
@@ -56,9 +62,6 @@ function bfcTraversal(treeArray: RouterMenu[], target: string): RouterMenu[] {
 
   return []; // 未找到匹配项
 }
-
-/*  */
-
 watch(
   () => route.path,
   () => {
@@ -78,5 +81,17 @@ watch(
 <style lang="scss" scoped>
 .left {
   overflow-y: auto;
+  min-width: 300px;
+}
+.light {
+  background: white;
+  color: #000;
+}
+.dark {
+  background: #000;
+  color: white;
+}
+.logo {
+  @apply h-[120px] bg-center;
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <a-card>
-    <a-form :model="pageForm" auto-label-width @submit-success="submit">
+    <a-form :model="storeConfig" auto-label-width @submit-success="submit">
       <a-card :bordered="false">
         <a-form-item
           field="title"
@@ -9,7 +9,7 @@
         >
           <div>
             <a-input
-              v-model="pageForm.title"
+              v-model="storeConfig.title"
               :max-length="16"
               show-word-limit
               :placeholder="t['请输入页面标题']"
@@ -20,7 +20,7 @@
         <a-form-item field="logo" :label="t['主题']">
           <div>
             <a-radio-group
-              v-model="pageForm.theme"
+              v-model="storeConfig.theme"
               :options="translateOptions(themeOptions, '用户管理')"
             ></a-radio-group>
           </div>
@@ -28,14 +28,14 @@
 
         <a-form-item field="logo" label="LOGO">
           <div class="upload" @click.self.stop="showFileSelector = true">
-            <a-upload v-if="!pageForm.logo" class="update-component" draggable> </a-upload>
-            <a-image v-else :src="pageForm.logo" width="200"> </a-image>
+            <a-upload v-if="!storeConfig.logo" class="update-component" draggable> </a-upload>
+            <a-image v-else :src="storeConfig.logo" width="200"> </a-image>
           </div>
         </a-form-item>
 
         <a-form-item field="logo" :label="t['库存阈值']">
           <div class="w-[200px]">
-            <a-input-number :min="0" v-model="pageForm.stock"></a-input-number>
+            <a-input-number :min="0" v-model="storeConfig.stock"></a-input-number>
           </div>
         </a-form-item>
 
@@ -52,7 +52,7 @@
   <Teleport to="body">
     <FileSelector
       v-model:visible="showFileSelector"
-      v-model:selectedList="pageForm.logo"
+      v-model:selectedList="storeConfig.logo"
       @change="setAvatar"
     />
   </Teleport>
@@ -63,22 +63,20 @@ import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
 
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-
-import { pageForm, showUserModal, themeOptions } from "./bus";
+import { storeConfig, themeOptions } from "../../system/system";
 
 const showFileSelector = ref();
 const t = translate("用户管理");
 const tc = translate("公共模块");
 
 const submit = async () => {
-  await updateDetails(pageForm.value);
-  document.title = pageForm.value.title;
-  showUserModal.value = false;
+  await updateDetails(storeConfig.value);
+  document.title = storeConfig.value.title;
 };
 
 const setAvatar = (library: Library[]) => {
   if (library[0] && library[0].uri) {
-    pageForm.value.logo = library[0].uri;
+    storeConfig.value.logo = library[0].uri;
   }
 };
 </script>

@@ -16,12 +16,11 @@
 </template>
 
 <script setup lang="ts">
-import { getUserProfile, updateUserProfile } from "@/api/service/user";
+import { getUserProfile } from "@/api/service/user";
 
-import { getToken } from "@/store/modules/user/utils";
-import { showUserModal } from "./bus";
 import { saasInfo } from "@/api/service/user/user";
 import { userStore } from "@/store/modules/user/user";
+import { getToken } from "@/store/modules/user/utils";
 
 const t = translate("用户管理");
 const tc = translate("公共模块");

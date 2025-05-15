@@ -48,7 +48,8 @@ const formObject: ITemplate = {
   /* 关联的模板列表 */
   templateList: defaultFields,
   times: 0,
-  light: ""
+  light: "",
+  frequency: 1000
 };
 
 export const form = ref<ITemplate>({

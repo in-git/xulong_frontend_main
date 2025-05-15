@@ -25,7 +25,6 @@
               message: tc['校验失败']
             }"
             :label="t['价签编码']"
-            :disabled="!getUserInfo()?.admin"
           >
             <a-input
               v-model="form.tagCode"
@@ -51,7 +50,7 @@
             field="resolutionId"
             :rules="{ message: tc['校验失败'] }"
             :label="t['价签尺寸']"
-            :disabled="!getUserInfo().admin"
+            :disabled="!userInfo.user.admin"
           >
             <a-select v-model="form.resolutionId" :options="ratioList"></a-select>
           </a-form-item>
@@ -60,7 +59,7 @@
             field="tagColor"
             :rules="{ message: tc['校验失败'] }"
             :label="t['价签颜色']"
-            :disabled="!getUserInfo().admin"
+            :disabled="!userInfo.user.admin"
           >
             <a-select
               v-model="form.tagColor"
@@ -72,7 +71,7 @@
             field="stationId"
             :rules="{ message: tc['校验失败'] }"
             :label="t['选取基站']"
-            :disabled="!getUserInfo().admin"
+            :disabled="!userInfo.user.admin"
           >
             <a-select v-model="form.stationId" :options="stationList"></a-select>
           </a-form-item>
@@ -106,7 +105,8 @@
 <script setup lang="ts">
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
 import { deviceColorList } from "@/data/system/selection";
-import { getUserInfo } from "@/store/modules/user/utils";
+
+import { userStore } from "@/store/modules/user/user";
 import { FormInstance, SelectOption } from "@arco-design/web-vue";
 import { form, showForm } from "../data/form";
 
@@ -114,6 +114,8 @@ const t = translate("价签管理");
 const tc = translate("公共模块");
 const formRef = ref<FormInstance>();
 const emit = defineEmits(["reload"]);
+
+const userInfo = userStore();
 defineProps<{
   ratioList: Array<SelectOption>;
   stationList: Array<SelectOption>;

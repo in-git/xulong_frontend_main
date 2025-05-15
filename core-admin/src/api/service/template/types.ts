@@ -10,6 +10,8 @@ export interface ITemplate {
   imgSrc: string;
   scale: number;
   deptId: string;
+  /* 闪灯频率 */
+  frequency: number;
   share: "0" | "1";
   resolution: {
     resolutionId: string;

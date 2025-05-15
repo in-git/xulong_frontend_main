@@ -45,7 +45,11 @@
         </a-form-item>
         <a-form-item :label="t['共享']">
           <a-button-group>
-            <a-button v-for="(item, key) in shareOptions" :key="key" @click="item.action">
+            <a-button
+              v-for="(item, key) in translateOptions(shareOptions, '公共模块')"
+              :key="key"
+              @click="item.action"
+            >
               {{ item.title }}
             </a-button>
           </a-button-group>
@@ -77,16 +81,15 @@
 </template>
 
 <script setup lang="ts">
+import { manifestFile } from "@/api/service/goods/goods";
+import { create, delByIds, getList, search } from "../data/curd";
 import { shareOptions } from "../data/options";
-import { query, categoryList, selectedKeys } from "../data/table";
-import { getList, search, create, delByIds } from "../data/curd";
+import { categoryList, query, selectedKeys } from "../data/table";
+import DeleteAll from "./DeleteAll.vue";
 
 const t = translate("商品信息");
 const tc = translate("公共模块");
-import { manifestFile } from "@/api/service/goods/goods";
-import DeleteAll from "./DeleteAll.vue";
 
-import BatchAdditionOfProducts from "./BatchAdditionOfProducts.vue";
 import BatchPriceAdjustmentOfGoods from "./BatchPriceAdjustmentOfGoods.vue";
 const emit = defineEmits(["column", "confirm"]);
 

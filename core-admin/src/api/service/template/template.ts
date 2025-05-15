@@ -1,6 +1,6 @@
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import http from "../../config/http";
 import { ITemplate, TemplateStatistics } from "./types";
 

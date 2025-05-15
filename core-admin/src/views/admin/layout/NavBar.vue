@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="sticky top-0 bg-white">
     <a-tabs
       v-model:active-key="currentRouter"
       type="card-gutter"

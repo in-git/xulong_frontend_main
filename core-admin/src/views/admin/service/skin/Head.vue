@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { IQuery } from "@/types/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 
 const tc = translate("公共模块");
 const t = translate("皮肤套装");

@@ -45,14 +45,12 @@
 <script setup lang="ts">
 import { addJobs, updateJobs } from "@/api/service/scheduled/scheduled";
 
-import { getUserInfo } from "@/store/modules/user/utils";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 
-// eslint-disable-next-line import/no-cycle
-import { form, productKeys, resetForm } from "..";
-// eslint-disable-next-line import/no-cycle
 import { lightColor } from "@/data/system/selection";
+import { userStore } from "@/store/modules/user/user";
+import { form, productKeys, resetForm } from "..";
 import { setStep } from "../step";
 import { statisticsList, templateList } from "./data";
 
@@ -97,7 +95,7 @@ const finished = async () => {
     };
   });
 
-  const userinfo = getUserInfo();
+  const userInfo = userStore();
   if (form.value.name.length === 0) {
     Message.warning(t.value?.["任务名不能为空"]);
     return;
@@ -144,7 +142,7 @@ const finished = async () => {
     stop: rangeTime[1],
     details: JSON.stringify(details),
     status: form.value.status,
-    deptId: userinfo.deptId,
+    deptId: userInfo.user.deptId,
     id: form.value.id,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };

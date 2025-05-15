@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/types/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { IUser } from "./types";
 
 // 查询用户列表
@@ -64,7 +64,6 @@ export function updateUserProfile(data: IUser) {
   });
 }
 
-// store/store/saasInfo
 export const saasInfo = () => {
   return http.request({
     url: "/store/store/saasInfo",

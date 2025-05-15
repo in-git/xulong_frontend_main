@@ -286,7 +286,6 @@ declare global {
   const useToString: typeof import('@vueuse/core')['useToString']
   const useToggle: typeof import('@vueuse/core')['useToggle']
   const useTransition: typeof import('@vueuse/core')['useTransition']
-  const useTranslate: (typeof import("./src/hook/useTranslate"))["default"]
   const useTranslateTable: typeof import('./src/hook/useTranslate')['useTranslateTable']
   const useUrlSearchParams: typeof import('@vueuse/core')['useUrlSearchParams']
   const useUserMedia: typeof import('@vueuse/core')['useUserMedia']

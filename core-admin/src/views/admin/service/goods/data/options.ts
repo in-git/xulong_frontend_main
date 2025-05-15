@@ -12,25 +12,25 @@ const t = translate("商品信息");
 // eslint-disable-next-line import/prefer-default-export
 export const shareOptions = [
   {
-    title: t.value?.["所有商品公开"],
+    title: "所有商品公开",
     async action() {
       await setGoodsIsPrivate(1);
     }
   },
   {
-    title: t.value?.["所有商品私有"],
+    title: "所有商品私有",
     async action() {
       await setGoodsIsPrivate(0);
     }
   },
   {
-    title: t.value?.["选中商品公开"],
+    title: "选中商品公开",
     async action() {
       await setGoodsIsPrivateBatch(1, selectedKeys.value);
     }
   },
   {
-    title: t.value?.["选中商品私有"],
+    title: "选中商品私有",
     async action() {
       await setGoodsIsPrivateBatch(0, selectedKeys.value);
     }

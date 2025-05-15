@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse } from "@/types/http/IAxios";
+import { IQuery, IResponse } from "@/interface/http/IAxios";
 
 export interface ResolutionModal {
   id?: number;

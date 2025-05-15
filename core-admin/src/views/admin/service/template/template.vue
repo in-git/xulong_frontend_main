@@ -9,9 +9,6 @@
           <a-button @click="getList">
             {{ tc["刷新"] }}
           </a-button>
-          <!-- <a-button @click="exportTemplateData" :disabled="selectedKeys.length === 0">
-            导出模板数据
-          </a-button> -->
         </div>
         <div class="flex">
           <div class="flex gap-2 item-center">
@@ -138,6 +135,9 @@
         <a-form-item field="time" :label="t['闪灯次数']">
           <a-input-number :min="0" v-model="form.times"></a-input-number>
         </a-form-item>
+        <a-form-item field="time" :label="t['闪灯频率']">
+          <a-input-number :min="0" v-model="form.frequency"></a-input-number>
+        </a-form-item>
 
         <a-form-item field="time" :label="t['闪灯颜色']">
           <a-radio-group
@@ -231,12 +231,12 @@ import {
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
-import { IQuery } from "@/types/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
+import { IQuery } from "@/interface/http/IAxios";
 import { copyText } from "@/utils/utils";
 import JSZip from "jszip";
 import { useRouter } from "vue-router";
@@ -316,7 +316,7 @@ const getList = () => {
   listTemplate(query.value).then((res) => {
     query.value.total = res.total;
     loading.value = false;
-    tableData.value = res.rows.map((e) => {
+    tableData.value = res.rows.map((e: any) => {
       e.imgSrc = `${e.imgSrc}?r=${Math.random().toFixed(6)}`;
       if (!e.templateList) {
         e.templateList = form.value.templateList;
@@ -344,10 +344,10 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
-  console.log(record);
+  const data = await getTemplate(record.templateId!);
+  console.log(data);
 
-  resetForm();
-  form.value = record;
+  form.value = data.data;
   await getTemplateOptions(record.templateId!);
   getResolution();
   modelBox.value = true;
@@ -359,7 +359,7 @@ onMounted(async () => {
   /* 价签尺寸列表 */
   const result = await listResolution();
 
-  ratioList.value = result.rows.map((item) => {
+  ratioList.value = result.rows.map((item: any) => {
     return {
       label: item.description,
       value: item.resolutionId

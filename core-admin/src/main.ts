@@ -11,6 +11,7 @@ import directives from "./directives/index";
 import { getLangList } from "./i18n";
 import router from "./router/index";
 import { getToken } from "./store/modules/user/utils";
+import { getStoreConfig } from "./views/admin/system/system";
 
 const app = createApp(App);
 
@@ -33,6 +34,8 @@ const bootstrap = async () => {
     router.push({
       name: "login"
     });
+  } else {
+    getStoreConfig();
   }
   app.mount("#app");
 };

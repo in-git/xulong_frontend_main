@@ -166,7 +166,7 @@ import {
 import { IResolution } from "@/api/service/resolution/types";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/types/http/IAxios";
+import { IQuery } from "@/interface/http/IAxios";
 import { TableData } from "@arco-design/web-vue";
 
 import columns from "./columns";
