@@ -8,12 +8,10 @@
       @tab-click="changeRouter"
       @delete="handleDelete"
     >
-      <a-tab-pane
-        v-for="item of store.routerList"
-        :key="item.path"
-        closable
-        :title="t[item?.meta.title] || item?.meta.title || item?.title"
-      >
+      <a-tab-pane v-for="item of store.routerList" :key="item.path" closable>
+        <template #title>
+          {{ t[item?.meta.title] || item?.meta.title || item?.title }}
+        </template>
       </a-tab-pane>
     </a-tabs>
   </div>
@@ -53,7 +51,11 @@ const handleDelete = (key: number | string) => {
     router.push(lastItem.path);
   }
 };
-
+store.routerList.forEach((v) => {
+  if (v["title"]) {
+    store.routerList = [];
+  }
+});
 watch(
   () => route.path,
   () => {
