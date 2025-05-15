@@ -10,16 +10,7 @@ export const routes: Array<RouteRecordRaw> = [
     name: "paint",
     component: () => import("../views/paint/layout/ContainerVue.vue")
   },
-  {
-    path: "/user-settings",
-    name: "user-settings",
-    component: () => import("../views/admin/service/user-setting/UserSetting.vue")
-  },
-  {
-    path: "/font",
-    name: "font",
-    component: () => import("../views/admin/service/font/Font.vue")
-  },
+
   {
     path: "/login",
     name: "login",
@@ -35,6 +26,16 @@ export const routes: Array<RouteRecordRaw> = [
         path: "",
         name: "esl",
         component: () => import("@/views/admin/service/home/home.vue")
+      },
+      {
+        path: "/user-settings",
+        name: "user-settings",
+        component: () => import("../views/admin/service/user-setting/UserSetting.vue")
+      },
+      {
+        path: "/font",
+        name: "font",
+        component: () => import("../views/admin/service/font/Font.vue")
       }
     ]
   },

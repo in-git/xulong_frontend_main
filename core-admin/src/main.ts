@@ -19,6 +19,7 @@ const bootstrap = async () => {
 
   const pinia = createPinia();
   // loadServiceComponents();
+
   pinia.use(piniaPluginPersistedstate);
   app.use(pinia);
 

@@ -85,8 +85,8 @@ import { langList, updateUserLang } from "@/i18n";
 import { getToken, getUserInfo } from "@/store/modules/user/utils";
 import { useUploadFile } from "@/utils/file";
 
-import router from "@/router";
 import { setProfile } from "@/api/service/user/utils";
+import router from "@/router";
 
 const t = translate("系统主页");
 const userInfo = getUserInfo();
@@ -94,7 +94,9 @@ const userInfo = getUserInfo();
 const host = import.meta.env.VITE_BASEURL;
 
 const userSetting = () => {
-  router.push({ name: "user-setting" });
+  router.push({
+    name: "user-settings"
+  });
 };
 
 const langFile = `${host}/profile/download/NEW_LANGUAGE_FILE.xlsx`;

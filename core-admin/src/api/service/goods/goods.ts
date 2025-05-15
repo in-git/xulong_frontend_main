@@ -1,3 +1,4 @@
+import { ITime } from "@/data/system/selection";
 import { IQuery, IResponse } from "@/interface/http/IAxios";
 import http from "../../config/http";
 import { fileTemplate } from "../utils";
@@ -5,6 +6,12 @@ import { Goods } from "./types";
 
 // 查询商品信息列表
 
+export function goodsRecordExport(query: ITime) {
+  fileTemplate("/goods/record/export", {
+    type: query.time,
+    value: query.value
+  });
+}
 export function listGoods(query?: IQuery) {
   return http.request({
     url: "/goods/goods/list",
