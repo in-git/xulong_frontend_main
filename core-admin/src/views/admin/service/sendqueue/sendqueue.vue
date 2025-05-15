@@ -81,7 +81,7 @@ import {
 } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 

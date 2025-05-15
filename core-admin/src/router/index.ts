@@ -36,6 +36,11 @@ export const routes: Array<RouteRecordRaw> = [
         path: "/font",
         name: "font",
         component: () => import("../views/admin/service/font/Font.vue")
+      },
+      {
+        path: "/sendBySkin",
+        name: "sendBySkin",
+        component: () => import("../views/admin/service/sendBySkin/index.vue")
       }
     ]
   },

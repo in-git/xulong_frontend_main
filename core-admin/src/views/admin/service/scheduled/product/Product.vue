@@ -25,7 +25,7 @@
           showCheckedAll: true,
           onlyCurrent: false
         }"
-        :columns="goodColumns"
+        :columns="translateColumns(goodColumns, '商品模块')"
         :data="goodsList"
         row-key="goodsId"
         :pagination="{
@@ -58,9 +58,7 @@ import { templateQuery } from "@/api/service/template/template";
 
 import { SelectOptionData } from "@arco-design/web-vue";
 import { goodColumns } from "../columns";
-// eslint-disable-next-line import/no-cycle
 import { form, goodsList, productKeys } from "../index";
-// eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
 import { statisticsList, templateList } from "../template/data";
 

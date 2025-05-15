@@ -12,7 +12,7 @@
         table-layout-fixed
         :data="goodsData.data"
         :loading="loading"
-        :columns="formatColumns(columns, '商品信息')"
+        :columns="translateColumns(columns, '商品信息')"
         :bordered="false"
         row-key="goodsId"
         :pagination="{
@@ -71,7 +71,6 @@ import { removeUrl, updateGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { Library } from "@/api/service/library/types";
 
-import { formatColumns } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";

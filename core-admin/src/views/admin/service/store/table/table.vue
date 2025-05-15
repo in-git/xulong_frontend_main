@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '门店管理')"
+      :columns="translateColumns(columns.columns, '门店管理')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -29,8 +29,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import columns from "../data/column";
 import { edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

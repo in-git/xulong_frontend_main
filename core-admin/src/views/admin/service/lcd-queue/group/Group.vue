@@ -6,7 +6,7 @@
     </div>
     <a-table
       v-model:selected-keys="keys"
-      :columns="formatColumns(columns.columns, '下发记录')"
+      :columns="translateColumns(columns.columns, '下发记录')"
       row-key="batchName"
       @row-click="getDetail"
       :data="table.data"
@@ -46,14 +46,14 @@
 </template>
 
 <script setup lang="ts">
-import { keys, query, table } from "./table";
-import columns from "../data/group.column";
-import { getDetail, list } from "./curd";
-import { formatColumns, getOptionLabel } from "@/utils/form";
-import { triggerTypeOptions } from "../data/options";
-import { IconEye } from "@arco-design/web-vue/es/icon";
-import { ITime } from "@/data/system/selection";
 import { exportQueue } from "@/api/service/lcd-queue/lcdQueue";
+import { ITime } from "@/data/system/selection";
+import { getOptionLabel } from "@/utils/form";
+import { IconEye } from "@arco-design/web-vue/es/icon";
+import columns from "../data/group.column";
+import { triggerTypeOptions } from "../data/options";
+import { getDetail, list } from "./curd";
+import { keys, query, table } from "./table";
 
 const tc = translate("公共模块");
 onMounted(() => {

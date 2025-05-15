@@ -4,7 +4,7 @@
       v-if="type === 'radio'"
       v-model="model"
       allow-clear
-      :options="comOptions"
+      :options="translateOptions(comOptions, '公共模块')"
       @change="onChange"
       :type="'button'"
     />
@@ -13,7 +13,7 @@
       v-else
       v-model="model"
       allow-clear
-      :options="comOptions"
+      :options="translateOptions(comOptions, '公共模块')"
       @change="onChange"
     />
   </div>
@@ -39,13 +39,11 @@ const props = withDefaults(
 const comOptions = computed(() => {
   if (props.exclude.length > 0) {
     return scopeOptions.filter((v) => {
-      v.label = tc.value[v.label];
       return props.exclude?.includes(v.value);
     });
   }
 
   return scopeOptions.filter((v) => {
-    v.label = tc.value[v.label];
     return props.include?.includes(v.value);
   });
 });

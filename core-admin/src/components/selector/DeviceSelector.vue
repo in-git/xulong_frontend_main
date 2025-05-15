@@ -13,7 +13,7 @@
       v-model:selected-keys="modelValue"
       :data="table.data"
       :loading="table.loading"
-      :columns="formatColumns(columns, 'LCD设备')"
+      :columns="translateColumns(columns, 'LCD设备')"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: modelValue,
@@ -37,7 +37,6 @@
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 
-import { formatColumns } from "@/utils/form";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const modelValue = defineModel<string[]>("modelValue");

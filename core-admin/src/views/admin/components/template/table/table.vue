@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -41,12 +41,11 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 // import { keys, query, table } from "../data/table";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
 import TableHead from "./TableHead.vue";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
 const props = defineProps<{
   query: IQuery;
   table: TableConfig;

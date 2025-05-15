@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse } from "@/types/http/IAxios";
 
 // 删除价签管理
 // eslint-disable-next-line import/prefer-default-export

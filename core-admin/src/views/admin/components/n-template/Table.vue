@@ -11,7 +11,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="formatColumns(columns.columns)"
+        :columns="translateColumns(columns.columns)"
         :pagination="{
           current: query.pageNum,
           total: query.total,
@@ -38,9 +38,9 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
+
 import columns from "./column";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import TableHead from "./Head.vue";
 
 const tc = translate("公共模块");

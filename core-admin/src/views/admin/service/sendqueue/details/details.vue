@@ -50,7 +50,7 @@
     >
       <template #status="{ record }">
         <a-tag :color="getQueueStatus(record.status)?.color">
-          {{ getQueueStatus(record.status)?.text }}
+          {{ tc[getQueueStatus(record.status)?.text] }}
         </a-tag>
       </template>
       <template #triggerType="{ record }">
@@ -82,7 +82,6 @@ import { errOptions, getQueueStatus } from "@/data/system/status";
 import { triggerOptions } from "@/data/system/options";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/interface/http/IAxios";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel } from "@/utils/form";
 
@@ -100,15 +99,15 @@ const props = defineProps<{
   tagCode?: string;
   batchName?: string;
 }>();
-const queryObject: IQuery = {
+const queryObject = {
+  batchName: "",
   keyword: "",
   pageNum: 1,
   pageSize: 20,
-  total: 0,
-  batchName: ""
+  total: 0
 };
 
-const query = ref<IQuery>({
+const query = useQuery({
   ...queryObject
 });
 function getList() {

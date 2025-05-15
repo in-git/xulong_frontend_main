@@ -24,7 +24,7 @@
       >
         <template #status="{ record }">
           <a-tag :color="record.status === '0' ? 'green' : 'red'">
-            {{ isOnline(record.status) }}
+            {{ tc[isOnline(record.status)] }}
           </a-tag>
         </template>
         <template #optional="{ record }">

@@ -1,5 +1,5 @@
 import { useQuery } from "@/hook/useTableConfig";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { TableConfig } from "@/types/http/IAxios";
 
 export const table = ref<TableConfig<any>>({
   rowKey: "id",

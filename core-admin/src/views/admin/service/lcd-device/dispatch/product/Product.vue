@@ -15,7 +15,7 @@
           class="mt-2"
           :loading="loading"
           :data="productList"
-          :columns="formatColumns(columns, '商品信息')"
+          :columns="translateColumns(columns, '商品信息')"
           row-key="goodsId"
           :pagination="{
             total: query.total,
@@ -40,8 +40,7 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 
-import { IQuery } from "@/interface/http/IAxios";
-import { formatColumns } from "@/utils/form";
+import { IQuery } from "@/types/http/IAxios";
 
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";

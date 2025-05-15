@@ -8,6 +8,7 @@ export const getFormatOptions = async () => {
   const data = await getDict("format");
   formatOptions.value = data.data;
 };
+
 export const getPrefixOptions = async () => {
   const data = await getDict("prefix");
   prefixOptions.value = data.data;

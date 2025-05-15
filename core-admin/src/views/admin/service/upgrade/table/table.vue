@@ -7,7 +7,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '升级记录')"
+      :columns="translateColumns(columns.columns, '升级记录')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -38,8 +38,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

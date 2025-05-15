@@ -119,7 +119,7 @@ import { addField, delField, listField, updateField } from "@/api/service/field/
 import { Field } from "@/api/service/field/type";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { columns } from "./columns";
 import { form, resetForm } from "./form";
 

@@ -8,7 +8,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns, '变价记录')"
+      :columns="translateColumns(columns, '变价记录')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -48,14 +48,12 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import { useRoute } from "vue-router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { resetLcdForm } from "../data/form";
-import { keys, query, table } from "../data/table";
 import { changeOptions } from "../data/options";
+import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 /*  */

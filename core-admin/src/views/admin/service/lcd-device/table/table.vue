@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, 'LCD设备')"
+      :columns="translateColumns(columns.columns, 'LCD设备')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -46,7 +46,7 @@
 
       <template #status="{ record }">
         <span :style="{ color: record.status !== '0' ? 'red' : 'green' }">
-          {{ isOnline(record.status) }}
+          {{ tc[isOnline(record.status)] }}
         </span>
       </template>
       <template #goodsName="{ record }">
@@ -95,13 +95,11 @@
 <script setup lang="ts">
 import { isOnline } from "@/data/system/status";
 
-import { formatColumns } from "@/utils/form";
-
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
 import columns from "../data/column";
 import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
-import { keys, query, table, labelOptions } from "../data/table";
+import { keys, labelOptions, query, table } from "../data/table";
 import Group from "./Group.vue";
 
 const t = translate("LCD设备");

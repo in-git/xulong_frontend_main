@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import { LabelValue } from "@arco-design/web-vue/es/tree-select/interface";
 
 export const listDictData = (query: IQuery) => {

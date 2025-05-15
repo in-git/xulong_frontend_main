@@ -12,7 +12,7 @@
       <x-table
         @getList="getList"
         @search="search"
-        :columns="formatColumns(columns, '门店管理')"
+        :columns="translateColumns(columns, '门店管理')"
         :table="table"
         :query="query"
         @select="onSelect"
@@ -23,7 +23,7 @@
     <a-select
       @change="onSelect"
       v-else-if="mode === 'select'"
-      :options="computedList"
+      :options="storeList"
       allowClear
       v-model="selected"
     >
@@ -36,7 +36,6 @@ import { fetchStoreData, storeList } from "@/api/selector/selector";
 import { listStore } from "@/api/service/store/store";
 import { IStore } from "@/api/service/store/types";
 import { userStore } from "@/store/modules/user/user";
-import { formatColumns } from "@/utils/form";
 
 const t = translate("公共模块");
 const selected = defineModel<string>();
@@ -97,11 +96,6 @@ onMounted(() => {
   } else {
     fetchStoreData();
   }
-});
-
-const computedList = computed(() => {
-  storeList.value;
-  return storeList.value;
 });
 </script>
 

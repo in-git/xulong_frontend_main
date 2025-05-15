@@ -55,7 +55,7 @@
                 <a-checkbox-group
                   v-model="query.mType"
                   :default-value="[]"
-                  :options="conditionOptions"
+                  :options="translateOptions(conditionOptions, '价签管理')"
                 >
                 </a-checkbox-group>
               </div>
@@ -63,65 +63,7 @@
           </div>
         </div>
       </div>
-      <!-- <div class="flex justify-between">
-        <div class="flex gap-2">
-          <a-button v-auth type="primary" @click="openModal">
-            {{ t["新增"] }}
-          </a-button>
-
-          <a-popover trigger="click" position="bl" :title="t['导出']">
-            <a-button>
-              {{ tc["导出"] }}
-              <IconDown />
-            </a-button>
-            <template #content>
-              <div class="flex flex-col" style="width: 140px">
-                <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
-                <a-button @click="exportManifestFile">
-                  {{ t["设备清单"] }}
-                </a-button>
-                <a-button @click="exportRelationsFile">
-                  {{ t["绑定关系"] }}
-                </a-button>
-              </div>
-            </template>
-          </a-popover>
-
-          <a-popover trigger="click">
-            <a-button>{{ t["列配置"] }}</a-button>
-            <template #content>
-              <a-transfer
-                v-model:model-value="tagTableConfig.defaultField"
-                :data="transferColumns"
-                :title="[tc['已隐藏'], tc['已显示']]"
-                @change="setColumns"
-              />
-            </template>
-          </a-popover>
-          <div class="flex text-nowrap items-center">
-            <div>{{ t["店名"] }}</div>
-            <StoreSelector
-              @change="getList"
-              mode="select"
-              class="w-[120px]"
-              v-model="query.filterId"
-            />
-          </div>
-        </div>
-      </div> -->
     </a-card>
-    <!-- <div class="flex gap-4">
-      <div class="flex items-center gap-4">
-        <span> {{ t["分辨率"] }}</span>
-        <ModelOptions class="w-[200px]" @change="search" v-model="query.tagModel"></ModelOptions>
-      </div>
-      <div class="flex items-center gap-4">
-        <span class="text-nowrap">{{ tc["数据范围"] }}</span>
-        <div class="w-[180px]">
-          <Scope v-model="query.scope" @change="search" :include="['-', '1', '3']" />
-        </div>
-      </div>
-    </div> -->
 
     <a-card>
       <a-table
@@ -216,7 +158,7 @@
         <!-- 状态 -->
         <template #status="{ record }">
           <a-tag :color="record.status === '1' ? 'red' : 'green'">
-            {{ isOnline(record.status) }}
+            {{ tc[isOnline(record.status)] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
@@ -273,6 +215,7 @@ import { SelectOption, TableColumnData } from "@arco-design/web-vue";
 import { queryModel } from "@/api/service/model/model";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery } from "@/hook/useTableConfig";
+
 import { getColumns } from "../../utils/form";
 import Dispatch from "../device/dispatch.vue";
 import { dispatchParams, showDispatch } from "../device/form";

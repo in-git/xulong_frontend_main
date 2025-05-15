@@ -120,24 +120,22 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { createPublicize, updatePublicize } from "@/api/service/publicize";
-import { translateOptions } from "@/utils/form";
+
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
 
-import { DeviceTypeEnum, ScheduleTypeEnum } from "@/enum/system.enum";
 import WeekPicker from "@/components/WeekPicker.vue";
+import { ScheduleTypeEnum } from "@/enum/system.enum";
 
-import { list } from "../data/curd";
-import { form, showForm, resetForm } from "../data/form";
-import { landscapeOptions, objectsOptions, portraitScreen } from "../data/options";
-import { table } from "../data/table";
-import DeviceSelector from "./DeviceSelector.vue";
-import Group from "./Group.vue";
-import MaterialSelector from "./MaterialSelector.vue";
-import TimeSelector from "./TimeSelector.vue";
-import NextStep from "./NextStep.vue";
-import { planOptions } from "../../scheduled";
 import { PublishTime } from "@/api/service/publicize/types";
+import { planOptions } from "../../scheduled";
+import { list } from "../data/curd";
+import { form, resetForm, showForm } from "../data/form";
+import { landscapeOptions, portraitScreen } from "../data/options";
+import { table } from "../data/table";
+import MaterialSelector from "./MaterialSelector.vue";
+import NextStep from "./NextStep.vue";
+import TimeSelector from "./TimeSelector.vue";
 
 const tc = translate("公共模块");
 const step = ref(1);

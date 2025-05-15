@@ -26,7 +26,7 @@
         size="medium"
         :bordered="false"
         page-position="bottom"
-        :columns="columnsData"
+        :columns="translateColumns(columns, '定时任务')"
         :data="tableData"
         :row-selection="rowSelection"
         row-key="id"
@@ -78,12 +78,11 @@ import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { useEventBus } from "@vueuse/core";
 
 import { form, getType, productKeys, resetForm } from ".";
 
-import { getColumns } from "../../utils/form";
 import { columns } from "./columns";
 import CreateScheduled from "./create-scheduled.vue";
 
@@ -122,23 +121,6 @@ function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
 }
-
-const resetQuery = () => {
-  query.value = {
-    tagCode: "",
-    pageNum: 1,
-    pageSize: 10,
-    total: 10
-  };
-  getList();
-};
-const columnsData = computed(() => {
-  return getColumns(columns).filter((item) => {
-    item.align = "center";
-    item.slotName = item.dataIndex;
-    return item;
-  });
-});
 
 const editItem = (item: Scheduled) => {
   resetForm();

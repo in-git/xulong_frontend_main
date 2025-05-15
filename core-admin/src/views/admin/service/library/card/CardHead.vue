@@ -91,9 +91,8 @@
 </template>
 
 <script setup lang="ts">
-import { translateOptions } from "@/utils/form";
 import { createLibrary, listLibrary } from "../data/curd";
-import { modeOption, shareOptions, sizeOptions, typeOptions } from "../data/options";
+import { sizeOptions, typeOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 import BatchUpload from "../form/BatchUpload.vue";
 

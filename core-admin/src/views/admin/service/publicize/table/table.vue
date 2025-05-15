@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '公共模块')"
+      :columns="translateColumns(columns.columns, '公共模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -50,13 +50,13 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns, getOptionLabel } from "@/utils/form";
+import { getOptionLabel } from "@/utils/form";
 
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
+import { publishTypeOption } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
-import { publishTypeOption } from "../data/options";
 
 const tc = translate("公共模块");
 

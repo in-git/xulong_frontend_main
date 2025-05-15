@@ -8,7 +8,7 @@
       v-model:selected-keys="form.objects"
       :data="table.data"
       :loading="table.loading"
-      :columns="formatColumns(columns, 'LCD设备')"
+      :columns="translateColumns(columns, 'LCD设备')"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: form.objects,
@@ -32,10 +32,10 @@
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
 
-import { formatColumns } from "@/utils/form";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+
 import { form } from "../data/form";
 
 const table = ref<TableConfig<LibrarySize>>({

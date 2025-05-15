@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns)"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -41,14 +41,12 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import { useRoute } from "vue-router";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
+import { currentDictType } from "../data/form";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
-import { currentDictType } from "../data/form";
 
 const tc = translate("公共模块");
 const route = useRoute();

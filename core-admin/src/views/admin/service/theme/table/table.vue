@@ -114,11 +114,9 @@ const copy = (id: string) => {
   Message.success(`Success`);
 };
 const use = (item: LcdGroup) => {
-  console.log(item);
-
   currentTheme.value = item;
   router.push({
-    path: "/sendBySkin",
+    name: "sendBySkin",
     query: {
       groupsId: item.groupsId
     }

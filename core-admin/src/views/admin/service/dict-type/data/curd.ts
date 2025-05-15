@@ -34,7 +34,7 @@ export const search = () => {
 };
 export const editDictType = (dictType: string) => {
   router.push({
-    name: "dict-data",
+    name: "Dict-data",
     query: {
       dictType
     }

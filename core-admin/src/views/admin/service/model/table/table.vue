@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '尺寸管理')"
+      :columns="translateColumns(columns.columns, '尺寸管理')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -52,8 +52,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import { deviceColorList } from "@/data/system/selection";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

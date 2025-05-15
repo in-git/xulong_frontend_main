@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { Library, RejectData } from "./types";
 
 export function libraryList(query: IQuery) {

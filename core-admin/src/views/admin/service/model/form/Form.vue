@@ -56,10 +56,9 @@
 </template>
 
 <script setup lang="ts">
-import { translateOptions } from "@/utils/form";
-import { deviceColorList } from "@/data/system/selection";
 import { createModal, updateModel } from "@/api/service/model/model";
 import { queryResolution } from "@/api/service/priceTag/priceTag";
+import { deviceColorList } from "@/data/system/selection";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 

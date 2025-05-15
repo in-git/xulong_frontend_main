@@ -4,12 +4,12 @@ import Axios, { AxiosResponse } from "axios";
 import { IColor } from "@/interface/shape/IStage";
 import { clearToken, getToken } from "@/store/modules/user/utils";
 // eslint-disable-next-line import/no-cycle
+import router from "@/router";
 import { userStore } from "@/store/modules/user/user";
+import { Message } from "@arco-design/web-vue";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
-import router from "@/router";
-import { Message } from "@arco-design/web-vue";
-import { IResponse } from "../../interface/http/IAxios";
+import { IResponse } from "../../types/http/IAxios";
 import http from "../config/http";
 import { LibraryType } from "./library/types";
 

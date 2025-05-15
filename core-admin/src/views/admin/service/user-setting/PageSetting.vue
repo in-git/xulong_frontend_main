@@ -62,7 +62,6 @@
 import { Library } from "@/api/service/library/types";
 import { updateDetails } from "@/api/service/store/store";
 
-import { translateOptions } from "@/utils/form";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 
 import { pageForm, showUserModal, themeOptions } from "./bus";

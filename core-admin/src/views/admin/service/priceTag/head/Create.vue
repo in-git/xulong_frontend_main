@@ -62,7 +62,10 @@
             :label="t['价签颜色']"
             :disabled="!getUserInfo().admin"
           >
-            <a-select v-model="form.tagColor" :options="deviceColorList"></a-select>
+            <a-select
+              v-model="form.tagColor"
+              :options="translateOptions(deviceColorList, '公共模块')"
+            ></a-select>
           </a-form-item>
 
           <a-form-item
@@ -101,11 +104,11 @@
 </template>
 
 <script setup lang="ts">
-import { getUserInfo } from "@/store/modules/user/utils";
-import { form, showForm } from "../data/form";
-import { deviceColorList } from "@/data/system/selection";
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
+import { deviceColorList } from "@/data/system/selection";
+import { getUserInfo } from "@/store/modules/user/utils";
 import { FormInstance, SelectOption } from "@arco-design/web-vue";
+import { form, showForm } from "../data/form";
 
 const t = translate("价签管理");
 const tc = translate("公共模块");

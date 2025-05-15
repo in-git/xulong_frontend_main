@@ -32,7 +32,10 @@
         <a-input v-model="libraryForm.name"></a-input>
       </a-form-item>
       <a-form-item :label="t['是否共享']" required field="share">
-        <a-radio-group v-model="libraryForm.share" :options="isList"></a-radio-group>
+        <a-radio-group
+          v-model="libraryForm.share"
+          :options="translateOptions(isList, '公共模块')"
+        ></a-radio-group>
       </a-form-item>
 
       <a-button type="primary" html-type="submit" :loading="loading">{{ t["保存"] }}</a-button>

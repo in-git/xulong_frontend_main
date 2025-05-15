@@ -35,7 +35,11 @@
         </a-form-item>
 
         <a-form-item field="share" :label="t['是否共享']">
-          <a-radio-group v-model="form.share" :options="isList" allow-clear />
+          <a-radio-group
+            v-model="form.share"
+            :options="translateOptions(isList, '公共模块')"
+            allow-clear
+          />
         </a-form-item>
         <a-divider />
 
@@ -60,11 +64,10 @@
 <script setup lang="ts">
 import { addGoods, updateGoods } from "@/api/service/goods/goods";
 import { isList } from "@/data/system/selection";
-import { Message } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
-import { fields } from "./data";
 import { form, showGoods } from "../data/form";
 import { categoryList } from "../data/table";
+import { fields } from "./data";
 
 const staticForm = ref();
 

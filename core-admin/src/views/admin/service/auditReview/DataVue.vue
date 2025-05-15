@@ -18,7 +18,7 @@
       </div>
     </a-card>
     <a-table
-      :columns="formatColumns(columns, '对接审核')"
+      :columns="translateColumns(columns, '对接审核')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -40,8 +40,8 @@
 
 <script setup lang="ts">
 import { auditActive } from "@/api/service/audit/audit";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
-import { formatColumns, translateOptions } from "@/utils/form";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
+
 import { isOptions } from "../menu/data";
 import columns from "./columns";
 const t = translate("对接审核");

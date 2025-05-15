@@ -1,10 +1,10 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdGroup, LcdTheme, QueryTheme, ThemeCategory } from "./types";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 export function queryTheme(query?: Partial<IQuery>) {
   return http.request<IResponse<QueryTheme[]>>({

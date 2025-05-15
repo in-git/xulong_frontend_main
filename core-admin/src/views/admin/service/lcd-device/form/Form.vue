@@ -59,11 +59,10 @@
 import { createMedia, updateMedia } from "@/api/service/lcd-device/lcd-device";
 
 import { userStore } from "@/store/modules/user/user";
-import { translateOptions } from "@/utils/form";
 
+import { isOptions } from "../../menu/data";
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
-import { isOptions } from "../../menu/data";
 
 const t = translate("LCD设备");
 const userInfo = userStore();

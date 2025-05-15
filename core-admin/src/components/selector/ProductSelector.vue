@@ -16,7 +16,7 @@
       :scroll="{
         x: 320
       }"
-      :columns="formatColumns(columns, '商品信息')"
+      :columns="translateColumns(columns, '商品信息')"
       :pagination="{
         pageSize: query.pageSize,
         current: query.pageNum,
@@ -34,8 +34,8 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
-import { IQuery } from "@/interface/http/IAxios";
-import { formatColumns } from "@/utils/form";
+import { IQuery } from "@/types/http/IAxios";
+
 const t = translate("商品信息");
 const emit = defineEmits(["cellClick"]);
 const selected = defineModel<string[]>("keys");

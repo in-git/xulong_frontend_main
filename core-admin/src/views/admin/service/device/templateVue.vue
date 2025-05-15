@@ -51,12 +51,11 @@
 </template>
 
 <script setup lang="ts">
-import { preview } from "@/api/service/priceTag/priceTag";
 import { getTemplate, listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
-import { IQuery } from "@/interface/http/IAxios";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
+import { IQuery } from "@/types/http/IAxios";
 import { form } from "../priceTag/data/form";
 import { dispatchParams, generateList, showDispatch } from "./form";
 

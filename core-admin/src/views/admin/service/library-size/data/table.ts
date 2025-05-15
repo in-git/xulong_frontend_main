@@ -1,5 +1,5 @@
 import { LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
 
 export const sizeTable = ref<TableConfig<LibrarySize>>({
   // 这里根据实际情况修改

@@ -24,7 +24,10 @@
         </a-form-item>
 
         <a-form-item required :label="t['是否共享']" field="share">
-          <a-radio-group v-model="themForm.share" :options="isList"></a-radio-group>
+          <a-radio-group
+            v-model="themForm.share"
+            :options="translateOptions(isList, '公共模块')"
+          ></a-radio-group>
         </a-form-item>
 
         <a-form-item required :label="t['宽度']" field="width" disabled>
@@ -53,11 +56,9 @@ import { isList } from "@/data/system/selection";
 
 import { updateTheme } from "@/api/service/theme/theme";
 
-import { showBoard, showForm, themForm } from "../data/form";
-import { componentList } from "../board/data/data";
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import ModelOptions from "@/components/selector/ModelOptions.vue";
 import { queryModel, ResolutionModal } from "@/api/service/model/model";
+import { componentList } from "../board/data/data";
+import { showBoard, showForm, themForm } from "../data/form";
 
 const t = translate("公共模块");
 const loading = ref(false);

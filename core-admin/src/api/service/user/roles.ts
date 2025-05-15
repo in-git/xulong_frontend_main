@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 
 // 查询角色列表
 export function listRole(query?: IQuery): Promise<any> {

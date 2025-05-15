@@ -19,7 +19,11 @@
             </a-card>
             <a-card class="mb-2" :title="t['选择时间']">
               <a-form-item field="type" required :label="t['类型']">
-                <a-radio-group v-model="form.type" type="button" :options="planOptions" />
+                <a-radio-group
+                  v-model="form.type"
+                  type="button"
+                  :options="translateOptions(planOptions, '定时任务')"
+                />
               </a-form-item>
 
               <div style="background-color: #f8f8f8" class="py-4 flex justify-center items-center">
@@ -63,11 +67,15 @@
             <div v-if="form.fields.length > 0" class="overflow">
               <template v-for="(post, index) of form.fields" :key="index">
                 <a-form-item :label="post.label">
-                  <div class="flex gap-2 items-center">
+                  <div class="flex gap-2 items-center w-full">
                     <a-select v-model="post.label" :options="filedList" style="width: 120px">
                     </a-select>
                     <a-input-number v-model="post.value" :step="0.01" :min="0" />
-                    <a-select v-model="post.type" style="width: 100px" :options="typeOptions">
+                    <a-select
+                      v-model="post.type"
+                      style="width: 100px"
+                      :options="translateOptions(typeOptions, '定时任务')"
+                    >
                     </a-select>
                     <!-- <a-input-number mode="button" >
                     <template #suffix> % </template>
@@ -98,10 +106,7 @@ import { queryField } from "@/api/service/field/field";
 import WeekPicker from "@/components/WeekPicker.vue";
 import { SelectOptionData } from "@arco-design/web-vue";
 
-// eslint-disable-next-line import/no-cycle
 import { form, planOptions, typeOptions } from "../index";
-
-// eslint-disable-next-line import/no-cycle
 import { setStep } from "../step";
 
 const t = translate("定时任务");
@@ -117,11 +122,11 @@ const getFiled = () => {
       });
     });
   });
-
-  onMounted(() => {
-    getFiled();
-  });
 };
+
+onMounted(() => {
+  getFiled();
+});
 const addALine = () => {
   form.value.fields.push({
     label: "",

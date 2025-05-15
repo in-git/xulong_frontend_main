@@ -1,4 +1,4 @@
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import http from "../../config/http";
 
 // 查询商品信息列表

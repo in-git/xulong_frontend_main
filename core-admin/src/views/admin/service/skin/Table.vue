@@ -18,7 +18,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="formatColumns(columns.columns, '皮肤套装')"
+        :columns="translateColumns(columns.columns, '皮肤套装')"
         :pagination="{
           current: query.pageNum,
           total: query.total,
@@ -56,9 +56,9 @@
 
 <script setup lang="ts">
 import { deleteSkins, detailSkins, ISkin, listSkins } from "@/api/service/skin";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { userStore } from "@/store/modules/user/user";
-import { formatColumns } from "@/utils/form";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
+
 import { Modal } from "@arco-design/web-vue";
 import columns from "./column";
 import TableHead from "./Head.vue";

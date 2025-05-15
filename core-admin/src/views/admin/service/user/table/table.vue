@@ -11,7 +11,7 @@
       :data="tableData.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '用户管理')"
+      :columns="translateColumns(columns.columns, '用户管理')"
       :pagination="{
         current: userQuery.pageNum,
         total: userQuery.total,
@@ -41,8 +41,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import columns from "../data/column";
 import { del, editUser, fetchListUser } from "../data/curd";
 import { keys, tableData, userQuery } from "../data/table";

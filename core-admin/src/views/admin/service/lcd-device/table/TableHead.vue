@@ -119,21 +119,20 @@ import {
   automaticGrouping,
   deviceConfig,
   lcdManifest,
-  lcdRelations,
-  mediaShift,
-  lcdRecover
+  lcdRecover,
+  lcdRelations
 } from "@/api/service/lcd-device/lcd-device";
 
 import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
-import { translateOptions } from "@/utils/form";
+
+import Scope from "@/components/selector/Scope.vue";
+import StoreSelector from "@/components/selector/StoreSelector.vue";
+import { onlineOptions } from "@/data/system/options";
+import { Message } from "@arco-design/web-vue";
+import Transfer from "../bulk-options/Transfer.vue";
 import { create, list } from "../data/curd";
 import { keys, query, resetQuery } from "../data/table";
 import Time from "./Time.vue";
-import { onlineOptions } from "@/data/system/options";
-import Scope from "@/components/selector/Scope.vue";
-import StoreSelector from "@/components/selector/StoreSelector.vue";
-import { Message } from "@arco-design/web-vue";
-import Transfer from "../bulk-options/Transfer.vue";
 
 const displayLink = ref();
 

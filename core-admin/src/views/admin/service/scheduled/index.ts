@@ -4,36 +4,7 @@ import { setStep } from "./step";
 import { Statistics } from "./types";
 
 const t = translate("定时任务");
-export const weeks = [
-  {
-    label: "星期一",
-    value: ""
-  },
-  {
-    label: "星期二",
-    value: ""
-  },
-  {
-    label: "星期三",
-    value: ""
-  },
-  {
-    label: "星期四",
-    value: ""
-  },
-  {
-    label: "星期伍",
-    value: ""
-  },
-  {
-    label: "星期六",
-    value: ""
-  },
-  {
-    label: "星期天",
-    value: ""
-  }
-];
+
 type vk = {
   value: any;
   label: string;
@@ -75,19 +46,19 @@ export const resetForm = () => {
 };
 export const planOptions = [
   {
-    label: t.value?.["单次"],
+    label: "单次",
     value: "0"
   },
   {
-    label: t.value?.["每天"],
+    label: "每天",
     value: "1"
   },
   {
-    label: t.value?.["自定义日期"],
+    label: "自定义日期",
     value: "2"
   },
   {
-    label: t.value?.["星期"],
+    label: "星期",
     value: "3"
   }
 ];
@@ -98,7 +69,7 @@ export const typeOptions = [
     value: 0
   },
   {
-    label: t.value?.["值"],
+    label: "值",
     value: 1
   }
 ];

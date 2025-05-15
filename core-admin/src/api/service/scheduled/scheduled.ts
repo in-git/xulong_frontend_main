@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import { Scheduled } from "./type";
 
 // 查询下发队列列表

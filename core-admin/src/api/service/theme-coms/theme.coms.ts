@@ -1,7 +1,7 @@
 // 查询模板管理列表
 
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/types/http/IAxios";
 import { ThemeComponents } from "./types";
 
 // eslint-disable-next-line import/prefer-default-export

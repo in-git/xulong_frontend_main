@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '角色管理')"
+      :columns="translateColumns(columns.columns, '角色管理')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -38,8 +38,6 @@
 
 <script setup lang="ts">
 import { listMenu } from "@/api/service/system/menu";
-
-import { formatColumns } from "@/utils/form";
 
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";

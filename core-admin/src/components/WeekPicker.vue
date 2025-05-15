@@ -7,7 +7,7 @@
       :class="{ active: selectedKeys.has(item.value) }"
       @click="selectItem(item.value)"
     >
-      {{ item.label }}
+      {{ t[item.label] }}
     </div>
   </div>
 </template>
@@ -42,36 +42,36 @@ const selectItem = (week: string) => {
   }
   emit("update:modelValue", Array.from(selectedKeys.value));
 };
-const weeks = ref([
+const weeks = [
   {
-    label: t.value?.["一"],
+    label: "一",
     value: "2"
   },
   {
-    label: t.value?.["二"],
+    label: "二",
     value: "3"
   },
   {
-    label: t.value?.["三"],
+    label: "三",
     value: "4"
   },
   {
-    label: t.value?.["四"],
+    label: "四",
     value: "5"
   },
   {
-    label: t.value?.["五"],
+    label: "五",
     value: "6"
   },
   {
-    label: t.value?.["六"],
+    label: "六",
     value: "7"
   },
   {
-    label: t.value?.["日"],
+    label: "日",
     value: "1"
   }
-]);
+];
 </script>
 
 <style lang="scss" scoped>

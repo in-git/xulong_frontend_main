@@ -1,6 +1,6 @@
 import http from "@/api/config/http";
 import { ITime } from "@/data/system/selection";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 
 export function mediaQueue(query?: IQuery) {
   return http.request({

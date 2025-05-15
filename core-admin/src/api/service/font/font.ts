@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import { Font } from "./types";
 
 export function queryFont(query?: IQuery): Promise<ITableResponse<Font>> {

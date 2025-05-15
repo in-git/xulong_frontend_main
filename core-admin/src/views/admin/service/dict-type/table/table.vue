@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '字典模块')"
+      :columns="translateColumns(columns.columns, '字典模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -46,10 +46,8 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import columns from "../data/column";
-import { del, edit, list, editDictType } from "../data/curd";
+import { del, edit, editDictType, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
 

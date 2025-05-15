@@ -1,6 +1,6 @@
 import { getDictList } from "@/api/service/dict/utils";
 import { DICT_ENUM } from "@/enum/dict.enum";
-import { translateOptions } from "@/utils/form";
+
 import { globalOptions } from "./options";
 
 export const getOptions = async (type: DICT_ENUM, moduleName: string) => {

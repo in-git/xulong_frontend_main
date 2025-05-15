@@ -1,6 +1,6 @@
 import http from "@/api/config/http";
 import { DeviceTypeEnum } from "@/enum/system.enum";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/types/http/IAxios";
 interface ISkinItem {
   skinIndex: number;
   background: string;
@@ -62,4 +62,4 @@ export const sendBySkin = (data: ISendParams) => {
     data
   });
 };
-export { ISkin, ISkinItem, ISendParams };
+export { ISendParams, ISkin, ISkinItem };

@@ -47,22 +47,16 @@ export const onlineOptions = [
 export let defaultTemplateParamsOptions: TemplateRefs[] = [
   {
     id: "salePrice",
-    count: 1,
-    color: "1",
     template: "",
     param: "salePrice"
   },
   {
     id: "memberPrice",
-    count: 1,
-    color: "1",
     template: "",
     param: "memberPrice"
   },
   {
     id: "stock",
-    count: 1,
-    color: "1",
     template: "",
     param: "stock"
   }

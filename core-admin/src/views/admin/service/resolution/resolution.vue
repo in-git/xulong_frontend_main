@@ -164,10 +164,9 @@ import {
   updateResolution
 } from "@/api/service/resolution/resolution";
 import { IResolution } from "@/api/service/resolution/types";
-import { deviceColorList } from "@/data/system/selection";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { TableData } from "@arco-design/web-vue";
 
 import columns from "./columns";

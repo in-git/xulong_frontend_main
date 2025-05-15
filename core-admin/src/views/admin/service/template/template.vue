@@ -140,11 +140,18 @@
         </a-form-item>
 
         <a-form-item field="time" :label="t['闪灯颜色']">
-          <a-radio-group :options="lightColor" v-model="form.light"></a-radio-group>
+          <a-radio-group
+            :options="translateOptions(lightColor, '公共模块')"
+            v-model="form.light"
+          ></a-radio-group>
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['模板颜色']">
-          <a-radio-group v-model="form.templateColor" :options="deviceColorList" :disabled="true" />
+          <a-radio-group
+            v-model="form.templateColor"
+            :options="translateOptions(deviceColorList, '公共模块')"
+            :disabled="true"
+          />
         </a-form-item>
 
         <a-form-item field="major" :label="t['模式']">
@@ -156,7 +163,10 @@
         </a-form-item>
 
         <a-form-item field="templateColor" :label="tc['是否共享']">
-          <a-radio-group v-model="form.share" :options="isList"></a-radio-group>
+          <a-radio-group
+            v-model="form.share"
+            :options="translateOptions(isList, '公共模块')"
+          ></a-radio-group>
         </a-form-item>
 
         <a-form-item field="name" :label="t['价签尺寸']" :disabled="!!form.templateId">
@@ -221,15 +231,15 @@ import {
 } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/types/http/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
-import { copyText } from "@/utils/utils";
-import { useRouter } from "vue-router";
 
+import { copyText } from "@/utils/utils";
 import JSZip from "jszip";
+import { useRouter } from "vue-router";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
 import DynamicField from "./DynamicField.vue";

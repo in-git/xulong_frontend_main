@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '闪灯记录')"
+      :columns="translateColumns(columns.columns, '闪灯记录')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -51,13 +51,13 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns, getOptionLabel } from "@/utils/form";
+import { getOptionLabel } from "@/utils/form";
 
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
+import { lightQueueStatus } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
-import { lightQueueStatus } from "../data/options";
 
 onMounted(async () => {
   await list();

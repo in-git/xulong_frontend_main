@@ -36,7 +36,7 @@
         </a-select>
       </div>
       <div class="w-full flex items-center gap-2">
-        <div class="text-[12px] title text-nowrap text-gray-500">前缀</div>
+        <div class="text-[12px] title text-nowrap text-gray-500">{{ t["前缀"] }}</div>
         <a-select size="mini" :options="prefixOptions" v-model="currentShape.decimal.prefix">
         </a-select>
       </div>

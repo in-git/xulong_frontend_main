@@ -1,5 +1,5 @@
 import { QueueUpgrade } from "@/api/service/upgrade/upgrade";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/types/http/IAxios";
 
 export const table = ref<TableConfig<QueueUpgrade>>({
   rowKey: "",

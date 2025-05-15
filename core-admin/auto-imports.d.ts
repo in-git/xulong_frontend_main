@@ -51,8 +51,10 @@ declare global {
   const isRef: typeof import('vue')['isRef']
   const login: typeof import('./src/api/service/user')['login']
   const logoff: typeof import('./src/api/service/utils')['logoff']
+  const logout: typeof import('./src/api/service/common')['logout']
   const makeDestructurable: typeof import('@vueuse/core')['makeDestructurable']
   const markRaw: typeof import('vue')['markRaw']
+  const menus: typeof import('./src/api/service/common')['menus']
   const nanoid: typeof import('nanoid')['nanoid']
   const nextTick: typeof import('vue')['nextTick']
   const onActivated: typeof import('vue')['onActivated']
@@ -95,6 +97,7 @@ declare global {
   const refDefault: typeof import('@vueuse/core')['refDefault']
   const refThrottled: typeof import('@vueuse/core')['refThrottled']
   const refWithControl: typeof import('@vueuse/core')['refWithControl']
+  const renderRouters: typeof import('./src/api/service/common')['renderRouters']
   const resolveComponent: typeof import('vue')['resolveComponent']
   const resolveRef: typeof import('@vueuse/core')['resolveRef']
   const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
@@ -113,6 +116,8 @@ declare global {
   const toRefs: typeof import('vue')['toRefs']
   const toValue: typeof import('vue')['toValue']
   const translate: typeof import('./src/hook/useTranslate')['translate']
+  const translateColumns: typeof import('./src/hook/useTranslate')['translateColumns']
+  const translateOptions: typeof import('./src/hook/useTranslate')['translateOptions']
   const triggerRef: typeof import('vue')['triggerRef']
   const tryOnBeforeMount: typeof import('@vueuse/core')['tryOnBeforeMount']
   const tryOnBeforeUnmount: typeof import('@vueuse/core')['tryOnBeforeUnmount']
@@ -281,7 +286,7 @@ declare global {
   const useToString: typeof import('@vueuse/core')['useToString']
   const useToggle: typeof import('@vueuse/core')['useToggle']
   const useTransition: typeof import('@vueuse/core')['useTransition']
-  const useTranslate: typeof import('./src/hook/useTranslate')['default']
+  const useTranslate: (typeof import("./src/hook/useTranslate"))["default"]
   const useTranslateTable: typeof import('./src/hook/useTranslate')['useTranslateTable']
   const useUrlSearchParams: typeof import('@vueuse/core')['useUrlSearchParams']
   const useUserMedia: typeof import('@vueuse/core')['useUserMedia']
@@ -371,8 +376,10 @@ declare module 'vue' {
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly login: UnwrapRef<typeof import('./src/api/service/user')['login']>
     readonly logoff: UnwrapRef<typeof import('./src/api/service/utils')['logoff']>
+    readonly logout: UnwrapRef<typeof import('./src/api/service/common')['logout']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
+    readonly menus: UnwrapRef<typeof import('./src/api/service/common')['menus']>
     readonly nanoid: UnwrapRef<typeof import('nanoid')['nanoid']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
@@ -415,6 +422,7 @@ declare module 'vue' {
     readonly refDefault: UnwrapRef<typeof import('@vueuse/core')['refDefault']>
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
+    readonly renderRouters: UnwrapRef<typeof import('./src/api/service/common')['renderRouters']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly resolveRef: UnwrapRef<typeof import('@vueuse/core')['resolveRef']>
     readonly resolveUnref: UnwrapRef<typeof import('@vueuse/core')['resolveUnref']>
@@ -433,6 +441,8 @@ declare module 'vue' {
     readonly toRefs: UnwrapRef<typeof import('vue')['toRefs']>
     readonly toValue: UnwrapRef<typeof import('vue')['toValue']>
     readonly translate: UnwrapRef<typeof import('./src/hook/useTranslate')['translate']>
+    readonly translateColumns: UnwrapRef<typeof import('./src/hook/useTranslate')['translateColumns']>
+    readonly translateOptions: UnwrapRef<typeof import('./src/hook/useTranslate')['translateOptions']>
     readonly triggerRef: UnwrapRef<typeof import('vue')['triggerRef']>
     readonly tryOnBeforeMount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeMount']>
     readonly tryOnBeforeUnmount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeUnmount']>

@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="formatColumns(columns.columns, '公共模块')"
+      :columns="translateColumns(columns.columns, '公共模块')"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -48,7 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
 import { nanoid } from "nanoid";
 
 import router from "@/router";

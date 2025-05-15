@@ -21,7 +21,7 @@
           total: sizeQuery.total
         }"
         @page-change="pageChange"
-        :columns="formatColumns(columns.sizeColumns, '尺寸管理')"
+        :columns="translateColumns(columns.sizeColumns, '尺寸管理')"
       >
         <template #operation="{ record }">
           <div class="flex gap-2 justify-center">
@@ -47,11 +47,9 @@
 </template>
 
 <script setup lang="ts">
-import { formatColumns } from "@/utils/form";
-
 import columns from "../data/column";
 import { sizeDelete, sizeEdit, sizeList } from "../data/curd";
-import { sizeKeys, sizeTable, sizeQuery } from "../data/table";
+import { sizeKeys, sizeQuery, sizeTable } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 const tc = translate("公共模块");

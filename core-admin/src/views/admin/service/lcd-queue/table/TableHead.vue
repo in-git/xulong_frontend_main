@@ -30,7 +30,6 @@
 <script setup lang="ts">
 import { triggerOptions } from "@/data/system/options";
 import { detailQuery, searchDetail } from "./data";
-import { translateOptions } from "@/utils/form";
 
 const t = translate("下发记录");
 </script>
