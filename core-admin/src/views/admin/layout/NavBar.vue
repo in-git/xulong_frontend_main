@@ -12,7 +12,7 @@
         v-for="item of store.routerList"
         :key="item.path"
         closable
-        :title="t[item?.meta.title] || item?.meta.title || item.title"
+        :title="t[item?.meta.title] || item?.meta.title || item?.title"
       >
       </a-tab-pane>
     </a-tabs>
