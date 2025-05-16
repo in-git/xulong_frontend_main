@@ -1,38 +1,25 @@
 <template>
-  <div
-    ref="el"
-    :style="style"
-    :class="[
-      {
-        [classNameActive]: active,
-        [classNameDragging]: dragging,
-        [classNameResizing]: resizing,
-        [classNameDraggable]: draggable,
-        [classNameResizable]: resizable
-      },
-      className
-    ]"
-    @mousedown="elementMouseDown"
-    @touchstart="elementTouchDown"
-    @mouseover="elementMouseOver"
-    @mouseleave="elementMouseLeave"
-  >
+  <div ref="el" :style="style" :class="[
+    {
+      [classNameActive]: active,
+      [classNameDragging]: dragging,
+      [classNameResizing]: resizing,
+      [classNameDraggable]: draggable,
+      [classNameResizable]: resizable
+    },
+    className
+  ]" @mousedown="elementMouseDown" @touchstart="elementTouchDown" @mouseover="elementMouseOver"
+    @mouseleave="elementMouseLeave">
     <div :class="'drv-' + handlesType">
-      <div
-        v-for="handleEl in actualHandles"
-        :key="handleEl"
-        :class="[
-          classNameHandle,
-          classNameHandle + '-' + handleEl,
-          classNameHandle !== 'drv-handle' ? 'drv-handle' : '',
-          classNameHandle !== 'drv-handle' ? 'drv-handle' + '-' + handleEl : ''
-        ]"
-        :style="{
-          display: active ? 'block' : 'none'
-        }"
-        @mousedown.stop.prevent="handleDown(handleEl, $event)"
-        @touchstart.stop.prevent="handleTouchDown(handleEl, $event)"
-      >
+      <div v-for="handleEl in actualHandles" :key="handleEl" :class="[
+        classNameHandle,
+        classNameHandle + '-' + handleEl,
+        classNameHandle !== 'drv-handle' ? 'drv-handle' : '',
+        classNameHandle !== 'drv-handle' ? 'drv-handle' + '-' + handleEl : ''
+      ]" :style="{
+        display: active ? 'block' : 'none'
+      }" @mousedown.stop.prevent="handleDown(handleEl, $event)"
+        @touchstart.stop.prevent="handleTouchDown(handleEl, $event)">
         <slot v-if="slots['handle-' + handleEl]" :name="'handle-' + handleEl"></slot>
         <slot v-if="!slots['handle-' + handleEl]" name="handle"></slot>
       </div>
@@ -375,12 +362,17 @@ const resizeEnable = ref(false);
 const mouseClickPosition = ref(null);
 const bounds = ref(null);
 
+
+
+
 const style = computed(() => {
+
   return {
     transform: `translate(${left.value}px, ${top.value}px) rotate(${props.rotate}deg)`,
     width: computedWidth.value,
     height: computedHeight.value,
     zIndex: props.z,
+    transformOrigin: "center",
     ...(dragging.value && props.disableUserSelect ? userSelectNone : userSelectAuto)
   };
 });
@@ -594,7 +586,7 @@ const calcDragLimits = () => {
     minBottom: bottom.value % grid.value[1],
     maxBottom:
       Math.floor((parentHeight.value - height.value - bottom.value) / grid.value[1]) *
-        grid.value[1] +
+      grid.value[1] +
       bottom.value
   };
 };
@@ -1134,6 +1126,7 @@ watch(
   position: absolute;
   box-sizing: border-box;
   border: 1px dashed gray;
+  transform-origin: 0 0;
 }
 
 .drv-handles .drv-handle {
@@ -1213,6 +1206,7 @@ watch(
   left: 0;
   cursor: nw-resize;
 }
+
 .drv-borders .drv-handle-tm {
   transform: translate(0, -50%);
   left: v-bind(handlesHalfSize);

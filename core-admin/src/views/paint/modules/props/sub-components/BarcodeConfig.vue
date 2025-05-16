@@ -15,7 +15,7 @@
       <a-form-item :label="t['线条颜色']">
         <color-picker v-model="currentShape.textColor" @change="onChange"></color-picker>
       </a-form-item>
-      <a-form-item :label="t['旋转']">
+      <!-- <a-form-item :label="t['旋转']">
         <a-switch
           v-model="currentShape.rotate"
           checked-value="90"
@@ -24,7 +24,7 @@
           unchecked-value="0"
           @change="rotate"
         ></a-switch>
-      </a-form-item>
+      </a-form-item> -->
 
       <a-form-item :label="t['类型']">
         <a-select :options="typeOptions" v-model="currentShape.encoding"> </a-select>
