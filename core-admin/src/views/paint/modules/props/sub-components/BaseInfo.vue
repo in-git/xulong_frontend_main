@@ -46,9 +46,9 @@
       <a-checkbox v-model="currentShape.hasBorder">
         <span class="text-[12px] text-gray-500">{{ t["边框"] }}</span>
       </a-checkbox>
-      <!-- <a-checkbox v-model="currentShape.parent">
+      <a-checkbox v-model="currentShape.parent">
         <span class="text-[12px] text-gray-500">{{ t["出界"] }}</span>
-      </a-checkbox> -->
+      </a-checkbox>
     </div>
 
     <div class="flex items-center gap-2">
