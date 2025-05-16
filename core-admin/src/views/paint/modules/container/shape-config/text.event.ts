@@ -46,8 +46,8 @@ export const getTextStyle = (item: IShapeProps): CSSProperties => {
     wordSpacing: `${item.wordSpacing}px`,
     wordBreak: !item.wordWrap ? "break-all" : "normal",
     fontFamily: item.fontFamily,
-    border: item.hasBorder ? `1px solid ${item.borderColor} !important` : "none",
-    rotate: `${item.rotate}deg`
+    border: item.hasBorder ? `1px solid ${item.borderColor} !important` : "none"
+    // rotate: `${item.rotate}deg`
   };
 };
 

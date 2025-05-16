@@ -14,7 +14,7 @@ import DynamicComponent from "./sub-components/DynamicComponent.vue";
 
 <style lang="scss" scoped>
 .overflow {
-  max-height: 860px;
+  max-height: 850px;
   overflow-y: auto;
 }
 </style>

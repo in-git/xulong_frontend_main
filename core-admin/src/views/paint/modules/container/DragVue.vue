@@ -18,6 +18,7 @@
       :disable-user-select="item.disableUserSelect"
       :lock-aspect-ratio="item.lockAspectRatio"
       :class="['drag-item']"
+      :rotate="item.rotate"
       class-name-active="drag-active"
       :handles="item.handles"
       :data-id="item.id"
@@ -145,7 +146,7 @@
 </template>
 
 <script setup lang="ts">
-import VueDraggable from "draggable-resizable-vue3";
+import VueDraggable from "@/components/drag/DraggableResizableVue3.vue";
 
 import { addIdInSet, currentShape } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";

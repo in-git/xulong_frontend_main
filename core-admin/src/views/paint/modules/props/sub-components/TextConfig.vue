@@ -106,7 +106,7 @@
       <div>
         <div class="text-gray-500 flex justify-between w-full mb-3 items-center">
           <div v-if="currentShape.type === 'd-text'" class="flex justify-between">
-            <div class="text-[12px] title text-nowrap text-gray-500 mr-2">{{ t["显示小数"] }}</div>
+            <div class="title">{{ t["显示小数"] }}</div>
             <a-switch v-model="currentShape.decimal.hasDecimal"></a-switch>
           </div>
         </div>
@@ -117,6 +117,20 @@
             currentShape.decimal.hasDecimal
           "
         ></DynamicConfig>
+        <div v-if="currentShape.decimal">
+          <div class="w-full flex items-center gap-2 my-2">
+            <div class="title">
+              {{ t["分隔符"] }}
+            </div>
+            <a-select size="mini" :options="formatOptions" v-model="currentShape.decimal.format">
+            </a-select>
+          </div>
+          <div class="w-full flex items-center gap-2">
+            <div class="title">{{ t["前缀"] }}</div>
+            <a-select size="mini" :options="prefixOptions" v-model="currentShape.decimal.prefix">
+            </a-select>
+          </div>
+        </div>
       </div>
     </div>
   </x-collapse>
@@ -131,9 +145,11 @@ import { currentShape } from "@/data/bus/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
 
+import { formatOptions, prefixOptions } from "@/api/dict";
 import { fontFamilyList } from "@/views/paint/layout/init";
 import TextPosition from "./TextPosition.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";
+
 /**
  * 注释: 打开文本高级配置
  *
@@ -252,5 +268,8 @@ textarea {
 }
 .arco-divider {
   margin: 12px 0;
+}
+.title {
+  @apply text-[12px]  text-nowrap text-gray-500 mr-2;
 }
 </style>
