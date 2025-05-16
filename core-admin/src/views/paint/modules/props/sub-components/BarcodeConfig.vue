@@ -69,7 +69,6 @@ const typeOptions = ref([
 ]);
 const rotate = () => {
   onChange();
-  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
 };
 </script>
 

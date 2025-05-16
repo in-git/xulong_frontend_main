@@ -6,11 +6,35 @@
     </div>
     <div class="flex gap-2">
       <a-popover position="br" trigger="click">
-        <a-button shape="circle">
+        <a-button>
           <icon-translate :size="18" />
         </a-button>
         <template #content>
-          <a-card :body-style="{ padding: '0' }" class="w-[160px]" :bordered="false">
+          <ul class="grid grid-cols-3 gap-4">
+            <li
+              v-for="item in langList"
+              @click="updateUserLang(item.key)"
+              class="cursor-pointer hover:bg-slate-100 p-2"
+            >
+              <div v-if="item.value === '中文'">Chinese</div>
+              <div v-else>
+                {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") }}
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <a-divider />
+            <a-button-group>
+              <a-button :href="langFile" download="file.xlsx" target="_blank">
+                {{ t["翻译文件"] }}<icon-download />
+              </a-button>
+              <a-button @click="updateTranslationFile">
+                {{ t["更新翻译"] }}
+              </a-button>
+            </a-button-group>
+          </div>
+          <!-- <a-card :body-style="{ padding: '0' }" class="w-[160px]" :bordered="false">
             <a-menu>
               <a-menu-item
                 v-for="(item, key) in langList"
@@ -35,12 +59,12 @@
                 </a-menu-item>
               </div>
             </a-menu>
-          </a-card>
+          </a-card> -->
         </template>
       </a-popover>
 
       <a-dropdown :popup-max-height="false" position="br">
-        <a-button shape="circle">
+        <a-button>
           <IconUser class="cursor-pointer" />
         </a-button>
 
