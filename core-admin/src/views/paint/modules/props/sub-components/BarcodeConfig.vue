@@ -44,13 +44,17 @@ onMounted(async () => {
   typeOptions.value = data;
 });
 const onChange = async () => {
+  const { w, h, rotate } = currentShape.value;
+  let width = rotate === 0 ? w : h;
+  let height = rotate === 0 ? h : w;
+
   const barcode = await previewBarCode({
     bgcolor: currentShape.value.bgcolor,
     showText: currentShape.value.showText,
     text: currentShape.value.text,
     textColor: currentShape.value.textColor,
-    w: currentShape.value.w,
-    h: currentShape.value.h,
+    w: width,
+    h: height,
     margin: currentShape.value.margin,
     rotate: currentShape.value.rotate
   });
@@ -69,6 +73,7 @@ const typeOptions = ref([
 ]);
 const rotate = () => {
   onChange();
+  [currentShape.value.w, currentShape.value.h] = [currentShape.value.h, currentShape.value.w];
 };
 </script>
 
