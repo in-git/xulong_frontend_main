@@ -16,8 +16,6 @@
         <li class="flex gap-4">
           <div class="flex-1">尺寸</div>
           <div class="flex-1">模板</div>
-          <div class="flex-1">闪灯次数</div>
-          <div class="flex-1">闪灯颜色</div>
         </li>
         <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex gap-4">
           <div class="text-nowrap flex-1">
@@ -25,12 +23,6 @@
           </div>
           <div class="flex-1">
             <a-select v-model="item.templateId" :options="item.options"></a-select>
-          </div>
-          <div class="flex-1">
-            <a-input-number v-model="item.count"></a-input-number>
-          </div>
-          <div class="flex-1">
-            <a-select v-model="item.color" :options="lightColor"></a-select>
           </div>
         </li>
       </ul>
@@ -48,7 +40,6 @@ import { addJobs, updateJobs } from "@/api/service/scheduled/scheduled";
 import { Message, TableColumnData } from "@arco-design/web-vue";
 import { useEventBus } from "@vueuse/core";
 
-import { lightColor } from "@/data/system/selection";
 import { userStore } from "@/store/modules/user/user";
 import { form, productKeys, resetForm } from "..";
 import { setStep } from "../step";
@@ -89,9 +80,7 @@ const finished = async () => {
   const templateIdList = templateList.value.map((e) => {
     return {
       resolutionId: e.resolutionId,
-      templateId: e.templateId,
-      color: e.color,
-      count: e.count
+      templateId: e.templateId
     };
   });
 
@@ -119,6 +108,8 @@ const finished = async () => {
         return item.split(" ")[0];
       }) || [];
   } else if (form.value.type === "3") {
+    console.log(form.value.work);
+
     details.work = form.value.work;
   }
 
@@ -134,6 +125,7 @@ const finished = async () => {
     Message.warning(t.value?.["开始时间或者结束时间不能为空"]);
     return;
   }
+  console.log(details);
 
   const post = {
     name: form.value.name,
@@ -146,13 +138,12 @@ const finished = async () => {
     id: form.value.id,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };
-
-  let result;
+  console.log(post);
 
   if (form.value.id.length > 0) {
-    result = await updateJobs(post);
+    await updateJobs(post);
   } else {
-    result = await addJobs(post);
+    await addJobs(post);
   }
 
   resetForm();

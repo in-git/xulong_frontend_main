@@ -125,7 +125,7 @@
         </template>
 
         <template #tagCode="{ record }">
-          <div class="cursor-pointer text-nowrap" @click.stop="copy(record.tagCode)">
+          <div class="cursor-pointer text-nowrap" @click.stop="copyText(record.tagCode)">
             <span>{{ record.tagCode }}</span>
             <IconCopy />
           </div>
@@ -310,7 +310,7 @@ async function getList() {
   const result = await listPriceTag(query.value);
   /* calculate time */
 
-  tableData.value = result.rows?.map((e: { imgSrc: string }) => {
+  tableData.value = result.rows?.map((e) => {
     if (e.imgSrc) {
       e.imgSrc += `?cache=${Math.random()}`;
     }
@@ -469,7 +469,6 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
     dataIndex = "resolutionId";
   }
   query.value.pageNum = 1;
-  // eslint-disable-next-line prefer-destructuring
   query.value[dataIndex] = filteredValues[0];
   getList();
 };
@@ -481,13 +480,10 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
 const send = (item: Tag) => {
   form.value = item;
   dispatchParams.value.goodsList = item.goodsList;
+
   dispatchParams.value.selectedGoods = item.goodsList?.map((e) => e.value);
   showDispatch.value = true;
   dispatchParams.value.templateId = item.templateId;
-};
-
-const copy = (text: string) => {
-  copyText(text);
 };
 </script>
 

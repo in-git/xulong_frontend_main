@@ -5,47 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <style>
-      div.parent {
-        background: #000;
-        color: white;
-        width: 300px;
-        height: 300px;
-        transform: translate(300px, 300px);
-        .content {
-          width: 100%;
-          height: 100%;
-          rotate: 45deg;
-          background: red;
-        }
+      .rotate {
+        width: 250px;
+        height: 200px;
+        background: red;
+        rotate: 90deg;
+        position: absolute;
+        left: 75px;
+        top: 80px;
+        /* transform: translate(100px, 0px); */
       }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .dot-top-left {
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        background-color: blue;
+      }
+      /* div.test {
+        width: 100px;
+        height: 100px;
+        background: blue;
+        left: 300px;
+        top: 300px;
+        position: absolute;
+        rotate: 60deg;
+      } */
     </style>
-  </head>
-  <body>
-    <div class="parent">
-      <div class="content" id="parent">test</div>
-    </div>
 
     <script>
-      const parentDom = document.getElementById("parent");
-      function rotatePoint(x, y, degrees) {
-        // 将角度转换为弧度
-        const radians = degrees * (Math.PI / 180);
-        // 应用旋转公式
-        const newX = x * Math.cos(radians) - y * Math.sin(radians);
-        const newY = x * Math.sin(radians) + y * Math.cos(radians);
-        return [newX, newY];
-      }
-
-      // 示例：原始坐标和旋转角度
-      const originalX = 10;
-      const originalY = 20;
-      const rotationDegrees = 45;
-
-      // 计算旋转后的坐标
-      const [newX, newY] = rotatePoint(originalX, originalY, rotationDegrees);
-
-      console.log(`原始坐标: (${originalX}, ${originalY})`);
-      parentDom.style.transform = `translate(${newX}px, ${newY}px)`;
+      // let config = {
+      //   x: 0,
+      //   y: 0
+      // };
+    </script>
+  </head>
+  <body>
+    <div class="rotate" id="rotate">
+      <!-- <div class="dot-top-left">1</div> -->
+    </div>
+    <!-- <div class="test"></div> -->
+    <script>
+      const { right, width, height, bottom } = rotate.getBoundingClientRect();
+      // rotate.style.left = `${right - width}px`;
+      // rotate.style.top = `${height - bottom}px`;
+      console.log(rotate.getBoundingClientRect());
     </script>
   </body>
 </html>

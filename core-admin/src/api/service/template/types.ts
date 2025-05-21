@@ -37,6 +37,4 @@ export type TemplateStatistics = {
   options: SelectOptionData[];
   resolutionId: string;
   templateId: string;
-  count: number;
-  color: "1" | "2" | "3";
 };

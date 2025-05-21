@@ -238,7 +238,6 @@ import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
 import { IQuery } from "@/interface/http/IAxios";
 import { copyText } from "@/utils/utils";
-import JSZip from "jszip";
 import { useRouter } from "vue-router";
 import { columns } from "./columns";
 import { getResolution, resolutionList } from "./data";
@@ -274,26 +273,6 @@ const refTemplateOptions = ref<SelectOptionData[]>([]);
 const watchColumn = useTranslateTable("模板模块", columns);
 const ratioList = ref<Array<SelectOptionData>>([]);
 
-const exportTemplateData = async () => {
-  const zip = new JSZip();
-  const arr = selectedKeys.value.map(async (v): Promise<any> => {
-    const { data } = await getTemplate(v);
-    return {
-      data: data.templateData,
-      name: `${data.templateName}.json`
-    };
-  });
-  const dataArr = await Promise.all(arr);
-
-  dataArr.forEach((item) => {
-    zip.file(item.name, item.data);
-  });
-  const content = await zip.generateAsync({ type: "blob" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(content);
-  link.download = "templates.zip";
-  link.click();
-};
 const getResult = (code: number, msg: string) => {
   if (code === 200) {
     Message.success(msg);

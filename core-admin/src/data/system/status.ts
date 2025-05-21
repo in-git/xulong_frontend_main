@@ -5,7 +5,7 @@ export const getBindMode = (flag: string) => {
 };
 
 export const isOnline = (flag: number) => {
-  return ["离线", "在线"][flag];
+  return ["在线", "离线"][flag];
 };
 
 export const getQueueStatus = (status: number) => {

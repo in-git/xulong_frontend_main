@@ -1,9 +1,9 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
 import { fileTemplate } from "../utils";
 import { Tag } from "./types";
 
 // eslint-disable-next-line import/no-cycle
+import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
 import { IResolution } from "../resolution/types";
 
 // 查询价签管理列表

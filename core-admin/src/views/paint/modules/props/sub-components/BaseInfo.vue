@@ -1,12 +1,12 @@
 <template>
   <div class="flex flex-col gap-4">
     <div class="columns">
-      <a-input-number v-model.number="currentShape.x" :min="0" size="mini">
+      <a-input-number v-model.number="currentShape.x" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">X</span>
         </template>
       </a-input-number>
-      <a-input-number v-model="currentShape.y" :min="0" size="mini">
+      <a-input-number v-model="currentShape.y" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">Y</span>
         </template>
@@ -21,10 +21,15 @@
           <span class="text-[12px] text-gray-500">H</span>
         </template>
       </a-input-number>
-      <div>
+      <div class="flex">
         <a-input-number v-model="currentShape.z">
           <template #prepend>
             <span class="text-[12px] text-gray-500">Z</span>
+          </template>
+        </a-input-number>
+        <a-input-number v-model="currentShape.rotate">
+          <template #prepend>
+            <span class="text-[12px] text-gray-500">旋转</span>
           </template>
         </a-input-number>
       </div>
@@ -79,6 +84,8 @@ const flip = (data: any) => {
   currentShape.value.swap = data.swap;
   currentShape.value.rotate = data.rotate;
 };
+
+const test = ref<HTMLElement>();
 </script>
 
 <style lang="scss" scoped>
@@ -86,6 +93,7 @@ const flip = (data: any) => {
   width: 50%;
   flex-basis: 50%;
 }
+
 .columns {
   @apply grid grid-cols-2 grid-rows-2 gap-2;
 }

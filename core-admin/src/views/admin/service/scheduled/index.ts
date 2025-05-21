@@ -78,7 +78,6 @@ export const getType = (type: string) => {
     if (e.value === type) {
       return e;
     }
-    return e;
   });
 };
 export const goodsList = ref<Goods[]>([]);

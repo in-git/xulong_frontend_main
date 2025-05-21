@@ -29,9 +29,9 @@ import { preview, saveAndSend } from "@/api/service/priceTag/priceTag";
 import { Message } from "@arco-design/web-vue";
 
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
+import { list } from "../lcd-device/data/curd";
 import { form, stationList } from "../priceTag/data/form";
 import { deviceMode, dispatchParams, showDispatch } from "./form";
-import { list } from "../lcd-device/data/curd";
 
 const loading = ref(false);
 const t = translate("绑定下发");
@@ -49,7 +49,7 @@ const onWheel = (e: WheelEvent) => {
 
 const save = async () => {
   loading.value = true;
-  const { tagId, templateId, goodsId } = form.value;
+  const { tagId, templateId, goodsId, goodsList } = form.value;
 
   try {
     if (deviceMode.value === "ink") {

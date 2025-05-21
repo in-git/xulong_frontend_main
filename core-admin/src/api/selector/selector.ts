@@ -1,10 +1,10 @@
-import { SelectOption } from "@arco-design/web-vue";
-import { fetchStoreOptions } from "../service/store/store";
-import { themeCategoryTree } from "../service/theme/theme";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { SelectOption } from "@arco-design/web-vue";
 import { queryModel } from "../service/model/model";
-import { queryTheme } from "../service/theme/theme";
+import { fetchStoreOptions } from "../service/store/store";
+import { queryTheme, themeCategoryTree } from "../service/theme/theme";
 import { QueryTheme } from "../service/theme/types";
+
 const storeList = ref<any[]>([]);
 
 const lcdThemeCategoryList = ref<QueryTheme[]>([]);
@@ -53,11 +53,11 @@ const fetchDeviceSizeOption = async () => {
 
 export {
   deviceSizeOption,
-  storeList,
-  themeCategoryList,
-  lcdThemeCategoryList,
+  fetchDeviceSizeOption,
+  fetchLCDThemeCategory,
   fetchStoreData,
   fetchThemeCategory,
-  fetchDeviceSizeOption,
-  fetchLCDThemeCategory
+  lcdThemeCategoryList,
+  storeList,
+  themeCategoryList
 };
