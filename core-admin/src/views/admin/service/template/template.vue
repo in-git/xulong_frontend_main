@@ -236,6 +236,7 @@ import { Message, SelectOptionData } from "@arco-design/web-vue";
 import { deviceColorList, isList, lightColor } from "@/data/system/selection";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
+import { defaultTemplateParamsOptions } from "@/data/system/options";
 import { IQuery } from "@/interface/http/IAxios";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
@@ -323,10 +324,17 @@ function pageChange(index: number) {
 }
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
-  const data = await getTemplate(record.templateId!);
-  console.log(data);
+  let { data } = await getTemplate(record.templateId!);
+  console.log(record);
 
-  form.value = data.data;
+  form.value = data;
+  if (!record.templateList || record.templateList.length === 0) {
+    form.value.templateList = defaultTemplateParamsOptions;
+  } else {
+    console.log(record.templateList);
+
+    form.value.templateList = record.templateList;
+  }
   await getTemplateOptions(record.templateId!);
   getResolution();
   modelBox.value = true;
