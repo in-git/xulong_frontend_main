@@ -1,5 +1,5 @@
 <template>
-  <div class="login-container flex flex-d">
+  <div class="login-container flex">
     <div class="background"></div>
     <div class="login-form">
       <div class="form h-full">
@@ -122,6 +122,7 @@ const onFinish = async () => {
   loading.value = true;
   try {
     const result = await login(formState.value.username, formState.value.password);
+
     if (result.code === 200) {
       setToken(result.data.token);
       await setProfile();
@@ -156,7 +157,7 @@ const onFinish = async () => {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 10000;
+  z-index: 100;
 
   .login-form {
     background-color: white;
