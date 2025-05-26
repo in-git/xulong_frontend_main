@@ -380,15 +380,6 @@ const style = computed(() => {
   let l = left.value;
   let t = top.value;
 
-  if (props.rotate === 90) {
-    /* left  =x 
-    w=宽度
-    h=高度 */
-    t = left.value + props.w / 2 - props.h / 2;
-    l = top.value + props.h / 2 - props.w / 2;
-    console.log(l, t);
-  }
-
   return {
     transform: `translate(${l}px, ${t}px) rotate(${props.rotate || 0}deg)`,
     width: computedWidth.value,

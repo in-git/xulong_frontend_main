@@ -83,9 +83,10 @@ const flip = (data: any) => {
   currentShape.value.flipX = data.flipX;
   currentShape.value.swap = data.swap;
   currentShape.value.rotate = data.rotate;
+  if (currentShape.value.rotate !== 0) {
+    currentShape.value.parent = false;
+  }
 };
-
-const test = ref<HTMLElement>();
 </script>
 
 <style lang="scss" scoped>

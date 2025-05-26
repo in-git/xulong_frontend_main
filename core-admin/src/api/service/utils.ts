@@ -10,9 +10,9 @@ import { Message } from "@arco-design/web-vue";
 import OSS from "ali-oss";
 import { nanoid } from "nanoid";
 import http from "../config/http";
+import { BASE_URL } from "../config/request";
 import { LibraryType } from "./library/types";
 
-const BASE_URL = import.meta.env.VITE_BASEURL;
 type qrcode = {
   text: string;
   /* 二维码的大小 */
