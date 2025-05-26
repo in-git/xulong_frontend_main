@@ -1,9 +1,21 @@
 <template>
   <div class="canvas-container" @mousedown="startDrag" @wheel="onWheel">
     <div class="parent" :style="style">
-      <draggable-resizable-vue v-for="item in data" :key="item.id" v-model:x="item.x" v-model:y="item.y"
-        v-model:h="item.h" v-model:w="item.w" :class="[{ active: item.id === modelValue?.id }]" parent=".parent"
-        :z="item.z" :resizable="false" :scale="scale" :draggable="edit" @click="selectItem(item)">
+      <draggable-resizable-vue
+        v-for="item in data"
+        :key="item.id"
+        v-model:x="item.x"
+        v-model:y="item.y"
+        v-model:h="item.h"
+        v-model:w="item.w"
+        :class="[{ active: item.id === modelValue?.id }]"
+        parent=".parent"
+        :z="item.z"
+        :resizable="false"
+        :scale="scale"
+        :draggable="edit"
+        @click="selectItem(item)"
+      >
         <img :src="item.imageSrc" class="w-full h-full" />
       </draggable-resizable-vue>
       <!-- 宽高 -->
@@ -19,8 +31,8 @@
 
 <script setup lang="ts">
 import DraggableResizableVue from "draggable-resizable-vue3";
-import { DragBox } from "../data/types";
 import { CSSProperties } from "vue";
+import { DragBox } from "../data/types";
 const stage = ref({
   x: 0,
   y: 0

@@ -116,7 +116,7 @@ const selectItem = async (item: LcdGroup) => {
   }
   themeList.value = item.items;
   currentGroup.value = item;
-  // eslint-disable-next-line no-plusplus
+
   previewToggle.value++;
 };
 

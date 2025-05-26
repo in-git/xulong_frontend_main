@@ -56,7 +56,7 @@ export const base64toFile = (base64String: string, filename: string): File => {
   // 解码base64字符串
   const byteCharacters = atob(base64String);
   const byteNumbers = new Array(byteCharacters.length);
-  // eslint-disable-next-line no-plusplus
+
   for (let i = 0; i < byteCharacters.length; i++) {
     byteNumbers[i] = byteCharacters.charCodeAt(i);
   }

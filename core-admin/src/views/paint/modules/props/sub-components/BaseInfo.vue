@@ -60,7 +60,7 @@
       <div>
         {{ t["翻转"] }}
       </div>
-      <Flip @change="flip" />
+      <Flip @change="flip" v-model="currentShape.rotate" />
     </div>
   </div>
   <!-- 

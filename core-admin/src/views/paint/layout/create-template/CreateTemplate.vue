@@ -36,7 +36,7 @@
           </a-card>
           <a-card :title="t['翻转']" class="my-2">
             <div class="p-2">
-              <Flip @change="onChange"></Flip>
+              <Flip @change="onChange" v-model="stageConfig.rotate"></Flip>
             </div>
           </a-card>
 
@@ -88,12 +88,12 @@ import {
 } from "@/data/bus/stage";
 import { CSSProperties } from "vue";
 
-import { resolutionList } from "@/views/paint/layout/init";
 import { getDictList } from "@/api/service/dict/utils";
-import { DICT_ENUM } from "@/enum/dict.enum";
-import { IDirection, directions, splitScreen } from "./create-template";
-import Flip from "../../components/Flip.vue";
 import { ResolutionModal } from "@/api/service/model/model";
+import { DICT_ENUM } from "@/enum/dict.enum";
+import { resolutionList } from "@/views/paint/layout/init";
+import Flip from "../../components/Flip.vue";
+import { IDirection, directions, splitScreen } from "./create-template";
 
 const deviceColorList = ref();
 
@@ -132,6 +132,7 @@ const selectColor = (color: any) => {
 const onChange = (item: any) => {
   stageConfig.value.flipX = item.flipX;
   stageConfig.value.swap = item.swap;
+  stageConfig.value.rotate = item.rotate;
 };
 const confirm = () => {
   emit("update:show", !props.show);

@@ -5,7 +5,7 @@
         v-for="(item, key) in data"
         :key="key"
         class="square flex justify-center items-center"
-        :class="{ active: key === active }"
+        :class="{ active: item.rotate === active }"
         :style="{ transform: `rotate(${item.rotate}deg)` }"
         @click="setActive(item, key)"
       >
@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 const emit = defineEmits(["change"]);
-const active = ref(0);
+const active = defineModel<number>();
 interface FlipItem {
   flipX: boolean;
   swap: boolean;

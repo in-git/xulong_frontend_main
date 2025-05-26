@@ -40,8 +40,6 @@
 import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 
-import { IQuery } from "@/interface/http/IAxios";
-
 import { dispatchModal } from "../../data/form";
 import columns from "../data/columns";
 import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
@@ -50,10 +48,7 @@ const t = translate("LCD设备");
 const productList = ref<Goods[]>();
 const updateKey = ref(0);
 const loading = ref(false);
-const query = ref<IQuery>({
-  pageNum: 1,
-  pageSize: 10,
-  total: 0,
+const query = useQuery({
   goodsName: "",
   goodsId: "",
   orderByColumn: "goods_id",
@@ -101,7 +96,6 @@ const search = () => {
   getList();
 };
 watch(dispatchModal, () => {
-  // eslint-disable-next-line no-plusplus
   updateKey.value++;
   if (!dispatchModal.value) return;
   getList();
