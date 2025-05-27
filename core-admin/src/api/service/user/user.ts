@@ -35,13 +35,15 @@ export function updateUser(data: Partial<IUser>) {
     data
   });
 }
+
 // 查询用户详细
-export function getUser(userId: string) {
+export function getUser(userId: string | number) {
   return http.request({
     url: `/system/user/${userId}`,
     method: "get"
   });
 }
+
 // 用户密码重置
 export function updateUserPwd(oldPassword: string, newPassword: string) {
   const data = {
@@ -61,6 +63,12 @@ export function updateUserProfile(data: IUser) {
     url: "/system/user/profile",
     method: "put",
     data
+  });
+}
+export function getInfo() {
+  return http.request({
+    url: "/getInfo",
+    method: "get"
   });
 }
 

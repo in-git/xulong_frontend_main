@@ -36,15 +36,11 @@
                   {{ JSON.parse(item.templateData).stage.h }}
                 </template>
               </a-card-meta>
-              <div class="actions">
-                <a-button @click.stop="edit(item)">编辑</a-button>
-              </div>
             </a-card>
           </a-grid-item>
         </a-grid>
       </a-spin>
     </a-card>
-    <x-browser :src="browser.src" v-model="browser.visible" />
   </div>
 </template>
 
@@ -56,12 +52,12 @@ import { nanoid } from "nanoid";
 
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
+import { ITemplate } from "@/api/service/template/types";
+import router from "@/router";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";
 import { DragBox } from "../data/types";
-import router from "@/router";
-import { ITemplate } from "@/api/service/template/types";
 
 const templateList = ref<ThemeComponents[]>([]);
 const emit = defineEmits(["close"]);
