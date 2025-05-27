@@ -10,7 +10,7 @@ import {
 
 const t = translate("模板模块");
 /* 组件的菜单 */
-// eslint-disable-next-line import/prefer-default-export
+
 export const shapeContextmenu = ref([
   {
     title: t.value?.["置顶"],

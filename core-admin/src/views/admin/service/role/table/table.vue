@@ -48,7 +48,7 @@ const td = translate("菜单");
 const tc = translate("公共模块");
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
-  // eslint-disable-next-line no-restricted-syntax
+  no - restricted - syntax;
   for (const item of data) {
     if (item.parentId === parentId) {
       item.children = buildTree(data, item.menuId);

@@ -1,10 +1,10 @@
-import { delGoods, getGoods, listGoods } from "@/api/service/goods/goods";
-import { queryField } from "@/api/service/field/field";
 import { queryCategory } from "@/api/service/classify/classify";
-import { toCamelCase } from "@/utils/format";
+import { queryField } from "@/api/service/field/field";
+import { delGoods, getGoods, listGoods } from "@/api/service/goods/goods";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { categoryList, query, selectedKeys, table } from "./table";
+import { toCamelCase } from "@/utils/format";
 import { extendsFields, fileList, form, resetForm, showGoods } from "./form";
+import { categoryList, query, selectedKeys, table } from "./table";
 
 export const getList = async () => {
   table.value.loading = true;
@@ -51,7 +51,6 @@ export const delByIds = async (id?: any) => {
 export const editItem = async (item?: any) => {
   let config = "";
   if (!item) {
-    // eslint-disable-next-line prefer-destructuring
     config = selectedKeys.value[0] as any;
   } else {
     config = item.goodsId;

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>向量平移div演示</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        position: relative;
+        width: 400px;
+        height: 400px;
+        border: 1px solid #ccc;
+      }
+      .rect {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: #4caf50;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      button {
+        margin: 10px;
+        padding: 8px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="rect" class="rect"></div>
+    </div>
+    <div>
+      <button id="moveDiagonal">向右下对角线移动</button>
+      <button id="stop">停止</button>
+    </div>
+
+    <script>
+      // 向量类（简化版）
+      class Vector2 {
+        constructor(x = 0, y = 0) {
+          this.x = x;
+          this.y = y;
+        }
+        add(v) {
+          return new Vector2(this.x + v.x, this.y + v.y);
+        }
+        multiply(scalar) {
+          return new Vector2(this.x * scalar, this.y * scalar);
+        }
+        normalize() {
+          const len = Math.sqrt(this.x * this.x + this.y * this.y);
+          return len ? new Vector2(this.x / len, this.y / len) : new Vector2();
+        }
+      }
+
+      // DOM元素
+      const rect = document.getElementById("rect");
+      const moveBtn = document.getElementById("moveDiagonal");
+      const stopBtn = document.getElementById("stop");
+
+      // 初始状态
+      let position = new Vector2(200, 200);
+      let velocity = new Vector2(0, 0);
+      const speed = 5;
+
+      // 更新矩形位置
+      function updatePosition() {
+        position = position.add(velocity);
+
+        // 边界检测
+        const rectSize = 50;
+        const containerSize = 400;
+        if (position.x < rectSize / 2 || position.x > containerSize - rectSize / 2) {
+          velocity.x = -velocity.x; // 碰壁反弹
+        }
+        if (position.y < rectSize / 2 || position.y > containerSize - rectSize / 2) {
+          velocity.y = -velocity.y; // 碰壁反弹
+        }
+
+        rect.style.left = `${position.x - rectSize / 2}px`;
+        rect.style.top = `${position.y - rectSize / 2}px`;
+      }
+
+      // 设置对角线移动向量（归一化以保持恒定速度）
+      moveBtn.addEventListener("click", () => {
+        velocity = new Vector2(1, 1).normalize().multiply(speed);
+      });
+
+      stopBtn.addEventListener("click", () => {
+        velocity = new Vector2(0, 0);
+      });
+
+      // 动画循环
+      function animate() {
+        updatePosition();
+        requestAnimationFrame(animate);
+      }
+      animate();
+    </script>
+  </body>
+</html>

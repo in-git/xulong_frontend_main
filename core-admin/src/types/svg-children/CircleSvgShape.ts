@@ -1,7 +1,7 @@
-import { SvgEnumType } from '../SvgShape';
+import { SvgEnumType } from "../SvgShape";
 
 /* 线型SVG */
-// eslint-disable-next-line import/prefer-default-export
+
 export class CircleSvgShape {
   /* 圆的半径 */
   r: number;

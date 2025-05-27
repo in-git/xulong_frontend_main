@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-cycle
 import { currentShape } from "@/data/bus/shapes";
 import { currentStage } from "@/data/bus/stage";
 

@@ -151,7 +151,6 @@ const setCurrent = (current: number) => {
   step.value = current;
 };
 const selectFile = (files: Library[]) => {
-  // eslint-disable-next-line prefer-destructuring
   form.value.materials[index.value].url = files[0].uri;
 };
 const updateWeek = (week: string[]) => {

@@ -59,7 +59,6 @@ interface FormState {
   password: string;
   remember: boolean;
 }
-
 const mode = import.meta.env.VITE_LANG;
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
 const lang = ref({

@@ -4,7 +4,6 @@ import http from "@/api/config/http";
 import { IQuery, ITableResponse } from "@/types/http/IAxios";
 import { ThemeComponents } from "./types";
 
-// eslint-disable-next-line import/prefer-default-export
 export function listThemeComponents(query?: IQuery): Promise<ITableResponse<ThemeComponents>> {
   return http.request({
     url: "/theme/component/list",

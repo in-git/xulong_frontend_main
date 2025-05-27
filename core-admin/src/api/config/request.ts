@@ -44,7 +44,6 @@ export class Interceptors {
 
     // 响应拦截器
     this.instance.interceptors.response.use(
-      // eslint-disable-next-line consistent-return
       (response) => {
         const res = response.data;
         if (response.config.method !== "get") {
@@ -95,7 +94,7 @@ export class Interceptors {
         if (error.toString().includes("NO_TOKEN")) return;
         Message.warning(`error:${error}`);
         const err = { errCode: -110, errMsg: error.message || "Error" };
-        // eslint-disable-next-line consistent-return
+
         return Promise.resolve(err);
       }
     );

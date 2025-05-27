@@ -119,7 +119,6 @@ watch(
   (v) => {
     if (!v) current.value = undefined;
     else {
-      // eslint-disable-next-line prefer-destructuring
       current.value = props.data.items[0];
     }
   },

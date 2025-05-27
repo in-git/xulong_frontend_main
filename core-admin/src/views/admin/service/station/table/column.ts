@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const stationColumns = [
   { title: "基站名称", dataIndex: "stationName" },
   { title: "状态", dataIndex: "status", slotName: "status" },

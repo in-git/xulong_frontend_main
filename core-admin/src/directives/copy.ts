@@ -1,6 +1,5 @@
 import { type App } from "vue";
 
-// eslint-disable-next-line import/prefer-default-export
 export const copy = (app: App) => {
   app.directive("copy", {
     beforeMount(el, binding) {

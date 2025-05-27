@@ -7,7 +7,7 @@ import { type App } from "vue";
         <div>这里是内容区域</div>
     </div>
 */
-// eslint-disable-next-line import/prefer-default-export
+
 export const draggable = (app: App) => {
   app.directive("draggable", {
     mounted(el: HTMLElement) {

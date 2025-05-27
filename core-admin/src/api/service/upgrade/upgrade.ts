@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/types/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 
 export interface QueueUpgrade {
   queueId: string;
@@ -15,7 +15,7 @@ export interface QueueUpgrade {
   operator: null;
   deptId: string;
 }
-// eslint-disable-next-line import/prefer-default-export
+
 export function queueUpgradeList(query?: IQuery): Promise<ITableResponse<QueueUpgrade>> {
   return http.request({
     url: `/queue/upgrade/list`,

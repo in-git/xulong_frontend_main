@@ -10,9 +10,8 @@ export const randomColor = () => {
 
 export const uuid = () => {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
-    // eslint-disable-next-line no-bitwise
     const r = (Math.random() * 16) | 0;
-    // eslint-disable-next-line no-bitwise
+
     const v = c === "x" ? r : (r & 0x3) | 0x8;
     return v.toString(16);
   });
@@ -44,7 +43,6 @@ export const addEvent = function (element: any, type: eventType, callback: any) 
     if (type.slice(0, 2) !== "on") type = `on${type}`;
     element.attachEvent(type, callback);
   } else {
-    // eslint-disable-next-line no-unused-expressions
     type.slice(0, 2) !== "on" ? (element[`on${type}`] = callback) : (element[type] = callback);
   }
 };
@@ -81,7 +79,7 @@ export const openLink = (href: string) => {
 };
 
 // 删除事件
-// eslint-disable-next-line @typescript-eslint/ban-types
+
 export function removeEvent(el: any, event: string, handler: Function) {
   if (!el) {
     return;
@@ -106,7 +104,6 @@ export const downloadText = (text: string, filename = "text") => {
   document.body.removeChild(element);
 };
 export const importAssets = (src: string) => {
-  // eslint-disable-next-line no-use-before-define
   return importImage(`../assets/${src}`);
 };
 export const importImage = (src: string) => {
@@ -130,14 +127,12 @@ export const filterBoolean = (bool: boolean, _true = "", _false = "") => {
   return bool ? _true : _false;
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-types
 export const debounce = function (fn: Function, delay = 200) {
   // 实现防抖函数的核心是使用setTimeout
   // time变量用于保存setTimeout返回的Id
 
   let time: any = 0;
 
-  // eslint-disable-next-line no-underscore-dangle
   function _debounce() {
     // 如果time不为0，也就是说有定时器存在，将该定时器清除
     if (time !== null) {
@@ -177,17 +172,14 @@ export const collide = (rect1: position, rect2: position) => {
   let maxY;
   let minX;
   let minY;
-  // eslint-disable-next-line prefer-const
+
   maxX =
     rect1.x + rect1.width >= rect2.x + rect2.width ? rect1.x + rect1.width : rect2.x + rect2.width;
-  // eslint-disable-next-line prefer-const
   maxY =
     rect1.y + rect1.height >= rect2.y + rect2.height
       ? rect1.y + rect1.height
       : rect2.y + rect2.height;
-  // eslint-disable-next-line prefer-const
   minX = rect1.x <= rect2.x ? rect1.x : rect2.x;
-  // eslint-disable-next-line prefer-const
   minY = rect1.y <= rect2.y ? rect1.y : rect2.y;
 
   if (maxX - minX <= rect1.width + rect2.width && maxY - minY <= rect1.height + rect2.height) {

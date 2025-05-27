@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
 import { IResponse } from "@/interface/http/IAxios";
@@ -70,7 +69,7 @@ const uploadURL = `/v2/sys/api/upload`;
 /* 上传文件 */
 export async function updateFile(
   file: File,
-  // eslint-disable-next-line default-param-last
+
   url: string = uploadURL,
   type?: string
 ): Promise<AxiosResponse<IResponse<any>>> {

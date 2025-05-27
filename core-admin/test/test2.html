@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>向量优化示例</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      div {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        position: absolute;
+        transform: translate(-50%, -50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div></div>
+    <script>
+      const Vector2 = {
+        create(x = 0, y = 0) {
+          return { x, y };
+        },
+        subtract(v1, v2) {
+          return { x: v1.x - v2.x, y: v1.y - v2.y };
+        },
+        magnitude(v) {
+          return Math.sqrt(v.x * v.x + v.y * v.y);
+        },
+        normalize(v) {
+          const mag = Vector2.magnitude(v);
+          return mag ? { x: v.x / mag, y: v.y / mag } : Vector2.create();
+        },
+        multiply(v, scalar) {
+          return { x: v.x * scalar, y: v.y * scalar };
+        },
+        add(v1, v2) {
+          return { x: v1.x + v2.x, y: v1.y + v2.y };
+        }
+      };
+
+      const div = document.querySelector("div");
+      let speed = 5;
+      let currentPosition = Vector2.create();
+      let targetPosition = Vector2.create();
+      let animationId = null;
+      const elementSize = 100;
+
+      // 获取视口尺寸
+      const getViewportSize = () => ({
+        width: window.innerWidth,
+        height: window.innerHeight
+      });
+
+      // 渲染位置
+      const render = () => {
+        div.style.left = currentPosition.x + "px";
+        div.style.top = currentPosition.y + "px";
+      };
+
+      // 边界检查并修正
+      const clampPosition = (pos) => {
+        const viewport = getViewportSize();
+        const halfSize = elementSize / 2;
+
+        return Vector2.create(
+          Math.max(halfSize, Math.min(pos.x, viewport.width - halfSize)),
+          Math.max(halfSize, Math.min(pos.y, viewport.height - halfSize))
+        );
+      };
+
+      // 更新位置
+      const update = () => {
+        const direction = Vector2.subtract(targetPosition, currentPosition);
+        const distance = Vector2.magnitude(direction);
+
+        if (distance < speed) {
+          currentPosition = targetPosition;
+          render();
+          animationId = null;
+          return;
+        }
+
+        const velocity = Vector2.multiply(Vector2.normalize(direction), speed);
+        currentPosition = Vector2.add(currentPosition, velocity);
+        render();
+
+        animationId = requestAnimationFrame(update);
+      };
+
+      // 设置目标位置并开始动画
+      const setTarget = (tx, ty) => {
+        // 修正目标位置，确保元素居中
+        const correctedPos = clampPosition(Vector2.create(tx, ty));
+
+        if (animationId) cancelAnimationFrame(animationId);
+
+        targetPosition = correctedPos;
+        animationId = requestAnimationFrame(update);
+      };
+
+      // 点击事件处理
+      document.addEventListener("click", (e) => {
+        setTarget(e.clientX, e.clientY);
+      });
+
+      // 初始渲染
+      render();
+    </script>
+  </body>
+</html>

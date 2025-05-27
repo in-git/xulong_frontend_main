@@ -96,16 +96,12 @@ const pageChange = (num: number) => {
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
   dispatchParams.value.templateId = item.templateId!;
-
-  // if (item.goodsList && item.goodsList.length !== 1) {
-  //   dispatchParams.value.goodsList = generateList(item.goodsList?.length || 1);
-  // } else {
-  //   // dispatchParams.value.goodsList
-  // }
-
+  console.log("有商品信息", dispatchParams.value.goodsList);
   /* 如果没有值，则判断是否携带价签的值 */
   const selectedLength = dispatchParams.value.goodsList.length;
-  if (!item.goodsList) {
+  if (selectedLength > 0) {
+    // 有商品信息,不处理
+  } else if (!item.goodsList) {
     dispatchParams.value.goodsList = [generateList(1)];
   } else if (selectedLength < item.goodsList.length) {
     dispatchParams.value.goodsList.push(generateList(selectedLength + 1));

@@ -1,7 +1,7 @@
 import { TableColumnData } from "@arco-design/web-vue";
 
 const t = translate("价签管理");
-// eslint-disable-next-line import/prefer-default-export
+
 export const columns: Array<TableColumnData> = [
   { title: "index", dataIndex: "index", width: 60, slotName: "index" },
   {

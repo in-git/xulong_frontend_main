@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 向量工具函数
+      const Vector2 = {
+        // 创建向量
+        create(x = 0, y = 0) {
+          return { x, y };
+        },
+
+        // 向量加法
+        add(v1, v2) {
+          return {
+            x: v1.x + v2.x,
+            y: v1.y + v2.y
+          };
+        },
+
+        // 向量减法
+        subtract(v1, v2) {
+          return {
+            x: v1.x - v2.x,
+            y: v1.y - v2.y
+          };
+        },
+        multiply(v, scalar) {
+          return {
+            x: v.x * scalar,
+            y: v.y * scalar
+          };
+        },
+        magnitude(v) {
+          return Math.sqrt(v.x * v.x + v.y * v.y);
+        },
+        normalize(v) {
+          /* 计算对角线 */
+          const mag = Vector2.magnitude(v);
+          if (mag === 0) return Vector2.create();
+          /* 用1/对角线 */
+          return Vector2.multiply(v, 1 / mag);
+        }
+      };
+
+      // 使用示例
+      const v1 = Vector2.create(3, 4);
+      const v2 = Vector2.create(100, 100);
+      const v3 = Vector2.subtract(v1, v2);
+      const v4 = Vector2.multiply(v1, 4);
+      const v5 = Vector2.magnitude(v1);
+      const v6 = Vector2.normalize(v1);
+      console.log(v6);
+
+      /**
+       * 
+       *         // 向量数乘
+    
+
+        // 向量长度
+        magnitude(v) {
+          return Math.sqrt(v.x * v.x + v.y * v.y);
+        },
+
+        // 向量归一化
+     
+
+        // 向量点积
+        dot(v1, v2) {
+          return v1.x * v2.x + v1.y * v2.y;
+        },
+
+        // 向量叉积（二维返回标量）
+        cross(v1, v2) {
+          return v1.x * v2.y - v1.y * v2.x;
+        },
+
+        // 向量旋转（绕原点）
+        rotate(v, angle) {
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+          return {
+            x: v.x * cos - v.y * sin,
+            y: v.x * sin + v.y * cos
+          };
+        },
+
+        // 向量距离
+        distance(v1, v2) {
+          return Vector2.magnitude(Vector2.subtract(v1, v2));
+        },
+
+        // 转为字符串
+        toString(v) {
+          return `(${v.x.toFixed(2)}, ${v.y.toFixed(2)})`;
+        }
+       * 
+        */
+    </script>
+  </body>
+</html>

@@ -306,7 +306,7 @@ const getList = () => {
     columns.forEach((item) => {
       if (item.dataIndex === "resolutionDesc" && item.filterable) {
         item.filterable.filter = null as any;
-        // eslint-disable-next-line no-shadow
+
         item.filterable.filters = ratioList.value.map((item: any) => {
           return {
             text: item.label,
@@ -325,14 +325,11 @@ function pageChange(index: number) {
 /* 编辑模板 */
 const editTemplate = async (record: ITemplate) => {
   let { data } = await getTemplate(record.templateId!);
-  console.log(record);
-
+  data.light = `${data.light}`;
   form.value = data;
   if (!record.templateList || record.templateList.length === 0) {
     form.value.templateList = defaultTemplateParamsOptions;
   } else {
-    console.log(record.templateList);
-
     form.value.templateList = record.templateList;
   }
   await getTemplateOptions(record.templateId!);
@@ -426,7 +423,7 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
     dataIndex = "resolutionId";
   }
   query.value.pageNum = 1;
-  // eslint-disable-next-line prefer-destructuring
+
   query.value[dataIndex] = filteredValues[0];
   getList();
 };

@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const columns = [
   {
     title: "角色名称",

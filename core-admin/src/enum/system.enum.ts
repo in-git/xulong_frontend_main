@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export enum ScheduleTypeEnum {
   /* 单次 */
   ONE_TIME = "0",

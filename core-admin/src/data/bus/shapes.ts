@@ -1,7 +1,7 @@
 import { BaseShape } from "@/types/BaseShape";
 
 import { IShapeProps, IType } from "@/interface/shape/IShape";
-// eslint-disable-next-line import/no-cycle
+
 import { resetShapeList } from "@/store/events/shape.actions";
 
 /* 核心列表 */

@@ -1,6 +1,5 @@
 import { Goods } from "@/api/service/goods/types";
 
-// eslint-disable-next-line import/prefer-default-export
 export const productDraw = ref(false);
 export const goodsForm = ref<Goods>({
   goodsId: "",

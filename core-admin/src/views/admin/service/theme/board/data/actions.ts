@@ -58,7 +58,7 @@ export const getMaxIndex = (): number => {
 
   let maxZ = componentList.value?.[0].z;
 
-  // eslint-disable-next-line no-restricted-syntax
+  no - restricted - syntax;
   for (const box of componentList.value) {
     if (box.z > maxZ) {
       maxZ = box.z;

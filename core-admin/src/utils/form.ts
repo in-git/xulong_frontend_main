@@ -1,5 +1,4 @@
 export const resetForm = (form: any) => {
-  // eslint-disable-next-line no-restricted-syntax, guard-for-in
   for (const key in form) {
     if (typeof form[key] === "string") {
       form[key] = "";

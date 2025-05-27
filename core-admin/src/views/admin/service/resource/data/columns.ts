@@ -1,6 +1,5 @@
 import { TableColumnData } from "@arco-design/web-vue";
 
-// eslint-disable-next-line import/prefer-default-export
 export default [
   { title: "商品名称", dataIndex: "goodsName" },
   { title: "店名", dataIndex: "storeName" },

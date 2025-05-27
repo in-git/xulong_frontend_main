@@ -9,7 +9,7 @@ import { getFileName } from "@/utils/reg";
 // 批量导入组件,必须以类型+config命名
 const components = import.meta.glob("./**.vue");
 const componentList = ref([] as Array<any>);
-// eslint-disable-next-line no-restricted-syntax
+no - restricted - syntax;
 for (const [key, value] of Object.entries(components)) {
   componentList.value.push({
     type: getFileName(key).toLowerCase().replace("config", ""),

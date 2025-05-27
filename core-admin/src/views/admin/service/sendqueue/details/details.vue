@@ -186,7 +186,7 @@ const filterChange = (dataIndex: string, filteredValues: string[]) => {
   if (dataIndex === "resolutionDesc") {
     dataIndex = "resolutionId";
   }
-  // eslint-disable-next-line prefer-destructuring
+
   query.value[dataIndex] = filteredValues[0];
   getList();
 };

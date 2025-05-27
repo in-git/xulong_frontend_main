@@ -114,7 +114,7 @@ const uploadFile = async (file: FileItem): Promise<string | undefined> => {
       href = data.data;
     }
   }
-  // eslint-disable-next-line consistent-return
+
   return href;
 };
 /* 检测资源的大小 */
@@ -172,7 +172,7 @@ const checkResource = (file: File) => {
           }
         }
       });
-      // eslint-disable-next-line consistent-return
+
       video.onloadedmetadata = () => {
         const limitWidth = Math.abs(video.videoWidth - sizeInfo.width) < 5;
         const limitHeight = Math.abs(video.videoHeight - sizeInfo.height) < 5;

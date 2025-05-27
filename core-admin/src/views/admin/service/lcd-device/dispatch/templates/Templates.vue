@@ -94,15 +94,6 @@ const getList = async () => {
   }
 };
 
-watch(dispatchModal, () => {
-  if (!dispatchModal.value) return;
-  query.value.resolutionId = form.value.resolutionId;
-  if (currentGroup.value.groupsId) {
-    themeList.value = currentGroup.value.items;
-  }
-  getList();
-});
-
 const selectItem = async (item: LcdGroup) => {
   const target = item.items.find((e) => {
     if (e.groupsIndex === selectedProductIds.value.length) {
@@ -128,6 +119,14 @@ const pageSizeChange = (size: number) => {
   query.value.pageSize = size;
   getList();
 };
+watch(dispatchModal, () => {
+  if (!dispatchModal.value) return;
+  query.value.resolutionId = form.value.resolutionId;
+  if (currentGroup.value.groupsId) {
+    themeList.value = currentGroup.value.items;
+  }
+  getList();
+});
 </script>
 
 <style lang="scss" scoped>

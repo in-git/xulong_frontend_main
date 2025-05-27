@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
 export const reviewStatusList = [
   {
     title: "素材可用",

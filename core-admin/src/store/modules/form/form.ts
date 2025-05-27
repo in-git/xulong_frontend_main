@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import { getTableConfig } from "./data";
 
-// eslint-disable-next-line import/prefer-default-export
 export const formStore = defineStore("form", {
   state: () => {
     return {

@@ -205,7 +205,7 @@ const loadMore = () => {
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
-  // eslint-disable-next-line no-unused-expressions
+  no - unused - expressions;
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };

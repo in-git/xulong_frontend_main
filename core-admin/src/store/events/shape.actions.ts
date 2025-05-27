@@ -1,11 +1,10 @@
 import { IShapeProps } from "@/interface/shape/IShape";
 import { nanoid } from "nanoid";
-// eslint-disable-next-line import/no-cycle
+
 import { allowPaste, currentStage } from "@/data/bus/stage";
-// eslint-disable-next-line import/no-cycle
+
 import { copySet, currentShape, selectSet } from "../../data/bus/shapes";
 
-// eslint-disable-next-line import/no-cycle
 import { unredo } from "../undo.redo";
 
 /**
@@ -69,7 +68,7 @@ export const pasteShape = () => {
   if (!copySet.value) return;
   const newShape = JSON.parse(JSON.stringify(copySet.value));
   newShape.id = nanoid();
-  // eslint-disable-next-line no-use-before-define
+
   newShape.z = getMaxIndex() + 1;
   newShape.x += 1;
   newShape.y += 1;

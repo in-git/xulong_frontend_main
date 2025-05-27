@@ -5,10 +5,8 @@ import { IShapeProps } from '@/interface/shape/IShape';
  * */
 /* 设备属性颜色 */
 
-// eslint-disable-next-line import/no-cycle
 import { IShapeProps } from "./IShape";
 
-// eslint-disable-next-line no-shadow
 export enum IDeviceColor {
   BW = "0",
   BWR = "1",
@@ -16,7 +14,7 @@ export enum IDeviceColor {
   BWRY = "3"
 }
 /* 颜色合集 */
-// eslint-disable-next-line no-shadow
+
 export enum IColor {
   WHITE = "white",
   BLACK = "black",
@@ -24,7 +22,6 @@ export enum IColor {
   TRANSPARENT = "transparent"
 }
 
-// eslint-disable-next-line no-shadow
 export enum IBorderStyle {
   DASHED = "dashed",
   DOTTED = "dotted",

@@ -1,4 +1,3 @@
-/* eslint-disable import/prefer-default-export */
 import { setLang } from "@/i18n";
 import { userStore } from "@/store/modules/user/user";
 import { getUserProfile } from "../user";

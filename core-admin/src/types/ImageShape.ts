@@ -1,4 +1,4 @@
-// eslint-disable-next-line max-classes-per-file
+max - classes - per - file;
 import { IType } from "@/interface/shape/IShape";
 import { BaseShape } from "./BaseShape";
 

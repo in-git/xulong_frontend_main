@@ -1,4 +1,3 @@
-/* eslint-disable import/prefer-default-export */
 import { allowPaste } from "@/data/bus/stage";
 import { App } from "vue";
 

@@ -68,9 +68,7 @@ const patchField = (templateList: IShapeProps) => {
     /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
     if (e.type === "d-text") {
       const object: any = new DynamicText();
-      // eslint-disable-next-line no-restricted-syntax, guard-for-in
       for (const key in object) {
-        // eslint-disable-next-line no-prototype-builtins
         if (!e.hasOwnProperty(key)) {
           e[key] = object[key];
         }
@@ -125,9 +123,7 @@ const loadTemplate = async () => {
       }
     });
     const tempConfig: any = stageConfig.value;
-    // eslint-disable-next-line no-restricted-syntax
     for (const key in tempConfig) {
-      // eslint-disable-next-line no-prototype-builtins
       if (stage.hasOwnProperty(key)) {
         tempConfig[key] = stage[key];
       }

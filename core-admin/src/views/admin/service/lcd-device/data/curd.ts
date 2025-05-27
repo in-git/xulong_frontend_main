@@ -1,14 +1,16 @@
 import {
   deleteMedia,
+  fetchLabelOptions,
   fetchMediaList,
   getMediaById,
-  fetchLabelOptions,
   unboundMedia
 } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";
+import { queryModel } from "@/api/service/model/model";
 import { listTheme } from "@/api/service/theme/theme";
 import { getUserProfile } from "@/api/service/user";
-import { queryModel } from "@/api/service/model/model";
+import { deviceMode, dispatchParams, showDispatch } from "../../device/form";
+import { form as tagFrom } from "../../priceTag/data/form";
 import {
   canvasConfig,
   currentGroup,
@@ -17,9 +19,7 @@ import {
   selectedProductIds
 } from "../dispatch/data/data";
 import { dispatchModal, form, resetForm, showForm } from "./form";
-import { keys, labelOptions, librarySizeOptions, query, resolutionList, table } from "./table";
-import { deviceMode, dispatchParams, showDispatch } from "../../device/form";
-import { form as tagFrom } from "../../priceTag/data/form";
+import { keys, labelOptions, librarySizeOptions, query, table } from "./table";
 
 export const list = async () => {
   table.value.loading = true;
@@ -120,11 +120,11 @@ export const dispatch = async (record: Media) => {
       groupsId: targetGroupId,
       queryType: "0"
     });
-    // eslint-disable-next-line prefer-destructuring
+
     const targetGroup = data.rows[0];
 
     if (targetGroup) {
-      // eslint-disable-next-line no-unsafe-optional-chaining
+      no - unsafe - optional - chaining;
       const index = mediaData.ref?.length || 0;
       currentGroup.value = targetGroup;
       canvasConfig.value = targetGroup.items[index];

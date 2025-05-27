@@ -1,6 +1,5 @@
 import { TableColumnData } from "@arco-design/web-vue";
 
-// eslint-disable-next-line import/prefer-default-export
 export const columns: Array<TableColumnData> = [
   { title: "字段名", dataIndex: "fieldName" },
   { title: "店名", dataIndex: "storeName" },

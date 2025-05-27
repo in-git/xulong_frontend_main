@@ -9,7 +9,7 @@ const t = translate("商品信息");
 //     Message.success(result.msg);
 //   }
 // };
-// eslint-disable-next-line import/prefer-default-export
+
 export const shareOptions = [
   {
     title: "所有商品公开",

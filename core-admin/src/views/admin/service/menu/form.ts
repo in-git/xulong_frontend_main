@@ -26,7 +26,7 @@ const formObject: IMenu = {
   children: [],
   meta: undefined
 };
-// eslint-disable-next-line import/prefer-default-export
+
 export const formData = ref({
   ...formObject
 });

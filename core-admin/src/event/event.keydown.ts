@@ -67,7 +67,6 @@ const keydown = (e: KeyboardEvent) => {
       multipleSelectMode.value = !multipleSelectMode.value;
     }
 
-    // eslint-disable-next-line no-unused-expressions
     !!ctrlMap[e.key] && ctrlMap[e.key]();
   }
 

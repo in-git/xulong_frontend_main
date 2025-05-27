@@ -1,6 +1,5 @@
 const t = translate("价签管理");
 
-// eslint-disable-next-line import/prefer-default-export
 export const conditionOptions = [
   {
     label: "商品名称",

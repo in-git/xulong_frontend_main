@@ -1,8 +1,8 @@
 const td = translate("菜单");
-// eslint-disable-next-line import/prefer-default-export
+
 export function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
-  // eslint-disable-next-line no-restricted-syntax
+  no - restricted - syntax;
   for (const item of data) {
     if (item.parentId === parentId) {
       // item.menuName

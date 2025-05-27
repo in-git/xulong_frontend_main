@@ -1,8 +1,7 @@
-// eslint-disable-next-line import/no-cycle
-import { SvgEnumType } from '../SvgShape';
+import { SvgEnumType } from "../SvgShape";
 
 /* 线型SVG */
-// eslint-disable-next-line import/prefer-default-export
+
 export class LineSvgShape {
   /* 起点x */
   x1: number;
