@@ -96,17 +96,26 @@ const pageChange = (num: number) => {
 const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
   dispatchParams.value.templateId = item.templateId!;
-  console.log("有商品信息", dispatchParams.value.goodsList);
   /* 如果没有值，则判断是否携带价签的值 */
   const selectedLength = dispatchParams.value.goodsList.length;
-  if (selectedLength > 0) {
-    // 有商品信息,不处理
-  } else if (!item.goodsList) {
+  const valueLength = dispatchParams.value.selectedGoods.length;
+  if (!item.goodsList) {
     dispatchParams.value.goodsList = [generateList(1)];
   } else if (selectedLength < item.goodsList.length) {
-    dispatchParams.value.goodsList.push(generateList(selectedLength + 1));
+    if (item.goodsList) {
+      dispatchParams.value.goodsList = item.goodsList;
+    } else {
+      dispatchParams.value.goodsList.push(generateList(selectedLength + 1));
+    }
   } else if (selectedLength > item.goodsList.length) {
     dispatchParams.value.goodsList.pop();
+  } else if (valueLength > 0) {
+    dispatchParams.value.goodsList = dispatchParams.value.selectedGoods.map((v, i) => {
+      return {
+        label: String.fromCharCode(97 + i),
+        value: v
+      };
+    });
   }
   if (item.goodsList?.length === 1) {
     dispatchParams.value.currentScreen = "a";
@@ -122,11 +131,10 @@ watch(showDispatch, async (v) => {
     query.value.resolutionId = form.value.resolutionId ?? "";
     query.value.templateName = "";
     getList();
-  }
-
-  if (form.value.templateId) {
-    const data = await getTemplate(form.value.templateId);
-    selectItem(data.data);
+    if (form.value.templateId) {
+      const data = await getTemplate(form.value.templateId);
+      selectItem(data.data);
+    }
   }
 });
 </script>

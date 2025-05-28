@@ -19,7 +19,7 @@ function generateList(num: number): KV {
   const hasValue = dispatchParams.value.goodsList[num];
   return {
     label: String.fromCharCode(96 + num), // 97 是 'a' 的 ASCII 码
-    value: hasValue ? hasValue.value : ""
+    value: hasValue?.value || ""
   };
 }
 const dispatchParams = ref<DispatchParams>({

@@ -26,8 +26,6 @@
 <script setup lang="ts">
 import { preview, saveAndSend } from "@/api/service/priceTag/priceTag";
 
-import { Message } from "@arco-design/web-vue";
-
 import { boundMedia } from "@/api/service/lcd-device/lcd-device";
 import { list } from "../lcd-device/data/curd";
 import { form, stationList } from "../priceTag/data/form";
@@ -53,16 +51,13 @@ const save = async () => {
 
   try {
     if (deviceMode.value === "ink") {
-      const { code, msg } = await saveAndSend({
+      await saveAndSend({
         tagId,
         templateId,
         goodsId,
         stationId: stationId.value,
         goodsList: dispatchParams.value.goodsList
       });
-      if (code === 200) {
-        Message.success(msg);
-      }
     } else {
       await boundMedia({
         templateId,
