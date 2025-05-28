@@ -175,7 +175,6 @@ const underline = ref(false);
 const lineThrough = ref(false);
 
 function getArabic(number: number): any {
-  no - restricted - globals;
   if (isNaN(number)) {
     return number;
   }
@@ -200,7 +199,7 @@ function getArabic(number: number): any {
 const toArabic = () => {
   if (currentShape.value.arabic) {
     const number = getArabic(currentShape.value.text);
-    no - restricted - globals;
+
     if (isNaN(number)) {
       currentShape.value.text = number;
     }

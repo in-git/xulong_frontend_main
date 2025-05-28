@@ -205,7 +205,6 @@ const loadMore = () => {
  *
  * */
 const selectNav = (item: IShapeNavConfigProps) => {
-  no - unused - expressions;
   item.event && item.event();
   item.showSubItems = !item.showSubItems;
 };

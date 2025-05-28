@@ -58,7 +58,6 @@ export const getMaxIndex = (): number => {
 
   let maxZ = componentList.value?.[0].z;
 
-  no - restricted - syntax;
   for (const box of componentList.value) {
     if (box.z > maxZ) {
       maxZ = box.z;

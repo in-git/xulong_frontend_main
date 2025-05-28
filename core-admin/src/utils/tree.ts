@@ -2,7 +2,6 @@ const td = translate("菜单");
 
 export function buildTree(data: Array<any>, parentId = "0") {
   const result = [];
-  no - restricted - syntax;
   for (const item of data) {
     if (item.parentId === parentId) {
       // item.menuName

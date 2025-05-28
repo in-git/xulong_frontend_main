@@ -124,7 +124,6 @@ export const dispatch = async (record: Media) => {
     const targetGroup = data.rows[0];
 
     if (targetGroup) {
-      no - unsafe - optional - chaining;
       const index = mediaData.ref?.length || 0;
       currentGroup.value = targetGroup;
       canvasConfig.value = targetGroup.items[index];

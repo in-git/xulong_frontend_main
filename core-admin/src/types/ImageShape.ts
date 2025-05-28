@@ -1,4 +1,3 @@
-max - classes - per - file;
 import { IType } from "@/interface/shape/IShape";
 import { BaseShape } from "./BaseShape";
 
