@@ -57,7 +57,7 @@ import { ITemplate } from "@/api/service/template/types";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 import { IQuery } from "@/interface/http/IAxios";
 import { form } from "../priceTag/data/form";
-import { dispatchParams, generateList, showDispatch } from "./form";
+import { dispatchParams, showDispatch } from "./form";
 
 const t = translate("绑定下发");
 // const templateList = ref<Array<ITemplate>>([]);
@@ -97,29 +97,12 @@ const selectItem = async (item: ITemplate) => {
   form.value.templateId = item.templateId!;
   dispatchParams.value.templateId = item.templateId!;
   /* 如果没有值，则判断是否携带价签的值 */
-  const selectedLength = dispatchParams.value.goodsList.length;
-  const valueLength = dispatchParams.value.selectedGoods.length;
-  if (!item.goodsList) {
-    dispatchParams.value.goodsList = [generateList(1)];
-  } else if (selectedLength < item.goodsList.length) {
-    if (item.goodsList) {
-      dispatchParams.value.goodsList = item.goodsList;
-    } else {
-      dispatchParams.value.goodsList.push(generateList(selectedLength + 1));
-    }
-  } else if (selectedLength > item.goodsList.length) {
-    dispatchParams.value.goodsList.pop();
-  } else if (valueLength > 0) {
-    dispatchParams.value.goodsList = dispatchParams.value.selectedGoods.map((v, i) => {
-      return {
-        label: String.fromCharCode(97 + i),
-        value: v
-      };
-    });
-  }
-  if (item.goodsList?.length === 1) {
-    dispatchParams.value.currentScreen = "a";
-  }
+  dispatchParams.value.goodsList = (item.goodsList || []).map((v, i) => {
+    const data = dispatchParams.value.selectedGoods.at(i);
+    v.value = data;
+    return v;
+  });
+  dispatchParams.value.currentScreen = "a";
 };
 
 const search = () => {
@@ -133,6 +116,7 @@ watch(showDispatch, async (v) => {
     getList();
     if (form.value.templateId) {
       const data = await getTemplate(form.value.templateId);
+      data.data.goodsList = dispatchParams.value.goodsList;
       selectItem(data.data);
     }
   }
