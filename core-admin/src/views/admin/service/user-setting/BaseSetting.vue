@@ -7,9 +7,9 @@
         </a-button>
       </template>
       <div class="flex flex-col gap-2">
-        <div>uid: {{ saasData.uid }}</div>
-        <div>key: {{ saasData.key }}</div>
-        <div>sid: {{ saasData.sid }}</div>
+        <div>uid: {{ saasData?.uid }}</div>
+        <div>key: {{ saasData?.key }}</div>
+        <div>sid: {{ saasData?.sid }}</div>
       </div>
     </a-card>
   </div>
@@ -33,7 +33,7 @@ const saasData = ref({
 });
 const getSassInfo = async () => {
   const data = await saasInfo();
-  saasData.value = data.data;
+  saasData.value = data?.data;
 };
 const form = ref({
   userName: "",
