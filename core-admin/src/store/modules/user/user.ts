@@ -29,7 +29,8 @@ export const userStore = defineStore("user", {
         roles: [],
         roleIds: [],
         deptId: "",
-        storeNo: ""
+        storeNo: "",
+        storeName: ""
       },
       /* 用户的token */
       token: "",

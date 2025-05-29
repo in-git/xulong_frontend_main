@@ -27,11 +27,6 @@
             <span class="text-[12px] text-gray-500">Z</span>
           </template>
         </a-input-number>
-        <a-input-number v-model="currentShape.rotate">
-          <template #prepend>
-            <span class="text-[12px] text-gray-500">旋转</span>
-          </template>
-        </a-input-number>
       </div>
     </div>
 

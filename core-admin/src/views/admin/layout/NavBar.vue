@@ -1,7 +1,13 @@
 <template>
-  <div>
-    <a-tabs v-model:active-key="currentRouter" type="card-gutter" :editable="true" auto-switch @tab-click="changeRouter"
-      @delete="handleDelete">
+  <div class="pt-2 bg-white">
+    <a-tabs
+      v-model:active-key="currentRouter"
+      type="card-gutter"
+      :editable="true"
+      auto-switch
+      @tab-click="changeRouter"
+      @delete="handleDelete"
+    >
       <a-tab-pane v-for="item of store.routerList" :key="item.path" closable>
         <template #title>
           {{ t[item?.meta.title] || item?.meta.title || item?.title }}

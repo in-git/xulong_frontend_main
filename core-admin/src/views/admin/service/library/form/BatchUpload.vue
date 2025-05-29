@@ -1,6 +1,6 @@
 <template>
   <div>
-    <span v-auth>
+    <span v-if="false">
       <a-button @click="visible = true">{{ tc["批量上传"] }}</a-button>
     </span>
 
@@ -33,9 +33,9 @@
 
 <script setup lang="ts">
 import { getToken } from "@/store/modules/user/utils";
-import { libraryForm } from "../data/form";
-import { typeOptions, sizeOptions } from "../data/options";
 import { RequestOption } from "@arco-design/web-vue";
+import { libraryForm } from "../data/form";
+import { sizeOptions, typeOptions } from "../data/options";
 import { checkResource, createMediaForm, uploadMediaFile } from "./utils";
 const t = translate("素材库");
 const tc = translate("公共模块");

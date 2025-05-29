@@ -87,7 +87,10 @@
       <a-card v-else-if="step === 3" :title="tc['选择时间']" :body-style="bodyStyle">
         <template #title>
           <div>
-            <a-radio-group v-model="form.timeType" :options="planOptions"></a-radio-group>
+            <a-radio-group
+              v-model="form.timeType"
+              :options="translateOptions(planOptions, '定时任务')"
+            ></a-radio-group>
           </div>
         </template>
         <div class="flex gap-2 flex-col">

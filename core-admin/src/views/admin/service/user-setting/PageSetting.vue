@@ -2,6 +2,12 @@
   <a-card>
     <a-form :model="storeConfig" auto-label-width @submit-success="submit">
       <a-card :bordered="false">
+        <a-form-item :label="t['门店名称']">
+          <div class="flex">
+            <a-input v-model="store.user.storeName"></a-input>
+            <a-button @click="changeStoreName" type="primary">{{ tc["修改"] }}</a-button>
+          </div>
+        </a-form-item>
         <a-form-item
           field="title"
           :label="t['网页标题']"
@@ -60,11 +66,12 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import { updateDetails } from "@/api/service/store/store";
+import { editStore, updateDetails, updateStore } from "@/api/service/store/store";
 
+import { userStore } from "@/store/modules/user/user";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { storeConfig, themeOptions } from "../../system/system";
-
+const store = userStore();
 const showFileSelector = ref();
 const t = translate("用户管理");
 const tc = translate("公共模块");
@@ -78,6 +85,13 @@ const setAvatar = (library: Library[]) => {
   if (library[0] && library[0].uri) {
     storeConfig.value.logo = library[0].uri;
   }
+};
+
+const changeStoreName = async () => {
+  const { data } = await editStore(store.user.deptId);
+  console.log(data);
+  data.storeName = store.user.storeName;
+  updateStore(data);
 };
 </script>
 

@@ -27,11 +27,11 @@
     >
       <template #optional="{ record }">
         <a-dropdown-button size="mini" @click.stop="allow(record.resId)">
-          通过
+          {{ t["通过"] }}
           <template #content>
             <a-menu style="width: 120px">
-              <a-menu-item @click="delLibrary(record.resId)"> 删除 </a-menu-item>
-              <a-menu-item @click="reject(record.resId)"> 驳回 </a-menu-item>
+              <a-menu-item @click="delLibrary(record.resId)"> {{ tc["删除"] }} </a-menu-item>
+              <a-menu-item @click="reject(record.resId)"> {{ t["驳回"] }} </a-menu-item>
             </a-menu>
           </template>
         </a-dropdown-button>
@@ -48,7 +48,7 @@
       </template>
       <template #status="{ record }">
         <a-badge :color="getStatus(record.status).color"></a-badge>
-        {{ getStatus(record.status).title }}
+        {{ t[getStatus(record.status).title] }}
       </template>
     </a-table>
     <Reject></Reject>
@@ -65,6 +65,8 @@ import { reviewStatusList } from "../data/options";
 import { reasonForm, showRejectModal } from "./reject-form/data";
 import Reject from "./reject-form/Reject.vue";
 
+const tc = translate("公共模块");
+const t = translate("素材审核");
 onMounted(() => {
   getLibraryList();
 });

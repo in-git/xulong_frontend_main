@@ -45,12 +45,8 @@
         </a-form-item>
         <a-form-item :label="t['共享']">
           <a-button-group>
-            <a-button
-              v-for="(item, key) in translateOptions(shareOptions, '公共模块')"
-              :key="key"
-              @click="item.action"
-            >
-              {{ item.title }}
+            <a-button v-for="(item, key) in shareOptions" :key="key" @click="item.action">
+              {{ t[item.title] }}
             </a-button>
           </a-button-group>
         </a-form-item>

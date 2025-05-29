@@ -21,6 +21,7 @@ export interface IUser {
   password?: string;
   deptId: string;
   storeNo: string;
+  storeName: string;
 }
 export interface Role {
   roleName: string;

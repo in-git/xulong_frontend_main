@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/types/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
 import { IStore } from "./types";
 
 // 查询门店列表
@@ -24,6 +24,7 @@ export function editStore(id: string) {
     method: "get"
   });
 }
+
 // 新增门店
 export function addStore(data: IStore) {
   return http.request({

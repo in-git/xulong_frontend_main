@@ -39,7 +39,7 @@
 
       <template #color="{ record }">
         <a-tag>
-          {{ deviceColorList[record.color]?.label }}
+          {{ tc[deviceColorList[record.color]?.label] }}
         </a-tag>
       </template>
       <template #mode="{ record }">

@@ -1,14 +1,12 @@
 <template>
-  <div class="flex gap-4 overflow-hidden h-screen">
+  <div class="flex overflow-hidden h-screen">
     <SidebarVue />
     <div class="flex-1 h-full w-full overflow-auto">
-      <div class="sticky top-0 bg-white z-100">
+      <div class="sticky top-0 z-100">
         <HeadRight />
         <NavBar />
       </div>
-      <div class="py-3">
-        <router-view></router-view>
-      </div>
+      <router-view class="py-3"></router-view>
     </div>
   </div>
 </template>
