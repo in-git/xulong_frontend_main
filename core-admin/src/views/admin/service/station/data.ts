@@ -6,7 +6,7 @@ import { useQuery } from "@/hook/useTableConfig";
 export const stationLoading = ref(true);
 export const showStation = ref(false);
 
-export const stationQuery = useQuery({
+export const stationQuery = useQuery<Station>({
   scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB,
   isAsc: "desc",
   orderByColumn: "station_id",
@@ -40,4 +40,4 @@ const searchStation = () => {
   stationQuery.value.pageNum = 1;
   getStationList();
 };
-export { searchStation, resetQuery };
+export { resetQuery, searchStation };

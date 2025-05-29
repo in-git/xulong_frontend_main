@@ -78,9 +78,9 @@
 
       <div class="flex justify-between">
         <div class="flex gap-3">
-          <div v-auth>
+          <div v-management>
             <a-button type="primary" @click="create">
-              {{ tc["新建"] }}
+              {{ tc["新增"] }}
               <template #icon>
                 <IconPlus />
               </template>
@@ -119,20 +119,20 @@ import {
   automaticGrouping,
   deviceConfig,
   lcdManifest,
-  lcdRelations,
-  lcdRecover
+  lcdRecover,
+  lcdRelations
 } from "@/api/service/lcd-device/lcd-device";
 
-import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
+import Scope from "@/components/selector/Scope.vue";
+import StoreSelector from "@/components/selector/StoreSelector.vue";
+import { onlineOptions } from "@/data/system/options";
 import { translateOptions } from "@/utils/form";
+import { Message } from "@arco-design/web-vue";
+import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
+import Transfer from "../bulk-options/Transfer.vue";
 import { create, list } from "../data/curd";
 import { keys, query, resetQuery } from "../data/table";
 import Time from "./Time.vue";
-import { onlineOptions } from "@/data/system/options";
-import Scope from "@/components/selector/Scope.vue";
-import StoreSelector from "@/components/selector/StoreSelector.vue";
-import { Message } from "@arco-design/web-vue";
-import Transfer from "../bulk-options/Transfer.vue";
 
 const displayLink = ref();
 

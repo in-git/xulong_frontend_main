@@ -16,6 +16,7 @@ interface UserStore {
   roleGroup: string;
   oss: boolean;
   token: string;
+  manager: "Y" | undefined;
 }
 
 export const userStore = defineStore("user", {
@@ -31,6 +32,7 @@ export const userStore = defineStore("user", {
         deptId: "",
         storeNo: ""
       },
+      manager: undefined,
       /* 用户的token */
       token: "",
       paths: [],
