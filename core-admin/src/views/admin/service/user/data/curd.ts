@@ -21,6 +21,7 @@ export const editUser = async (id?: string) => {
 };
 
 export const create = async () => {
+  userForm.value.userId = "";
   const data = await listRole();
   userData.value.roles = data.data;
   resetForm();
@@ -28,8 +29,8 @@ export const create = async () => {
 };
 
 export const del = async (id?: string) => {
-  const ids = [id!] || keys.value;
-  const data = await delUser(ids);
+  const ids = [id!];
+  await delUser(ids);
   await fetchListUser();
   keys.value = [];
 };
