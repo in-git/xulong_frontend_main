@@ -14,8 +14,8 @@
     <a-card :title="t['选择模板']" class="mt-4">
       <ul class="list flex flex-col gap-4">
         <li class="flex gap-4">
-          <div class="flex-1">尺寸</div>
-          <div class="flex-1">模板</div>
+          <div class="flex-1">{{ t["尺寸"] }}</div>
+          <div class="flex-1">{{ t["选择模板"] }}</div>
         </li>
         <li v-for="(item, key) in templateList" v-show="item.options" :key="key" class="flex gap-4">
           <div class="text-nowrap flex-1">

@@ -135,9 +135,9 @@
         <a-form-item field="time" :label="t['闪灯次数']">
           <a-input-number :min="0" v-model="form.times"></a-input-number>
         </a-form-item>
-        <a-form-item field="time" :label="t['闪灯频率']">
+        <!-- <a-form-item field="time" :label="t['闪灯频率']">
           <a-input-number :min="0" v-model="form.frequency"></a-input-number>
-        </a-form-item>
+        </a-form-item> -->
 
         <a-form-item field="time" :label="t['闪灯颜色']">
           <a-radio-group

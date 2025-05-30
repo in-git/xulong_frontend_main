@@ -25,7 +25,7 @@
           showCheckedAll: true,
           onlyCurrent: false
         }"
-        :columns="translateColumns(goodColumns, '商品模块')"
+        :columns="translateColumns(goodColumns, '商品信息')"
         :data="goodsList"
         row-key="goodsId"
         :pagination="{
@@ -85,7 +85,7 @@ const getCategory = async () => {
       pageNum: 1,
       pageSize: 10
     });
-    categoryList.value = data.rows.map((e) => {
+    categoryList.value = data.rows.map((e: any) => {
       return {
         label: e.categoryName,
         value: e.categoryName

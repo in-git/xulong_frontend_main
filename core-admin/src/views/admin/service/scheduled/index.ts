@@ -74,8 +74,8 @@ export const typeOptions = [
   }
 ];
 export const getType = (type: string) => {
-  return planOptions.find((e) => {
-    if (e.value === type) {
+  return translateOptions(planOptions, "定时任务").find((e) => {
+    if (e.value == type) {
       return e;
     }
   });
