@@ -28,7 +28,7 @@ export const create = async () => {
 };
 
 export const del = async (id?: string) => {
-  const ids = [id!] || keys.value;
+  const ids = [id!];
   const data = await delUser(ids);
   await fetchListUser();
   keys.value = [];

@@ -19,11 +19,13 @@ export const userObj = {
   roles: [],
   roleIds: [],
   deptId: "",
+  storeName: "",
   storeNo: "",
   platform: ""
 };
 export const userForm = ref<IUser>({
-  ...userObj
+  ...userObj,
+  storeName: ""
 });
 export const resetForm = () => {
   userForm.value = {

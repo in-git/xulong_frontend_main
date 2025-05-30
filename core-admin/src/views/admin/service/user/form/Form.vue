@@ -58,7 +58,7 @@ const loading = ref(false);
 const submit = async () => {
   loading.value = true;
   userForm.value.roleIds = userData.value.roleIds;
-  if (userData.value.user?.userId) {
+  if (userForm.value.userId) {
     await updateUser(userForm.value);
   } else {
     await addUser(userForm.value);
