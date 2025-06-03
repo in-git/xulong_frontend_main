@@ -69,7 +69,7 @@ const getList = async () => {
   query.value.pageSize = 10;
   data.rows.unshift({
     id: store.user.deptId,
-    storeName: "本门店",
+    storeName: t.value["本门店"],
     storeManager: store.user.userName,
     storeNo: store.user.storeNo || ""
   });

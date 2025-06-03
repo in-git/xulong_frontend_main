@@ -61,8 +61,10 @@
           }}
         </template>
         <template #actions="{ record }">
-          <a-link @click="reissue(record)">{{ t["补发"] }}</a-link>
-          <a-tag class="mr-2" type="primary" @click="getDetail(record)">{{ t["详情"] }} </a-tag>
+          <a-button @click="reissue(record)">{{ t["补发"] }}</a-button>
+          <a-button class="mr-2" type="primary" @click="getDetail(record)"
+            >{{ t["详情"] }}
+          </a-button>
         </template>
       </a-table>
     </a-card>
@@ -162,9 +164,9 @@ const getDetail = async (record: QueueGroup) => {
   modelVisible.value = true;
   batchName.value = record.batchName;
 
-  if (detailsRef.value) {
-    detailsRef.value.getListByBatchName(record.batchName);
-  }
+  // if (detailsRef.value) {
+  //   detailsRef.value.getListByBatchName(record.batchName);
+  // }
 };
 const columns = computed(() => {
   return groupColumns.map((e) => {

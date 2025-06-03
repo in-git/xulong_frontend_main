@@ -26,10 +26,8 @@ const route = useRoute();
 const userInfo = userStore();
 /*
 
-完善这个方法
 在 treeArray中找到 name=target的那一项，
 并且返回一个完整的搜索路径：[父级,子级]
-
 */
 function bfcTraversal(treeArray: RouterMenu[], target: string): RouterMenu[] {
   if (!treeArray || treeArray.length === 0) return [];

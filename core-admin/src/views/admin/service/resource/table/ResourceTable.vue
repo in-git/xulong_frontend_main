@@ -1,5 +1,5 @@
 <template>
-  <div class="table-container">
+  <div>
     <a-card
       :bordered="false"
       :body-style="{ padding: '0 12px' }"

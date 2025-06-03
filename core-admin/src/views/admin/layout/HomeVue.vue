@@ -6,7 +6,7 @@
         <HeadRight />
         <NavBar />
       </div>
-      <router-view class="py-3"></router-view>
+      <router-view class="py-3 px-2"></router-view>
     </div>
   </div>
 </template>

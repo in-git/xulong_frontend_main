@@ -94,6 +94,7 @@ const tc = translate("公共模块");
 const tableConfig = getQueueTableConfig();
 const loading = ref(true);
 const props = defineProps<{
+  /* 标签 */
   tagCode?: string;
   batchName?: string;
 }>();
@@ -132,18 +133,24 @@ const columnsData = computed(() => {
   });
 });
 
-onMounted(() => {
-  getList();
-});
+watch(
+  props,
+  () => {
+    if (props.tagCode) {
+      query.value.tagCode = props.tagCode;
+    }
+    if (props.batchName) {
+      query.value.batchName = props.batchName;
+    }
+    console.log("两次");
 
-watch(props, () => {
-  if (!props.tagCode) {
-    return;
+    getList();
+  },
+  {
+    deep: true,
+    immediate: true
   }
-  query.value.tagCode = props.tagCode;
-
-  getList();
-});
+);
 function pageChange(index: number) {
   query.value.pageNum = index;
   getList();
@@ -157,7 +164,7 @@ async function delByIds() {
 }
 
 const retry = async (item: QueueItem) => {
-  const result = await reissue(item.queueId);
+  await reissue(item.queueId);
   getList();
 };
 
