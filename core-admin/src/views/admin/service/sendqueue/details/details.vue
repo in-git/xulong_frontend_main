@@ -142,8 +142,6 @@ watch(
     if (props.batchName) {
       query.value.batchName = props.batchName;
     }
-    console.log("两次");
-
     getList();
   },
   {

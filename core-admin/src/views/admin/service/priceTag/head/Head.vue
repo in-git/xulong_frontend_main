@@ -3,13 +3,23 @@
     <div class="flex gap-4">
       <FormItem>
         <div class="label">{{ t["店名"] }}</div>
-        <div class="w-[200px]">
+        <div class="w-[120px]">
           <StoreSelector @change="emit('search')" mode="select" v-model="query.filterId" />
         </div>
       </FormItem>
       <FormItem>
+        <div class="label">{{ t["价签状态"] }}</div>
+        <div class="w-[120px]">
+          <a-select
+            @change="emit('search')"
+            v-model="query.status"
+            :options="translateOptions(onlineOptions, '价签管理')"
+          ></a-select>
+        </div>
+      </FormItem>
+      <FormItem>
         <div class="label">{{ t["分辨率"] }}</div>
-        <div class="w-[200px]">
+        <div class="w-[120px]">
           <ModelOptions @change="emit('search')" v-model="query.tagModel"></ModelOptions>
         </div>
       </FormItem>
@@ -52,6 +62,7 @@
 
 <script setup lang="ts">
 import { downloadFile, manifestFile, relations } from "@/api/service/priceTag/priceTag";
+import { onlineOptions } from "@/data/system/options";
 import { IQuery } from "@/interface/http/IAxios";
 import BatchBindingOfTags from "../BatchBindingOfTags.vue";
 import Upgrade from "./upgrade.vue";

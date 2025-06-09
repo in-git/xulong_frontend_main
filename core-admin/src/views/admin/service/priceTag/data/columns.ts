@@ -22,20 +22,19 @@ export const columns: Array<TableColumnData> = [
   {
     title: "价签状态",
     dataIndex: "status",
-    width: 100,
-    filterable: {
-      filters: [
-        {
-          text: t.value?.["在线"],
-          value: "0"
-        },
-        {
-          text: t.value?.["离线"],
-          value: "1"
-        }
-      ],
-      filter: null as any
-    }
+    width: 100
+    // filterable: {
+    //   filters: [
+    //     {
+    //       text: t.value?.["在线"],
+    //       value: "0"
+    //     },
+    //     {
+    //       text: t.value?.["离线"],
+    //       value: "1"
+    //     }
+    //   ]
+    // }
   },
   {
     title: "价签尺寸",
