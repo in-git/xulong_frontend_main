@@ -8,7 +8,11 @@
       </a-input-number>
     </div>
     <div>
-      <a-select v-model="props.config.color" :options="lightColor" :placeholder="t['颜色']">
+      <a-select
+        v-model="props.config.color"
+        :options="translateOptions(lightColor, '公共模块')"
+        :placeholder="t['颜色']"
+      >
         <template #prefix>
           <div>{{ t["颜色"] }}</div>
         </template>
