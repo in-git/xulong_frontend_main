@@ -1,7 +1,7 @@
 import vue from '@vitejs/plugin-vue';
 import autoprefixer from 'autoprefixer';
 import { codeInspectorPlugin } from 'code-inspector-plugin';
-import tailwindcss from 'tailwindcss';
+import UnoCss from 'unocss/vite';
 import AutoImport from 'unplugin-auto-import/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import Components from 'unplugin-vue-components/vite';
@@ -17,6 +17,7 @@ export default defineConfig(() => {
       codeInspectorPlugin({
         bundler: 'vite',
       }),
+      UnoCss({ configFile: './uno.config.ts' }),
       AutoImport({
         dts: 'src/auto-imports.d.ts',
         imports: ['vue', 'vue-router', 'pinia', 'vue-i18n'],
@@ -55,7 +56,7 @@ export default defineConfig(() => {
         api: 'modern-compiler', // or 'modern'
       },
       postcss: {
-        plugins: [tailwindcss, autoprefixer],
+        plugins: [autoprefixer],
       } as any,
     },
     optimizeDeps: {

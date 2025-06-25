@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-layout class="h-screen">
-      <Header></Header>
+      <Header title="Acquisition tool"></Header>
       <a-layout-content class="p-4 h-full">
         <a-row :gutter="12" class="h-full">
           <a-col :span="8" class="h-full">
@@ -49,17 +49,17 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import '../init';
-import { mainForm, resetMainForm } from './index';
-import { pageConfig } from '../init';
-import User from './user/User.vue';
-import { userList } from './user/data';
 import { useCloned } from '@vueuse/core';
 import { message } from 'ant-design-vue';
+import { onMounted } from 'vue';
+import '../init';
+import { pageConfig } from '../init';
 import History from './history/History.vue';
+import { mainForm, resetMainForm } from './index';
 import Preview from './preview/Preview.vue';
-import Header from './header/Header.vue';
+import User from './user/User.vue';
+import { userList } from './user/data';
+
 import { abutment, initialize } from '@/api/modules';
 import type { AbutmentResponse } from '@/api/modules/types';
 
