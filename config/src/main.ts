@@ -5,16 +5,19 @@ import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
 import App from './App.vue';
-import './style/index.scss';
+import i18n, { fetchTranslateFile } from './i18';
 import router from './router';
-import i18n from './i18';
+import './style/index.scss';
 
 const app = createApp(App);
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedstate);
-
-app.use(i18n);
-app.use(Antd);
-app.use(router);
-app.use(pinia);
+const bootstrap = async () => {
+  await fetchTranslateFile();
+  app.use(i18n);
+  app.use(Antd);
+  app.use(router);
+  app.use(pinia);
+};
+await bootstrap();
 app.mount('#app');

@@ -4,10 +4,20 @@ export default createRouter({
   history: createWebHashHistory(),
   routes: [
     {
-      path: '/',
-      name: 'main',
-      component: () => import('@/views/main/Main.vue'),
+      path: '/acquisitionTool',
+      name: 'acquisitionTool',
+      component: () => import('@/views/AcquisitionTool/Main.vue'),
       children: [],
+    },
+    {
+      path: '/',
+      name: 'home',
+      component: () => import('@/views/Home/index.vue'),
+    },
+    {
+      path: '/station',
+      name: 'station',
+      component: () => import('@/views/Station/index.vue'),
     },
   ],
 });

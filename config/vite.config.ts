@@ -39,6 +39,7 @@ export default defineConfig(() => {
         ],
       }),
     ],
+    assetsInclude: ['**/*.xlsx', '**/*.xls'],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

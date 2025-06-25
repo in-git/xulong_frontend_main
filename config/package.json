@@ -16,6 +16,7 @@
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
     "@cyhnkckali/vue3-color-picker": "^1.1.9",
+    "@types/xlsx": "^0.0.36",
     "@vueup/vue-quill": "latest",
     "@vueuse/core": "^10.11.1",
     "@vueuse/integrations": "^10.11.1",
@@ -44,7 +45,8 @@
     "vue-responsive-video-background-player": "^2.3.1",
     "vue-router": "^4.4.5",
     "vue3-sfc-loader": "^0.9.5",
-    "vue3-tree-org": "^4.2.2"
+    "vue3-tree-org": "^4.2.2",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^20.16.7",
