@@ -48,8 +48,6 @@ export interface IStage {
   showRule: boolean;
   /* 使用自定义尺寸 */
   customSize: boolean;
-  /* 是否显示辅助线 */
-  showSubline: boolean;
   /* 是否显示宽度信息 */
   showSize: boolean;
   /* 镂空手柄 */
@@ -63,7 +61,7 @@ export interface IStage {
   /* 如果存服务器上加载,则会填写这个字段 */
   templateId: string;
   /* 模板颜色，需要删除 */
-  templateColor: string;
+  // templateColor: string;
   /* 商品ID */
   goodsId: string;
   /* 屏幕类型 */

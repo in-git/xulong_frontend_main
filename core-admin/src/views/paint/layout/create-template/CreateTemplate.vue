@@ -11,7 +11,7 @@
 
             <div class="flex justify-between items-center">
               <div>LCD</div>
-              <a-checkbox @change="setResolution" v-model="stageConfig.lcd"></a-checkbox>
+              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
             </div>
           </div>
           <div>
@@ -110,7 +110,6 @@ const getDeviceList = async () => {
 const props = defineProps<{
   show: boolean;
 }>();
-const setResolution = () => {};
 const selectResolution = (item: ResolutionModal) => {
   currentStage.value.components = [];
   propMode.value = true;

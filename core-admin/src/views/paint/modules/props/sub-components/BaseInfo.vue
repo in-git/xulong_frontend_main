@@ -21,13 +21,16 @@
           <span class="text-[12px] text-gray-500">H</span>
         </template>
       </a-input-number>
-      <div class="flex">
-        <a-input-number v-model="currentShape.z">
-          <template #prepend>
-            <span class="text-[12px] text-gray-500">Z</span>
-          </template>
-        </a-input-number>
-      </div>
+      <a-input-number v-model="currentShape.z">
+        <template #prepend>
+          <span class="text-[12px] text-gray-500">Z</span>
+        </template>
+      </a-input-number>
+      <a-input-number v-model="currentShape.rotate">
+        <template #prepend>
+          <span class="text-[12px] text-gray-500">R</span>
+        </template>
+      </a-input-number>
     </div>
 
     <div>
@@ -78,9 +81,9 @@ const flip = (data: any) => {
   currentShape.value.flipX = data.flipX;
   currentShape.value.swap = data.swap;
   currentShape.value.rotate = data.rotate;
-  if (currentShape.value.rotate !== 0) {
-    currentShape.value.parent = false;
-  }
+  // if (currentShape.value.rotate !== 0) {
+  //   currentShape.value.parent = false;
+  // }
 };
 </script>
 

@@ -25,11 +25,12 @@ export class Barcode extends BaseShape {
   encoding: "CODE128" | "ean13";
 
   constructor() {
-    super(IType.BARCODE);
+    super();
     this.bgcolor = IColor.WHITE;
     this.showText = false;
     this.text = "1010";
     this.textColor = IColor.BLACK;
+    this.type = IType.BARCODE;
     this.margin = 0;
     this.src = "";
     this.w = 80;
@@ -37,7 +38,6 @@ export class Barcode extends BaseShape {
     this.rotate = 0;
     this.encoding = "CODE128";
     // this.lockAspectRatio = true;
-    this.icon = "upc-scan";
     this.handles = ["tr", "tl", "bl", "br"];
   }
 }

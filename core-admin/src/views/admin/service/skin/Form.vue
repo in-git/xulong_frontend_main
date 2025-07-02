@@ -61,14 +61,13 @@
 </template>
 
 <script setup lang="ts">
-import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { FieldRule } from "@arco-design/web-vue";
-import FileSelector from "../../components/file-selector/FileSelector.vue";
-import { IconDelete, IconPlus } from "@arco-design/web-vue/es/icon";
 import { Library } from "@/api/service/library/types";
 import { addSkins, ISkin, ISkinItem, updateSkins } from "@/api/service/skin";
 import { QueryTheme } from "@/api/service/theme/types";
-import { getTheme } from "@/api/service/theme/theme";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { FieldRule } from "@arco-design/web-vue";
+import { IconDelete, IconPlus } from "@arco-design/web-vue/es/icon";
+import FileSelector from "../../components/file-selector/FileSelector.vue";
 
 let rawObj = {
   skinId: "",
@@ -99,9 +98,6 @@ const formRef = ref();
 const setGroup = async (data: QueryTheme) => {
   form.value.skinList = [];
   form.value.groupsId = data.groupsId;
-  console.log(data);
-  const theme = await getTheme(data.groupsId);
-  console.log(theme);
   data.items.forEach((v, k) => {
     let skinItem: ISkinItem = {
       skinIndex: k,

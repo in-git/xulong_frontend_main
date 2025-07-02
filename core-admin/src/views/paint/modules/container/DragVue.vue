@@ -1,38 +1,27 @@
 <template>
   <div id="drag-parent" class="drag-parent relative w-full h-full" @mousedown="parentMousedown">
     <VueDraggable
-      v-for="item in currentStage.components"
-      v-show="item.show"
-      :id="item.id"
+      v-for="(item, i) in currentStage.components"
       :key="item.id"
-      v-model:w="item.w"
-      v-model:h="item.h"
-      v-model:x="item.x"
-      v-model:y="item.y"
-      :scale="currentStage.scale"
-      :parent="item.parent"
-      :z="item.z"
-      :axis="item.axis"
-      :min-height="item.minHeight"
-      :min-width="item.minHeight"
-      :disable-user-select="item.disableUserSelect"
-      :lock-aspect-ratio="item.lockAspectRatio"
-      :class="['drag-item']"
-      :rotate="item.rotate"
-      class-name-active="drag-active"
-      :handles="item.handles"
-      :data-id="item.id"
-      :draggable="item.draggable && !stageConfig.draggable && !item.lock && !item.edit"
-      :resizable="!item.lock && item.resizable"
-      @activated="activated(item)"
-      @mouseup="mouseup(item)"
-      @deactivated="deactivated"
+      :controller="item"
+      @selected="activated(item)"
+      :zoom="currentStage.scale"
       @contextmenu="createContextmenu(item)"
+      @drag="update"
+      @resize="update"
+      @rotate="update"
       data-contextmenu
+      data-shape="drag"
+      :data-id="item.id"
+      :active="item.id === currentShape.id"
     >
-      <div v-if="stageConfig.showOutline" class="auxiliary-line w-full h-full"></div>
       <!-- 矩形 -->
-      <div v-if="item.type === 'rect'" data-shape="rect" :style="componentStyle(item)"></div>
+      <div
+        v-if="item.type === 'rect'"
+        class="h-full w-full"
+        data-shape="rect"
+        :style="componentStyle(item)"
+      ></div>
       <!-- 视频类型 -->
       <div
         v-if="item.type.includes('video')"
@@ -119,7 +108,7 @@
         class="w-full h-full"
       >
         <div class="w-full h-full" v-if="item.type === 'barcode'">
-          <img :src="item.src" class="w-full h-full" />
+          <img :src="item.src" :draggable="false" class="w-full h-full" />
         </div>
         <div v-else class="center h-full">
           <IconScan />
@@ -127,14 +116,19 @@
       </div>
 
       <!-- 图片 -->
-      <div v-if="item.type.includes('image')" :style="componentStyle(item)" data-shape="image">
+      <div
+        v-if="item.type.includes('image')"
+        :style="componentStyle(item)"
+        data-shape="image"
+        class="h-full w-full"
+      >
         <div class="w-full h-full" v-if="item.type === 'image'">
           <!-- 没有图片 -->
           <div v-if="!item.cacheSrc" class="text-[12px] center no-image" @dblclick="setImage">
             <div>{{ t["上传"] }}</div>
           </div>
-          <div v-else :style="{ transform: `rotate(${item.rotate}deg)` }" @dblclick="setImage">
-            <img :src="item.cacheSrc" :width="item.w" :height="item.h" />
+          <div v-else @dblclick="setImage">
+            <img :draggable="false" :src="item.cacheSrc" :width="item.w" :height="item.h" />
           </div>
         </div>
         <div v-else class="h-full w-full center">
@@ -146,13 +140,12 @@
 </template>
 
 <script setup lang="ts">
-import VueDraggable from "@/components/drag/DraggableResizableVue3.vue";
+import VueDraggable from "@/components/draggable/index.vue";
 
 import { addIdInSet, currentShape } from "@/data/bus/shapes";
 import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
 
 import { IShapeProps } from "@/interface/shape/IShape";
-import { updateShape } from "@/store/events/shape.actions";
 import { CSSProperties } from "vue";
 import { contextmenuData } from "../../layout/bus";
 import { setImage, setVideo } from "./shape-config/image.event";
@@ -165,27 +158,17 @@ const t = translate("模板模块");
  * */
 const activated = (item: IShapeProps) => {
   currentShape.value = item;
+  console.log(item);
+
   addIdInSet(item);
   /* 设置成组件模式 */
   setComponentMode();
   stageConfig.value.showSize = true;
 };
-
-/**
- * 注释: 鼠标抬起触发
- *
- * */
-const mouseup = (item: any) => {
-  updateShape(currentShape.value);
+const update = (item: IShapeProps) => {
+  currentShape.value = item;
 };
 
-/**
- * 注释: 失焦触发
- *
- * */
-const deactivated = () => {
-  stageConfig.value.showSize = false;
-};
 /**
  * 注释:主要用于显示边框
  *
@@ -205,6 +188,7 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
 const createContextmenu = (shape: IShapeProps) => {
   const e = window.event as MouseEvent;
   currentShape.value = shape;
+  console.log(e.x);
 
   contextmenuData.value.x = e.x;
   contextmenuData.value.y = e.y;

@@ -140,8 +140,9 @@ const mousedown = (event: MouseEvent) => {
   const ox = event.x - offsetDom.value.left;
   const oy = event.y - offsetDom.value.top;
   const target = event.target as HTMLElement;
+
   const isInTheDragBox = target.closest("[data-shape]");
-  const allowToSelect = target.closest(".drag-container");
+  const allowToSelect = target.classList.contains("drag-container");
   if (!isInTheDragBox) {
     /* 当点击的不是组件，设成画布模式 */
     setStageMode();
@@ -228,6 +229,7 @@ const mousedown = (event: MouseEvent) => {
         const isCollision = collide(subRect, selectionRect);
         /* 当检测到冲突 */
         const id = dom.getAttribute("data-id");
+
         if (!id) return;
         if (isCollision) {
           selectSet.value.add(id);

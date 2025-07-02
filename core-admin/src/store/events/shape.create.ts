@@ -1,12 +1,12 @@
-import { IShapeProps, IType } from "@/interface/shape/IShape";
-import { getTextDomRect } from "@/utils/dom.utils";
-import { nanoid } from "nanoid";
 import { previewBarCode, previewQrCode } from "@/api/service/utils";
+import { IShapeProps, IType } from "@/interface/shape/IShape";
 import { Barcode, DBarcode } from "@/types/Barcode";
 import { DImageShape, ImageShape } from "@/types/ImageShape";
 import { DQrcode, Qrcode } from "@/types/Qrcode";
 import { RectShape } from "@/types/RectShape";
 import { DynamicText, TextShape } from "@/types/TextShape";
+import { getTextDomRect } from "@/utils/dom.utils";
+import { nanoid } from "nanoid";
 import { currentStage } from "../../data/bus/stage";
 import { addShape, getMaxIndex } from "./shape.actions";
 
@@ -79,7 +79,7 @@ export const createBarcode = async () => {
     w: barcode.w,
     h: barcode.h,
     margin: barcode.margin,
-    rotate: "0"
+    rotate: 0
   });
   if (qrcode.code === 200) {
     barcode.src = qrcode.data;

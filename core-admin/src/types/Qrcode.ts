@@ -24,7 +24,7 @@ export class Qrcode extends BaseShape {
   errorCorrectionLevel: string;
 
   constructor() {
-    super(IType.QRCODE);
+    super();
     this.src = "";
     this.text = "1010";
     this.size = 40;
@@ -32,12 +32,10 @@ export class Qrcode extends BaseShape {
     this.textColor = IColor.BLACK;
     this.margin = 0;
     this.errorCorrectionLevel = "H";
-    this.icon = "";
     this.w = this.size;
     this.h = this.size;
     this.type = IType.QRCODE;
     this.lockAspectRatio = true;
-    this.icon = "qr-code";
     this.handles = ["tr", "tl", "bl", "br"];
   }
 }

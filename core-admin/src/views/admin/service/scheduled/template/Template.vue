@@ -108,8 +108,6 @@ const finished = async () => {
         return item.split(" ")[0];
       }) || [];
   } else if (form.value.type === "3") {
-    console.log(form.value.work);
-
     details.work = form.value.work;
   }
 
@@ -125,8 +123,6 @@ const finished = async () => {
     Message.warning(t.value?.["开始时间或者结束时间不能为空"]);
     return;
   }
-  console.log(details);
-
   const post = {
     name: form.value.name,
     type: form.value.type,
@@ -138,7 +134,6 @@ const finished = async () => {
     id: form.value.id,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };
-  console.log(post);
 
   if (form.value.id.length > 0) {
     await updateJobs(post);

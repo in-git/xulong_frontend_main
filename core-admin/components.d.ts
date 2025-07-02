@@ -7,15 +7,18 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
+    AuxiliaryLine: typeof import('./src/components/draggable/subsidiary/AuxiliaryLine.vue')['default']
     BulkOperation: typeof import('./src/components/bulkOperation/BulkOperation.vue')['default']
     BulkUploadWithResult: typeof import('./src/components/bulkOperation/BulkUploadWithResult.vue')['default']
     ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
     CommonUpload: typeof import('./src/components/common/CommonUpload.vue')['default']
     Contextmenu: typeof import('./src/components/common/Contextmenu.vue')['default']
+    CoordinateIndicator: typeof import('./src/components/draggable/subsidiary/CoordinateIndicator.vue')['default']
     DeviceGroup: typeof import('./src/components/selector/DeviceGroup.vue')['default']
     DeviceResolution: typeof import('./src/components/selector/DeviceResolution.vue')['default']
     DeviceSelector: typeof import('./src/components/selector/DeviceSelector.vue')['default']
     Drag: typeof import('./src/components/drag/index.vue')['default']
+    Draggable: typeof import('./src/components/draggable/index.vue')['default']
     DraggableResizableVue3: typeof import('./src/components/drag/DraggableResizableVue3.vue')['default']
     ExportButton: typeof import('./src/components/selector/ExportButton.vue')['default']
     FlashingLight: typeof import('./src/components/service/FlashingLight.vue')['default']

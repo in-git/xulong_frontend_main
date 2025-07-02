@@ -133,12 +133,11 @@ const createMediaForm = async (file: FileItem) => {
       if (format) {
         libraryForm.value.format = format.toUpperCase();
       }
-      console.log(format);
     }
 
     await createLibrary(libraryForm.value);
   } catch (error) {
-    console.log(error);
+    // console.log(error);
   }
 };
 export { createMediaForm, updateLibraryInfo, uploadMediaFile };

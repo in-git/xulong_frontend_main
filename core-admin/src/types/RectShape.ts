@@ -13,11 +13,11 @@ export class RectShape extends BaseShape {
   borderStyle: IBorderStyle;
 
   constructor() {
-    super(IType.RECT);
+    super();
+    this.type = IType.RECT;
     this.bgcolor = IColor.WHITE;
     this.borderColor = IColor.BLACK;
     this.borderStyle = IBorderStyle.SOLID;
-    this.icon = "square";
     this.hasBorder = true;
   }
 }

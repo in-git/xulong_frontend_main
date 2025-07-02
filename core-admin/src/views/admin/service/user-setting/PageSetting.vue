@@ -89,7 +89,6 @@ const setAvatar = (library: Library[]) => {
 
 const changeStoreName = async () => {
   const { data } = await editStore(store.user.deptId);
-  console.log(data);
   data.storeName = store.user.storeName;
   updateStore(data);
 };

@@ -17,14 +17,11 @@ export const stageObject: IStage = {
   draggable: false,
   showRule: true,
   customSize: false,
-  showSubline: false,
   showSize: true,
   ghostHandle: false,
   deviceColor: IDeviceColor.BWRY,
   name: nanoid().slice(0, 8),
   resolutionId: "",
-  /* 需要删除 */
-  templateColor: IColor.WHITE,
   templateId: "",
   goodsId: "",
   type: 0,
@@ -72,21 +69,6 @@ export const setStageMode = () => {
 /* 设成组件模式 */
 export const setComponentMode = () => {
   viewMode.value = COMPONENTS_MODE;
-};
-
-/**
- * 注释: 设置手柄大小
- *
- * */
-export const setHandleScale = () => {
-  /* 缩放手柄 */
-  const handlers = document.querySelectorAll(".handle-tl , .handle-tr , .handle-bl,.handle-br");
-  Array.from(handlers).forEach((dom) => {
-    const el = dom as HTMLElement;
-    const size = 12 / stageConfig.value.scale;
-    el.style.width = `${size}px `;
-    el.style.height = `${size}px`;
-  });
 };
 
 /* 隐藏手柄，主要用于框选 */
@@ -166,70 +148,3 @@ export const resetScale = () => {
     e.scale = stageConfig.value.scale / 2;
   });
 };
-
-interface StageConfig {
-  title: string;
-  exec: any;
-  icon: string;
-  children?: StageConfig[];
-}
-/* 画布的菜单 */
-export const stageContextmenu = ref<StageConfig[]>([
-  {
-    title: "尺寸自动适应",
-    exec: () => {
-      setPerfectScale();
-    },
-    icon: "aspect-ratio"
-  },
-  {
-    title: "原比例",
-    exec: () => {
-      stageConfig.value.scale = 1;
-      setChildCenter();
-    },
-    icon: "bounding-box-circles"
-  },
-  {
-    title: "画布位置还原",
-    exec: () => {
-      setChildCenter();
-    },
-    icon: "geo-alt"
-  },
-  // {
-  //   title: "打开记事本",
-  //   exec: () => {
-  //     showNotepad("新的记事本", "");
-  //   },
-  //   icon: "book",
-  // },
-  {
-    title: "辅助功能",
-    exec: () => undefined,
-    icon: "columns-gap",
-    children: [
-      {
-        title: "显示标尺",
-        exec: () => {
-          stageConfig.value.showRule = !stageConfig.value.showRule;
-        },
-        icon: "rulers"
-      },
-      {
-        title: "显示辅助线",
-        exec: () => {
-          stageConfig.value.showSubline = !stageConfig.value.showSubline;
-        },
-        icon: "slash"
-      },
-      {
-        title: "显示宽高",
-        exec: () => {
-          stageConfig.value.showSize = !stageConfig.value.showSize;
-        },
-        icon: "arrows-angle-expand"
-      }
-    ]
-  }
-]);

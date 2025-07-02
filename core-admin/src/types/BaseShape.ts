@@ -1,102 +1,86 @@
-import { IColor } from "@/interface/shape/IStage";
-import { IShapeProps, IType } from "../interface/shape/IShape";
+import { handlesType, IShapeProps, IType } from "../interface/shape/IShape";
 
 export type Handles = "tl" | "tm" | "tr" | "mr" | "br" | "bm" | "bl" | "ml";
+
+/* 由于可能存在大量创建对象的情况，用class更容易初始化 */
 export class BaseShape implements IShapeProps {
-  x: number;
+  declare x: number;
+  declare y: number;
+  declare w: number;
+  declare h: number;
+  declare rotate: number;
+  declare originX: number;
+  declare originY: number;
+  declare minWidth: number;
+  declare minHeight: number;
+  declare maxWidth: number;
+  declare maxHeight: number;
+  declare parent: boolean;
+  declare zoom: number;
+  declare draggable: boolean;
+  declare rotatable?: boolean | undefined;
+  declare xAxis?: boolean | undefined;
+  declare yAxis?: boolean | undefined;
+  /* 拖拽步长[x,y,z] */
+  declare gap: number[];
+  declare resizable: boolean;
+  declare z: number;
+  declare id: string;
+  declare disabled?: boolean | undefined;
+  declare preventDeactivation: boolean;
+  declare snap: number;
+  declare overflow: boolean;
+  declare lockAspectRatio: boolean;
+  declare scale: number;
+  declare flipX?: boolean;
+  declare swap?: boolean;
+  declare borderColor: string;
+  declare className?: string;
+  declare type: IType;
+  declare axis: "x" | "y" | "both";
+  declare grid: [number, number, number];
+  declare disableUserSelect: boolean;
+  declare active: boolean;
+  declare handles: handlesType[];
+  declare show: boolean;
+  declare lock: boolean;
+  declare hasBorder: boolean;
 
-  y: number;
-
-  w: number;
-
-  h: number;
-
-  show: boolean;
-
-  type: IType;
-
-  disableUserSelect: boolean;
-
-  preventDeactivation: boolean;
-
-  lock: boolean;
-
-  axis: "both" | "y" | "x";
-
-  grid: [number, number];
-
-  id: string;
-
-  z: number;
-
-  minWidth: number;
-
-  minHeight: number;
-
-  active: boolean;
-
-  draggable: boolean;
-
-  lockAspectRatio: boolean;
-
-  resizable: boolean;
-
-  parent: boolean;
-
-  handles: Handles[];
-
-  classNameDraggable: string;
-
-  classNameResizable: string;
-
-  classNameDragging: string;
-
-  classNameActive: string;
-
-  classNameHandle: string;
-
-  classNameResizing: string;
-
-  hasBorder: boolean;
-
-  icon: string;
-
-  borderColor: IColor;
-
-  constructor(type: IType) {
-    this.x = 0;
-    this.y = 0;
-    this.w = 30;
-    this.h = 30;
-    this.show = true;
-    this.disableUserSelect = true;
-    this.preventDeactivation = false;
-    this.lock = false;
-    this.axis = "both";
-    this.grid = [1, 1];
-    this.id = "";
-    this.z = 0;
-    this.minWidth = 1;
-    this.minHeight = 1;
-    this.active = true;
-    this.draggable = true;
-    this.lockAspectRatio = false;
-    this.resizable = true;
-    this.parent = true;
-    this.handles = ["tl", "tm", "tr", "mr", "br", "bm", "bl", "ml"];
-    this.classNameDraggable = "";
-    this.classNameResizable = "";
-    this.classNameDragging = "";
-    this.classNameActive = "";
-    this.classNameHandle = "";
-    this.classNameResizing = "";
-    this.hasBorder = false;
-    this.type = type;
-    this.icon = "";
-    this.borderColor = IColor.BLACK;
+  constructor(config?: Partial<IShapeProps>) {
+    const defaultValue: IShapeProps = {
+      x: 0,
+      y: 0,
+      w: 50,
+      h: 50,
+      rotate: 0,
+      originX: 0,
+      originY: 0,
+      minWidth: -Infinity,
+      minHeight: -Infinity,
+      maxWidth: Infinity,
+      maxHeight: Infinity,
+      parent: false,
+      grid: [1, 1, 90],
+      draggable: true,
+      rotatable: true,
+      resizable: true,
+      disabled: false,
+      preventDeactivation: true,
+      overflow: false,
+      lockAspectRatio: false,
+      className: "",
+      borderColor: "",
+      type: IType.RECT,
+      id: nanoid(),
+      z: 0,
+      axis: "both",
+      disableUserSelect: false,
+      active: false,
+      handles: [],
+      show: true,
+      lock: false,
+      hasBorder: false
+    };
+    Object.assign(this, config, defaultValue);
   }
-  [key: string]: any;
-  flipX: boolean = false;
-  swap: boolean = false;
-  rotate: number = 0;
 }

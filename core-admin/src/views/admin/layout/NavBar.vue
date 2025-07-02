@@ -1,5 +1,5 @@
 <template>
-  <div class="pt-2 bg-white">
+  <div class="mt-2 bg-white">
     <a-tabs
       v-model:active-key="currentRouter"
       type="card-gutter"

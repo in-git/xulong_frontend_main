@@ -1,9 +1,9 @@
 import { currentStage, stageConfig } from "@/data/bus/stage";
 import { IShapeProps } from "@/interface/shape/IShape";
+import router from "@/router";
 import { createImage } from "@/store/events/shape.create";
 import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
-import router from "@/router";
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
 
@@ -35,9 +35,7 @@ export const onDrop = async (e: DragEvent) => {
       const file = files[0];
       const json = await toText(file!);
       const data = JSON.parse(json);
-      console.log(data.stage);
       const { id } = data.stage;
-      console.log(id);
       router.push({
         path: `/paint`,
         query: {

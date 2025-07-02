@@ -1,7 +1,7 @@
 <template>
   <div class="layout-header">
     <div class="flex justify-between items-center px-4">
-      <div class="flex flex-1">
+      <div class="flex">
         <div class="mr-4 flex gap-2 items-center">
           <a-popover trigger="click" position="right" :title="t['警告']">
             <a-button type="outline">
@@ -23,7 +23,7 @@
         </div>
         <!-- 顶部图形工具栏 -->
       </div>
-      <div class="flex items-center gap-2 flex-1">
+      <div class="flex items-center gap-2">
         {{ t["模板名称"] }}
         <span>
           <input v-model.trim="stageConfig.name" v-noPaste type="text" />
@@ -41,9 +41,9 @@
         </div>
       </div>
       <div class="flex justify-end items-center">
-        <!-- <a-button type="text" @click="exportJson">
+        <a-button type="text" @click="exportJson">
           <IconExport></IconExport>
-        </a-button> -->
+        </a-button>
       </div>
     </div>
   </div>
@@ -53,6 +53,7 @@
 import { getBoundCount } from "@/api/service/template/template";
 import { stageConfig } from "@/data/bus/stage";
 
+import { downloadConfig } from "@/utils/file";
 import { Modal } from "@arco-design/web-vue";
 import { nanoid } from "nanoid";
 import { useRouter } from "vue-router";
@@ -94,6 +95,10 @@ const save = async () => {
 const preview = () => {
   showPreview.value = true;
 };
+
+const exportJson = () => {
+  downloadConfig(stageConfig.value.id);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -102,19 +107,6 @@ const preview = () => {
   height: 48px;
   background-color: #333;
   color: white;
-
-  .user {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    padding: 2px;
-    border: 1px solid #eee;
-    img {
-      border-radius: 50%;
-      width: 100%;
-      height: 100%;
-    }
-  }
 
   input {
     color: white;

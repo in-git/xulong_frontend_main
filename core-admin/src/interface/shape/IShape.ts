@@ -29,7 +29,7 @@ export interface IShapeProps {
   /* 控制水平|垂直移动 */
   axis: "x" | "y" | "both";
   /* 步进，[x,y]轴 */
-  grid: [number, number];
+  grid: [number, number, number];
   /* 禁止用户选择里面的内容 */
   disableUserSelect: boolean;
   /* 点击外部关闭 */
@@ -50,19 +50,7 @@ export interface IShapeProps {
   parent: boolean;
   /* 控制手柄 */
   handles: Array<handlesType>;
-  /* 组件类名，相当于class='**' */
-  classNameDraggable: string;
-  /* 在调整大小时，显示该样式 */
-  classNameResizable: string;
-  /* 在拖拽时，显示该样式 */
-  classNameDragging: string;
-  /* 组件在活跃的时候显示的类 */
-  classNameActive: string;
-  /* 缩放时手柄显示的类 */
-  classNameHandle: string;
-  /* 调整大小中显示的类 */
-  classNameResizing: string;
-  [key: string]: any;
+
   /* 隐藏图形 */
   show: boolean;
   /* 锁定图形，禁止任何操作 */
@@ -70,11 +58,33 @@ export interface IShapeProps {
   /* 是否具有外边框 */
   hasBorder: boolean;
   /* 水平翻转 */
-  flipX: boolean;
+  flipX?: boolean;
   /* 垂直翻转 */
-  swap: boolean;
+  swap?: boolean;
   /* 旋转 */
   rotate: number;
+  type: IType;
+  src?: string;
+  borderColor?: string;
+  bgcolor?: string;
+  cacheSrc?: string;
+  textPosition?: string;
+  edit?: string;
+  text?: string;
+  /* 矩形真实坐标 */
+  originX: number;
+  originY: number;
+  rotatable?: boolean | undefined;
+  [key: string]: any;
+
+  maxWidth: number;
+  maxHeight: number;
+
+  /* 禁用 */
+  disabled?: boolean;
+
+  overflow: boolean;
+  className?: string;
 }
 
 export interface IShapeEvent {

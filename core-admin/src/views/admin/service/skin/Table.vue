@@ -57,8 +57,8 @@
 <script setup lang="ts">
 import { deleteSkins, detailSkins, ISkin, listSkins } from "@/api/service/skin";
 import { userStore } from "@/store/modules/user/user";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
 
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { Modal } from "@arco-design/web-vue";
 import columns from "./column";
 import TableHead from "./Head.vue";
@@ -69,7 +69,6 @@ const previewVisible = ref(false);
 
 const previewImage = async (record: ISkin) => {
   const data = await getDetail(record.skinId);
-  console.log(data);
   current.value = data;
   previewVisible.value = true;
 };

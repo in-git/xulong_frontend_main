@@ -90,8 +90,9 @@ export class TextShape extends BaseShape {
   wordSpacing: number;
 
   constructor() {
-    super(IType.TEXT);
+    super();
     this.text = "TEXT";
+    this.type = IType.TEXT;
     this.bgcolor = IColor.TRANSPARENT;
     this.fontSize = 12;
     this.textColor = IColor.BLACK;
@@ -106,7 +107,6 @@ export class TextShape extends BaseShape {
     this.bold = false;
     this.fontFamily = "Microsoft Yahei";
     this.verticalAlign = "baseline";
-    this.icon = "fonts";
     this.wordBreak = false;
     this.letterSpacing = 0;
     this.wordSpacing = 0;

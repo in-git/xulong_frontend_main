@@ -38,12 +38,10 @@
 </template>
 
 <script setup lang="ts">
-import { IQuery, TableConfig } from "@/types/http/IAxios";
-
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import columns from "./column";
 import TableHead from "./Head.vue";
 
-const tc = translate("公共模块");
 const props = defineProps<{
   query: IQuery;
   table: TableConfig<any>;
@@ -81,7 +79,6 @@ const pageSizeChange = (pageSize: number) => {
 const search = () => {
   props.query.pageNum = 1;
   list();
-  console.log("触发搜索");
 };
 const create = () => {
   emit("create");

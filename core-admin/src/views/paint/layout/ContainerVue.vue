@@ -8,7 +8,7 @@
           <SidebarVue />
         </template>
         <template #second>
-          <a-split v-model:size="right" class="w-full h-full relative" :max="1100">
+          <a-split :min="100" v-model:size="right" class="w-full h-full relative" :max="1100">
             <template #first>
               <!-- 图层区域 -->
               <ContentVue class="h-full" />
@@ -41,9 +41,8 @@ import {
   stageConfig
 } from "@/data/bus/stage";
 import { shapeContextmenu } from "@/data/shapes/contextmenu";
-import { IShapeProps } from "@/interface/shape/IShape";
 import { IStage } from "@/interface/shape/IStage";
-import { DynamicText } from "@/types/TextShape";
+import { BaseShape } from "@/types/BaseShape";
 import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
 import { useMagicKeys } from "@vueuse/core";
 import { useRoute } from "vue-router";
@@ -51,9 +50,8 @@ import HeaderVue from "./HeaderVue.vue";
 import PreviewVue from "./PreviewVue.vue";
 import PropsVue from "./PropsVue.vue";
 import SidebarVue from "./SidebarVue.vue";
-import { cancelEvent, contextmenuData, onDrop, showPreview } from "./bus";
+import { cancelEvent, contextmenuData, showPreview } from "./bus";
 import CreateTemplate from "./create-template/CreateTemplate.vue";
-import { directions } from "./create-template/create-template";
 import { loadFontFamily, loadResolution, resolutionList } from "./init";
 
 const left = ref(0.2);
@@ -63,79 +61,96 @@ const { Delete } = useMagicKeys();
 const showTemplateConfig = ref(false);
 
 /* 给字段打补丁，如果缺少某个字段，则加上 */
-const patchField = (templateList: IShapeProps) => {
-  currentStage.value.components = templateList.map((e: any) => {
-    /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
-    if (e.type === "d-text") {
-      const object: any = new DynamicText();
-      for (const key in object) {
-        if (!e.hasOwnProperty(key)) {
-          e[key] = object[key];
-        }
-      }
-      return e;
-    }
-    return e;
-  });
-};
-const loadTemplate = async () => {
+// const patchField = (templateList: IShapeProps) => {
+//   currentStage.value.components = templateList.map((e: any) => {
+//     /* 给动态字段添加补丁，如果之前的模板没有值，则添加默认值 */
+//     if (e.type === "d-text") {
+//       const object: any = new DynamicText();
+//       for (const key in object) {
+//         if (!e.hasOwnProperty(key)) {
+//           e[key] = object[key];
+//         }
+//       }
+//       return e;
+//     }
+//     return e;
+//   });
+// };
+
+const loadData = (stage: IStage) => {
   const queryObj: any = router.query;
-  /* 如果存在模板就加载模板，否则加载本地模板 */
 
-  if (queryObj.id) {
-    const templateInfo: any = {
-      templateData: undefined,
-      templateName: ""
-    };
-    if (queryObj.lcd) {
-      const { data } = await getThemeComponent(queryObj.id);
-      templateInfo.templateData = data.templateData;
-      templateInfo.templateName = data.templateName;
-    } else {
-      const { data } = await getTemplate(queryObj.id);
-      templateInfo.templateData = data.templateData;
-      templateInfo.templateName = data.templateName;
-    }
-    const { templateData, templateName } = templateInfo;
-
-    const { stage, templateList } = JSON.parse(templateData);
-
-    const newTemplate = [
-      {
-        alias: "a",
-        ...stage,
-        components: templateList
-      }
-    ];
-    if (!stage.version) {
-      directions[0]?.split(stage.w, stage.h);
-      currentStage.value = stage;
-      currentStage.value.subs = newTemplate;
-      patchField(templateList);
-    }
-
-    if (stage.subs.length === 0) {
-      stage.subs = [...newTemplate];
-    }
-    stage.subs.forEach((m: IStage) => {
+  const { lcd, id } = queryObj;
+  stage.subs.forEach((m: IStage) => {
+    m.components.forEach(() => {
       if (m.alias === "a") {
         currentStage.value = m;
       }
     });
-    const tempConfig: any = stageConfig.value;
-    for (const key in tempConfig) {
-      if (stage.hasOwnProperty(key)) {
-        tempConfig[key] = stage[key];
-      }
+  });
+
+  const newTemplate: IStage[] = [
+    {
+      alias: "a",
+      ...stage,
+      components: []
     }
-    currentStage.value.id = queryObj.id;
-    stageConfig.value.lcd = !!queryObj.lcd;
+  ];
+  // if (!stage.version) {
+  //   directions[0]?.split(stage.w, stage.h);
+  //   currentStage.value = stage;
+  //   currentStage.value.subs = newTemplate;
+  //   patchField(templateList);
+  // }
 
-    currentStage.value.lcd = !!queryObj.lcd;
-    stageConfig.value.name = templateName;
-    stageConfig.value.id = queryObj.id;
+  if (stage.subs.length === 0) {
+    stage.subs = [...newTemplate];
+  }
 
-    setChildCenter();
+  stageConfig.value = stage;
+  stageConfig.value.subs.map((v) => {
+    v.components.map((e) => {
+      let base = new BaseShape();
+      for (const key in base) {
+        if (!e.hasOwnProperty(key)) {
+          // @ts-ignore
+          e[key] = base[key];
+        }
+      }
+      return e;
+    });
+
+    return v;
+  });
+  currentStage.value.id = id;
+  currentStage.value.lcd = lcd;
+  stageConfig.value.lcd = lcd;
+  stageConfig.value.name = stage.name;
+  stageConfig.value.id = id;
+
+  setChildCenter();
+};
+const loadTemplate = async () => {
+  const queryObj: any = router.query;
+
+  const { lcd, id } = queryObj;
+  /* 如果存在模板就加载模板，否则加载本地模板 */
+  if (id) {
+    let templateInfo: any = {
+      templateData: undefined,
+      templateName: ""
+    };
+    if (lcd) {
+      const { data } = await getThemeComponent(id);
+      templateInfo = data;
+    } else {
+      const { data } = await getTemplate(id);
+      templateInfo = data;
+    }
+    const { templateData, templateName } = templateInfo;
+
+    const { stage } = JSON.parse(templateData);
+    loadData(stage);
   } else {
     // /* 加载本地模板 */
     currentStage.value.components = [];
@@ -159,7 +174,36 @@ onMounted(async () => {
   await loadResolution();
   loadTemplate();
 });
+const onDrop = (e: DragEvent) => {
+  e.preventDefault();
+  if (!e.dataTransfer) return;
+  try {
+    const { files } = e.dataTransfer;
+    let file = files.item(0);
+    /* 解析文件内容 */
+    if (!file) return;
+    if (file.type !== "application/json") {
+      console.error("请上传正确的JSON文件");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (!event.target) return;
+      const content = event.target.result as string;
+      const templateFile = JSON.parse(content);
+      if (!templateFile.stage) {
+        console.error("JSON文件格式不正确");
+        return;
+      }
+      loadData(templateFile.stage);
+    };
+    reader.readAsText(file);
+  } catch (error) {
+    console.log(error);
+  }
 
+  const { files } = e.dataTransfer;
+};
 onUnmounted(() => {
   window.oncontextmenu = null;
   currentStage.value.components = [];

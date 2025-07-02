@@ -17,17 +17,15 @@ export class ImageShape extends BaseShape {
   rotate: number;
 
   constructor() {
-    super(IType.IMAGE);
+    super();
     this.src = "";
     this.keep = false;
     this.bw = false;
     this.cacheSrc = "";
     this.w = 60;
     this.h = 60;
-    // this.minWidth = 10;
     this.rotate = 0;
-    // this.minHeight = 10;
-    this.icon = "image-alt";
+    this.type = IType.IMAGE;
   }
 }
 
