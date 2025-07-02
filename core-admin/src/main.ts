@@ -19,7 +19,6 @@ const bootstrap = async () => {
   await getLangList();
 
   const pinia = createPinia();
-  // loadServiceComponents();
 
   pinia.use(piniaPluginPersistedstate);
   app.use(pinia);
@@ -30,10 +29,23 @@ const bootstrap = async () => {
   app.use(ArcoVue);
   app.use(ArcoVueIcon);
   const token = getToken();
+  /* 我希望把 location的参数传给下面的router.push */
+  const location = window.location.href.split("#")[1] || "";
+
   if (!token) {
-    router.push({
-      name: "login"
-    });
+    if (location?.includes("login")) {
+      // 仅分割一次URL，避免重复操作
+      const [path, queryString = ""] = location.split("?");
+
+      // 使用类型断言确保类型安全
+      const queryParams = queryString
+        ? (Object.fromEntries(new URLSearchParams(queryString)) as Record<string, string>)
+        : {};
+
+      router.push({ path, query: queryParams });
+    } else {
+      router.push({ name: "home" });
+    }
   } else {
     getStoreConfig();
   }

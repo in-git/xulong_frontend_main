@@ -49,11 +49,11 @@
 </template>
 
 <script setup lang="ts">
+import { renderRouters } from "@/api/service/common";
 import { login } from "@/api/service/user";
 import { setProfile } from "@/api/service/user/utils";
 import router from "@/router";
 import { getToken, setToken } from "@/store/modules/user/utils";
-
 interface FormState {
   username: string;
   password: string;
@@ -61,6 +61,7 @@ interface FormState {
 }
 const mode = import.meta.env.VITE_LANG;
 const isProduction = import.meta.env.VITE_APP_MODE === "development";
+const route = useRoute();
 const lang = ref({
   logo: "ESL管理系统",
   login: "登录",
@@ -90,6 +91,19 @@ if (mode === "zh") {
 
 const loading = ref(false);
 
+watch(
+  () => route.path,
+  async () => {
+    const { token } = route.query;
+    if (token) {
+      setToken(`${token}`);
+      await renderRouters();
+      await setProfile();
+      window.location.href = "/#/home";
+    }
+  },
+  { deep: true, immediate: true }
+);
 onMounted(async () => {
   if (getToken()) {
     router.push("/home");

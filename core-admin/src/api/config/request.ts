@@ -26,7 +26,6 @@ export class Interceptors {
     this.instance.interceptors.request.use(
       (config: any) => {
         const token = getToken();
-
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
           config.headers.timeZone = getTimeZone();

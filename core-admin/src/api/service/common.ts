@@ -1,5 +1,5 @@
 import router, { loadModules } from "@/router";
-import { clearToken } from "@/store/modules/user/utils";
+import { clearToken, getToken } from "@/store/modules/user/utils";
 import { ref } from "vue";
 import { RouterMenu } from "./menu/types";
 import { getRouters } from "./system/menu";
@@ -15,7 +15,7 @@ export const logout = () => {
 /* 在两个地方调用：登录界面，main.ts */
 export const renderRouters = async () => {
   /* 检测token */
-
+  if (!getToken()) return;
   /* 加载服务器的路由 */
   const data = await getRouters();
 
