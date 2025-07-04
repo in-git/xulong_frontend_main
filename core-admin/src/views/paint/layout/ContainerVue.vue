@@ -152,6 +152,7 @@ const loadTemplate = async () => {
     const { templateData } = templateInfo;
 
     const { stage } = safeJsonParse(templateData);
+
     loadData(stage);
   } else {
     // /* 加载本地模板 */
@@ -192,10 +193,13 @@ const onDrop = (e: DragEvent) => {
       if (!event.target) return;
       const content = event.target.result as string;
       const templateFile = safeJsonParse(content);
+      console.log(templateFile.stage);
+
       if (!templateFile.stage) {
         console.error("JSON文件格式不正确");
         return;
       }
+
       loadData(templateFile.stage);
     };
     reader.readAsText(file);

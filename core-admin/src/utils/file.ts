@@ -76,45 +76,31 @@ export const base64toFile = (base64String: string, filename: string): File => {
  * @returns {any} 解析后的对象，大整数会被转换为字符串
  */
 export function safeJsonParse(jsonString: string) {
-  // 使用 JSON.parse 的 reviver 函数递归处理每个值
-  return JSON.parse(jsonString, (key, value) => {
-    // 处理普通数字是否超出安全范围
-    if (
-      typeof value === "number" &&
-      (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER)
-    ) {
-      return value.toString();
+  try {
+    try {
+      // 仅处理resolutionId字段的数值类型，将其转换为带引号的字符串
+      const processedJson = jsonString.replace(
+        /"resolutionId":\s*(\d+)(?=[,\}])/g,
+        '"resolutionId": "$1"'
+      );
+
+      // 解析处理后的JSON字符串
+      return JSON.parse(processedJson);
+    } catch (error) {
+      console.error("JSON解析失败:", error);
+      return null;
     }
-
-    // 处理嵌套结构中的大数（如科学计数法形式）
-    if (typeof value === "string") {
-      // 检测是否为可能的大数（科学计数法或超长数字）
-      const isScientific = /^\d+\.\d+e\+\d+$/.test(value);
-      const isLongNumber = /^\d{16,}$/.test(value);
-
-      if (isScientific || isLongNumber) {
-        try {
-          const num = Number(value);
-          // 检查转换后的数字是否超出安全范围
-          if (num > Number.MAX_SAFE_INTEGER || num < Number.MIN_SAFE_INTEGER) {
-            return value; // 保持为字符串
-          }
-        } catch (e) {
-          return value; // 非数字字符串，直接返回
-        }
-      }
-    }
-
-    return value;
-  });
+  } catch (error) {
+    console.error("JSON解析失败:", error);
+    return null;
+  }
 }
 
 /* 统一下载模板数据,传一个下载一个，传数组批量下载 */
 export const downloadConfig = async (templateId: string | string[]) => {
   if (typeof templateId === "string" && templateId) {
     const { data } = await getTemplate(templateId);
-    const parsedData = safeJsonParse(data.templateData);
 
-    downloadText(JSON.stringify(parsedData), "config.json");
+    downloadText(data.templateData, "config.json");
   }
 };
