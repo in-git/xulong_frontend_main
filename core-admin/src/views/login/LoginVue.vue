@@ -49,7 +49,6 @@
 </template>
 
 <script setup lang="ts">
-import { renderRouters } from "@/api/service/common";
 import { login } from "@/api/service/user";
 import { setProfile } from "@/api/service/user/utils";
 import router from "@/router";
@@ -91,25 +90,6 @@ if (mode === "zh") {
 
 const loading = ref(false);
 
-watch(
-  () => route.path,
-  async () => {
-    const { token } = route.query;
-    if (token) {
-      setToken(`${token}`);
-      await renderRouters();
-      await setProfile();
-      window.location.href = "/#/home";
-    }
-  },
-  { deep: true, immediate: true }
-);
-onMounted(async () => {
-  if (getToken()) {
-    router.push("/home");
-  }
-});
-
 const formState = ref<FormState>({
   username: "",
   password: "",
@@ -147,6 +127,12 @@ const onFinish = async () => {
     loading.value = false;
   }
 };
+
+onMounted(async () => {
+  if (getToken()) {
+    router.push("/home");
+  }
+});
 </script>
 
 <style lang="scss" scoped>

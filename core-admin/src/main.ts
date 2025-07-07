@@ -6,11 +6,12 @@ import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import "uno.css";
 import { renderRouters } from "./api/service/common";
+import { setProfile } from "./api/service/user/utils";
 import App from "./App.vue";
 import directives from "./directives/index";
 import { getLangList } from "./i18n";
 import router from "./router/index";
-import { getToken } from "./store/modules/user/utils";
+import { getToken, setToken } from "./store/modules/user/utils";
 import { getStoreConfig } from "./views/admin/system/system";
 
 const app = createApp(App);
@@ -30,19 +31,22 @@ const bootstrap = async () => {
   app.use(ArcoVueIcon);
   const token = getToken();
   /* 我希望把 location的参数传给下面的router.push */
-  const location = window.location.href.split("#")[1] || "";
-
+  const url = window.location.href.split("#")[1] || "";
+  console.log(token);
   if (!token) {
-    if (location?.includes("login")) {
+    console.log(url);
+    if (url?.includes("token")) {
       // 仅分割一次URL，避免重复操作
-      const [path, queryString = ""] = location.split("?");
+      console.log(url.split("="));
+      const [, auth = ""] = url.split("=");
 
       // 使用类型断言确保类型安全
-      const queryParams = queryString
-        ? (Object.fromEntries(new URLSearchParams(queryString)) as Record<string, string>)
-        : {};
+      console.log(auth);
 
-      router.push({ path, query: queryParams });
+      setToken(auth);
+      await renderRouters();
+      await setProfile();
+      window.location.href = "/#/home";
     } else {
       router.push({ name: "home" });
     }
