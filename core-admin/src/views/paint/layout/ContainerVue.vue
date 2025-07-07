@@ -185,7 +185,6 @@ const onDrop = (e: DragEvent) => {
     /* 解析文件内容 */
     if (!file) return;
     if (file.type !== "application/json") {
-      console.error("请上传正确的JSON文件");
       return;
     }
     const reader = new FileReader();
@@ -193,10 +192,7 @@ const onDrop = (e: DragEvent) => {
       if (!event.target) return;
       const content = event.target.result as string;
       const templateFile = safeJsonParse(content);
-      console.log(templateFile.stage);
-
       if (!templateFile.stage) {
-        console.error("JSON文件格式不正确");
         return;
       }
 

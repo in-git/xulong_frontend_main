@@ -8,8 +8,8 @@
       </template>
       <div class="flex flex-col gap-2">
         <div>uid: {{ saasData?.uid }}</div>
-        <div>key: {{ saasData?.key }}</div>
         <div>sid: {{ saasData?.sid }}</div>
+        <div>key: {{ saasData?.key }}</div>
       </div>
     </a-card>
   </div>

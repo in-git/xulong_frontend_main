@@ -32,17 +32,9 @@ const bootstrap = async () => {
   const token = getToken();
   /* 我希望把 location的参数传给下面的router.push */
   const url = window.location.href.split("#")[1] || "";
-  console.log(token);
   if (!token) {
-    console.log(url);
     if (url?.includes("token")) {
-      // 仅分割一次URL，避免重复操作
-      console.log(url.split("="));
       const [, auth = ""] = url.split("=");
-
-      // 使用类型断言确保类型安全
-      console.log(auth);
-
       setToken(auth);
       await renderRouters();
       await setProfile();

@@ -3,13 +3,21 @@
     <div>
       <div class="flex gap-2 items-center mb-3">
         <span>{{ t["选择屏幕"] }}</span>
-        <a-button v-for="(item, key) in dispatchParams.goodsList" :key="key" :value="item.label"
-          :type="dispatchParams.currentScreen === item.label ? 'primary' : 'secondary'" @click="selectScreen(item)">
+        <a-button
+          v-for="(item, key) in dispatchParams.goodsList"
+          :key="key"
+          :value="item.label"
+          :type="dispatchParams.currentScreen === item.label ? 'primary' : 'secondary'"
+          @click="selectScreen(item)"
+        >
           <span class="label"> {{ item.label }} </span>
         </a-button>
       </div>
-      <ProductSelector @cellClick="selectGoods" :disabled="!dispatchParams.templateId"
-        v-model:keys="dispatchParams.selectedGoods" />
+      <ProductSelector
+        @cellClick="selectGoods"
+        :disabled="!dispatchParams.templateId"
+        v-model:keys="dispatchParams.selectedGoods"
+      />
     </div>
   </div>
 </template>
@@ -23,8 +31,6 @@ const t = translate("价签管理");
 
 const selectScreen = (item: any) => {
   dispatchParams.value.currentScreen = item.label;
-  console.log(item);
-
   if (item.value) {
     dispatchParams.value.selectedGoods = [item.value];
   } else {
@@ -40,9 +46,7 @@ const selectGoods = async (item: Goods) => {
       }
     }
   });
-
 };
-
 </script>
 
 <style lang="scss" scoped>
