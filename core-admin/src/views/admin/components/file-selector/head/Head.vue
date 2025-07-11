@@ -33,7 +33,7 @@
         <a-col :span="12" class="flex justify-end">
           <a-button
             type="primary"
-            :disabled="selectedLibrary.length === 0"
+            :disabled="props.selected.length === 0"
             @change="listLibrary"
             @click="emit('change')"
           >
@@ -57,17 +57,18 @@
 </template>
 
 <script setup lang="ts">
-import { DICT_ENUM } from "@/enum/dict.enum";
+import { Library } from "@/api/service/library/types";
 import { getOptions } from "@/data/system/options.actions";
-import { libraryQuery, librarySizeData } from "../data/table";
+import { DICT_ENUM } from "@/enum/dict.enum";
 import { listLibrary } from "../data/curd";
-import { selectedLibrary } from "../card/data";
+import { libraryQuery, librarySizeData } from "../data/table";
 
 const t = translate("素材库");
 const tc = translate("公共模块");
 const emit = defineEmits(["close", "change"]);
 const props = defineProps<{
   disableSelected?: boolean;
+  selected: Library[];
 }>();
 
 const change = (current: number) => {

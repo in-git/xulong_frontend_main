@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Header title="Station"></Header>
+    <Header>Station</Header>
   </div>
 </template>
 

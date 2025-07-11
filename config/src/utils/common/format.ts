@@ -37,3 +37,24 @@ export const convertParamsToFormat = (params: IQuery) => {
 export const toLine = (name: string) => {
   return name.replace(/([A-Z])/g, '_$1').toLowerCase();
 };
+
+/**
+ * 翻译 Select 组件的 options 数据
+ * @param options 原始选项数组，每个元素需包含 label 和 value
+ * @param t 翻译函数，通常来自 vue-i18n 的 useI18n
+ * @param prefix 翻译键前缀（可选）
+ * @returns 翻译后的选项数组
+ */
+export function translateOptions<T extends { label: string; value: any }>(
+  options: T[],
+  t: (key: string) => string,
+  prefix = '',
+): T[] {
+  return options.map(item => {
+    const translationKey = prefix ? `${prefix}.${item.label}` : item.label;
+    return {
+      ...item,
+      label: t(translationKey),
+    };
+  });
+}

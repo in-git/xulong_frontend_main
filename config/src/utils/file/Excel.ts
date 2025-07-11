@@ -1,4 +1,4 @@
-import * as XLSX from 'xlsx';
+import { read, utils } from 'xlsx';
 
 export class ExcelUtils {
   static async readExcelFromUrl(
@@ -12,14 +12,14 @@ export class ExcelUtils {
 
       const arrayBuffer = await response.arrayBuffer();
       const data = new Uint8Array(arrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array' });
+      const workbook = read(data, { type: 'array' });
 
       // 获取第一个工作表
       const firstSheetName = workbook.SheetNames[0];
       const worksheet = workbook.Sheets[firstSheetName];
 
       // 转换为JSON格式（使用第一行作为表头）
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, {
+      const jsonData = utils.sheet_to_json(worksheet, {
         header: 1, // 使用第一行作为表头
         raw: false,
         defval: null,

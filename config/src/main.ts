@@ -9,15 +9,25 @@ import App from './App.vue';
 import i18n, { fetchTranslateFile } from './i18';
 import router from './router';
 import './style/index.scss';
+
 const app = createApp(App);
+
 const pinia = createPinia();
+
 pinia.use(piniaPluginPersistedstate);
+
 const bootstrap = async () => {
   await fetchTranslateFile();
+
   app.use(i18n);
+
   app.use(Antd);
+
   app.use(router);
+
   app.use(pinia);
 };
+
 await bootstrap();
+
 app.mount('#app');

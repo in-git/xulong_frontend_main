@@ -1,5 +1,4 @@
-@import "ant-design-vue/dist/reset.css";
-@import "./reset";
-@import "./variable";
-@import "./common.scss";
-@import "./tailwind.scss";
+@import 'ant-design-vue/dist/reset.css';
+@import url('./reset.scss');
+@import url('./variable.scss');
+@import url('./common.scss');

@@ -11,9 +11,16 @@ import TableVue from "./Table.vue";
 import FormVue from "./Form.vue";
 
 const tableRef = ref();
+
 const modalVisible = ref(false);
+
 const query = useQuery<any>();
+
 const table = useTable<any>();
+
+const form = ref({
+  name: ""
+});
 
 const reload = () => {
   tableRef.value?.search();

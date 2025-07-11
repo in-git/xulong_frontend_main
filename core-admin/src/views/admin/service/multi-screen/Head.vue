@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card title="标题">
+    <a-card title="多联屏">
       <div class="flex">
         <div>
           <a-form-item :label="tc['搜索']">

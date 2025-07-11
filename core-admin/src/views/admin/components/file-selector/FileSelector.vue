@@ -1,8 +1,13 @@
 <template>
   <div v-if="visible" class="file-selector">
     <div class="inner w-[80%] h-[80%] flex flex-col">
-      <HeadVue @close="visible = false" :disable-selected="!!type" @change="onChange"></HeadVue>
-      <CardVue :limit="limit" :type="type"></CardVue>
+      <HeadVue
+        @close="visible = false"
+        :disable-selected="!!type"
+        @change="onChange"
+        :selected="selectedLibrary"
+      ></HeadVue>
+      <CardVue multiple :limit="limit" v-model:selected="selectedLibrary" :type="type"></CardVue>
     </div>
   </div>
 </template>
@@ -10,21 +15,25 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import CardVue from "./card/Card.vue";
-import { selectedLibrary } from "./card/data";
 import { resetQuery } from "./data/table";
 import HeadVue from "./head/Head.vue";
+
+const selectedLibrary = ref<Library[]>([]);
 
 const emit = defineEmits<{
   (e: "change", data: Library[]): void;
   // 可以定义其他事件...
 }>();
+
 const visible = defineModel<boolean>("visible");
+
 withDefaults(
   defineProps<{
     limit?: number;
     // "0" | "1"，图片或视频
     type?: string;
     sizeId?: string;
+    multiple?: boolean;
   }>(),
   {
     limit: 1
@@ -33,6 +42,7 @@ withDefaults(
 const onChange = () => {
   visible.value = false;
   emit("change", selectedLibrary.value);
+  selectedLibrary.value = [];
 };
 
 onUnmounted(() => {

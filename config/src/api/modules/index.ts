@@ -1,7 +1,7 @@
-import type { UserForm } from '@/views/main/user/data';
+import type { MainForm } from '@/views/AcquisitionTool';
+import type { UserForm } from '@/views/AcquisitionTool/user/data';
 import axios from 'axios';
 import type { AbutmentResponse, IResponse, PageConfig } from './types';
-import type { MainForm } from '@/views/main';
 
 export const getList = () => axios.get(`/getData`);
 export const stopShop = (id: string) => axios.get(`/stop/${id}`);

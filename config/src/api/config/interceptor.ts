@@ -1,14 +1,14 @@
-import useUserStore from '@/store/user';
+import usePageStore from '@/store/page';
 import { message } from 'ant-design-vue';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import axios from 'axios';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASEURL;
+
 axios.interceptors.request.use(
   (config: AxiosRequestConfig | any) => {
     if (config.headers) {
-      const userStore = useUserStore();
-      config.headers.Authorization = `Bearer ${userStore.$state.token}`;
+      config.headers['lang'] = usePageStore().$state.lang;
     }
     return config;
   },

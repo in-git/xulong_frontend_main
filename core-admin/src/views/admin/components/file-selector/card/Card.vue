@@ -8,11 +8,12 @@
         @click="selectItem(item)"
       >
         <a-card
-          :class="[{ active: selectedLibrary.includes(item) }, { disabled: item.status === '1' }]"
+          :class="[{ active: selectedLibrary!.includes(item) }, { disabled: item.status === '1' }]"
           :body-style="{ padding: '8px', height: 'fit-content' }"
         >
           <template #cover>
-            <div class="text-center p-2 media">
+            <Resource :file="item" />
+            <!-- <div class="text-center p-2 media">
               <a-image
                 v-if="item.type.includes('0')"
                 height="80"
@@ -28,7 +29,7 @@
                 :src="item.uri"
                 height="120"
               ></video>
-            </div>
+            </div> -->
           </template>
           <a-card-meta>
             <template #title>
@@ -42,6 +43,9 @@
               </a-badge>
             </template>
           </a-card-meta>
+          <div class="absolute right-4 top-4" v-if="selectedLibrary!.includes(item)">
+            <a-badge :count="selectedLibrary?.indexOf(item)! + 1"></a-badge>
+          </div>
         </a-card>
       </li>
     </ul>
@@ -56,25 +60,41 @@ import { reviewStatusList } from "@/views/admin/service/review/data/options";
 import { Message } from "@arco-design/web-vue";
 import { listLibrary, listLibrarySize } from "../data/curd";
 import { libraryQuery, libraryTable } from "../data/table";
-import { selectedLibrary } from "./data";
+
+const selectedLibrary = defineModel<Library[]>("selected");
 
 const t = translate("素材库");
-const tc = translate("公共模块");
 const props = defineProps<{
   limit?: number;
   /* 图片|视频 */
   type?: "0" | "1" | string;
   sizeId?: string;
+  multiple?: boolean;
 }>();
 const selectItem = (item: Library) => {
-  if (item.status !== "0") {
+  if (item.status !== "0" || !selectedLibrary.value) {
     Message.warning(t.value?.["正在审核"]);
     return;
   }
-  if (props.limit || 1 <= selectedLibrary.value.length) {
-    selectedLibrary.value.shift();
+  /* 处理多选 */
+  if (props.multiple) {
+    const index = selectedLibrary.value?.findIndex((v) => {
+      return v.resId === item.resId;
+    });
+    if (index !== -1) {
+      selectedLibrary.value!.splice(index, 1);
+      return;
+    }
+    selectedLibrary.value!.push(item);
+  } else {
+    selectedLibrary.value = [item];
   }
-  selectedLibrary.value.push(item);
+  /* 旧逻辑 */
+  if (props.limit && (props.limit || 0) < selectedLibrary.value.length) {
+    console.log("弹出", props.limit, selectedLibrary.value.length);
+
+    selectedLibrary.value!.shift();
+  }
 };
 
 onMounted(async () => {

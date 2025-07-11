@@ -31,6 +31,7 @@ declare module 'vue' {
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
     ProductSelector: typeof import('./src/components/selector/ProductSelector.vue')['default']
     ProductTag: typeof import('./src/components/common/ProductTag.vue')['default']
+    Resource: typeof import('./src/components/common/Resource.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scope: typeof import('./src/components/selector/Scope.vue')['default']

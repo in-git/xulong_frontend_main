@@ -19,5 +19,10 @@ export default createRouter({
       name: 'station',
       component: () => import('@/views/Station/index.vue'),
     },
+    {
+      path: '/connection',
+      name: 'connection',
+      component: () => import('@/views/Connection/index.vue'),
+    },
   ],
 });

@@ -1,6 +1,6 @@
 import { Library } from "@/api/service/library/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { SelectOption } from "@arco-design/web-vue";
 
 export const libraryKeys = ref();
@@ -8,7 +8,8 @@ export const libraryKeys = ref();
 export const libraryTable = ref<TableConfig<Library>>({
   data: [],
   loading: false,
-  rowKey: ""
+  rowKey: "",
+  keys: []
 });
 
 const query: IQuery = {

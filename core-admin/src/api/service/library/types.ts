@@ -6,7 +6,14 @@ export interface LibrarySize {
   createTime: string;
   updateTime?: any;
 }
-
+const LibraryTypeMap = {
+  "0": "图片",
+  "1": "视频",
+  "2": "文档",
+  "3": "音频",
+  "4": "其他",
+  "5": "压缩包"
+};
 export type LibraryType = "0" | "1" | "2" | "3" | "4" | "5";
 
 export interface Library {
