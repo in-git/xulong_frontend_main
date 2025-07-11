@@ -61,9 +61,9 @@ const form = defineModel<DataConnectionForm>('form');
 
 const formRef = ref<FormInstance>();
 const rules: Partial<Record<keyof DataConnectionForm['store'], Rule[]>> = {
-  storeName: [{ required: true, message: 'Please enter back-end address' }],
-  storeAccount: [{ required: true, message: 'Please enter store account' }],
-  storePassword: [{ required: true, message: 'Please enter store password' }],
+  storeName: [{ required: true, message: t('Please enter back-end address') }],
+  storeAccount: [{ required: true, message: t('Please enter store account') }],
+  storePassword: [{ required: true, message: t('Please enter store password') }],
 };
 
 const onPrev = () => {

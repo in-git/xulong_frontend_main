@@ -20,6 +20,7 @@
         <a-tree-select
           :tree-data="cashierPlatformList"
           v-model:value="form.cashierPlatform"
+          allow-clear
         ></a-tree-select>
       </a-form-item>
 

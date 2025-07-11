@@ -57,11 +57,11 @@ const form = defineModel<DataConnectionForm>('form');
 const { t } = useI18n();
 
 const rules: Record<keyof DataConnectionForm['ftp'], Rule[]> = {
-  ip: [{ required: true, message: 'Please input FTP Client IP' }],
-  port: [{ required: true, message: 'Please input FTP Client Port' }],
-  username: [{ required: true, message: 'Please input FTP Username' }],
-  password: [{ required: true, message: 'Please input FTP Password' }],
-  filePath: [{ required: true, message: 'Please input FTP File Path' }],
+  ip: [{ required: true, message: t('Please input FTP Client IP') }],
+  port: [{ required: true, message: t('Please input FTP Client Port') }],
+  username: [{ required: true, message: t('Please input FTP Username') }],
+  password: [{ required: true, message: t('Please input FTP Password') }],
+  filePath: [{ required: true, message: t('Please input FTP File Path') }],
 };
 const onPrev = () => {
   step.value!--;

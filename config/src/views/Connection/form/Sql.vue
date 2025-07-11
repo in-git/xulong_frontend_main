@@ -58,16 +58,17 @@ import type { DataConnectionForm } from '../types';
 const step = defineModel<number>('step');
 const form = defineModel<DataConnectionForm>('form');
 const formRef = ref<FormInstance>();
+const { t } = useI18n();
 
 const rules: Partial<Record<keyof DataConnectionForm['sql'], Rule[]>> = {
-  ip: [{ required: true, message: 'Please input Data source ip' }],
-  port: [{ required: true, message: 'Please input Data source port' }],
-  account: [{ required: true, message: 'Please input Data source username' }],
-  password: [{ required: true, message: 'Please input Data source password' }],
-  name: [{ required: true, message: 'Please input Data source name' }],
-  type: [{ required: true, message: 'Please input Data source type' }],
+  ip: [{ required: true, message: t('Please input Data source ip') }],
+  port: [{ required: true, message: t('Please input Data source port') }],
+  account: [{ required: true, message: t('Please input Data source username') }],
+  password: [{ required: true, message: t('Please input Data source password') }],
+  name: [{ required: true, message: t('Please input Data source name') }],
+  type: [{ required: true, message: t('Please input Data source type') }],
 };
-const { t } = useI18n();
+
 const nextStep = async () => {
   try {
     await formRef.value?.validate();

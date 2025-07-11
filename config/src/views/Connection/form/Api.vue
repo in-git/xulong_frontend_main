@@ -64,18 +64,18 @@
 import type { FormInstance, Rule } from 'ant-design-vue/es/form';
 import type { DataConnectionForm } from '../types';
 
+const { t } = useI18n();
 const step = defineModel<number>('step');
 const form = defineModel<DataConnectionForm>('form');
 const formRef = ref<FormInstance>();
 
 const rules: Partial<Record<keyof DataConnectionForm['api'], Rule[]>> = {
-  developerKey: [{ required: true, message: 'Please enter developer key' }],
-  secretKey: [{ required: true, message: 'Please enter secret key' }],
-  merchantID: [{ required: true, message: 'Please enter merchant id' }],
-  storeCodeGID: [{ required: true, message: 'Please enter store code gid' }],
+  developerKey: [{ required: true, message: t('Please enter developer key') }],
+  secretKey: [{ required: true, message: t('Please enter secret key') }],
+  merchantID: [{ required: true, message: t('Please enter merchant id') }],
+  storeCodeGID: [{ required: true, message: t('Please enter store code gid') }],
 };
 
-const { t } = useI18n();
 const prevStep = () => {
   step.value!--;
 };

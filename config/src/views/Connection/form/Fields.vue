@@ -1,11 +1,11 @@
 <template>
   <div>
     <div class="fields">
-      <div class="flex gap-4">
+      <div class="center gap-4">
         <a-button type="primary" @click="addField">{{ t('Add field') }}</a-button>
         <a-button @click="clear">{{ t('Clear all') }}</a-button>
       </div>
-      <div class="grid grid-cols-3 mt-8">
+      <div class="grid grid-cols-3 mt-16">
         <div class="title">{{ t('Customer field') }}</div>
         <div class="title">{{ t('My field') }}</div>
         <div class="title"></div>
@@ -31,6 +31,9 @@
           <a-empty />
         </div>
       </div>
+    </div>
+    <a-divider></a-divider>
+    <div class="center">
       <a-button-group>
         <a-button @click="prevStep">{{ t('Previous step') }}</a-button>
         <a-button @click="nextStep">{{ t('Next step') }}</a-button>
