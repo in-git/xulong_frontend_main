@@ -126,8 +126,8 @@ const loadData = (stage: IStage) => {
 
   stageConfig.value.id = id;
   currentStage.value.id = id;
-  currentStage.value.lcd = lcd;
-  stageConfig.value.lcd = lcd;
+  currentStage.value.lcd = lcd === "1";
+  stageConfig.value.lcd = lcd === "1";
   stageConfig.value.name = stage.name;
 
   setChildCenter();

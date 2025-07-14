@@ -12,13 +12,18 @@
       </div>
       <!--  -->
       <div class="mb-8">
-        <div class="grid-list" v-if="fieldsList.length > 0">
-          <template v-for="item in fieldsList">
+        <div class="grid-list" v-if="fakeDropdownList.length > 0">
+          <template v-for="item in fakeDropdownList">
             <div class="title">
-              <a-select allowClear class="w-full" v-model:value="item.origin"></a-select>
+              <a-input disabled allowClear class="w-full" v-model:value="item.origin"></a-input>
             </div>
             <div class="title">
-              <a-select allowClear class="w-full" v-model:value="item.target"></a-select>
+              <a-select
+                allowClear
+                :options="computedOriginList"
+                class="w-full"
+                v-model:value="item.target"
+              ></a-select>
             </div>
             <div class="title">
               <a-button @click="del(item.id)">
@@ -43,34 +48,53 @@
 </template>
 
 <script setup lang="ts">
+import { fakeDropdownList } from '@/data/fake';
 import { DeleteOutlined } from '@ant-design/icons-vue';
+import { useCloned } from '@vueuse/core';
+import type { DefaultOptionType } from 'ant-design-vue/es/select';
 import { nanoid } from 'nanoid';
-import type { Fields } from '../types';
 
 const { t } = useI18n();
 const step = defineModel<number>('step');
 
-const fieldsList = ref<Fields[]>([]);
-
 const nextStep = () => {
   step.value!++;
 };
+const cloneList = useCloned(fakeDropdownList.value).cloned.value;
 
-const addField = () => {
-  fieldsList.value.push({
-    id: nanoid(),
-    origin: nanoid().slice(0, 4),
-    target: nanoid().slice(4, 8),
-  });
-};
 const prevStep = () => {
   step.value = 1;
 };
 const del = (id: string) => {
-  fieldsList.value = fieldsList.value.filter(v => v.id !== id);
+  fakeDropdownList.value = fakeDropdownList.value.filter(v => v.id !== id);
 };
 const clear = () => {
-  fieldsList.value = [];
+  fakeDropdownList.value = [];
+};
+
+const computedOriginList = computed((): DefaultOptionType[] => {
+  return cloneList.map(v => {
+    const findTarget = fakeDropdownList.value.find(m => {
+      if (v.target === m.target) {
+        return true;
+      }
+      return false;
+    })?.target;
+
+    return {
+      label: v.target,
+      value: v.target,
+      disabled: !!findTarget,
+    };
+  });
+});
+
+const addField = () => {
+  fakeDropdownList.value.push({
+    id: nanoid(),
+    origin: nanoid().slice(0, 4),
+    target: nanoid().slice(4, 8),
+  });
 };
 </script>
 
