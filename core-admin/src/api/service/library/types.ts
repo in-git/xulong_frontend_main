@@ -15,8 +15,11 @@ const LibraryTypeMap = {
   "5": "压缩包"
 };
 export type LibraryType = "0" | "1" | "2" | "3" | "4" | "5";
-
 export interface Library {
+  func: null;
+  storeName: null;
+  sizeDesc: string;
+
   resId: string;
   name: string;
   type: LibraryType;

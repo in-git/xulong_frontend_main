@@ -91,8 +91,6 @@ const selectItem = (item: Library) => {
   }
   /* 旧逻辑 */
   if (props.limit && (props.limit || 0) < selectedLibrary.value.length) {
-    console.log("弹出", props.limit, selectedLibrary.value.length);
-
     selectedLibrary.value!.shift();
   }
 };

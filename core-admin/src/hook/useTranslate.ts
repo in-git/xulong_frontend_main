@@ -5,9 +5,9 @@ import { TableColumnData } from "@arco-design/web-vue";
 export const translate = (moduleName: string): Ref<any> => {
   return computed(() => {
     if (!msgData.value) {
-      return null;
+      return {};
     }
-    return msgData.value[moduleName];
+    return msgData.value?.[moduleName] || {};
   });
 };
 export const translateColumns = (columns: TableColumnData[], moduleName = "") => {

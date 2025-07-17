@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { IQuery, TableConfig } from "@/types/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 import { TableColumnData, TableData } from "@arco-design/web-vue";
 const emit = defineEmits(["getList", "search", "select"]);
 

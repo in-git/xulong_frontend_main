@@ -73,7 +73,10 @@
           <div class="text-[12px] text-gray-500">{{ t["换行"] }}</div>
         </a-col>
         <a-col :span="16">
-          <a-radio-group v-model="currentShape.wrap" :options="wrapOptions"></a-radio-group
+          <a-radio-group
+            v-model="currentShape.wrap"
+            :options="translateOptions(wrapOptions, '模板模块')"
+          ></a-radio-group
         ></a-col>
       </a-row>
     </a-space>
@@ -158,15 +161,15 @@ const t = translate("模板模块");
 
 const wrapOptions = [
   {
-    label: t.value?.["原始格式"],
+    label: "原始格式",
     value: "pre"
   },
   {
-    label: t.value?.["自动换行"],
+    label: "自动换行",
     value: "normal"
   },
   {
-    label: t.value?.["不换行"],
+    label: "不换行",
     value: "nowrap"
   }
 ];

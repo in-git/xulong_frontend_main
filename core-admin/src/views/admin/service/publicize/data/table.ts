@@ -1,6 +1,5 @@
 import { Publicize } from "@/api/service/publicize/types";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
-
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 export const table = ref<TableConfig<Publicize>>({
   rowKey: "id",
   data: [],

@@ -9,7 +9,6 @@ import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
 import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
 
-const route = useRoute();
 const comLang = computed(() => {
   const locales: any = {
     zh: zhCN,

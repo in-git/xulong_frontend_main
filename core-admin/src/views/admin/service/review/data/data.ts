@@ -1,6 +1,5 @@
 import { Library } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
-
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 export const reviewData = ref<TableConfig<Library>>({
   data: [],
   loading: true,

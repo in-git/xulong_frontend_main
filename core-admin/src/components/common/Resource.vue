@@ -16,7 +16,7 @@
 import { Library } from "@/api/service/library/types";
 
 defineProps<{
-  file: Library;
+  file: Partial<Library>;
 }>();
 </script>
 

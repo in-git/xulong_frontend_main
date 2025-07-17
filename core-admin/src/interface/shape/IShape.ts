@@ -75,7 +75,6 @@ export interface IShapeProps {
   originX: number;
   originY: number;
   rotatable?: boolean | undefined;
-  [key: string]: any;
 
   maxWidth: number;
   maxHeight: number;
@@ -85,6 +84,7 @@ export interface IShapeProps {
 
   overflow: boolean;
   className?: string;
+  [key: string]: any;
 }
 
 export interface IShapeEvent {

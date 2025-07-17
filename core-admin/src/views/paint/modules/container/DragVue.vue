@@ -159,7 +159,6 @@ const t = translate("模板模块");
  * */
 const activated = (item: IShapeProps) => {
   currentShape.value = item;
-  console.log(item);
 
   addIdInSet(item);
   /* 设置成组件模式 */
@@ -189,8 +188,6 @@ const componentStyle = (item: IShapeProps): CSSProperties => {
 const createContextmenu = (shape: IShapeProps) => {
   const e = window.event as MouseEvent;
   currentShape.value = shape;
-  console.log(e.x);
-
   contextmenuData.value.x = e.x;
   contextmenuData.value.y = e.y;
 };

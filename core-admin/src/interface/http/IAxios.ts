@@ -11,7 +11,6 @@ export type IQuery<T = Record<string, any>> = {
 } & T;
 /*  */
 export interface ITableResponse<T> {
-  [x: string]: any;
   code: number;
   msg: string;
   rows: Array<T>;

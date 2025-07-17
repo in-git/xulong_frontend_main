@@ -44,16 +44,15 @@ const selectItem = (item: RouterMenu) => {
   selected.value = item.id;
 
   if (router.hasRoute(item.name)) {
-    // const isExist = store.routerList.find((v) => {
-    //   if (v.id === item.id) {
-    //     return v;
-    //   }
-    // });
-    // if (!isExist) {
-    //   store.routerList.push(item);
-    // }
-    console.log(item.name);
-
+    /* 用于新创建的菜单 */
+    const isExist = store.routerList.find((v) => {
+      if (v.id === item.id) {
+        return v;
+      }
+    });
+    if (!isExist) {
+      store.routerList.push(item);
+    }
     router.push({
       name: item.name
     });

@@ -32,9 +32,8 @@
 <script setup lang="ts">
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
-
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
 import { form } from "../data/form";
 

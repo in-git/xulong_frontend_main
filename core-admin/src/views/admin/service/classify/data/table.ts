@@ -1,10 +1,11 @@
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
 
 export const table = ref<TableConfig<any>>({
   rowKey: "categoryId",
   data: [],
-  loading: false
+  loading: false,
+  keys: []
 });
 
 // 查询参数
