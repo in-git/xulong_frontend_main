@@ -84,7 +84,7 @@ import { useEventBus } from "@vueuse/core";
 import { form, getType, productKeys, resetForm } from ".";
 
 import { columns } from "./columns";
-import CreateScheduled from "./create-scheduled.vue";
+import CreateScheduled from "./create/create-scheduled.vue";
 
 const bus = useEventBus("refresh");
 const { rowSelection, comTableConfig } = useTableConfig(columns);

@@ -220,6 +220,7 @@ import Dispatch from "../device/dispatch.vue";
 import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
 import AssignmentVue from "./assignment/Assignment.vue";
+import GlobalSearch from "./components/GlobalSearch.vue";
 import { columns } from "./data/columns";
 import {
   form,
@@ -231,7 +232,6 @@ import {
   transferColumns
 } from "./data/form";
 import { conditionOptions } from "./data/options";
-import GlobalSearch from "./GlobalSearch.vue";
 import Create from "./head/Create.vue";
 import HeadVue from "./head/Head.vue";
 

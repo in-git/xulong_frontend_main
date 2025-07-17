@@ -120,8 +120,8 @@ import { Field } from "@/api/service/field/type";
 import useTableConfig from "@/hook/useTableConfig";
 
 import { IQuery } from "@/interface/http/IAxios";
-import { columns } from "./columns";
-import { form, resetForm } from "./form";
+import { columns } from "../columns";
+import { form, resetForm } from "../form";
 
 const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("商品字段");

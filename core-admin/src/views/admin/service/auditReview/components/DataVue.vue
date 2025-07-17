@@ -40,10 +40,10 @@
 
 <script setup lang="ts">
 import { auditActive } from "@/api/service/audit/audit";
-import { IQuery, TableConfig } from "@/types/http/IAxios";
 
-import { isOptions } from "../menu/data";
-import columns from "./columns";
+import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { isOptions } from "../../menu/data";
+import columns from "../columns";
 const t = translate("对接审核");
 const tc = translate("公共模块");
 const emit = defineEmits(["reload", "search"]);

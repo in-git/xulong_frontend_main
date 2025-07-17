@@ -241,8 +241,8 @@ import { IQuery } from "@/interface/http/IAxios";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { columns } from "./columns";
+import DynamicField from "./components/DynamicField.vue";
 import { getResolution, resolutionList } from "./data";
-import DynamicField from "./DynamicField.vue";
 import { form, majorList, resetForm } from "./form";
 
 const newTemplate = ref({

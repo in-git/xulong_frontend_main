@@ -50,5 +50,7 @@ export const renderRouters = async () => {
       }
     });
   };
+
   recursiveTraversal(menus.value);
+  console.log(router.getRoutes());
 };

@@ -67,7 +67,7 @@ import { QueryTheme } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { FieldRule } from "@arco-design/web-vue";
 import { IconDelete, IconPlus } from "@arco-design/web-vue/es/icon";
-import FileSelector from "../../components/file-selector/FileSelector.vue";
+import FileSelector from "../../../components/file-selector/FileSelector.vue";
 
 let rawObj = {
   skinId: "",

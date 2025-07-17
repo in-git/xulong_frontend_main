@@ -40,7 +40,7 @@ export const routes: Array<RouteRecordRaw> = [
       {
         path: "/sendBySkin",
         name: "sendBySkin",
-        component: () => import("../views/admin/service/sendBySkin/index.vue")
+        component: () => import("../views/admin/service/sendBySkin/sendBySkin.vue")
       }
     ]
   },
@@ -54,29 +54,6 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes
 });
-export const globComponents = ref();
-const components = import.meta.glob("../views/admin/service/*/*.vue");
-/**
- * @description:
- * 加载本地组件
- * 使路径与 数据库中component 的组件路径完全一致
- */
-export const loadServiceComponents = () => {
-  const obj: any = {};
-  Object.keys(components).forEach((path: string) => {
-    const component: any = components[path];
-    const componentPath = path.replace("../views/admin/service/", "").replace(".vue", "");
-    obj[componentPath.split("/")[0]] = component;
-  });
-  globComponents.value = obj;
-  Object.keys(globComponents.value).forEach((e) => {
-    router.addRoute({
-      name: e,
-      component: globComponents.value[e],
-      path: `/${e}`
-    });
-  });
-};
 
 interface LocalComponent {
   path: string;
@@ -100,6 +77,8 @@ export const loadModules = () => {
       });
     }
   }
+  console.log(localRoutes);
+
   return localRoutes;
 };
 export default router;

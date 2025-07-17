@@ -70,7 +70,7 @@ import { editStore, updateDetails, updateStore } from "@/api/service/store/store
 
 import { userStore } from "@/store/modules/user/user";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
-import { storeConfig, themeOptions } from "../../system/system";
+import { storeConfig, themeOptions } from "../../../system/system";
 const store = userStore();
 const showFileSelector = ref();
 const t = translate("用户管理");

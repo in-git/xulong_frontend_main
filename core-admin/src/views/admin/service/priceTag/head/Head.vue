@@ -64,7 +64,7 @@
 import { downloadFile, manifestFile, relations } from "@/api/service/priceTag/priceTag";
 import { onlineOptions } from "@/data/system/options";
 import { IQuery } from "@/interface/http/IAxios";
-import BatchBindingOfTags from "../BatchBindingOfTags.vue";
+import BatchBindingOfTags from "../components/BatchBindingOfTags.vue";
 import Upgrade from "./upgrade.vue";
 
 const t = translate("价签管理");

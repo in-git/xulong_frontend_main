@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentStep } from "./step";
+import { currentStep } from "../step";
 
 const t = translate("定时任务");
 const emit = defineEmits(["onClose"]);

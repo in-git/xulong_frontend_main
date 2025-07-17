@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { getDict } from "@/api/service/dict/data/dict.data";
 import { SelectOptionData } from "@arco-design/web-vue";
-import { form, paramOptions, rawParamOptions } from "./form";
+import { form, paramOptions, rawParamOptions } from "../form";
 
 const ts = translate("商品信息");
 const t = translate("模板模块");

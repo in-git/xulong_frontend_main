@@ -44,8 +44,9 @@
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
 import { FieldRule } from "@arco-design/web-vue";
+// @ts-ignore
 import { moveArrayElement, useSortable } from "@vueuse/integrations/useSortable";
-import FileSelector from "../../components/file-selector/FileSelector.vue";
+import FileSelector from "../../../components/file-selector/FileSelector.vue";
 
 const listRef = useTemplateRef("listRef");
 

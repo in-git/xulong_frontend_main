@@ -1,6 +1,7 @@
 import http from "@/api/config/http";
 import { DeviceTypeEnum } from "@/enum/system.enum";
-import { IQuery, ITableResponse } from "@/types/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+
 interface ISkinItem {
   skinIndex: number;
   background: string;

@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { saasMapList } from "@/api/service/audit/audit";
-import DataVue from "./DataVue.vue";
+import DataVue from "./components/DataVue.vue";
 
 const table = useTable<IAudit>();
 const query = useQuery<IAudit>({

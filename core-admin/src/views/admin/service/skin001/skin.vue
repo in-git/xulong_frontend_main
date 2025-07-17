@@ -5,11 +5,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import TableVue from "./Table.vue";
+<script setup lang="ts" name="skin">
+import TableVue from "./components/Table.vue";
 
-import FormVue from "./Form.vue";
 import { ISkin } from "@/api/service/skin";
+import FormVue from "./components/Form.vue";
 
 const tableRef = ref();
 const form = ref<ISkin>();
