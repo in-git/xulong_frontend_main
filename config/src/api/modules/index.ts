@@ -16,3 +16,10 @@ export const fetchOptions = (name: string) =>
       name,
     },
   });
+interface DataToBeMatched {
+  origin: string;
+  target: string;
+}
+/* 获取待匹配的数据 */
+export const retrieveTheDataToBeMatched = () =>
+  axios.get<IResponse<DataToBeMatched[]>>(`/dataZhiYingConfig`);

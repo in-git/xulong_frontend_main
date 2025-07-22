@@ -15,13 +15,20 @@
           <a-input v-model="form.goodsName" :max-length="100" allow-clear />
         </a-form-item>
         <a-form-item field="salePrice" :label="t['促销价']">
-          <a-input-number v-model="form.salePrice" allow-clear mode="button" :step="0.1" :min="0" />
+          <a-input-number
+            v-model="form.salePrice"
+            allow-clear
+            :precision="5"
+            mode="button"
+            :step="0.1"
+            :min="0"
+          />
         </a-form-item>
         <a-form-item field="retailPrice" :label="t['零售价']">
-          <a-input-number v-model="form.retailPrice" allow-clear mode="button" />
+          <a-input-number v-model="form.retailPrice" allow-clear mode="button" :precision="5" />
         </a-form-item>
         <a-form-item field="memberPrice" :label="t['会员价']">
-          <a-input-number v-model="form.memberPrice" allow-clear mode="button" />
+          <a-input-number v-model="form.memberPrice" allow-clear :precision="5" mode="button" />
         </a-form-item>
         <a-form-item field="category" :label="t['分类']">
           <a-select v-model="form.category" allow-clear :options="categoryList"> </a-select>
