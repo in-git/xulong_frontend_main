@@ -16,7 +16,7 @@
         ></a-select>
       </a-form-item>
 
-      <a-form-item :label="t('Cashier platform')" v-if="type === 'SQL'">
+      <a-form-item :label="t('Cashier platform')" v-if="[dataSourceItems.SQL].includes(type)">
         <a-tree-select
           :tree-data="cashierPlatformList"
           v-model:value="form.cashierPlatform"
@@ -24,8 +24,15 @@
         ></a-tree-select>
       </a-form-item>
 
-      <a-form-item :label="t('Electronic scale brand')" v-else-if="type === 'Electronic'">
+      <a-form-item
+        :label="t('Electronic scale brand')"
+        v-else-if="type === dataSourceItems.ElectronicScale"
+      >
         <a-select v-model:value="form.electronicScaleBrand"></a-select>
+      </a-form-item>
+
+      <a-form-item v-if="type === dataSourceItems.API" :label="t('Cashier platform')">
+        <a-select v-model:value="form.cashierPlatform"></a-select>
       </a-form-item>
     </a-form>
 
@@ -40,6 +47,7 @@
 import { translateOptions } from '@/utils/common/format';
 import { cashierPlatformList, connectionType } from '../options';
 import type { ConnectionType, DataConnectionForm } from '../types';
+import { dataSourceItems } from './data';
 
 const { t } = useI18n();
 const type = ref<ConnectionType>('');
@@ -49,7 +57,7 @@ const step = defineModel<number>('step');
 const nextStep = () => {
   if (form.value) {
     form.value.type = type.value;
-    if (type.value === 'Electronic') {
+    if (type.value === dataSourceItems.ElectronicScale) {
       step.value = 3;
     } else {
       step.value = 2;
