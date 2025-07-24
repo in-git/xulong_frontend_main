@@ -93,6 +93,6 @@ export default function setMenu(mainWin?: BrowserWindow) {
   ];
 
   // 加载菜单
-  let m = Menu.buildFromTemplate([]);
+  let m = Menu.buildFromTemplate(template);
   Menu.setApplicationMenu(m);
 }

@@ -27,13 +27,14 @@ const emit = defineEmits<{
 
 const visible = defineModel<boolean>("visible");
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     limit?: number;
     // "0" | "1"，图片或视频
     type?: string;
     sizeId?: string;
     multiple?: boolean;
+    selected?: Library[];
   }>(),
   {
     limit: 1
@@ -48,6 +49,13 @@ const onChange = () => {
 onUnmounted(() => {
   resetQuery();
 });
+
+watch(
+  () => props.selected,
+  (v) => {
+    selectedLibrary.value = props.selected || [];
+  }
+);
 </script>
 
 <style lang="scss" scoped>

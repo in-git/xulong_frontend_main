@@ -25,18 +25,20 @@
         ></a-input-number>
       </div>
 
-      <div class="common">
-        <div>
+      <div class="w-full flex items-center">
+        <div class="flex-1 flex">
           <div class="text-[12px] title text-nowrap text-gray-500">{{ t["显示小数点"] }}</div>
           <a-switch v-model="currentShape.decimal.includeDecimal"></a-switch>
         </div>
-        <span> {{ t["小数位数"] }} </span>
-        <a-select
-          size="mini"
-          style="width: 100px"
-          v-model="currentShape.decimal.digits"
-          :options="digitsOptions"
-        ></a-select>
+        <div class="flex gap-2 items-center">
+          <span> {{ t["小数位数"] }} </span>
+          <a-select
+            size="mini"
+            style="width: 100px"
+            v-model="currentShape.decimal.digits"
+            :options="digitsOptions"
+          ></a-select>
+        </div>
       </div>
     </div>
   </a-card>
@@ -53,7 +55,7 @@ onMounted(() => {
   getPrefixOptions();
 });
 
-const digitsOptions = Array.from({ length: 6 }).map((v, i) => {
+const digitsOptions = Array.from({ length: 5 }).map((v, i) => {
   return {
     label: `${i + 1}`,
     value: i + 1

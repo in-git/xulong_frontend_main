@@ -1,5 +1,11 @@
 <template>
-  <a-modal :title="tc['新增']" width="700px" :footer="false" v-model:visible="visible">
+  <a-modal
+    @close="reset"
+    :title="tc['新增']"
+    width="700px"
+    :footer="false"
+    v-model:visible="visible"
+  >
     <a-card v-if="form">
       <a-form :model="form" layout="vertical" ref="formRef" @submit-success="submit" :rules="rules">
         <a-form-item field="name" :label="t['名称']">
@@ -7,7 +13,7 @@
         </a-form-item>
 
         <a-form-item field="num" :label="t['联屏数量']">
-          <a-input-number :min="1" allow-clear v-model="form.num"></a-input-number>
+          <a-select allow-clear :options="numOptions" v-model="form.num"></a-select>
         </a-form-item>
 
         <a-form-item field="name" :help="t['素材要和联屏数量相同']" :label="t['选择联屏素材']">
@@ -19,7 +25,11 @@
               </div>
               <a-badge :count="index + 1" class="index"></a-badge>
             </li>
-            <li class="center cursor-pointer no-drag" @click="selectFile">
+            <li
+              class="center cursor-pointer no-drag"
+              @click="selectFile"
+              v-if="fileList.length !== form.num"
+            >
               <icon-plus />
             </li>
           </ul>
@@ -40,6 +50,7 @@
       <FileSelector
         @change="onSelected"
         :limit="form.num"
+        :selected="rowList"
         v-model:visible="displayFileSelector"
         multiple
         type="1"
@@ -54,14 +65,11 @@ import { FieldRule } from "@arco-design/web-vue";
 
 import { addCross, Cross, CrossResource, updateCross } from "@/api/service/lcd-device/cross";
 // @ts-ignore
-import { moveArrayElement, useSortable } from "@vueuse/integrations/useSortable";
 import FileSelector from "../../../components/file-selector/FileSelector.vue";
 
 const t = translate("多设备联屏");
 
 const tc = translate("公共模块");
-
-const listRef = useTemplateRef("listRef");
 
 const formRef = ref();
 
@@ -74,6 +82,15 @@ const displayFileSelector = ref(false);
 const emit = defineEmits(["submit"]);
 
 const fileList = ref<CrossResource[]>([]);
+
+const rowList = ref<Library[]>([]);
+
+const numOptions = Array.from({ length: 4 }).map((v, i) => {
+  return {
+    label: `${i + 2}`,
+    value: i + 2
+  };
+});
 
 const reset = () => {
   formRef.value?.resetFields();
@@ -108,6 +125,7 @@ const rules: Record<string, FieldRule[]> = {
 };
 
 const onSelected = (files: Library[]) => {
+  rowList.value = [...files];
   fileList.value = [...files].map((v) => {
     const [w, h] = v.sizeDesc.split("*");
     return {
@@ -134,6 +152,7 @@ const renderResource = (item: CrossResource): Partial<Library> => {
 
 const del = (index: number) => {
   fileList.value?.splice(index, 1);
+  rowList.value.splice(index, 1);
 };
 
 watch(
@@ -145,19 +164,6 @@ watch(
     deep: true
   }
 );
-
-onMounted(() => {
-  nextTick(() => {
-    useSortable(listRef.value, fileList.value, {
-      animation: 200,
-      onUpdate: (e: any) => {
-        moveArrayElement(fileList.value, e.oldIndex, e.newIndex, e);
-      },
-      filter: ".no-drag"
-    });
-  });
-  reset();
-});
 </script>
 
 <style lang="scss" scoped>
@@ -166,10 +172,10 @@ onMounted(() => {
   li {
     border: 1px solid gray;
     position: relative;
-    @apply h-[120px] w-full cursor-move;
+    @apply h-[120px] w-full;
   }
   .drag-hand {
-    @apply h-[20px] w-[20px] absolute top-1 left-1 bg-gray-200 cursor-move  center select-none;
+    @apply h-[20px] w-[20px] absolute top-1 left-1 bg-gray-200  center select-none;
   }
   .close-icon {
     @apply right-0 top-0 absolute bg-red text-white w-[20px] h-[20px] center select-none cursor-pointer;

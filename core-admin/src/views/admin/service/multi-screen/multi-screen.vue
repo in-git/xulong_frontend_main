@@ -31,7 +31,7 @@ const table = useTable<Cross>({
 
 const form = ref<Cross>({
   name: "",
-  num: 0,
+  num: 2,
   resource: [],
   deptId: ""
 });

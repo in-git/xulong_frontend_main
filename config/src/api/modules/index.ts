@@ -23,3 +23,7 @@ interface DataToBeMatched {
 /* 获取待匹配的数据 */
 export const retrieveTheDataToBeMatched = () =>
   axios.get<IResponse<DataToBeMatched[]>>(`/dataZhiYingConfig`);
+
+/* 获取待匹配的数据 */
+export const dataTianDianConfig = (data: any) =>
+  axios.post<IResponse<DataToBeMatched[]>>(`/dataTianDianConfig`, data);

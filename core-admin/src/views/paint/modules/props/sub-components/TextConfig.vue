@@ -120,7 +120,7 @@
             currentShape.decimal.hasDecimal
           "
         ></DynamicConfig>
-        <div v-if="currentShape.decimal">
+        <div v-if="currentShape.decimal" class="flex gap-2">
           <div class="w-full flex items-center gap-2 my-2">
             <div class="title">
               {{ t["分隔符"] }}

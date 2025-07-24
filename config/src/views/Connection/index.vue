@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { dataTianDianConfig } from '@/api/modules';
 import Header from '@/components/Header.vue';
 import WrapVue from './components/Wrap.vue';
 import Api from './form/Api.vue';
@@ -76,6 +77,14 @@ const form = ref<DataConnectionForm>({
   },
   cashierPlatform: '',
   electronicScaleBrand: '',
+});
+dataTianDianConfig({
+  dataBase: 'dataBase',
+  ip: 'ip',
+  port: 'port',
+  dataBaseName: 'dataBaseName',
+  sa: 'sa',
+  password: 'sa',
 });
 </script>
 

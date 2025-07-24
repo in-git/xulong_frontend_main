@@ -50,7 +50,7 @@
       </a-table>
     </a-card>
 
-    <a-modal v-model:visible="displayModal">
+    <a-modal v-model:visible="displayModal" :footer="false">
       <div class="grid grid-cols-2 items-center" v-if="current">
         <div v-for="item in current.resource" :key="item.link">
           <Resource
