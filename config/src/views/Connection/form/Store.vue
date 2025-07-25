@@ -40,9 +40,17 @@
       <a-divider></a-divider>
       <a-button-group>
         <a-button @click="onPrev">{{ t('Previous step') }}</a-button>
-        <a-button @click="onNext" :disabled="!allowSubmit">{{ t('Finished') }}</a-button>
+        <a-button @click="onNext">{{ t('Finished') }}</a-button>
       </a-button-group>
     </a-form>
+
+    <a-modal v-model:visible="finished" :footer="false" centered>
+      <a-result status="success">
+        <template #extra>
+          <a-button key="buy" @click="back">返回</a-button>
+        </template>
+      </a-result>
+    </a-modal>
   </div>
 </template>
 
@@ -53,6 +61,8 @@ import type { Rule } from 'ant-design-vue/es/form';
 import type { DataConnectionForm } from '../types';
 
 const { t } = useI18n();
+
+const finished = ref(false);
 
 const step = defineModel<number>('step');
 
@@ -80,12 +90,15 @@ const onPrev = () => {
   step.value!--;
 };
 
+const back = () => {
+  window.location.reload();
+};
 const onNext = async () => {
   try {
     await formRef.value?.validate();
     if (form.value) {
-      accountConfig(form.value.store);
-      message.info('Configuration complete');
+      await accountConfig(form.value.store);
+      finished.value = true;
     }
   } catch (error) {}
 };

@@ -42,7 +42,12 @@
           <a-input v-model="themForm.groupsId"></a-input>
         </a-form-item>
         <a-row>
-          <a-button :loading="loading" :disabled="!resolutionId" type="primary" html-type="submit">
+          <a-button
+            :loading="loading"
+            :disabled="!themForm.width || !themForm.height"
+            type="primary"
+            html-type="submit"
+          >
             {{ t["确定"] }}
           </a-button>
         </a-row>
@@ -88,6 +93,10 @@ onMounted(async () => {
       if (v.id! > 100) return v;
     });
   }
+});
+
+onUnmounted(() => {
+  resolutionId.value = "";
 });
 </script>
 

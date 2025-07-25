@@ -44,5 +44,5 @@ interface IStoreResponse {
 export const fieldConfig = (data: DataToBeMatched[]) =>
   axios.post<IResponse<IStoreResponse>>('/fieldConfig', data);
 
-export const accountConfig = (data: Store) => {};
+export const accountConfig = (data: Store) => axios.post<IResponse>('/accountConfig', data);
 export const getToken = (data: Store) => axios.post<IResponse>('/getToken', data);
