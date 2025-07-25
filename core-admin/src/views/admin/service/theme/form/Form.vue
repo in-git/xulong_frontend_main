@@ -42,7 +42,7 @@
           <a-input v-model="themForm.groupsId"></a-input>
         </a-form-item>
         <a-row>
-          <a-button :loading="loading" type="primary" html-type="submit">
+          <a-button :loading="loading" :disabled="!resolutionId" type="primary" html-type="submit">
             {{ t["确定"] }}
           </a-button>
         </a-row>
