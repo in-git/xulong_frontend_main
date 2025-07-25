@@ -2,7 +2,9 @@
   <div>
     <div class="fields">
       <div class="center gap-4">
-        <a-button type="primary" @click="addField">{{ t('Add field') }}</a-button>
+        <a-button type="primary" v-if="recycleBin.length > 0" @click="addField">
+          {{ t('Add field') }}
+        </a-button>
         <a-button @click="clear">{{ t('Clear all') }}</a-button>
       </div>
       <div class="grid grid-cols-3 mt-16">
@@ -12,10 +14,10 @@
       </div>
       <!--  -->
       <div class="mb-8">
-        <div class="grid-list" v-if="fakeDropdownList.length > 0">
-          <template v-for="item in fakeDropdownList">
+        <div class="grid-list" v-if="fieldsDropdownList.length > 0">
+          <template v-for="item in fieldsDropdownList">
             <div class="title">
-              <a-input disabled allowClear class="w-full" v-model:value="item.origin"></a-input>
+              <a-input allowClear class="w-full" v-model:value="item.origin"></a-input>
             </div>
             <div class="title">
               <a-select
@@ -48,33 +50,40 @@
 </template>
 
 <script setup lang="ts">
-import { fakeDropdownList } from '@/data/fake';
+import { fieldConfig } from '@/api/modules';
+import { fieldsDropdownList } from '@/data/data';
 import { DeleteOutlined } from '@ant-design/icons-vue';
 import { useCloned } from '@vueuse/core';
 import type { DefaultOptionType } from 'ant-design-vue/es/select';
-import { nanoid } from 'nanoid';
+import type { DataConnectionForm, Fields } from '../types';
 
 const { t } = useI18n();
 const step = defineModel<number>('step');
-
-const nextStep = () => {
-  step.value!++;
+const form = defineModel<DataConnectionForm>('form');
+const recycleBin = ref<Fields[]>([]);
+const nextStep = async () => {
+  const { data } = await fieldConfig(fieldsDropdownList.value);
+  if (data.code === '200' && form.value) {
+    step.value!++;
+    form.value.store.sunlux = data.data.sunlux;
+  }
 };
-const cloneList = useCloned(fakeDropdownList.value).cloned.value;
+const cloneList = useCloned(fieldsDropdownList.value).cloned.value;
 
 const prevStep = () => {
   step.value = 1;
 };
 const del = (id: string) => {
-  fakeDropdownList.value = fakeDropdownList.value.filter(v => v.id !== id);
+  recycleBin.value.push(fieldsDropdownList.value.find(v => v.id === id)!);
+  fieldsDropdownList.value = fieldsDropdownList.value.filter(v => v.id !== id);
 };
 const clear = () => {
-  fakeDropdownList.value = [];
+  fieldsDropdownList.value = [];
 };
 
 const computedOriginList = computed((): DefaultOptionType[] => {
   return cloneList.map(v => {
-    const findTarget = fakeDropdownList.value.find(m => {
+    const findTarget = fieldsDropdownList.value.find(m => {
       if (v.target === m.target) {
         return true;
       }
@@ -90,11 +99,11 @@ const computedOriginList = computed((): DefaultOptionType[] => {
 });
 
 const addField = () => {
-  fakeDropdownList.value.push({
-    id: nanoid(),
-    origin: nanoid().slice(0, 4),
-    target: nanoid().slice(4, 8),
-  });
+  if (recycleBin.value.length > 0) {
+    fieldsDropdownList.value.push({
+      ...recycleBin.value.pop()!,
+    });
+  }
 };
 </script>
 

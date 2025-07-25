@@ -2,9 +2,10 @@ export interface PageConfig {
   companyName: string;
   allowUploadFile: boolean;
 }
-export interface IResponse<T> {
+export interface IResponse<T = any> {
   data: T;
-  code: 200 | 500;
+  code: '200' | '500';
+  msg: string;
 }
 export interface AbutmentResponse {
   clientTypeName: string;

@@ -1,19 +1,19 @@
-import type { LabeledValue } from 'ant-design-vue/es/select';
+import type { SQL, Store } from '@/views/Connection/types';
 import axios from 'axios';
 import type { IResponse } from './types';
-
-// export const getList = () => axios.get(`/getData`);
-// export const stopShop = (id: string) => axios.get(`/stop/${id}`);
-
-// export const verify = (data: UserForm) => axios.post(`/verify`, data);
-// export const initialize = () => axios.get<IResponse<PageConfig>>(`/initialize`);
-// export const abutment = (data: MainForm) =>
-//   axios.post<IResponse<AbutmentResponse>>(`/abutment`, data);
-
-export const fetchOptions = (name: string) =>
-  axios.get<IResponse<LabeledValue[]>>(`/fetchOptions`, {
+type LabelValue = {
+  label: string;
+  value: string;
+  children?: LabelValue[];
+  selectable?: boolean;
+};
+/* 
+database(数据库接口),scale(秤接口),api(api接口)
+*/
+export const fetchOptions = (type: 'database' | 'scale' | 'api' | string) =>
+  axios.get<IResponse<LabelValue[]>>(`/dataType/${type}`, {
     params: {
-      name,
+      type,
     },
   });
 interface DataToBeMatched {
@@ -24,6 +24,25 @@ interface DataToBeMatched {
 export const retrieveTheDataToBeMatched = () =>
   axios.get<IResponse<DataToBeMatched[]>>(`/dataZhiYingConfig`);
 
-/* 获取待匹配的数据 */
-export const dataTianDianConfig = (data: any) =>
-  axios.post<IResponse<DataToBeMatched[]>>(`/dataTianDianConfig`, data);
+type IDataConfig = {
+  dataType: string;
+} & SQL;
+export const dataConfig = (data: IDataConfig) =>
+  axios.post<IResponse<DataToBeMatched[]>>(`/dataConfig`, data);
+
+export const apiConfig = (apiType: string) =>
+  axios.get<
+    IResponse<{
+      data: SQL;
+    }>
+  >(`/apiConfig/${apiType}`);
+
+interface IStoreResponse {
+  sunlux: string;
+}
+
+export const fieldConfig = (data: DataToBeMatched[]) =>
+  axios.post<IResponse<IStoreResponse>>('/fieldConfig', data);
+
+export const accountConfig = (data: Store) => {};
+export const getToken = (data: Store) => axios.post<IResponse>('/getToken', data);

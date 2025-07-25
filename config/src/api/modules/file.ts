@@ -5,6 +5,7 @@ export const uploadFile = (file: File) => {
   formData.append('file', file);
   return axios.post('/uploadFile', formData);
 };
+
 export const downloadFile = () => {
   return axios.get('/download');
 };

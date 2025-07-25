@@ -16,8 +16,12 @@
         </a-radio-group>
       </a-form-item>
 
-      <a-form-item :label="t('Data source type')" name="type">
-        <a-select v-model:value="form.sql.type" :options="sqlType" allowClear></a-select>
+      <a-form-item :label="t('Data source type')" name="dataBase">
+        <a-select v-model:value="form.sql.dataBase" :options="sqlType" allowClear></a-select>
+      </a-form-item>
+
+      <a-form-item :label="t('Data source database name')" name="dataBaseName">
+        <a-select v-model:value="form.sql.dataBaseName" :options="sqlType" allowClear></a-select>
       </a-form-item>
 
       <a-form-item :label="t('Data source IP')" name="ip">
@@ -28,19 +32,17 @@
         <a-input v-model:value="form.sql.port" allowClear></a-input>
       </a-form-item>
 
-      <a-form-item :label="t('Data source username')" name="account">
-        <a-input v-model:value="form.sql.account" allowClear></a-input>
+      <a-form-item :label="t('Data source username')" name="sa">
+        <a-input v-model:value="form.sql.sa" allowClear></a-input>
       </a-form-item>
 
       <a-form-item :label="t('Data source password')" name="password">
         <a-input v-model:value="form.sql.password" allowClear></a-input>
       </a-form-item>
-
-      <a-form-item :label="t('Data source query SQL')" name="sqlStatement">
-        <a-input v-model:value="form.sql.sqlStatement" allowClear></a-input>
-      </a-form-item>
     </a-form>
+
     <a-divider></a-divider>
+
     <div class="text-center">
       <a-button-group>
         <a-button @click="prevStep">{{ t('Previous step') }}</a-button>
@@ -51,7 +53,10 @@
 </template>
 
 <script setup lang="ts">
+import { dataConfig } from '@/api/modules';
+import { fieldsDropdownList } from '@/data/data';
 import type { FormInstance, Rule } from 'ant-design-vue/es/form';
+import { nanoid } from 'nanoid';
 import { sqlType } from '../options';
 import type { DataConnectionForm } from '../types';
 
@@ -61,18 +66,30 @@ const formRef = ref<FormInstance>();
 const { t } = useI18n();
 
 const rules: Partial<Record<keyof DataConnectionForm['sql'], Rule[]>> = {
-  ip: [{ required: true, message: t('Please input Data source ip') }],
-  port: [{ required: true, message: t('Please input Data source port') }],
-  account: [{ required: true, message: t('Please input Data source username') }],
-  password: [{ required: true, message: t('Please input Data source password') }],
-  name: [{ required: true, message: t('Please input Data source name') }],
-  type: [{ required: true, message: t('Please input Data source type') }],
+  ip: [{ required: true }],
+  port: [{ required: true }],
+  sa: [{ required: true }],
+  password: [{ required: false }],
+  dataBaseName: [{ required: true }],
+  dataBase: [{ required: true }],
 };
 
 const nextStep = async () => {
+  if (!form.value) return;
   try {
     await formRef.value?.validate();
     step.value!++;
+    const { data } = await dataConfig({
+      ...form.value.sql,
+      dataType: form.value?.cashierPlatform,
+    });
+
+    fieldsDropdownList.value = data.data.map(v => {
+      return {
+        ...v,
+        id: nanoid(),
+      };
+    });
   } catch (error) {}
 };
 

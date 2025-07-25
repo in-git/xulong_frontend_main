@@ -15,20 +15,18 @@ export type FTP = {
 };
 
 export type SQL = {
+  dataBase: string;
   ip: string;
   port: string;
-  account: string;
+  dataBaseName: string;
+  sa: string;
   password: string;
-  type: string;
-  sqlStatement: string;
-  name: string;
 };
 
 export type Store = {
-  storeType: string;
-  storePassword: string;
-  storeAccount: string;
-  storeName: string;
+  sunlux: string;
+  password: string;
+  username: string;
 };
 
 export type API = {

@@ -42,20 +42,3 @@ export const electronicScaleBrand = [
     value: 'scale',
   },
 ];
-
-export const cashierPlatformList = [
-  {
-    label: '思迅',
-    value: 'SX',
-    children: [
-      {
-        label: '商云',
-        value: 'sy',
-      },
-    ],
-  },
-  {
-    label: '科迈',
-    value: 'km',
-  },
-];

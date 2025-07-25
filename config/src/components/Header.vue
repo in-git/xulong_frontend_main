@@ -6,20 +6,21 @@
       </div>
       <div class="flex items-center gap-4">
         <a-dropdown>
-          <a-button>翻译</a-button>
+          <a-button>{{ t('Language') }}</a-button>
           <template #overlay>
             <a-menu>
-              <a-menu-item>下载翻译文件</a-menu-item>
-              <a-menu-item>更新翻译文件</a-menu-item>
+              <a-menu-item>{{ t('Download translation file') }}</a-menu-item>
+              <a-menu-item>{{ t('Update translation file') }}</a-menu-item>
             </a-menu>
           </template>
         </a-dropdown>
         <div>
-          <a-radio-group
+          <a-select
             v-model:value="pageStore.$state.lang"
             :options="langOptions"
+            style="width: 120px"
             @change="changeLang"
-          ></a-radio-group>
+          ></a-select>
         </div>
       </div>
     </div>

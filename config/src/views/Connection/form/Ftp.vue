@@ -8,23 +8,22 @@
       :model="form.ftp"
       v-if="form"
       ref="formRef"
-      :rules="rules"
     >
-      <a-form-item :label="t('Data Connection')">
+      <a-form-item :label="t('Data Connection')" required>
         <a-radio-group>
           <a-radio>{{ t('Incremental connection') }}</a-radio>
         </a-radio-group>
       </a-form-item>
 
-      <a-form-item :label="t('FTP Client IP')" name="ip">
+      <a-form-item :label="t('FTP Client IP')" name="ip" required>
         <a-input v-model:value="form.ftp.ip"></a-input>
       </a-form-item>
 
-      <a-form-item :label="t('FTP Client Port')" name="port">
+      <a-form-item :label="t('FTP Client Port')" name="port" required>
         <a-input v-model:value="form.ftp.port"></a-input>
       </a-form-item>
 
-      <a-form-item :label="t('FTP Username')" name="username">
+      <a-form-item :label="t('FTP Username')" name="username" required>
         <a-input v-model:value="form.ftp.username"></a-input>
       </a-form-item>
 
@@ -48,7 +47,6 @@
 
 <script setup lang="ts">
 import type { FormInstance } from 'ant-design-vue';
-import type { Rule } from 'ant-design-vue/es/form';
 import type { DataConnectionForm } from '../types';
 
 const step = defineModel<number>('step');
@@ -56,13 +54,6 @@ const formRef = ref<FormInstance>();
 const form = defineModel<DataConnectionForm>('form');
 const { t } = useI18n();
 
-const rules: Record<keyof DataConnectionForm['ftp'], Rule[]> = {
-  ip: [{ required: true, message: t('Please input FTP Client IP') }],
-  port: [{ required: true, message: t('Please input FTP Client Port') }],
-  username: [{ required: true, message: t('Please input FTP Username') }],
-  password: [{ required: true, message: t('Please input FTP Password') }],
-  filePath: [{ required: true, message: t('Please input FTP File Path') }],
-};
 const onPrev = () => {
   step.value!--;
 };

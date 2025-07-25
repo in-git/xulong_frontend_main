@@ -30,7 +30,6 @@
 </template>
 
 <script setup lang="ts">
-import { dataTianDianConfig } from '@/api/modules';
 import Header from '@/components/Header.vue';
 import WrapVue from './components/Wrap.vue';
 import Api from './form/Api.vue';
@@ -42,8 +41,11 @@ import Store from './form/Store.vue';
 import type { DataConnectionForm } from './types';
 
 const { t } = useI18n();
+
 const step = ref<number>(1);
+
 const step2name = ['Version', 'Datasource Setting', 'Data Connection', 'Data Store'];
+
 const form = ref<DataConnectionForm>({
   type: '',
   ftp: {
@@ -56,11 +58,10 @@ const form = ref<DataConnectionForm>({
   sql: {
     ip: '',
     port: '',
-    account: '',
+    sa: '',
     password: '',
-    sqlStatement: '',
-    type: '',
-    name: '',
+    dataBase: '',
+    dataBaseName: '',
   },
   api: {
     developerKey: '',
@@ -70,21 +71,12 @@ const form = ref<DataConnectionForm>({
   },
   filed: [],
   store: {
-    storeType: '',
-    storePassword: '',
-    storeAccount: '',
-    storeName: '',
+    sunlux: '',
+    password: '',
+    username: '',
   },
   cashierPlatform: '',
   electronicScaleBrand: '',
-});
-dataTianDianConfig({
-  dataBase: 'dataBase',
-  ip: 'ip',
-  port: 'port',
-  dataBaseName: 'dataBaseName',
-  sa: 'sa',
-  password: 'sa',
 });
 </script>
 

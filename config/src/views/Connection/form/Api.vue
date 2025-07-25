@@ -17,34 +17,19 @@
       </a-form-item>
 
       <a-form-item :label="t('Developer Key')" name="developerKey">
-        <a-input
-          :placeholder="t('Please enter developer key')"
-          v-model:value="form.api.developerKey"
-        />
+        <a-input v-model:value="form.api.developerKey" />
       </a-form-item>
 
       <a-form-item :label="t('Secret Key')" name="secretKey">
-        <a-input
-          allow-clear
-          :placeholder="t('Please enter secret key')"
-          v-model:value="form.api.secretKey"
-        />
+        <a-input allow-clear v-model:value="form.api.secretKey" />
       </a-form-item>
 
       <a-form-item :label="t('Merchant ID')" name="merchantID">
-        <a-input
-          allow-clear
-          :placeholder="t('Please enter merchant id')"
-          v-model:value="form.api.merchantID"
-        />
+        <a-input allow-clear v-model:value="form.api.merchantID" />
       </a-form-item>
 
       <a-form-item :label="t('Store Code GID')" name="storeCodeGID">
-        <a-input
-          allow-clear
-          :placeholder="t('Please enter store code gid')"
-          v-model:value="form.api.storeCodeGID"
-        />
+        <a-input allow-clear v-model:value="form.api.storeCodeGID" />
       </a-form-item>
     </a-form>
 
@@ -70,10 +55,10 @@ const form = defineModel<DataConnectionForm>('form');
 const formRef = ref<FormInstance>();
 
 const rules: Partial<Record<keyof DataConnectionForm['api'], Rule[]>> = {
-  developerKey: [{ required: true, message: t('Please enter developer key') }],
-  secretKey: [{ required: true, message: t('Please enter secret key') }],
-  merchantID: [{ required: true, message: t('Please enter merchant id') }],
-  storeCodeGID: [{ required: true, message: t('Please enter store code gid') }],
+  developerKey: [{ required: true }],
+  secretKey: [{ required: true }],
+  merchantID: [{ required: true }],
+  storeCodeGID: [{ required: true }],
 };
 
 const prevStep = () => {

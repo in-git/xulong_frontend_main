@@ -20,14 +20,14 @@ axios.interceptors.request.use(
 axios.interceptors.response.use(
   (response: AxiosResponse) => {
     const res = response.data;
-    if (res.code === 500) {
+    if (res.code === '500') {
       message.warn(res.msg || 'System Error');
       throw new Error(res.msg || 'ERROR');
-    } else if (res.code === 403) {
+    } else if (res.code === '403') {
       message.warn('ERROR');
       throw new Error(res.msg || 'ERROR');
-    } else if (res.code === 401) {
-    } else if (res.code === 404) {
+    } else if (res.code === '401') {
+    } else if (res.code === '404') {
       message.warn(`ERROR`);
     }
     return response;
