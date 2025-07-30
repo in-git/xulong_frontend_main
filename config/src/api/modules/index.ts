@@ -20,9 +20,6 @@ interface DataToBeMatched {
   origin: string;
   target: string;
 }
-/* 获取待匹配的数据 */
-export const retrieveTheDataToBeMatched = () =>
-  axios.get<IResponse<DataToBeMatched[]>>(`/dataZhiYingConfig`);
 
 type IDataConfig = {
   dataType: string;
@@ -45,4 +42,5 @@ export const fieldConfig = (data: DataToBeMatched[]) =>
   axios.post<IResponse<IStoreResponse>>('/fieldConfig', data);
 
 export const accountConfig = (data: Store) => axios.post<IResponse>('/accountConfig', data);
+
 export const getToken = (data: Store) => axios.post<IResponse>('/getToken', data);

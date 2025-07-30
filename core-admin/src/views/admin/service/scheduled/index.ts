@@ -3,8 +3,6 @@ import { Goods } from "@/api/service/goods/types";
 import { setStep } from "./step";
 import { Statistics } from "./types";
 
-const t = translate("定时任务");
-
 type vk = {
   value: any;
   label: string;

@@ -46,11 +46,7 @@ export default defineConfig(() => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-    build: {
-      rollupOptions: {
-        // Customize Rollup options if necessary
-      },
-    },
+
     css: {
       scss: {
         api: 'modern-compiler', // or 'modern'

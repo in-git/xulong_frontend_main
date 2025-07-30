@@ -32,7 +32,7 @@
             :disabled="!form.store.password || !form.store.username"
             @click="check"
           >
-            验证
+            {{ t('Check') }}
           </a-button>
         </a-button-group>
       </a-form-item>
@@ -40,14 +40,14 @@
       <a-divider></a-divider>
       <a-button-group>
         <a-button @click="onPrev">{{ t('Previous step') }}</a-button>
-        <a-button @click="onNext">{{ t('Finished') }}</a-button>
+        <a-button @click="onNext" :disabled="!allowSubmit">{{ t('Finished') }}</a-button>
       </a-button-group>
     </a-form>
 
-    <a-modal v-model:visible="finished" :footer="false" centered>
+    <a-modal v-model:open="finished" :footer="false" centered>
       <a-result status="success">
         <template #extra>
-          <a-button key="buy" @click="back">返回</a-button>
+          <a-button @click="back">{{ t('Back') }}</a-button>
         </template>
       </a-result>
     </a-modal>

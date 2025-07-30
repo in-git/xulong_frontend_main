@@ -15,22 +15,41 @@
           <a-radio checked>{{ t('Incremental connection') }}</a-radio>
         </a-radio-group>
       </a-form-item>
+      <template v-if="form.cashierPlatform === 'yf'">
+        <a-form-item :label="t('Developer Key')" name="appKey">
+          <a-input v-model:value="form.api.appKey" />
+        </a-form-item>
 
-      <a-form-item :label="t('Developer Key')" name="developerKey">
-        <a-input v-model:value="form.api.developerKey" />
-      </a-form-item>
+        <a-form-item :label="t('Secret Key')" name="appSecret">
+          <a-input allow-clear v-model:value="form.api.appSecret" />
+        </a-form-item>
 
-      <a-form-item :label="t('Secret Key')" name="secretKey">
-        <a-input allow-clear v-model:value="form.api.secretKey" />
-      </a-form-item>
+        <a-form-item :label="t('Merchant ID')" name="shopAdminId">
+          <a-input allow-clear v-model:value="form.api.shopAdminId" />
+        </a-form-item>
 
-      <a-form-item :label="t('Merchant ID')" name="merchantID">
-        <a-input allow-clear v-model:value="form.api.merchantID" />
-      </a-form-item>
+        <a-form-item :label="t('Store Code GID')" name="storeId">
+          <a-input allow-clear v-model:value="form.api.storeId" />
+        </a-form-item>
+      </template>
 
-      <a-form-item :label="t('Store Code GID')" name="storeCodeGID">
-        <a-input allow-clear v-model:value="form.api.storeCodeGID" />
-      </a-form-item>
+      <template v-else-if="form.cashierPlatform === 'td'">
+        <a-form-item :label="t('Port')" name="port">
+          <a-input-number :max="65535" :min="100" allow-clear v-model:value="form.api.port" />
+        </a-form-item>
+
+        <a-form-item :label="t('Secret')" name="secret">
+          <a-input allow-clear v-model:value="form.api.secret" />
+        </a-form-item>
+
+        <a-form-item :label="t('User')" name="user">
+          <a-input allow-clear v-model:value="form.api.user" />
+        </a-form-item>
+
+        <a-form-item :label="t('Password')" name="password">
+          <a-input-password allow-clear v-model:value="form.api.password" />
+        </a-form-item>
+      </template>
     </a-form>
 
     <a-col :span="24">
@@ -55,10 +74,9 @@ const form = defineModel<DataConnectionForm>('form');
 const formRef = ref<FormInstance>();
 
 const rules: Partial<Record<keyof DataConnectionForm['api'], Rule[]>> = {
-  developerKey: [{ required: true }],
-  secretKey: [{ required: true }],
-  merchantID: [{ required: true }],
-  storeCodeGID: [{ required: true }],
+  appKey: [{ required: true }],
+  appSecret: [{ required: true }],
+  port: [{ required: true }],
 };
 
 const prevStep = () => {

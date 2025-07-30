@@ -16,6 +16,7 @@
           v-model:value="type"
           allow-clear
           @change="setOption"
+          @dropdown-visible-change="reset"
         ></a-select>
       </a-form-item>
 
@@ -35,6 +36,8 @@
       <a-form-item
         :label="t('Electronic scale brand')"
         v-else-if="type === dataSourceItems.ElectronicScale"
+        required
+        name="electronicScaleBrand"
       >
         <a-select v-model:value="form.electronicScaleBrand" :options="electronicOptions"></a-select>
       </a-form-item>
@@ -52,6 +55,7 @@ import { apiConfig, fetchOptions } from '@/api/modules';
 import { translateOptions } from '@/utils/common/format';
 import type { FormInstance } from 'ant-design-vue';
 import type { LabelValueType } from 'ant-design-vue/es/vc-tree-select/interface';
+import { fetchStoreDataMap } from '../fetch';
 import { connectionType } from '../options';
 import type { ConnectionType, DataConnectionForm } from '../types';
 import { dataSourceItems } from './data';
@@ -67,10 +71,18 @@ const step = defineModel<number>('step');
 const nextStep = async () => {
   try {
     await formRef.value?.validate();
-    await fetchDataSource();
+    console.log('==');
+
     if (form.value) {
       form.value.type = type.value;
-
+      /* 当为API时，单独请求接口 */
+      if (type.value === dataSourceItems.API) {
+        let result = await fetchStoreDataMap[form.value.cashierPlatform]?.();
+        form.value.api = result;
+      } else {
+        await fetchDataSource();
+      }
+      /* 其他情况均拉取数据库信息 */
       if (type.value === dataSourceItems.ElectronicScale) {
         step.value = 3;
       } else {
@@ -79,7 +91,9 @@ const nextStep = async () => {
     }
   } catch (error) {}
 };
-
+const reset = () => {
+  formRef.value?.resetFields();
+};
 const setOption = async (value: any) => {
   let map: Record<string, string> = {
     [dataSourceItems.SQL]: 'database',
@@ -104,7 +118,6 @@ const fetchDataSource = async () => {
   if ([dataSourceItems.SQL, dataSourceItems.API].includes(type.value)) {
     const { data } = await apiConfig(form.value.cashierPlatform);
     form.value.sql = data.data.data;
-    console.log(data.data);
   }
 };
 </script>

@@ -2,7 +2,7 @@
   <div class="h-full flex flex-col bg-[#E1E3E5]">
     <Header>{{ t('Data integration platform') }}</Header>
     <div class="content flex-1">
-      <div class="w-[50%] m-auto p-8">
+      <div class="w-[800px] m-auto p-8">
         <div class="bg-white pb-8">
           <WrapVue>
             <template #title>
@@ -33,6 +33,7 @@
 import Header from '@/components/Header.vue';
 import WrapVue from './components/Wrap.vue';
 import Api from './form/Api.vue';
+import { formData } from './form/data';
 import DataSource from './form/DataSource.vue';
 import Fields from './form/Fields.vue';
 import Ftp from './form/Ftp.vue';
@@ -47,36 +48,7 @@ const step = ref<number>(1);
 const step2name = ['Version', 'Datasource Setting', 'Data Connection', 'Data Store'];
 
 const form = ref<DataConnectionForm>({
-  type: '',
-  ftp: {
-    ip: '',
-    port: '',
-    username: '',
-    password: '',
-    filePath: '',
-  },
-  sql: {
-    ip: '',
-    port: '',
-    sa: '',
-    password: '',
-    dataBase: '',
-    dataBaseName: '',
-  },
-  api: {
-    developerKey: '',
-    secretKey: '',
-    merchantID: '',
-    storeCodeGID: '',
-  },
-  filed: [],
-  store: {
-    sunlux: '',
-    password: '',
-    username: '',
-  },
-  cashierPlatform: '',
-  electronicScaleBrand: '',
+  ...formData,
 });
 </script>
 

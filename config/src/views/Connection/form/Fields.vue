@@ -54,13 +54,19 @@ import { fieldConfig } from '@/api/modules';
 import { fieldsDropdownList } from '@/data/data';
 import { DeleteOutlined } from '@ant-design/icons-vue';
 import { useCloned } from '@vueuse/core';
+import { Modal } from 'ant-design-vue';
 import type { DefaultOptionType } from 'ant-design-vue/es/select';
+import { useFetchFields } from '../fetch/hooks';
 import type { DataConnectionForm, Fields } from '../types';
 
 const { t } = useI18n();
+
 const step = defineModel<number>('step');
+
 const form = defineModel<DataConnectionForm>('form');
+
 const recycleBin = ref<Fields[]>([]);
+
 const nextStep = async () => {
   const { data } = await fieldConfig(fieldsDropdownList.value);
   if (data.code === '200' && form.value) {
@@ -68,7 +74,7 @@ const nextStep = async () => {
     form.value.store.sunlux = data.data.sunlux;
   }
 };
-const cloneList = useCloned(fieldsDropdownList.value).cloned.value;
+const cloneList = ref(useCloned(fieldsDropdownList.value).cloned.value);
 
 const prevStep = () => {
   step.value = 1;
@@ -78,11 +84,17 @@ const del = (id: string) => {
   fieldsDropdownList.value = fieldsDropdownList.value.filter(v => v.id !== id);
 };
 const clear = () => {
-  fieldsDropdownList.value = [];
+  Modal.warn({
+    title: 'Warning',
+    content: 'Are you sure you want to clear all fields?',
+    onOk() {
+      fieldsDropdownList.value = [];
+    },
+  });
 };
 
 const computedOriginList = computed((): DefaultOptionType[] => {
-  return cloneList.map(v => {
+  return cloneList.value.map(v => {
     const findTarget = fieldsDropdownList.value.find(m => {
       if (v.target === m.target) {
         return true;
@@ -105,6 +117,25 @@ const addField = () => {
     });
   }
 };
+const fetchData = async () => {
+  const { sql, cashierPlatform } = form.value!;
+
+  if (fieldsDropdownList.value?.length == 0) {
+    const list = await useFetchFields(sql, cashierPlatform);
+
+    fieldsDropdownList.value = list;
+  }
+};
+onMounted(() => {
+  fetchData();
+});
+
+onUnmounted(() => {
+  fieldsDropdownList.value = [];
+});
+watch(fieldsDropdownList, () => {
+  cloneList.value = useCloned(fieldsDropdownList.value).cloned.value;
+});
 </script>
 
 <style lang="scss" scoped>

@@ -20,5 +20,17 @@ export const triggerTypeOptions = [
   {
     label: "解绑下发",
     value: "4"
+  },
+  {
+    label: "更换换肤",
+    value: "5"
+  },
+  {
+    label: "建立联屏",
+    value: "6"
+  },
+  {
+    label: "解除联屏",
+    value: "7"
   }
 ];

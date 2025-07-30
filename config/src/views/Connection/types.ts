@@ -28,12 +28,15 @@ export type Store = {
   password: string;
   username: string;
 };
-
 export type API = {
-  developerKey: string;
-  secretKey: string;
-  merchantID: string;
-  storeCodeGID: string;
+  appKey: string;
+  appSecret: string;
+  storeId: string;
+  shopAdminId: string;
+  port: number;
+  password: string;
+  secret: string;
+  user: string;
 };
 
 export type DataConnectionForm = {
