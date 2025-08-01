@@ -111,22 +111,17 @@ const init = () => {
       if (!dom.querySelector("canvas")) {
         charts = echarts.init(dom);
       }
-      charts.setOption(item.options.value, true);
+
+      charts?.setOption(item.options.value, true);
     });
   });
 };
-onMounted(() => {
-  init();
-});
 
 watch(
   translate,
   () => {
-    echartsList.forEach((item) => {
-      const dom = document.getElementById(item.id)!;
-      let charts: any = null;
-      charts = echarts.init(dom);
-      charts?.setOption(item.options.value, true);
+    nextTick(() => {
+      init();
     });
   },
   {

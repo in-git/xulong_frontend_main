@@ -14,8 +14,8 @@ export const tagData = computed(() => {
         type: "pie",
         radius: "50%",
         data: [
-          { value: 735, name: t.value?.["离线"] },
-          { value: 1048, name: t.value?.["在线"] }
+          { value: 0, name: t.value?.["离线"] },
+          { value: 0, name: t.value?.["在线"] }
         ]
       }
     ]
@@ -81,8 +81,8 @@ export const stationData = computed(() => {
         type: "pie",
         radius: "50%",
         data: [
-          { value: 735, name: t.value?.["离线"] },
-          { value: 1048, name: t.value?.["在线"] }
+          { value: 0, name: t.value?.["离线"] },
+          { value: 0, name: t.value?.["在线"] }
         ],
         emphasis: {
           itemStyle: {
