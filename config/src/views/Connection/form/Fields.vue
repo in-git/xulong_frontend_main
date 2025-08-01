@@ -56,7 +56,6 @@ import { DeleteOutlined } from '@ant-design/icons-vue';
 import { useCloned } from '@vueuse/core';
 import { Modal } from 'ant-design-vue';
 import type { DefaultOptionType } from 'ant-design-vue/es/select';
-import { useFetchFields } from '../fetch/hooks';
 import type { DataConnectionForm, Fields } from '../types';
 
 const { t } = useI18n();
@@ -117,18 +116,6 @@ const addField = () => {
     });
   }
 };
-const fetchData = async () => {
-  const { sql, cashierPlatform } = form.value!;
-
-  if (fieldsDropdownList.value?.length == 0) {
-    const list = await useFetchFields(sql, cashierPlatform);
-
-    fieldsDropdownList.value = list;
-  }
-};
-onMounted(() => {
-  fetchData();
-});
 
 onUnmounted(() => {
   fieldsDropdownList.value = [];

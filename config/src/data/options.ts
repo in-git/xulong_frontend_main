@@ -8,6 +8,10 @@ export const langOptions = [
     value: 'en',
   },
   {
+    label: 'ภาษาไทย',
+    value: 'th',
+  },
+  {
     label: 'Español',
     value: 'es',
   },
@@ -47,10 +51,7 @@ export const langOptions = [
     label: 'Svenska',
     value: 'sv',
   },
-  {
-    label: 'Norsk',
-    value: 'no',
-  },
+
   {
     label: 'Dansk',
     value: 'da',
@@ -70,9 +71,5 @@ export const langOptions = [
   {
     label: 'Türkçe',
     value: 'tr',
-  },
-  {
-    label: 'ภาษาไทย',
-    value: 'th',
   },
 ];

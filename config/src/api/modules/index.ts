@@ -1,4 +1,4 @@
-import type { SQL, Store } from '@/views/Connection/types';
+import type { FTP, SQL, Store } from '@/views/Connection/types';
 import axios from 'axios';
 import type { IResponse } from './types';
 type LabelValue = {
@@ -44,3 +44,7 @@ export const fieldConfig = (data: DataToBeMatched[]) =>
 export const accountConfig = (data: Store) => axios.post<IResponse>('/accountConfig', data);
 
 export const getToken = (data: Store) => axios.post<IResponse>('/getToken', data);
+
+export const postFTPConfig = (data: FTP) => axios.post<IResponse>('/dataFTPConfig', data);
+
+export const apiChengConfig = (type: string) => axios.get<IResponse>(`/apiChengConfig/${type}`);

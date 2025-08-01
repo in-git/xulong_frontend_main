@@ -16,7 +16,7 @@
           v-model:value="type"
           allow-clear
           @change="setOption"
-          @dropdown-visible-change="reset"
+          @focus="reset"
         ></a-select>
       </a-form-item>
 
@@ -51,14 +51,15 @@
 </template>
 
 <script setup lang="ts">
-import { apiConfig, fetchOptions } from '@/api/modules';
+import { apiChengConfig, apiConfig, fetchOptions } from '@/api/modules';
+import { fieldsDropdownList } from '@/data/data';
 import { translateOptions } from '@/utils/common/format';
 import type { FormInstance } from 'ant-design-vue';
 import type { LabelValueType } from 'ant-design-vue/es/vc-tree-select/interface';
 import { fetchStoreDataMap } from '../fetch';
 import { connectionType } from '../options';
 import type { ConnectionType, DataConnectionForm } from '../types';
-import { dataSourceItems } from './data';
+import { API_STORE, dataSourceItems } from './data';
 
 const { t } = useI18n();
 const formRef = ref<FormInstance>();
@@ -71,19 +72,21 @@ const step = defineModel<number>('step');
 const nextStep = async () => {
   try {
     await formRef.value?.validate();
-    console.log('==');
 
     if (form.value) {
       form.value.type = type.value;
       /* 当为API时，单独请求接口 */
       if (type.value === dataSourceItems.API) {
-        let result = await fetchStoreDataMap[form.value.cashierPlatform]?.();
+        let result = await fetchStoreDataMap[form.value.cashierPlatform as API_STORE]?.();
         form.value.api = result;
       } else {
         await fetchDataSource();
       }
       /* 其他情况均拉取数据库信息 */
       if (type.value === dataSourceItems.ElectronicScale) {
+        const { data } = await apiChengConfig(form.value.electronicScaleBrand);
+        console.log(data);
+        fieldsDropdownList.value = data.data;
         step.value = 3;
       } else {
         step.value = 2;
@@ -92,6 +95,10 @@ const nextStep = async () => {
   } catch (error) {}
 };
 const reset = () => {
+  if (form.value) {
+    form.value.cashierPlatform = '';
+  }
+
   formRef.value?.resetFields();
 };
 const setOption = async (value: any) => {

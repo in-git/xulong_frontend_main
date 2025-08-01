@@ -53,7 +53,10 @@
 </template>
 
 <script setup lang="ts">
+import { dataConfig } from '@/api/modules';
+import { fieldsDropdownList } from '@/data/data';
 import type { FormInstance, Rule } from 'ant-design-vue/es/form';
+import { nanoid } from 'nanoid';
 import { sqlType } from '../options';
 import type { DataConnectionForm } from '../types';
 
@@ -75,6 +78,16 @@ const nextStep = async () => {
   if (!form.value) return;
   try {
     await formRef.value?.validate();
+    const { data } = await dataConfig({
+      ...form.value.sql,
+      dataType: form.value.cashierPlatform,
+    });
+    fieldsDropdownList.value = data.data.map(v => {
+      return {
+        ...v,
+        id: nanoid(),
+      };
+    });
     step.value!++;
   } catch (error) {}
 };

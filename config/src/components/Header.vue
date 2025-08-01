@@ -5,7 +5,7 @@
         <slot></slot>
       </div>
       <div class="flex items-center gap-4">
-        <a-dropdown>
+        <a-dropdown v-if="false">
           <a-button>{{ t('Language') }}</a-button>
           <template #overlay>
             <a-menu>

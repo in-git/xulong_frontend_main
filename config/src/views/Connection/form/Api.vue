@@ -38,15 +38,15 @@
           <a-input-number :max="65535" :min="100" allow-clear v-model:value="form.api.port" />
         </a-form-item>
 
-        <a-form-item :label="t('Secret')" name="secret">
+        <a-form-item :label="t('Secret Key')" name="secret" required>
           <a-input allow-clear v-model:value="form.api.secret" />
         </a-form-item>
 
-        <a-form-item :label="t('User')" name="user">
+        <a-form-item :label="t('User')" name="user" required>
           <a-input allow-clear v-model:value="form.api.user" />
         </a-form-item>
 
-        <a-form-item :label="t('Password')" name="password">
+        <a-form-item :label="t('Password')" name="password" required>
           <a-input-password allow-clear v-model:value="form.api.password" />
         </a-form-item>
       </template>
@@ -65,8 +65,11 @@
 </template>
 
 <script setup lang="ts">
+import { fieldsDropdownList } from '@/data/data';
 import type { FormInstance, Rule } from 'ant-design-vue/es/form';
+import { postApiDataMap } from '../fetch';
 import type { DataConnectionForm } from '../types';
+import type { API_STORE } from './data';
 
 const { t } = useI18n();
 const step = defineModel<number>('step');
@@ -86,7 +89,13 @@ const prevStep = () => {
 const nextStep = async () => {
   try {
     await formRef.value?.validate();
-    step.value!++;
+    if (form.value) {
+      const { data } = await postApiDataMap[form.value.cashierPlatform as API_STORE](
+        form.value.api,
+      );
+      fieldsDropdownList.value = data.data;
+      step.value!++;
+    }
   } catch (error) {}
 };
 </script>

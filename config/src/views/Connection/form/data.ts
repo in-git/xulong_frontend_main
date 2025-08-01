@@ -6,6 +6,11 @@ export const dataSourceItems = {
   ElectronicScale: 'Electronic',
   FTP: 'FTP',
 };
+
+export enum API_STORE {
+  yf = 'yf',
+  td = 'td',
+}
 export const formData: DataConnectionForm = {
   type: '',
   ftp: {
@@ -27,6 +32,11 @@ export const formData: DataConnectionForm = {
     appKey: '',
     appSecret: '',
     port: 0,
+    storeId: '',
+    shopAdminId: '',
+    password: '',
+    secret: '',
+    user: '',
   },
   filed: [],
   store: {

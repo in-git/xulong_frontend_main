@@ -26,8 +26,8 @@ const bootstrap = async () => {
   app.use(router);
 
   app.use(pinia);
+
+  app.mount('#app');
 };
 
-await bootstrap();
-
-app.mount('#app');
+bootstrap();

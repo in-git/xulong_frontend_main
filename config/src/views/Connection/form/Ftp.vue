@@ -46,6 +46,8 @@
 </template>
 
 <script setup lang="ts">
+import { postFTPConfig } from '@/api/modules';
+import { fieldsDropdownList } from '@/data/data';
 import type { FormInstance } from 'ant-design-vue';
 import type { DataConnectionForm } from '../types';
 
@@ -59,11 +61,13 @@ const onPrev = () => {
 };
 
 const onNext = async () => {
-  console.log(formRef.value);
   try {
     await formRef.value?.validate();
-
-    step.value!++;
+    if (form.value) {
+      const { data } = await postFTPConfig(form.value.ftp);
+      fieldsDropdownList.value = data.data;
+      step.value!++;
+    }
   } catch (error) {}
 };
 </script>

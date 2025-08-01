@@ -65,6 +65,7 @@ export const fetchTranslateFile = async () => {
           lang = v.value;
         }
       });
+      console.log(lang);
 
       if (jsonData.hasOwnProperty(obj)) {
         // 获取当前语言的翻译数据
