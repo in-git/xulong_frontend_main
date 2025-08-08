@@ -1,7 +1,17 @@
 <template>
   <div>
     <div class="flex justify-between mb-[1rem]">
-      <a-button type="primary" @click="list">{{ tc["刷新"] }}</a-button>
+      <a-form :layout="'inline'">
+        <a-form-item label="门店名称">
+          <a-input v-model="query.storeName" placeholder="请输入门店名称"></a-input>
+        </a-form-item>
+        <a-form-item label="账号名称">
+          <a-input v-model="query.account" placeholder="请输入账号名称"></a-input>
+        </a-form-item>
+        <a-form-item>
+          <a-button type="primary" @click="list">{{ tc["搜索"] }}</a-button>
+        </a-form-item>
+      </a-form>
       <ExportButton @change="exportFile"></ExportButton>
     </div>
     <a-table

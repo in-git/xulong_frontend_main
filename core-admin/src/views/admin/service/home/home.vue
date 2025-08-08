@@ -116,7 +116,11 @@ const init = () => {
     });
   });
 };
-
+onMounted(() => {
+  nextTick(() => {
+    init();
+  });
+});
 watch(
   translate,
   () => {

@@ -361,6 +361,7 @@ async function saveOrUpdate() {
   await updateTemplate(form.value);
   modelBox.value = false;
   resetForm();
+  getList();
 }
 
 /* 删除选中的项目 */

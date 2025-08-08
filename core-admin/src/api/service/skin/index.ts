@@ -17,6 +17,7 @@ interface ISkin {
   func: string;
   groupsId: string;
   skinList: ISkinItem[];
+  previewList: ISkinItem[];
 }
 
 export const listSkins = (query?: IQuery) =>

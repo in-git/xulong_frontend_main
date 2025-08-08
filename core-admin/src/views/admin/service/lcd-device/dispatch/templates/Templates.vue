@@ -102,7 +102,7 @@ const selectItem = async (item: LcdGroup) => {
     return null;
   });
   if (!target) {
-    Message.warning(tc.value?.["不能匹配"]);
+    Message.warning(tc.value?.["商品数量与模板显示数量不匹配"]);
     return;
   }
   themeList.value = item.items;

@@ -8,11 +8,6 @@
               <div class="text-nowrap">{{ t["模板名称"] }}</div>
               <a-input v-model="stageConfig.name" :placeholder="t['请输入模板名称']"></a-input>
             </div>
-
-            <div class="flex justify-between items-center">
-              <div>LCD</div>
-              <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
-            </div>
           </div>
           <div>
             <a-button type="primary" @click="confirm">{{ t["确定"] }}</a-button>
@@ -21,9 +16,15 @@
       </a-card>
 
       <div class="flex-1 flex gap-2">
-        <div class="sidebar" v-if="!stageConfig.lcd">
+        <div class="sidebar">
           <a-card :title="t['价签颜色']" :bordered="false">
             <a-list :bordered="false">
+              <a-list-item>
+                <div class="flex justify-between items-center">
+                  <div>LCD</div>
+                  <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
+                </div>
+              </a-list-item>
               <a-list-item
                 v-for="(item, key) in deviceColorList"
                 :key="key"

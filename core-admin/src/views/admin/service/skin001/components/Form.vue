@@ -47,6 +47,28 @@
             </li>
           </ul>
         </a-form-item>
+
+        <a-form-item label="预览">
+          <ul class="flex gap-2">
+            <li @click="setPreview(item)" v-for="(item, key) in form.previewList">
+              <div class="source-item">
+                <IconPlus v-if="!item.background" />
+                <template v-if="item.background">
+                  <img :src="item.background" class="w-full h-full" alt="" />
+                  <div class="actions">
+                    <a-button :shape="'circle'" @click.stop="item.background = ''">
+                      <IconDelete />
+                    </a-button>
+                  </div>
+                </template>
+              </div>
+              <div class="text-center">
+                <div v-if="key === 0">{{ t["封面"] }}</div>
+                <div v-else>{{ t["商品数量"] }}-{{ key }}</div>
+              </div>
+            </li>
+          </ul>
+        </a-form-item>
         <a-row>
           <a-col :offset="4">
             <a-button :disabled="!form.groupsId" type="primary" htmlType="submit"
@@ -76,7 +98,8 @@ let rawObj = {
   priority: 0,
   func: "",
   groupsId: "",
-  skinList: []
+  skinList: [],
+  previewList: []
 };
 const t = translate("皮肤套装");
 const props = defineProps<{
@@ -97,6 +120,7 @@ const formRef = ref();
 
 const setGroup = async (data: QueryTheme) => {
   form.value.skinList = [];
+  form.value.previewList = [];
   form.value.groupsId = data.groupsId;
   data.items.forEach((v, k) => {
     let skinItem: ISkinItem = {
@@ -105,6 +129,7 @@ const setGroup = async (data: QueryTheme) => {
       texture: null
     };
     form.value.skinList.push(useCloned(skinItem).cloned.value);
+    form.value.previewList.push(useCloned(skinItem).cloned.value);
   });
 };
 
@@ -123,6 +148,11 @@ const setSource = (data: Library[]) => {
   current.value.background = source.uri;
 };
 const selectSource = (item: ISkinItem) => {
+  selectorVisible.value = true;
+  current.value = item;
+};
+
+const setPreview = (item: ISkinItem) => {
   selectorVisible.value = true;
   current.value = item;
 };
@@ -152,7 +182,8 @@ const rules: Record<keyof ISkin, FieldRule[]> = {
   priority: [],
   func: [],
   groupsId: [{ required: true }],
-  skinList: [{ required: true }]
+  skinList: [{ required: true }],
+  previewList: []
 };
 
 watch(visible, (v) => {

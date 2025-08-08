@@ -31,6 +31,13 @@
             <a-badge v-if="selectedProductIds.includes(record.goodsId)" color="green"> </a-badge>
           </template>
         </a-table>
+
+        <div>
+          <div>已选择商品</div>
+          <ul>
+            <li v-for="item in selectedProductIds" :key="item" @click="del(item)">{{ item }}</li>
+          </ul>
+        </div>
       </div>
     </a-card>
   </div>
@@ -52,8 +59,13 @@ const query = useQuery({
   goodsName: "",
   goodsId: "",
   orderByColumn: "goods_id",
-  isAsc: "desc"
+  isAsc: "desc",
+  pageSize: 15
 });
+
+const del = (id: string) => {
+  selectedProductIds.value = selectedProductIds.value.filter((e) => e !== id);
+};
 
 const cellClick = (item: any) => {
   if (selectedProductIds.value.includes(item.goodsId)) {

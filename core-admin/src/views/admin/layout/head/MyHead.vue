@@ -19,7 +19,7 @@
             >
               <div v-if="item.value === '中文'">Chinese</div>
               <div v-else>
-                {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") }}
+                {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") || item.value }}
               </div>
             </li>
           </ul>

@@ -38,6 +38,7 @@ import { IQuery } from "@/interface/http/IAxios";
 
 const t = translate("商品信息");
 const emit = defineEmits(["cellClick"]);
+
 const selected = defineModel<string[]>("keys");
 const queryObject: IQuery = {
   pageNum: 1,
