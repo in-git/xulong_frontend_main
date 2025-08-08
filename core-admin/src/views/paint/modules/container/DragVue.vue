@@ -2,7 +2,7 @@
   <div id="drag-parent" class="drag-parent relative w-full h-full" @mousedown="parentMousedown">
     <VueDraggable
       v-for="(item, i) in currentStage.components"
-      :key="item.id"
+      :key="i"
       :controller="item"
       @selected="activated(item)"
       :zoom="currentStage.scale"

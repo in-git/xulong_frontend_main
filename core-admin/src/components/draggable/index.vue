@@ -45,8 +45,8 @@
 
 <script setup lang="ts">
 import { computed, type CSSProperties, onMounted, useTemplateRef } from "vue";
-import resizeCursor from "./assets/resize.png";
-import rotationCursor from "./assets/rotation.png";
+import resizeCursor from "./assets/resize.svg";
+import rotationCursor from "./assets/rotation.svg";
 import { diagonalSize, resizeHandles, rotationHandles } from "./core/handle";
 import { useDragData, useStyle } from "./core/hooks";
 import type { EmitKey, HandleType, IDraggable } from "./core/types";
@@ -54,6 +54,7 @@ import { DomUtils } from "./utils/DomUtils";
 import { MathUtils } from "./utils/MathUtils";
 import { MatrixUtils } from "./utils/MatrixUtils";
 import { OBB } from "./utils/OBBUtils";
+
 const { snapPoint, startCorners, rect, positionInfo, mouseRecord, temporaryData, setPositionInfo } =
   useDragData();
 const { contentStyle, handleStatusStyle } = useStyle(rect);
@@ -96,7 +97,6 @@ const mousedown = (key: HandleType) => {
   emit("selected", props.controller);
   /* 判断是哪种行为 */
   temporaryData.value.behavior = key;
-  active.value = true;
   // 获取矩形中心点，用于计算旋转角度
   const { centerX, centerY } = DomUtils.getCenter(dragRef.value!)!;
   const startAngle = MathUtils.getAngle(centerX, centerY, event.x, event.y);
@@ -232,10 +232,60 @@ const resizeHandleMouseenter = async (index: number) => {
 const resetCursor = (index: number) => {
   if (resizeHandleRef.value) resizeHandleRef.value[index].style.cursor = "auto";
 };
+const setStartCorners = () => {
+  const { behavior } = temporaryData.value;
+  /* 更新前的四个顶点 */
+  const [topLeft] = MatrixUtils.calculateRotatedCorners(props.controller);
+  /* 矩形的信息 */
+  const { x, y } = props.controller;
+  /* 更新后的四个顶点，但x,y均没有更新 */
+  const [tl, tr, bl, br] = startCorners.value;
+  let vx = 0;
+  let vy = 0;
+  // 方向配置映射
+  const directionConfig: Partial<{
+    [key in HandleType]: () => { vx: number; vy: number };
+  }> = {
+    "resize-mr": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
+    "resize-mb": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
+    "resize-br": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
+    "resize-ml": () => ({ vx: topLeft.x + tr.x, vy: topLeft.y + tr.y }),
+    "resize-bl": () => ({ vx: topLeft.x + tr.x, vy: topLeft.y + tr.y }),
+    "resize-mt": () => {
+      props.controller.originX = topLeft.x;
+      props.controller.originY = topLeft.y;
+      return { vx: topLeft.x + bl.x, vy: topLeft.y + bl.y };
+    },
+    "resize-tl": () => ({ vx: topLeft.x + bl.x, vy: topLeft.y + bl.y }),
+    "resize-tr": () => ({ vx: topLeft.x + br.x, vy: topLeft.y + br.y })
+  };
 
+  // 获取对应方向的配置
+  const config = directionConfig[behavior];
+  if (config) {
+    const { vx: calculatedVx, vy: calculatedVy } = config();
+    vx = calculatedVx;
+    vy = calculatedVy;
+  }
+  mouseRecord.vx = vx;
+  mouseRecord.vy = vy;
+
+  const updatedPos = {
+    ...props.controller,
+    x: x - mouseRecord.vx,
+    y: y - mouseRecord.vy
+  };
+
+  /** @description 旋转后的顶点
+   * 顶点偏移量 = 旋转后的顶点-旋转前的顶点
+   */
+
+  startCorners.value = MatrixUtils.calculateRotatedCorners(updatedPos);
+};
 const contextmenu = () => {
   emit("contextmenu", event);
 };
+
 const rotationHandleMouseenter = async (index: number) => {
   if (rotationHandleRef.value) {
     const offsetRotate = [45, 135, -135, -45];
@@ -249,57 +299,16 @@ const rotationHandleMouseenter = async (index: number) => {
 };
 
 const style = computed((): CSSProperties => {
-  /* 更新前的四个顶点 */
-  const [topLeft] = MatrixUtils.calculateRotatedCorners(props.controller);
   /* 矩形的信息 */
   const { x, y, w, h, rotate, z } = props.controller;
   /* 更新后的四个顶点，但x,y均没有更新 */
-  const [tl, tr, bl, br] = startCorners.value;
   const { behavior } = temporaryData.value;
 
   /* 八个方向拖拽,仅当拖拽调整大小才会更新偏移顶点 */
   if (behavior?.includes("resize")) {
-    let vx = 0;
-    let vy = 0;
-    // 方向配置映射
-    const directionConfig: Partial<{
-      [key in HandleType]: () => { vx: number; vy: number };
-    }> = {
-      "resize-mr": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
-      "resize-mb": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
-      "resize-br": () => ({ vx: topLeft.x - tl.x, vy: topLeft.y - tl.y }),
-      "resize-ml": () => ({ vx: topLeft.x + tr.x, vy: topLeft.y + tr.y }),
-      "resize-bl": () => ({ vx: topLeft.x + tr.x, vy: topLeft.y + tr.y }),
-      "resize-mt": () => {
-        props.controller.originX = topLeft.x;
-        props.controller.originY = topLeft.y;
-        return { vx: topLeft.x + bl.x, vy: topLeft.y + bl.y };
-      },
-      "resize-tl": () => ({ vx: topLeft.x + bl.x, vy: topLeft.y + bl.y }),
-      "resize-tr": () => ({ vx: topLeft.x + br.x, vy: topLeft.y + br.y })
-    };
-
-    // 获取对应方向的配置
-    const config = directionConfig[behavior];
-    if (config) {
-      const { vx: calculatedVx, vy: calculatedVy } = config();
-      vx = calculatedVx;
-      vy = calculatedVy;
+    if (active.value) {
+      setStartCorners();
     }
-
-    mouseRecord.vx = vx;
-    mouseRecord.vy = vy;
-
-    const updatedPos = {
-      ...props.controller,
-      x: x - mouseRecord.vx,
-      y: y - mouseRecord.vy
-    };
-
-    /** @description 旋转后的顶点
-     * 顶点偏移量 = 旋转后的顶点-旋转前的顶点
-     */
-    startCorners.value = MatrixUtils.calculateRotatedCorners(updatedPos);
   }
   mouseRecord.rx = x - mouseRecord.vx;
   mouseRecord.ry = y - mouseRecord.vy;
