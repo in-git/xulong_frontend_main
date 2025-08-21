@@ -49,6 +49,7 @@
       <div class="label">{{ t["升级闪灯"] }}</div>
       <Upgrade :selected-keys="selectedKeys" />
     </FormItem>
+
     <FormItem>
       <div class="label">{{ t["批量操作"] }}</div>
       <div class="flex gap-2">

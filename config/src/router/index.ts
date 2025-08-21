@@ -3,12 +3,12 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 export default createRouter({
   history: createWebHashHistory(),
   routes: [
-    {
-      path: '/acquisitionTool',
-      name: 'acquisitionTool',
-      component: () => import('@/views/AcquisitionTool/Main.vue'),
-      children: [],
-    },
+    // {
+    //   path: '/acquisitionTool',
+    //   name: 'acquisitionTool',
+    //   component: () => import('@/views/AcquisitionTool/Main.vue'),
+    //   children: [],
+    // },
     {
       path: '/',
       name: 'home',

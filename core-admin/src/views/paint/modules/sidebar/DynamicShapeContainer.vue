@@ -2,7 +2,7 @@
   <div class="dynamic-template">
     <x-collapse expand :title="t['静态模板']" class="px-4">
       <ul class="item-list">
-        <template v-for="item in allShapeNav" :key="item.title">
+        <template v-for="item in filterVideo(allShapeNav)" :key="item.title">
           <a-tooltip :content="item.title">
             <li
               class="px-1 text-center cursor-pointer mt-2"
@@ -20,7 +20,7 @@
     <x-collapse expand :title="t['动态模板']" class="px-4">
       <ul class="flex gap-2 item-list mt-2">
         <li
-          v-for="(item, key) in dynamicImageList"
+          v-for="(item, key) in filterVideo(dynamicImageList)"
           :key="key"
           class="text-center cursor-pointer"
           @click="item.event"
@@ -56,6 +56,7 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
+import { stageConfig } from "@/data/bus/stage";
 
 import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
 import {
@@ -86,11 +87,11 @@ const query = ref({
   pageSize: 10,
   loadAll: true
 });
-
-const dynamicImageList = ref([
+const dynamicImageList = [
   {
     text: t.value?.["条形码"],
     icon: markRaw(IconScan),
+    type: IType.BARCODE,
     event() {
       createDynamicBarcode();
     }
@@ -98,6 +99,7 @@ const dynamicImageList = ref([
   {
     text: t.value?.["二维码"],
     icon: markRaw(IconQrcode),
+    type: IType.QRCODE,
     event() {
       createDynamicQrcode();
     }
@@ -105,6 +107,7 @@ const dynamicImageList = ref([
   {
     text: t.value?.["视频"],
     icon: markRaw(IconCamera),
+    type: IType.VIDEO,
     event() {
       createDVideo();
     }
@@ -112,12 +115,13 @@ const dynamicImageList = ref([
   {
     text: t.value?.["图片"],
     icon: markRaw(IconImage),
+    type: IType.IMAGE,
     event() {
       createDynamicImage();
     }
   }
-]);
-const allShapeNav = ref([
+];
+const allShapeNav = [
   {
     icon: markRaw(IconScan),
     title: t.value?.["条形码"],
@@ -178,7 +182,7 @@ const allShapeNav = ref([
       createVideo();
     }
   }
-]);
+];
 
 const filedList = ref([] as Array<any>);
 
@@ -189,9 +193,7 @@ const getList = async () => {
     filedList.value = fields.data;
   }
 };
-onMounted(async () => {
-  getList();
-});
+
 /**
  * 注释:加载更多
  *
@@ -214,6 +216,19 @@ const selectNav = (item: IShapeNavConfigProps) => {
  * */
 const createDText = (item: any) => {
   createDynamicText(`{{${item.fieldName}}}`, item.fieldCode, item.fieldId, item.fieldType);
+};
+
+onMounted(async () => {
+  getList();
+});
+
+const filterVideo = (arr: any[]) => {
+  return arr.filter((v) => {
+    if (!stageConfig.value.lcd && v.type === IType.VIDEO) {
+      return false;
+    }
+    return v;
+  });
 };
 </script>
 

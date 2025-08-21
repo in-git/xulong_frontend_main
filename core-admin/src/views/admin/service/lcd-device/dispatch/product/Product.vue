@@ -33,9 +33,15 @@
         </a-table>
 
         <div>
-          <div>已选择商品</div>
+          <div my-2>已选择商品</div>
           <ul>
-            <li v-for="item in selectedProductIds" :key="item" @click="del(item)">{{ item }}</li>
+            <li v-for="item in selectedProductIds" :key="item" class="item">
+              <div>
+                {{ item }}
+              </div>
+
+              <icon-close @click="del(item)" />
+            </li>
           </ul>
         </div>
       </div>
@@ -48,13 +54,19 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 
 import { dispatchModal } from "../../data/form";
+
 import columns from "../data/columns";
+
 import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
 
 const t = translate("LCD设备");
+
 const productList = ref<Goods[]>();
+
 const updateKey = ref(0);
+
 const loading = ref(false);
+
 const query = useQuery({
   goodsName: "",
   goodsId: "",
@@ -63,9 +75,8 @@ const query = useQuery({
   pageSize: 15
 });
 
-const del = (id: string) => {
-  selectedProductIds.value = selectedProductIds.value.filter((e) => e !== id);
-};
+const del = (id: string) =>
+  (selectedProductIds.value = selectedProductIds.value.filter((e) => e !== id));
 
 const cellClick = (item: any) => {
   if (selectedProductIds.value.includes(item.goodsId)) {
@@ -94,10 +105,12 @@ const getList = async () => {
     loading.value = false;
   }
 };
+
 const pageChange = (num: number) => {
   query.value.pageNum = num;
   getList();
 };
+
 const pageSizeChange = (num: number) => {
   query.value.pageSize = num;
   getList();
@@ -107,6 +120,7 @@ const search = () => {
   query.value.pageNum = 1;
   getList();
 };
+
 watch(dispatchModal, () => {
   updateKey.value++;
   if (!dispatchModal.value) return;
@@ -117,5 +131,8 @@ watch(dispatchModal, () => {
 <style lang="scss" scoped>
 .product {
   width: 240px;
+}
+.item {
+  @apply flex justify-between items-center mb-1 cursor-pointer hover:bg-gray-100 px-2 py-1;
 }
 </style>
