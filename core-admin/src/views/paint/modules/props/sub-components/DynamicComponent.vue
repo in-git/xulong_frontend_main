@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
 import { getFileName } from "@/utils/reg";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 // 批量导入组件,必须以类型+config命名
 const components = import.meta.glob("./**.vue");

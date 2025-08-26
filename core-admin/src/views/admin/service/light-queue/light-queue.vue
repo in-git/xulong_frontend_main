@@ -8,13 +8,13 @@
 </template>
 
 <script setup lang="ts">
-import { getOptions } from "@/data/system/options.actions";
+import { getOptions } from "@/data/options/options.actions";
 
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { showForm } from "./data/form";
+import { lightQueueStatus } from "./data/options";
 import FormVue from "./form/Form.vue";
 import TableVue from "./table/table.vue";
-import { lightQueueStatus } from "./data/options";
 
 const getQueueStatus = async () => {
   lightQueueStatus.value = await getOptions(DICT_ENUM.LIGHT_QUEUE_STATUS, "闪灯记录");

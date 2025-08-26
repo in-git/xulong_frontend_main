@@ -77,9 +77,9 @@
 <script setup lang="ts">
 import { delSendqueue, listSendqueue, reissue } from "@/api/service/sendqueue/sendqueue";
 import { QueueItem } from "@/api/service/sendqueue/types";
-import { errOptions, getQueueStatus } from "@/data/system/status";
+import { errOptions, getQueueStatus } from "@/data/options/status";
 
-import { triggerOptions } from "@/data/system/options";
+import { triggerOptions } from "@/data/options/options";
 import useTableConfig from "@/hook/useTableConfig";
 
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";

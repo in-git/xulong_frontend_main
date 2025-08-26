@@ -1,19 +1,3 @@
-export const resetForm = (form: any) => {
-  for (const key in form) {
-    if (typeof form[key] === "string") {
-      form[key] = "";
-    }
-    if (typeof form[key] === "number") {
-      form[key] = 0;
-    }
-    if (typeof form[key] === "boolean") {
-      form[key] = false;
-    } else {
-      form[key] = null;
-    }
-  }
-};
-
 type OptionParams = {
   options: any[];
   value: string;

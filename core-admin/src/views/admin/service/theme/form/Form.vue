@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { isList } from "@/data/system/selection";
+import { isList } from "@/data/options/selection";
 
 import { updateTheme } from "@/api/service/theme/theme";
 

@@ -51,8 +51,8 @@
 
 <script setup lang="ts">
 import { getBoundCount, previewTpl } from "@/api/service/template/template";
-import { stageConfig } from "@/data/bus/stage";
-import { deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/options/selection";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 import { previewImageSrc } from "./bus";
 

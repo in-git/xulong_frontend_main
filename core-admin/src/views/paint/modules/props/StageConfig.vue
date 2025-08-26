@@ -45,7 +45,7 @@ import {
   setGhostHandle,
   setPerfectScale,
   stageConfig
-} from "@/data/bus/stage";
+} from "@/views/paint/modules/data/stage";
 
 const t = translate("模板模块");
 

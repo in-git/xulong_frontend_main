@@ -1,7 +1,7 @@
 import lrPng from "@/assets/image/lr.webp";
 import wholePng from "@/assets/image/no-spilt.webp";
 import tbPng from "@/assets/image/tb.webp";
-import { currentStage, stageConfig, stageObject } from "@/data/bus/stage";
+import { currentStage, stageConfig, stageObject } from "@/views/paint/modules/data/stage";
 import { useCloned } from "@vueuse/core";
 
 export type IDirection = {

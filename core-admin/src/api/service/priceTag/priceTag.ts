@@ -2,7 +2,7 @@ import http from "@/api/config/http";
 import { fileTemplate } from "../utils";
 import { Tag } from "./types";
 
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/IAxios";
 import { IResolution } from "../resolution/types";
 
 // 查询价签管理列表

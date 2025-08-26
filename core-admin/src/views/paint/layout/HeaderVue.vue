@@ -51,7 +51,7 @@
 
 <script setup lang="ts">
 import { getBoundCount } from "@/api/service/template/template";
-import { stageConfig } from "@/data/bus/stage";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 import { downloadConfig } from "@/utils/file";
 import { Modal } from "@arco-design/web-vue";

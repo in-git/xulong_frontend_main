@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 import BaseInfo from "./sub-components/BaseInfo.vue";
 import DynamicComponent from "./sub-components/DynamicComponent.vue";
 </script>

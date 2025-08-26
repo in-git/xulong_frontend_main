@@ -1,14 +1,13 @@
 import { copyShape, pasteShape } from "@/store/events/shape.actions";
-import { unredo } from "@/store/undo.redo";
 import {
   currentShape,
   mouseDirection,
   multipleSelectMode,
   resetCurrentShape,
   selectSet
-} from "../data/bus/shapes";
+} from "../views/paint/modules/data/shapes";
 
-import { allowPaste, currentStage, stageConfig } from "../data/bus/stage";
+import { allowPaste, currentStage, stageConfig } from "../views/paint/modules/data/stage";
 
 /* 带ctrl的快捷键 */
 const ctrlMap: any = {
@@ -31,7 +30,6 @@ const keyMap: any = {
     });
     selectSet.value.clear();
     resetCurrentShape();
-    unredo.save();
   },
   /* 向上移动 */
   ArrowUp() {

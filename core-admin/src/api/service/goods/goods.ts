@@ -1,5 +1,5 @@
-import { ITime } from "@/data/system/selection";
-import { IQuery, IResponse } from "@/interface/http/IAxios";
+import { ITime } from "@/data/options/selection";
+import { IQuery, IResponse } from "@/interface/IAxios";
 import http from "../../config/http";
 import { fileTemplate } from "../utils";
 import { Goods } from "./types";

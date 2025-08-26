@@ -63,7 +63,7 @@
 
 <script setup lang="ts">
 import { addGoods, updateGoods } from "@/api/service/goods/goods";
-import { isList } from "@/data/system/selection";
+import { isList } from "@/data/options/selection";
 import { useEventBus } from "@vueuse/core";
 import { form, showGoods } from "../data/form";
 import { categoryList } from "../data/table";

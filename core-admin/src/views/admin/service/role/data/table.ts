@@ -1,4 +1,4 @@
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 export interface Tree {
   title: string;
   key: string;

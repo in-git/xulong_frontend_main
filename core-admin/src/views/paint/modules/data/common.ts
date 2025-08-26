@@ -1,5 +1,5 @@
-import { stageConfig } from "@/data/bus/stage";
-import { deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/options/selection";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 export const getColorList = computed(() => {
   let arr: any[] = [];

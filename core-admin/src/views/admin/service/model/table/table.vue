@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-import { deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/options/selection";
 import columns from "../data/column";
 import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";

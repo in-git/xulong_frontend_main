@@ -1,4 +1,4 @@
-import { IResponse } from "@/interface/http/IAxios";
+import { IResponse } from "@/interface/IAxios";
 import http from "../config/http";
 import { updateFile } from "./utils";
 // 登录方法

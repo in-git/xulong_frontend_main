@@ -1,9 +1,9 @@
-import { currentStage, stageConfig } from "@/data/bus/stage";
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import router from "@/router";
 import { createImage } from "@/store/events/shape.create";
 import { toBase64, toText } from "@/utils/file";
 import { isImage } from "@/utils/reg";
+import { currentStage, stageConfig } from "@/views/paint/modules/data/stage";
 /* 是否显示预览页面 */
 export const showPreview = ref(false);
 

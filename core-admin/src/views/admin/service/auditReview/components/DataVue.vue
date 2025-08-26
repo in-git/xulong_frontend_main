@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { auditActive } from "@/api/service/audit/audit";
 
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 import { isOptions } from "../../menu/data";
 import columns from "../columns";
 const t = translate("对接审核");

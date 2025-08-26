@@ -1,4 +1,4 @@
-import { handlesType, IShapeProps, IType } from "../interface/shape/IShape";
+import { handlesType, IShapeProps, IType } from "../interface/IShape";
 
 export type Handles = "tl" | "tm" | "tr" | "mr" | "br" | "bm" | "bl" | "ml";
 

@@ -36,3 +36,6 @@ export enum ENUM_DATA_SCOPE {
   SUPER_ADMIN_SHARED = "4",
   PARENT_SHARED = "5"
 }
+export enum ENUM_PLATFORM {
+  YI_JIE_TONG = "YI_JIE_TONG"
+}

@@ -1,4 +1,4 @@
-import { IType } from "@/interface/shape/IShape";
+import { IType } from "@/interface/IShape";
 import { BaseShape } from "./BaseShape";
 
 export class ImageShape extends BaseShape {

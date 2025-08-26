@@ -37,30 +37,3 @@ export const tableConfigData = {
 export const getTableConfig = () => {
   return JSON.parse(JSON.stringify(tableConfigData));
 };
-
-export const productField = [
-  {
-    dataIndex: "optional",
-    title: "操作"
-  },
-  {
-    dataIndex: "index",
-    title: "索引"
-  },
-  {
-    dataIndex: "goodsName",
-    title: "商品名"
-  },
-  {
-    dataIndex: "storeName",
-    title: "门店名"
-  },
-  {
-    dataIndex: "barCode",
-    title: "条形码"
-  },
-  {
-    dataIndex: "retailPrice",
-    title: "零售价"
-  }
-];

@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/IAxios";
 import { IStore } from "./types";
 
 // 查询门店列表

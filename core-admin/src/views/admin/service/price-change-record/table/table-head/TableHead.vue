@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { goodsRecordExport } from "@/api/service/goods/goods";
-import { ITime } from "@/data/system/selection";
+import { ITime } from "@/data/options/selection";
 import { search } from "../../data/curd";
 import { query } from "../../data/table";
 

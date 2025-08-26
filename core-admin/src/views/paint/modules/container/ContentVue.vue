@@ -37,7 +37,17 @@
 </template>
 
 <script setup lang="ts">
-import { dragBoxConfig, mouseDirection, multipleSelectMode, selectSet } from "@/data/bus/shapes";
+import "@/event/event.keydown";
+import { IShapeProps } from "@/interface/IShape";
+import { findShapeById } from "@/store/events/shape.actions";
+import { collide, range } from "@/utils/utils";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import {
+  dragBoxConfig,
+  mouseDirection,
+  multipleSelectMode,
+  selectSet
+} from "@/views/paint/modules/data/shapes";
 import {
   currentStage,
   offsetDom,
@@ -45,12 +55,7 @@ import {
   setStageMode,
   toggleHandle,
   updateStage
-} from "@/data/bus/stage";
-import "@/event/event.keydown";
-import { IShapeProps } from "@/interface/shape/IShape";
-import { findShapeById } from "@/store/events/shape.actions";
-import { collide, range } from "@/utils/utils";
-import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+} from "@/views/paint/modules/data/stage";
 
 import DragVue from "./DragVue.vue";
 import HorizontalRule from "./rules/HorizontalRule.vue";

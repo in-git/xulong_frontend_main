@@ -1,6 +1,6 @@
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
-import { IResponse } from "@/interface/http/IAxios";
+import { IResponse } from "@/interface/IAxios";
 import { IColor } from "@/interface/shape/IStage";
 import router from "@/router";
 import { userStore } from "@/store/modules/user/user";

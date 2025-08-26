@@ -1,6 +1,6 @@
 import http from "@/api/config/http";
-import { ITime } from "@/data/system/selection";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { ITime } from "@/data/options/selection";
+import { IQuery, ITableResponse } from "@/interface/IAxios";
 import { QueueGroup, QueueItem } from "./types";
 
 // 查询下发队列列表

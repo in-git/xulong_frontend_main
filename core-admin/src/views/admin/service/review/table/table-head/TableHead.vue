@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { getOptions } from "@/data/system/options.actions";
+import { getOptions } from "@/data/options/options.actions";
 import { DICT_ENUM } from "@/enum/dict.enum";
 
 import { allow, getLibraryList } from "../../data/curd";

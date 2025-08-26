@@ -1,4 +1,4 @@
-import { IColor, IDeviceColor, IStage } from "@/interface/shape/IStage";
+import { IColor, IDeviceColor, IStage } from "@/interface/IStage";
 import { nanoid } from "nanoid";
 
 import { resolutionList } from "@/views/paint/layout/init";

@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { Cross } from "@/api/service/lcd-device/cross";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 
 const tc = translate("公共模块");
 

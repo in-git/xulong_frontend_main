@@ -1,4 +1,4 @@
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 import {
   deleteShapeById,

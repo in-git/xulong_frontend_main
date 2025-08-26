@@ -55,7 +55,7 @@ import { getTemplate, listTemplate } from "@/api/service/template/template";
 import { ITemplate } from "@/api/service/template/types";
 
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 import { form } from "../priceTag/data/form";
 import { dispatchParams, showDispatch } from "./form";
 

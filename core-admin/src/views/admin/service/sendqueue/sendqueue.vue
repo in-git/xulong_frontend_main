@@ -83,11 +83,11 @@ import {
 } from "@/api/service/sendqueue/sendqueue";
 import { QueueGroup } from "@/api/service/sendqueue/types";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
 
-import { ITime, reissueTimeList } from "@/data/system/selection";
+import { ITime, reissueTimeList } from "@/data/options/selection";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";

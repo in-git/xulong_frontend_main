@@ -5,9 +5,9 @@ import {
 } from "@/api/service/theme-coms/theme.coms";
 import router from "@/router";
 
+import { defaultTemplateParamsOptions } from "@/data/options/options";
 import { form, resetForm, showForm } from "./form";
 import { keys, query, table } from "./table";
-import { defaultTemplateParamsOptions } from "@/data/system/options";
 
 export const list = async () => {
   table.value.loading = true;

@@ -1,5 +1,5 @@
 import { Library } from "@/api/service/library/types";
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 export const fileSelectorConfig = ref({
   type: "1",

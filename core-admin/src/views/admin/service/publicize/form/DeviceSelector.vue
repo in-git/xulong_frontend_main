@@ -33,7 +33,7 @@
 import { fetchMediaList } from "@/api/service/lcd-device/lcd-device";
 import { LibrarySize } from "@/api/service/library/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 
 import { form } from "../data/form";
 

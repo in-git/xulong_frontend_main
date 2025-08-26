@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const style = computed(() => {
   return {

@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { ITime, reissueTimeList } from "@/data/system/selection";
+import { ITime, reissueTimeList } from "@/data/options/selection";
 const emit = defineEmits(["change"]);
 const tc = translate("公共模块");
 const change = (value: ITime) => {

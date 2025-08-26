@@ -45,8 +45,8 @@
 </template>
 
 <script setup lang="ts">
-import { getFormatOptions, getPrefixOptions } from "@/api/dict";
-import { currentShape } from "@/data/bus/shapes";
+import { getFormatOptions, getPrefixOptions } from "@/api/selector/dict";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const t = translate("模板模块");
 

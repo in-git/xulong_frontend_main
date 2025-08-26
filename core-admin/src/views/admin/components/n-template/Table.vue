@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 import columns from "./column";
 import TableHead from "./Head.vue";
 

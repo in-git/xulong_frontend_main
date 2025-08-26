@@ -1,5 +1,5 @@
-import { IType } from "@/interface/shape/IShape";
-import { IColor } from "@/interface/shape/IStage";
+import { IType } from "@/interface/IShape";
+import { IColor } from "@/interface/IStage";
 import { BaseShape } from "./BaseShape";
 
 /* 动态文本配置，设置整数和小数的样式 */

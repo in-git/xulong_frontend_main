@@ -8,15 +8,6 @@ export const randomColor = () => {
   return `#${Math.floor(Math.random() * 0xffffff).toString(16)}`;
 };
 
-export const uuid = () => {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
-    const r = (Math.random() * 16) | 0;
-
-    const v = c === "x" ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
-};
-
 export const copyText = (text: string) => {
   // 添加一个input元素放置需要的文本内容
   const copyContent = document.createElement("input");

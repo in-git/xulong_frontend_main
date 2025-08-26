@@ -29,9 +29,9 @@
 </template>
 
 <script setup lang="ts">
-import { currentStage, stageConfig, updateStage } from "@/data/bus/stage";
+import { currentStage, stageConfig, updateStage } from "@/views/paint/modules/data/stage";
 
-import { IStage } from "@/interface/shape/IStage";
+import { IStage } from "@/interface/IStage";
 import { copyScreen } from "@/views/paint/layout/bus";
 import { Message } from "@arco-design/web-vue";
 import { useCloned } from "@vueuse/core";

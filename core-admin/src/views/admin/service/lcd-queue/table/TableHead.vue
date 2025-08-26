@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { triggerOptions } from "@/data/system/options";
+import { triggerOptions } from "@/data/options/options";
 import { detailQuery, searchDetail } from "./data";
 
 const t = translate("下发记录");

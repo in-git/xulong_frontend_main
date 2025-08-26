@@ -11,12 +11,12 @@
 <script setup lang="ts">
 import { DICT_ENUM } from "@/enum/dict.enum";
 
-import { getOptions } from "@/data/system/options.actions";
+import { getOptions } from "@/data/options/options.actions";
 import CardVue from "./card/Card.vue";
 import CardHead from "./card/CardHead.vue";
 import { showLibraryForm } from "./data/form";
-import FormVue from "./form/Form.vue";
 import { getMaterialCategory, typeOptions } from "./data/options";
+import FormVue from "./form/Form.vue";
 
 onMounted(async () => {
   typeOptions.value = await getOptions(DICT_ENUM.MATERIAL_TYPE, "素材库");

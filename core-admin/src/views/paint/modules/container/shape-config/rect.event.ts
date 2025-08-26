@@ -1,4 +1,4 @@
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import { CSSProperties } from "vue";
 
 export const rectStyle = (item: IShapeProps): CSSProperties => {

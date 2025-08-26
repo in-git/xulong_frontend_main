@@ -1,6 +1,6 @@
-import { allowPaste } from "@/data/bus/stage";
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import { filterBoolean } from "@/utils/utils";
+import { allowPaste } from "@/views/paint/modules/data/stage";
 import { CSSProperties } from "vue";
 
 /**

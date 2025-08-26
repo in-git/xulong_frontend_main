@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { scopeOptions } from "@/data/system/selection";
+import { scopeOptions } from "@/data/options/selection";
 const model = defineModel();
 const tc = translate("公共模块");
 const emit = defineEmits(["change"]);

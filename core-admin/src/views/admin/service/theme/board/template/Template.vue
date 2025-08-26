@@ -52,7 +52,7 @@ import { nanoid } from "nanoid";
 
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 import { themForm } from "../../data/form";
 import { getMaxIndex } from "../data/actions";
 import { componentList, currentComponent } from "../data/data";

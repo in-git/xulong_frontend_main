@@ -58,7 +58,7 @@
 import { deleteSkins, detailSkins, ISkin, listSkins } from "@/api/service/skin";
 import { userStore } from "@/store/modules/user/user";
 
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 import { Modal } from "@arco-design/web-vue";
 import columns from "./column";
 import TableHead from "./Head.vue";

@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 
 // 查询菜单列表
 export function listMenu(query: IQuery) {

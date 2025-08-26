@@ -203,8 +203,8 @@
 import { listPriceTag } from "@/api/service/priceTag/priceTag";
 import { Tag } from "@/api/service/priceTag/types";
 import { queryStation } from "@/api/service/station/station";
-import { deviceColorList } from "@/data/system/selection";
-import { getBindMode, isOnline } from "@/data/system/status";
+import { deviceColorList } from "@/data/options/selection";
+import { getBindMode, isOnline } from "@/data/options/status";
 
 import { getTagTableConfig } from "@/store/modules/form/form.utils";
 

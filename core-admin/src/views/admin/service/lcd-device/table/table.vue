@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import { isOnline } from "@/data/system/status";
+import { isOnline } from "@/data/options/status";
 
 import { deviceConfig, labelGroup } from "@/api/service/lcd-device/lcd-device";
 import { Media } from "@/api/service/lcd-device/types";

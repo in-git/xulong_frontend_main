@@ -104,7 +104,7 @@
 
 <script setup lang="ts">
 import { addPriceTag, updatePriceTag } from "@/api/service/priceTag/priceTag";
-import { deviceColorList } from "@/data/system/selection";
+import { deviceColorList } from "@/data/options/selection";
 
 import { userStore } from "@/store/modules/user/user";
 import { FormInstance, SelectOption } from "@arco-design/web-vue";

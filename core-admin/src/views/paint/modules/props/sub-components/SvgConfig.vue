@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
-import { colorList } from "@/data/system/selection";
+import { colorList } from "@/data/options/selection";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const t = translate("模板模块");
 </script>

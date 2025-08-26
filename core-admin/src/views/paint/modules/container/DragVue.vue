@@ -143,10 +143,15 @@
 <script setup lang="ts">
 import VueDraggable from "@/components/draggable/index.vue";
 
-import { addIdInSet, currentShape } from "@/data/bus/shapes";
-import { currentStage, propMode, setComponentMode, stageConfig } from "@/data/bus/stage";
+import { addIdInSet, currentShape } from "@/views/paint/modules/data/shapes";
+import {
+  currentStage,
+  propMode,
+  setComponentMode,
+  stageConfig
+} from "@/views/paint/modules/data/stage";
 
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import { CSSProperties } from "vue";
 import { contextmenuData } from "../../layout/bus";
 import { setImage, setVideo } from "./shape-config/image.event";

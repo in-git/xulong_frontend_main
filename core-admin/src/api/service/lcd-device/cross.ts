@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, IResponse, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/IAxios";
 import { LibraryType } from "../library/types";
 
 export interface CrossResource {

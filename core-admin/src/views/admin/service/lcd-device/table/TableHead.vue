@@ -127,7 +127,7 @@ import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
 
 import Scope from "@/components/selector/Scope.vue";
 import StoreSelector from "@/components/selector/StoreSelector.vue";
-import { onlineOptions } from "@/data/system/options";
+import { onlineOptions } from "@/data/options/options";
 import { Message } from "@arco-design/web-vue";
 import Transfer from "../bulk-options/Transfer.vue";
 import { create, list } from "../data/curd";

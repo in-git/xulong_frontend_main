@@ -67,7 +67,7 @@
 
 <script setup lang="ts">
 import { Cross, delCross, detailCross, listCross } from "@/api/service/lcd-device/cross";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 import { Modal } from "@arco-design/web-vue";
 import columns from "../components/column";
 import TableHead from "./Head.vue";

@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { lightColor } from "@/data/system/selection";
+import { lightColor } from "@/data/options/selection";
 
 const t = translate("价签管理");
 

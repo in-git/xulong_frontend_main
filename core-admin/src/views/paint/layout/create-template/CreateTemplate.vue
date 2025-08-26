@@ -109,7 +109,7 @@ import {
   setPerfectScale,
   setStageSize,
   stageConfig
-} from "@/data/bus/stage";
+} from "@/views/paint/modules/data/stage";
 import { CSSProperties } from "vue";
 
 import { getDictList } from "@/api/service/dict/utils";

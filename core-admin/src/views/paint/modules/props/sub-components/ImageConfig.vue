@@ -40,8 +40,8 @@
 
 <script setup lang="ts">
 import { dithered } from "@/api/service/utils";
-import { currentShape } from "@/data/bus/shapes";
-import { stageConfig } from "@/data/bus/stage";
+import { currentShape } from "@/views/paint/modules/data/shapes";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 const src = ref();
 const t = translate("模板模块");

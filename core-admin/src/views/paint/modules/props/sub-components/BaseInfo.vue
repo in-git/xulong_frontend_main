@@ -72,8 +72,8 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
 import Flip from "@/views/paint/components/Flip.vue";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const t = translate("模板模块");
 

@@ -47,7 +47,7 @@
 <script setup lang="ts">
 import { delStation } from "@/api/service/station/station";
 import { Station } from "@/api/service/station/types";
-import { isOnline } from "@/data/system/status";
+import { isOnline } from "@/data/options/status";
 import useTableConfig from "@/hook/useTableConfig";
 
 import {

@@ -44,7 +44,7 @@ import router from "@/router";
 import columns from "../data/detail.column";
 import { triggerTypeOptions } from "../data/options";
 
-import { getQueueStatus } from "@/data/system/status";
+import { getQueueStatus } from "@/data/options/status";
 import TableHead from "./TableHead.vue";
 import { detailData, detailQuery, listDetail } from "./data";
 

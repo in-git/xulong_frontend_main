@@ -31,7 +31,12 @@
 import { getTemplate } from "@/api/service/template/template";
 import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import Contextmenu from "@/components/common/Contextmenu.vue";
-import { dragBoxConfig, selectSet } from "@/data/bus/shapes";
+import { IStage } from "@/interface/IStage";
+import { BaseShape } from "@/types/BaseShape";
+import { safeJsonParse } from "@/utils/file";
+import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
+import { shapeContextmenu } from "@/views/paint/modules/data/contextmenu";
+import { dragBoxConfig, selectSet } from "@/views/paint/modules/data/shapes";
 import {
   currentStage,
   resetStage,
@@ -39,12 +44,7 @@ import {
   setStageInfo,
   setStageSize,
   stageConfig
-} from "@/data/bus/stage";
-import { shapeContextmenu } from "@/data/shapes/contextmenu";
-import { IStage } from "@/interface/shape/IStage";
-import { BaseShape } from "@/types/BaseShape";
-import { safeJsonParse } from "@/utils/file";
-import ContentVue from "@/views/paint/modules/container/ContentVue.vue";
+} from "@/views/paint/modules/data/stage";
 import { useMagicKeys } from "@vueuse/core";
 import { useRoute } from "vue-router";
 import HeaderVue from "./HeaderVue.vue";

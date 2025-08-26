@@ -58,7 +58,7 @@
 
 <script setup lang="ts">
 import { Library } from "@/api/service/library/types";
-import { getOptions } from "@/data/system/options.actions";
+import { getOptions } from "@/data/options/options.actions";
 import { DICT_ENUM } from "@/enum/dict.enum";
 import { listLibrary } from "../data/curd";
 import { libraryQuery, librarySizeData } from "../data/table";

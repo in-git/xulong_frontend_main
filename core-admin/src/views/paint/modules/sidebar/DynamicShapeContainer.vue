@@ -56,9 +56,9 @@
 
 <script setup lang="ts">
 import { findGoodsExpandFields } from "@/api/service/goods/goods";
-import { stageConfig } from "@/data/bus/stage";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
-import { IShapeNavConfigProps, IType } from "@/interface/shape/IShape";
+import { IShapeNavConfigProps, IType } from "@/interface/IShape";
 import {
   createBarcode,
   createDVideo,

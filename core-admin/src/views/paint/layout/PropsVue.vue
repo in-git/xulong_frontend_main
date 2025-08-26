@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { propMode } from "@/data/bus/stage";
+import { propMode } from "@/views/paint/modules/data/stage";
 
 import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 import StageConfig from "@/views/paint/modules/props/StageConfig.vue";

@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { positionMap } from "@/data/system/selection";
+import { positionMap } from "@/data/options/selection";
 
 const emits = defineEmits(["update:value", "onSelect"]);
 

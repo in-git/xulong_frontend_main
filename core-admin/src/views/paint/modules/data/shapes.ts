@@ -1,6 +1,6 @@
 import { BaseShape } from "@/types/BaseShape";
 
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 
 import { resetShapeList } from "@/store/events/shape.actions";
 

@@ -34,9 +34,9 @@
 </template>
 
 <script setup lang="ts">
-import { fetchDictOptionsByName } from "@/api/dict";
+import { fetchDictOptionsByName } from "@/api/selector/dict";
 import { previewBarCode } from "@/api/service/utils";
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const t = translate("模板模块");
 onMounted(async () => {

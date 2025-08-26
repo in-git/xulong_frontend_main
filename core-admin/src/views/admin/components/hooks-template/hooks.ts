@@ -1,4 +1,4 @@
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 import { FormInstance } from "@arco-design/web-vue";
 
 type IUseData<T> = {

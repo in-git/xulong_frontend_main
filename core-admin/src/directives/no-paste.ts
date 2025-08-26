@@ -1,4 +1,4 @@
-import { allowPaste } from "@/data/bus/stage";
+import { allowPaste } from "@/views/paint/modules/data/stage";
 import { App } from "vue";
 
 export const noPaste = (app: App) => {

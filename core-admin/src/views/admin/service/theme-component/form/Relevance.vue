@@ -36,12 +36,12 @@
 </template>
 
 <script setup lang="ts">
-import { ENUM_MAJOR } from "@/enum/system.enum";
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
+import { ENUM_MAJOR } from "@/enum/system.enum";
 
+import { defaultTemplateOptions } from "@/data/options/options";
 import { majorList } from "../../template/form";
 import { form } from "../data/form";
-import { defaultTemplateOptions } from "@/data/system/options";
 
 const t = translate("模板模块");
 const tg = translate("商品信息");

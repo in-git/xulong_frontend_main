@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/IAxios";
 import { LibrarySize } from "./types";
 
 export function librarySizeList(query: IQuery): Promise<ITableResponse<LibrarySize>> {

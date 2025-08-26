@@ -57,7 +57,7 @@
 
 <script setup lang="ts">
 import { exportQueue } from "@/api/service/lcd-queue/lcdQueue";
-import { ITime } from "@/data/system/selection";
+import { ITime } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { IconEye } from "@arco-design/web-vue/es/icon";
 import columns from "../data/group.column";

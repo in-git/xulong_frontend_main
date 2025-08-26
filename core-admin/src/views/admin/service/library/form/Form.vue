@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
 import { ossUpload, uploadToServer } from "@/api/service/utils";
-import { isList } from "@/data/system/selection";
+import { isList } from "@/data/options/selection";
 
 import { userStore } from "@/store/modules/user/user";
 import { base64toFile } from "@/utils/file";

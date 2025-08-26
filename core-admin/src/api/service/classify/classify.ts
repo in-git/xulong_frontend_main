@@ -1,5 +1,5 @@
 import http from "@/api/config/http";
-import { IQuery, ITableResponse } from "@/interface/http/IAxios";
+import { IQuery, ITableResponse } from "@/interface/IAxios";
 
 export function listCategory(query?: IQuery): Promise<ITableResponse<GoodsCategory>> {
   return http.request({

@@ -1,7 +1,7 @@
 import { LcdGroup } from "@/api/service/theme/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 
 export const table = useTable<LcdGroup>();
 interface QueryObj {

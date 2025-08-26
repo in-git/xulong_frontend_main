@@ -1,5 +1,5 @@
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { IQuery, TableConfig } from "@/interface/http/IAxios";
+import { IQuery, TableConfig } from "@/interface/IAxios";
 
 export const table = ref<TableConfig<any>>({
   rowKey: "categoryId",

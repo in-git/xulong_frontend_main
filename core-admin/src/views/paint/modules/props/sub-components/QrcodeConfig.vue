@@ -37,10 +37,8 @@
 
 <script setup lang="ts">
 import { previewQrCode } from "@/api/service/utils";
-import { currentShape } from "@/data/bus/shapes";
-import { colorList } from "@/data/system/selection";
-
-import { getColorList } from "../../data/common";
+import { colorList } from "@/data/options/selection";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 const t = translate("模板模块");
 

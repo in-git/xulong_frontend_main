@@ -27,9 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { addIdInSet, selectSet } from "@/data/bus/shapes";
-import { currentStage } from "@/data/bus/stage";
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import {
   deleteShapeById,
   getMaxIndex,
@@ -37,6 +35,8 @@ import {
   moveUp,
   toggleById
 } from "@/store/events/shape.actions";
+import { addIdInSet, selectSet } from "@/views/paint/modules/data/shapes";
+import { currentStage } from "@/views/paint/modules/data/stage";
 
 /* 从外部引入  */
 

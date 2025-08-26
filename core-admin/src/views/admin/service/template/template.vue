@@ -233,11 +233,11 @@ import { ITemplate } from "@/api/service/template/types";
 
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
-import { deviceColorList, isList, lightColor } from "@/data/system/selection";
+import { deviceColorList, isList, lightColor } from "@/data/options/selection";
 import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
-import { defaultTemplateParamsOptions } from "@/data/system/options";
-import { IQuery } from "@/interface/http/IAxios";
+import { defaultTemplateParamsOptions } from "@/data/options/options";
+import { IQuery } from "@/interface/IAxios";
 import { copyText } from "@/utils/utils";
 import { useRouter } from "vue-router";
 import { columns } from "./columns";

@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { listGoods } from "@/api/service/goods/goods";
 import { previewTpl } from "@/api/service/template/template";
-import { stageConfig } from "@/data/bus/stage";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 import { previewImageSrc } from "./bus";
 

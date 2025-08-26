@@ -1,11 +1,9 @@
-import { IShapeProps } from "@/interface/shape/IShape";
+import { IShapeProps } from "@/interface/IShape";
 import { nanoid } from "nanoid";
 
-import { allowPaste, currentStage } from "@/data/bus/stage";
+import { allowPaste, currentStage } from "@/views/paint/modules/data/stage";
 
-import { copySet, currentShape, selectSet } from "../../data/bus/shapes";
-
-import { unredo } from "../undo.redo";
+import { copySet, currentShape, selectSet } from "../../views/paint/modules/data/shapes";
 
 /**
  * 注释: 根据ID删除一个图形
@@ -16,12 +14,10 @@ export const deleteShapeById = (id: string) => {
     return item.id !== id;
   });
   currentShape.value.id = "";
-  unredo.save();
 };
 
 export const addShape = (item: IShapeProps) => {
   currentStage.value.components.unshift(item);
-  unredo.save();
 };
 
 /* 更新组件的状态 */
@@ -32,7 +28,6 @@ export const updateShape = (item: IShapeProps) => {
     }
     return e;
   });
-  unredo.save();
 };
 /**
  * 注释:根据ID寻找图形的属性
@@ -98,7 +93,6 @@ export const resetShapeList = () => {
       return b.z - a.z;
     }
   );
-  unredo.save();
 };
 const exchangeZ = (z1: number, z2: number) => {
   const current = findByZ(z1);
@@ -130,5 +124,4 @@ export const moveToBottom = (z: number) => {
 /* 删除所有图形 */
 export const deleteAllShapes = () => {
   currentStage.value.components = [];
-  unredo.save();
 };

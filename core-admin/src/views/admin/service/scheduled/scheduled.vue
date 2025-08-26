@@ -78,7 +78,7 @@ import { Scheduled, ScheduledDetails } from "@/api/service/scheduled/type";
 import { QueueItem } from "@/api/service/sendqueue/types";
 import useTableConfig from "@/hook/useTableConfig";
 
-import { IQuery } from "@/interface/http/IAxios";
+import { IQuery } from "@/interface/IAxios";
 import { useEventBus } from "@vueuse/core";
 
 import { form, getType, productKeys, resetForm } from ".";

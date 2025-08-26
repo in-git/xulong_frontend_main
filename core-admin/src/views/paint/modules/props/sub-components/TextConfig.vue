@@ -144,11 +144,11 @@
 </template>
 
 <script setup lang="ts">
-import { currentShape } from "@/data/bus/shapes";
+import { currentShape } from "@/views/paint/modules/data/shapes";
 
 import { getTextDomRect } from "@/utils/dom.utils";
 
-import { formatOptions, prefixOptions } from "@/api/dict";
+import { formatOptions, prefixOptions } from "@/api/selector/dict";
 import { fontFamilyList } from "@/views/paint/layout/init";
 import TextPosition from "./TextPosition.vue";
 import DynamicConfig from "./components/DynamicConfig.vue";

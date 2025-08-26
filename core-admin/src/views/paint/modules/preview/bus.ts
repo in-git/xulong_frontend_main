@@ -1,6 +1,5 @@
 import { saveTpl } from "@/api/service/template/template";
-import { stageConfig } from "@/data/bus/stage";
-import { Message } from "@arco-design/web-vue";
+import { stageConfig } from "@/views/paint/modules/data/stage";
 
 export const previewImageSrc = ref();
 /**
