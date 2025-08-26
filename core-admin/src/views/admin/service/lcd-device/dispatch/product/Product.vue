@@ -28,22 +28,11 @@
           @row-click="cellClick"
         >
           <template #operational="{ record }">
-            <a-badge v-if="selectedProductIds.includes(record.goodsId)" color="green"> </a-badge>
+            <a-badge v-if="selectedProductIds.find((v) => v === record.goodsId)" color="green">
+            </a-badge>
           </template>
         </a-table>
-
-        <div>
-          <div my-2>已选择商品</div>
-          <ul>
-            <li v-for="item in selectedProductIds" :key="item" class="item">
-              <div>
-                {{ item }}
-              </div>
-
-              <icon-close @click="del(item)" />
-            </li>
-          </ul>
-        </div>
+        <PreviewProduct :list="selectedProductIds" />
       </div>
     </a-card>
   </div>
@@ -74,9 +63,6 @@ const query = useQuery({
   isAsc: "desc",
   pageSize: 15
 });
-
-const del = (id: string) =>
-  (selectedProductIds.value = selectedProductIds.value.filter((e) => e !== id));
 
 const cellClick = (item: any) => {
   if (selectedProductIds.value.includes(item.goodsId)) {
@@ -126,13 +112,12 @@ watch(dispatchModal, () => {
   if (!dispatchModal.value) return;
   getList();
 });
+
+watch(selectedProductIds, () => {});
 </script>
 
 <style lang="scss" scoped>
 .product {
   width: 240px;
-}
-.item {
-  @apply flex justify-between items-center mb-1 cursor-pointer hover:bg-gray-100 px-2 py-1;
 }
 </style>

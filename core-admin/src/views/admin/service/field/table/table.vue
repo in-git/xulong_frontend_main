@@ -3,7 +3,7 @@
     <TableHead />
     <a-table
       v-model:selected-keys="keys"
-      row-key="sizeId"
+      row-key="fieldId"
       :row-selection="{
         selectedRowKeys: keys
       }"
@@ -60,7 +60,6 @@ import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const t = translate("商品字段");
 const tc = translate("公共模块");
 onMounted(async () => {
   await list();

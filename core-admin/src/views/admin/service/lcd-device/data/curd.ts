@@ -24,7 +24,7 @@ import { keys, labelOptions, librarySizeOptions, query, table } from "./table";
 export const list = async () => {
   table.value.loading = true;
   const data = await fetchMediaList(query.value);
-  table.value.data = data.rows.map((e: Media) => {
+  table.value.data = data.rows?.map((e: Media) => {
     let label = e.label as string;
     if (label) {
       e.label = label.split(",");
@@ -67,9 +67,11 @@ export const getTagSize = async () => {
 export const dispatch = async (record: Media) => {
   form.value = record;
   showForm.value = false;
+
   const setOldVersion = () => {
     showDispatch.value = true;
     deviceMode.value = "lcd";
+
     tagFrom.value.tagId = record.mediaId;
     tagFrom.value.resolutionId = record.resolutionId;
     tagFrom.value.goodsList = record.goodsList;

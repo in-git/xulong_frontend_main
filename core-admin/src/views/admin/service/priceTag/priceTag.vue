@@ -488,5 +488,5 @@ const send = (item: Tag) => {
 </script>
 
 <style scope lang="scss">
-@import "./index";
+@use "./index";
 </style>

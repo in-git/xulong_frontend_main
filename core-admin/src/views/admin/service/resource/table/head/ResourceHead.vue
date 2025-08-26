@@ -1,5 +1,5 @@
 <template>
-  <div class="table-head">
+  <div class="my-4">
     <div class="container flex-1">
       <a-form
         :model="{}"
@@ -20,7 +20,7 @@
         </a-form-item>
       </a-form>
 
-      <div class="mb-[1rem]">
+      <div class="mb-1">
         <div class="flex justify-between w-full">
           <div>
             <a-button-group>
@@ -32,6 +32,7 @@
           </div>
           <div class="flex gap-2">
             <a-button-group>
+              <AutoMatchResource />
               <a-button @click="match"> {{ t["自动匹配"] }} </a-button>
               <a-button @click="asyncProduct">{{ t["同步门店商品素材"] }}</a-button>
             </a-button-group>
@@ -52,8 +53,10 @@ import { useEventBus } from "@vueuse/core";
 
 import { goodsQuery, search } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
+import AutoMatchResource from "./AutoMatchResource.vue";
 
 const bus = useEventBus("resourceBus");
+
 const visible = ref(false);
 const asyncProduct = async () => {
   visible.value = true;

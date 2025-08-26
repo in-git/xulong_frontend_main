@@ -192,5 +192,5 @@ const copy = (id: string) => {
 </script>
 
 <style lang="scss" scoped>
-@import "./style";
+@use "./style";
 </style>

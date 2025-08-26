@@ -1,13 +1,11 @@
 <template>
   <div>
     <a-card :title="t['多设备联屏']">
-      <div class="flex">
-        <div>
-          <a-form-item :label="tc['搜索']">
-            <a-input-search v-model="props.query.name" allow-clear></a-input-search>
-          </a-form-item>
-        </div>
-      </div>
+      <a-form :model="{}">
+        <a-form-item :label="tc['搜索']">
+          <a-input-search class="w-[200px]" v-model="props.query.name" allow-clear></a-input-search>
+        </a-form-item>
+      </a-form>
       <div>
         <a-button type="primary" @click="emit('create')">{{ tc["新建"] }}</a-button>
         <a-button @click="emit('refresh')">{{ tc["刷新"] }}</a-button>

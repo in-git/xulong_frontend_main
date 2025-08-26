@@ -18,6 +18,7 @@
         :disabled="!dispatchParams.templateId"
         v-model:keys="dispatchParams.selectedGoods"
       />
+      <PreviewProduct :list="dispatchParams.selectedGoods" />
     </div>
   </div>
 </template>

@@ -1,12 +1,12 @@
 <template>
   <div class="flex flex-col gap-4">
     <div class="columns">
-      <a-input-number v-model.number="currentShape.x" size="mini">
+      <a-input-number :formatter="formatter" v-model.number="currentShape.x" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">X</span>
         </template>
       </a-input-number>
-      <a-input-number v-model="currentShape.y" size="mini">
+      <a-input-number :formatter="formatter" v-model.number="currentShape.y" size="mini">
         <template #prepend>
           <span class="text-[12px] text-gray-500">Y</span>
         </template>
@@ -84,6 +84,10 @@ const flip = (data: any) => {
   // if (currentShape.value.rotate !== 0) {
   //   currentShape.value.parent = false;
   // }
+};
+
+const formatter = (value: string) => {
+  return Number(value).toFixed(0);
 };
 </script>
 

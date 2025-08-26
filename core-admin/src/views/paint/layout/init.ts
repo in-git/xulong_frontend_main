@@ -1,7 +1,7 @@
 import { getToken } from "@/store/modules/user/utils";
 
-import { getFonts } from "@/api/service/home";
 import { Font } from "@/api/service/font/types";
+import { getFonts } from "@/api/service/home";
 import { queryModel, ResolutionModal } from "@/api/service/model/model";
 
 const loadFontFromFile = (font: Font) => {
@@ -24,10 +24,10 @@ export const fontFamilyList = ref<Font[]>([]);
  * 注释: 加载价签尺寸列表
  *
  * */
-export const loadResolution = async () => {
+export const loadResolution = async (isLcd: boolean) => {
   const token = getToken();
   if (!token) return;
-  const list = await queryModel();
+  const list = await queryModel(isLcd);
 
   if (list.code === 200) {
     resolutionList.value = [];

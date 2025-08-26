@@ -11,6 +11,7 @@ const currentGroup = ref<LcdGroup>({
   count: 0,
   items: []
 });
+
 const selectedProductIds = ref<string[]>([]);
 /* 用户触发预览 */
 const previewToggle = ref(0);
@@ -57,16 +58,16 @@ const canvasConfig = ref<LcdTheme>(useCloned(themeData).cloned.value);
 const componentList = ref<DragBox[]>([]);
 const themeList = ref<LcdTheme[]>([]);
 export {
-  themeList,
-  componentList,
-  currentComponent,
-  selectedProductIds,
-  currentTemplate,
-  previewImage,
-  groupIndex,
-  currentGroup,
-  previewToggle,
-  componentObj,
   canvasConfig,
-  themeData
+  componentList,
+  componentObj,
+  currentComponent,
+  currentGroup,
+  currentTemplate,
+  groupIndex,
+  previewImage,
+  previewToggle,
+  selectedProductIds,
+  themeData,
+  themeList
 };

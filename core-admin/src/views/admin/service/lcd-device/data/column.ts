@@ -4,15 +4,11 @@ const columns: TableColumnData[] = [
   {
     dataIndex: "mediaId",
     title: "设备ID",
-    width: 160
+    width: 170
   },
   {
     dataIndex: "status",
     title: "状态"
-  },
-  {
-    dataIndex: "storeName",
-    title: "门店名称"
   },
   {
     dataIndex: "goodsName",
@@ -23,11 +19,29 @@ const columns: TableColumnData[] = [
     title: "模板名称"
   },
   {
+    dataIndex: "skinName",
+    title: "皮肤素材"
+  },
+  // {
+  //   dataIndex: "storeName",
+  //   title: "门店名称"
+  // },
+
+  {
     dataIndex: "resolutionDesc",
     title: "分辨率",
     width: 100
   },
+  {
+    title: "固件版本",
+    dataIndex: "fwVersion",
+    width: 100
+  },
 
+  {
+    title: "最后在线时间",
+    dataIndex: "lastOnlineTime"
+  },
   {
     title: "控制",
     dataIndex: "display"
@@ -37,15 +51,7 @@ const columns: TableColumnData[] = [
     title: "分组",
     width: 200
   },
-  {
-    title: "固件版本",
-    dataIndex: "fwVersion",
-    width: 100
-  },
-  {
-    title: "最后在线时间",
-    dataIndex: "lastOnlineTime"
-  },
+
   {
     dataIndex: "operation",
     title: "操作",

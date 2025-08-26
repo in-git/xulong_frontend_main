@@ -7,7 +7,6 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    AuxiliaryLine: typeof import('./src/components/draggable/subsidiary/AuxiliaryLine.vue')['default']
     BulkOperation: typeof import('./src/components/bulkOperation/BulkOperation.vue')['default']
     BulkUploadWithResult: typeof import('./src/components/bulkOperation/BulkUploadWithResult.vue')['default']
     ColorPicker: typeof import('./src/components/common/ColorPicker.vue')['default']
@@ -29,6 +28,7 @@ declare module 'vue' {
     LcdThemeSelector: typeof import('./src/components/selector/LcdThemeSelector.vue')['default']
     Major: typeof import('./src/components/common/Major.vue')['default']
     ModelOptions: typeof import('./src/components/selector/ModelOptions.vue')['default']
+    PreviewProduct: typeof import('./src/components/common/PreviewProduct.vue')['default']
     ProductSelector: typeof import('./src/components/selector/ProductSelector.vue')['default']
     ProductTag: typeof import('./src/components/common/ProductTag.vue')['default']
     Resource: typeof import('./src/components/common/Resource.vue')['default']
@@ -38,7 +38,6 @@ declare module 'vue' {
     SkinSelector: typeof import('./src/components/selector/SkinSelector.vue')['default']
     StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
-    SubTemplateSelector: typeof import('./src/components/selector/SubTemplateSelector.vue')['default']
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
     WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']

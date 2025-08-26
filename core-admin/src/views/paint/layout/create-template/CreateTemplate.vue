@@ -16,8 +16,31 @@
       </a-card>
 
       <div class="flex-1 flex gap-2">
-        <div class="sidebar">
-          <a-card :title="t['价签颜色']" :bordered="false">
+        <div class="sidebar bg-white">
+          <li
+            class="flex justify-between items-center my-2 p-2"
+            @click="setLcd"
+            :class="{
+              'list-item-active': stageConfig.lcd
+            }"
+          >
+            <div>LCD</div>
+          </li>
+          <ul>
+            <div class="mb-2 p-2">
+              {{ t["价签颜色"] }}
+            </div>
+            <li
+              class="my-2 p-2"
+              v-for="(item, key) in deviceColorList"
+              :key="key"
+              :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
+              @click="selectColor(item.value)"
+            >
+              {{ t[item.label] }}
+            </li>
+          </ul>
+          <!-- <a-card :title="t['价签颜色']" :bordered="false">
             <a-list :bordered="false">
               <a-list-item>
                 <div class="flex justify-between items-center">
@@ -34,7 +57,7 @@
                 {{ t[item.label] }}
               </a-list-item>
             </a-list>
-          </a-card>
+          </a-card> -->
           <a-card :title="t['翻转']" class="my-2">
             <div class="p-2">
               <Flip @change="onChange" v-model="stageConfig.rotate"></Flip>
@@ -58,7 +81,7 @@
           <a-card :title="t['价签尺寸']" :bordered="false" :body-style="{ padding: '12px' }">
             <ul class="flex">
               <li
-                v-for="(item, key) in comList"
+                v-for="(item, key) in resolutionList"
                 :key="key"
                 :class="{
                   active: id == `${item.id}`
@@ -92,7 +115,7 @@ import { CSSProperties } from "vue";
 import { getDictList } from "@/api/service/dict/utils";
 import { ResolutionModal } from "@/api/service/model/model";
 import { DICT_ENUM } from "@/enum/dict.enum";
-import { resolutionList } from "@/views/paint/layout/init";
+import { loadResolution, resolutionList } from "@/views/paint/layout/init";
 import Flip from "../../components/Flip.vue";
 import { IDirection, directions, splitScreen } from "./create-template";
 
@@ -160,14 +183,20 @@ const confirm = () => {
     setPerfectScale();
   }
 };
-const comList = computed(() => {
-  return resolutionList.value.filter((v) => {
-    if (stageConfig.value.lcd) {
-      return (v.id || 0) > 100;
-    }
-    return v;
-  });
-});
+// const comList = computed(() => {
+//   return resolutionList.value.filter((v) => {
+//     if (stageConfig.value.lcd) {
+//       return (v.id || 0) > 100;
+//     }
+//     return v;
+//   });
+// });
+
+const setLcd = async () => {
+  stageConfig.value.lcd = !stageConfig.value.lcd;
+  await loadResolution(stageConfig.value.lcd);
+};
+
 onMounted(() => {
   getDeviceList();
 });
