@@ -5,19 +5,19 @@
         <a-row :gutter="16">
           <a-col :span="12">
             <a-card>
-              <div id="tag" @click="go('/priceTag/')"></div>
+              <div id="tag" @click="go('/home/priceTag/')"></div>
             </a-card>
           </a-col>
           <a-col :span="12">
             <a-card>
-              <div id="station" @click="go('/station/')"></div>
+              <div id="station" @click="go('/home/station/')"></div>
             </a-card>
           </a-col>
         </a-row>
       </a-col>
       <a-col :span="8">
         <a-card>
-          <div id="queue" @click="go('/sendqueue/')"></div>
+          <div id="queue" @click="go('/home/sendqueue/')"></div>
         </a-card>
       </a-col>
     </a-row>

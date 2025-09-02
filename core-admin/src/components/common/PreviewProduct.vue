@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <div my-2>已选择商品</div>
+      <div my-2>{{ tc["已选择商品"] }}</div>
       <ul>
         <li v-for="(item, key) in productList" :key="item.goodsId" class="item">
           <div>
@@ -22,7 +22,7 @@ import { Goods } from "@/api/service/goods/types";
 const props = defineProps<{
   list: string[];
 }>();
-
+const tc = translate("公共模块");
 const productList = ref<Goods[]>([]);
 
 const del = (index: number) => {

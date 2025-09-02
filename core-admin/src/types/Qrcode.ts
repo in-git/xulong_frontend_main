@@ -1,5 +1,5 @@
+import { IColor } from "@/enum/shape.enum";
 import { IType } from "@/interface/IShape";
-import { IColor } from "@/interface/IStage";
 import { BaseShape } from "./BaseShape";
 
 export class Qrcode extends BaseShape {

@@ -1,6 +1,6 @@
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQuery, TableConfig } from "@/interface/IAxios";
-import { getTableConfig } from "@/store/modules/system/system.utils";
+import { getTableConfig } from "@/store/modules/system/system";
 
 export default (columns: Array<any>) => {
   const comTableConfig = computed(() => {

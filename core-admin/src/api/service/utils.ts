@@ -1,7 +1,7 @@
 import Axios, { AxiosResponse } from "axios";
 // 生成条形码
+import { IColor } from "@/enum/shape.enum";
 import { IResponse } from "@/interface/IAxios";
-import { IColor } from "@/interface/shape/IStage";
 import router from "@/router";
 import { userStore } from "@/store/modules/user/user";
 import { clearToken, getToken } from "@/store/modules/user/utils";
@@ -180,6 +180,8 @@ export const ossUpload = async (config: OssUploadParams) => {
     secure: true
   };
   const client = new OSS(ossConfig);
+  console.log(client);
+
   const options: OSS.PutObjectOptions = {
     mime: "json",
     headers: {

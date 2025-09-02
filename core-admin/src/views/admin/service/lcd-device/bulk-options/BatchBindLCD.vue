@@ -5,7 +5,7 @@
       <template #content>
         <div class="w-[300px]">
           <BulkOperation url="/media/device/xlsx">
-            <h3>上传文件，批量绑定LCD</h3>
+            <h3>{{ t["上传文件，批量绑定LCD"] }}</h3>
           </BulkOperation>
         </div>
       </template>
@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-const t = translate("系统主页");
+const t = translate("LCD设备");
 const batchAddTagResult = ref();
 const resultModel = ref();
 </script>

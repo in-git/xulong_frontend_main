@@ -6,8 +6,8 @@
         <div class="flex gap-2">
           <ExportButton @change="exportFile"></ExportButton>
           <a-dropdown>
-            <a-button type="text"
-              >{{ t["按时间补发"] }}
+            <a-button type="text">
+              {{ t["按时间补发"] }}
               <IconDown />
             </a-button>
             <template #content>

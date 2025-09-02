@@ -1,5 +1,5 @@
+import { IColor } from "@/enum/shape.enum";
 import { IType } from "@/interface/IShape";
-import { IColor } from "@/interface/IStage";
 import { BaseShape } from "./BaseShape";
 
 /* 动态文本配置，设置整数和小数的样式 */

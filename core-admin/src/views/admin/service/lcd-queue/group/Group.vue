@@ -1,18 +1,35 @@
 <template>
   <div>
     <div class="flex justify-between mb-[1rem]">
-      <a-form :layout="'inline'">
-        <a-form-item label="门店名称">
-          <a-input v-model="query.storeName" placeholder="请输入门店名称"></a-input>
+      <a-form :layout="'inline'" :model="{}">
+        <a-form-item :label="t['门店名称']">
+          <a-input v-model="query.storeName" :placeholder="t['请输入门店名称']"></a-input>
         </a-form-item>
-        <a-form-item label="账号名称">
-          <a-input v-model="query.account" placeholder="请输入账号名称"></a-input>
+        <a-form-item :label="t['账号名称']">
+          <a-input v-model="query.username" :placeholder="t['请输入账号名称']"></a-input>
         </a-form-item>
         <a-form-item>
           <a-button type="primary" @click="list">{{ tc["搜索"] }}</a-button>
         </a-form-item>
       </a-form>
-      <ExportButton @change="exportFile"></ExportButton>
+      <div class="flex gap-2">
+        <a-dropdown>
+          <a-button type="text">
+            {{ t["按时间补发"] }}
+            <IconDown />
+          </a-button>
+          <template #content>
+            <a-doption
+              v-for="(item, key) in reissueTimeList"
+              :key="key"
+              @click="reissueWithTime(item.value)"
+            >
+              {{ t[item.label] }}
+            </a-doption>
+          </template>
+        </a-dropdown>
+        <ExportButton @change="exportFile"></ExportButton>
+      </div>
     </div>
     <a-table
       v-model:selected-keys="keys"
@@ -57,7 +74,7 @@
 
 <script setup lang="ts">
 import { exportQueue } from "@/api/service/lcd-queue/lcdQueue";
-import { ITime } from "@/data/options/selection";
+import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { IconEye } from "@arco-design/web-vue/es/icon";
 import columns from "../data/group.column";
@@ -66,6 +83,7 @@ import { getDetail, list } from "./curd";
 import { keys, query, table } from "./table";
 
 const tc = translate("公共模块");
+const t = translate("下发记录");
 onMounted(() => {
   list();
 });
@@ -81,6 +99,8 @@ const pageSizeChange = (pageSize: number) => {
   query.value.pageSize = pageSize;
   list();
 };
+
+const reissueWithTime = (time: ITime) => {};
 </script>
 
 <style lang="scss" scoped></style>

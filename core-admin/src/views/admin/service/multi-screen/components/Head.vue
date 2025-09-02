@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-card :title="t['多设备联屏']">
-      <a-form :model="{}">
+      <a-form :model="{}" :layout="'inline'">
         <a-form-item :label="tc['搜索']">
           <a-input-search class="w-[200px]" v-model="props.query.name" allow-clear></a-input-search>
         </a-form-item>

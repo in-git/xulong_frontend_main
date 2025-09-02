@@ -40,24 +40,6 @@
               {{ t[item.label] }}
             </li>
           </ul>
-          <!-- <a-card :title="t['价签颜色']" :bordered="false">
-            <a-list :bordered="false">
-              <a-list-item>
-                <div class="flex justify-between items-center">
-                  <div>LCD</div>
-                  <a-checkbox v-model="stageConfig.lcd"></a-checkbox>
-                </div>
-              </a-list-item>
-              <a-list-item
-                v-for="(item, key) in deviceColorList"
-                :key="key"
-                :class="{ 'list-item-active': item.value === stageConfig.deviceColor }"
-                @click="selectColor(item.value)"
-              >
-                {{ t[item.label] }}
-              </a-list-item>
-            </a-list>
-          </a-card> -->
           <a-card :title="t['翻转']" class="my-2">
             <div class="p-2">
               <Flip @change="onChange" v-model="stageConfig.rotate"></Flip>

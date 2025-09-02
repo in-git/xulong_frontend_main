@@ -37,11 +37,11 @@
 </template>
 
 <script setup lang="ts">
-import "@/event/event.keydown";
 import { IShapeProps } from "@/interface/IShape";
 import { findShapeById } from "@/store/events/shape.actions";
 import { collide, range } from "@/utils/utils";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import "@/views/paint/modules/data/event.keydown";
 import {
   dragBoxConfig,
   mouseDirection,

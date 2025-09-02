@@ -22,6 +22,11 @@ interface TableConfig {
   columnResizable: boolean;
   stickyHeader: boolean;
 }
+
+export const getTableConfig = () => {
+  return systemStore().$state.tableConfig;
+};
+
 export const systemStore = defineStore("system", {
   state: (): ISystem => {
     return {

@@ -4,7 +4,7 @@
       {{ t["升级固件"] }}
     </a-button>
 
-    <a-button @click="batchUpdate">批量升级</a-button>
+    <a-button @click="batchUpdate">{{ t["批量升级"] }}</a-button>
 
     <a-button v-auth @click="upgradeHardware"> {{ t["上传固件"] }}</a-button>
 
@@ -32,11 +32,11 @@
         >
           {{ t["升级"] }}
         </a-button>
-        <a-button v-else @click="editMode = true">下一步</a-button>
+        <a-button v-else @click="editMode = true">{{ tc["下一步"] }}</a-button>
       </div>
       <div v-else>
         <a-textarea v-model="upgrade.idList" :textarea-attrs="{ rows: 16 }"></a-textarea>
-        <a-button :disabled="!upgrade.idList" @click="updateList">确定</a-button>
+        <a-button :disabled="!upgrade.idList" @click="updateList">{{ tc["确定"] }}</a-button>
       </div>
     </a-modal>
   </div>
@@ -51,6 +51,7 @@ import { updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 
 const t = translate("价签管理");
+const tc = translate("公共模块");
 
 const props = defineProps<{
   selectedKeys: string[];

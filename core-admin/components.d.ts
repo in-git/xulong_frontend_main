@@ -40,7 +40,7 @@ declare module 'vue' {
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']
     ThemeCategorySelector: typeof import('./src/components/selector/ThemeCategorySelector.vue')['default']
     UploadResult: typeof import('./src/components/bulkOperation/UploadResult.vue')['default']
-    WeekPicker: typeof import('./src/components/WeekPicker.vue')['default']
+    WeekPicker: typeof import('./src/components/common/WeekPicker.vue')['default']
     XCollapse: typeof import('./src/components/common/XCollapse.vue')['default']
     XDelete: typeof import('./src/components/common/XDelete.vue')['default']
     XImage: typeof import('./src/components/common/XImage.vue')['default']

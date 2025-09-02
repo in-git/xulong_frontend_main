@@ -5,9 +5,9 @@ import {
   multipleSelectMode,
   resetCurrentShape,
   selectSet
-} from "../views/paint/modules/data/shapes";
+} from "./shapes";
 
-import { allowPaste, currentStage, stageConfig } from "../views/paint/modules/data/stage";
+import { allowPaste, currentStage, stageConfig } from "./stage";
 
 /* 带ctrl的快捷键 */
 const ctrlMap: any = {

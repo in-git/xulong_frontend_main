@@ -1,9 +1,11 @@
 <template>
   <div class="flex gap-4 justify-between p-4" :class="[`theme-${storeConfig.theme}`]">
     <div class="flex gap-4">
-      <div v-if="store.user.storeNo">{{ t["门店编号"] }} ：{{ store.user.storeNo }}</div>
-      <!-- 需要添加门店名称 -->
-      <div v-if="store.user.storeName">{{ t["门店名称"] }}：{{ store.user.storeName }}</div>
+      <template v-if="!isYJT()">
+        <div v-if="store.user.storeNo">{{ t["门店编号"] }} ：{{ store.user.storeNo }}</div>
+        <!-- 需要添加门店名称 -->
+        <div v-if="store.user.storeName">{{ t["门店名称"] }}：{{ store.user.storeName }}</div>
+      </template>
     </div>
     <div class="flex gap-2">
       <a-popover position="br" trigger="click">
@@ -39,8 +41,11 @@
       </a-popover>
 
       <a-dropdown :popup-max-height="false" position="br">
-        <a-button shape="circle">
+        <a-button shape="circle" v-if="!isYJT()">
           <IconUser class="cursor-pointer" />
+        </a-button>
+        <a-button type="primary" v-else href="https://pricetag.ejtjq.com/#/dashboard">
+          退出ESL配置
         </a-button>
 
         <template #content>
@@ -87,7 +92,8 @@ import { useUploadFile } from "@/utils/file";
 import { setProfile } from "@/api/service/user/utils";
 import router from "@/router";
 import { userStore } from "@/store/modules/user/user";
-import { storeConfig } from "../../system/system";
+import { isYJT } from "@/utils/system";
+import { storeConfig } from "../system/system";
 
 const t = translate("系统主页");
 const store = userStore();
@@ -114,11 +120,6 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-::v-deep(.arco-btn) {
-  background: white;
-  border: 1px solid #ddd;
-}
-
 :deep(.arco-menu-inner) {
   padding: 0;
 }

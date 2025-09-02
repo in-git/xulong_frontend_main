@@ -1,6 +1,7 @@
-import { IColor, IDeviceColor, IStage } from "@/interface/IStage";
+import { IStage } from "@/interface/IStage";
 import { nanoid } from "nanoid";
 
+import { IColor, IDeviceColor } from "@/enum/shape.enum";
 import { resolutionList } from "@/views/paint/layout/init";
 import { Message } from "@arco-design/web-vue";
 

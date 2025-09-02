@@ -168,7 +168,8 @@ export type ITimeList = {
   label: string;
   value: ITime;
 };
-export const reissueTimeList = ref<ITimeList[]>([
+
+export const reissueTimeList: ITimeList[] = [
   {
     label: "1小时内",
     value: {
@@ -197,4 +198,4 @@ export const reissueTimeList = ref<ITimeList[]>([
       value: 7
     }
   }
-]);
+];

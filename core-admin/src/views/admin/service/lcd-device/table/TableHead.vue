@@ -191,6 +191,6 @@ const batchDisplay = async (display: "1" | "0") => {
 
 .form-item {
   display: flex;
-  width: 300px;
+  width: fit-content;
 }
 </style>

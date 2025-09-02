@@ -127,7 +127,7 @@ import { createPublicize, updatePublicize } from "@/api/service/publicize";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { nanoid } from "nanoid";
 
-import WeekPicker from "@/components/WeekPicker.vue";
+import WeekPicker from "@/components/common/WeekPicker.vue";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
 
 import { PublishTime } from "@/api/service/publicize/types";

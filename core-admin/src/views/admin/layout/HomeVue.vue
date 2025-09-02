@@ -3,7 +3,7 @@
     <SidebarVue />
     <div class="flex-1 h-full w-full overflow-auto">
       <div class="sticky top-0 z-100">
-        <HeadRight />
+        <PageHead />
         <NavBar />
       </div>
       <router-view class="py-3 px-2"></router-view>
@@ -12,8 +12,8 @@
 </template>
 
 <script lang="ts" setup>
-import HeadRight from "./head/MyHead.vue";
 import NavBar from "./NavBar.vue";
+import PageHead from "./PageHead.vue";
 import SidebarVue from "./sidebar/Sidebar.vue";
 </script>
 

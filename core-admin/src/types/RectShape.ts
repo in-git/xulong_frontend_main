@@ -1,5 +1,5 @@
+import { IBorderStyle, IColor } from "@/enum/shape.enum";
 import { IType } from "@/interface/IShape";
-import { IBorderStyle, IColor } from "@/interface/IStage";
 import { BaseShape } from "./BaseShape";
 
 export class RectShape extends BaseShape {

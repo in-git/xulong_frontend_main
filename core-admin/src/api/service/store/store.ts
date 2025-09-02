@@ -63,3 +63,15 @@ export function fetchStoreOptions() {
     method: "get"
   });
 }
+
+interface StoreResource {
+  imageUrl: string;
+  videoUrl: string;
+}
+export function storeResource(data: StoreResource) {
+  return http.request({
+    url: "store/store/resource",
+    method: "post",
+    data
+  });
+}
