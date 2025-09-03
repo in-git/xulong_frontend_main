@@ -25,7 +25,7 @@ const formObj: Media = {
   nlast: "",
   goodsList: [],
   label: "",
-  display: "0",
+  display: "1",
   conn: "0",
   offsetX: 0,
   offsetY: 0,

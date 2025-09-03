@@ -15,7 +15,7 @@
       <div class="flex gap-2">
         <a-dropdown>
           <a-button type="text">
-            {{ t["按时间补发"] }}
+            {{ tq["按时间补发"] }}
             <IconDown />
           </a-button>
           <template #content>
@@ -24,7 +24,7 @@
               :key="key"
               @click="reissueWithTime(item.value)"
             >
-              {{ t[item.label] }}
+              {{ tq[item.label] }}
             </a-doption>
           </template>
         </a-dropdown>
@@ -73,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import { exportQueue } from "@/api/service/lcd-queue/lcdQueue";
+import { exportQueue, reissueQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { IconEye } from "@arco-design/web-vue/es/icon";
@@ -84,6 +84,7 @@ import { keys, query, table } from "./table";
 
 const tc = translate("公共模块");
 const t = translate("下发记录");
+const tq = translate("下发队列");
 onMounted(() => {
   list();
 });
@@ -100,7 +101,9 @@ const pageSizeChange = (pageSize: number) => {
   list();
 };
 
-const reissueWithTime = (time: ITime) => {};
+const reissueWithTime = (time: ITime) => {
+  reissueQueue(time);
+};
 </script>
 
 <style lang="scss" scoped></style>

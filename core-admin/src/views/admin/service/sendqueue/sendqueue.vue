@@ -85,7 +85,6 @@ import { QueueGroup } from "@/api/service/sendqueue/types";
 
 import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
-import { Message } from "@arco-design/web-vue";
 
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
@@ -120,12 +119,10 @@ const tableConfig = ref({
   pageSize: 20
 });
 const reissueWithTime = async (time: ITime) => {
-  const { msg } = await reissueByTime(time.time, time.value);
-  Message.success(msg);
+  await reissueByTime(time.time, time.value);
 };
 const reissue = async (record: QueueGroup) => {
-  const { msg } = await batchReissue(record.batchName);
-  Message.success(msg);
+  await batchReissue(record.batchName);
 };
 
 const progress = (record: QueueGroup) => {

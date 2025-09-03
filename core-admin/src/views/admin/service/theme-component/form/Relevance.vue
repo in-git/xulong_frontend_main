@@ -37,7 +37,7 @@
 
 <script setup lang="ts">
 import { listThemeComponents } from "@/api/service/theme-coms/theme.coms";
-import { ENUM_MAJOR } from "@/enum/system.enum";
+import { ENUM_DATA_SCOPE, ENUM_MAJOR } from "@/enum/system.enum";
 
 import { defaultTemplateOptions } from "@/data/options/options";
 import { majorList } from "../../template/form";
@@ -51,7 +51,8 @@ const getThemeList = async () => {
   const { rows } = await listThemeComponents({
     pageNum: 1,
     pageSize: 10000,
-    major: "1"
+    major: "1",
+    scope: ENUM_DATA_SCOPE.THIS_SHOP
   });
   refTemplateOptions.value = rows.map((e) => {
     return {

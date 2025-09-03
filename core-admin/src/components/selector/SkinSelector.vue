@@ -46,6 +46,7 @@
           v-model="query.pageNum"
           :pageSize="query.pageSize"
           :total="query.total"
+          @change="change"
         ></a-pagination>
       </div>
     </a-card>
@@ -92,6 +93,10 @@ const getSkin = async () => {
 
 const search = () => {
   query.value.pageNum = 1;
+  getSkin();
+};
+const change = (current: number) => {
+  query.value.pageNum = current;
   getSkin();
 };
 // onMounted(() => {
