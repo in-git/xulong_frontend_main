@@ -22,13 +22,19 @@ export const modelList = (query: IQuery) => {
     params: query
   });
 };
-export const queryModel = (isLcd: boolean): Promise<IResponse<ResolutionModal[]>> => {
+export const queryModel = (
+  type: "lcd" | "all" | "esl" = "all"
+): Promise<IResponse<ResolutionModal[]>> => {
+  let params: any = {};
+  if (type === "lcd") {
+    params.queryType = "0";
+  } else if (type === "esl") {
+    params.queryType = "1";
+  }
   return http.request({
     url: `/resolution/type/query`,
     method: "get",
-    params: {
-      queryType: isLcd ? 0 : 1
-    }
+    params
   });
 };
 export const modelDetail = (id: number | string) => {

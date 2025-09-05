@@ -292,7 +292,7 @@ const query = useQuery<Tag>({
  *
  * */
 const getResolutions = async () => {
-  const result = await queryModel(false);
+  const result = await queryModel("all");
   ratioList.value = result.data.map((item: any) => {
     return {
       label: item.description,

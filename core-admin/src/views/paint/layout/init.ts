@@ -24,10 +24,10 @@ export const fontFamilyList = ref<Font[]>([]);
  * 注释: 加载价签尺寸列表
  *
  * */
-export const loadResolution = async (isLcd: boolean) => {
+export const loadResolution = async (type: "lcd" | "esl" | "all") => {
   const token = getToken();
   if (!token) return;
-  const list = await queryModel(isLcd);
+  const list = await queryModel(type);
 
   if (list.code === 200) {
     resolutionList.value = [];

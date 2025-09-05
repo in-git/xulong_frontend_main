@@ -165,18 +165,11 @@ const confirm = () => {
     setPerfectScale();
   }
 };
-// const comList = computed(() => {
-//   return resolutionList.value.filter((v) => {
-//     if (stageConfig.value.lcd) {
-//       return (v.id || 0) > 100;
-//     }
-//     return v;
-//   });
-// });
 
 const setLcd = async () => {
   stageConfig.value.lcd = !stageConfig.value.lcd;
-  await loadResolution(stageConfig.value.lcd);
+  let type: any = stageConfig.value.lcd ? "lcd" : "esl";
+  await loadResolution(type);
 };
 
 onMounted(() => {
