@@ -22,6 +22,11 @@ export const groupColumns: TableColumnData[] = [
     dataIndex: "createTime"
   },
   {
+    title: "触发源",
+    dataIndex: "originDesc",
+    key: "originDesc"
+  },
+  {
     title: "总数",
     dataIndex: "total"
   },

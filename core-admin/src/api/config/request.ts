@@ -7,6 +7,9 @@ import axios, { AxiosInstance } from "axios";
 let rootUrl = (globalThis as any)["BASE_URL"];
 rootUrl || import.meta.env.VITE_BASEURL;
 
+export const getBaseUrl = () => {
+  return rootUrl || import.meta.env.VITE_BASEURL;
+};
 export const BASE_URL = rootUrl || import.meta.env.VITE_BASEURL;
 
 export class Interceptors {
@@ -14,7 +17,7 @@ export class Interceptors {
 
   constructor() {
     this.instance = axios.create({
-      baseURL: BASE_URL,
+      baseURL: getBaseUrl(),
       timeout: 20000
     });
     this.init();

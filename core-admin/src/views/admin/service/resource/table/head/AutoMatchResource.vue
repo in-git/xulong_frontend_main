@@ -2,6 +2,9 @@
   <div>
     <a-button @click="visible = true">{{ t["通用素材"] }}</a-button>
     <a-modal v-model:visible="visible" :title="t['通用素材']" :footer="false">
+      <a-alert :type="'error'" class="mb-4">
+        当商品无法匹配对应的商品素材时，则自动显示通用素材
+      </a-alert>
       <a-form @submit="submit" :model="form">
         <a-form-item :label="t['图片']" name="image">
           <div class="upload" @click="open('image')" v-if="!form.imageUrl">

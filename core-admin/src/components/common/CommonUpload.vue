@@ -47,6 +47,7 @@
   </a-upload>
 </template>
 <script lang="ts" setup>
+import { getBaseUrl } from "@/api/config/request";
 import { getToken } from "@/store/modules/user/utils";
 import { FileItem } from "@arco-design/web-vue";
 import { IconCheck, IconClose } from "@arco-design/web-vue/es/icon";
@@ -54,7 +55,7 @@ import { IconCheck, IconClose } from "@arco-design/web-vue/es/icon";
 const fileList = ref([]);
 
 const emit = defineEmits(["success"]);
-const BASE_URL = import.meta.env.VITE_BASEURL;
+const BASE_URL = ref(getBaseUrl());
 
 const uploadURL = `/v2/sys/api/upload`;
 

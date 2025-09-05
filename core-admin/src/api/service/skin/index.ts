@@ -6,6 +6,7 @@ interface ISkinItem {
   skinIndex: number;
   background: string;
   texture: null;
+  preview: string;
 }
 
 /* 增删改查接口 */
@@ -17,7 +18,6 @@ interface ISkin {
   func: string;
   groupsId: string;
   skinList: ISkinItem[];
-  previewList: ISkinItem[];
 }
 
 export const listSkins = (query?: IQuery) =>

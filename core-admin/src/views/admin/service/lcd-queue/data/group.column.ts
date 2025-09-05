@@ -20,11 +20,11 @@ const columns: any[] = [
     key: "createTime"
   },
 
-  // {
-  //   title: "触发类型",
-  //   dataIndex: "triggerType",
-  //   key: "triggerType"
-  // },
+  {
+    title: "触发源",
+    dataIndex: "triggerType",
+    key: "triggerType"
+  },
   {
     title: "触发描述",
     dataIndex: "triggerDesc",

@@ -1,5 +1,3 @@
-// 触发类型(0 绑定下发 1 模版更新 2 商品更新 3 计划任务 4 解绑下发)
-
 export const triggerTypeOptions = [
   {
     label: "绑定下发",
@@ -32,5 +30,24 @@ export const triggerTypeOptions = [
   {
     label: "解除联屏",
     value: "7"
+  }
+];
+
+export const triggerOriginOptions = [
+  {
+    label: "对接工具",
+    value: "0"
+  },
+  {
+    label: "APP",
+    value: "2"
+  },
+  {
+    label: "WEB",
+    value: "3"
+  },
+  {
+    label: "API",
+    value: "4"
   }
 ];

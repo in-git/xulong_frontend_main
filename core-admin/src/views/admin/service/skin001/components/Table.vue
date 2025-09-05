@@ -41,7 +41,7 @@
         </template>
         <template #preview="{ record }">
           <div @click="previewImage(record)">
-            <img height="80" :src="record.skinList[0]?.background" />
+            <img height="80" :src="record.skinList[0]?.preview" />
           </div>
         </template>
       </a-table>

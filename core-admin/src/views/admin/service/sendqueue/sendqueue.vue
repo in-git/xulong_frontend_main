@@ -1,8 +1,8 @@
 <template>
   <div class="queue">
-    <a-card class="mb-4">
+    <a-card class="mb-4" :title="t['下发队列']">
       <div class="flex gc-4 justify-between">
-        <div>{{ t["下发队列"] }}</div>
+        <a-button @click="refresh">{{ tc["刷新"] }}</a-button>
         <div class="flex gap-2">
           <ExportButton @change="exportFile"></ExportButton>
           <a-dropdown>
@@ -92,6 +92,7 @@ import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
 
 const t = translate("下发队列");
+const tc = translate("公共模块");
 const tableData = ref<QueueGroup[]>([]);
 
 const detailsRef = ref();
@@ -110,6 +111,10 @@ const query = ref<IQuery>({
 });
 const exportFile = (data: ITime) => {
   exportSendqueue(data);
+};
+
+const refresh = async () => {
+  await getList();
 };
 const reset = () => {
   detailsRef.value.resetQuery();

@@ -28,7 +28,7 @@
         </a-form-item>
         <a-form-item :label="t['添加素材']" name="skinList" v-if="!!form.groupsId">
           <ul class="flex gap-2">
-            <li @click="selectSource(item)" v-for="(item, key) in form.skinList">
+            <li @click="selectBackground(item)" v-for="(item, key) in form.skinList">
               <div class="source-item">
                 <IconPlus v-if="!item.background" />
                 <template v-if="item.background">
@@ -50,13 +50,13 @@
 
         <a-form-item label="预览" v-if="form.groupsId">
           <ul class="flex gap-2">
-            <li @click="setPreview(item)" v-for="(item, key) in form.previewList">
+            <li @click="setPreview(item)" v-for="(item, key) in form.skinList">
               <div class="source-item">
-                <IconPlus v-if="!item.background" />
-                <template v-if="item.background">
-                  <img :src="item.background" class="w-full h-full" alt="" />
+                <IconPlus v-if="!item.preview" />
+                <template v-if="item.preview">
+                  <img :src="item.preview" class="w-full h-full" alt="" />
                   <div class="actions">
-                    <a-button :shape="'circle'" @click.stop="item.background = ''">
+                    <a-button :shape="'circle'" @click.stop="item.preview = ''">
                       <IconDelete />
                     </a-button>
                   </div>
@@ -78,7 +78,7 @@
         </a-row>
       </a-form>
     </a-card>
-    <FileSelector @change="setSource" v-model:visible="selectorVisible" />
+    <FileSelector @change="setUri" type="0" v-model:visible="selectorVisible" />
   </a-modal>
 </template>
 
@@ -105,10 +105,13 @@ const t = translate("皮肤套装");
 const props = defineProps<{
   formData?: ISkin;
 }>();
+
+const mode = ref<"background" | "preview">("background");
 const current = ref<ISkinItem>({
   skinIndex: 0,
   background: "",
-  texture: null
+  texture: null,
+  preview: ""
 });
 
 const form = ref<ISkin>(useCloned(rawObj).cloned.value);
@@ -120,16 +123,15 @@ const formRef = ref();
 
 const setGroup = async (data: QueryTheme) => {
   form.value.skinList = [];
-  form.value.previewList = [];
   form.value.groupsId = data.groupsId;
   data.items.forEach((v, k) => {
-    let skinItem: ISkinItem = {
+    const skinItem: ISkinItem = {
       skinIndex: k,
       background: "",
-      texture: null
+      texture: null,
+      preview: ""
     };
     form.value.skinList.push(useCloned(skinItem).cloned.value);
-    form.value.previewList.push(useCloned(skinItem).cloned.value);
   });
 };
 
@@ -143,17 +145,23 @@ const reset = () => {
   });
 };
 
-const setSource = (data: Library[]) => {
+const setUri = (data: Library[]) => {
   const source = data[0];
-  current.value.background = source.uri;
+  if (mode.value === "background") {
+    current.value.background = source.uri;
+  } else {
+    current.value.preview = source.uri;
+  }
 };
-const selectSource = (item: ISkinItem) => {
+const selectBackground = (item: ISkinItem) => {
   selectorVisible.value = true;
   current.value = item;
+  mode.value = "background";
 };
 
 const setPreview = (item: ISkinItem) => {
   selectorVisible.value = true;
+  mode.value = "preview";
   current.value = item;
 };
 onMounted(() => {
@@ -161,18 +169,20 @@ onMounted(() => {
 });
 
 const submit = async () => {
-  visible.value = false;
   let _form = {
     ...form.value,
     category: (form.value.category as string[])?.join(",")
   };
   if (!props.formData) {
+    console.log(_form);
+
     await addSkins(_form);
   } else {
     await updateSkins(_form);
   }
   reset();
   emit("submit");
+  visible.value = false;
 };
 
 const rules: Record<keyof ISkin, FieldRule[]> = {
@@ -182,8 +192,7 @@ const rules: Record<keyof ISkin, FieldRule[]> = {
   priority: [],
   func: [],
   groupsId: [{ required: true }],
-  skinList: [{ required: true }],
-  previewList: []
+  skinList: [{ required: true }]
 };
 
 watch(visible, (v) => {

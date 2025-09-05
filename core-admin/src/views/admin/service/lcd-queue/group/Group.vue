@@ -76,6 +76,7 @@
 import { exportQueue, reissueQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
+import { Message } from "@arco-design/web-vue";
 import { IconEye } from "@arco-design/web-vue/es/icon";
 import columns from "../data/group.column";
 import { triggerTypeOptions } from "../data/options";
@@ -85,6 +86,7 @@ import { keys, query, table } from "./table";
 const tc = translate("公共模块");
 const t = translate("下发记录");
 const tq = translate("下发队列");
+
 onMounted(() => {
   list();
 });
@@ -101,8 +103,9 @@ const pageSizeChange = (pageSize: number) => {
   list();
 };
 
-const reissueWithTime = (time: ITime) => {
-  reissueQueue(time);
+const reissueWithTime = async (time: ITime) => {
+  const { msg } = await reissueQueue(time);
+  Message.info(msg);
 };
 </script>
 

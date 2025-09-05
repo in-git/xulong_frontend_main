@@ -1,13 +1,14 @@
 <template>
   <div>
     <template v-for="item in data" :key="item.path">
-      <div v-if="!item.hidden" class="p-2" @click.stop="selectItem(item)">
+      <!-- 通过ID隐藏易捷通 -->
+      <div
+        v-if="!item.hidden || (item.id === '2497' && isYJT())"
+        class="p-2"
+        @click.stop="selectItem(item)"
+      >
         <!-- 当前展示的信息 -->
-        <div
-          class="item"
-          :class="{ active: item.id === selected }"
-          v-if="user.user.platform !== 'yjt'"
-        >
+        <div class="item" :class="{ active: item.id === selected }">
           <div class="flex gap-2">
             <div class="w-[16px] h-[16px]">
               <component :is="item.meta.icon" v-if="!item.meta.icon.includes('#')"></component>
@@ -18,7 +19,6 @@
             {{ !item.isExpand ? "+" : "-" }}
           </span>
         </div>
-        <div class="item" v-else>返回易捷通</div>
         <!-- 子级 -->
         <div v-if="item.isExpand">
           <Tree
@@ -38,6 +38,7 @@ import { RouterMenu } from "@/api/service/menu/types";
 import router from "@/router";
 import { systemStore } from "@/store/modules/system/system";
 import { userStore } from "@/store/modules/user/user";
+import { isYJT } from "@/utils/system";
 const t = translate("菜单");
 const selected = defineModel<string>("selected");
 const store = systemStore();
