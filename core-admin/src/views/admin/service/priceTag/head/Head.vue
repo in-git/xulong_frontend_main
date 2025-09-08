@@ -26,7 +26,7 @@
       <FormItem>
         <div class="flex items-center gap-4">
           <span class="text-nowrap">{{ tc["数据范围"] }}</span>
-          <div class="w-[180px]">
+          <div class="w-[220px]">
             <Scope v-model="query.scope" @change="emit('search')" :include="['-', '1', '3']" />
           </div>
         </div>

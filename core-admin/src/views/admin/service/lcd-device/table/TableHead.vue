@@ -12,6 +12,7 @@
                   allows-clear
                   @keydown.enter="search"
                   @search="search"
+                  class="w-[200px]"
                 />
               </div>
             </a-form-item>
