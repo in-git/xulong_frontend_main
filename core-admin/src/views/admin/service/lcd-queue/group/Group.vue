@@ -9,7 +9,9 @@
           <a-input v-model="query.username" :placeholder="t['请输入账号名称']"></a-input>
         </a-form-item>
         <a-form-item>
-          <a-button type="primary" @click="list">{{ tc["搜索"] }}</a-button>
+          <a-button type="primary" :disabled="table.loading" @click="list">
+            {{ tc["搜索"] }}
+          </a-button>
         </a-form-item>
       </a-form>
       <div class="flex gap-2">
@@ -40,6 +42,7 @@
       :row-selection="{
         selectedRowKeys: keys
       }"
+      :loading="table.loading"
       :pagination="{
         total: query.total,
         pageSize: query.pageSize,
