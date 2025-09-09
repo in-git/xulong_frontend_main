@@ -29,9 +29,9 @@ export const queryModel = (
 ): Promise<IResponse<ResolutionModal[]>> => {
   let params: any = {};
   if (type === "lcd") {
-    params.queryType = "0";
-  } else if (type === "esl") {
     params.queryType = "1";
+  } else if (type === "esl") {
+    params.queryType = "0";
   }
   return http.request({
     url: `/resolution/type/query`,

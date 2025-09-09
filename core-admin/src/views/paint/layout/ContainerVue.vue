@@ -173,10 +173,11 @@ onMounted(async () => {
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
-  isLcd();
+
   const { lcd } = router.query;
-  await loadResolution(lcd === "1" ? "esl" : "lcd");
+  await loadResolution(lcd !== "1" ? "esl" : "lcd");
   loadTemplate();
+  isLcd();
 });
 const onDrop = (e: DragEvent) => {
   e.preventDefault();

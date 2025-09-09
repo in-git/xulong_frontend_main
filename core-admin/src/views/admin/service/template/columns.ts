@@ -43,7 +43,7 @@ export const columns: Array<TableColumnData> = [
     dataIndex: "resolutionDesc",
     filterable: {
       filters: [],
-      filter: (value, record) => {
+      filter: (value: any, record: any) => {
         return record.resolutionDesc === value;
       },
       multiple: false,
@@ -71,17 +71,3 @@ export const columns: Array<TableColumnData> = [
     width: 280
   }
 ];
-
-export const initColumns = (): Array<any> => {
-  return columns.map((item) => {
-    return {
-      fixed: true,
-      ellipsis: true,
-      tooltip: true,
-      align: "center",
-      width: 100,
-      slotName: item.dataIndex,
-      ...item
-    };
-  });
-};

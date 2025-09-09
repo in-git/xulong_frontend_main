@@ -1,5 +1,3 @@
-import { getToken } from "@/store/modules/user/utils";
-
 import { Font } from "@/api/service/font/types";
 import { getFonts } from "@/api/service/home";
 import { queryModel, ResolutionModal } from "@/api/service/model/model";
@@ -25,8 +23,6 @@ export const fontFamilyList = ref<Font[]>([]);
  *
  * */
 export const loadResolution = async (type: "lcd" | "esl" | "all") => {
-  const token = getToken();
-  if (!token) return;
   const list = await queryModel(type);
 
   if (list.code === 200) {

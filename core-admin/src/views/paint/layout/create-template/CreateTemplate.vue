@@ -167,6 +167,8 @@ const confirm = () => {
 const setLcd = async () => {
   stageConfig.value.lcd = !stageConfig.value.lcd;
   let type: any = stageConfig.value.lcd ? "lcd" : "esl";
+  console.log(type);
+
   await loadResolution(type);
 };
 
