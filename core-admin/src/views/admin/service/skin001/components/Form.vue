@@ -173,8 +173,6 @@ const submit = async () => {
     category: (form.value.category as string[])?.join(",")
   };
   if (!props.formData) {
-    console.log(_form);
-
     await addSkins(_form);
   } else {
     await updateSkins(_form);

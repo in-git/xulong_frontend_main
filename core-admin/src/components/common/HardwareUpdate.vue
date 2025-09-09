@@ -75,7 +75,6 @@ const upgrade = ref({
 const getModelList = async () => {
   if (ratioList.value.length === 0) {
     ratioList.value = await queryApi.queryModel("labelValue", "all");
-    console.log(ratioList.value);
   }
 };
 

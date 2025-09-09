@@ -32,8 +32,6 @@ const del = (index: number) => {
 watch(
   () => props.list,
   async () => {
-    console.log(props.list);
-
     const promiseList = props.list.map(async (v) => {
       return await getGoods(v);
     });

@@ -93,7 +93,6 @@ const uploadMediaFile = async (file: FileItem): Promise<string | undefined> => {
       randomName: true,
       type: libraryForm.value.type
     });
-    console.log(url);
 
     libraryForm.value.uri = url;
 

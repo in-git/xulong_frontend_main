@@ -173,7 +173,7 @@ onMounted(async () => {
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
-  await loadResolution(stageConfig.value.lcd);
+  await loadResolution(stageConfig.value.lcd as any);
   loadTemplate();
 });
 const onDrop = (e: DragEvent) => {

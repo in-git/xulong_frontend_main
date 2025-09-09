@@ -68,7 +68,6 @@ const form = ref({
 });
 const fileType = computed(() => (mode.value === "video" ? "1" : "0"));
 const setResource = (data: Library[]) => {
-  console.log(data);
   if (mode.value === "image") {
     form.value.imageUrl = data[0].uri;
   } else if (mode.value === "video") {

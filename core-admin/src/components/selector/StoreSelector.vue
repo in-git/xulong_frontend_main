@@ -73,8 +73,6 @@ const getList = async () => {
     storeManager: store.user.userName,
     storeNo: store.user.storeNo || ""
   });
-  console.log(data.rows);
-
   table.value.data = data.rows;
   query.value.total = data.total;
 };
