@@ -38,6 +38,15 @@ export const loadResolution = async (type: "lcd" | "esl" | "all") => {
         value: item.resolutionId
       });
     });
+
+    let set = new Set();
+    resolutionList.value = resolutionList.value.filter((v) => {
+      if (set.has(v.resolutionId)) {
+        return false;
+      }
+      set.add(v.resolutionId);
+      return v;
+    });
   }
 };
 

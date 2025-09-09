@@ -1,14 +1,11 @@
 <template>
   <div class="left" :class="[storeConfig.theme]">
     <div
-      class="logo"
+      :class="[isYJT() ? 'yjt' : 'logo']"
       :style="{ backgroundImage: `url(${storeConfig.logo})` }"
       v-if="storeConfig.logo"
     ></div>
     <Tree v-model:selected="selected" :data="menus"></Tree>
-    <div class="px-4" v-if="userInfo.user.platform === 'YI_JIE_TONG'">
-      <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
-    </div>
   </div>
 </template>
 
@@ -16,6 +13,7 @@
 import { menus } from "@/api/service/common";
 import { RouterMenu } from "@/api/service/menu/types";
 import { userStore } from "@/store/modules/user/user";
+import { isYJT } from "@/utils/system";
 import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { storeConfig } from "../../system/system";
@@ -79,7 +77,9 @@ watch(
 <style lang="scss" scoped>
 .left {
   overflow-y: auto;
-  min-width: 300px;
+  width: 300px;
+  text-align: center;
+  padding-top: 8px;
 }
 .light {
   background: white;
@@ -90,6 +90,10 @@ watch(
   color: white;
 }
 .logo {
-  @apply h-[120px] bg-center;
+  @apply bg-center;
+}
+.yjt {
+  @apply bg-center text-center;
+  height: 32px;
 }
 </style>

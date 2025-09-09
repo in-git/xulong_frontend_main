@@ -101,6 +101,7 @@ import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
 
 import { ITime, reissueTimeList } from "@/data/options/selection";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
@@ -122,7 +123,8 @@ const query = ref<IQuery>({
   total: 0,
   pageSize: 20,
   username: "",
-  storeName: ""
+  storeName: "",
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB_SHOP
 });
 const exportFile = (data: ITime) => {
   exportSendqueue(data);

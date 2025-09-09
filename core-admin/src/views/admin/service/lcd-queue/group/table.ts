@@ -1,4 +1,5 @@
 import { MediaQueue } from "@/api/service/lcd-device/types";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery, useTable } from "@/hook/useTableConfig";
 
 export const table = useTable<MediaQueue>();
@@ -9,7 +10,8 @@ export const query = useQuery<Partial<MediaQueue>>({
   isAsc: "desc",
   mediaId: "",
   batchName: "",
-  pageSize: 20
+  pageSize: 20,
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB_SHOP
 });
 
 // 已选中的元素数组

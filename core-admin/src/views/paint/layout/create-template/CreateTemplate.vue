@@ -72,9 +72,7 @@
                 @click="selectResolution(item)"
               >
                 <div class="shape" :style="shapeStyle(item)"></div>
-                <div class="absolute b-0 l-0 px-3">
-                  {{ item.description }}
-                </div>
+                <div class="absolute b-0 l-0 px-3">{{ item.resolutionDesc }}</div>
               </li>
             </ul>
           </a-card>

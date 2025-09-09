@@ -27,8 +27,8 @@ const columns: any[] = [
 
   {
     title: "触发源",
-    dataIndex: "triggerType",
-    key: "triggerType"
+    dataIndex: "originDesc",
+    key: "originDesc"
   },
   {
     title: "触发描述",

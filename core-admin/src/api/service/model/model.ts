@@ -13,6 +13,7 @@ export interface ResolutionModal {
   height: number;
   createTime: string;
   updateTime: string;
+  resolutionDesc: string;
 }
 
 export const modelList = (query: IQuery) => {
@@ -22,6 +23,7 @@ export const modelList = (query: IQuery) => {
     params: query
   });
 };
+
 export const queryModel = (
   type: "lcd" | "all" | "esl" = "all"
 ): Promise<IResponse<ResolutionModal[]>> => {

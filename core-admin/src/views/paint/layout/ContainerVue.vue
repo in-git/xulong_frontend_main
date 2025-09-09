@@ -79,9 +79,7 @@ const showTemplateConfig = ref(false);
 // };
 
 const loadData = (stage: IStage) => {
-  const queryObj: any = router.query;
-
-  const { lcd, id } = queryObj;
+  stageConfig.value.name = stage.name;
   stage.subs.forEach((m: IStage) => {
     m.components.forEach(() => {
       if (m.alias === "a") {
@@ -124,12 +122,6 @@ const loadData = (stage: IStage) => {
     return v;
   });
 
-  stageConfig.value.id = id;
-  currentStage.value.id = id;
-  currentStage.value.lcd = lcd === "1";
-  stageConfig.value.lcd = lcd === "1";
-  stageConfig.value.name = stage.name;
-
   setChildCenter();
 };
 const loadTemplate = async () => {
@@ -166,15 +158,23 @@ const loadTemplate = async () => {
     showTemplateConfig.value = true;
   }
 };
-
-onMounted(async () => {
+const isLcd = () => {
+  const queryObj: any = router.query;
   stageConfig.value.subs = [];
+  const { lcd, id } = queryObj;
+  stageConfig.value.id = id;
+  currentStage.value.id = id;
+  currentStage.value.lcd = lcd === "1";
+  stageConfig.value.lcd = lcd === "1";
+};
+onMounted(async () => {
   await loadFontFamily();
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
   await loadResolution(stageConfig.value.lcd as any);
   loadTemplate();
+  isLcd();
 });
 const onDrop = (e: DragEvent) => {
   e.preventDefault();
