@@ -25,7 +25,7 @@
           showCheckedAll: true,
           onlyCurrent: false
         }"
-        :columns="translateColumns(goodColumns, '商品信息')"
+        :columns="translateColumns(goodColumns)"
         :data="goodsList"
         row-key="goodsId"
         :pagination="{

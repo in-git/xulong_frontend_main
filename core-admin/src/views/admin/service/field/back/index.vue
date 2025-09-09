@@ -34,7 +34,7 @@
         :loading="loading"
         :bordered="false"
         size="medium"
-        :columns="watchColumn"
+        :columns="useTranslateTable(columns)"
         :data="tableData"
         table-layout-fixed
         :row-selection="rowSelection"
@@ -123,7 +123,6 @@ import { IQuery } from "@/interface/IAxios";
 import { columns } from "../columns";
 import { form, resetForm } from "../form";
 
-const watchColumn = useTranslateTable("商品字段", columns);
 const t = translate("公共模块");
 
 const selectedKeys = ref([]);

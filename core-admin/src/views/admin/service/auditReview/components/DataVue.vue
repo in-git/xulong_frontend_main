@@ -18,7 +18,7 @@
       </div>
     </a-card>
     <a-table
-      :columns="translateColumns(columns, '对接审核')"
+      :columns="translateColumns(columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,

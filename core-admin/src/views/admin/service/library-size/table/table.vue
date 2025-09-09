@@ -21,7 +21,7 @@
           total: sizeQuery.total
         }"
         @page-change="pageChange"
-        :columns="translateColumns(columns.sizeColumns, '尺寸管理')"
+        :columns="translateColumns(columns.sizeColumns)"
       >
         <template #operation="{ record }">
           <div class="flex gap-2 justify-center">

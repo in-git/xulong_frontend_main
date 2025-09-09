@@ -16,7 +16,7 @@
       :scroll="{
         x: 320
       }"
-      :columns="translateColumns(columns, '商品信息')"
+      :columns="translateColumns(columns)"
       :pagination="{
         pageSize: query.pageSize,
         current: query.pageNum,

@@ -6,7 +6,7 @@
       table-layout-fixed
       :data="reviewData.data"
       :loading="reviewData.loading"
-      :columns="translateColumns(columns, '素材审核')"
+      :columns="translateColumns(columns)"
       :bordered="false"
       row-key="resId"
       :row-selection="{

@@ -27,7 +27,7 @@
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
       :loading="tableData.loading"
-      :columns="watchColumn"
+      :columns="useTranslateTable(columns)"
       :data="tableData.data"
       table-layout-fixed
     >
@@ -46,7 +46,6 @@ import { FileItem, Message } from "@arco-design/web-vue";
 
 import { columns } from "./columns";
 
-const watchColumn = useTranslateTable("字体", columns);
 const tableData = useTable<Font>();
 
 const query = useQuery();

@@ -26,7 +26,7 @@
         size="medium"
         :bordered="false"
         page-position="bottom"
-        :columns="translateColumns(columns, '定时任务')"
+        :columns="translateColumns(columns)"
         :data="tableData"
         :row-selection="rowSelection"
         row-key="id"

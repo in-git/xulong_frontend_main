@@ -34,7 +34,7 @@
         v-model:selectedKeys="selectedKeys"
         column-resizable
         page-position="bottom"
-        :columns="watchColumn"
+        :columns="useTranslateTable(columns)"
         :data="tableData"
         :loading="loading"
         :row-selection="{
@@ -267,7 +267,6 @@ const query = ref<IQuery>({
 const tableData = ref();
 const modelBox = ref(false);
 const refTemplateOptions = ref<SelectOptionData[]>([]);
-const watchColumn = useTranslateTable("模板模块", columns);
 const ratioList = ref<Array<SelectOptionData>>([]);
 
 const getResult = (code: number, msg: string) => {

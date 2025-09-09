@@ -11,7 +11,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="translateColumns(columns.columns, '多设备联屏')"
+        :columns="translateColumns(columns.columns)"
         :pagination="{
           current: query.pageNum,
           total: query.total,

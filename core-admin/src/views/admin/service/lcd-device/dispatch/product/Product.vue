@@ -15,7 +15,7 @@
           class="mt-2"
           :loading="loading"
           :data="productList"
-          :columns="translateColumns(columns, '商品信息')"
+          :columns="translateColumns(columns)"
           row-key="goodsId"
           :pagination="{
             total: query.total,

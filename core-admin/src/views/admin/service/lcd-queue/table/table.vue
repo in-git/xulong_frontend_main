@@ -7,7 +7,7 @@
       :data="detailData.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '下发记录')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         total: detailQuery.total,
         pageSize: detailQuery.pageSize,

@@ -8,7 +8,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns, '变价记录')"
+      :columns="translateColumns(columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,

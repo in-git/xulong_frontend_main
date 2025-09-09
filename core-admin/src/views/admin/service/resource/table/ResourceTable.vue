@@ -12,7 +12,7 @@
         table-layout-fixed
         :data="goodsData.data"
         :loading="loading"
-        :columns="translateColumns(columns, '商品信息')"
+        :columns="translateColumns(columns)"
         :bordered="false"
         row-key="goodsId"
         :pagination="{

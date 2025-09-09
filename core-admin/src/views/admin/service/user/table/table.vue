@@ -11,7 +11,7 @@
       :data="tableData.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '用户管理')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: userQuery.pageNum,
         total: userQuery.total,

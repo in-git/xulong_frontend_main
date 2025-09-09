@@ -6,7 +6,11 @@
           <div v-auth>
             <a-col :span="24">
               <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
-                <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
+                <a-table
+                  v-bind="comTableConfig"
+                  :columns="useTranslateTable(newStationColumns)"
+                  :data="newStationData"
+                >
                   <template #option="{ record }">
                     <a-button type="text" @click="selectNewStation(record)">
                       <IconCheck />
@@ -108,7 +112,6 @@ import BulkCreated from "./BulkCreated.vue";
 import { stationForm } from "./data";
 
 const newStationData = ref<NewStation[]>([]);
-const newColumns = useTranslateTable("基站管理", newStationColumns);
 const t = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];

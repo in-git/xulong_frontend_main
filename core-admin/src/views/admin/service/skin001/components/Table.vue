@@ -18,7 +18,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="translateColumns(columns.columns, '皮肤套装')"
+        :columns="translateColumns(columns.columns)"
         :pagination="{
           current: query.pageNum,
           total: query.total,
@@ -48,7 +48,7 @@
     </a-card>
 
     <a-image-preview-group
-      :srcList="current?.skinList.map((v) => v.background)"
+      :srcList="current?.skinList.map((v) => v.preview)"
       v-model:visible="previewVisible"
     />
   </div>

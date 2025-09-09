@@ -8,7 +8,7 @@
         page-position="bottom"
         :bordered="false"
         size="small"
-        :columns="watchColumn"
+        :columns="useTranslateTable(stationColumns)"
         column-resizable
         :data="stationData"
         :row-selection="rowSelection"
@@ -61,7 +61,6 @@ import {
 import { stationForm } from "../form/data";
 import { stationColumns } from "./column";
 
-const watchColumn = useTranslateTable("公共模块", stationColumns);
 const t = translate("公共模块");
 
 /**

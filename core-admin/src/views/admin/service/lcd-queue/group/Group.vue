@@ -35,7 +35,7 @@
     </div>
     <a-table
       v-model:selected-keys="keys"
-      :columns="translateColumns(columns.columns, '下发记录')"
+      :columns="translateColumns(columns.columns)"
       row-key="batchName"
       @row-click="getDetail"
       :data="table.data"

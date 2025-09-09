@@ -10,16 +10,14 @@ export const translate = (moduleName: string): Ref<any> => {
     return msgData.value?.[moduleName] || {};
   });
 };
-export const translateColumns = (columns: TableColumnData[], moduleName = "") => {
-  const t = translate(moduleName);
+export const translateColumns = (columns: TableColumnData[]) => {
+  const t = translate("公共模块");
   return columns.map((e) => {
     e.ellipsis = true;
     e.tooltip = true;
-    if (moduleName) {
-      e.title = t.value?.[e.title as string] || e.title;
-    }
-    e.slotName = `${e.dataIndex}`;
 
+    e.slotName = `${e.dataIndex}`;
+    e.title = t.value?.[e.title] || e.title;
     e.align = "center";
     if (!e.slotName) {
       e.slotName = e.dataIndex;
@@ -38,8 +36,8 @@ export const translateOptions = (options: any[]) => {
   });
 };
 
-export function useTranslateTable(module: string, columns: Array<any>) {
-  const t = translate(module);
+export function useTranslateTable(columns: Array<any>) {
+  const t = translate("公共模块");
   const columnsRef = ref();
   watch(
     t,

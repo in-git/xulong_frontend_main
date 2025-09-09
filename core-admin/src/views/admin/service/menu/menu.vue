@@ -16,7 +16,7 @@
       <a-table
         v-model:expandedKeys="expandedKeys"
         :loading="loading"
-        :columns="watchColumn"
+        :columns="useTranslateTable(columns)"
         size="medium"
         :pagination="{
           pageSize: 20
@@ -102,7 +102,7 @@
         <a-form-item field="path" :label="t['菜单类型']">
           <a-radio-group
             v-model="formData.menuType"
-            :options="translateOptions(typeOptions, '菜单管理')"
+            :options="translateOptions(typeOptions)"
           ></a-radio-group>
         </a-form-item>
         <a-form-item field="menuType" :label="t['路由']">
@@ -136,7 +136,6 @@ import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";
 
-const watchColumn = useTranslateTable("菜单管理", columns);
 const t = translate("公共模块");
 const treeData = ref();
 const expandedKeys = ref([]);

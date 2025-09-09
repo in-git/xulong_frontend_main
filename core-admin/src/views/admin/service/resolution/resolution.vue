@@ -34,7 +34,7 @@
         v-model:selectedKeys="selectedKeys"
         size="medium"
         page-position="bottom"
-        :columns="watchColumn"
+        :columns="useTranslateTable(columns)"
         :loading="loading"
         column-resizable
         :data="tableData"
@@ -179,7 +179,6 @@ const exportConfig = ref({
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
 const t = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
-const watchColumn = useTranslateTable("尺寸管理", columns);
 const loading = ref(true);
 const query = ref<IQuery>({
   pageSize: 10,
