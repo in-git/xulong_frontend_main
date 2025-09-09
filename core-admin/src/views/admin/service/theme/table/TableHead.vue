@@ -1,12 +1,12 @@
 <template>
   <div class="table-head">
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
-      <template #title> {{ tc["列表"] }} </template>
+      <template #title> {{ t["列表"] }} </template>
 
       <a-form :model="{}" label-align="left" auto-label-width>
         <a-row>
           <a-col :span="16">
-            <a-form-item :label="tc['名称']">
+            <a-form-item :label="t['名称']">
               <div class="w-[180px]">
                 <a-input
                   v-model="query.themeName"
@@ -19,7 +19,7 @@
           </a-col>
         </a-row>
         <div class="flex gap-4">
-          <a-form-item :label="tc['数据范围']">
+          <a-form-item :label="t['数据范围']">
             <Scope
               :include="['-', '0', '5']"
               type="radio"
@@ -30,8 +30,8 @@
         </div>
         <div class="flex justify-between w-full">
           <div>
-            <a-button type="primary" @click="create"> {{ tc["新增"] }}</a-button>
-            <a-button @click="list"> {{ tc["刷新"] }}</a-button>
+            <a-button type="primary" @click="create"> {{ t["新增"] }}</a-button>
+            <a-button @click="list"> {{ t["刷新"] }}</a-button>
           </div>
 
           <a-pagination
@@ -51,11 +51,10 @@
 </template>
 
 <script setup lang="ts">
-import { create, search, list } from "../data/curd";
+import { create, list, search } from "../data/curd";
 import { query } from "../data/table";
-import ThemeCategory from "./ThemeCategory.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const onChange = (page: number) => {
   query.value.pageNum = page;

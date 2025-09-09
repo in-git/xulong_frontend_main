@@ -2,9 +2,9 @@
   <div>
     <a-card :title="t['对接审核']" class="mb-4">
       <div class="flex gap-2 items-center w-full">
-        <a-button @click="reload">{{ tc["刷新"] }}</a-button>
+        <a-button @click="reload">{{ t["刷新"] }}</a-button>
         <div class="flex gap-2 items-center text-nowrap">
-          <span>{{ tc["状态"] }}</span>
+          <span>{{ t["状态"] }}</span>
           <div class="w-[200px]">
             <a-select
               allowClear
@@ -44,8 +44,7 @@ import { auditActive } from "@/api/service/audit/audit";
 import { IQuery, TableConfig } from "@/interface/IAxios";
 import { isOptions } from "../../menu/data";
 import columns from "../columns";
-const t = translate("对接审核");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["reload", "search"]);
 const props = defineProps<{
   query: IQuery;

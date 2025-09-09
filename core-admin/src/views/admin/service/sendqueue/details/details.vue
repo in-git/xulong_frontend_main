@@ -5,7 +5,7 @@
         <a-input-search
           v-model="query.keyword"
           search-button
-          :button-text="tc['搜索']"
+          :button-text="t['搜索']"
           :placeholder="t['价签编码']"
           @search="search"
           @keydown.enter="search"
@@ -14,12 +14,12 @@
       </div>
       <div class="flex items-center gap-2">
         <a-popover trigger="click">
-          <a-button>{{ tc["列配置"] }}</a-button>
+          <a-button>{{ t["列配置"] }}</a-button>
           <template #content>
             <a-transfer
               v-model:model-value="tableConfig.defaultField"
               :data="transferColumns()"
-              :title="[tc['已隐藏'], tc['已显示']]"
+              :title="[t['已隐藏'], t['已显示']]"
               @change="setColumns"
             />
           </template>
@@ -50,7 +50,7 @@
     >
       <template #status="{ record }">
         <a-tag :color="getQueueStatus(record.status)?.color">
-          {{ tc[getQueueStatus(record.status)?.text] }}
+          {{ t[getQueueStatus(record.status)?.text] }}
         </a-tag>
       </template>
       <template #triggerType="{ record }">
@@ -89,8 +89,7 @@ import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
-const t = translate("下发队列");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const tableConfig = getQueueTableConfig();
 const loading = ref(true);
 const props = defineProps<{

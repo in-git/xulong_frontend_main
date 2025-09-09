@@ -3,7 +3,7 @@
     <a-card :title="t['皮肤管理']">
       <div class="flex">
         <a-form :model="{}">
-          <a-form-item label-col-flex="100px" :label="tc['搜索']">
+          <a-form-item label-col-flex="100px" :label="t['搜索']">
             <div>
               <a-input-search
                 @search="emit('search')"
@@ -24,8 +24,8 @@
         </a-form>
       </div>
       <div>
-        <a-button type="primary" @click="emit('create')">{{ tc["新建"] }}</a-button>
-        <a-button @click="emit('reload')">{{ tc["刷新"] }}</a-button>
+        <a-button type="primary" @click="emit('create')">{{ t["新建"] }}</a-button>
+        <a-button @click="emit('reload')">{{ t["刷新"] }}</a-button>
       </div>
     </a-card>
   </div>
@@ -34,8 +34,7 @@
 <script setup lang="ts">
 import { IQuery } from "@/interface/IAxios";
 
-const tc = translate("公共模块");
-const t = translate("皮肤套装");
+const t = translate("公共模块");
 const emit = defineEmits(["create", "reload", "search"]);
 const skinName = defineModel<string>("skinName");
 const groupsId = defineModel<string>("groupsId");

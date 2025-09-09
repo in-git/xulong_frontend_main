@@ -157,7 +157,7 @@ import DynamicConfig from "./components/DynamicConfig.vue";
  * 注释: 打开文本高级配置
  *
  * */
-const t = translate("模板模块");
+const t = translate("公共模块");
 
 const wrapOptions = [
   {

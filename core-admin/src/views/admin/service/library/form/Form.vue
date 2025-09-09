@@ -61,7 +61,7 @@ import { librarySizeData } from "../data/table";
 import { createMediaForm, updateLibraryInfo } from "./utils";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
-const t = translate("素材库");
+const t = translate("公共模块");
 const store = userStore();
 const formRef = ref();
 const loading = ref(false);

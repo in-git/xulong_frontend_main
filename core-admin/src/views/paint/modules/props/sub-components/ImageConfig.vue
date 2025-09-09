@@ -44,7 +44,7 @@ import { currentShape } from "@/views/paint/modules/data/shapes";
 import { stageConfig } from "@/views/paint/modules/data/stage";
 
 const src = ref();
-const t = translate("模板模块");
+const t = translate("公共模块");
 /**
  * 注释: 确定
  *

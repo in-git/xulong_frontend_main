@@ -1,4 +1,4 @@
-const t = translate("系统主页");
+const t = translate("公共模块");
 // powerState();
 export const tagData = computed(() => {
   return {

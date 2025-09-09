@@ -1,19 +1,19 @@
 <template>
   <div class="flex justify-end gap-3">
     <div class="text-right mt-3">
-      <a-button :disabled="index === 1" @click="preStep"> {{ tc["上一步"] }} </a-button>
+      <a-button :disabled="index === 1" @click="preStep"> {{ t["上一步"] }} </a-button>
     </div>
     <div class="text-right mt-3">
-      <a-button :disabled="index === 3" @click="nextStep"> {{ tc["下一步"] }} </a-button>
+      <a-button :disabled="index === 3" @click="nextStep"> {{ t["下一步"] }} </a-button>
     </div>
     <div v-if="index === 3" class="text-right mt-3">
-      <a-button :loading="loading" type="primary" html-type="submit"> {{ tc["保存"] }} </a-button>
+      <a-button :loading="loading" type="primary" html-type="submit"> {{ t["保存"] }} </a-button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const index = ref(0);
 const emit = defineEmits(["update:step"]);
 const props = defineProps<{

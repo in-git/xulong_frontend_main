@@ -2,13 +2,13 @@
   <div>
     <a-card :bordered="false" class="mb-3">
       <div class="flex justify-between">
-        <a-button @click="add" type="primary">{{ tc["新增"] }}</a-button>
+        <a-button @click="add" type="primary">{{ t["新增"] }}</a-button>
         <div class="flex">
           <div class="flex gap-2">
             <a-input-search
               v-model="query.name"
               search-button
-              :button-text="tc['搜索']"
+              :button-text="t['搜索']"
               @click="search"
               @keydown.enter="search"
               allow-clear
@@ -58,10 +58,10 @@
         <template #actions="{ record }">
           <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">
-              {{ tc["编辑"] }}
+              {{ t["编辑"] }}
             </a-link>
             <XDelete status="danger" @ok="deleteItem(record.id)">
-              {{ tc["删除"] }}
+              {{ t["删除"] }}
             </XDelete>
           </div>
         </template>
@@ -89,8 +89,7 @@ import CreateScheduled from "./create/create-scheduled.vue";
 const bus = useEventBus("refresh");
 const { rowSelection, comTableConfig } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
-const t = translate("定时任务");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const selectedKeys = ref<string[]>([]);
 const loading = ref(true);
 

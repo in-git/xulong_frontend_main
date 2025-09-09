@@ -2,13 +2,13 @@
   <div>
     <a-card :title="t['多设备联屏']">
       <a-form :model="{}" :layout="'inline'">
-        <a-form-item :label="tc['搜索']">
+        <a-form-item :label="t['搜索']">
           <a-input-search class="w-[200px]" v-model="props.query.name" allow-clear></a-input-search>
         </a-form-item>
       </a-form>
       <div>
-        <a-button type="primary" @click="emit('create')">{{ tc["新建"] }}</a-button>
-        <a-button @click="emit('refresh')">{{ tc["刷新"] }}</a-button>
+        <a-button type="primary" @click="emit('create')">{{ t["新建"] }}</a-button>
+        <a-button @click="emit('refresh')">{{ t["刷新"] }}</a-button>
       </div>
     </a-card>
   </div>
@@ -18,9 +18,7 @@
 import { Cross } from "@/api/service/lcd-device/cross";
 import { IQuery, TableConfig } from "@/interface/IAxios";
 
-const tc = translate("公共模块");
-
-const t = translate("多设备联屏");
+const t = translate("公共模块");
 
 const emit = defineEmits(["create", "refresh"]);
 

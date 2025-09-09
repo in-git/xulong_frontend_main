@@ -35,8 +35,8 @@
         </a-form-item>
         <a-form-item>
           <div class="flex gap-4">
-            <a-button @click="visible = false">{{ tc["取消"] }}</a-button>
-            <a-button html-type="submit" type="primary">{{ tc["保存"] }}</a-button>
+            <a-button @click="visible = false">{{ t["取消"] }}</a-button>
+            <a-button html-type="submit" type="primary">{{ t["保存"] }}</a-button>
           </div>
         </a-form-item>
       </a-form>
@@ -50,8 +50,7 @@ import { Library } from "@/api/service/library/types";
 import { storeResource } from "@/api/service/store/store";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 
-const tc = translate("公共模块");
-const t = translate("商品信息");
+const t = translate("公共模块");
 const visible = ref(false);
 
 const fileVisible = ref(false);

@@ -43,7 +43,7 @@ import { defaultTemplateOptions } from "@/data/options/options";
 import { majorList } from "../../template/form";
 import { form } from "../data/form";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const tg = translate("商品信息");
 const refTemplateOptions = ref();
 

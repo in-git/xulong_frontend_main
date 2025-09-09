@@ -31,7 +31,7 @@
                 <template #icon>
                   <IconSend />
                 </template>
-                {{ tc["设置"] }}
+                {{ t["设置"] }}
               </a-doption>
               <a-doption @click="unbound(record.mediaId)">
                 <template #icon>
@@ -46,7 +46,7 @@
 
       <template #status="{ record }">
         <span :style="{ color: record.status !== '0' ? 'red' : 'green' }">
-          {{ tc[isOnline(record.status)] }}
+          {{ t[isOnline(record.status)] }}
         </span>
       </template>
       <template #goodsName="{ record }">
@@ -102,8 +102,7 @@ import { dispatch, edit, getLabelOptions, list, unbound } from "../data/curd";
 import { keys, labelOptions, query, table } from "../data/table";
 import Group from "./Group.vue";
 
-const t = translate("LCD设备");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 onMounted(async () => {
   await list();

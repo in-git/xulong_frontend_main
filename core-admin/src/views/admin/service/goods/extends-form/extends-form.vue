@@ -7,7 +7,7 @@
             v-for="(item, key) in form.expands"
             :key="key"
             field="goodsName"
-            :rules="{ message: tc['校验失败'] }"
+            :rules="{ message: t['校验失败'] }"
             :label="item.fieldName"
           >
             <a-textarea v-model="item.value" allow-clear :max-length="250" show-word-limit />
@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { form } from "../data/form";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

@@ -16,7 +16,7 @@
                 />
               </div>
             </a-form-item>
-            <a-form-item :label="tc['数据范围']">
+            <a-form-item :label="t['数据范围']">
               <div class="w-[300px]">
                 <Scope
                   :include="['-', '1', '3']"
@@ -29,7 +29,7 @@
             </a-form-item>
             <div class="flex">
               <div class="form-item">
-                <a-form-item :label="tc['是否在线']">
+                <a-form-item :label="t['是否在线']">
                   <a-radio-group
                     :type="'button'"
                     v-model="query.status"
@@ -41,7 +41,7 @@
             </div>
 
             <div class="form-item">
-              <a-form-item :label="tc['门店']">
+              <a-form-item :label="t['门店']">
                 <div class="w-[180px]">
                   <StoreSelector v-model="query.filterId" @change="search" />
                 </div>
@@ -69,7 +69,7 @@
                 <BatchUpgrade />
                 <Transfer :keys="keys" />
                 <a-button :disabled="keys.length <= 0" @click="recycleDevice" v-if="false">
-                  {{ tc["回收"] }}
+                  {{ t["回收"] }}
                 </a-button>
               </a-button-group>
             </a-form-item>
@@ -81,14 +81,14 @@
         <div class="flex gap-3">
           <div v-auth>
             <a-button type="primary" @click="create">
-              {{ tc["新建"] }}
+              {{ t["新建"] }}
               <template #icon>
                 <IconPlus />
               </template>
             </a-button>
           </div>
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
-          <a-button @click="resetForm">{{ tc["重置"] }}</a-button>
+          <a-button @click="list">{{ t["刷新"] }}</a-button>
+          <a-button @click="resetForm">{{ t["重置"] }}</a-button>
         </div>
         <div>
           <a-button-group>
@@ -142,8 +142,7 @@ const storeId = ref<string>("");
 const recycleDevice = () => {
   lcdRecover(keys.value);
 };
-const tc = translate("公共模块");
-const t = translate("LCD设备");
+const t = translate("公共模块");
 const group = async () => {
   const { msg } = await automaticGrouping();
   list();

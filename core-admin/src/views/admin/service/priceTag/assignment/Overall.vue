@@ -3,7 +3,7 @@
     <div class="flex justify-between items-center head">
       <span>{{ t["门店列表"] }} </span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
-        >{{ tc["确定"] }}
+        >{{ t["确定"] }}
       </a-button>
     </div>
     <StoreTranslate v-model:from="sourceId" v-model:to="targetId" />
@@ -20,8 +20,7 @@ const storeList = ref<SelectOptionData[]>([]);
 
 const targetId = ref();
 const sourceId = ref();
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const confirm = async () => {
   const { msg } = await transportAll(targetId.value, sourceId.value);

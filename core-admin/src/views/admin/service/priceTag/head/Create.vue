@@ -4,7 +4,7 @@
     <a-modal
       v-model:visible="showForm"
       :draggable="true"
-      :title="tc['操作']"
+      :title="t['操作']"
       :footer="false"
       :mask-closable="false"
       width="800px"
@@ -22,7 +22,7 @@
               required: true,
               maxLength: 18,
               minLength: 16,
-              message: tc['校验失败']
+              message: t['校验失败']
             }"
             :label="t['价签编码']"
           >
@@ -38,7 +38,7 @@
           <a-form-item
             field="location"
             :rules="{
-              message: tc['校验失败']
+              message: t['校验失败']
             }"
             :label="t['区域']"
           >
@@ -48,7 +48,7 @@
           <!--  -->
           <a-form-item
             field="resolutionId"
-            :rules="{ message: tc['校验失败'] }"
+            :rules="{ message: t['校验失败'] }"
             :label="t['价签尺寸']"
             :disabled="!userInfo.user.admin"
           >
@@ -57,7 +57,7 @@
           <!--  -->
           <a-form-item
             field="tagColor"
-            :rules="{ message: tc['校验失败'] }"
+            :rules="{ message: t['校验失败'] }"
             :label="t['价签颜色']"
             :disabled="!userInfo.user.admin"
           >
@@ -69,7 +69,7 @@
 
           <a-form-item
             field="stationId"
-            :rules="{ message: tc['校验失败'] }"
+            :rules="{ message: t['校验失败'] }"
             :label="t['选取基站']"
             :disabled="!userInfo.user.admin"
           >
@@ -84,7 +84,7 @@
           </a-form-item>
           <a-form-item>
             <div class="w-full text-right">
-              <a-button class="mr-4" @click="showForm = false">{{ tc["取消"] }} </a-button>
+              <a-button class="mr-4" @click="showForm = false">{{ t["取消"] }} </a-button>
               <a-button html-type="submit" type="primary">
                 {{ t["保存"] }}
               </a-button>
@@ -110,8 +110,7 @@ import { userStore } from "@/store/modules/user/user";
 import { FormInstance, SelectOption } from "@arco-design/web-vue";
 import { form, showForm } from "../data/form";
 
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const formRef = ref<FormInstance>();
 const emit = defineEmits(["reload"]);
 

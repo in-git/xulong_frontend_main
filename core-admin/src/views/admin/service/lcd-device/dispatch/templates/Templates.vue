@@ -23,7 +23,7 @@
         </a-button>
       </div>
       <div class="flex text-nowrap gap-2 items-center my-2">
-        <div>{{ tc["分类"] }}</div>
+        <div>{{ t["分类"] }}</div>
         <LcdThemeSelector
           :scoped="ENUM_DATA_SCOPE.THIS_SHOP"
           v-model="query.category"
@@ -71,8 +71,7 @@ import { Message } from "@arco-design/web-vue";
 import { dispatchModal, form } from "../../data/form";
 import { currentGroup, previewToggle, selectedProductIds, themeList } from "../data/data";
 
-const t = translate("LCD设备");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const templateList = ref<LcdGroup[]>([]);
 const loading = ref(false);
 
@@ -102,7 +101,7 @@ const selectItem = async (item: LcdGroup) => {
     return null;
   });
   if (!target) {
-    Message.warning(tc.value?.["商品数量与模板显示数量不匹配"]);
+    Message.warning(t.value?.["商品数量与模板显示数量不匹配"]);
     return;
   }
   themeList.value = item.items;

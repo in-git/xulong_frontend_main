@@ -42,8 +42,7 @@ import { SelectOptionData } from "@arco-design/web-vue";
 import { form, paramOptions, rawParamOptions } from "../form";
 
 const ts = translate("商品信息");
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const props = defineProps<{
   refTemplateOptions: SelectOptionData;
 }>();

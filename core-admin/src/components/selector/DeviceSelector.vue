@@ -7,7 +7,7 @@
         @press-enter="search"
         v-model="query.keyword"
       ></a-input-search>
-      <a-button @click="search" type="primary">{{ tc["搜索"] }}</a-button>
+      <a-button @click="search" type="primary">{{ t["搜索"] }}</a-button>
     </div>
     <a-table
       v-model:selected-keys="modelValue"
@@ -41,7 +41,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 const modelValue = defineModel<string[]>("modelValue");
 const emit = defineEmits(["change"]);
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const table = useTable({
   rowKey: "mediaId",
   data: [],

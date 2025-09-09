@@ -15,7 +15,7 @@
           <div class="flex mt-3" v-if="cutdown === 0">
             <a-input-password v-model="password" :placeholder="t['请输入密码']"></a-input-password>
             <a-button type="primary" :disabled="!password" @click="confirm">
-              {{ tc["确定"] }}
+              {{ t["确定"] }}
             </a-button>
           </div>
         </div>
@@ -28,8 +28,7 @@
 import { clearProduction } from "@/api/service/goods/goods";
 import { Message } from "@arco-design/web-vue";
 
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const visible = ref(false);
 
 const emit = defineEmits(["confirm"]);

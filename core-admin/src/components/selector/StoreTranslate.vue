@@ -16,7 +16,7 @@ import { IconDoubleRight } from "@arco-design/web-vue/es/icon";
 const from = defineModel<string>("from");
 const to = defineModel<string>("to");
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped></style>

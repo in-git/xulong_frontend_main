@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-card :title="tc['搜索']">
+    <a-card :title="t['搜索']">
       <a-form :model="{}" auto-label-width>
         <a-form-item :label="t['基站名称']">
           <a-input
@@ -9,7 +9,7 @@
             @keydown.enter="emit('search')"
             allow-clear
           ></a-input>
-          <a-button @click="emit('search')" type="primary">{{ tc["搜索"] }}</a-button>
+          <a-button @click="emit('search')" type="primary">{{ t["搜索"] }}</a-button>
         </a-form-item>
         <a-form-item :label="t['店名']">
           <div class="w-[180px]">
@@ -23,10 +23,10 @@
         <div class="flex justify-between">
           <div class="flex">
             <a-button v-auth type="primary" @click="openModal">
-              {{ tc["新增"] }}
+              {{ t["新增"] }}
             </a-button>
             <a-button @click="getStationList">
-              {{ tc["刷新"] }}
+              {{ t["刷新"] }}
             </a-button>
           </div>
           <span v-auth>
@@ -39,14 +39,13 @@
 </template>
 
 <script setup lang="ts">
-import { resetForm } from "../form/data";
-import { getStationList, selectedKeys, showStation, stationQuery } from "../data";
 import { delStation } from "@/api/service/station/station";
+import { getStationList, selectedKeys, showStation, stationQuery } from "../data";
+import { resetForm } from "../form/data";
 import Allocate from "./Allocate.vue";
 const emit = defineEmits(["search"]);
 
-const t = translate("基站管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const delByIds = async (id: string) => {
   let ids = [];

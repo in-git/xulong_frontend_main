@@ -21,7 +21,7 @@ import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";
 import Part from "./Part.vue";
 const visible = defineModel<boolean>();
-const t = translate("价签管理");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped></style>

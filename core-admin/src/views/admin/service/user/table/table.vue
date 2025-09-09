@@ -29,7 +29,7 @@
                   <template #icon>
                     <IconDelete />
                   </template>
-                  {{ tc["删除"] }}
+                  {{ t["删除"] }}
                 </a-menu-item>
               </a-menu>
             </template>
@@ -46,8 +46,7 @@ import { del, editUser, fetchListUser } from "../data/curd";
 import { keys, tableData, userQuery } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const t = translate("用户管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 onMounted(async () => {
   await fetchListUser();
 });

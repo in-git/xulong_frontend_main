@@ -16,7 +16,7 @@ import { propMode } from "@/views/paint/modules/data/stage";
 import PropsConfig from "@/views/paint/modules/props/PropsConfig.vue";
 import StageConfig from "@/views/paint/modules/props/StageConfig.vue";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const mode = ref("1");
 
 const change = (index: any) => {

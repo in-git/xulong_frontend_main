@@ -48,7 +48,7 @@ import columns from "../data/columns";
 
 import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
 
-const t = translate("LCD设备");
+const t = translate("公共模块");
 
 const productList = ref<Goods[]>();
 

@@ -28,7 +28,7 @@ import { Goods } from "@/api/service/goods/types";
 
 import { dispatchParams } from "./form";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 
 const selectScreen = (item: any) => {
   dispatchParams.value.currentScreen = item.label;

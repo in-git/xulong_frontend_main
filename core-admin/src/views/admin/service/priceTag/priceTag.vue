@@ -22,7 +22,7 @@
                 <a-transfer
                   v-model:model-value="tagTableConfig.defaultField"
                   :data="transferColumns"
-                  :title="[tc['已隐藏'], tc['已显示']]"
+                  :title="[t['已隐藏'], t['已显示']]"
                   @change="setColumns"
                 />
               </template>
@@ -158,7 +158,7 @@
         <!-- 状态 -->
         <template #status="{ record }">
           <a-tag :color="record.status === '1' ? 'red' : 'green'">
-            {{ tc[isOnline(record.status)] }}
+            {{ t[isOnline(record.status)] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
@@ -242,8 +242,7 @@ import HeadVue from "./head/Head.vue";
 //   uploadLink: `/priceTag/priceTag/xlsx`,
 //   uploadText: "标签批量绑定"
 // };
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const columnsData = ref<TableColumnData[]>([]);
 const showAssignment = ref(false);
 const tagTableConfig = computed(() => {

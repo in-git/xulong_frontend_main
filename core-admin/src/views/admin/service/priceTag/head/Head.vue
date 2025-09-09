@@ -25,7 +25,7 @@
       </FormItem>
       <FormItem>
         <div class="flex items-center gap-4">
-          <span class="text-nowrap">{{ tc["数据范围"] }}</span>
+          <span class="text-nowrap">{{ t["数据范围"] }}</span>
           <div class="w-[220px]">
             <Scope v-model="query.scope" @change="emit('search')" :include="['-', '1', '3']" />
           </div>
@@ -33,7 +33,7 @@
       </FormItem>
     </div>
     <FormItem>
-      <div class="label">{{ tc["导出"] }}</div>
+      <div class="label">{{ t["导出"] }}</div>
       <div>
         <a-button @click="exportFile"> {{ t["标签信息"] }} </a-button>
         <a-button @click="exportManifestFile">
@@ -68,8 +68,7 @@ import { IQuery } from "@/interface/IAxios";
 import BatchBindingOfTags from "../components/BatchBindingOfTags.vue";
 import Upgrade from "./upgrade.vue";
 
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["reload", "search", "displayAssignment"]);
 defineProps<{
   selectedKeys: string[];

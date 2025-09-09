@@ -27,7 +27,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                {{ tc["删除"] }}
+                {{ t["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -59,7 +59,7 @@ import TableHead from "./table-head/TableHead.vue";
 /*  */
 const ts = translate("商品信息");
 const route = useRoute();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const formatData = (json: string) => {
   return JSON.parse(json);

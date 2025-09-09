@@ -103,7 +103,7 @@ import { IDirection, directions, splitScreen } from "./create-template";
 
 const deviceColorList = ref();
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 let id = ref();
 const emit = defineEmits(["update:show"]);
 

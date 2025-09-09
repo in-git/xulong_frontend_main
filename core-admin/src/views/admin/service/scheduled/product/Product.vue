@@ -63,7 +63,7 @@ import { setStep } from "../step";
 import { statisticsList, templateList } from "../template/data";
 
 const categoryList = ref<SelectOptionData[]>([]);
-const t = translate("定时任务");
+const t = translate("公共模块");
 const query = {
   total: 0,
   pageNum: 1,

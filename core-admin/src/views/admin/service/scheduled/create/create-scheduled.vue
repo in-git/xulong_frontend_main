@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { currentStep } from "../step";
 
-const t = translate("定时任务");
+const t = translate("公共模块");
 const emit = defineEmits(["onClose"]);
 
 const onClose = () => {

@@ -64,7 +64,7 @@ import { isOptions } from "../../menu/data";
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
 
-const t = translate("LCD设备");
+const t = translate("公共模块");
 const userInfo = userStore();
 
 const disabled = computed(() => {

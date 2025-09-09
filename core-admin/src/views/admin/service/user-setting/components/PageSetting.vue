@@ -5,7 +5,7 @@
         <a-form-item :label="t['门店名称']">
           <div class="flex">
             <a-input v-model="store.user.storeName"></a-input>
-            <a-button @click="changeStoreName" type="primary">{{ tc["修改"] }}</a-button>
+            <a-button @click="changeStoreName" type="primary">{{ t["修改"] }}</a-button>
           </div>
         </a-form-item>
         <a-form-item
@@ -48,7 +48,7 @@
         <a-row>
           <a-col :offset="1">
             <a-button type="primary" html-type="submit">
-              {{ tc["保存"] }}
+              {{ t["保存"] }}
             </a-button>
           </a-col>
         </a-row>
@@ -73,8 +73,7 @@ import FileSelector from "@/views/admin/components/file-selector/FileSelector.vu
 import { storeConfig, themeOptions } from "../../../system/system";
 const store = userStore();
 const showFileSelector = ref();
-const t = translate("用户管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const submit = async () => {
   await updateDetails(storeConfig.value);

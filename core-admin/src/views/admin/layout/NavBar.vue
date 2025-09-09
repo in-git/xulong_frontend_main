@@ -24,7 +24,7 @@ const currentRouter = ref();
 
 const route = useRoute();
 const store = systemStore();
-const t = translate("菜单");
+const t = translate("公共模块");
 const changeRouter = (key: string) => {
   router.push(key);
 };

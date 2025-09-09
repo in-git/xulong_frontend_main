@@ -8,7 +8,7 @@
 <script setup lang="ts">
 import { ENUM_MAJOR } from "@/enum/system.enum";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 
 defineProps<{
   major: ENUM_MAJOR;

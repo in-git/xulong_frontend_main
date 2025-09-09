@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { scopeOptions } from "@/data/options/selection";
 const model = defineModel();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["change"]);
 const props = withDefaults(
   defineProps<{

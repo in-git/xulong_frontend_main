@@ -75,7 +75,7 @@
 import Flip from "@/views/paint/components/Flip.vue";
 import { currentShape } from "@/views/paint/modules/data/shapes";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 
 const flip = (data: any) => {
   currentShape.value.flipX = data.flipX;

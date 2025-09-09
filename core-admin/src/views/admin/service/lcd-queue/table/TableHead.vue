@@ -31,7 +31,7 @@
 import { triggerOptions } from "@/data/options/options";
 import { detailQuery, searchDetail } from "./data";
 
-const t = translate("下发记录");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

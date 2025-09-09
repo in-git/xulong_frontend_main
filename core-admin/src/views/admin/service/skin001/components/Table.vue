@@ -63,7 +63,7 @@ import { Modal } from "@arco-design/web-vue";
 import columns from "./column";
 import TableHead from "./Head.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const store = userStore();
 const previewVisible = ref(false);
 
@@ -100,7 +100,7 @@ const edit = async (id: string) => {
 
 const del = (id: string) => {
   Modal.warning({
-    content: tc.value?.["是否执行"],
+    content: t.value?.["是否执行"],
     onOk: async () => {
       await deleteSkins([id]);
       list();

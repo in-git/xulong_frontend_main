@@ -6,12 +6,12 @@
       <div>
         <div class="flex gap-3">
           <a-button type="primary" @click="create">
-            {{ tc["新建"] }}
+            {{ t["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-button @click="list">{{ t["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -21,9 +21,7 @@
 <script setup lang="ts">
 import { create, list } from "../../data/curd";
 
-const t = translate("商品字段");
-
-const tc = translate("公共模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

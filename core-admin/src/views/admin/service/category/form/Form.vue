@@ -2,12 +2,12 @@
   <div>
     <a-form :model="form" layout="vertical" @submit-success="submit">
       <a-card :bordered="false">
-        <a-form-item :label="tc['分类名称']">
+        <a-form-item :label="t['分类名称']">
           <a-input v-model="form.categoryName"></a-input>
         </a-form-item>
 
         <a-button :loading="loading" long type="primary" html-type="submit">
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </a-card>
     </a-form>
@@ -15,11 +15,11 @@
 </template>
 
 <script setup lang="ts">
+import { addThemeCategory, updateCategory } from "@/api/service/theme/theme";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
-import { addThemeCategory, updateCategory } from "@/api/service/theme/theme";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;

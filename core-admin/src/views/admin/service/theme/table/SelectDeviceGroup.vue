@@ -2,14 +2,14 @@
   <div>
     <a-modal v-model:visible="modelValue" items-center unmount-on-close @ok="ok">
       <a-tabs v-model:active-key="active" @tab-click="clear">
-        <a-tab-pane key="1" :title="tc['请选择分组']">
+        <a-tab-pane key="1" :title="t['请选择分组']">
           <device-group v-model="groups"></device-group>
         </a-tab-pane>
-        <a-tab-pane key="2" :title="tc['请选择设备']">
+        <a-tab-pane key="2" :title="t['请选择设备']">
           <device-selector v-model="mediaIds"></device-selector>
         </a-tab-pane>
-        <a-tab-pane key="3" :title="tc['全部设备']">
-          <div class="text-center">{{ tc["已选择全部设备"] }}</div>
+        <a-tab-pane key="3" :title="t['全部设备']">
+          <div class="text-center">{{ t["已选择全部设备"] }}</div>
         </a-tab-pane>
       </a-tabs>
     </a-modal>
@@ -20,7 +20,7 @@
 import { changeTheme } from "@/api/service/lcd-device/lcd-device";
 
 const active = ref("1");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const props = defineProps<{
   themeId: string;
 }>();

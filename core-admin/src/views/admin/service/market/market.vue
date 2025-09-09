@@ -87,7 +87,7 @@
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </div>
     </a-modal>
@@ -104,8 +104,7 @@ import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQuery } from "@/interface/IAxios";
 import { Message, SelectOptionData } from "@arco-design/web-vue";
 
-const t = translate("模板市场");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const loading = ref(true);
 

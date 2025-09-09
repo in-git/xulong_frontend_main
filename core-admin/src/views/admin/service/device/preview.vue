@@ -32,7 +32,7 @@ import { form, stationList } from "../priceTag/data/form";
 import { deviceMode, dispatchParams, showDispatch } from "./form";
 
 const loading = ref(false);
-const t = translate("绑定下发");
+const t = translate("公共模块");
 const stationId = ref("");
 
 const scale = ref(1);

@@ -157,7 +157,7 @@ import { contextmenuData } from "../../layout/bus";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 /**
  * 注释: 激活触发
  *

@@ -18,8 +18,8 @@
           </a-col>
           <a-col :span="6">
             <div class="flex gap-3">
-              <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
+              <a-button @click="search"> {{ t["刷新"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ t["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -28,12 +28,12 @@
       <div>
         <div class="flex gap-3">
           <a-button type="primary" @click="create">
-            {{ tc["新建"] }}
+            {{ t["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-button @click="list">{{ t["刷新"] }}</a-button>
         </div>
       </div>
     </a-card>
@@ -44,7 +44,7 @@
 import { create, list, search } from "../data/curd";
 import { query } from "../data/table";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

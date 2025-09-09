@@ -12,8 +12,8 @@
             @clear="search"
             @keydown.enter="search"
           />
-          <a-button @click="search"> {{ tc["刷新"] }}</a-button>
-          <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
+          <a-button @click="search"> {{ t["刷新"] }}</a-button>
+          <a-button type="primary" @click="search"> {{ t["查询"] }}</a-button>
         </div>
 
         <ExportButton @change="exportFile" />
@@ -28,8 +28,7 @@ import { ITime } from "@/data/options/selection";
 import { search } from "../../data/curd";
 import { query } from "../../data/table";
 
-const tc = translate("公共模块");
-const t = translate("变价记录");
+const t = translate("公共模块");
 const tx = translate("商品信息");
 
 const exportFile = (data: ITime) => {

@@ -4,7 +4,7 @@
       <div class="flex justify-between">
         <div>
           <a-button type="primary" @click="newItem">
-            {{ tc["新增"] }}
+            {{ t["新增"] }}
           </a-button>
           <template>
             <a-popover trigger="click">
@@ -62,10 +62,10 @@
         <template #optional="{ record }">
           <div class="flex gap-2 justify-center">
             <a-link @click="editItem(record)">
-              {{ tc["编辑"] }}
+              {{ t["编辑"] }}
             </a-link>
             <XDelete @ok="delByIds(record.resolutionId)">
-              {{ tc["删除"] }}
+              {{ t["删除"] }}
             </XDelete>
           </div>
         </template>
@@ -76,7 +76,7 @@
         <a-row :gutter="12">
           <a-col :span="12">
             <a-form-item
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
               field="width"
               :label="t['宽度']"
             >
@@ -85,7 +85,7 @@
           </a-col>
           <a-col :span="12">
             <a-form-item
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
               field="height"
               :label="t['高度']"
             >
@@ -96,7 +96,7 @@
           <a-col :span="12">
             <a-form-item
               field="dpi"
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
               label="DPI"
             >
               <a-input-number v-model="formModal.dpi" :min="50" />
@@ -106,7 +106,7 @@
           <a-col :span="12">
             <a-form-item
               field="color"
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
               :label="t['设备']"
             >
               <a-select v-model="formModal.mode" :min="50">
@@ -120,7 +120,7 @@
           <a-col :span="12">
             <a-form-item
               field="scale"
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
               :label="t['缩放']"
             >
               <a-input-number v-model="formModal.scale" :max="3" :min="0" :step="0.1" />
@@ -131,7 +131,7 @@
             <a-form-item
               field="toRotate"
               :label="t['旋转']"
-              :rules="{ required: true, message: tc['校验失败'] }"
+              :rules="{ required: true, message: t['校验失败'] }"
             >
               <a-radio-group v-model="formModal.toRotate" :options="rotateOptions"></a-radio-group>
             </a-form-item>
@@ -146,7 +146,7 @@
         <a-form-item>
           <div class="text-right w-full">
             <a-button html-type="submit" type="primary">
-              {{ tc["保存"] }}
+              {{ t["保存"] }}
             </a-button>
           </div>
         </a-form-item>
@@ -177,8 +177,7 @@ const exportConfig = ref({
   count: 100
 });
 const { rowSelection, selectedKeys, comTableConfig } = useTableConfig(columns);
-const t = translate("尺寸管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const tableData = ref([] as Array<IResolution>);
 const watchColumn = useTranslateTable("尺寸管理", columns);
 const loading = ref(true);

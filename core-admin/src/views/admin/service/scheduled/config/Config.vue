@@ -109,7 +109,7 @@ import { SelectOptionData } from "@arco-design/web-vue";
 import { form, planOptions, typeOptions } from "../index";
 import { setStep } from "../step";
 
-const t = translate("定时任务");
+const t = translate("公共模块");
 const tt = translate("价签管理");
 const filedList = ref<SelectOptionData[]>([]);
 

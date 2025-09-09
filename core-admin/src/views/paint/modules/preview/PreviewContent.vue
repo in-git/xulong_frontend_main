@@ -23,7 +23,7 @@
                 {{ t["模板颜色"] }}
                 <a-tag>
                   {{
-                    deviceColorList[stageConfig.deviceColor]?.label || tc[stageConfig.deviceColor]
+                    deviceColorList[stageConfig.deviceColor]?.label || t[stageConfig.deviceColor]
                   }}
                 </a-tag>
               </div>
@@ -57,8 +57,7 @@ import { stageConfig } from "@/views/paint/modules/data/stage";
 import { previewImageSrc } from "./bus";
 
 const elRef = ref<HTMLElement>();
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(true);
 const number = ref(0);
 

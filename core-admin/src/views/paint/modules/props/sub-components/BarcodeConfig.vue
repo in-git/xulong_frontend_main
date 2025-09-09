@@ -38,7 +38,7 @@ import { fetchDictOptionsByName } from "@/api/selector/dict";
 import { previewBarCode } from "@/api/service/utils";
 import { currentShape } from "@/views/paint/modules/data/shapes";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 onMounted(async () => {
   const data = await fetchDictOptionsByName("barcode");
   typeOptions.value = data;

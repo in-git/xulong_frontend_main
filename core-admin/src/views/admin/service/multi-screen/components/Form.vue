@@ -1,7 +1,7 @@
 <template>
   <a-modal
     @close="reset"
-    :title="tc['新增']"
+    :title="t['新增']"
     width="700px"
     :footer="false"
     v-model:visible="visible"
@@ -39,9 +39,9 @@
           <a-col>
             <div class="flex justify-center gap-2">
               <a-button type="primary" :disabled="fileList.length !== form.num" htmlType="submit">
-                {{ tc["确定"] }}
+                {{ t["确定"] }}
               </a-button>
-              <a-button @click="visible = false">{{ tc["取消"] }}</a-button>
+              <a-button @click="visible = false">{{ t["取消"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -67,9 +67,7 @@ import { addCross, Cross, CrossResource, updateCross } from "@/api/service/lcd-d
 // @ts-ignore
 import FileSelector from "../../../components/file-selector/FileSelector.vue";
 
-const t = translate("多设备联屏");
-
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const formRef = ref();
 

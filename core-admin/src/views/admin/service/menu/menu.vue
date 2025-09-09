@@ -137,7 +137,7 @@ import { columns } from "./columns";
 import { formData, resetForm, showForm } from "./form";
 
 const watchColumn = useTranslateTable("菜单管理", columns);
-const t = translate("菜单管理");
+const t = translate("公共模块");
 const treeData = ref();
 const expandedKeys = ref([]);
 

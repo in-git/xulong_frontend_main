@@ -18,7 +18,7 @@ import { Cross } from "@/api/service/lcd-device/cross";
 import FormVue from "./components/Form.vue";
 
 const tableRef = ref();
-const t = translate("多设备联屏");
+const t = translate("公共模块");
 const modalVisible = ref(false);
 
 const query = useQuery<Cross>({

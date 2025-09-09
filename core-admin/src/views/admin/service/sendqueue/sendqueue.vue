@@ -15,7 +15,7 @@
             v-model="query.storeName"
             :placeholder="t['门店名称']"
           ></a-input>
-          <a-button @click="refresh" type="primary">{{ tc["搜索"] }}</a-button>
+          <a-button @click="refresh" type="primary">{{ t["搜索"] }}</a-button>
         </div>
         <div class="flex gap-2">
           <ExportButton @change="exportFile"></ExportButton>
@@ -105,8 +105,7 @@ import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
 
-const t = translate("下发队列");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const tableData = ref<QueueGroup[]>([]);
 
 const detailsRef = ref();

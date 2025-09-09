@@ -32,8 +32,7 @@ import { ISendParams, sendBySkin } from "@/api/service/skin";
 import { DeviceTypeEnum } from "@/enum/system.enum";
 import router from "@/router";
 
-const tc = translate("公共模块");
-const t = translate("皮肤套装");
+const t = translate("公共模块");
 const form = ref<ISendParams>({
   groupsId: "",
   skinId: "",

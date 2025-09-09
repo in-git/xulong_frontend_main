@@ -5,15 +5,15 @@
         <div class="flex">
           <a-input v-model="themForm.themeName" allow-clear> </a-input>
           <a-divider direction="vertical"></a-divider>
-          <a-link class="text-nowrap" @click="visible = true"> {{ tc["背景"] }} </a-link>
+          <a-link class="text-nowrap" @click="visible = true"> {{ t["背景"] }} </a-link>
         </div>
         <a-select v-model="themForm.category" style="width: 200px" :options="themeCategoryList">
         </a-select>
       </div>
       <div class="flex gap-2">
-        <a-button size="mini" @click="close">{{ tc["取消"] }}</a-button>
+        <a-button size="mini" @click="close">{{ t["取消"] }}</a-button>
         <a-button size="mini" type="primary" :loading="loading" @click="save">{{
-          tc["保存"]
+          t["保存"]
         }}</a-button>
       </div>
     </div>
@@ -31,9 +31,8 @@ import { list } from "../../data/curd";
 import { resetForm, showBoard, themForm } from "../../data/form";
 import { componentList } from "../data/data";
 
-const t = translate("模板模块");
 const loading = ref(false);
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const visible = ref(false);
 const themeCategoryList = ref();
 

@@ -7,7 +7,7 @@
         </a-form-item>
         <a-row>
           <a-col :offset="4">
-            <a-button type="primary" htmlType="submit">{{ tc["确定"] }}</a-button>
+            <a-button type="primary" htmlType="submit">{{ t["确定"] }}</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -19,7 +19,7 @@
 import { FieldRule } from "@arco-design/web-vue";
 
 const visible = defineModel<boolean>();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["submit"]);
 const formRef = ref();
 const form = ref({

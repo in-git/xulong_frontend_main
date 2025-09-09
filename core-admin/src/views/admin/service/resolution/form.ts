@@ -1,6 +1,6 @@
 import { IResolution } from "@/api/service/resolution/types";
 
-const t = translate("尺寸管理");
+const t = translate("公共模块");
 export const showModal = ref(false);
 const formData: IResolution = {
   resolutionId: "",

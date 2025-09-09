@@ -75,7 +75,7 @@ const props = defineProps<{
   getList: any;
 }>();
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 
 const bus = useEventBus("submit");
 

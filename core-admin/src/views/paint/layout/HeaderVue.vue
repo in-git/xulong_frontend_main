@@ -12,10 +12,10 @@
               <a-divider margin="8px" />
               <div class="flex gap-2">
                 <a-button @click="clear">
-                  {{ tc["确定"] }}
+                  {{ t["确定"] }}
                 </a-button>
                 <a-button>
-                  {{ tc["取消"] }}
+                  {{ t["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -60,8 +60,7 @@ import { useRouter } from "vue-router";
 import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const router = useRouter();
 const clear = () => {
   router.back();

@@ -1,6 +1,6 @@
 import { Goods } from "@/api/service/goods/types";
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 export const showGoods = ref(false);
 
 const formObject: Goods = {

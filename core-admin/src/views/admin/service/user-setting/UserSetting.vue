@@ -19,7 +19,7 @@ import BaseSetting from "./components/BaseSetting.vue";
 import PageSetting from "./components/PageSetting.vue";
 import Password from "./components/Password.vue";
 
-const t = translate("用户管理");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,4 +1,4 @@
-const t = translate("价签管理");
+const t = translate("公共模块");
 
 export const conditionOptions = [
   {

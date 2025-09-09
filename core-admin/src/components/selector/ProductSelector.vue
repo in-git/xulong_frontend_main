@@ -36,7 +36,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { IQuery } from "@/interface/IAxios";
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 const emit = defineEmits(["cellClick"]);
 
 const selected = defineModel<string[]>("keys");

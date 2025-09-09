@@ -4,7 +4,7 @@
       <div class="flex justify-between items-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
-          <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>
+          <span v-if="selectedProductIds.length === 0"> {{ t["请选择商品"] }}</span>
           <a-button type="primary" :disabled="!currentGroup.groupsId" @click="bound">
             {{ t["下发"] }}
           </a-button>
@@ -16,7 +16,7 @@
         <ul class="flex flex-col gap-4 h-full">
           <li v-for="(item, key) in themeList" :key="key" :class="{ active: groupIndex === item.groupsIndex }">
             <img :preview="false" :src="item.imgSrc"></img>
-            <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
+            <div>{{ t["商品数量"] }}: {{ item.groupsIndex }}</div>
           </li>
         </ul>
       </div>
@@ -24,7 +24,7 @@
         :width="canvasConfig.width!" :height="canvasConfig.height!" :background="canvasConfig.background">
       </CanvasContainer>
       <a-card v-else class="w-full">
-        <a-empty :description="tc['请选择商品']"> </a-empty>
+        <a-empty :description="t['请选择商品']"> </a-empty>
       </a-card>
     </div>
   </div>
@@ -39,19 +39,18 @@ import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { list } from "../../data/curd";
 import { dispatchModal, form } from "../../data/form";
 import {
-  canvasConfig,
-  componentList,
-  currentComponent,
-  currentGroup,
-  groupIndex,
-  previewToggle,
-  selectedProductIds,
-  themeList
+    canvasConfig,
+    componentList,
+    currentComponent,
+    currentGroup,
+    groupIndex,
+    previewToggle,
+    selectedProductIds,
+    themeList
 } from "../data/data";
 /* 给下面代码生成注释 */
 
-const t = translate("LCD设备");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];

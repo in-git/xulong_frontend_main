@@ -57,7 +57,7 @@
         </template>
 
         <template #operation="{ record }">
-          <a-button @click="delResource(record)"> {{ tc["删除"] }} </a-button>
+          <a-button @click="delResource(record)"> {{ t["删除"] }} </a-button>
         </template>
       </a-table>
     </a-card>
@@ -80,8 +80,7 @@ import { cellClick, goodsData, goodsKeys, goodsQuery, loadGoods, loading } from 
 import TableHead from "./head/ResourceHead.vue";
 
 const bus = useEventBus("resourceBus");
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 onMounted(async () => {
   await loadGoods();
 });

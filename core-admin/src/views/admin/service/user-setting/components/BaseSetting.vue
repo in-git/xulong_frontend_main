@@ -3,7 +3,7 @@
     <a-card class="flex-1" :title="t['门店对接信息']">
       <template #extra>
         <a-button @click="getSassInfo">
-          {{ tc["查询"] }}
+          {{ t["查询"] }}
         </a-button>
       </template>
       <div class="flex flex-col gap-2">
@@ -22,8 +22,7 @@ import { saasInfo } from "@/api/service/user/user";
 import { userStore } from "@/store/modules/user/user";
 import { getToken } from "@/store/modules/user/utils";
 
-const t = translate("用户管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const store = userStore();
 const saasData = ref({

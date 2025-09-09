@@ -27,7 +27,7 @@
               <template #icon>
                 <IconDelete />
               </template>
-              {{ tc["删除"] }}
+              {{ t["删除"] }}
             </a-doption>
           </template>
         </a-dropdown-button>
@@ -45,7 +45,7 @@ import { keys, query, table, treeData } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 const td = translate("菜单");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
 

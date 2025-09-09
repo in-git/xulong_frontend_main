@@ -36,7 +36,7 @@ import { copyScreen } from "@/views/paint/layout/bus";
 import { Message } from "@arco-design/web-vue";
 import { useCloned } from "@vueuse/core";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const selectItem = (item: IStage) => {
   currentStage.value.subs = [];
   currentStage.value = item;

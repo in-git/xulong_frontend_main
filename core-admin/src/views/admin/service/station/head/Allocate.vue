@@ -8,7 +8,7 @@
           <a-card class="flex-1 flex">
             <StoreSelector v-model="targetStore" mode="list"></StoreSelector>
             <div class="text-right">
-              <a-button type="primary" @click="translateDevice">{{ tc["确定"] }}</a-button>
+              <a-button type="primary" @click="translateDevice">{{ t["确定"] }}</a-button>
             </div>
           </a-card>
         </div>
@@ -28,11 +28,10 @@
 
 <script setup lang="ts">
 import { shiftStation } from "@/api/service/station/station";
-import { selectedKeys } from "../data";
 import { FileItem } from "@arco-design/web-vue";
+import { selectedKeys } from "../data";
 
-const tc = translate("公共模块");
-const t = translate("基站管理");
+const t = translate("公共模块");
 const visible = ref();
 const result = ref();
 const showResult = ref();

@@ -1,7 +1,7 @@
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 
 export const fixedFields: Array<TableColumnData> = [
   // { title: "index", dataIndex: "index", slotName: "index", width: 50 },

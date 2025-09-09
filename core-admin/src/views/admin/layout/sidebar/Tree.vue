@@ -39,7 +39,7 @@ import router from "@/router";
 import { systemStore } from "@/store/modules/system/system";
 import { userStore } from "@/store/modules/user/user";
 import { isYJT } from "@/utils/system";
-const t = translate("菜单");
+const t = translate("公共模块");
 const selected = defineModel<string>("selected");
 const store = systemStore();
 const user = userStore();

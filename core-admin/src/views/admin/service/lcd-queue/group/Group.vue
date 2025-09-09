@@ -10,7 +10,7 @@
         </a-form-item>
         <a-form-item>
           <a-button type="primary" :disabled="table.loading" @click="list">
-            {{ tc["搜索"] }}
+            {{ t["搜索"] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -86,8 +86,7 @@ import { triggerTypeOptions } from "../data/options";
 import { getDetail, list } from "./curd";
 import { keys, query, table } from "./table";
 
-const tc = translate("公共模块");
-const t = translate("下发记录");
+const t = translate("公共模块");
 const tq = translate("下发队列");
 
 onMounted(() => {

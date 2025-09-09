@@ -19,9 +19,9 @@
               <IconEdit />
             </div>
             <a-popconfirm
-              :content="tc['是否执行']"
+              :content="t['是否执行']"
               okText="Ok"
-              :cancelText="tc['取消']"
+              :cancelText="t['取消']"
               @ok="delLibrary(item.resId)"
             >
               <div class="icon bg-red-500">
@@ -75,8 +75,7 @@ import { delLibrary, editLibrary, listLibrary, listLibrarySize, resetQuery } fro
 import { libraryTable } from "../data/table";
 import Category from "./Category.vue";
 
-const t = translate("素材库");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const store = userStore();
 onMounted(async () => {
   await listLibrary();

@@ -7,7 +7,7 @@
             {{ t["新增"] }}
           </a-button>
           <a-button @click="getList">
-            {{ tc["刷新"] }}
+            {{ t["刷新"] }}
           </a-button>
         </div>
         <div class="flex">
@@ -77,7 +77,7 @@
             </a-link>
             <a-divider direction="vertical" />
             <a-link @click="editTemplate(record)">
-              {{ tc["编辑"] }}
+              {{ t["编辑"] }}
             </a-link>
             <a-divider direction="vertical" />
             <XDelete @ok="delSelectItems(record.templateId)">
@@ -126,7 +126,7 @@
             required: true,
             minLength: 2,
             maxLength: 50,
-            message: tc['校验失败']
+            message: t['校验失败']
           }"
         >
           <a-input v-model.trim="form.templateName" />
@@ -162,7 +162,7 @@
           </a-radio-group>
         </a-form-item>
 
-        <a-form-item field="templateColor" :label="tc['是否共享']">
+        <a-form-item field="templateColor" :label="t['是否共享']">
           <a-radio-group
             v-model="form.share"
             :options="translateOptions(isList, '公共模块')"
@@ -212,7 +212,7 @@
           :disabled="newTemplate.rename.length === 0"
           @click="submit"
         >
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </div>
     </a-modal>
@@ -251,8 +251,7 @@ const newTemplate = ref({
   id: ""
 });
 const router = useRouter();
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(true);
 const queryObject: IQuery = {
   pageSize: 20,

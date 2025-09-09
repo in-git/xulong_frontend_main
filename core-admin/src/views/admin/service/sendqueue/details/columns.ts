@@ -3,7 +3,7 @@ import { getQueueStatus } from "@/data/options/status";
 import { TableColumnData } from "@arco-design/web-vue";
 import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
-const t = translate("下发队列");
+const t = translate("公共模块");
 export const columns: Array<TableColumnData> = [
   {
     title: "价签编码",

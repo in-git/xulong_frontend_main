@@ -14,7 +14,7 @@
       </a-form-item>
       <div>
         <a-button type="primary" html-type="submit">
-          {{ tc["保存"] }}
+          {{ t["保存"] }}
         </a-button>
       </div>
     </a-form>
@@ -24,8 +24,7 @@
 <script setup lang="ts">
 import { updateUserPwd } from "@/api/service/user";
 
-const t = translate("用户管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const rules = [{ message: "6-16", minLength: 6, maxLength: 16, required: true }];
 const form = ref({
   oldPassword: "",

@@ -1,5 +1,5 @@
 <template>
-  <a-card :title="tc['素材分类']" class="category" :body-style="{ padding: 0 }">
+  <a-card :title="t['素材分类']" class="category" :body-style="{ padding: 0 }">
     <a-menu v-if="libraryCategoryOptions?.length > 0" :selectable="false">
       <a-menu-item
         v-for="(item, key) in libraryCategoryOptions"
@@ -18,7 +18,7 @@ import { listLibrary } from "../data/curd";
 import { libraryCategoryOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const onSelect = (category: string) => {
   libraryQuery.value.word = category;
   listLibrary();

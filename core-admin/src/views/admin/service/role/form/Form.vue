@@ -49,7 +49,7 @@ import { form, showForm } from "../data/form";
 import { treeData } from "../data/table";
 
 const halfCheckedKeys = ref([]);
-const t = translate("角色管理");
+const t = translate("公共模块");
 
 const loading = ref(false);
 const checkStrictly = ref(false);

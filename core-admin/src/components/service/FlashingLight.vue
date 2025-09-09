@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { lightColor } from "@/data/options/selection";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 
 const props = defineProps<{
   config: {

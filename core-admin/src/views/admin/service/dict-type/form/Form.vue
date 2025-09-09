@@ -12,7 +12,7 @@
           <a-input v-model="form.dictValue"></a-input>
         </a-form-item> -->
         <a-button :loading="loading" long type="primary" html-type="submit">
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </a-card>
     </a-form>
@@ -25,8 +25,7 @@ import { addDictType, updateDictType } from "@/api/service/dict/type/dict.type";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 
-const tc = translate("公共模块");
-const t = translate("字典模块");
+const t = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;

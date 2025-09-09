@@ -47,7 +47,7 @@
                 </a-form-item>
               </div>
               <div class="w-[300px]">
-                <a-form-item :label="tc['数据范围']">
+                <a-form-item :label="t['数据范围']">
                   <Scope
                     class="w-[180px]"
                     v-model="libraryQuery.scope"
@@ -65,10 +65,10 @@
                 <template #icon>
                   <IconPlus />
                 </template>
-                {{ tc["新建"] }}
+                {{ t["新建"] }}
               </a-button>
               <a-button @click="listLibrary">
-                {{ tc["刷新"] }}
+                {{ t["刷新"] }}
               </a-button>
               <BatchUpload />
             </div>
@@ -96,8 +96,7 @@ import { sizeOptions, typeOptions } from "../data/options";
 import { libraryQuery } from "../data/table";
 import BatchUpload from "../form/BatchUpload.vue";
 
-const t = translate("素材库");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const onChange = (page: number) => {
   libraryQuery.value.pageNum = page;

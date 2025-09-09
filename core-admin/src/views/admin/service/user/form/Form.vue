@@ -8,23 +8,23 @@
       @submit-success="submit"
     >
       <a-form-item
-        :rules="{ required: true, message: tc['校验失败'] }"
+        :rules="{ required: true, message: t['校验失败'] }"
         field="nickName"
         :label="t['昵称']"
       >
         <a-input v-model="userForm.nickName" />
       </a-form-item>
       <a-form-item
-        :rules="{ required: true, message: tc['校验失败'] }"
+        :rules="{ required: true, message: t['校验失败'] }"
         field="userName"
         :label="t['用户名']"
       >
         <a-input v-model="userForm.userName" />
       </a-form-item>
-      <a-form-item :rules="{ message: tc['校验失败'] }" field="telephone" :label="t['手机号']">
+      <a-form-item :rules="{ message: t['校验失败'] }" field="telephone" :label="t['手机号']">
         <a-input v-model="userForm.telephone" />
       </a-form-item>
-      <a-form-item :rules="{ message: tc['校验失败'] }" field="password" :label="t['密码']">
+      <a-form-item :rules="{ message: t['校验失败'] }" field="password" :label="t['密码']">
         <a-input-password v-model="userForm.password" />
       </a-form-item>
 
@@ -50,8 +50,7 @@ import { addUser, updateUser } from "@/api/service/user/user";
 import { fetchListUser } from "../data/curd";
 import { resetForm, showForm, userData, userForm } from "../data/form";
 
-const tc = translate("公共模块");
-const t = translate("用户管理");
+const t = translate("公共模块");
 const tr = translate("角色管理");
 const loading = ref(false);
 

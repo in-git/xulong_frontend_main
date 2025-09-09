@@ -72,9 +72,7 @@ import { Modal } from "@arco-design/web-vue";
 import columns from "../components/column";
 import TableHead from "./Head.vue";
 
-const t = translate("多设备联屏");
-
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const props = defineProps<{
   query: IQuery;
   table: TableConfig<Cross>;
@@ -98,8 +96,8 @@ const edit = async (id: string) => {
 /* 删除 */
 const del = async (id: string) => {
   Modal.warning({
-    title: tc.value["是否删除"],
-    content: tc.value["是否执行"],
+    title: t.value["是否删除"],
+    content: t.value["是否执行"],
     async onOk() {
       // TODO: 接口调用
       await delCross(id);

@@ -51,11 +51,11 @@
         <template #optional="{ record }">
           <div>
             <a-link @click="editItem(record)">
-              {{ tc["编辑"] }}
+              {{ t["编辑"] }}
             </a-link>
 
             <XDelete :disabled="record.disable" @ok="delByIds(record.goodsId)">
-              {{ tc["删除"] }}
+              {{ t["删除"] }}
             </XDelete>
           </div>
         </template>
@@ -74,7 +74,7 @@
     <a-modal
       v-model:visible="showGoods"
       :draggable="true"
-      :title="tc['操作']"
+      :title="t['操作']"
       :mask-closable="false"
       width="740px"
       :footer="!form.disable"
@@ -94,7 +94,7 @@
         </a-tab-pane>
       </a-tabs>
       <template v-if="!form.disable" #footer>
-        <a-button type="primary" @click="submit">{{ tc["保存"] }}</a-button>
+        <a-button type="primary" @click="submit">{{ t["保存"] }}</a-button>
       </template>
     </a-modal>
 
@@ -118,8 +118,7 @@ import Header from "./head/Head.vue";
 import StaticForm from "./static-form/static-form.vue";
 
 const bus = useEventBus<string>("submit");
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const showColumnConfig = ref(false);
 

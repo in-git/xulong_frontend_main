@@ -7,7 +7,7 @@
         label-align="left"
         :label-col-props="{ span: 2 }"
       >
-        <a-form-item :label="tc['搜索']">
+        <a-form-item :label="t['搜索']">
           <div>
             <a-input-search
               v-model="query.keyword"
@@ -31,11 +31,11 @@
             >
             </a-select>
             <span v-else class="text-gray-500">
-              {{ tc["空"] }}
+              {{ t["空"] }}
             </span>
           </div>
         </a-form-item>
-        <a-form-item :label="tc['数据范围']">
+        <a-form-item :label="t['数据范围']">
           <Scope
             :include="['-', '2', '1', '0']"
             type="radio"
@@ -51,7 +51,7 @@
           </a-button-group>
         </a-form-item>
 
-        <a-form-item :label="tc['操作']">
+        <a-form-item :label="t['操作']">
           <BatchPriceAdjustmentOfGoods />
           <a-button type="outline" @click="manifestFile">
             {{ t["导出商品清单"] }}
@@ -64,11 +64,11 @@
 
     <div class="flex gap-2">
       <a-button type="primary" @click="create">
-        {{ tc["新增"] }}
+        {{ t["新增"] }}
       </a-button>
-      <a-button @click="getList" ghost> {{ tc["刷新"] }} </a-button>
+      <a-button @click="getList" ghost> {{ t["刷新"] }} </a-button>
       <a-button @click="showColumnConfig">
-        {{ tc["列配置"] }}
+        {{ t["列配置"] }}
       </a-button>
 
       <XDelete :disabled="selectedKeys.length <= 0" @ok="delByIds" />
@@ -83,8 +83,7 @@ import { shareOptions } from "../data/options";
 import { categoryList, query, selectedKeys } from "../data/table";
 import DeleteAll from "./DeleteAll.vue";
 
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 import BatchPriceAdjustmentOfGoods from "./BatchPriceAdjustmentOfGoods.vue";
 const emit = defineEmits(["column", "confirm"]);

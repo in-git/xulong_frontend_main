@@ -62,7 +62,7 @@
 import { ISkin, listSkins } from "@/api/service/skin";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
-const t = translate("皮肤套装");
+const t = translate("公共模块");
 const emit = defineEmits(["select"]);
 const skinId = defineModel<string>();
 const props = withDefaults(
