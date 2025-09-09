@@ -11,6 +11,11 @@ const columns: TableColumnData[] = [
     title: "状态"
   },
   {
+    dataIndex: "storeName",
+    title: "门店名称"
+  },
+
+  {
     dataIndex: "goodsName",
     title: "商品名称"
   },
@@ -22,10 +27,6 @@ const columns: TableColumnData[] = [
     dataIndex: "skinName",
     title: "皮肤素材"
   },
-  // {
-  //   dataIndex: "storeName",
-  //   title: "门店名称"
-  // },
 
   {
     dataIndex: "resolutionDesc",

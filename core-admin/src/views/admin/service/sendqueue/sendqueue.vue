@@ -2,7 +2,21 @@
   <div class="queue">
     <a-card class="mb-4" :title="t['下发队列']">
       <div class="flex gc-4 justify-between">
-        <a-button @click="refresh">{{ tc["刷新"] }}</a-button>
+        <div class="flex gap-2">
+          <a-input
+            allowClear
+            @keydown.enter="getList"
+            v-model="query.username"
+            :placeholder="t['门店账号']"
+          ></a-input>
+          <a-input
+            allowClear
+            @keydown.enter="getList"
+            v-model="query.storeName"
+            :placeholder="t['门店名称']"
+          ></a-input>
+          <a-button @click="refresh" type="primary">{{ tc["搜索"] }}</a-button>
+        </div>
         <div class="flex gap-2">
           <ExportButton @change="exportFile"></ExportButton>
           <a-dropdown>
@@ -107,7 +121,9 @@ const modelVisible = ref(false);
 const query = ref<IQuery>({
   pageNum: 1,
   total: 0,
-  pageSize: 20
+  pageSize: 20,
+  username: "",
+  storeName: ""
 });
 const exportFile = (data: ITime) => {
   exportSendqueue(data);
