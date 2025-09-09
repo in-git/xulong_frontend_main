@@ -64,8 +64,8 @@
             value: record.triggerType,
             moduleName: "下发记录"
           })
-        }}</template
-      >
+        }}
+      </template>
       <template #operation>
         <a-button shape="circle">
           <IconEye />

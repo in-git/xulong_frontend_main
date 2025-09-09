@@ -10,6 +10,11 @@ const columns: any[] = [
     key: "total"
   },
   {
+    title: "门店名称",
+    dataIndex: "storeName",
+    key: "storeName"
+  },
+  {
     title: "超时|成功|等待",
     dataIndex: "data",
     key: "data"
