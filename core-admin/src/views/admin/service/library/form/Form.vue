@@ -34,7 +34,7 @@
       <a-form-item :label="t['是否共享']" required field="share">
         <a-radio-group
           v-model="libraryForm.share"
-          :options="translateOptions(isList, '公共模块')"
+          :options="translateOptions(isList)"
         ></a-radio-group>
       </a-form-item>
 

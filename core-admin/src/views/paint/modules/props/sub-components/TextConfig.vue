@@ -75,7 +75,7 @@
         <a-col :span="16">
           <a-radio-group
             v-model="currentShape.wrap"
-            :options="translateOptions(wrapOptions, '模板模块')"
+            :options="translateOptions(wrapOptions)"
           ></a-radio-group
         ></a-col>
       </a-row>
@@ -201,7 +201,7 @@ function getArabic(number: number): any {
 
 const toArabic = () => {
   if (currentShape.value.arabic) {
-    const number = getArabic(currentShape.value.text);
+    const number = getArabic(currentShape.value.text as any);
 
     if (isNaN(number)) {
       currentShape.value.text = number;

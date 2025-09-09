@@ -61,7 +61,7 @@ import {
 import { stationForm } from "../form/data";
 import { stationColumns } from "./column";
 
-const watchColumn = useTranslateTable("基站管理", stationColumns);
+const watchColumn = useTranslateTable("公共模块", stationColumns);
 const t = translate("公共模块");
 
 /**

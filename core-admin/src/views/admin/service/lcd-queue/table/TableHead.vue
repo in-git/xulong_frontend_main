@@ -19,7 +19,7 @@
             class="w-[200px]"
             @change="searchDetail"
             v-model="detailQuery.status"
-            :options="translateOptions(triggerOptions, '公共模块')"
+            :options="translateOptions(triggerOptions)"
           />
         </div>
       </div>

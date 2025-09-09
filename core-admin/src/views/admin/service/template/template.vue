@@ -141,7 +141,7 @@
 
         <a-form-item field="time" :label="t['闪灯颜色']">
           <a-radio-group
-            :options="translateOptions(lightColor, '公共模块')"
+            :options="translateOptions(lightColor)"
             v-model="form.light"
           ></a-radio-group>
         </a-form-item>
@@ -149,7 +149,7 @@
         <a-form-item field="templateColor" :label="t['模板颜色']">
           <a-radio-group
             v-model="form.templateColor"
-            :options="translateOptions(deviceColorList, '公共模块')"
+            :options="translateOptions(deviceColorList)"
             :disabled="true"
           />
         </a-form-item>
@@ -163,10 +163,7 @@
         </a-form-item>
 
         <a-form-item field="templateColor" :label="t['是否共享']">
-          <a-radio-group
-            v-model="form.share"
-            :options="translateOptions(isList, '公共模块')"
-          ></a-radio-group>
+          <a-radio-group v-model="form.share" :options="translateOptions(isList)"></a-radio-group>
         </a-form-item>
 
         <a-form-item field="name" :label="t['价签尺寸']" :disabled="!!form.templateId">

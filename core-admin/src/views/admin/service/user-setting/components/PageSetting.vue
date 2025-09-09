@@ -27,7 +27,7 @@
           <div>
             <a-radio-group
               v-model="storeConfig.theme"
-              :options="translateOptions(themeOptions, '用户管理')"
+              :options="translateOptions(themeOptions)"
             ></a-radio-group>
           </div>
         </a-form-item>

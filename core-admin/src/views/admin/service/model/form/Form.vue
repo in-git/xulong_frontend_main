@@ -37,10 +37,7 @@
         <a-textarea v-model="form.description" :max-length="40"></a-textarea>
       </a-form-item>
       <a-form-item field="description" :label="t['旋转']" required>
-        <a-radio-group
-          v-model="form.flip"
-          :options="translateOptions(isOptions, '公共模块')"
-        ></a-radio-group>
+        <a-radio-group v-model="form.flip" :options="translateOptions(isOptions)"></a-radio-group>
       </a-form-item>
 
       <a-divider />

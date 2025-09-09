@@ -10,7 +10,7 @@
               allowClear
               v-model="query.status"
               @change="emit('search')"
-              :options="translateOptions(isOptions, '公共模块')"
+              :options="translateOptions(isOptions)"
             />
           </div>
           <a-input-search @search="emit('search')" v-model="query.uid"></a-input-search>

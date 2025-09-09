@@ -34,7 +34,7 @@
                     :type="'button'"
                     v-model="query.status"
                     @change="search"
-                    :options="translateOptions(onlineOptions, '公共模块')"
+                    :options="translateOptions(onlineOptions)"
                   ></a-radio-group>
                 </a-form-item>
               </div>

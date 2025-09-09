@@ -13,7 +13,7 @@
           <a-select
             @change="emit('search')"
             v-model="query.status"
-            :options="translateOptions(onlineOptions, '价签管理')"
+            :options="translateOptions(onlineOptions)"
           ></a-select>
         </div>
       </FormItem>

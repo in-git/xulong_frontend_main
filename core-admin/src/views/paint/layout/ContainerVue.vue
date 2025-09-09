@@ -169,12 +169,14 @@ const isLcd = () => {
 };
 onMounted(async () => {
   await loadFontFamily();
+
   window.oncontextmenu = (e) => {
     e.preventDefault();
   };
-  await loadResolution(stageConfig.value.lcd as any);
-  loadTemplate();
   isLcd();
+  const { lcd } = router.query;
+  await loadResolution(lcd === "1" ? "esl" : "lcd");
+  loadTemplate();
 });
 const onDrop = (e: DragEvent) => {
   e.preventDefault();

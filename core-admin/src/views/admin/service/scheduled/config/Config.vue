@@ -22,7 +22,7 @@
                 <a-radio-group
                   v-model="form.type"
                   type="button"
-                  :options="translateOptions(planOptions, '定时任务')"
+                  :options="translateOptions(planOptions)"
                 />
               </a-form-item>
 
@@ -74,7 +74,7 @@
                     <a-select
                       v-model="post.type"
                       style="width: 100px"
-                      :options="translateOptions(typeOptions, '定时任务')"
+                      :options="translateOptions(typeOptions)"
                     >
                     </a-select>
                     <!-- <a-input-number mode="button" >

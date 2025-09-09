@@ -63,7 +63,7 @@
           >
             <a-select
               v-model="form.tagColor"
-              :options="translateOptions(deviceColorList, '公共模块')"
+              :options="translateOptions(deviceColorList)"
             ></a-select>
           </a-form-item>
 

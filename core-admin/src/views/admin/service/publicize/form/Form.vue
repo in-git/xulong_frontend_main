@@ -63,7 +63,7 @@
               <a-radio-group
                 v-model="form.type"
                 type="button"
-                :options="translateOptions(objectsOptions, '公共模块')"
+                :options="translateOptions(objectsOptions, )"
               ></a-radio-group>
             </div>
           </div>

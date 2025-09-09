@@ -32,7 +32,7 @@
           </a-form-item>
           <a-form-item :label="t['翻转']" :disabled="disabled">
             <a-radio-group
-              :options="translateOptions(isOptions, '公共模块')"
+              :options="translateOptions(isOptions)"
               v-model="form.screenFlip"
               allow-clear
             >

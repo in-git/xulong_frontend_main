@@ -10,7 +10,7 @@
     <div>
       <a-select
         v-model="props.config.color"
-        :options="translateOptions(lightColor, '公共模块')"
+        :options="translateOptions(lightColor)"
         :placeholder="t['颜色']"
       >
         <template #prefix>

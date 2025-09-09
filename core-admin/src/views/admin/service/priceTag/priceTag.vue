@@ -55,7 +55,7 @@
                 <a-checkbox-group
                   v-model="query.mType"
                   :default-value="[]"
-                  :options="translateOptions(conditionOptions, '价签管理')"
+                  :options="translateOptions(conditionOptions)"
                 >
                 </a-checkbox-group>
               </div>

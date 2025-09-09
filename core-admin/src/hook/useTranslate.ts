@@ -29,8 +29,8 @@ export const translateColumns = (columns: TableColumnData[], moduleName = "") =>
   });
 };
 /* 翻译Options */
-export const translateOptions = (options: any[], moduleName: string) => {
-  const t = translate(moduleName);
+export const translateOptions = (options: any[]) => {
+  const t = translate("公共模块");
   if (!options) return [];
   return options.map((e) => {
     e.label = t.value?.[e.label] || e.label;
