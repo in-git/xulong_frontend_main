@@ -1,10 +1,6 @@
 <template>
   <div class="left" :class="[storeConfig.theme]">
-    <div
-      class="logo"
-      :style="{ backgroundImage: `url(${storeConfig.logo})` }"
-      v-if="storeConfig.logo"
-    ></div>
+    <div class="logo" :style="{ backgroundImage: `url(${logo})` }"></div>
     <Tree v-model:selected="selected" :data="menus"></Tree>
     <div class="px-4" v-if="userInfo.user.platform === 'YI_JIE_TONG'">
       <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
@@ -20,7 +16,7 @@ import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { storeConfig } from "../../system/system";
 import Tree from "./Tree.vue";
-
+import logo from "./logo.png";
 const selected = ref("-1");
 const route = useRoute();
 const userInfo = userStore();
@@ -90,6 +86,6 @@ watch(
   color: white;
 }
 .logo {
-  @apply h-[120px] bg-center;
+  @apply h-[32px] bg-center mt-4;
 }
 </style>
