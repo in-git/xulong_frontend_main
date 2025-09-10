@@ -11,7 +11,7 @@ export const query = useQuery<Partial<MediaQueue>>({
   mediaId: "",
   batchName: "",
   pageSize: 20,
-  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB_SHOP
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB
 });
 
 // 已选中的元素数组

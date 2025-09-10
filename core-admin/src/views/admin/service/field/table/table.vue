@@ -5,7 +5,9 @@
       v-model:selected-keys="keys"
       row-key="fieldId"
       :row-selection="{
-        selectedRowKeys: keys
+        selectedRowKeys: keys,
+        showCheckedAll: true,
+        onlyCurrent: false
       }"
       :loading="table.loading"
       :data="table.data"
@@ -15,9 +17,12 @@
       :pagination="{
         current: query.pageNum,
         total: query.total,
-        pageSize: query.pageSize
+        pageSize: query.pageSize,
+        showJumper: true,
+        showPageSize: true
       }"
       @page-change="pageChange"
+      @page-size-change="sizeChange"
     >
       <template #operation="{ record }">
         <div class="flex gap-2 justify-center">
@@ -67,6 +72,10 @@ onMounted(async () => {
 
 const pageChange = (page: number) => {
   query.value.pageNum = page;
+  list();
+};
+const sizeChange = (size: number) => {
+  query.value.pageSize = size;
   list();
 };
 </script>

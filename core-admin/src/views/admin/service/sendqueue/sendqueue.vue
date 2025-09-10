@@ -6,14 +6,14 @@
           <a-input
             allowClear
             @keydown.enter="getList"
-            v-model="query.username"
-            :placeholder="t['门店账号']"
+            v-model="query.storeName"
+            :placeholder="t['门店名称']"
           ></a-input>
           <a-input
             allowClear
             @keydown.enter="getList"
-            v-model="query.storeName"
-            :placeholder="t['门店名称']"
+            v-model="query.username"
+            :placeholder="t['门店账号']"
           ></a-input>
           <a-button @click="refresh" type="primary">{{ t["搜索"] }}</a-button>
         </div>
@@ -124,7 +124,7 @@ const query = ref<IQuery>({
   pageSize: 20,
   username: "",
   storeName: "",
-  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB_SHOP
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB
 });
 const exportFile = (data: ITime) => {
   exportSendqueue(data);
