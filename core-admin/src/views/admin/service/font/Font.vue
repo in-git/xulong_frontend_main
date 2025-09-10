@@ -27,7 +27,7 @@
       @page-change="pageChange"
       @page-size-change="pageSizeChange"
       :loading="tableData.loading"
-      :columns="useTranslateTable(columns)"
+      :columns="translateColumns(columns)"
       :data="tableData.data"
       table-layout-fixed
     >

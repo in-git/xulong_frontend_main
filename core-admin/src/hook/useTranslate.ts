@@ -35,28 +35,3 @@ export const translateOptions = (options: any[]) => {
     return e;
   });
 };
-
-export function useTranslateTable(columns: Array<any>) {
-  const t = translate("公共模块");
-  const columnsRef = ref();
-  watch(
-    t,
-    () => {
-      columnsRef.value = columns.map((item): TableColumnData => {
-        const title = t.value?.[item.title as string];
-        return {
-          ellipsis: true,
-          tooltip: true,
-          align: "center",
-          // width:100,
-          ...item,
-          dataIndex: item.dataIndex,
-          slotName: item.dataIndex,
-          title
-        };
-      });
-    },
-    { immediate: true }
-  );
-  return columnsRef;
-}

@@ -7,7 +7,7 @@
           <a-input
             v-model="query.goodsName"
             allow-clear
-            :placeholder="tx['请输入商品名称']"
+            :placeholder="t['请输入商品名称']"
             class="w-fit"
             @clear="search"
             @keydown.enter="search"
@@ -29,7 +29,6 @@ import { search } from "../../data/curd";
 import { query } from "../../data/table";
 
 const t = translate("公共模块");
-const tx = translate("商品信息");
 
 const exportFile = (data: ITime) => {
   goodsRecordExport(data);

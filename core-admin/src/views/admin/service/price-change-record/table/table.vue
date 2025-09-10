@@ -35,12 +35,12 @@
       </template>
       <template #rawData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ formatData(record.rawData)[item.value] || "-" }}</a-tag>
+          {{ t[item.label] }} <a-tag>{{ formatData(record.rawData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
       <template #postData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ formatData(record.postData)[item.value] || "-" }}</a-tag>
+          {{ t[item.label] }} <a-tag>{{ formatData(record.postData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
     </a-table>
@@ -57,7 +57,6 @@ import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 /*  */
-const ts = translate("商品信息");
 const route = useRoute();
 const t = translate("公共模块");
 

@@ -34,7 +34,7 @@
         :loading="loading"
         :bordered="false"
         size="medium"
-        :columns="useTranslateTable(columns)"
+        :columns="translateColumns(columns)"
         :data="tableData"
         table-layout-fixed
         :row-selection="rowSelection"

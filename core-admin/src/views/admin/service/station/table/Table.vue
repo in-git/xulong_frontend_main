@@ -8,7 +8,7 @@
         page-position="bottom"
         :bordered="false"
         size="small"
-        :columns="useTranslateTable(stationColumns)"
+        :columns="translateColumns(stationColumns)"
         column-resizable
         :data="stationData"
         :row-selection="rowSelection"

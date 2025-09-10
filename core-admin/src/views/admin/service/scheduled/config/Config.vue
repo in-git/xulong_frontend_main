@@ -110,7 +110,6 @@ import { form, planOptions, typeOptions } from "../index";
 import { setStep } from "../step";
 
 const t = translate("公共模块");
-const tt = translate("价签管理");
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
@@ -118,7 +117,7 @@ const getFiled = () => {
     res.data.forEach((item: any) => {
       filedList.value.push({
         value: item.fieldCode,
-        label: tt.value?.[item.fieldName]
+        label: t.value?.[item.fieldName]
       });
     });
   });

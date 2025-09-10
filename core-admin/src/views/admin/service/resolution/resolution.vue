@@ -34,7 +34,7 @@
         v-model:selectedKeys="selectedKeys"
         size="medium"
         page-position="bottom"
-        :columns="useTranslateTable(columns)"
+        :columns="translateColumns(columns)"
         :loading="loading"
         column-resizable
         :data="tableData"

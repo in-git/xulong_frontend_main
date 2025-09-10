@@ -44,7 +44,6 @@ import { del, edit, list } from "../data/curd";
 import { keys, query, table, treeData } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const td = translate("菜单");
 const t = translate("公共模块");
 function buildTree(data: Array<any>, parentId = "0"): any[] {
   const result = [];
@@ -57,7 +56,7 @@ function buildTree(data: Array<any>, parentId = "0"): any[] {
       }
       result.push({
         key: item.menuId,
-        title: td.value[item.menuName] || item.menuName,
+        title: t.value[item.menuName] || item.menuName,
         children: item.children || [],
         selected: false
       });

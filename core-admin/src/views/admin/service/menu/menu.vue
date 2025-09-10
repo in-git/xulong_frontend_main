@@ -16,7 +16,7 @@
       <a-table
         v-model:expandedKeys="expandedKeys"
         :loading="loading"
-        :columns="useTranslateTable(columns)"
+        :columns="translateColumns(columns)"
         size="medium"
         :pagination="{
           pageSize: 20

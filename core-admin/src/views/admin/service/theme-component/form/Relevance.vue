@@ -17,7 +17,7 @@
             class="flex gap-2 justify-between w-full"
           >
             <div style="width: 120px">
-              {{ tg[item.label] }}
+              {{ t[item.label] }}
             </div>
 
             <a-select
@@ -44,7 +44,6 @@ import { majorList } from "../../template/form";
 import { form } from "../data/form";
 
 const t = translate("公共模块");
-const tg = translate("商品信息");
 const refTemplateOptions = ref();
 
 const getThemeList = async () => {

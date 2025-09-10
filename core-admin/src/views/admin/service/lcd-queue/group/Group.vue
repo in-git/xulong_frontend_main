@@ -17,7 +17,7 @@
       <div class="flex gap-2">
         <a-dropdown>
           <a-button type="text">
-            {{ tq["按时间补发"] }}
+            {{ t["按时间补发"] }}
             <IconDown />
           </a-button>
           <template #content>
@@ -26,7 +26,7 @@
               :key="key"
               @click="reissueWithTime(item.value)"
             >
-              {{ tq[item.label] }}
+              {{ t[item.label] }}
             </a-doption>
           </template>
         </a-dropdown>
@@ -87,7 +87,6 @@ import { getDetail, list } from "./curd";
 import { keys, query, table } from "./table";
 
 const t = translate("公共模块");
-const tq = translate("下发队列");
 
 onMounted(() => {
   list();

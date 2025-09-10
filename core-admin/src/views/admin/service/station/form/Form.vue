@@ -8,7 +8,7 @@
               <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
                 <a-table
                   v-bind="comTableConfig"
-                  :columns="useTranslateTable(newStationColumns)"
+                  :columns="translateColumns(newStationColumns)"
                   :data="newStationData"
                 >
                   <template #option="{ record }">

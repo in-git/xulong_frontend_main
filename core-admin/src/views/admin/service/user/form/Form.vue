@@ -51,7 +51,6 @@ import { fetchListUser } from "../data/curd";
 import { resetForm, showForm, userData, userForm } from "../data/form";
 
 const t = translate("公共模块");
-const tr = translate("角色管理");
 const loading = ref(false);
 
 const submit = async () => {
