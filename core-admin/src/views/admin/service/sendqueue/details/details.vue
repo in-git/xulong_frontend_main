@@ -57,8 +57,7 @@
         {{
           getOptionLabel({
             options: triggerOptions,
-            value: record.triggerType,
-            moduleName: "下发队列"
+            value: record.triggerType
           })
         }}
       </template>

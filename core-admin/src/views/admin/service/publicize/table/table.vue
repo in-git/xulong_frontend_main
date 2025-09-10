@@ -40,8 +40,7 @@
         {{
           getOptionLabel({
             options: publishTypeOption,
-            value: record.timeType,
-            moduleName: "公共模块"
+            value: record.timeType
           })
         }}
       </template>

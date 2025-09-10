@@ -32,3 +32,9 @@ export const reissueQueue = (query: ITime) => {
     }
   });
 };
+export const reissueQueueList = (idList: string[]) => {
+  return http.request({
+    url: `/media/queue/reissue/${idList.join(",")}`,
+    method: "get"
+  });
+};

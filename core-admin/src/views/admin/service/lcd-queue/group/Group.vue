@@ -37,7 +37,6 @@
       v-model:selected-keys="keys"
       :columns="translateColumns(columns.columns)"
       row-key="batchName"
-      @row-click="getDetail"
       :data="table.data"
       :row-selection="{
         selectedRowKeys: keys
@@ -61,30 +60,34 @@
         {{
           getOptionLabel({
             options: triggerTypeOptions,
-            value: record.triggerType,
-            moduleName: "下发记录"
+            value: record.triggerType
           })
         }}
       </template>
-      <template #operation>
-        <a-button shape="circle">
-          <IconEye />
-        </a-button>
+      <template #operation="{ record }">
+        <a-button-group>
+          <a-button @click="reissue(record)">
+            {{ t["补发"] }}
+          </a-button>
+          <a-button @click="view(record)">
+            <IconEye />
+          </a-button>
+        </a-button-group>
       </template>
     </a-table>
   </div>
 </template>
 
 <script setup lang="ts">
-import { exportQueue, reissueQueue } from "@/api/service/lcd-queue/lcdQueue";
+import { exportQueue, reissueQueue, reissueQueueList } from "@/api/service/lcd-queue/lcdQueue";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
-import { IconEye } from "@arco-design/web-vue/es/icon";
 import columns from "../data/group.column";
 import { triggerTypeOptions } from "../data/options";
-import { getDetail, list } from "./curd";
-import { keys, query, table } from "./table";
+import { detailQuery, listDetail } from "../table/data";
+import { list } from "./curd";
+import { displayDetail, keys, query, table } from "./table";
 
 const t = translate("公共模块");
 
@@ -107,6 +110,18 @@ const pageSizeChange = (pageSize: number) => {
 const reissueWithTime = async (time: ITime) => {
   const { msg } = await reissueQueue(time);
   Message.info(msg);
+};
+
+const reissue = async (record: any) => {
+  console.log(record);
+  const { msg } = await reissueQueueList([record.batchName]);
+  Message.info(msg);
+};
+
+const view = (record: any) => {
+  displayDetail.value = true;
+  detailQuery.value.batchName = record.batchName;
+  listDetail();
 };
 </script>
 

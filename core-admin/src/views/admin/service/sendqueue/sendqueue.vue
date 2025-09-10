@@ -69,8 +69,7 @@
           {{
             getOptionLabel({
               options: triggerTypeOptions,
-              value: record.triggerType,
-              moduleName: "下发记录"
+              value: record.triggerType
             })
           }}
         </template>

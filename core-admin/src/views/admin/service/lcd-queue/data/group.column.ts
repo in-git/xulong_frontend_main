@@ -36,11 +36,10 @@ const columns: any[] = [
     key: "triggerDesc"
   },
   {
-    title: "",
+    title: "操作",
     key: "operation",
     dataIndex: "operation",
-    fixed: "right",
-    width: 120
+    fixed: "right"
   }
 ];
 
