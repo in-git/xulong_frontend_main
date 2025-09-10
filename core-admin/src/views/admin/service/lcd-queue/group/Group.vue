@@ -3,11 +3,16 @@
     <div class="flex justify-between mb-[1rem]">
       <a-form :layout="'inline'" :model="{}">
         <a-form-item :label="t['门店名称']">
-          <a-input v-model="query.storeName" :placeholder="t['请输入门店名称']"></a-input>
+          <SelectorListSelector
+            v-model="query.deptId"
+            :placeholder="t['门店名称']"
+          ></SelectorListSelector>
         </a-form-item>
+
         <a-form-item :label="t['账号名称']">
           <a-input v-model="query.username" :placeholder="t['请输入账号名称']"></a-input>
         </a-form-item>
+
         <a-form-item>
           <a-button type="primary" :disabled="table.loading" @click="list">
             {{ t["搜索"] }}
@@ -79,7 +84,7 @@
 </template>
 
 <script setup lang="ts">
-import { exportQueue, reissueQueue, reissueQueueList } from "@/api/service/lcd-queue/lcdQueue";
+import { exportQueue, reissueQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
@@ -108,13 +113,17 @@ const pageSizeChange = (pageSize: number) => {
 };
 
 const reissueWithTime = async (time: ITime) => {
-  const { msg } = await reissueQueue(time);
+  const { msg } = await reissueQueue({
+    ...time,
+    deptId: query.value.deptId
+  });
   Message.info(msg);
 };
 
 const reissue = async (record: any) => {
-  console.log(record);
-  const { msg } = await reissueQueueList([record.batchName]);
+  const { msg } = await reissueQueue({
+    batch: record.batchName
+  });
   Message.info(msg);
 };
 

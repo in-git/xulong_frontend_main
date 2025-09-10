@@ -35,6 +35,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Scope: typeof import('./src/components/selector/Scope.vue')['default']
+    SelectorListSelector: typeof import('./src/components/selector/SelectorListSelector.vue')['default']
     SkinSelector: typeof import('./src/components/selector/SkinSelector.vue')['default']
     StoreSelector: typeof import('./src/components/selector/StoreSelector.vue')['default']
     StoreTranslate: typeof import('./src/components/selector/StoreTranslate.vue')['default']

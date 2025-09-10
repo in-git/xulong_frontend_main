@@ -41,13 +41,14 @@
         </template>
         <template #preview="{ record }">
           <div @click="previewImage(record)">
-            <img height="80" :src="record.skinList[0]?.preview" />
+            <img height="80" :src="record.skinList[1]?.preview" />
           </div>
         </template>
       </a-table>
     </a-card>
 
     <a-image-preview-group
+      :default-current="1"
       :srcList="current?.skinList.map((v) => v.preview)"
       v-model:visible="previewVisible"
     />

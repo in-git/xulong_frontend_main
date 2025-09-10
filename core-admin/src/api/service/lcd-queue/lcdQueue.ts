@@ -27,8 +27,7 @@ export const reissueQueue = (query: ITime) => {
     url: `/media/queue/reissue`,
     method: "get",
     params: {
-      type: query.time,
-      value: query.value
+      ...query
     }
   });
 };

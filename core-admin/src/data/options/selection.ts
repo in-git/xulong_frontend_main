@@ -159,8 +159,10 @@ export const aliasOptions: any = {
   b: "分屏B"
 };
 export type ITime = {
-  time: "day" | "hour" | "min";
-  value: number;
+  time?: "day" | "hour" | "min";
+  value?: number;
+  batch?: string;
+  deptId?: string;
 };
 export type ITimeList = {
   label: string;
