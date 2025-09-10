@@ -2,7 +2,7 @@
   <div>
     <template v-for="item in data" :key="item.path">
       <!-- 通过ID隐藏易捷通 -->
-      <div v-if="!item.hidden || item.id !== '2497'" class="p-2" @click.stop="selectItem(item)">
+      <div v-if="!item.hidden && item.id !== '2497'" class="p-2" @click.stop="selectItem(item)">
         <!-- 当前展示的信息 -->
         <div class="item" :class="{ active: item.id === selected }">
           <div class="flex gap-2">
