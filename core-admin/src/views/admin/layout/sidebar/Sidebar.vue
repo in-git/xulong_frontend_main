@@ -86,6 +86,6 @@ watch(
   color: white;
 }
 .logo {
-  @apply h-[32px] bg-center mt-4;
+  @apply h-[48px] bg-center mt-[10px];
 }
 </style>
