@@ -1,3 +1,4 @@
+import { storeList } from "@/api/selector/selector";
 import { mediaGroupQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { resetForm, showForm } from "../data/form";
 import { query, table } from "./table";
@@ -5,7 +6,12 @@ import { query, table } from "./table";
 export const list = async () => {
   table.value.data = [];
   table.value.loading = true;
-  const data = await mediaGroupQueue(query.value);
+  const targetStore = storeList.value.find((item) => item.value === query.value.filterId);
+  query.value.storeName = targetStore?.label;
+  const data = await mediaGroupQueue({
+    ...query.value,
+    filterId: ""
+  });
   query.value.total = data.total;
   table.value.data = data.rows;
   table.value.loading = false;

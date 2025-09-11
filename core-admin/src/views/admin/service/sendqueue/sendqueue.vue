@@ -3,12 +3,11 @@
     <a-card class="mb-4" :title="t['下发队列']">
       <div class="flex gc-4 justify-between">
         <div class="flex gap-2">
-          <a-input
-            allowClear
-            @keydown.enter="getList"
-            v-model="query.storeName"
+          <SelectorListSelector
+            v-model="query.filterId"
             :placeholder="t['门店名称']"
-          ></a-input>
+            class="w-[400px]"
+          ></SelectorListSelector>
           <a-input
             allowClear
             @keydown.enter="getList"
@@ -99,6 +98,7 @@ import { QueueGroup } from "@/api/service/sendqueue/types";
 import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
 
+import { storeList } from "@/api/selector/selector";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
@@ -139,8 +139,8 @@ const tableConfig = ref({
   loading: true,
   pageSize: 20
 });
-const reissueWithTime = async (time: ITime) => {
-  await reissueByTime(time.time, time.value);
+const reissueWithTime = async (data: ITime) => {
+  await reissueByTime(data.time as any, data.value!, query.value.filterId);
 };
 const reissue = async (record: QueueGroup) => {
   await batchReissue(record.batchName);
@@ -164,7 +164,11 @@ const progress = (record: QueueGroup) => {
 };
 const getList = async () => {
   tableLoading.value = true;
-  const { rows, total } = await groupsList(query.value);
+  const targetStore = storeList.value.find((item) => item.value === query.value.filterId);
+  const { rows, total } = await groupsList({
+    ...query.value,
+    storeName: targetStore?.label
+  });
   tableData.value = rows;
   tableConfig.value.loading = false;
   query.value.total = total;

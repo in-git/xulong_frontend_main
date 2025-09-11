@@ -61,14 +61,16 @@ export function groupsList(query?: IQuery): Promise<ITableResponse<QueueGroup>> 
 }
 export function reissueByTime(
   type: "min" | "hour" | "day",
-  value: number
+  value: number,
+  filterId: string
 ): Promise<ITableResponse<QueueGroup>> {
   return http.request({
     url: `/sendqueue/sendqueue/reissue`,
     method: "get",
     params: {
       type,
-      value
+      value,
+      filterId
     }
   });
 }
