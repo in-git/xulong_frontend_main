@@ -1,4 +1,5 @@
 import { getTemplate } from "@/api/service/template/template";
+import { getThemeComponent } from "@/api/service/theme-coms/theme.coms";
 import { downloadText } from "./utils";
 
 export const useUploadFile = (accept?: string) => {
@@ -97,10 +98,16 @@ export function safeJsonParse(jsonString: string) {
 }
 
 /* 统一下载模板数据,传一个下载一个，传数组批量下载 */
-export const downloadConfig = async (templateId: string | string[]) => {
-  if (typeof templateId === "string" && templateId) {
+export const downloadConfig = async (templateId: string, isLcd: boolean) => {
+  if (!templateId) return;
+  let templateData = "";
+  if (isLcd) {
+    const { data } = await getThemeComponent(templateId);
+    templateData = data.templateData;
+  } else {
     const { data } = await getTemplate(templateId);
-
-    downloadText(data.templateData, "config.json");
+    templateData = data.templateData;
   }
+
+  downloadText(templateData, "config.json");
 };

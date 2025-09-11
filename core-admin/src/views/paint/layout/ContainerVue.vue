@@ -163,6 +163,7 @@ const isLcd = () => {
   stageConfig.value.subs = [];
   const { lcd, id } = queryObj;
   stageConfig.value.templateId = id;
+
   // currentStage.value.id = id;
   // currentStage.value.lcd = lcd === "1";
   stageConfig.value.lcd = lcd === "1";
@@ -178,8 +179,14 @@ onMounted(async () => {
   await loadResolution(lcd !== "1" ? "esl" : "lcd");
   loadTemplate();
   isLcd();
-  console.log(stageConfig.value.templateId);
 });
+
+watch(
+  () => stageConfig.value.templateId,
+  async (id) => {
+    console.log(id);
+  }
+);
 const onDrop = (e: DragEvent) => {
   e.preventDefault();
   if (!e.dataTransfer) return;

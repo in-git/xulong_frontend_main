@@ -62,6 +62,7 @@ import { showPreview, tipsModal } from "./bus";
 
 const t = translate("公共模块");
 const router = useRouter();
+const route = useRoute();
 const clear = () => {
   router.back();
 };
@@ -73,7 +74,18 @@ const randomName = () => {
  * @description: 下发
  */
 const save = async () => {
-  send();
+  const query = route.query;
+  const id = query.id as any;
+  stageConfig.value.id = id;
+  const templateId = await send(false, id as any);
+  if (templateId) {
+    router.push({
+      query: {
+        id: templateId
+      }
+    });
+  }
+
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
     const result = await getBoundCount(stageConfig.value.id);
@@ -83,7 +95,7 @@ const save = async () => {
         title: t.value?.["立即下发"],
         content: t.value?.["立即下发"],
         onOk() {
-          send(true);
+          send(true, `${id}`);
         },
         okText: "Ok",
         cancelText: "Cancel"
@@ -96,7 +108,7 @@ const preview = () => {
 };
 
 const exportJson = () => {
-  downloadConfig(stageConfig.value.id);
+  downloadConfig(stageConfig.value.id, stageConfig.value.lcd);
 };
 </script>
 

@@ -224,7 +224,7 @@ const resizeHandleMouseenter = async (index: number) => {
       resizeCursor,
       props.controller.rotate + offsetRotate[index]
     );
-
+    if (!resizeHandleRef.value[index]) return;
     resizeHandleRef.value[index].style.cursor =
       `url(${cursorUrl.src}) ${cursorUrl.x} ${cursorUrl.y},auto`;
   }
