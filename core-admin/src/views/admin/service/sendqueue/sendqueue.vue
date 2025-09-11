@@ -5,6 +5,7 @@
         <div class="flex gap-2">
           <SelectorListSelector
             v-model="query.filterId"
+            v-model:store-name="query.storeName"
             :placeholder="t['门店名称']"
             class="w-[400px]"
           ></SelectorListSelector>
@@ -98,7 +99,6 @@ import { QueueGroup } from "@/api/service/sendqueue/types";
 import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
 
-import { storeList } from "@/api/selector/selector";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
@@ -164,10 +164,9 @@ const progress = (record: QueueGroup) => {
 };
 const getList = async () => {
   tableLoading.value = true;
-  const targetStore = storeList.value.find((item) => item.value === query.value.filterId);
   const { rows, total } = await groupsList({
     ...query.value,
-    storeName: targetStore?.label
+    filterId: ""
   });
   tableData.value = rows;
   tableConfig.value.loading = false;

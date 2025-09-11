@@ -6,6 +6,7 @@
           <SelectorListSelector
             v-model="query.filterId"
             :placeholder="t['门店名称']"
+            v-model:store-name="query.storeName"
           ></SelectorListSelector>
         </a-form-item>
 
@@ -115,7 +116,7 @@ const pageSizeChange = (pageSize: number) => {
 const reissueWithTime = async (time: ITime) => {
   const { msg } = await reissueQueue({
     ...time,
-    deptId: query.value.deptId
+    filterId: query.value.filterId
   });
   Message.info(msg);
 };

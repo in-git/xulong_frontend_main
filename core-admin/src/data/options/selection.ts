@@ -162,7 +162,7 @@ export type ITime = {
   time?: "day" | "hour" | "min";
   value?: number;
   batch?: string;
-  deptId?: string;
+  filterId?: string;
 };
 export type ITimeList = {
   label: string;
