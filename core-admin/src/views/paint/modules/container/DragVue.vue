@@ -93,7 +93,11 @@
       >
         <div
           class="w-full h-full"
-          :style="{ backgroundImage: `url(${item.src})` }"
+          :style="{
+            backgroundImage: `url(${item.src})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'cover'
+          }"
           v-if="item.type === 'qrcode'"
         ></div>
         <div v-else class="center h-full">

@@ -162,9 +162,9 @@ const isLcd = () => {
   const queryObj: any = router.query;
   stageConfig.value.subs = [];
   const { lcd, id } = queryObj;
-  stageConfig.value.id = id;
-  currentStage.value.id = id;
-  currentStage.value.lcd = lcd === "1";
+  stageConfig.value.templateId = id;
+  // currentStage.value.id = id;
+  // currentStage.value.lcd = lcd === "1";
   stageConfig.value.lcd = lcd === "1";
 };
 onMounted(async () => {
@@ -178,6 +178,7 @@ onMounted(async () => {
   await loadResolution(lcd !== "1" ? "esl" : "lcd");
   loadTemplate();
   isLcd();
+  console.log(stageConfig.value.templateId);
 });
 const onDrop = (e: DragEvent) => {
   e.preventDefault();
