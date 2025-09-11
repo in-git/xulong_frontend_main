@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-button @click="visible = true">{{ t["通用素材"] }}</a-button>
+    <a-button @click="openModal">{{ t["通用素材"] }}</a-button>
     <a-modal v-model:visible="visible" :title="t['通用素材']" :footer="false">
       <a-alert :type="'error'" class="mb-4">
         当商品无法匹配对应的商品素材时，则自动显示通用素材
@@ -49,6 +49,7 @@
 import { Library } from "@/api/service/library/types";
 import { storeResource } from "@/api/service/store/store";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import { getStoreConfig, storeConfig } from "@/views/admin/system/system";
 
 const t = translate("公共模块");
 const visible = ref(false);
@@ -57,7 +58,15 @@ const fileVisible = ref(false);
 
 type SelectedType = "video" | "image";
 const mode = ref<SelectedType | null>();
+const openModal = async () => {
+  await getStoreConfig();
+  visible.value = true;
+  const { imageUrl, videoUrl } = storeConfig.value;
+  console.log(imageUrl);
 
+  form.value.imageUrl = imageUrl ?? "";
+  form.value.videoUrl = videoUrl ?? "";
+};
 const open = (type: SelectedType) => {
   mode.value = type;
   fileVisible.value = true;

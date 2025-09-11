@@ -4,7 +4,7 @@
       <a-form :layout="'inline'" :model="{}">
         <a-form-item :label="t['门店名称']">
           <SelectorListSelector
-            v-model="query.deptId"
+            v-model="query.filterId"
             :placeholder="t['门店名称']"
           ></SelectorListSelector>
         </a-form-item>

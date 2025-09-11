@@ -116,11 +116,11 @@ const init = () => {
     });
   });
 };
-onMounted(() => {
-  nextTick(() => {
-    init();
-  });
-});
+// onMounted(() => {
+//   nextTick(() => {
+//     init();
+//   });
+// });
 watch(
   translate,
   () => {
@@ -129,7 +129,8 @@ watch(
     });
   },
   {
-    deep: true
+    deep: true,
+    immediate: true
   }
 );
 </script>
