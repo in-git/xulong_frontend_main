@@ -306,30 +306,36 @@ async function getList() {
   /* calculate time */
   condition.value.startTime = new Date().getTime();
 
-  const result = await listPriceTag(query.value);
-  /* calculate time */
+  try {
+    const result = await listPriceTag(query.value);
 
-  tableData.value = result.rows?.map((e) => {
-    if (e.imgSrc) {
-      e.imgSrc += `?cache=${Math.random()}`;
-    }
-    return e;
-  });
+    /* calculate time */
 
-  query.value.total = result.total;
-  loading.value = false;
+    tableData.value = result.rows?.map((e) => {
+      if (e.imgSrc) {
+        e.imgSrc += `?cache=${Math.random()}`;
+      }
+      return e;
+    });
 
-  columns.forEach((item) => {
-    if (item.dataIndex === "resolutionDesc" && item.filterable) {
-      item.filterable.filter = null as any;
-      item.filterable.filters = ratioList.value.map((m: any) => {
-        return {
-          text: m.label,
-          value: m.value
-        };
-      });
-    }
-  });
+    query.value.total = result.total;
+    loading.value = false;
+
+    columns.forEach((item) => {
+      if (item.dataIndex === "resolutionDesc" && item.filterable) {
+        item.filterable.filter = null as any;
+        item.filterable.filters = ratioList.value.map((m: any) => {
+          return {
+            text: m.label,
+            value: m.value
+          };
+        });
+      }
+    });
+  } catch (error) {
+    tableData.value = [];
+    loading.value = false;
+  }
 }
 const search = () => {
   query.value.pageNum = 1;

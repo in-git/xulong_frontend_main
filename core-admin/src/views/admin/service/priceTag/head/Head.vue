@@ -4,9 +4,11 @@
       <FormItem>
         <div class="label">{{ t["店名"] }}</div>
         <div class="w-[120px]">
-          <StoreSelector @change="emit('search')" mode="select" v-model="query.filterId" />
+          <SelectorListSelector @change="emit('search')" mode="select" v-model="query.filterId" />
         </div>
       </FormItem>
+    </div>
+    <div class="flex gap-4">
       <FormItem>
         <div class="label">{{ t["价签状态"] }}</div>
         <div class="w-[120px]">

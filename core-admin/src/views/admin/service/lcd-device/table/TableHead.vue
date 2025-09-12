@@ -43,7 +43,7 @@
             <div class="form-item">
               <a-form-item :label="t['门店']">
                 <div class="w-[180px]">
-                  <StoreSelector v-model="query.filterId" @change="search" />
+                  <SelectorListSelector v-model="query.filterId" @change="search" />
                 </div>
               </a-form-item>
             </div>
@@ -127,7 +127,6 @@ import {
 import BatchUpgrade from "../bulk-options/BatchBindLCD.vue";
 
 import Scope from "@/components/selector/Scope.vue";
-import StoreSelector from "@/components/selector/StoreSelector.vue";
 import { onlineOptions } from "@/data/options/options";
 import { Message } from "@arco-design/web-vue";
 import Transfer from "../bulk-options/Transfer.vue";
