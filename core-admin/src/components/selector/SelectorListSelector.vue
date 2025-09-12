@@ -19,6 +19,8 @@ import { IQuery, ITableResponse } from "@/interface/IAxios";
 
 const selected = defineModel<string>();
 const storeName = defineModel<string>("storeName");
+
+const emit = defineEmits(["change"]);
 const table = ref<ITableResponse<IStore>>({
   code: 0,
   msg: "",
@@ -49,9 +51,8 @@ const handleChange = (data: any) => {
       return item;
     }
   });
-  console.log(target?.storeName);
-
   storeName.value = target?.storeName || "";
+  emit("change");
 };
 const computedOptions = computed(() => {
   return table.value.rows.map((v) => {

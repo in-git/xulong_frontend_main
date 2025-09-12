@@ -7,6 +7,7 @@
             v-model="query.filterId"
             :placeholder="t['门店名称']"
             v-model:store-name="query.storeName"
+            @change="list"
           ></SelectorListSelector>
         </a-form-item>
 
@@ -72,7 +73,7 @@
       </template>
       <template #operation="{ record }">
         <a-button-group>
-          <a-button @click="reissue(record)">
+          <a-button @click="reissue(record)" :loading="table.loading">
             {{ t["补发"] }}
           </a-button>
           <a-button @click="view(record)">
@@ -122,9 +123,11 @@ const reissueWithTime = async (time: ITime) => {
 };
 
 const reissue = async (record: any) => {
+  table.value.loading = true;
   const { msg } = await reissueQueue({
     batch: record.batchName
   });
+  table.value.loading = false;
   Message.info(msg);
 };
 

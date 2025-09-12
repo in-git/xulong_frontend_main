@@ -7,6 +7,7 @@
             v-model="query.filterId"
             v-model:store-name="query.storeName"
             :placeholder="t['门店名称']"
+            @change="getList"
             class="w-[400px]"
           ></SelectorListSelector>
           <a-input
