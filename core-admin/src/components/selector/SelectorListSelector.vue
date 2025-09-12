@@ -29,7 +29,7 @@ const table = ref<ITableResponse<IStore>>({
 const query = ref<IQuery>({
   pageNum: 1,
   pageSize: 10,
-  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB_SHOP,
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB,
   storeName: ""
 });
 const loadOptions = async () => {
