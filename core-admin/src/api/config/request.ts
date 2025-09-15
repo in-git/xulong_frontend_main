@@ -59,7 +59,9 @@ export class Interceptors {
         if (res.code === 401) {
           deleteUserInfo();
           Message.warning(res.msg);
-          window.location.href = "/";
+          router.push({
+            name: "login"
+          });
           return Promise.resolve(res);
         }
         if (res.code === 500) {

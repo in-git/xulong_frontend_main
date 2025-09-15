@@ -10,7 +10,7 @@ import th from "@arco-design/web-vue/es/locale/lang/th-th";
 import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
 import { setProfile } from "./api/service/user/utils";
 import router from "./router";
-import { getToken, setToken } from "./store/modules/user/utils";
+import { setToken } from "./store/modules/user/utils";
 import { getStoreConfig } from "./views/admin/system/system";
 
 const comLang = computed(() => {
@@ -21,25 +21,24 @@ const comLang = computed(() => {
   };
   return locales[import.meta.env.VITE_LANG] || "en";
 });
-onMounted(async () => {
-  /* 解析路由传过来的token */
-  const url = window.location.href.split("#")[1] || "";
-  const hasToken = url?.includes("token");
 
-  if (hasToken) {
-    const [, auth = ""] = url.split("=");
-    setToken(auth);
-    getStoreConfig();
-    await renderRouters();
+const route = useRoute();
 
-    await setProfile();
-    // router.push({ name: "esl" });
-    window.location.href = "/#/";
-  } else {
-    const token = getToken();
-    if (token) {
+watch(
+  () => route.query,
+  async (query) => {
+    const { token } = query;
+    if (token && typeof token === "string") {
+      setToken(token);
+      getStoreConfig();
+      await renderRouters();
+      await setProfile();
       router.push({ name: "esl" });
     }
+  },
+  {
+    deep: true,
+    immediate: true
   }
-});
+);
 </script>
