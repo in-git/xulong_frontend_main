@@ -29,23 +29,26 @@ const bootstrap = async () => {
   app.use(directives);
   app.use(ArcoVue);
   app.use(ArcoVueIcon);
-  const token = getToken();
+
   /* 解析路由传过来的token */
   const url = window.location.href.split("#")[1] || "";
-
   const hasToken = url?.includes("token");
+
   if (hasToken) {
     const [, auth = ""] = url.split("=");
     setToken(auth);
+    getStoreConfig();
     await renderRouters();
+
     await setProfile();
-    window.location.href = "/#/home/home";
+    router.push({ path: "/home/home" });
   } else {
+    const token = getToken();
     if (token) {
       router.push({ path: "/home/home" });
     }
   }
-  getStoreConfig();
+
   app.mount("#app");
 };
 bootstrap();
