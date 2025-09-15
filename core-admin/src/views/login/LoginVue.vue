@@ -120,7 +120,6 @@ const onFinish = async () => {
       setToken(result.data.token);
       await setProfile();
       window.location.href = "/#/home";
-      window.location.reload();
     }
     loading.value = false;
   } catch (error) {
