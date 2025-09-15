@@ -117,6 +117,7 @@ const init = () => {
   });
 };
 onMounted(() => {
+  console.log("run");
   nextTick(() => {
     init();
   });
@@ -129,7 +130,8 @@ watch(
     });
   },
   {
-    deep: true
+    deep: true,
+    immediate: true
   }
 );
 </script>

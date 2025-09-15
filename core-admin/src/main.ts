@@ -30,21 +30,22 @@ const bootstrap = async () => {
   app.use(ArcoVue);
   app.use(ArcoVueIcon);
   const token = getToken();
-  /* 我希望把 location的参数传给下面的router.push */
+  /* 解析路由传过来的token */
   const url = window.location.href.split("#")[1] || "";
-  if (!token) {
-    if (url?.includes("token")) {
-      const [, auth = ""] = url.split("=");
-      setToken(auth);
-      await renderRouters();
-      await setProfile();
-      window.location.href = "/#/home";
-    } else {
-      router.push({ name: "home" });
-    }
+
+  const hasToken = url?.includes("token");
+  if (hasToken) {
+    const [, auth = ""] = url.split("=");
+    setToken(auth);
+    await renderRouters();
+    await setProfile();
+    window.location.href = "/#/home/home";
   } else {
-    getStoreConfig();
+    if (token) {
+      router.push({ path: "/home/home" });
+    }
   }
+  getStoreConfig();
   app.mount("#app");
 };
 bootstrap();

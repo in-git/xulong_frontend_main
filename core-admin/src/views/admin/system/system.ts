@@ -27,11 +27,17 @@ export const getStoreConfig = async () => {
   const result = await getDetails();
 
   if (!result?.data) return;
-  const { logo, title, theme, stock } = JSON.parse(result.data);
-  storeConfig.value.logo = logo;
-  storeConfig.value.stock = stock || 0;
-  storeConfig.value.theme = theme || "dark";
 
-  storeConfig.value.title = title ?? "ESL";
-  document.title = title || "ESL";
+  try {
+    const json = typeof result.data === "string" ? JSON.parse(result.data) : result.data;
+    const { logo, title, theme, stock } = json;
+    storeConfig.value.logo = logo;
+    storeConfig.value.stock = stock || 0;
+    storeConfig.value.theme = theme || "dark";
+
+    storeConfig.value.title = title ?? "ESL";
+    document.title = title || "ESL";
+  } catch (error) {
+    console.log(error, result.data);
+  }
 };
