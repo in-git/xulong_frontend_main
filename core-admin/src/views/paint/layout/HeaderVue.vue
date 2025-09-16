@@ -107,8 +107,12 @@ const preview = () => {
   showPreview.value = true;
 };
 
-const exportJson = () => {
-  downloadConfig(stageConfig.value.id, stageConfig.value.lcd);
+const exportJson = async () => {
+  const { id } = route.query;
+  if (!id) {
+    await save();
+  }
+  downloadConfig(`${id}`, stageConfig.value.lcd);
 };
 </script>
 
