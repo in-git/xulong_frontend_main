@@ -115,6 +115,8 @@ const pageSizeChange = (pageSize: number) => {
 };
 
 const reissueWithTime = async (time: ITime) => {
+  console.log(time);
+
   const { msg } = await reissueQueue({
     ...time,
     filterId: query.value.filterId

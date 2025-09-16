@@ -166,35 +166,38 @@ export type ITime = {
 };
 export type ITimeList = {
   label: string;
-  value: ITime;
+  value: {
+    type: "day" | "hour" | "min";
+    value?: number;
+  };
 };
 
 export const reissueTimeList: ITimeList[] = [
   {
     label: "1小时内",
     value: {
-      time: "hour",
+      type: "hour",
       value: 1
     }
   },
   {
     label: "3小时内",
     value: {
-      time: "hour",
+      type: "hour",
       value: 3
     }
   },
   {
     label: "1天内",
     value: {
-      time: "day",
+      type: "day",
       value: 1
     }
   },
   {
     label: "7天内",
     value: {
-      time: "day",
+      type: "day",
       value: 7
     }
   }

@@ -140,8 +140,10 @@ const tableConfig = ref({
   loading: true,
   pageSize: 20
 });
-const reissueWithTime = async (data: ITime) => {
-  await reissueByTime(data.time as any, data.value!, query.value.filterId);
+const reissueWithTime = async (data: any) => {
+  console.log(data);
+
+  await reissueByTime(data.type as any, data.value!, query.value.filterId);
 };
 const reissue = async (record: QueueGroup) => {
   await batchReissue(record.batchName);
