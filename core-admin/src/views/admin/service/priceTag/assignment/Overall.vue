@@ -1,6 +1,6 @@
 <template>
   <div class="overall flex gap-2 flex-col">
-    <div class="flex justify-between items-center head">
+    <div class="flex justify-between items-center">
       <span>{{ t["门店列表"] }} </span>
       <a-button type="primary" :disabled="!targetId || !sourceId" @click="confirm"
         >{{ t["确定"] }}
@@ -14,9 +14,7 @@
 import { transportAll } from "@/api/service/priceTag/priceTag";
 import StoreTranslate from "@/components/selector/StoreTranslate.vue";
 
-import { Message, SelectOptionData } from "@arco-design/web-vue";
-
-const storeList = ref<SelectOptionData[]>([]);
+import { Message } from "@arco-design/web-vue";
 
 const targetId = ref();
 const sourceId = ref();

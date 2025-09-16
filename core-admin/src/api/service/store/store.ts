@@ -1,13 +1,18 @@
 import http from "@/api/config/http";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { IQuery, ITableResponse } from "@/interface/IAxios";
 import { IStore } from "./types";
 
 // 查询门店列表
 export function listStore(query: IQuery): Promise<ITableResponse<IStore>> {
+  console.log();
+  query.scope = ENUM_DATA_SCOPE.THIS_AND_ALL_SUB;
   return http.request({
     url: "/store/store/list",
     method: "get",
-    params: query
+    params: {
+      ...query
+    }
   });
 }
 // 删除门店

@@ -1,6 +1,6 @@
 <template>
   <a-modal width="800px" :title="t['分配']" v-model:visible="visible" :footer="false">
-    <div class="h-[600px] flex flex-col">
+    <div class="min-h-[600px] flex flex-col">
       <a-tabs>
         <a-tab-pane key="1" :title="t['批量迁移']">
           <Migration></Migration>
