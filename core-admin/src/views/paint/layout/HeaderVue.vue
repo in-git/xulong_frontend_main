@@ -81,8 +81,10 @@ const save = async () => {
   if (templateId) {
     router.push({
       query: {
+        lcd: stageConfig.value.lcd ? "1" : "",
         id: templateId
-      }
+      },
+      replace: true
     });
   }
 
