@@ -41,7 +41,7 @@
         </template>
         <template #preview="{ record }">
           <div @click="previewImage(record)">
-            <img height="80" :src="record.skinList[1]?.preview" />
+            <img height="80" :src="preview(record)" />
           </div>
         </template>
       </a-table>
@@ -98,7 +98,16 @@ const edit = async (id: string) => {
   const data = await getDetail(id);
   emit("edit", data);
 };
+const preview = (record: ISkin) => {
+  const { preview: previewSrc } = record.skinList[1];
+  const { background } = record.skinList[0];
+  let previewImage = previewSrc;
+  if (!previewImage) {
+    previewImage = background;
+  }
 
+  return previewImage;
+};
 const del = (id: string) => {
   Modal.warning({
     content: t.value?.["是否执行"],
