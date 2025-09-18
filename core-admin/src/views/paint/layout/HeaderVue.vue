@@ -64,7 +64,11 @@ const t = translate("公共模块");
 const router = useRouter();
 const route = useRoute();
 const clear = () => {
-  router.back();
+  const { lcd } = route.query;
+  const name = lcd === "1" ? "Theme-component" : "template";
+  router.push({
+    name
+  });
 };
 const randomName = () => {
   stageConfig.value.name = nanoid().slice(0, 5);
