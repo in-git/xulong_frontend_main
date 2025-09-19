@@ -11,7 +11,7 @@
               {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gap-2">
-                <a-button @click="clear">
+                <a-button @click="goto">
                   {{ t["确定"] }}
                 </a-button>
                 <a-button>
@@ -63,9 +63,9 @@ import { showPreview, tipsModal } from "./bus";
 const t = translate("公共模块");
 const router = useRouter();
 const route = useRoute();
-const clear = () => {
+const goto = () => {
   const { lcd } = route.query;
-  const name = lcd === "1" ? "Theme-component" : "template";
+  const name = lcd === "1" ? "Theme-component" : "Template";
   router.push({
     name
   });
