@@ -112,7 +112,17 @@ export const positionMap = ref([
     value: "flex-c"
   }
 ]);
+/* 
 
+查询范围 (
+-:本门店 
+0:本门店及共享 
+1:直属子门店 
+2:本门店及直属下级门店 
+3:本门店及所有下级门店 
+4:超级管理员共享 
+5:上级共享)
+*/
 export const scopeOptions = [
   {
     label: "本门店",
