@@ -96,8 +96,8 @@ const edit = async (id: string) => {
 /* 删除 */
 const del = async (id: string) => {
   Modal.warning({
-    title: t.value["是否删除"],
-    content: t.value["是否执行"],
+    title: t.value["警告"],
+    content: t.value["是否执行操作"],
     async onOk() {
       // TODO: 接口调用
       await delCross(id);

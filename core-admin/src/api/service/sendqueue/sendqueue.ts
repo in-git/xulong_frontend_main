@@ -40,7 +40,7 @@ export function exportSendqueue(query: ITime) {
 export function reissue(queueId: string) {
   return http.request({
     url: `/sendqueue/sendqueue/reissue/${queueId}`,
-    method: "put"
+    method: "get"
   });
 }
 export function batchReissue(batch: string) {

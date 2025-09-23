@@ -62,8 +62,8 @@
         }}
       </template>
       <template #optional="{ record }">
-        <a-button :disabled="record.status !== '4'" @click="retry(record)"
-          >{{ t["重新下发"] }}
+        <a-button :disabled="record.status !== '4'" @click="retry(record)">
+          {{ t["重新下发"] }}
         </a-button>
       </template>
       <template #err="{ record }">
@@ -84,6 +84,7 @@ import useTableConfig from "@/hook/useTableConfig";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel } from "@/utils/form";
 
+import { Message } from "@arco-design/web-vue";
 import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);
@@ -160,7 +161,8 @@ async function delByIds() {
 }
 
 const retry = async (item: QueueItem) => {
-  await reissue(item.queueId);
+  const { msg } = await await reissue(item.queueId);
+  Message.info(msg);
   getList();
 };
 

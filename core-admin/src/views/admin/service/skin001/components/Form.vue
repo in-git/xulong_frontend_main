@@ -48,7 +48,7 @@
           </ul>
         </a-form-item>
 
-        <a-form-item label="预览" v-if="form.groupsId">
+        <a-form-item :label="t['预览']" v-if="form.groupsId">
           <ul class="flex gap-2">
             <li @click="setPreview(item)" v-for="(item, key) in form.skinList">
               <div class="source-item">

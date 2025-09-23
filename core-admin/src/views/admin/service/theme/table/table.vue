@@ -103,11 +103,13 @@ const visible = ref(false);
 onMounted(async () => {
   await list();
 });
-const defaultTheme = (item: LcdGroup) => {
-  themeFunc(item.groupsId);
+const defaultTheme = async (item: LcdGroup) => {
+  const { msg } = await themeFunc(item.groupsId);
+  Message.info(msg);
 };
-const priorityTheme = (item: LcdGroup) => {
-  priority(item.groupsId);
+const priorityTheme = async (item: LcdGroup) => {
+  const { msg } = await priority(item.groupsId);
+  Message.info(msg);
 };
 const copy = (id: string) => {
   copyText(id);

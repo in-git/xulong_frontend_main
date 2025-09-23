@@ -102,6 +102,7 @@ import { getOptionLabel } from "@/utils/form";
 
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { Message } from "@arco-design/web-vue";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
@@ -146,7 +147,8 @@ const reissueWithTime = async (data: any) => {
   await reissueByTime(data.type as any, data.value!, query.value.filterId);
 };
 const reissue = async (record: QueueGroup) => {
-  await batchReissue(record.batchName);
+  const { msg } = await batchReissue(record.batchName);
+  Message.info(msg);
 };
 
 const progress = (record: QueueGroup) => {

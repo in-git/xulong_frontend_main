@@ -16,7 +16,7 @@
       >
         <a-radio-group v-model="form.color" :min="50">
           <a-radio v-for="(item, key) in deviceColorList" :key="key" :value="item.value">
-            {{ item.label }}
+            {{ t[item.label] }}
           </a-radio>
         </a-radio-group>
       </a-form-item>

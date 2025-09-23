@@ -1,3 +1,5 @@
+import { Message } from "@arco-design/web-vue";
+
 /* 生成随机数字 */
 export const randomNumber = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min + 1) + min);
@@ -18,6 +20,7 @@ export const copyText = (text: string) => {
   document.execCommand("copy");
   // 移除input元素
   document.body.removeChild(copyContent);
+  Message.info("Success");
 };
 
 /**

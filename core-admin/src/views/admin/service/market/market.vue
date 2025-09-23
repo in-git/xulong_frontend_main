@@ -102,7 +102,7 @@ import { ITemplate } from "@/api/service/template/types";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 
 import { IQuery } from "@/interface/IAxios";
-import { Message, SelectOptionData } from "@arco-design/web-vue";
+import { SelectOptionData } from "@arco-design/web-vue";
 
 const t = translate("公共模块");
 
@@ -175,14 +175,12 @@ onMounted(async () => {
 });
 
 const submit = async () => {
-  const { code, msg } = await copyTemplate(newTemplate.value);
-  if (code === 200) {
-    Message.success(msg);
-    visible.value = false;
-    newTemplate.value.rename = "";
-  } else {
-    Message.warning(msg);
-  }
+  await copyTemplate(newTemplate.value);
+  visible.value = false;
+  newTemplate.value = {
+    copyList: [],
+    rename: ""
+  };
 };
 const copy = (id: string) => {
   visible.value = true;

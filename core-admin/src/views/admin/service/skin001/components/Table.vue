@@ -99,6 +99,7 @@ const edit = async (id: string) => {
   emit("edit", data);
 };
 const preview = (record: ISkin) => {
+  if (!record.skinList[1]) return;
   const { preview: previewSrc } = record.skinList[1];
   const { background } = record.skinList[0];
   let previewImage = previewSrc;

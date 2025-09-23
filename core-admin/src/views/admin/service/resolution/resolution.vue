@@ -133,7 +133,10 @@
               :label="t['旋转']"
               :rules="{ required: true, message: t['校验失败'] }"
             >
-              <a-radio-group v-model="formModal.toRotate" :options="rotateOptions"></a-radio-group>
+              <a-radio-group
+                v-model="formModal.toRotate"
+                :options="translateOptions(rotateOptions)"
+              ></a-radio-group>
             </a-form-item>
           </a-col>
           <a-col :span="24">

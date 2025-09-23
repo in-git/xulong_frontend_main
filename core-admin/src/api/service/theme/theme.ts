@@ -2,7 +2,7 @@
 
 import http from "@/api/config/http";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
-import { IQuery, IResponse, ITableResponse } from "@/types/http/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/IAxios";
 import { DragBox } from "@/views/admin/service/theme/board/data/types";
 import { LcdGroup, LcdTheme, QueryTheme, ThemeCategory } from "./types";
 

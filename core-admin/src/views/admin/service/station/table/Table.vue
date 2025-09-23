@@ -88,6 +88,7 @@ async function delByIds(id: string) {
     ids = selectedKeys.value;
   }
   await delStation(ids);
+  getStationList();
   selectedKeys.value = [];
 }
 </script>

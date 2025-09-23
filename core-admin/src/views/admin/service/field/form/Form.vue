@@ -6,7 +6,10 @@
           <a-input v-model="form.fieldName"></a-input>
         </a-form-item>
         <a-form-item :label="t['字段类型']">
-          <a-radio-group v-model="form.fieldType" :options="filedOptions"></a-radio-group>
+          <a-radio-group
+            v-model="form.fieldType"
+            :options="translateOptions(filedOptions)"
+          ></a-radio-group>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit">
           {{ t["确定"] }}
