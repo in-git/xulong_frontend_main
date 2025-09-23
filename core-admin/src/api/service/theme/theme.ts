@@ -117,7 +117,7 @@ export const themeCategoryList = (query?: IQuery) =>
   });
 
 export const themeCategoryTree = (scope: ENUM_DATA_SCOPE) =>
-  http.request<ITableResponse<LcdTheme>>({
+  http.request<IResponse<LcdTheme[]>>({
     url: `theme/category/tree`,
     method: "get",
     params: {

@@ -99,15 +99,16 @@ const edit = async (id: string) => {
   emit("edit", data);
 };
 const preview = (record: ISkin) => {
-  if (!record.skinList[1]) return;
-  const { preview: previewSrc } = record.skinList[1];
-  const { background } = record.skinList[0];
-  let previewImage = previewSrc;
-  if (!previewImage) {
-    previewImage = background;
-  }
+  if (record.skinList.length === 0) return;
 
-  return previewImage;
+  const [first, second] = record.skinList;
+  if (!first) return;
+
+  const { background } = first;
+  if (!second) return background;
+
+  const { preview: previewSrc } = second;
+  return previewSrc || background;
 };
 const del = (id: string) => {
   Modal.warning({
