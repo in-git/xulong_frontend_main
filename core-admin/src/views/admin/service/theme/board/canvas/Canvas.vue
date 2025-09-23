@@ -1,7 +1,15 @@
 <template>
   <div v-if="!!themForm.width && !!themForm.height" class="canvas flex-1">
-    <CanvasContainer style="height: calc(100vh - 48px);" v-model="currentComponent" v-model:scale="themForm.scale"
-      :data="componentList" :width="themForm.width" :height="themForm.height" :background="themForm.background" edit>
+    <CanvasContainer
+      style="height: calc(100vh - 48px)"
+      v-model="currentComponent"
+      v-model:scale="themForm.scale"
+      :data="componentList"
+      :width="themForm.width"
+      :height="themForm.height"
+      :background="themForm.background"
+      edit
+    >
     </CanvasContainer>
   </div>
 </template>
@@ -13,8 +21,6 @@ import CanvasContainer from "./CanvasContainer.vue";
 </script>
 
 <style lang="scss" scoped>
-$hh: 42px;
-
 .canvas {
   height: 100%;
   width: 100%;

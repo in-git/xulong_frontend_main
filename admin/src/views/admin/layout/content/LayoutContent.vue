@@ -1,6 +1,6 @@
 <template>
   <a-layout class="flex gap-4">
-    <a-layout-sider theme="light" :collapsed="store.$state.collapsed">
+    <a-layout-sider :width="300" theme="light" :collapsed="store.$state.collapsed">
       <LayoutSidebar :image="logoSrc" />
     </a-layout-sider>
     <a-layout class="flex flex-col gap-4">
@@ -16,13 +16,13 @@
   </a-layout>
 </template>
 <script lang="ts" setup>
-import LayoutHead from '../head/LayoutHead.vue';
 import { getAccountInfo, getProfile } from '@/api/modules/user/utils';
-import LayoutSidebar from '../sidebar/LayoutSidebar.vue';
-import Tabs from '../tabs/Tabs.vue';
+import { SYS_THEME } from '@/enum/system';
 import usePageStore from '@/store/pages';
 import { useDark } from '@vueuse/core';
-import { SYS_THEME } from '@/enum/system';
+import LayoutHead from '../head/LayoutHead.vue';
+import LayoutSidebar from '../sidebar/LayoutSidebar.vue';
+import Tabs from '../tabs/Tabs.vue';
 
 const store = usePageStore();
 const logoSrc = ref<string>('');

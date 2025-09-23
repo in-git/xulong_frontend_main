@@ -37,9 +37,6 @@ const changeLang = () => {
   localStorage.setItem('lang', pageStore.$state.lang);
   locale.value = pageStore.$state.lang;
 };
-
-const download = () => {};
-const update = () => {};
 </script>
 
 <style lang="scss" scoped>

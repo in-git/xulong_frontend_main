@@ -51,6 +51,7 @@ import { goodsAutoMatch } from "@/api/service/goods/goods";
 
 import { useEventBus } from "@vueuse/core";
 
+import { Message } from "@arco-design/web-vue";
 import { goodsQuery, search } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
 import AutoMatchResource from "./AutoMatchResource.vue";
@@ -65,7 +66,8 @@ const asyncProduct = async () => {
 const t = translate("公共模块");
 
 const match = async () => {
-  await goodsAutoMatch();
+  const { msg } = await goodsAutoMatch();
+  Message.info(msg);
   bus.emit("match");
 };
 </script>

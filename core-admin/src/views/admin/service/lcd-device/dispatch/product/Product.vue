@@ -118,6 +118,7 @@ watch(selectedProductIds, () => {});
 
 <style lang="scss" scoped>
 .product {
-  width: 240px;
+  min-width: 300px;
+  flex-basis: 300px;
 }
 </style>

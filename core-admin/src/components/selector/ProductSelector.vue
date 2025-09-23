@@ -52,7 +52,11 @@ const queryObject: IQuery = {
 
 const columns = [
   { title: "商品名称", dataIndex: "goodsName" },
-  { title: "零售价", dataIndex: "retailPrice" }
+  { title: "零售价", dataIndex: "retailPrice" },
+  {
+    title: "计价单位",
+    dataIndex: "salesUnit"
+  }
 ];
 
 const table = useTable<Goods>();

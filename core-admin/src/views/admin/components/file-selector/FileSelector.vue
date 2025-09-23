@@ -1,6 +1,6 @@
 <template>
   <div v-if="visible" class="file-selector">
-    <div class="inner w-[80%] h-[80%] flex flex-col">
+    <div class="inner w-[90%] h-[90%] flex flex-col">
       <HeadVue
         @close="visible = false"
         :disable-selected="!!type"

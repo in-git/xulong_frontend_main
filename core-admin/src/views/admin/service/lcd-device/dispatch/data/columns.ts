@@ -6,6 +6,14 @@ const columns: Array<TableColumnData> = [
     dataIndex: "goodsName"
   },
   {
+    title: "会员价",
+    dataIndex: "memberPrice"
+  },
+  {
+    title: "计价单位",
+    dataIndex: "salesUnit"
+  },
+  {
     title: "",
     dataIndex: "operational"
   }

@@ -2,19 +2,20 @@
   <div class="board-head px-4">
     <div class="flex justify-between items-center h-full" style="height: 42px">
       <div class="flex">
-        <div class="flex">
+        <div class="flex items-center">
+          <div class="text-nowrap">{{ t["名称"] }}</div>
           <a-input v-model="themForm.themeName" allow-clear> </a-input>
           <a-divider direction="vertical"></a-divider>
-          <a-link class="text-nowrap" @click="visible = true"> {{ t["背景"] }} </a-link>
+          <a-button class="text-nowrap" type="primary" @click="visible = true">
+            {{ t["背景"] }}
+          </a-button>
         </div>
-        <a-select v-model="themForm.category" style="width: 200px" :options="themeCategoryList">
-        </a-select>
       </div>
       <div class="flex gap-2">
         <a-button size="mini" @click="close">{{ t["取消"] }}</a-button>
-        <a-button size="mini" type="primary" :loading="loading" @click="save">{{
-          t["保存"]
-        }}</a-button>
+        <a-button size="mini" type="primary" :loading="loading" @click="save">
+          {{ t["保存"] }}
+        </a-button>
       </div>
     </div>
   </div>
@@ -34,7 +35,6 @@ import { componentList } from "../data/data";
 const loading = ref(false);
 const t = translate("公共模块");
 const visible = ref(false);
-const themeCategoryList = ref();
 
 const close = async () => {
   resetForm();

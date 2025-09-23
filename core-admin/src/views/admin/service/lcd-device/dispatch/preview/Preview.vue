@@ -20,7 +20,7 @@
           </li>
         </ul>
       </div>
-      <CanvasContainer v-if="canvasConfig?.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
+      <CanvasContainer style="z-index: 0;" v-if="canvasConfig?.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
         :width="canvasConfig.width!" :height="canvasConfig.height!" :background="canvasConfig.background">
       </CanvasContainer>
       <a-card v-else class="w-full">
@@ -39,14 +39,14 @@ import CanvasContainer from "../../../theme/board/canvas/CanvasContainer.vue";
 import { list } from "../../data/curd";
 import { dispatchModal, form } from "../../data/form";
 import {
-    canvasConfig,
-    componentList,
-    currentComponent,
-    currentGroup,
-    groupIndex,
-    previewToggle,
-    selectedProductIds,
-    themeList
+  canvasConfig,
+  componentList,
+  currentComponent,
+  currentGroup,
+  groupIndex,
+  previewToggle,
+  selectedProductIds,
+  themeList
 } from "../data/data";
 /* 给下面代码生成注释 */
 
@@ -140,22 +140,23 @@ onUnmounted(() => {
   @apply flex-1 flex flex-col;
   border: 1px solid #ddd;
   padding: 12px;
+  overflow: hidden;
+
 }
 
 .preview-container {
   height: calc(100% - 52px);
-  @apply flex-1 flex gap-2;
-
+  @apply flex-1 flex gap-2 w-full;
   .sidebar-list {
-    @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
+    @apply h-full overflow-y-auto overflow-x-hidden w-[140px] relative z-10;
   }
 
   border-bottom: 1px solid #ddd;
 
   ul {
+    @apply relative z-100;
     li {
       @apply p-1 overflow-hidden;
-
       img {
         height: 100%;
         width: 100%;
