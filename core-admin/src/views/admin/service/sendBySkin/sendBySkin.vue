@@ -1,12 +1,11 @@
 <template>
   <div class="pb-5">
-    <a-page-header @back="goBack">
-      <template #title>
-        <div class="flex gap-2">
-          <h2>{{ t["返回"] }}</h2>
-        </div>
-      </template>
-    </a-page-header>
+    <a-button @click="goBack" class="mb-4">
+      <template #icon>
+        <IconArrowLeft /> </template
+      >{{ t["返回"] }}
+    </a-button>
+
     <a-card title="" class="mb-4" :bodyStyle="{ height: '300px', overflow: 'auto' }">
       <template #title>
         <h2>{{ t["选择设备"] }}</h2>
@@ -17,8 +16,12 @@
         v-model:objects="form.objects"
       ></LcdDeviceSelector>
     </a-card>
-    <div class="h-[400px] overflow-y-auto">
-      <SkinSelector cols="grid-cols-8" v-model="form.skinId" :theme-id="form.groupsId" />
+    <div>
+      <SkinSelector
+        cols="grid-cols-4 lg:grid-cols-6"
+        v-model="form.skinId"
+        :theme-id="form.groupsId"
+      />
     </div>
 
     <div class="text-left mt-4">
