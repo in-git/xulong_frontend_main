@@ -1,6 +1,6 @@
 import http from "@/api/config/http";
 import { DeviceTypeEnum } from "@/enum/system.enum";
-import { IQuery, ITableResponse } from "@/interface/IAxios";
+import { IQuery, IResponse, ITableResponse } from "@/interface/IAxios";
 
 interface ISkinItem {
   skinIndex: number;
@@ -47,7 +47,7 @@ export const deleteSkins = (data: string[]) =>
   });
 
 export const detailSkins = (id: string) =>
-  http.request({
+  http.request<IResponse<ISkin>>({
     url: `/theme/skin/${id}`,
     method: "get"
   });

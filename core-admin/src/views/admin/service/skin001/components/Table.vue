@@ -48,7 +48,8 @@
     </a-card>
 
     <a-image-preview-group
-      :default-current="1"
+      :default-current="defaultCurrent"
+      :key="defaultCurrent"
       :srcList="current?.skinList.map((v) => v.preview)"
       v-model:visible="previewVisible"
     />
@@ -68,21 +69,19 @@ const t = translate("公共模块");
 const store = userStore();
 const previewVisible = ref(false);
 
-const previewImage = async (record: ISkin) => {
-  const data = await getDetail(record.skinId);
-  current.value = data;
-  previewVisible.value = true;
-};
+const defaultCurrent = ref(1);
+
 const current = ref<ISkin>();
 const props = defineProps<{
   query: IQuery<ISkin>;
   table: TableConfig<ISkin>;
 }>();
+const emit = defineEmits(["create", "edit"]);
+
 const getDetail = async (id: string) => {
   const { data } = await detailSkins(id);
   return data;
 };
-const emit = defineEmits(["create", "edit"]);
 
 const list = async () => {
   props.table.loading = true;
@@ -98,6 +97,13 @@ const edit = async (id: string) => {
   const data = await getDetail(id);
   emit("edit", data);
 };
+
+const previewImage = async (record: ISkin) => {
+  const data = await getDetail(record.skinId);
+  current.value = data;
+  defaultCurrent.value = record.skinList.length <= 1 ? 0 : 1;
+  previewVisible.value = true;
+};
 const preview = (record: ISkin) => {
   if (record.skinList.length === 0) return;
 
@@ -112,6 +118,7 @@ const preview = (record: ISkin) => {
 };
 const del = (id: string) => {
   Modal.warning({
+    title: t.value?.["警告"],
     content: t.value?.["是否执行"],
     onOk: async () => {
       await deleteSkins([id]);
@@ -121,10 +128,6 @@ const del = (id: string) => {
     cancelText: "Cancel"
   });
 };
-
-onMounted(async () => {
-  await list();
-});
 
 const pageChange = (page: number) => {
   props.query.pageNum = page;
@@ -138,6 +141,10 @@ const search = () => {
   props.query.pageNum = 1;
   list();
 };
+
+onMounted(async () => {
+  await list();
+});
 
 defineExpose({
   search
