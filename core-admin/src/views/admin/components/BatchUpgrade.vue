@@ -14,7 +14,7 @@ import { fileTemplate, updateFile } from "@/api/service/utils";
 import { useUploadFile } from "@/utils/file";
 import { Message } from "@arco-design/web-vue";
 
-const t = translate("系统主页");
+const t = translate("公共模块");
 const batchAddTagResult = ref();
 const resultModel = ref();
 const props = defineProps<{

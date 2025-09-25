@@ -3,7 +3,7 @@
     <a-form :model="form" @submit-success="submit">
       <a-card class="mb-2">
         <div class="flex justify-between">
-          <div>{{ tc["基础信息"] }}</div>
+          <div>{{ t["基础信息"] }}</div>
           <div>
             <a-button @click="showForm = false">
               <IconClose />
@@ -14,32 +14,32 @@
 
       <a-card class="mb-2">
         <a-steps changeable :current="step" @change="setCurrent">
-          <a-step>{{ tc["基础信息"] }}</a-step>
-          <a-step>{{ tc["选择设备"] }}</a-step>
-          <a-step>{{ tc["选择时间"] }}</a-step>
+          <a-step>{{ t["基础信息"] }}</a-step>
+          <a-step>{{ t["选择设备"] }}</a-step>
+          <a-step>{{ t["选择时间"] }}</a-step>
         </a-steps>
       </a-card>
 
       <a-card v-if="step === 1">
-        <a-form-item :label="tc['广告名称']" field="name" required>
+        <a-form-item :label="t['广告名称']" field="name" required>
           <a-input v-model="form.name" style="width: 200px"></a-input>
         </a-form-item>
-        <a-form-item :label="tc['广告区域']">
+        <a-form-item :label="t['广告区域']">
           <a-card>
             <div class="flex">
-              <div class="text-nowrap">{{ tc["竖屏"] }}</div>
+              <div class="text-nowrap">{{ t["竖屏"] }}</div>
               <a-radio-group v-model="form.publicizeSize" :options="portraitScreen">
               </a-radio-group>
             </div>
             <div class="flex">
-              <div class="text-nowrap">{{ tc["横屏"] }}</div>
+              <div class="text-nowrap">{{ t["横屏"] }}</div>
               <a-radio-group v-model="form.publicizeSize" disabled :options="landscapeOptions">
               </a-radio-group>
             </div>
           </a-card>
         </a-form-item>
-        <a-form-item :label="tc['广告素材']">
-          <a-card :title="tc['动态新增']" class="w-full" :body-style="bodyStyle">
+        <a-form-item :label="t['广告素材']">
+          <a-card :title="t['动态新增']" class="w-full" :body-style="bodyStyle">
             <MaterialSelector
               v-for="(item, key) in form.materials"
               :key="item.id"
@@ -48,14 +48,14 @@
               @del="delMaterial(item.id)"
             />
             <template #extra>
-              <a-button @click="addMaterial">{{ tc["新增"] }}</a-button>
+              <a-button @click="addMaterial">{{ t["新增"] }}</a-button>
             </template>
             <a-empty v-if="form.materials.length === 0" />
           </a-card>
         </a-form-item>
       </a-card>
 
-      <a-card v-else-if="step === 2" :title="tc['素材']">
+      <a-card v-else-if="step === 2" :title="t['素材']">
         <LcdDeviceSelector v-model:objects="form.objects" v-model:type="form.type" />
         <!-- <div>
           <div class="flex justify-between items-center mb-4">
@@ -63,7 +63,7 @@
               <a-radio-group
                 v-model="form.type"
                 type="button"
-                :options="translateOptions(objectsOptions, '公共模块')"
+                :options="translateOptions(objectsOptions, )"
               ></a-radio-group>
             </div>
           </div>
@@ -77,14 +77,14 @@
                 <Group />
               </template>
               <template v-else>
-                <div class="text-center pt-4 text-gray-500">{{ tc["已选择全部设备"] }}</div>
+                <div class="text-center pt-4 text-gray-500">{{ t["已选择全部设备"] }}</div>
               </template>
             </a-card>
           </div>
         </div> -->
       </a-card>
 
-      <a-card v-else-if="step === 3" :title="tc['选择时间']" :body-style="bodyStyle">
+      <a-card v-else-if="step === 3" :title="t['选择时间']" :body-style="bodyStyle">
         <template #title>
           <div>
             <a-radio-group
@@ -110,7 +110,7 @@
           ></TimeSelector>
         </div>
         <template #extra>
-          <a-button @click="addTime">{{ tc["新增"] }}</a-button>
+          <a-button @click="addTime">{{ t["新增"] }}</a-button>
         </template>
         <a-empty v-if="form.publishTime.length === 0" />
       </a-card>
@@ -140,7 +140,7 @@ import MaterialSelector from "./MaterialSelector.vue";
 import NextStep from "./NextStep.vue";
 import TimeSelector from "./TimeSelector.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const step = ref(1);
 const visible = ref();
 const index = ref();

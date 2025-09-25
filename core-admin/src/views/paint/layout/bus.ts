@@ -45,21 +45,6 @@ export const onDrop = async (e: DragEvent) => {
       setTimeout(() => {
         window.location.reload();
       });
-      // stageConfig.value.subs = [];
-      // currentStage.value = data.stage.subs[0];
-      // stageConfig.value = data.stage;
-      // currentStage.value = data.stage;
-      // stageConfig.value.w = currentStage.value.w;
-      // stageConfig.value.h = currentStage.value.h;
-      // data.stage.subs.forEach((v: IStage) => {
-      //   if (v.alias === "a") {
-      //     currentStage.value.components = v.components;
-      //   }
-      // });
-
-      // // splitScreen(data.stage.w, data.stage.h);
-      // /* add this code */
-      // stageConfig.value.id = "";
     } catch (error) {
       // 没有导入正确的数据
     }

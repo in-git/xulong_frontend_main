@@ -26,7 +26,7 @@
             </a-card-meta>
 
             <template #actions>
-              <a-button @click.stop="use(item)"> {{ tc["使用"] }}</a-button>
+              <a-button @click.stop="use(item)"> {{ t["使用"] }}</a-button>
 
               <template v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP">
                 <a-button-group>
@@ -41,10 +41,10 @@
                       <IconDown></IconDown>
                     </a-button>
                     <template #content>
-                      <a-doption @click="priorityTheme(item)"> {{ tc["默认主题"] }} </a-doption>
-                      <a-doption @click="create(item)"> {{ tc["新增"] }} </a-doption>
+                      <a-doption @click="priorityTheme(item)"> {{ t["默认主题"] }} </a-doption>
+                      <a-doption @click="create(item)"> {{ t["新增"] }} </a-doption>
                       <a-doption @click="defaultTheme(item)">
-                        {{ tc["解绑主题"] }}
+                        {{ t["解绑主题"] }}
                         <IconUnlock />
                       </a-doption>
                     </template>
@@ -52,7 +52,7 @@
                 </a-button-group>
               </template>
               <template v-else>
-                <a-button @click.stop="favorite(item)"> {{ tc["收藏"] }}</a-button>
+                <a-button @click.stop="favorite(item)"> {{ t["收藏"] }}</a-button>
               </template>
             </template>
           </a-card>
@@ -68,10 +68,10 @@
     ></SelectDeviceGroup> -->
     <a-modal v-model:visible="modalVisible" :footer="false">
       <a-form layout="vertical" :model="form" @submit-success="submit">
-        <a-form-item field="name" required :label="tc['重命名']">
+        <a-form-item field="name" required :label="t['重命名']">
           <a-input v-model="form.name"></a-input>
         </a-form-item>
-        <a-button type="primary" html-type="submit">{{ tc["确定"] }}</a-button>
+        <a-button type="primary" html-type="submit">{{ t["确定"] }}</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -97,17 +97,19 @@ const form = ref({
 });
 const modalVisible = ref(false);
 const currentTheme = ref<LcdGroup>();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const visible = ref(false);
 
 onMounted(async () => {
   await list();
 });
-const defaultTheme = (item: LcdGroup) => {
-  themeFunc(item.groupsId);
+const defaultTheme = async (item: LcdGroup) => {
+  const { msg } = await themeFunc(item.groupsId);
+  Message.info(msg);
 };
-const priorityTheme = (item: LcdGroup) => {
-  priority(item.groupsId);
+const priorityTheme = async (item: LcdGroup) => {
+  const { msg } = await priority(item.groupsId);
+  Message.info(msg);
 };
 const copy = (id: string) => {
   copyText(id);
@@ -134,12 +136,12 @@ const create = (item: LcdGroup) => {
 };
 const del = (item: LcdGroup) => {
   Modal.info({
-    title: tc.value?.["警告"],
+    title: t.value?.["警告"],
     async onOk() {
       await delThemeGroup(item.groupsId);
       list();
     },
-    content: tc.value?.["是否执行操作"],
+    content: t.value?.["是否执行操作"],
     okText: "Ok",
     cancelText: "Cancel"
   });

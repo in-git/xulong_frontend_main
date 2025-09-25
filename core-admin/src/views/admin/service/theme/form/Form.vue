@@ -26,7 +26,7 @@
         <a-form-item required :label="t['是否共享']" field="share">
           <a-radio-group
             v-model="themForm.share"
-            :options="translateOptions(isList, '公共模块')"
+            :options="translateOptions(isList)"
           ></a-radio-group>
         </a-form-item>
 

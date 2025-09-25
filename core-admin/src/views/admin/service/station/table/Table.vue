@@ -8,7 +8,7 @@
         page-position="bottom"
         :bordered="false"
         size="small"
-        :columns="watchColumn"
+        :columns="translateColumns(stationColumns)"
         column-resizable
         :data="stationData"
         :row-selection="rowSelection"
@@ -24,17 +24,17 @@
       >
         <template #status="{ record }">
           <a-tag :color="record.status === '0' ? 'green' : 'red'">
-            {{ tc[isOnline(record.status)] }}
+            {{ t[isOnline(record.status)] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
           <div class="flex justify-center gap-2">
             <a-link @click="editItem(record)">
-              {{ tc["编辑"] }}
+              {{ t["编辑"] }}
             </a-link>
             <span v-auth>
               <XDelete @ok="delByIds(record.stationId)">
-                {{ tc["删除"] }}
+                {{ t["删除"] }}
               </XDelete>
             </span>
           </div>
@@ -61,8 +61,7 @@ import {
 import { stationForm } from "../form/data";
 import { stationColumns } from "./column";
 
-const watchColumn = useTranslateTable("基站管理", stationColumns);
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 /**
  * 注释:编辑模块
@@ -89,6 +88,7 @@ async function delByIds(id: string) {
     ids = selectedKeys.value;
   }
   await delStation(ids);
+  getStationList();
   selectedKeys.value = [];
 }
 </script>

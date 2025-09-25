@@ -21,7 +21,7 @@
           total: sizeQuery.total
         }"
         @page-change="pageChange"
-        :columns="translateColumns(columns.sizeColumns, '尺寸管理')"
+        :columns="translateColumns(columns.sizeColumns)"
       >
         <template #operation="{ record }">
           <div class="flex gap-2 justify-center">
@@ -34,7 +34,7 @@
                     <template #icon>
                       <IconDelete />
                     </template>
-                    {{ tc["删除"] }}
+                    {{ t["删除"] }}
                   </a-menu-item>
                 </a-menu>
               </template>
@@ -52,8 +52,7 @@ import { sizeDelete, sizeEdit, sizeList } from "../data/curd";
 import { sizeKeys, sizeQuery, sizeTable } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const tc = translate("公共模块");
-const t = translate("尺寸管理");
+const t = translate("公共模块");
 
 onMounted(async () => {
   await sizeList();

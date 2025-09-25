@@ -5,7 +5,7 @@ import { TransferItem } from "@arco-design/web-vue/es/transfer/interface";
 
 import { columns } from "./columns";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 
 export const showForm = ref(false);
 const formData: Tag = {

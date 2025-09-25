@@ -16,7 +16,7 @@
       <div>
         <div class="flex gap-3">
           <a-button type="primary" @click="list">
-            {{ tc["刷新"] }}
+            {{ t["刷新"] }}
           </a-button>
         </div>
       </div>
@@ -27,8 +27,7 @@
 <script setup lang="ts">
 import { list } from "../../data/curd";
 
-const t = translate("升级记录");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

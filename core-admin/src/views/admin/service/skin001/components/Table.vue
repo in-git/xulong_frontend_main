@@ -18,7 +18,7 @@
         :loading="table.loading"
         :data="table.data"
         :bordered="false"
-        :columns="translateColumns(columns.columns, '皮肤套装')"
+        :columns="translateColumns(columns.columns)"
         :pagination="{
           current: query.pageNum,
           total: query.total,
@@ -41,14 +41,16 @@
         </template>
         <template #preview="{ record }">
           <div @click="previewImage(record)">
-            <img height="80" :src="record.skinList[0]?.preview" />
+            <img height="80" :src="preview(record)" />
           </div>
         </template>
       </a-table>
     </a-card>
 
     <a-image-preview-group
-      :srcList="current?.skinList.map((v) => v.background)"
+      :default-current="defaultCurrent"
+      :key="defaultCurrent"
+      :srcList="current?.skinList.map((v) => v.preview)"
       v-model:visible="previewVisible"
     />
   </div>
@@ -63,25 +65,23 @@ import { Modal } from "@arco-design/web-vue";
 import columns from "./column";
 import TableHead from "./Head.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const store = userStore();
 const previewVisible = ref(false);
 
-const previewImage = async (record: ISkin) => {
-  const data = await getDetail(record.skinId);
-  current.value = data;
-  previewVisible.value = true;
-};
+const defaultCurrent = ref(1);
+
 const current = ref<ISkin>();
 const props = defineProps<{
   query: IQuery<ISkin>;
   table: TableConfig<ISkin>;
 }>();
+const emit = defineEmits(["create", "edit"]);
+
 const getDetail = async (id: string) => {
   const { data } = await detailSkins(id);
   return data;
 };
-const emit = defineEmits(["create", "edit"]);
 
 const list = async () => {
   props.table.loading = true;
@@ -98,9 +98,28 @@ const edit = async (id: string) => {
   emit("edit", data);
 };
 
+const previewImage = async (record: ISkin) => {
+  const data = await getDetail(record.skinId);
+  current.value = data;
+  defaultCurrent.value = record.skinList.length <= 1 ? 0 : 1;
+  previewVisible.value = true;
+};
+const preview = (record: ISkin) => {
+  if (record.skinList.length === 0) return;
+
+  const [first, second] = record.skinList;
+  if (!first) return;
+
+  const { background } = first;
+  if (!second) return background;
+
+  const { preview: previewSrc } = second;
+  return previewSrc || background;
+};
 const del = (id: string) => {
   Modal.warning({
-    content: tc.value?.["是否执行"],
+    title: t.value?.["警告"],
+    content: t.value?.["是否执行"],
     onOk: async () => {
       await deleteSkins([id]);
       list();
@@ -109,10 +128,6 @@ const del = (id: string) => {
     cancelText: "Cancel"
   });
 };
-
-onMounted(async () => {
-  await list();
-});
 
 const pageChange = (page: number) => {
   props.query.pageNum = page;
@@ -126,6 +141,10 @@ const search = () => {
   props.query.pageNum = 1;
   list();
 };
+
+onMounted(async () => {
+  await list();
+});
 
 defineExpose({
   search

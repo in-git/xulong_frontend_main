@@ -26,6 +26,7 @@ const fetchLCDThemeCategory = async (update = false) => {
     pageSize: 20,
     scope: ENUM_DATA_SCOPE.THIS_SHOP_AND_SHARED
   });
+
   if (update) {
     lcdThemeCategoryList.value = [];
   }

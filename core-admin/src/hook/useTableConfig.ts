@@ -4,22 +4,10 @@ import { getTableConfig } from "@/store/modules/system/system";
 
 export default (columns: Array<any>) => {
   const comTableConfig = computed(() => {
-    return getTableConfig().value;
+    return getTableConfig();
   });
   const loading = ref(true);
-  const initColumns = (): any => {
-    return columns.map((item) => {
-      return {
-        fixed: true,
-        ellipsis: true,
-        tooltip: true,
-        align: "center",
-        columnResizable: true,
-        slotName: item.dataIndex,
-        ...item
-      };
-    });
-  };
+
   /* 已经选择的值 */
   const selectedKeys = ref<string[]>([]);
 
@@ -39,8 +27,7 @@ export default (columns: Array<any>) => {
     tableConfig,
     rowSelection,
     selectedKeys,
-    loading,
-    initColumns
+    loading
   };
 };
 

@@ -22,8 +22,8 @@
             </a-form-item>
           </a-col>
           <a-col :span="6">
-            <a-button @click="list">{{ tc["刷新"] }}</a-button>
-            <a-button type="primary" @click="list">{{ tc["查询"] }}</a-button>
+            <a-button @click="list">{{ t["刷新"] }}</a-button>
+            <a-button type="primary" @click="list">{{ t["查询"] }}</a-button>
           </a-col>
         </a-row>
       </a-form>
@@ -35,8 +35,7 @@
 import { list } from "../../data/curd";
 import { query } from "../../data/table";
 
-const tc = translate("公共模块");
-const t = translate("闪灯记录");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

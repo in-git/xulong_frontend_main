@@ -9,7 +9,7 @@
           <div class="mt-3">
             <a-date-picker v-model="time" show-time> </a-date-picker>
             <a-button type="primary" :disabled="!time" @click="confirm">
-              {{ tc["确定"] }}
+              {{ t["确定"] }}
             </a-button>
           </div>
         </div>
@@ -23,7 +23,7 @@ import { mediaLink } from "@/api/service/lcd-device/lcd-device";
 
 import { keys, table } from "../data/table";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const getImage = (id: string) => {
   const result = table.value.data.find((v) => {

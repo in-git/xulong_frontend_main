@@ -59,7 +59,7 @@ import { IQuery } from "@/interface/IAxios";
 import { form } from "../priceTag/data/form";
 import { dispatchParams, showDispatch } from "./form";
 
-const t = translate("绑定下发");
+const t = translate("公共模块");
 // const templateList = ref<Array<ITemplate>>([]);
 // const loading = ref(true);
 const table = useTable<ITemplate>();

@@ -72,9 +72,7 @@
                 @click="selectResolution(item)"
               >
                 <div class="shape" :style="shapeStyle(item)"></div>
-                <div class="absolute b-0 l-0 px-3">
-                  {{ item.description }}
-                </div>
+                <div class="absolute b-0 l-0 px-3">{{ item.resolutionDesc }}</div>
               </li>
             </ul>
           </a-card>
@@ -103,7 +101,7 @@ import { IDirection, directions, splitScreen } from "./create-template";
 
 const deviceColorList = ref();
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 let id = ref();
 const emit = defineEmits(["update:show"]);
 
@@ -169,6 +167,8 @@ const confirm = () => {
 const setLcd = async () => {
   stageConfig.value.lcd = !stageConfig.value.lcd;
   let type: any = stageConfig.value.lcd ? "lcd" : "esl";
+  console.log(type);
+
   await loadResolution(type);
 };
 

@@ -21,7 +21,7 @@
           </a-col>
           <a-col :span="6">
             <div class="flex gap-3">
-              <a-button type="primary" @click="sizeList"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="sizeList"> {{ t["查询"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -32,12 +32,12 @@
           <a-col :span="6">
             <div class="flex gap-3">
               <a-button type="primary" @click="sizeCreate">
-                {{ tc["新建"] }}
+                {{ t["新建"] }}
                 <template #icon>
                   <IconPlus />
                 </template>
               </a-button>
-              <a-button @click="sizeList"> {{ tc["刷新"] }}</a-button>
+              <a-button @click="sizeList"> {{ t["刷新"] }}</a-button>
             </div>
           </a-col>
         </a-row>
@@ -50,8 +50,7 @@
 import { sizeCreate, sizeList } from "../../data/curd";
 import { sizeQuery } from "../../data/table";
 
-const tc = translate("公共模块");
-const t = translate("尺寸管理");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

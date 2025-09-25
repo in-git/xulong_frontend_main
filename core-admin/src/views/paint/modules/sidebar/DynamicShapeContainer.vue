@@ -81,7 +81,7 @@ import {
   IconScan
 } from "@arco-design/web-vue/es/icon";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const query = ref({
   total: 0,
   pageSize: 10,

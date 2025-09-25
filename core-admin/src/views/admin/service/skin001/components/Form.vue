@@ -1,5 +1,5 @@
 <template>
-  <a-modal :title="tc['新增']" :footer="false" v-model:visible="visible" width="800px">
+  <a-modal :title="t['新增']" :footer="false" v-model:visible="visible" width="800px">
     <a-card>
       <a-form :model="form" ref="formRef" @submit-success="submit" :rules="rules">
         <a-form-item field="skinName" :label="t['主题名称']">
@@ -48,7 +48,7 @@
           </ul>
         </a-form-item>
 
-        <a-form-item label="预览" v-if="form.groupsId">
+        <a-form-item :label="t['预览']" v-if="form.groupsId">
           <ul class="flex gap-2">
             <li @click="setPreview(item)" v-for="(item, key) in form.skinList">
               <div class="source-item">
@@ -72,7 +72,7 @@
         <a-row>
           <a-col :offset="4">
             <a-button :disabled="!form.groupsId" type="primary" htmlType="submit"
-              >{{ tc["确定"] }}
+              >{{ t["确定"] }}
             </a-button>
           </a-col>
         </a-row>
@@ -101,7 +101,6 @@ let rawObj = {
   skinList: [],
   previewList: []
 };
-const t = translate("皮肤套装");
 const props = defineProps<{
   formData?: ISkin;
 }>();
@@ -117,7 +116,7 @@ const current = ref<ISkinItem>({
 const form = ref<ISkin>(useCloned(rawObj).cloned.value);
 const selectorVisible = ref();
 const visible = defineModel<boolean>();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["submit"]);
 const formRef = ref();
 
@@ -174,8 +173,6 @@ const submit = async () => {
     category: (form.value.category as string[])?.join(",")
   };
   if (!props.formData) {
-    console.log(_form);
-
     await addSkins(_form);
   } else {
     await updateSkins(_form);

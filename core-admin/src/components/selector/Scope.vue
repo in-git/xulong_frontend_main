@@ -4,7 +4,7 @@
       v-if="type === 'radio'"
       v-model="model"
       allow-clear
-      :options="translateOptions(comOptions, '公共模块')"
+      :options="translateOptions(comOptions)"
       @change="onChange"
       :type="'button'"
     />
@@ -13,7 +13,7 @@
       v-else
       v-model="model"
       allow-clear
-      :options="translateOptions(comOptions, '公共模块')"
+      :options="translateOptions(comOptions)"
       @change="onChange"
     />
   </div>
@@ -22,7 +22,6 @@
 <script setup lang="ts">
 import { scopeOptions } from "@/data/options/selection";
 const model = defineModel();
-const tc = translate("公共模块");
 const emit = defineEmits(["change"]);
 const props = withDefaults(
   defineProps<{

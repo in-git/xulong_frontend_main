@@ -40,7 +40,7 @@ export function exportSendqueue(query: ITime) {
 export function reissue(queueId: string) {
   return http.request({
     url: `/sendqueue/sendqueue/reissue/${queueId}`,
-    method: "put"
+    method: "get"
   });
 }
 export function batchReissue(batch: string) {
@@ -61,14 +61,16 @@ export function groupsList(query?: IQuery): Promise<ITableResponse<QueueGroup>> 
 }
 export function reissueByTime(
   type: "min" | "hour" | "day",
-  value: number
+  value: number,
+  filterId: string
 ): Promise<ITableResponse<QueueGroup>> {
   return http.request({
     url: `/sendqueue/sendqueue/reissue`,
     method: "get",
     params: {
       type,
-      value
+      value,
+      filterId
     }
   });
 }

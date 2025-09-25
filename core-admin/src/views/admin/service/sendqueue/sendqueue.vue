@@ -3,19 +3,20 @@
     <a-card class="mb-4" :title="t['下发队列']">
       <div class="flex gc-4 justify-between">
         <div class="flex gap-2">
+          <SelectorListSelector
+            v-model="query.filterId"
+            v-model:store-name="query.storeName"
+            :placeholder="t['门店名称']"
+            @change="getList"
+            class="w-[400px]"
+          ></SelectorListSelector>
           <a-input
             allowClear
             @keydown.enter="getList"
             v-model="query.username"
             :placeholder="t['门店账号']"
           ></a-input>
-          <a-input
-            allowClear
-            @keydown.enter="getList"
-            v-model="query.storeName"
-            :placeholder="t['门店名称']"
-          ></a-input>
-          <a-button @click="refresh" type="primary">{{ tc["搜索"] }}</a-button>
+          <a-button @click="refresh" type="primary">{{ t["搜索"] }}</a-button>
         </div>
         <div class="flex gap-2">
           <ExportButton @change="exportFile"></ExportButton>
@@ -69,8 +70,7 @@
           {{
             getOptionLabel({
               options: triggerTypeOptions,
-              value: record.triggerType,
-              moduleName: "下发记录"
+              value: record.triggerType
             })
           }}
         </template>
@@ -101,12 +101,13 @@ import { IQuery } from "@/interface/IAxios";
 import { getOptionLabel } from "@/utils/form";
 
 import { ITime, reissueTimeList } from "@/data/options/selection";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import { Message } from "@arco-design/web-vue";
 import { triggerTypeOptions } from "../lcd-queue/data/options";
 import { groupColumns } from "./column";
 import DetailsVue from "./details/details.vue";
 
-const t = translate("下发队列");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const tableData = ref<QueueGroup[]>([]);
 
 const detailsRef = ref();
@@ -123,7 +124,8 @@ const query = ref<IQuery>({
   total: 0,
   pageSize: 20,
   username: "",
-  storeName: ""
+  storeName: "",
+  scope: ENUM_DATA_SCOPE.THIS_AND_ALL_SUB
 });
 const exportFile = (data: ITime) => {
   exportSendqueue(data);
@@ -139,11 +141,14 @@ const tableConfig = ref({
   loading: true,
   pageSize: 20
 });
-const reissueWithTime = async (time: ITime) => {
-  await reissueByTime(time.time, time.value);
+const reissueWithTime = async (data: any) => {
+  console.log(data);
+
+  await reissueByTime(data.type as any, data.value!, query.value.filterId);
 };
 const reissue = async (record: QueueGroup) => {
-  await batchReissue(record.batchName);
+  const { msg } = await batchReissue(record.batchName);
+  Message.info(msg);
 };
 
 const progress = (record: QueueGroup) => {
@@ -164,7 +169,10 @@ const progress = (record: QueueGroup) => {
 };
 const getList = async () => {
   tableLoading.value = true;
-  const { rows, total } = await groupsList(query.value);
+  const { rows, total } = await groupsList({
+    ...query.value,
+    filterId: ""
+  });
   tableData.value = rows;
   tableConfig.value.loading = false;
   query.value.total = total;

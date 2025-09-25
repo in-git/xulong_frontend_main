@@ -11,7 +11,7 @@
         </div>
         <slot></slot>
         <div v-if="allowDownload">
-          <a-link class="mt-4" type="link" @click.stop="download">{{ tc["下载模板"] }}</a-link>
+          <a-link class="mt-4" type="link" @click.stop="download">{{ t["下载模板"] }}</a-link>
         </div>
       </div>
     </CommonUpload>
@@ -22,7 +22,7 @@
 import { fileTemplate } from "@/api/service/utils";
 import { FileItem, Message } from "@arco-design/web-vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["success"]);
 
 const props = withDefaults(

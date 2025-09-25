@@ -35,14 +35,14 @@
             v-if="query.scope === ENUM_DATA_SCOPE.THIS_SHOP"
             class="absolute bottom-4 right-4 flex gap-8"
           >
-            <!-- <a-button @click="changeSkin"> {{ tc["换肤"] }} </a-button> -->
-            <a-button @click="editItem"> {{ tc["设置"] }} </a-button>
+            <!-- <a-button @click="changeSkin"> {{ t["换肤"] }} </a-button> -->
+            <a-button @click="editItem"> {{ t["设置"] }} </a-button>
             <a-button type="primary" @click="drawItem">
-              {{ tc["绘制"] }}
+              {{ t["绘制"] }}
             </a-button>
 
             <a-button status="danger" @click.stop="del">
-              {{ tc["删除"] }}
+              {{ t["删除"] }}
             </a-button>
           </a-button-group>
           <img :src="current?.imgSrc" style="width: 300px" class="image" />
@@ -67,7 +67,7 @@ import { showBoard, showForm, themForm } from "../data/form";
 import { query } from "../data/table";
 
 const showFileSelector = ref(false);
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const visible = defineModel("visible");
 
 const current = ref<LcdTheme>();
@@ -100,7 +100,7 @@ const editItem = () => {
 };
 const del = () => {
   Modal.confirm({
-    content: tc.value?.["是否执行"],
+    content: t.value?.["是否执行"],
     onOk() {
       if (current.value) {
         deleteTheme([current.value.themeId]);

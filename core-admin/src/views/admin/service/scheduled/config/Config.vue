@@ -22,7 +22,7 @@
                 <a-radio-group
                   v-model="form.type"
                   type="button"
-                  :options="translateOptions(planOptions, '定时任务')"
+                  :options="translateOptions(planOptions)"
                 />
               </a-form-item>
 
@@ -74,7 +74,7 @@
                     <a-select
                       v-model="post.type"
                       style="width: 100px"
-                      :options="translateOptions(typeOptions, '定时任务')"
+                      :options="translateOptions(typeOptions)"
                     >
                     </a-select>
                     <!-- <a-input-number mode="button" >
@@ -109,8 +109,7 @@ import { SelectOptionData } from "@arco-design/web-vue";
 import { form, planOptions, typeOptions } from "../index";
 import { setStep } from "../step";
 
-const t = translate("定时任务");
-const tt = translate("价签管理");
+const t = translate("公共模块");
 const filedList = ref<SelectOptionData[]>([]);
 
 const getFiled = () => {
@@ -118,7 +117,7 @@ const getFiled = () => {
     res.data.forEach((item: any) => {
       filedList.value.push({
         value: item.fieldCode,
-        label: tt.value?.[item.fieldName]
+        label: t.value?.[item.fieldName]
       });
     });
   });

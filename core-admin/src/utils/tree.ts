@@ -1,4 +1,4 @@
-const td = translate("菜单");
+const td = translate("公共模块");
 
 export function buildTree(data: Array<any>, parentId = "0") {
   const result = [];

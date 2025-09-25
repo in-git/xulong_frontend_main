@@ -11,11 +11,11 @@
               {{ t["请保存内容后再退出"] }}
               <a-divider margin="8px" />
               <div class="flex gap-2">
-                <a-button @click="clear">
-                  {{ tc["确定"] }}
+                <a-button @click="goto">
+                  {{ t["确定"] }}
                 </a-button>
                 <a-button>
-                  {{ tc["取消"] }}
+                  {{ t["取消"] }}
                 </a-button>
               </div>
             </template>
@@ -60,11 +60,15 @@ import { useRouter } from "vue-router";
 import { send } from "../modules/preview/bus";
 import { showPreview, tipsModal } from "./bus";
 
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const router = useRouter();
-const clear = () => {
-  router.back();
+const route = useRoute();
+const goto = () => {
+  const { lcd } = route.query;
+  const name = lcd === "1" ? "Theme-component" : "Template";
+  router.push({
+    name
+  });
 };
 const randomName = () => {
   stageConfig.value.name = nanoid().slice(0, 5);
@@ -74,7 +78,20 @@ const randomName = () => {
  * @description: 下发
  */
 const save = async () => {
-  send();
+  const query = route.query;
+  const id = query.id as any;
+  stageConfig.value.id = id;
+  const templateId = await send(false, id as any);
+  if (templateId) {
+    router.push({
+      query: {
+        lcd: stageConfig.value.lcd ? "1" : "",
+        id: templateId
+      },
+      replace: true
+    });
+  }
+
   /* 如果ID为空则保存新的模板 */
   if (stageConfig.value.id) {
     const result = await getBoundCount(stageConfig.value.id);
@@ -84,7 +101,7 @@ const save = async () => {
         title: t.value?.["立即下发"],
         content: t.value?.["立即下发"],
         onOk() {
-          send(true);
+          send(true, `${id}`);
         },
         okText: "Ok",
         cancelText: "Cancel"
@@ -96,8 +113,12 @@ const preview = () => {
   showPreview.value = true;
 };
 
-const exportJson = () => {
-  downloadConfig(stageConfig.value.id);
+const exportJson = async () => {
+  const { id } = route.query;
+  if (!id) {
+    await save();
+  }
+  downloadConfig(`${id}`, stageConfig.value.lcd);
 };
 </script>
 

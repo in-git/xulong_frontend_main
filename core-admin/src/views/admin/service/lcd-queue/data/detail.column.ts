@@ -9,11 +9,11 @@ const columns = [
     dataIndex: "mediaId",
     key: "mediaId"
   },
-  // {
-  //   title: "分辨率ID",
-  //   dataIndex: "resolutionId",
-  //   key: "resolutionId"
-  // },
+  {
+    title: "门店名称",
+    dataIndex: "storeName",
+    key: "resolutionId"
+  },
   // {
   //   title: "商品ID",
   //   dataIndex: "goodsId",

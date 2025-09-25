@@ -6,10 +6,13 @@
           <a-input v-model="form.fieldName"></a-input>
         </a-form-item>
         <a-form-item :label="t['字段类型']">
-          <a-radio-group v-model="form.fieldType" :options="filedOptions"></a-radio-group>
+          <a-radio-group
+            v-model="form.fieldType"
+            :options="translateOptions(filedOptions)"
+          ></a-radio-group>
         </a-form-item>
         <a-button :loading="loading" long type="primary" html-type="submit">
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </a-card>
     </a-form>
@@ -23,8 +26,7 @@ import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import { filedOptions } from "../data/options";
 
-const t = translate("商品字段");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;

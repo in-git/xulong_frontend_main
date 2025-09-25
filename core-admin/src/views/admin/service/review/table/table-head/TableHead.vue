@@ -33,7 +33,7 @@
             </a-col>
             <a-col :span="6" class="text-right">
               <a-button type="primary" class="ml-4" @click="getLibraryList">{{
-                tc["查询"]
+                t["查询"]
               }}</a-button>
             </a-col>
           </a-row>
@@ -41,7 +41,7 @@
 
         <div class="flex gap-3">
           <div class="flex gap-3">
-            <a-button @click="getLibraryList">{{ tc["刷新"] }}</a-button>
+            <a-button @click="getLibraryList">{{ t["刷新"] }}</a-button>
           </div>
           <div class="text-right">
             <a-button type="outline" :disabled="reviewKeys.length === 0" @click="allow()">
@@ -62,8 +62,7 @@ import { allow, getLibraryList } from "../../data/curd";
 import { reviewKeys, reviewQuery } from "../../data/data";
 import { reviewOptions } from "../../data/options";
 
-const t = translate("素材审核");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const options = ref();
 
 onMounted(async () => {

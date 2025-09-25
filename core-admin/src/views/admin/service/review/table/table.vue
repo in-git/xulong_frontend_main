@@ -6,7 +6,7 @@
       table-layout-fixed
       :data="reviewData.data"
       :loading="reviewData.loading"
-      :columns="translateColumns(columns, '素材审核')"
+      :columns="translateColumns(columns)"
       :bordered="false"
       row-key="resId"
       :row-selection="{
@@ -30,7 +30,7 @@
           {{ t["通过"] }}
           <template #content>
             <a-menu style="width: 120px">
-              <a-menu-item @click="delLibrary(record.resId)"> {{ tc["删除"] }} </a-menu-item>
+              <a-menu-item @click="delLibrary(record.resId)"> {{ t["删除"] }} </a-menu-item>
               <a-menu-item @click="reject(record.resId)"> {{ t["驳回"] }} </a-menu-item>
             </a-menu>
           </template>
@@ -65,8 +65,7 @@ import { reviewStatusList } from "../data/options";
 import { reasonForm, showRejectModal } from "./reject-form/data";
 import Reject from "./reject-form/Reject.vue";
 
-const tc = translate("公共模块");
-const t = translate("素材审核");
+const t = translate("公共模块");
 onMounted(() => {
   getLibraryList();
 });

@@ -12,7 +12,7 @@
       <x-table
         @getList="getList"
         @search="search"
-        :columns="translateColumns(columns, '门店管理')"
+        :columns="translateColumns(columns)"
         :table="table"
         :query="query"
         @select="onSelect"
@@ -73,8 +73,6 @@ const getList = async () => {
     storeManager: store.user.userName,
     storeNo: store.user.storeNo || ""
   });
-  console.log(data.rows);
-
   table.value.data = data.rows;
   query.value.total = data.total;
 };

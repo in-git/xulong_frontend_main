@@ -100,23 +100,22 @@ const onWheel = (e: WheelEvent) => {
 
 <style lang="scss" scoped>
 .parent {
-  width: 100%;
   position: relative;
   background-color: white;
   background-repeat: no-repeat !important;
+  overflow: hidden;
 }
 
 .canvas-container {
-  width: 100%;
   border: 1px solid #ddd;
+  flex: 1;
+
   background-color: #f8f8f8;
   display: flex;
   justify-content: center;
   align-items: center;
   background-size: cover;
   background-position: center;
-
-  overflow: hidden;
 
   .active {
     outline: 2px solid rgb(240, 36, 223) !important;

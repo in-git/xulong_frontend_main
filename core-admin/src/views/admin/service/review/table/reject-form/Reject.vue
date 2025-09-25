@@ -6,7 +6,7 @@
           <a-textarea v-model="reasonForm.reason"></a-textarea>
         </a-form-item>
         <a-form-item>
-          <a-button type="primary" long html-type="submit"> {{ tc["确定"] }} </a-button>
+          <a-button type="primary" long html-type="submit"> {{ t["确定"] }} </a-button>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -16,8 +16,7 @@
 <script setup lang="ts">
 import { rejectLib } from "../../data/curd";
 import { reasonForm, showRejectModal } from "./data";
-const t = translate("素材审核");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const submit = () => {
   rejectLib(reasonForm.value);
   reasonForm.value = {

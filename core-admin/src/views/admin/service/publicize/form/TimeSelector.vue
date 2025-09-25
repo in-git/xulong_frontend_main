@@ -9,7 +9,7 @@
         <a-time-picker v-model="item.raw" type="time-range" @change="setDate" @ok="setDate" />
       </div>
 
-      <a-button @click="del"> {{ tc["删除"] }} </a-button>
+      <a-button @click="del"> {{ t["删除"] }} </a-button>
     </div>
   </a-card>
 </template>
@@ -18,7 +18,7 @@
 import { PublishTime } from "@/api/service/publicize/types";
 import { ScheduleTypeEnum } from "@/enum/system.enum";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const emit = defineEmits(["del", "change"]);
 

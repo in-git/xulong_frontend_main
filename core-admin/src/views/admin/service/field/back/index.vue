@@ -4,10 +4,10 @@
       <div class="flex justify-between">
         <div class="flex">
           <a-button type="primary" @click="addNew">
-            {{ tc["新增"] }}
+            {{ t["新增"] }}
           </a-button>
           <a-button @click="search">
-            {{ tc["刷新"] }}
+            {{ t["刷新"] }}
           </a-button>
         </div>
         <div class="flex">
@@ -16,7 +16,7 @@
               v-model="query.fieldName"
               search-button
               :placeholder="t['请输入字段名']"
-              :button-text="tc['搜索']"
+              :button-text="t['搜索']"
               @search="search"
               allow-clear
               @keydown.enter="search"
@@ -34,7 +34,7 @@
         :loading="loading"
         :bordered="false"
         size="medium"
-        :columns="watchColumn"
+        :columns="translateColumns(columns)"
         :data="tableData"
         table-layout-fixed
         :row-selection="rowSelection"
@@ -65,10 +65,10 @@
         </template>
         <template #optional="{ record }">
           <a-link :disabled="record.isDel === 'N'" @click="editItem(record)">
-            {{ tc["编辑"] }}
+            {{ t["编辑"] }}
           </a-link>
           <XDelete :disabled="record.isDel === 'N'" @ok="delByIds(record.fieldId)">
-            {{ tc["删除"] }}
+            {{ t["删除"] }}
           </XDelete>
         </template>
       </a-table>
@@ -77,7 +77,7 @@
     <a-modal
       v-model:visible="form.modal"
       :draggable="true"
-      :title="tc['操作']"
+      :title="t['操作']"
       :footer="false"
       :mask-closable="false"
     >
@@ -91,7 +91,7 @@
       >
         <a-form-item
           field="fieldName"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          :rules="{ required: true, message: t['校验失败'] }"
           :label="t['字段名']"
         >
           <a-input v-model="form.fieldName" allow-clear :max-length="100" show-word-limit />
@@ -99,14 +99,14 @@
 
         <a-form-item
           field="fieldType"
-          :rules="{ required: true, message: tc['校验失败'] }"
+          :rules="{ required: true, message: t['校验失败'] }"
           :label="t['类型']"
         >
           <a-radio-group v-model="form.fieldType" :options="filedOptions"> </a-radio-group>
         </a-form-item>
         <a-form-item>
           <a-button type="primary" html-type="submit">
-            {{ tc["保存"] }}
+            {{ t["保存"] }}
           </a-button>
         </a-form-item>
       </a-form>
@@ -123,9 +123,7 @@ import { IQuery } from "@/interface/IAxios";
 import { columns } from "../columns";
 import { form, resetForm } from "../form";
 
-const watchColumn = useTranslateTable("商品字段", columns);
-const t = translate("商品字段");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const selectedKeys = ref([]);
 const loading = ref(true);

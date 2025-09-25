@@ -27,7 +27,7 @@ import { stageConfig } from "@/views/paint/modules/data/stage";
 
 import { previewImageSrc } from "./bus";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const goods = ref({
   list: [] as any,
   total: 0

@@ -8,7 +8,7 @@
       v-model:selected-keys="form.objects"
       :data="table.data"
       :loading="table.loading"
-      :columns="translateColumns(columns, 'LCD设备')"
+      :columns="translateColumns(columns)"
       row-key="mediaId"
       :row-selection="{
         selectedRowKeys: form.objects,

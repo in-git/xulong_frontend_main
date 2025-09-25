@@ -37,7 +37,7 @@
             @change="listLibrary"
             @click="emit('change')"
           >
-            {{ tc["确定"] }}
+            {{ t["确定"] }}
           </a-button>
           <a-button status="danger" @click="emit('close', false)">
             <IconClose />
@@ -63,8 +63,7 @@ import { DICT_ENUM } from "@/enum/dict.enum";
 import { listLibrary } from "../data/curd";
 import { libraryQuery, librarySizeData } from "../data/table";
 
-const t = translate("素材库");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const emit = defineEmits(["close", "change"]);
 const props = defineProps<{
   disableSelected?: boolean;

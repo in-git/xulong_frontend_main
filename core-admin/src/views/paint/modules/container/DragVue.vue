@@ -93,7 +93,11 @@
       >
         <div
           class="w-full h-full"
-          :style="{ backgroundImage: `url(${item.src})` }"
+          :style="{
+            backgroundImage: `url(${item.src})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'cover'
+          }"
           v-if="item.type === 'qrcode'"
         ></div>
         <div v-else class="center h-full">
@@ -157,7 +161,7 @@ import { contextmenuData } from "../../layout/bus";
 import { setImage, setVideo } from "./shape-config/image.event";
 import { getTextStyle, onDblClick, onTextBlur, onTextFocus } from "./shape-config/text.event";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 /**
  * 注释: 激活触发
  *

@@ -49,7 +49,7 @@
 <script setup lang="ts">
 import { TableColumnData } from "@arco-design/web-vue/es/table/interface";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 withDefaults(
   defineProps<Partial<{ suc: number; unknown: number; sum: number; unAuths: number; tips: any }>>(),
   {

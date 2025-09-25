@@ -21,7 +21,7 @@
             >
               <div v-if="item.value === '中文'">Chinese</div>
               <div v-else>
-                {{ item.value.replace(/[\u4e00-\u9fa5]/g, "") || item.value }}
+                {{ item.value }}
               </div>
             </li>
           </ul>
@@ -95,7 +95,7 @@ import { userStore } from "@/store/modules/user/user";
 import { isYJT } from "@/utils/system";
 import { storeConfig } from "../system/system";
 
-const t = translate("系统主页");
+const t = translate("公共模块");
 const store = userStore();
 
 const host = import.meta.env.VITE_BASEURL;

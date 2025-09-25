@@ -35,11 +35,7 @@
         </a-form-item>
 
         <a-form-item field="share" :label="t['是否共享']">
-          <a-radio-group
-            v-model="form.share"
-            :options="translateOptions(isList, '公共模块')"
-            allow-clear
-          />
+          <a-radio-group v-model="form.share" :options="translateOptions(isList)" allow-clear />
         </a-form-item>
         <a-divider />
 
@@ -75,7 +71,7 @@ const props = defineProps<{
   getList: any;
 }>();
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 
 const bus = useEventBus("submit");
 

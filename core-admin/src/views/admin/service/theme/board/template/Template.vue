@@ -60,7 +60,7 @@ import { DragBox } from "../data/types";
 
 const templateList = ref<ThemeComponents[]>([]);
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 const loading = ref(false);
 const templateQuery = ref<IQuery>({
   pageNum: 1,

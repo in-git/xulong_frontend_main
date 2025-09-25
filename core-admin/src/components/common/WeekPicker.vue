@@ -18,7 +18,7 @@ const props = defineProps<{
 }>();
 const selectedKeys = ref<Set<string>>(new Set<string>());
 const emit = defineEmits(["update:modelValue"]);
-const t = translate("定时任务");
+const t = translate("公共模块");
 watch(
   props,
   () => {

@@ -3,7 +3,7 @@
     <div class="flex search-input">
       <input v-model="kw" :placeholder="placeholder" @keydown.enter="search" @focus="onFocus" />
       <!-- <a-button size="large" status="danger" @click="refresh">
-          {{ tc["重置"] }}
+          {{ t["重置"] }}
         </a-button> -->
       <div class="search-button text-white flex justify-center items-center">
         <div class="px-4" @click="search">

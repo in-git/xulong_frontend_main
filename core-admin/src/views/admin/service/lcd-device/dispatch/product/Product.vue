@@ -15,7 +15,7 @@
           class="mt-2"
           :loading="loading"
           :data="productList"
-          :columns="translateColumns(columns, '商品信息')"
+          :columns="translateColumns(columns)"
           row-key="goodsId"
           :pagination="{
             total: query.total,
@@ -48,7 +48,7 @@ import columns from "../data/columns";
 
 import { currentGroup, groupIndex, previewToggle, selectedProductIds } from "../data/data";
 
-const t = translate("LCD设备");
+const t = translate("公共模块");
 
 const productList = ref<Goods[]>();
 
@@ -118,6 +118,7 @@ watch(selectedProductIds, () => {});
 
 <style lang="scss" scoped>
 .product {
-  width: 240px;
+  min-width: 300px;
+  flex-basis: 300px;
 }
 </style>

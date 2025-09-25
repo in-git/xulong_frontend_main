@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-form :model="form" layout="vertical" @submit-success="save">
-      <a-form-item field="id" :rules="{ required: true, message: tc['校验失败'] }" label="id">
+      <a-form-item field="id" :rules="{ required: true, message: t['校验失败'] }" label="id">
         <a-input-number v-model="form.id" />
       </a-form-item>
 
@@ -11,19 +11,19 @@
 
       <a-form-item
         field="color"
-        :rules="{ required: true, message: tc['校验失败'] }"
+        :rules="{ required: true, message: t['校验失败'] }"
         :label="t['颜色']"
       >
         <a-radio-group v-model="form.color" :min="50">
           <a-radio v-for="(item, key) in deviceColorList" :key="key" :value="item.value">
-            {{ item.label }}
+            {{ t[item.label] }}
           </a-radio>
         </a-radio-group>
       </a-form-item>
 
       <a-form-item
         field="scale"
-        :rules="{ required: true, message: tc['校验失败'] }"
+        :rules="{ required: true, message: t['校验失败'] }"
         :label="t['缩放']"
       >
         <a-input-number v-model="form.scale" :max="3" :min="0" :step="0.1" />
@@ -37,17 +37,14 @@
         <a-textarea v-model="form.description" :max-length="40"></a-textarea>
       </a-form-item>
       <a-form-item field="description" :label="t['旋转']" required>
-        <a-radio-group
-          v-model="form.flip"
-          :options="translateOptions(isOptions, '公共模块')"
-        ></a-radio-group>
+        <a-radio-group v-model="form.flip" :options="translateOptions(isOptions)"></a-radio-group>
       </a-form-item>
 
       <a-divider />
       <a-form-item>
         <div class="text-right w-full">
           <a-button html-type="submit" type="primary">
-            {{ tc["保存"] }}
+            {{ t["保存"] }}
           </a-button>
         </div>
       </a-form-item>
@@ -62,8 +59,7 @@ import { deviceColorList } from "@/data/options/selection";
 import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 
-const t = translate("尺寸管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(false);
 
 const resolutionList = ref();

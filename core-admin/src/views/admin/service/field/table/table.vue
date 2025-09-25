@@ -5,19 +5,24 @@
       v-model:selected-keys="keys"
       row-key="fieldId"
       :row-selection="{
-        selectedRowKeys: keys
+        selectedRowKeys: keys,
+        showCheckedAll: true,
+        onlyCurrent: false
       }"
       :loading="table.loading"
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '商品字段')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
-        pageSize: query.pageSize
+        pageSize: query.pageSize,
+        showJumper: true,
+        showPageSize: true
       }"
       @page-change="pageChange"
+      @page-size-change="sizeChange"
     >
       <template #operation="{ record }">
         <div class="flex gap-2 justify-center">
@@ -34,7 +39,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                {{ tc["删除"] }}
+                {{ t["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -60,13 +65,17 @@ import { del, edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 onMounted(async () => {
   await list();
 });
 
 const pageChange = (page: number) => {
   query.value.pageNum = page;
+  list();
+};
+const sizeChange = (size: number) => {
+  query.value.pageSize = size;
   list();
 };
 </script>

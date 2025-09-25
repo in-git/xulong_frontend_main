@@ -45,7 +45,7 @@ import { deleteComponent, moveDown, moveUp } from "../data/actions";
 import { currentComponent } from "../data/data";
 import Layer from "./layer/Layer.vue";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 
 const edit = () => {
   router.push({

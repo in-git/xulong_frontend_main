@@ -4,7 +4,7 @@
       <div class="flex justify-between items-center">
         <h3>{{ t["预览"] }}</h3>
         <div class="flex g-4 items-center gap-4">
-          <span v-if="selectedProductIds.length === 0"> {{ tc["请选择商品"] }}</span>
+          <span v-if="selectedProductIds.length === 0"> {{ t["请选择商品"] }}</span>
           <a-button type="primary" :disabled="!currentGroup.groupsId" @click="bound">
             {{ t["下发"] }}
           </a-button>
@@ -16,15 +16,15 @@
         <ul class="flex flex-col gap-4 h-full">
           <li v-for="(item, key) in themeList" :key="key" :class="{ active: groupIndex === item.groupsIndex }">
             <img :preview="false" :src="item.imgSrc"></img>
-            <div>{{ tc["商品数量"] }}: {{ item.groupsIndex }}</div>
+            <div>{{ t["商品数量"] }}: {{ item.groupsIndex }}</div>
           </li>
         </ul>
       </div>
-      <CanvasContainer v-if="canvasConfig?.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
+      <CanvasContainer style="z-index: 0;" v-if="canvasConfig?.themeId" v-model:scale="canvasConfig.scale" :data="componentList"
         :width="canvasConfig.width!" :height="canvasConfig.height!" :background="canvasConfig.background">
       </CanvasContainer>
       <a-card v-else class="w-full">
-        <a-empty :description="tc['请选择商品']"> </a-empty>
+        <a-empty :description="t['请选择商品']"> </a-empty>
       </a-card>
     </div>
   </div>
@@ -50,8 +50,7 @@ import {
 } from "../data/data";
 /* 给下面代码生成注释 */
 
-const t = translate("LCD设备");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const clearData = () => {
   currentComponent.value = undefined;
   selectedProductIds.value = [];
@@ -141,22 +140,23 @@ onUnmounted(() => {
   @apply flex-1 flex flex-col;
   border: 1px solid #ddd;
   padding: 12px;
+  overflow: hidden;
+
 }
 
 .preview-container {
   height: calc(100% - 52px);
-  @apply flex-1 flex gap-2;
-
+  @apply flex-1 flex gap-2 w-full;
   .sidebar-list {
-    @apply h-full overflow-y-auto overflow-x-hidden w-[140px];
+    @apply h-full overflow-y-auto overflow-x-hidden w-[140px] relative z-10;
   }
 
   border-bottom: 1px solid #ddd;
 
   ul {
+    @apply relative z-100;
     li {
       @apply p-1 overflow-hidden;
-
       img {
         height: 100%;
         width: 100%;

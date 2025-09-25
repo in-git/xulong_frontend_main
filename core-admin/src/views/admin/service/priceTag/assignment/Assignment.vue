@@ -1,6 +1,6 @@
 <template>
   <a-modal width="800px" :title="t['分配']" v-model:visible="visible" :footer="false">
-    <div class="h-[600px] flex flex-col">
+    <div class="min-h-[600px] flex flex-col">
       <a-tabs>
         <a-tab-pane key="1" :title="t['批量迁移']">
           <Migration></Migration>
@@ -21,7 +21,7 @@ import Migration from "./Migration.vue";
 import Overall from "./Overall.vue";
 import Part from "./Part.vue";
 const visible = defineModel<boolean>();
-const t = translate("价签管理");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped></style>

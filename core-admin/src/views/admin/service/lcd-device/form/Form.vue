@@ -32,7 +32,7 @@
           </a-form-item>
           <a-form-item :label="t['翻转']" :disabled="disabled">
             <a-radio-group
-              :options="translateOptions(isOptions, '公共模块')"
+              :options="translateOptions(isOptions)"
               v-model="form.screenFlip"
               allow-clear
             >
@@ -64,7 +64,7 @@ import { isOptions } from "../../menu/data";
 import { getTagSize, list } from "../data/curd";
 import { form, resetForm, showForm } from "../data/form";
 
-const t = translate("LCD设备");
+const t = translate("公共模块");
 const userInfo = userStore();
 
 const disabled = computed(() => {

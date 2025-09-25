@@ -8,7 +8,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns, '变价记录')"
+      :columns="translateColumns(columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -27,7 +27,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                {{ tc["删除"] }}
+                {{ t["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -35,12 +35,12 @@
       </template>
       <template #rawData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ formatData(record.rawData)[item.value] || "-" }}</a-tag>
+          {{ t[item.label] }} <a-tag>{{ formatData(record.rawData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
       <template #postData="{ record }">
         <div v-for="item in changeOptions" :key="item.value" class="mb-4">
-          {{ ts[item.label] }} <a-tag>{{ formatData(record.postData)[item.value] || "-" }}</a-tag>
+          {{ t[item.label] }} <a-tag>{{ formatData(record.postData)[item.value] || "-" }}</a-tag>
         </div>
       </template>
     </a-table>
@@ -57,9 +57,8 @@ import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
 /*  */
-const ts = translate("商品信息");
 const route = useRoute();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const formatData = (json: string) => {
   return JSON.parse(json);

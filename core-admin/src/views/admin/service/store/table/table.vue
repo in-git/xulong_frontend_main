@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '门店管理')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -21,7 +21,7 @@
     >
       <template #operation="{ record }">
         <div class="flex gap-2 justify-center">
-          <a-button size="mini" @click="edit(record.id)"> {{ tc["编辑"] }} </a-button>
+          <a-button size="mini" @click="edit(record.id)"> {{ t["编辑"] }} </a-button>
         </div>
       </template>
     </a-table>
@@ -34,8 +34,7 @@ import { edit, list } from "../data/curd";
 import { keys, query, table } from "../data/table";
 import TableHead from "./table-head/TableHead.vue";
 
-const t = translate("门店管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 onMounted(async () => {
   await list();

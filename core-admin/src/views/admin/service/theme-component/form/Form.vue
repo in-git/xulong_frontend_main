@@ -7,7 +7,7 @@
         </a-form-item>
         <Relevance></Relevance>
         <a-button :loading="loading" long type="primary" html-type="submit">
-          {{ tc["确定"] }}
+          {{ t["确定"] }}
         </a-button>
       </a-card>
     </a-form>
@@ -21,8 +21,7 @@ import { list } from "../data/curd";
 import { form, showForm } from "../data/form";
 import Relevance from "./Relevance.vue";
 
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const loading = ref(false);
 const submit = async () => {
   loading.value = true;

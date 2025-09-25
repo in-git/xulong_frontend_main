@@ -25,7 +25,7 @@
           showCheckedAll: true,
           onlyCurrent: false
         }"
-        :columns="translateColumns(goodColumns, '商品信息')"
+        :columns="translateColumns(goodColumns)"
         :data="goodsList"
         row-key="goodsId"
         :pagination="{
@@ -63,7 +63,7 @@ import { setStep } from "../step";
 import { statisticsList, templateList } from "../template/data";
 
 const categoryList = ref<SelectOptionData[]>([]);
-const t = translate("定时任务");
+const t = translate("公共模块");
 const query = {
   total: 0,
   pageNum: 1,

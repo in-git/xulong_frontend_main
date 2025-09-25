@@ -7,7 +7,7 @@
       :data="detailData.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '下发记录')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         total: detailQuery.total,
         pageSize: detailQuery.pageSize,
@@ -20,13 +20,12 @@
         {{
           getOptionLabel({
             options: triggerTypeOptions,
-            value: record.triggerType,
-            moduleName: "下发记录"
+            value: record.triggerType
           })
         }}
       </template>
       <template #status="{ record }">
-        {{ tc[getQueueStatus(record.status).text] }}
+        {{ t[getQueueStatus(record.status).text] }}
       </template>
       <template #goodsName="{ record }">
         <a-link @click="detail(record.goodsName)">
@@ -48,7 +47,7 @@ import { getQueueStatus } from "@/data/options/status";
 import TableHead from "./TableHead.vue";
 import { detailData, detailQuery, listDetail } from "./data";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const pageChange = (page: number) => {
   detailQuery.value.pageNum = page;
   listDetail();

@@ -13,7 +13,7 @@
           style="width: 160px"
         >
           <a-option v-for="(m, key) in paramOptions" :key="key" :value="m.value">
-            {{ ts[m.label] || m.label }}
+            {{ t[m.label] || m.label }}
           </a-option>
         </a-select>
 
@@ -41,9 +41,7 @@ import { getDict } from "@/api/service/dict/data/dict.data";
 import { SelectOptionData } from "@arco-design/web-vue";
 import { form, paramOptions, rawParamOptions } from "../form";
 
-const ts = translate("商品信息");
-const t = translate("模板模块");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const props = defineProps<{
   refTemplateOptions: SelectOptionData;
 }>();
@@ -53,8 +51,6 @@ const getDictData = async () => {
   const data = await getDict("dynamic-fields");
   paramOptions.value = paramOptions.value.concat(data.data as any);
 };
-console.log(form.value.templateList);
-
 const add = () => {
   form.value.templateList.push({
     param: "",

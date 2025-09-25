@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-const t = translate("LCD设备");
+const t = translate("公共模块");
 const batchAddTagResult = ref();
 const resultModel = ref();
 </script>

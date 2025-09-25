@@ -1,5 +1,3 @@
-const tc = translate("公共模块");
-const t = translate("模板模块");
 /* 颜色列表 */
 export const colorList = [
   {
@@ -114,7 +112,17 @@ export const positionMap = ref([
     value: "flex-c"
   }
 ]);
+/* 
 
+查询范围 (
+-:本门店 
+0:本门店及共享 
+1:直属子门店 
+2:本门店及直属下级门店 
+3:本门店及所有下级门店 
+4:超级管理员共享 
+5:上级共享)
+*/
 export const scopeOptions = [
   {
     label: "本门店",
@@ -161,40 +169,45 @@ export const aliasOptions: any = {
   b: "分屏B"
 };
 export type ITime = {
-  time: "day" | "hour" | "min";
-  value: number;
+  time?: "day" | "hour" | "min";
+  value?: number;
+  batch?: string;
+  filterId?: string;
 };
 export type ITimeList = {
   label: string;
-  value: ITime;
+  value: {
+    type: "day" | "hour" | "min";
+    value?: number;
+  };
 };
 
 export const reissueTimeList: ITimeList[] = [
   {
     label: "1小时内",
     value: {
-      time: "hour",
+      type: "hour",
       value: 1
     }
   },
   {
     label: "3小时内",
     value: {
-      time: "hour",
+      type: "hour",
       value: 3
     }
   },
   {
     label: "1天内",
     value: {
-      time: "day",
+      type: "day",
       value: 1
     }
   },
   {
     label: "7天内",
     value: {
-      time: "day",
+      type: "day",
       value: 7
     }
   }

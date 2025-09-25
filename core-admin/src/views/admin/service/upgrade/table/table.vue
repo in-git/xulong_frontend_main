@@ -7,7 +7,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '升级记录')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,

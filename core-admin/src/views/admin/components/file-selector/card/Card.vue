@@ -46,7 +46,7 @@ import { libraryQuery, libraryTable } from "../data/table";
 
 const selectedLibrary = defineModel<Library[]>("selected");
 
-const t = translate("素材库");
+const t = translate("公共模块");
 const props = defineProps<{
   limit?: number;
   /* 图片|视频 */

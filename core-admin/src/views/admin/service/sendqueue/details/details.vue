@@ -5,7 +5,7 @@
         <a-input-search
           v-model="query.keyword"
           search-button
-          :button-text="tc['搜索']"
+          :button-text="t['搜索']"
           :placeholder="t['价签编码']"
           @search="search"
           @keydown.enter="search"
@@ -14,12 +14,12 @@
       </div>
       <div class="flex items-center gap-2">
         <a-popover trigger="click">
-          <a-button>{{ tc["列配置"] }}</a-button>
+          <a-button>{{ t["列配置"] }}</a-button>
           <template #content>
             <a-transfer
               v-model:model-value="tableConfig.defaultField"
               :data="transferColumns()"
-              :title="[tc['已隐藏'], tc['已显示']]"
+              :title="[t['已隐藏'], t['已显示']]"
               @change="setColumns"
             />
           </template>
@@ -50,21 +50,20 @@
     >
       <template #status="{ record }">
         <a-tag :color="getQueueStatus(record.status)?.color">
-          {{ tc[getQueueStatus(record.status)?.text] }}
+          {{ t[getQueueStatus(record.status)?.text] }}
         </a-tag>
       </template>
       <template #triggerType="{ record }">
         {{
           getOptionLabel({
             options: triggerOptions,
-            value: record.triggerType,
-            moduleName: "下发队列"
+            value: record.triggerType
           })
         }}
       </template>
       <template #optional="{ record }">
-        <a-button :disabled="record.status !== '4'" @click="retry(record)"
-          >{{ t["重新下发"] }}
+        <a-button :disabled="record.status !== '4'" @click="retry(record)">
+          {{ t["重新下发"] }}
         </a-button>
       </template>
       <template #err="{ record }">
@@ -85,12 +84,12 @@ import useTableConfig from "@/hook/useTableConfig";
 import { getQueueTableConfig } from "@/store/modules/form/form.utils";
 import { getOptionLabel } from "@/utils/form";
 
+import { Message } from "@arco-design/web-vue";
 import { columns, transferColumns } from "./columns";
 
 const { rowSelection, selectedKeys } = useTableConfig(columns);
 const tableData = ref([] as Array<QueueItem>);
-const t = translate("下发队列");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const tableConfig = getQueueTableConfig();
 const loading = ref(true);
 const props = defineProps<{
@@ -162,7 +161,8 @@ async function delByIds() {
 }
 
 const retry = async (item: QueueItem) => {
-  await reissue(item.queueId);
+  const { msg } = await await reissue(item.queueId);
+  Message.info(msg);
   getList();
 };
 

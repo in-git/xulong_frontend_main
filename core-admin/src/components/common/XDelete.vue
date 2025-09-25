@@ -1,9 +1,9 @@
 <template>
   <a-popconfirm
-    :content="tc['是否执行']"
+    :content="t['是否执行']"
     position="br"
-    :ok-text="tc['确定']"
-    :cancel-text="tc['取消']"
+    :ok-text="t['确定']"
+    :cancel-text="t['取消']"
     v-bind="$attrs"
     @ok="ok"
     @cancel="cancel"
@@ -11,7 +11,7 @@
     <a-button :disabled="disabled" status="danger" type="text" v-bind="$attrs" class="p-2">
       <slot>
         <icon-delete size="14" />
-        {{ tc["批量删除"] }}
+        {{ t["批量删除"] }}
       </slot>
     </a-button>
   </a-popconfirm>
@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 const emit = defineEmits(["ok", "cancel"]);
-const tc = translate("公共模块");
+const t = translate("公共模块");
 defineProps<{
   disabled?: boolean;
 }>();

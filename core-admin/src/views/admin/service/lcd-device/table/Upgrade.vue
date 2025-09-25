@@ -1,29 +1,29 @@
 <template>
   <div>
-    <a-modal v-model:visible="upgradeModal" :title="tc['固件升级']" :footer="false">
+    <a-modal v-model:visible="upgradeModal" :title="t['固件升级']" :footer="false">
       <a-form layout="vertical" :model="upgrade">
-        <a-form-item :label="tc['固件尺寸']" name="modelId">
+        <a-form-item :label="t['固件尺寸']" name="modelId">
           <a-select
             v-model="upgrade.modelId"
             :options="librarySizeOptions"
-            :placeholder="tc['固件尺寸']"
+            :placeholder="t['固件尺寸']"
             @change="getVersionList"
           >
           </a-select>
         </a-form-item>
 
-        <a-form-item :label="tc['固件版本']" name="version">
+        <a-form-item :label="t['固件版本']" name="version">
           <a-select
             v-model="upgrade.version"
             class="my-3"
             :options="versionList"
-            :placeholder="tc['固件版本']"
+            :placeholder="t['固件版本']"
           >
           </a-select>
         </a-form-item>
 
         <a-button type="primary" :disabled="!upgrade.modelId || !upgrade.version" @click="save">
-          {{ tc["保存"] }}
+          {{ t["保存"] }}
         </a-button>
       </a-form>
     </a-modal>
@@ -38,7 +38,7 @@ import { upgradeLcdDevice } from "@/api/service/lcd-device/lcd-device";
 import { upgradeModal } from "../data/form";
 import { keys, librarySizeOptions } from "../data/table";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const versionList = ref();
 const upgrade = ref({
   modelId: "",

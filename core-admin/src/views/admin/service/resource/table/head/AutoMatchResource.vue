@@ -1,9 +1,9 @@
 <template>
   <div>
-    <a-button @click="visible = true">{{ t["通用素材"] }}</a-button>
+    <a-button @click="openModal">{{ t["通用素材"] }}</a-button>
     <a-modal v-model:visible="visible" :title="t['通用素材']" :footer="false">
       <a-alert :type="'error'" class="mb-4">
-        当商品无法匹配对应的商品素材时，则自动显示通用素材
+        {{ t["当商品无法匹配对应的商品素材时，则自动显示通用素材"] }}
       </a-alert>
       <a-form @submit="submit" :model="form">
         <a-form-item :label="t['图片']" name="image">
@@ -35,8 +35,8 @@
         </a-form-item>
         <a-form-item>
           <div class="flex gap-4">
-            <a-button @click="visible = false">{{ tc["取消"] }}</a-button>
-            <a-button html-type="submit" type="primary">{{ tc["保存"] }}</a-button>
+            <a-button @click="visible = false">{{ t["取消"] }}</a-button>
+            <a-button html-type="submit" type="primary">{{ t["保存"] }}</a-button>
           </div>
         </a-form-item>
       </a-form>
@@ -49,16 +49,24 @@
 import { Library } from "@/api/service/library/types";
 import { storeResource } from "@/api/service/store/store";
 import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
+import { getStoreConfig, storeConfig } from "@/views/admin/system/system";
 
-const tc = translate("公共模块");
-const t = translate("商品信息");
+const t = translate("公共模块");
 const visible = ref(false);
 
 const fileVisible = ref(false);
 
 type SelectedType = "video" | "image";
 const mode = ref<SelectedType | null>();
+const openModal = async () => {
+  await getStoreConfig();
+  visible.value = true;
+  const { imageUrl, videoUrl } = storeConfig.value;
+  console.log(imageUrl);
 
+  form.value.imageUrl = imageUrl ?? "";
+  form.value.videoUrl = videoUrl ?? "";
+};
 const open = (type: SelectedType) => {
   mode.value = type;
   fileVisible.value = true;
@@ -69,7 +77,6 @@ const form = ref({
 });
 const fileType = computed(() => (mode.value === "video" ? "1" : "0"));
 const setResource = (data: Library[]) => {
-  console.log(data);
   if (mode.value === "image") {
     form.value.imageUrl = data[0].uri;
   } else if (mode.value === "video") {

@@ -22,7 +22,7 @@
 import { light } from "@/api/service/priceTag/priceTag";
 import HardwareUpdate from "@/components/common/HardwareUpdate.vue";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 const lightConfig = ref({
   times: 1,
   color: "1"

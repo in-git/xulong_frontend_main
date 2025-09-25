@@ -29,12 +29,12 @@
 </template>
 
 <script setup lang="ts">
-import { findUserRouter, userMenus, clearMenus } from '@/api/modules/user/utils';
-import TreeItem from './TreeItem.vue';
+import { clearMenus, findUserRouter, userMenus } from '@/api/modules/user/utils';
 import { gotoRouter } from '@/router/utils';
-import { parentRouters, currentRouter } from '../data/router';
-import { SyncOutlined } from '@ant-design/icons-vue';
 import usePageStore from '@/store/pages';
+import { SyncOutlined } from '@ant-design/icons-vue';
+import { currentRouter, parentRouters } from '../data/router';
+import TreeItem from './TreeItem.vue';
 
 const pageStore = usePageStore();
 const selectedKeys = ref();

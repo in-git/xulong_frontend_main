@@ -15,7 +15,7 @@
           <span class="text-[12px]">【{{ t["门店列表"] }} {{ storeList.length }}】 </span>
           <div class="flex justify-between">
             <a-button type="primary" :disabled="!storeId || selectKeys.length > 0" @click="finished"
-              >{{ tc["完成"] }}
+              >{{ t["完成"] }}
             </a-button>
           </div>
         </div>
@@ -36,8 +36,7 @@ import { SelectOptionData } from "@arco-design/web-vue";
 import { selectedKeys, tableData } from "../data/form";
 
 const selectKeys = ref<string[]>([]);
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const storeList = ref<SelectOptionData[]>([]);
 const storeId = ref();
 const getStores = async () => {

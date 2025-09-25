@@ -11,7 +11,7 @@
       :data="table.data"
       :bordered="false"
       class="table-container"
-      :columns="translateColumns(columns.columns, '公共模块')"
+      :columns="translateColumns(columns.columns)"
       :pagination="{
         current: query.pageNum,
         total: query.total,
@@ -30,7 +30,7 @@
                 <template #icon>
                   <IconDelete />
                 </template>
-                {{ tc["删除"] }}
+                {{ t["删除"] }}
               </a-doption>
             </template>
           </a-dropdown-button>
@@ -40,8 +40,7 @@
         {{
           getOptionLabel({
             options: publishTypeOption,
-            value: record.timeType,
-            moduleName: "公共模块"
+            value: record.timeType
           })
         }}
       </template>
@@ -58,7 +57,7 @@ import { publishTypeOption } from "../data/options";
 import { keys, query, table } from "../data/table";
 import TableHead from "./TableHead.vue";
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 onMounted(async () => {
   await list();

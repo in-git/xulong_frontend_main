@@ -2,7 +2,7 @@ import { setGoodsIsPrivate, setGoodsIsPrivateBatch } from "@/api/service/goods/g
 
 import { selectedKeys } from "./table";
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 
 // const getResult = (result: IResponse<any>) => {
 //   if (result.code === 200) {

@@ -15,7 +15,7 @@
             class="mt-2"
             :disabled="!storeId || keys.length === 0"
           >
-            {{ tc["确定"] }}
+            {{ t["确定"] }}
           </a-button>
         </a-card>
         <div class="w-[300px]">
@@ -26,7 +26,7 @@
       </div>
     </a-modal>
 
-    <a-modal v-model:visible="resultModel" :title="tc['结果']">
+    <a-modal v-model:visible="resultModel" :title="t['结果']">
       <UploadResult v-bind="result" />
     </a-modal>
   </div>
@@ -37,8 +37,7 @@ import { mediaShift } from "@/api/service/lcd-device/lcd-device";
 import { FileItem } from "@arco-design/web-vue";
 const resultModel = ref();
 const result = ref();
-const t = translate("LCD设备");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const props = defineProps<{
   keys: string[];
 }>();

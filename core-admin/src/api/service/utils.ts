@@ -180,7 +180,6 @@ export const ossUpload = async (config: OssUploadParams) => {
     secure: true
   };
   const client = new OSS(ossConfig);
-  console.log(client);
 
   const options: OSS.PutObjectOptions = {
     mime: "json",

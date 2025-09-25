@@ -10,6 +10,11 @@ const columns: any[] = [
     key: "total"
   },
   {
+    title: "门店名称",
+    dataIndex: "storeName",
+    key: "storeName"
+  },
+  {
     title: "超时|成功|等待",
     dataIndex: "data",
     key: "data"
@@ -22,8 +27,8 @@ const columns: any[] = [
 
   {
     title: "触发源",
-    dataIndex: "triggerType",
-    key: "triggerType"
+    dataIndex: "originDesc",
+    key: "originDesc"
   },
   {
     title: "触发描述",
@@ -31,11 +36,10 @@ const columns: any[] = [
     key: "triggerDesc"
   },
   {
-    title: "",
+    title: "操作",
     key: "operation",
     dataIndex: "operation",
-    fixed: "right",
-    width: 120
+    fixed: "right"
   }
 ];
 

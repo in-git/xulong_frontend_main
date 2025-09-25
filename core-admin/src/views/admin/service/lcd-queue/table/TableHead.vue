@@ -19,7 +19,7 @@
             class="w-[200px]"
             @change="searchDetail"
             v-model="detailQuery.status"
-            :options="translateOptions(triggerOptions, '公共模块')"
+            :options="translateOptions(triggerOptions)"
           />
         </div>
       </div>
@@ -31,7 +31,7 @@
 import { triggerOptions } from "@/data/options/options";
 import { detailQuery, searchDetail } from "./data";
 
-const t = translate("下发记录");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

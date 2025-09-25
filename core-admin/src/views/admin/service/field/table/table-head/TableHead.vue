@@ -3,27 +3,27 @@
     <a-card :bordered="false" :header-style="{ padding: '0 12px' }">
       <template #title> {{ t["商品字段"] }} </template>
 
-      <div>
+      <div class="flex justify-between">
         <div class="flex gap-3">
           <a-button type="primary" @click="create">
-            {{ tc["新建"] }}
+            {{ t["新建"] }}
             <template #icon>
               <IconPlus />
             </template>
           </a-button>
-          <a-button @click="list">{{ tc["刷新"] }}</a-button>
+          <a-button @click="list">{{ t["刷新"] }}</a-button>
         </div>
+        <x-delete :disabled="keys.length === 0" @ok="del"></x-delete>
       </div>
     </a-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { create, list } from "../../data/curd";
+import { create, del, list } from "../../data/curd";
+import { keys } from "../../data/table";
 
-const t = translate("商品字段");
-
-const tc = translate("公共模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

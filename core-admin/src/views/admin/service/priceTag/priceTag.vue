@@ -22,7 +22,7 @@
                 <a-transfer
                   v-model:model-value="tagTableConfig.defaultField"
                   :data="transferColumns"
-                  :title="[tc['已隐藏'], tc['已显示']]"
+                  :title="[t['已隐藏'], t['已显示']]"
                   @change="setColumns"
                 />
               </template>
@@ -55,7 +55,7 @@
                 <a-checkbox-group
                   v-model="query.mType"
                   :default-value="[]"
-                  :options="translateOptions(conditionOptions, '价签管理')"
+                  :options="translateOptions(conditionOptions)"
                 >
                 </a-checkbox-group>
               </div>
@@ -158,7 +158,7 @@
         <!-- 状态 -->
         <template #status="{ record }">
           <a-tag :color="record.status === '1' ? 'red' : 'green'">
-            {{ tc[isOnline(record.status)] }}
+            {{ t[isOnline(record.status)] }}
           </a-tag>
         </template>
         <template #optional="{ record }">
@@ -242,8 +242,7 @@ import HeadVue from "./head/Head.vue";
 //   uploadLink: `/priceTag/priceTag/xlsx`,
 //   uploadText: "标签批量绑定"
 // };
-const t = translate("价签管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const columnsData = ref<TableColumnData[]>([]);
 const showAssignment = ref(false);
 const tagTableConfig = computed(() => {
@@ -307,30 +306,36 @@ async function getList() {
   /* calculate time */
   condition.value.startTime = new Date().getTime();
 
-  const result = await listPriceTag(query.value);
-  /* calculate time */
+  try {
+    const result = await listPriceTag(query.value);
 
-  tableData.value = result.rows?.map((e) => {
-    if (e.imgSrc) {
-      e.imgSrc += `?cache=${Math.random()}`;
-    }
-    return e;
-  });
+    /* calculate time */
 
-  query.value.total = result.total;
-  loading.value = false;
+    tableData.value = result.rows?.map((e) => {
+      if (e.imgSrc) {
+        e.imgSrc += `?cache=${Math.random()}`;
+      }
+      return e;
+    });
 
-  columns.forEach((item) => {
-    if (item.dataIndex === "resolutionDesc" && item.filterable) {
-      item.filterable.filter = null as any;
-      item.filterable.filters = ratioList.value.map((m: any) => {
-        return {
-          text: m.label,
-          value: m.value
-        };
-      });
-    }
-  });
+    query.value.total = result.total;
+    loading.value = false;
+
+    columns.forEach((item) => {
+      if (item.dataIndex === "resolutionDesc" && item.filterable) {
+        item.filterable.filter = null as any;
+        item.filterable.filters = ratioList.value.map((m: any) => {
+          return {
+            text: m.label,
+            value: m.value
+          };
+        });
+      }
+    });
+  } catch (error) {
+    tableData.value = [];
+    loading.value = false;
+  }
 }
 const search = () => {
   query.value.pageNum = 1;

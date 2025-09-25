@@ -16,7 +16,7 @@
       :scroll="{
         x: 320
       }"
-      :columns="translateColumns(columns, '商品信息')"
+      :columns="translateColumns(columns)"
       :pagination="{
         pageSize: query.pageSize,
         current: query.pageNum,
@@ -36,7 +36,7 @@ import { listGoods } from "@/api/service/goods/goods";
 import { Goods } from "@/api/service/goods/types";
 import { IQuery } from "@/interface/IAxios";
 
-const t = translate("商品信息");
+const t = translate("公共模块");
 const emit = defineEmits(["cellClick"]);
 
 const selected = defineModel<string[]>("keys");
@@ -52,7 +52,11 @@ const queryObject: IQuery = {
 
 const columns = [
   { title: "商品名称", dataIndex: "goodsName" },
-  { title: "零售价", dataIndex: "retailPrice" }
+  { title: "零售价", dataIndex: "retailPrice" },
+  {
+    title: "计价单位",
+    dataIndex: "salesUnit"
+  }
 ];
 
 const table = useTable<Goods>();

@@ -1,12 +1,16 @@
 import { mediaGroupQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { resetForm, showForm } from "../data/form";
-import { detailQuery, listDetail } from "../table/data";
-import { displayDetail, query, table } from "./table";
+import { query, table } from "./table";
 
 export const list = async () => {
   table.value.data = [];
   table.value.loading = true;
-  const data = await mediaGroupQueue(query.value);
+  console.log(query.value);
+
+  const data = await mediaGroupQueue({
+    ...query.value,
+    filterId: ""
+  });
   query.value.total = data.total;
   table.value.data = data.rows;
   table.value.loading = false;
@@ -24,8 +28,8 @@ export const search = async () => {
   await list();
 };
 
-export const getDetail = (data: any) => {
-  displayDetail.value = true;
-  detailQuery.value.batchName = data.batchName;
-  listDetail();
-};
+// export const getDetail = (data: any) => {
+//   displayDetail.value = true;
+//   detailQuery.value.batchName = data.batchName;
+//   listDetail();
+// };

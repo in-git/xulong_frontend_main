@@ -10,7 +10,7 @@
     <div>
       <a-select
         v-model="props.config.color"
-        :options="translateOptions(lightColor, '公共模块')"
+        :options="translateOptions(lightColor)"
         :placeholder="t['颜色']"
       >
         <template #prefix>
@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { lightColor } from "@/data/options/selection";
 
-const t = translate("价签管理");
+const t = translate("公共模块");
 
 const props = defineProps<{
   config: {

@@ -5,7 +5,7 @@
         <IconCheck v-if="model === item" />
       </div>
     </div>
-    <input v-model="model" v-auth type="color" />
+    <input v-model="model" type="color" />
   </div>
 </template>
 
@@ -48,14 +48,8 @@ const selectItem = (item: string) => {
     10px 10px;
   // 控制马赛克格子大小
   background-size: 4px 4px;
-  background-image: linear-gradient(
-      45deg,
-      #eee 25%,
-      transparent 25%,
-      transparent 75%,
-      #eee 75%,
-      #333 100%
-    ),
+  background-image:
+    linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #333 100%),
     linear-gradient(45deg, #eee 25%, white 25%, white 75%, #eee 75%, #333 100%);
 }
 .color-white {

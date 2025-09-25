@@ -3,21 +3,28 @@
     <div class="flex justify-between mb-[1rem]">
       <a-form :layout="'inline'" :model="{}">
         <a-form-item :label="t['门店名称']">
-          <a-input v-model="query.storeName" :placeholder="t['请输入门店名称']"></a-input>
+          <SelectorListSelector
+            v-model="query.filterId"
+            :placeholder="t['门店名称']"
+            v-model:store-name="query.storeName"
+            @change="list"
+          ></SelectorListSelector>
         </a-form-item>
+
         <a-form-item :label="t['账号名称']">
           <a-input v-model="query.username" :placeholder="t['请输入账号名称']"></a-input>
         </a-form-item>
+
         <a-form-item>
           <a-button type="primary" :disabled="table.loading" @click="list">
-            {{ tc["搜索"] }}
+            {{ t["搜索"] }}
           </a-button>
         </a-form-item>
       </a-form>
       <div class="flex gap-2">
         <a-dropdown>
           <a-button type="text">
-            {{ tq["按时间补发"] }}
+            {{ t["按时间补发"] }}
             <IconDown />
           </a-button>
           <template #content>
@@ -26,7 +33,7 @@
               :key="key"
               @click="reissueWithTime(item.value)"
             >
-              {{ tq[item.label] }}
+              {{ t[item.label] }}
             </a-doption>
           </template>
         </a-dropdown>
@@ -35,9 +42,8 @@
     </div>
     <a-table
       v-model:selected-keys="keys"
-      :columns="translateColumns(columns.columns, '下发记录')"
+      :columns="translateColumns(columns.columns)"
       row-key="batchName"
-      @row-click="getDetail"
       :data="table.data"
       :row-selection="{
         selectedRowKeys: keys
@@ -61,15 +67,19 @@
         {{
           getOptionLabel({
             options: triggerTypeOptions,
-            value: record.triggerType,
-            moduleName: "下发记录"
+            value: record.triggerType
           })
-        }}</template
-      >
-      <template #operation>
-        <a-button shape="circle">
-          <IconEye />
-        </a-button>
+        }}
+      </template>
+      <template #operation="{ record }">
+        <a-button-group>
+          <a-button @click="reissue(record)" :loading="table.loading">
+            {{ t["补发"] }}
+          </a-button>
+          <a-button @click="view(record)">
+            <IconEye />
+          </a-button>
+        </a-button-group>
       </template>
     </a-table>
   </div>
@@ -80,15 +90,13 @@ import { exportQueue, reissueQueue } from "@/api/service/lcd-queue/lcdQueue";
 import { ITime, reissueTimeList } from "@/data/options/selection";
 import { getOptionLabel } from "@/utils/form";
 import { Message } from "@arco-design/web-vue";
-import { IconEye } from "@arco-design/web-vue/es/icon";
 import columns from "../data/group.column";
 import { triggerTypeOptions } from "../data/options";
-import { getDetail, list } from "./curd";
-import { keys, query, table } from "./table";
+import { detailQuery, listDetail } from "../table/data";
+import { list } from "./curd";
+import { displayDetail, keys, query, table } from "./table";
 
-const tc = translate("公共模块");
-const t = translate("下发记录");
-const tq = translate("下发队列");
+const t = translate("公共模块");
 
 onMounted(() => {
   list();
@@ -107,8 +115,28 @@ const pageSizeChange = (pageSize: number) => {
 };
 
 const reissueWithTime = async (time: ITime) => {
-  const { msg } = await reissueQueue(time);
+  console.log(time);
+
+  const { msg } = await reissueQueue({
+    ...time,
+    filterId: query.value.filterId
+  });
   Message.info(msg);
+};
+
+const reissue = async (record: any) => {
+  table.value.loading = true;
+  const { msg } = await reissueQueue({
+    batch: record.batchName
+  });
+  table.value.loading = false;
+  Message.info(msg);
+};
+
+const view = (record: any) => {
+  displayDetail.value = true;
+  detailQuery.value.batchName = record.batchName;
+  listDetail();
 };
 </script>
 

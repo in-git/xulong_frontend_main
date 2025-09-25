@@ -6,7 +6,11 @@
           <div v-auth>
             <a-col :span="24">
               <a-card :title="t['基站列表']" :bordered="false" :body-style="{ padding: `10px 0` }">
-                <a-table v-bind="comTableConfig" :columns="newColumns" :data="newStationData">
+                <a-table
+                  v-bind="comTableConfig"
+                  :columns="translateColumns(newStationColumns)"
+                  :data="newStationData"
+                >
                   <template #option="{ record }">
                     <a-button type="text" @click="selectNewStation(record)">
                       <IconCheck />
@@ -20,15 +24,15 @@
             <a-form :model="stationForm" layout="vertical" @submit-success="handleSubmit">
               <a-form-item
                 field="stationName"
-                :rules="{ required: true, message: tc['校验失败'] }"
+                :rules="{ required: true, message: t['校验失败'] }"
                 :label="t['基站名称']"
-                :message="tc['必填']"
+                :message="t['必填']"
               >
                 <a-input v-model="stationForm.stationName" />
               </a-form-item>
               <a-form-item
                 field="stationNum"
-                :rules="{ required: true, message: tc['校验失败'] }"
+                :rules="{ required: true, message: t['校验失败'] }"
                 :label="t['基站编码']"
                 disabled
               >
@@ -55,7 +59,7 @@
                             :options="updateOptions"
                           ></a-select>
                           <a-button @click="upload">
-                            {{ tc["上传文件"] }}
+                            {{ t["上传文件"] }}
                             <IconUpload />
                           </a-button>
                           <div class="flex flex-nowrap">
@@ -72,7 +76,7 @@
                       </div>
                     </template>
                     <a-button v-if="stationForm.stationId">
-                      {{ tc["更新"] }}
+                      {{ t["更新"] }}
                       <IconCaretUp />
                     </a-button>
                   </a-popover>
@@ -108,9 +112,7 @@ import BulkCreated from "./BulkCreated.vue";
 import { stationForm } from "./data";
 
 const newStationData = ref<NewStation[]>([]);
-const newColumns = useTranslateTable("基站管理", newStationColumns);
-const t = translate("基站管理");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const IPData = ["192.168.0.164"];
 const MacData = ["46:90:52:5D:32:1E"];
 const { comTableConfig } = useTableConfig(stationColumns);

@@ -1,10 +1,11 @@
 import { useQuery } from "@/hook/useTableConfig";
-import { TableConfig } from "@/types/http/IAxios";
+import { TableConfig } from "@/interface/IAxios";
 
 export const table = ref<TableConfig<any>>({
   rowKey: "id",
   data: [],
-  loading: false
+  loading: false,
+  keys: []
 });
 
 // 查询参数
@@ -17,5 +18,3 @@ export const query = useQuery({
 
 // 已选中的元素数组
 export const keys = ref<string[]>([]);
-
-export const resetQuery = () => {};

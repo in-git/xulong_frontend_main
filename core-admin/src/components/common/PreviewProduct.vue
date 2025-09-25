@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>
-      <div my-2>{{ tc["已选择商品"] }}</div>
+      <div my-2>{{ t["已选择商品"] }}</div>
       <ul>
         <li v-for="(item, key) in productList" :key="item.goodsId" class="item">
           <div>
@@ -22,7 +22,7 @@ import { Goods } from "@/api/service/goods/types";
 const props = defineProps<{
   list: string[];
 }>();
-const tc = translate("公共模块");
+const t = translate("公共模块");
 const productList = ref<Goods[]>([]);
 
 const del = (index: number) => {
@@ -32,8 +32,6 @@ const del = (index: number) => {
 watch(
   () => props.list,
   async () => {
-    console.log(props.list);
-
     const promiseList = props.list.map(async (v) => {
       return await getGoods(v);
     });

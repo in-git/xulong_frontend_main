@@ -27,8 +27,13 @@ export const reissueQueue = (query: ITime) => {
     url: `/media/queue/reissue`,
     method: "get",
     params: {
-      type: query.time,
-      value: query.value
+      ...query
     }
+  });
+};
+export const reissueQueueList = (idList: string[]) => {
+  return http.request({
+    url: `/media/queue/reissue/${idList.join(",")}`,
+    method: "get"
   });
 };

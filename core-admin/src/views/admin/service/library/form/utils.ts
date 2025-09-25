@@ -7,7 +7,7 @@ import { libraryForm } from "../data/form";
 import { librarySizeData } from "../data/table";
 
 const VIDEO_LIMIT = 5 * 1024 * 1024 * 1024 * 2024;
-const t = translate("素材库");
+const t = translate("公共模块");
 const getResolution = () => {
   return librarySizeData.value.find((e) => {
     if (e.sizeId === libraryForm.value.sizeId) {
@@ -93,7 +93,6 @@ const uploadMediaFile = async (file: FileItem): Promise<string | undefined> => {
       randomName: true,
       type: libraryForm.value.type
     });
-    console.log(url);
 
     libraryForm.value.uri = url;
 

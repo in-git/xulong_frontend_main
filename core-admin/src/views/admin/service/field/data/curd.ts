@@ -19,10 +19,21 @@ export const edit = async (id?: string) => {
 };
 
 export const del = async (id?: string) => {
-  const ids = [id!] || keys.value;
-  await delField(ids);
-  await list();
-  keys.value = [];
+  try {
+    let ids = [];
+    if (id) {
+      ids = [id];
+    } else {
+      ids = keys.value;
+    }
+    table.value.loading = true;
+    await delField(ids);
+    await list();
+    table.value.loading = false;
+    keys.value = [];
+  } catch (error) {
+    table.value.loading = false;
+  }
 };
 export const create = () => {
   resetForm();

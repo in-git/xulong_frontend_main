@@ -48,7 +48,7 @@ import { useRouter } from "vue-router";
 import { deviceData, queueData, stationData, tagData } from "./data";
 import { deviceOptions, queueOptions, stationOptions, tagOptions } from "./options";
 
-const t = translate("系统主页");
+const t = translate("公共模块");
 const router = useRouter();
 const go = (path: string) => {
   router.push(path);
@@ -116,12 +116,11 @@ const init = () => {
     });
   });
 };
-onMounted(() => {
-  console.log("run");
-  nextTick(() => {
-    init();
-  });
-});
+// onMounted(() => {
+//   nextTick(() => {
+//     init();
+//   });
+// });
 watch(
   translate,
   () => {

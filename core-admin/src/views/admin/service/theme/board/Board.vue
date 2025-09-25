@@ -1,7 +1,14 @@
 <template>
   <div>
-    <a-modal v-model:visible="showBoard" :body-style="{ height: '100%', padding: '0' }" :footer="false" fullscreen
-      unmount-on-close :title="t['画板']" hide-title>
+    <a-modal
+      v-model:visible="showBoard"
+      :body-style="{ height: '100%', padding: '0' }"
+      :footer="false"
+      fullscreen
+      unmount-on-close
+      :title="t['画板']"
+      hide-title
+    >
       <div class="flex h-full flex-col">
         <BoardHead />
         <div class="canvas-wrapper">
@@ -22,7 +29,7 @@ import "./data/event";
 import BoardHead from "./head/BoardHead.vue";
 import TemplateVue from "./template/Template.vue";
 
-const t = translate("模板模块");
+const t = translate("公共模块");
 </script>
 
 <style lang="scss" scoped>

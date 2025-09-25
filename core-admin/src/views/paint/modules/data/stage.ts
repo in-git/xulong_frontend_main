@@ -27,7 +27,7 @@ export const stageObject: IStage = {
   goodsId: "",
   type: 0,
   showOutline: true,
-  version: "甲",
+  version: "",
   split: "0",
   subs: [],
   components: [],

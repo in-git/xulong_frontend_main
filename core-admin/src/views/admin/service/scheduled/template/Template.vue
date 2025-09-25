@@ -45,7 +45,7 @@ import { form, productKeys, resetForm } from "..";
 import { setStep } from "../step";
 import { statisticsList, templateList } from "./data";
 
-const t = translate("定时任务");
+const t = translate("公共模块");
 const bus = useEventBus("refresh");
 const tagColumns: TableColumnData[] = [
   {

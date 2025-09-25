@@ -22,23 +22,23 @@
           <div class="text-[2rem] w-full">
             <icon-upload />
           </div>
-          <div>{{ tc["文件上传"] }}</div>
+          <div>{{ t["文件上传"] }}</div>
         </div>
       </slot>
       <a-divider></a-divider>
       <div class="w-full text-center text-gray-300">
         <div class="flex justify-between">
-          <div>{{ tc["允许拖拽上传"] }}</div>
+          <div>{{ t["允许拖拽上传"] }}</div>
           <IconCheck v-if="draggable" class="text-green-500" />
           <IconClose v-else />
         </div>
         <div class="flex justify-between">
-          <span>{{ tc["允许多文件"] }}</span>
+          <span>{{ t["允许多文件"] }}</span>
           <IconCheck v-if="multiple" />
           <IconClose v-else />
         </div>
         <div class="flex justify-between">
-          <span>{{ tc["允许上传文件夹"] }}</span>
+          <span>{{ t["允许上传文件夹"] }}</span>
           <IconCheck v-if="directory" />
           <IconClose v-else />
         </div>
@@ -59,7 +59,7 @@ const BASE_URL = ref(getBaseUrl());
 
 const uploadURL = `/v2/sys/api/upload`;
 
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 withDefaults(
   defineProps<{

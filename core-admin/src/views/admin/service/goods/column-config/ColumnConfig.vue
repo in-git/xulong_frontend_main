@@ -46,7 +46,7 @@
               <div class="column-title">{{ item.title }}</div>
             </li>
           </ul>
-          <div v-else class="text-center">{{ tc["空"] }}</div>
+          <div v-else class="text-center">{{ t["空"] }}</div>
         </div>
       </div>
     </div>
@@ -65,8 +65,7 @@ import { extendsFields, form } from "../data/form";
 const tableConfig = getGoodsTableConfig();
 const emit = defineEmits(["update:show"]);
 
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const props = defineProps<{
   show: boolean;

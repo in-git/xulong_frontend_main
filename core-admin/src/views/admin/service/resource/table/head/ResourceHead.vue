@@ -24,9 +24,9 @@
         <div class="flex justify-between w-full">
           <div>
             <a-button-group>
-              <a-button type="primary" @click="search"> {{ tc["查询"] }}</a-button>
+              <a-button type="primary" @click="search"> {{ t["查询"] }}</a-button>
               <a-button @click="search">
-                {{ tc["刷新"] }}
+                {{ t["刷新"] }}
               </a-button>
             </a-button-group>
           </div>
@@ -51,6 +51,7 @@ import { goodsAutoMatch } from "@/api/service/goods/goods";
 
 import { useEventBus } from "@vueuse/core";
 
+import { Message } from "@arco-design/web-vue";
 import { goodsQuery, search } from "../../data/data";
 import AsyncStore from "./AsyncStore.vue";
 import AutoMatchResource from "./AutoMatchResource.vue";
@@ -62,11 +63,11 @@ const asyncProduct = async () => {
   visible.value = true;
 };
 
-const t = translate("商品信息");
-const tc = translate("公共模块");
+const t = translate("公共模块");
 
 const match = async () => {
-  await goodsAutoMatch();
+  const { msg } = await goodsAutoMatch();
+  Message.info(msg);
   bus.emit("match");
 };
 </script>

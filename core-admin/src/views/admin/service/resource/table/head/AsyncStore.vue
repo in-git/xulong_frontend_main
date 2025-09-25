@@ -12,9 +12,9 @@
     </div>
     <div class="flex justify-center gap-2 mt-32">
       <a-button type="primary" :disabled="!from || !to" @click="asyncStore">
-        {{ tc["确定"] }}
+        {{ t["确定"] }}
       </a-button>
-      <a-button @click="cancel">{{ tc["取消"] }} </a-button>
+      <a-button @click="cancel">{{ t["取消"] }} </a-button>
     </div>
   </div>
 </template>
@@ -23,8 +23,7 @@
 import { librarySync } from "@/api/service/library/library";
 import { fetchStoreOptions } from "@/api/service/store/store";
 
-const tc = translate("公共模块");
-const t = translate("商品信息");
+const t = translate("公共模块");
 const emit = defineEmits(["close"]);
 const from = ref();
 const to = ref();
