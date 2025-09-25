@@ -2,9 +2,6 @@
   <div class="left" :class="[storeConfig.theme]">
     <div class="logo" :style="{ backgroundImage: `url(${logo})` }"></div>
     <Tree v-model:selected="selected" :data="menus"></Tree>
-    <div class="px-4" v-if="userInfo.user.platform === 'YI_JIE_TONG'">
-      <a href="https://pricetag.ejtjq.com/#/ad/image">LCD管理</a>
-    </div>
   </div>
 </template>
 
