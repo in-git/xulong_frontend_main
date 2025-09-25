@@ -11,7 +11,7 @@
         <FormItem>
           <div>{{ t["其他"] }}</div>
           <div class="flex gap-4">
-            <div v-auth>
+            <div v-if="isLikeAdmin">
               <a-button type="primary" @click="openModal">
                 {{ t["新增"] }}
               </a-button>
@@ -216,6 +216,7 @@ import { queryModel } from "@/api/service/model/model";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import { useQuery } from "@/hook/useTableConfig";
 
+import { userStore } from "@/store/modules/user/user";
 import Dispatch from "../device/dispatch.vue";
 import { dispatchParams, showDispatch } from "../device/form";
 import HistoryVue from "../sendqueue/details/details.vue";
@@ -243,8 +244,12 @@ import HeadVue from "./head/Head.vue";
 //   uploadText: "标签批量绑定"
 // };
 const t = translate("公共模块");
+
 const columnsData = ref<TableColumnData[]>([]);
+
+const user = userStore();
 const showAssignment = ref(false);
+
 const tagTableConfig = computed(() => {
   return getTagTableConfig();
 });
@@ -490,6 +495,12 @@ const send = (item: Tag) => {
   showDispatch.value = true;
   dispatchParams.value.templateId = item.templateId;
 };
+
+/* 超管和超管创建的账号可显示 */
+const isLikeAdmin = computed(() => {
+  const u = user.user;
+  return u.admin || u.deptId === "0";
+});
 </script>
 
 <style scope lang="scss">
