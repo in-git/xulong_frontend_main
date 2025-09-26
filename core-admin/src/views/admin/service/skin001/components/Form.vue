@@ -17,12 +17,22 @@
             ></theme-category-selector>
           </div>
         </a-form-item>
+        <a-form-item label="主题来源">
+          <Scope
+            @change="refreshTheme"
+            v-model="themeScope"
+            :include="['-', '5']"
+            class="w-[200px]"
+          ></Scope>
+        </a-form-item>
         <a-form-item :label="t['匹配主题']" field="groupsId">
           <!-- <a-input v-model="form.groupsId"></a-input> -->
           <lcd-theme-selector
             class="w-[300px]"
             @change="setGroup"
             v-model="form.groupsId"
+            ref="themeSelectorRef"
+            :scope="themeScope"
             :disabled="!!form.skinId"
           ></lcd-theme-selector>
         </a-form-item>
@@ -86,11 +96,13 @@
 import { Library } from "@/api/service/library/types";
 import { addSkins, ISkin, ISkinItem, updateSkins } from "@/api/service/skin";
 import { QueryTheme } from "@/api/service/theme/types";
+import LcdThemeSelector from "@/components/selector/LcdThemeSelector.vue";
 import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
+import FileSelector from "@/views/admin/components/file-selector/FileSelector.vue";
 import { FieldRule } from "@arco-design/web-vue";
 import { IconDelete, IconPlus } from "@arco-design/web-vue/es/icon";
-import FileSelector from "../../../components/file-selector/FileSelector.vue";
 
+const themeSelectorRef = ref<typeof LcdThemeSelector>();
 let rawObj = {
   skinId: "",
   skinName: "",
@@ -101,6 +113,8 @@ let rawObj = {
   skinList: [],
   previewList: []
 };
+
+const themeScope = ref(ENUM_DATA_SCOPE.THIS_SHOP);
 const props = defineProps<{
   formData?: ISkin;
 }>();
@@ -143,7 +157,9 @@ const reset = () => {
     };
   });
 };
-
+const refreshTheme = () => {
+  themeSelectorRef.value?.fetchLCDThemeCategory();
+};
 const setUri = (data: Library[]) => {
   const source = data[0];
   if (mode.value === "background") {

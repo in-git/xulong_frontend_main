@@ -23,15 +23,20 @@
 import { scopeOptions } from "@/data/options/selection";
 const model = defineModel();
 const emit = defineEmits(["change"]);
+
 const props = withDefaults(
   defineProps<{
     type?: "select" | "radio";
-    include?: any;
-    exclude?: any;
+    /* 二选一，优先排除 */
+    /* 如：传入 ['-'],则下拉列表只有本门店一个选项 */
+    include?: string[];
+    /* 如传入['-'],则显示除了本门店以外的其他选项 */
+    exclude?: string[];
   }>(),
   {
-    exclude: [],
-    include: ["1", "2", "3", "4", "5", "-"]
+    type: "select",
+    exclude: () => [],
+    include: () => ["1", "2", "3", "4", "5", "-"]
   }
 );
 

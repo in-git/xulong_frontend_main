@@ -21,7 +21,7 @@
         <div class="flex gap-4">
           <a-form-item :label="t['数据范围']">
             <Scope
-              :include="['-', '0', '5']"
+              :include="['-', '5']"
               type="radio"
               @change="search"
               v-model="query.scope"

@@ -28,6 +28,14 @@
             </div>
           </a-col>
         </a-row>
+        <a-form-item>
+          <Scope
+            v-model="query.scope"
+            @click="search"
+            :include="['-', '5']"
+            class="w-[200px]"
+          ></Scope>
+        </a-form-item>
       </a-form>
 
       <div>

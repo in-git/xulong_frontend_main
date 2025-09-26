@@ -5,6 +5,7 @@
       :label-col="{
         span: 9,
       }"
+      layout="vertical"
       :model="form"
       v-if="form"
       ref="formRef"
@@ -41,17 +42,28 @@
       >
         <a-select v-model:value="form.electronicScaleBrand" :options="electronicOptions"></a-select>
       </a-form-item>
-    </a-form>
 
-    <a-divider></a-divider>
-    <div class="text-center">
-      <a-button @click="nextStep" :disabled="!type">{{ t('Next step') }}</a-button>
-    </div>
+      <a-form-item
+        :label="t('File path')"
+        v-else-if="type === dataSourceItems.FILE"
+        required
+        name="filePath"
+      >
+        <a-input v-model:value="form.filePath"></a-input>
+      </a-form-item>
+      <a-row>
+        <a-col>
+          <a-button @click="nextStep" type="primary" :disabled="!type">
+            {{ t('Next step') }}
+          </a-button>
+        </a-col>
+      </a-row>
+    </a-form>
   </div>
 </template>
 
 <script setup lang="ts">
-import { apiChengConfig, apiConfig, fetchOptions } from '@/api/modules';
+import { apiChengConfig, apiConfig, apiFileConfig, fetchOptions } from '@/api/modules';
 import { fieldsDropdownList } from '@/data/data';
 import { translateOptions } from '@/utils/common/format';
 import type { FormInstance } from 'ant-design-vue';
@@ -85,9 +97,13 @@ const nextStep = async () => {
       /* 其他情况均拉取数据库信息 */
       if (type.value === dataSourceItems.ElectronicScale) {
         const { data } = await apiChengConfig(form.value.electronicScaleBrand);
-        console.log(data);
         fieldsDropdownList.value = data.data;
         step.value = 3;
+      }
+
+      if (type.value === dataSourceItems.FILE) {
+        step.value = 3;
+        await apiFileConfig(type.value);
       } else {
         step.value = 2;
       }

@@ -1,6 +1,6 @@
 import type { API_STORE } from './form/data';
 
-export type ConnectionType = 'FTP' | 'SQL' | 'API' | 'Electronic' | '';
+export type ConnectionType = 'FTP' | 'SQL' | 'API' | 'Electronic' | 'FILE' | '';
 
 export type Fields = {
   origin: string;
@@ -50,4 +50,5 @@ export type DataConnectionForm = {
   store: Store;
   cashierPlatform: string | API_STORE;
   electronicScaleBrand: string;
+  filePath: string;
 };

@@ -15,6 +15,10 @@ export const connectionType = [
     label: 'Electronic scale',
     value: 'Electronic',
   },
+  {
+    label: 'File',
+    value: 'FILE',
+  },
 ];
 
 export const sqlType = [

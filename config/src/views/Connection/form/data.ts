@@ -3,8 +3,9 @@ import type { DataConnectionForm } from '../types';
 export const dataSourceItems = {
   SQL: 'SQL',
   API: 'API',
-  ElectronicScale: 'Electronic',
+  ElectronicScale: 'ELECTRON',
   FTP: 'FTP',
+  FILE: 'FILE',
 };
 
 export enum API_STORE {
@@ -46,4 +47,5 @@ export const formData: DataConnectionForm = {
   },
   cashierPlatform: '',
   electronicScaleBrand: '',
+  filePath: '',
 };

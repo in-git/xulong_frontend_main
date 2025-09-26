@@ -41,6 +41,7 @@ export const search = () => {
 };
 
 export const resetQuery = () => {
+  // @ts-ignore
   query.value = useQuery({
     ...queryObj
   }).value;

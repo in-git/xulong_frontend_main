@@ -16,7 +16,11 @@
             </template>
             <DataSource v-model:form="form" v-if="step === 1" v-model:step="step"></DataSource>
             <template v-else-if="step === 2">
-              <Sql v-model:form="form" v-model:step="step" v-if="form.type === 'SQL'"></Sql>
+              <Sql
+                v-model:form="form"
+                v-model:step="step"
+                v-if="form.type === 'SQL' || form.type === 'FILE'"
+              ></Sql>
               <Api v-model:form="form" v-model:step="step" v-else-if="form.type === 'API'"></Api>
               <Ftp v-model:form="form" v-model:step="step" v-else-if="form.type === 'FTP'"></Ftp>
             </template>

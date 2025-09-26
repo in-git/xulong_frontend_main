@@ -31,17 +31,23 @@
             type="primary"
             :disabled="!form.store.password || !form.store.username"
             @click="check"
+            :loading="loading"
           >
             {{ t('Check') }}
           </a-button>
         </a-button-group>
       </a-form-item>
 
-      <a-divider></a-divider>
-      <a-button-group>
-        <a-button @click="onPrev">{{ t('Previous step') }}</a-button>
-        <a-button @click="onNext" :disabled="!allowSubmit">{{ t('Finished') }}</a-button>
-      </a-button-group>
+      <a-form-item>
+        <a-row>
+          <a-col :offset="5">
+            <a-button-group>
+              <a-button @click="onPrev">{{ t('Previous step') }}</a-button>
+              <a-button @click="onNext" :disabled="!allowSubmit">{{ t('Finished') }}</a-button>
+            </a-button-group>
+          </a-col>
+        </a-row>
+      </a-form-item>
     </a-form>
 
     <a-modal v-model:open="finished" :footer="false" centered>
@@ -66,6 +72,8 @@ const finished = ref(false);
 
 const step = defineModel<number>('step');
 
+const loading = ref(false);
+
 const form = defineModel<DataConnectionForm>('form');
 
 const allowSubmit = ref(false);
@@ -80,9 +88,15 @@ const rules: Partial<Record<keyof DataConnectionForm['store'], Rule[]>> = {
 
 const check = async () => {
   if (form.value) {
-    const { data } = await getToken(form.value.store);
-    allowSubmit.value = data.data;
-    message.info(data.msg);
+    try {
+      loading.value = true;
+      const { data } = await getToken(form.value.store);
+      allowSubmit.value = data.data;
+      message.info(data.msg);
+    } catch (error) {
+    } finally {
+      loading.value = false;
+    }
   }
 };
 

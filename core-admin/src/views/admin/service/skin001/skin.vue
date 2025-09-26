@@ -9,6 +9,7 @@
 import TableVue from "./components/Table.vue";
 
 import { ISkin } from "@/api/service/skin";
+import { ENUM_DATA_SCOPE } from "@/enum/system.enum";
 import FormVue from "./components/Form.vue";
 
 const tableRef = ref();
@@ -16,7 +17,8 @@ const form = ref<ISkin>();
 
 const modalVisible = ref(false);
 const query = useQuery<ISkin>({
-  pageSize: 10
+  pageSize: 10,
+  scope: ENUM_DATA_SCOPE.THIS_SHOP
 });
 const table = useTable<ISkin>({ rowKey: "skinId" });
 
